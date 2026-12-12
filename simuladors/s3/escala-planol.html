@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escala del plànol (S3)</title>
+<meta name="claude:search" content="Eina interactiva d'escales: mesura el plànol d'un saló a escala de reducció i una peça petita a escala d'ampliació, converteix mesures del plànol a mesures reals i fes exercicis autocorregibles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/430}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.navega{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.esc svg .clic{cursor:pointer}
+.esc svg .clic:hover rect,.esc svg .clic:hover path{stroke:#3c78d8}
+.formula{margin:0;font-size:15.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.dades{border-collapse:collapse;width:100%;font-size:14px}
+.dades th,.dades td{border:1.5px solid #000;padding:3px 6px;text-align:left}
+.dades th{background:var(--orange-100);color:var(--orange-800)}
+.dades td.v{text-align:right;white-space:nowrap}
+.dades tr{cursor:pointer}
+.dades tr.ara td{background:#fff2cc;font-weight:700}
+.entrada{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.entrada input{width:110px;min-height:42px;border:2px solid #000;font:700 16px var(--font-sans);padding:0 8px}
+.nota.ok{color:var(--green-ink);font-weight:700}.nota.mal{color:var(--red-ink);font-weight:700}
+.enunciat{font-size:16px;margin:0}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Escala del plànol</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>L'<b>escala</b> és la relació entre la mesura del dibuix i la mesura real: <b>escala = dibuix : realitat</b>, amb les dues mesures en les mateixes unitats.</li>
+    <li>Al <b>plànol del saló</b> (escala de reducció, 1:N) clica una paret o un moble. Veuràs la mesura al paper amb el regle i com es calcula la mesura real.</li>
+    <li>A la <b>peça petita</b> (escala d'ampliació, N:1) el dibuix és més gran que la peça. Canvia l'escala i compara.</li>
+    <li>Quan ho tinguis clar, passa a <b>Exercicis</b>: cada vegada surt un problema nou.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Escales">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 430" role="img" aria-label="Dibuix a escala amb regle"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-comp" id="badge"></span></div>
+      <div id="info"></div>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Mode</p><div class="seg" id="mode" role="group" aria-label="Mode">
+        <button type="button" data-m="pla">Plànol del saló</button><button type="button" data-m="peca">Peça petita</button><button type="button" data-m="ex">Exercicis</button></div></div>
+      <div id="g-esc"><p class="s2-sub">Escala</p><div class="seg" id="esc-b" role="group" aria-label="Escala"></div></div>
+      <div id="g-nou" hidden><p class="s2-sub">Exercici</p><button type="button" class="boto" id="nou">Exercici nou</button></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>El saló fa 6 m de llarg. Quant mesurarà al plànol a escala <b>1:50</b>? I a <b>1:100</b>?</p><p class="resp" hidden>6 m = 6000 mm. A 1:50: 6000 / 50 = <b>120 mm</b>. A 1:100: 6000 / 100 = <b>60 mm</b>. Com més gran és el denominador, més petit surt el dibuix.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="pla,50">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Al plànol a <b>1:40</b> el sofà fa 55 mm. Quant mesura en realitat?</p><p class="resp" hidden>Real = 55 · 40 = 2200 mm = <b>2,2 m</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="pla,40">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>La peça fa 32 mm de llarg. A escala <b>5:1</b>, quant mesura al dibuix? Per què s'usa una escala d'ampliació?</p><p class="resp" hidden>Dibuix = 32 · 5 = <b>160 mm</b>. S'amplia perquè, a mida real, els detalls (els tetons de 5 mm) serien massa petits per dibuixar-los i acotar-los bé.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="peca,5">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>En un plànol, una paret de 4 m fa 20 mm. A quina escala està dibuixat?</p><p class="resp" hidden>4 m = 4000 mm. Escala = 20 : 4000 = 1 : 200. És a dir, <b>1:200</b>.</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Reducció (1:N)</p><p>El dibuix és <b>més petit</b> que l'objecte: plànols, mapes. Real = dibuix · N; dibuix = real / N.</p></div>
+    <div><p class="s2-sub">Ampliació (N:1)</p><p>El dibuix és <b>més gran</b> que l'objecte: peces petites, components electrònics. Real = dibuix / N.</p></div>
+    <div><p class="s2-sub">Unitats</p><p>Treballa sempre en <b>mil·límetres</b>: 1 m = 1000 mm, 1 cm = 10 mm. Al final passa el resultat a metres si cal.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const U = 3, OX = 70, OY = 84;  // 3 px per mm de paper
+const ESC = { pla: [40, 50, 100], peca: [1, 2, 5] };
+// elements del saló en mm reals: [id, nom, x, y, w, h, cota: 'h' horitzontal o 'v']
+const SALO = [['llarg', 'Llargada del saló', 0, 0, 6000, 4000, 'h'], ['ample', 'Amplada del saló', 0, 0, 6000, 4000, 'v'], ['sofa', 'Sofà', 600, 2900, 2200, 900, 'h'], ['taula', 'Taula', 3700, 1300, 1600, 900, 'h'], ['tv', 'Moble de la TV', 800, 0, 1800, 450, 'h'], ['porta', 'Porta', 4900, 4000, 800, 0, 'h'], ['fines', 'Finestra', 6000, 1200, 0, 1500, 'v'], ['butaca', 'Butaca', 300, 1500, 800, 800, 'v']];
+const PECA = [['llarg', 'Llargada', 32, 'h'], ['ample', 'Amplada', 16, 'v'], ['teto', 'Diàmetre del tetó', 5, 'h'], ['sep', 'Separació entre tetons', 8, 'h']];
+const S = { m: 'pla', N: { pla: 50, peca: 2 }, sel: 'llarg', ex: null, intents: 0 };
+const mmTxt = v => f(v, 1) + ' mm';
+function regle(x0, y0, len, vert) {
+  let s = vert ? `<rect x="${x0 - 22}" y="${y0}" width="22" height="${len * U}" fill="#fffbe6" stroke="#000"/>` : `<rect x="${x0}" y="${y0 - 22}" width="${len * U}" height="22" fill="#fffbe6" stroke="#000"/>`;
+  for (let k = 0; k <= len; k++) { const l = k % 10 === 0 ? 12 : k % 5 === 0 ? 8 : 4, p = k * U;
+    s += vert ? `<line x1="${x0}" y1="${y0 + p}" x2="${x0 - l}" y2="${y0 + p}" stroke="#000" stroke-width=".8"/>` : `<line x1="${x0 + p}" y1="${y0}" x2="${x0 + p}" y2="${y0 - l}" stroke="#000" stroke-width=".8"/>`;
+    if (k % 10 === 0 && k) s += vert ? `<text x="${x0 - 14}" y="${y0 + p + 3}" font-size="8" text-anchor="end">${k / 10}</text>` : `<text x="${x0 + p}" y="${y0 - 13}" font-size="8" text-anchor="middle">${k / 10}</text>`; }
+  return s + (vert ? '' : `<text x="${x0 + len * U + 6}" y="${y0 - 8}" font-size="10">cm</text>`);
+}
+function cota(x1, y1, x2, y2, t, vert) {
+  const s = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cc0000" stroke-width="2" marker-start="url(#cf)" marker-end="url(#cf)"/>`;
+  return s + (vert ? `<text x="${x1 + 8}" y="${(y1 + y2) / 2 + 4}" font-size="13" font-weight="700" fill="#cc0000">${t}</text>` : `<text x="${(x1 + x2) / 2}" y="${y1 - 7}" font-size="13" font-weight="700" fill="#cc0000" text-anchor="middle">${t}</text>`);
+}
+const defs = `<defs><marker id="cf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#cc0000"/></marker><pattern id="paret" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="2"/></pattern></defs>`;
+function pintaPla() {
+  const N = S.N.pla, k = U / N; let s = defs + regle(OX, OY - 16, 160, false) + regle(OX - 16, OY, 105, true);
+  const X = v => OX + v * k, Y = v => OY + v * k;
+  // parets
+  const g = 150 * k;
+  s += `<rect x="${X(0) - g}" y="${Y(0) - g}" width="${6000 * k + 2 * g}" height="${4000 * k + 2 * g}" fill="url(#paret)" stroke="#000"/><rect x="${X(0)}" y="${Y(0)}" width="${6000 * k}" height="${4000 * k}" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+  s += `<rect x="${X(4900)}" y="${Y(4000) - 1}" width="${800 * k}" height="${g + 2}" fill="#fff"/><path d="M${X(4900)},${Y(4000)} A${800 * k},${800 * k} 0 0 1 ${X(5700)},${Y(3200)}" fill="none" stroke="#999" stroke-dasharray="3 3"/><line x1="${X(5700)}" y1="${Y(4000)}" x2="${X(5700)}" y2="${Y(3200)}" stroke="#000" stroke-width="1.5"/>`;
+  s += `<rect x="${X(6000) - 1}" y="${Y(1200)}" width="${g + 2}" height="${1500 * k}" fill="#fff" stroke="#000"/><line x1="${X(6000) + g / 2}" y1="${Y(1200)}" x2="${X(6000) + g / 2}" y2="${Y(2700)}" stroke="#000"/>`;
+  const moble = (id, x, y, w, h, ex = '') => `<g class="clic" data-s="${id}"><rect x="${X(x)}" y="${Y(y)}" width="${w * k}" height="${h * k}" fill="${S.sel === id ? '#fff2cc' : '#c9daf8'}" stroke="#0b5394" stroke-width="1.5"/>${ex}</g>`;
+  s += moble('sofa', 600, 2900, 2200, 900) + moble('taula', 3700, 1300, 1600, 900) + moble('tv', 800, 0, 1800, 450) + moble('butaca', 300, 1500, 800, 800);
+  s += `<g class="clic" data-s="llarg"><rect x="${X(0)}" y="${Y(0) - g - 4}" width="${6000 * k}" height="${g + 8}" fill="transparent"/></g><g class="clic" data-s="ample"><rect x="${X(0) - g - 4}" y="${Y(0)}" width="${g + 8}" height="${4000 * k}" fill="transparent"/></g><g class="clic" data-s="porta"><rect x="${X(4900)}" y="${Y(3200)}" width="${800 * k}" height="${800 * k + g}" fill="transparent"/></g><g class="clic" data-s="fines"><rect x="${X(6000) - 4}" y="${Y(1200)}" width="${g + 8}" height="${1500 * k}" fill="transparent"/></g>`;
+  if (N <= 50) { const lab = (x, y, t) => `<text x="${X(x)}" y="${Y(y)}" font-size="${N === 40 ? 12 : 11}" text-anchor="middle" fill="#0b5394">${t}</text>`; s += lab(1700, 3420, 'Sofà') + lab(4500, 1820, 'Taula') + lab(1700, 290, 'TV') + lab(700, 1960, 'Butaca'); }
+  const e = SALO.find(x => x[0] === S.sel), [, , x, y, w, h, o] = e, p = (o === 'h' ? w : h) / N;
+  if (o === 'h') { const yy = S.sel === 'llarg' || S.sel === 'porta' ? Y(4000) + g + 26 : Y(y) - 8; s += cota(X(x), yy, X(x + w), yy, mmTxt(p), false); }
+  else { const xx = S.sel === 'ample' ? X(0) - g - 30 : S.sel === 'fines' ? X(6000) + g + 12 : X(x + w) + 10; s += cota(xx, Y(y), xx, Y(y + h), mmTxt(p), true); }
+  s += `<text x="740" y="420" font-size="14" font-weight="700" text-anchor="end">Escala 1:${N}</text>`;
+  svg.innerHTML = s;
+}
+function pintaPeca() {
+  const N = S.N.peca, k = U * N; let s = defs + regle(OX, OY - 16, 170, false) + regle(OX - 16, OY, 105, true);
+  const x0 = OX + 20, y0 = OY + 40, L = 32 * k, A = 16 * k;
+  s += `<g class="clic" data-s="llarg"><rect x="${x0}" y="${y0}" width="${L}" height="${A}" rx="${0.5 * k}" fill="${S.sel === 'llarg' || S.sel === 'ample' ? '#fff2cc' : '#c9daf8'}" stroke="#0b5394" stroke-width="2"/></g>`;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) s += `<g class="clic" data-s="teto"><circle cx="${x0 + (4 + 8 * i) * k}" cy="${y0 + (4 + 8 * j) * k}" r="${2.5 * k}" fill="${S.sel === 'teto' ? '#fff2cc' : '#fff'}" stroke="#0b5394" stroke-width="1.5"/></g>`;
+  s += `<g class="clic" data-s="ample"><rect x="${x0 + L}" y="${y0}" width="16" height="${A}" fill="transparent"/></g><g class="clic" data-s="sep"><rect x="${x0}" y="${y0 + A + 2}" width="${L}" height="14" fill="transparent"/></g>`;
+  const e = PECA.find(x => x[0] === S.sel), p = e[2] * N;
+  if (S.sel === 'llarg') s += cota(x0, y0 + A + 26, x0 + L, y0 + A + 26, mmTxt(p), false);
+  else if (S.sel === 'ample') s += cota(x0 + L + 18, y0, x0 + L + 18, y0 + A, mmTxt(p), true);
+  else if (S.sel === 'teto') s += cota(x0 + 1.5 * k, y0 - 12, x0 + 6.5 * k, y0 - 12, mmTxt(p), false);
+  else s += cota(x0 + 4 * k, y0 + A + 26, x0 + 12 * k, y0 + A + 26, mmTxt(p), false) + `<line x1="${x0 + 4 * k}" y1="${y0 + 4 * k}" x2="${x0 + 4 * k}" y2="${y0 + A + 30}" stroke="#cc0000" stroke-dasharray="3 3"/><line x1="${x0 + 12 * k}" y1="${y0 + 4 * k}" x2="${x0 + 12 * k}" y2="${y0 + A + 30}" stroke="#cc0000" stroke-dasharray="3 3"/>`;
+  // mida real de referència
+  s += `<text x="620" y="34" font-size="12">Mida real (1:1):</text><rect x="620" y="44" width="${32 * U}" height="${16 * U}" rx="2" fill="#c9daf8" stroke="#0b5394"/>`;
+  s += `<text x="740" y="420" font-size="14" font-weight="700" text-anchor="end">Escala ${N}:1</text>`;
+  svg.innerHTML = s;
+}
+function infoMode() {
+  const pla = S.m === 'pla', N = S.N[S.m], L = pla ? SALO : PECA;
+  const real = e => pla ? (e[6] === 'h' ? e[4] : e[5]) : e[2];
+  $('badge').textContent = pla ? `Escala 1:${N} - reducció` : N === 1 ? 'Escala 1:1 - mida real' : `Escala ${N}:1 - ampliació`;
+  const e = L.find(x => x[0] === S.sel), r = real(e), p = pla ? r / N : r * N;
+  const form = pla ? `${e[1]}: al plànol fa <b>${mmTxt(p)}</b>.<br>Real = ${f(p, 1)} · ${N} = ${f(r, 0)} mm = <b>${f(r / 1000, 2)} m</b>` : `${e[1]}: al dibuix fa <b>${mmTxt(p)}</b>.<br>Real = ${f(p, 1)} / ${N} = <b>${f(r, 1)} mm</b>`;
+  $('info').innerHTML = `<p class="formula">${form}</p><p class="nota" style="margin:8px 0">Clica un element de la taula o del dibuix.</p><table class="dades"><tr><th>Element</th><th>${pla ? 'Plànol' : 'Dibuix'}</th><th>Real</th></tr>` +
+    L.map(x => { const rr = real(x), pp = pla ? rr / N : rr * N; return `<tr data-s="${x[0]}" class="${x[0] === S.sel ? 'ara' : ''}" tabindex="0"><td>${x[1]}</td><td class="v">${mmTxt(pp)}</td><td class="v">${pla ? f(rr / 1000, 2) + ' m' : f(rr, 1) + ' mm'}</td></tr>`; }).join('') + '</table>';
+}
+// exercicis
+const tria = a => a[Math.floor(Math.random() * a.length)];
+function nouEx() {
+  const t = tria(['real', 'paper', 'escala', 'ampl']); let e;
+  if (t === 'real') { const N = tria([20, 50, 100, 200]), p = tria([12, 18, 24, 35, 42, 56, 64, 75, 88, 96, 110, 125]); e = { t, N, p, sol: p * N / 1000, u: 'm', txt: `Un plànol està a escala <b>1:${N}</b>. Una paret hi mesura <b>${p} mm</b>. Quant mesura la paret real?`, ex: `Real = ${p} · ${N} = ${p * N} mm = ${f(p * N / 1000)} m` }; }
+  else if (t === 'paper') { const N = tria([20, 50, 100]), r = tria([1.2, 1.5, 2, 2.4, 3, 3.6, 4, 4.5, 5, 6]); e = { t, N, r, sol: r * 1000 / N, u: 'mm', txt: `Has de dibuixar un moble de <b>${f(r)} m</b> a escala <b>1:${N}</b>. Quant ha de mesurar al paper?`, ex: `${f(r)} m = ${r * 1000} mm. Dibuix = ${r * 1000} / ${N} = ${f(r * 1000 / N, 1)} mm` }; }
+  else if (t === 'escala') { const N = tria([10, 20, 25, 50, 100, 200]), p = tria([20, 30, 40, 50, 60, 80]); e = { t, N, p, sol: N, u: '(només N de 1:N)', txt: `Una paret de <b>${f(p * N / 1000)} m</b> mesura <b>${p} mm</b> al plànol. A quina escala està? Escriu N (escala 1:N).`, ex: `${f(p * N / 1000)} m = ${p * N} mm. N = ${p * N} / ${p} = ${N}. Escala 1:${N}` }; }
+  else { const N = tria([2, 4, 5, 10]), r = tria([3, 4, 5, 6, 8, 12, 15]); e = { t, N, r, sol: r, u: 'mm', txt: `Un component electrònic està dibuixat a escala <b>${N}:1</b>. Al dibuix fa <b>${r * N} mm</b>. Quant mesura de debò?`, ex: `Real = ${r * N} / ${N} = ${r} mm` }; }
+  S.ex = e; S.intents = 0; infoEx(); pintaEx();
+}
+function pintaEx() {
+  const e = S.ex; let s = defs + `<text x="380" y="60" font-size="18" font-weight="700" text-anchor="middle">${e.t === 'ampl' ? 'Escala ' + e.N + ':1' : e.t === 'escala' ? 'Escala 1:?' : 'Escala 1:' + e.N}</text>`;
+  s += `<rect x="90" y="110" width="250" height="200" fill="#fffbe6" stroke="#000"/><text x="215" y="100" font-size="14" font-weight="700" text-anchor="middle">${e.t === 'ampl' ? 'Dibuix' : 'Plànol'}</text>`;
+  s += `<rect x="420" y="110" width="250" height="200" fill="#fff" stroke="#000"/><text x="545" y="100" font-size="14" font-weight="700" text-anchor="middle">Realitat</text>`;
+  const pa = e.t === 'paper' ? '?' : e.t === 'ampl' ? e.r * e.N + ' mm' : e.p + ' mm', re = e.t === 'real' || e.t === 'ampl' ? '?' : f(e.t === 'paper' ? e.r : e.p * e.N / 1000) + ' m';
+  const wp = e.t === 'ampl' ? 200 : 110, wr = e.t === 'ampl' ? 60 : 210;
+  s += cota(215 - wp / 2, 210, 215 + wp / 2, 210, pa, false) + `<rect x="${215 - wp / 2}" y="214" width="${wp}" height="14" fill="#c9daf8" stroke="#0b5394"/>`;
+  s += cota(545 - wr / 2, 210, 545 + wr / 2, 210, re, false) + `<rect x="${545 - wr / 2}" y="214" width="${wr}" height="14" fill="#c9daf8" stroke="#0b5394"/>`;
+  s += `<text x="380" y="370" font-size="15" text-anchor="middle">Escala = dibuix : realitat (en les mateixes unitats)</text>`;
+  svg.innerHTML = s;
+}
+function infoEx() {
+  const e = S.ex; $('badge').textContent = 'Exercici';
+  $('info').innerHTML = `<p class="enunciat">${e.txt}</p><div class="entrada" style="margin-top:10px"><input type="text" inputmode="decimal" id="resp" placeholder="${e.u}" aria-label="Resposta en ${e.u}"><button type="button" class="boto" id="comp">Comprova</button><button type="button" class="boto" id="sol">Solució</button></div><p class="nota" id="msg" aria-live="polite"></p>`;
+  $('comp').addEventListener('click', comprova); $('resp').addEventListener('keydown', ev => { if (ev.key === 'Enter') comprova(); });
+  $('sol').addEventListener('click', () => { $('msg').innerHTML = e.ex + '.'; $('msg').className = 'nota'; });
+}
+function comprova() {
+  const e = S.ex, x = parseFloat($('resp').value.replace(',', '.').replace(/[^0-9.]/g, '')), m = $('msg');
+  if (isNaN(x)) { m.textContent = 'Escriu un nombre.'; m.className = 'nota'; return; }
+  if (Math.abs(x - e.sol) <= Math.abs(e.sol) * 0.01 + 1e-9) { m.innerHTML = `Correcte! ${e.ex}. Prem «Exercici nou» per fer-ne un altre.`; m.className = 'nota ok'; }
+  else { S.intents++; const pista = e.t === 'real' && Math.abs(x - e.p * e.N) < 1e-6 ? 'Has calculat bé els mil·límetres, però et demanen metres.' : e.t === 'paper' && Math.abs(x - e.r / e.N) < 1e-6 ? 'Passa primer els metres a mil·límetres.' : S.intents > 1 ? (e.t === 'ampl' ? 'A una escala d\'ampliació, real = dibuix / N.' : e.t === 'escala' ? 'Passa la mesura real a mm i divideix-la per la del plànol.' : 'Recorda: real = dibuix · N, i dibuix = real / N.') : 'Revisa les unitats i l\'operació.';
+    m.textContent = 'No és correcte. ' + pista; m.className = 'nota mal'; }
+}
+function tot() {
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.m)));
+  $('g-esc').hidden = S.m === 'ex'; $('g-nou').hidden = S.m !== 'ex';
+  if (S.m === 'ex') { if (!S.ex) nouEx(); else { infoEx(); pintaEx(); } return; }
+  $('esc-b').innerHTML = ESC[S.m].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === S.N[S.m]}">${S.m === 'pla' ? '1:' + n : n + ':1'}</button>`).join('');
+  if (S.m === 'pla') pintaPla(); else pintaPeca(); infoMode();
+}
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.m = b.dataset.m; S.sel = 'llarg'; tot(); } });
+$('esc-b').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.N[S.m] = +b.dataset.n; tot(); } });
+$('nou').addEventListener('click', nouEx);
+svg.addEventListener('click', e => { const g = e.target.closest('.clic'); if (g) { S.sel = g.dataset.s; tot(); } });
+$('info').addEventListener('click', e => { const r = e.target.closest('tr[data-s]'); if (r) { S.sel = r.dataset.s; tot(); } });
+$('info').addEventListener('keydown', e => { const r = e.target.closest('tr[data-s]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.sel = r.dataset.s; tot(); } });
+document.querySelectorAll('.repte').forEach(rp => {
+  const q = rp.querySelector('.sol'), res = rp.querySelector('.resp'), p = rp.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [m, n] = p.dataset.p.split(','); S.m = m; S.N[m] = +n; S.sel = m === 'pla' && n === '40' ? 'sofa' : 'llarg'; tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot();
+
+}
+</script>
+</body>
+</html>
