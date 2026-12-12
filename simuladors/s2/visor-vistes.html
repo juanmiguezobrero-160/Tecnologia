@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visor de vistes (S2)</title>
+<meta name="claude:search" content="Visor interactiu de vistes ortogonals per a Tecnologia i digitalització I de 2n d'ESO, amb el disseny de les fitxes del curs. L'alumne gira una peça feta de cubs en 3D i veu al costat l'alçat, la planta i el perfil esquerre en el sistema europeu, amb les cares pintades del mateix color a la peça i a les vistes. Inclou peces de mostra, peces aleatòries i un joc per triar la vista correcta entre quatre opcions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{cursor:grab;touch-action:none}
+.esc>svg.agafat{cursor:grabbing}
+.pista{position:absolute;top:14px;right:14px;margin:0;padding:7px 10px;background:var(--orange-500);border:var(--bt) solid var(--ink);font-weight:700;font-size:14px;pointer-events:none;transition:opacity .3s}
+.esc.tocat .pista{opacity:0}
+#vistes{width:100%;height:auto;display:block;border:var(--bt) solid var(--ink)}
+.llegenda{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.llegenda i{display:inline-block;width:14px;height:14px;border:1.5px solid #000;vertical-align:-2px;margin-right:6px}
+.cams{display:flex;flex-wrap:wrap;gap:6px}
+.quiz{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:300px minmax(0,1fr)}
+.quiz .peca3d{border-right:var(--bt) solid var(--ink);background:#fff;aspect-ratio:1}
+.quiz .peca3d svg{width:100%;height:100%;display:block}
+.quiz .q{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.quiz .sit{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:0;line-height:1.2}
+.opcions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opcions button{background:#fff;border:var(--bt) solid var(--ink);border-radius:0;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 15px var(--font-sans)}
+.opcions button:hover{background:var(--orange-100)}
+.opcions button.be{background:var(--green-tint)}.opcions button.mal{background:var(--red-tint)}
+.opcions svg{width:100%;height:auto;aspect-ratio:1}
+.fb{margin:0;min-height:1.4em}
+.marcador{font-weight:700}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}.quiz .peca3d{border-right:0;border-bottom:var(--bt) solid var(--ink);max-height:320px;aspect-ratio:auto;height:300px}.opcions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Visor de vistes</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li><b>Agafa la peça</b> amb el ratolí o el dit i gira-la. També pots fer servir les fletxes del teclat o els botons de càmera.</li>
+    <li>La <b>fletxa A</b> indica la direcció i el sentit de l'<b>alçat</b>. Les vistes es dibuixen en el <b>sistema europeu</b>: la planta a sota de l'alçat i el perfil esquerre a la dreta.</li>
+    <li>Cada cara té el <b>mateix color</b> a la peça i a la seva vista: blau per a l'alçat, verd per a la planta i groc per al perfil.</li>
+    <li>Tria altres peces o genera'n una d'aleatòria, i després resol el joc de l'apartat 3.</li>
+  </ol>
+
+  <h2 class="s2-section" id="visor"><span class="num">2.</span> <b>Visor</b></h2>
+  <section class="maq" aria-label="Visor de vistes">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 800 420" role="application" tabindex="0" aria-label="Peça en 3D. Amb les fletxes del teclat la gires."></svg><p class="pista" aria-hidden="true">Agafa la peça i gira-la</p></div>
+    <div class="pan">
+      <p class="s2-sub">Vistes (sistema europeu)</p>
+      <svg id="vistes" viewBox="0 0 300 300" role="img" aria-label="Alçat, planta i perfil esquerre de la peça"></svg>
+      <ul class="llegenda">
+        <li><i style="background:#c9daf8"></i><b>Alçat</b>: la peça vista des de la fletxa A</li>
+        <li><i style="background:#d9ead3"></i><b>Planta</b>: vista des de dalt</li>
+        <li><i style="background:#fff2cc"></i><b>Perfil esquerre</b>: vista des de l'esquerra</li>
+      </ul>
+      <p class="nota">Cada línia de les vistes marca una <b>aresta</b>: un canvi d'altura o de profunditat de la peça.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Peça</p><div class="seg" id="peces" role="group" aria-label="Peça"></div></div>
+      <button type="button" class="boto" id="aleat">Peça aleatòria</button>
+      <div><p class="s2-sub">Càmera</p><div class="cams" id="cams">
+        <button type="button" class="boto" data-c="iso">Isomètrica</button><button type="button" class="boto" data-c="alc">Des de A</button><button type="button" class="boto" data-c="pla">Des de dalt</button><button type="button" class="boto" data-c="per">Des de l'esquerra</button></div></div>
+      <button type="button" class="boto" id="amaga" aria-pressed="false">Amaga les vistes</button>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Quina</b> és la vista correcta?</h2>
+  <p class="intro">Mira la peça i tria, entre les quatre opcions, la vista que et demanen. La fletxa A marca l'alçat.</p>
+  <div class="quiz">
+    <div class="peca3d"><svg id="q3d" viewBox="0 0 300 300" role="img" aria-label="Peça del repte"></svg></div>
+    <div class="q">
+      <p class="sit" id="qtxt"></p>
+      <div class="opcions" id="opc"></div>
+      <p class="fb" id="fb" aria-live="polite"></p>
+      <div class="accions"><button type="button" class="boto" id="seg">Una altra</button><span class="marcador" id="punts">0 / 0</span></div>
+    </div>
+  </div>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Les tres vistes</p><p>L'<b>alçat</b> mostra l'amplada i l'altura; la <b>planta</b>, l'amplada i la profunditat; el <b>perfil</b>, la profunditat i l'altura.</p></div>
+    <div><p class="s2-sub">Es corresponen</p><p>L'alçat i la planta tenen la <b>mateixa amplada</b>; l'alçat i el perfil tenen la <b>mateixa altura</b>. Per això es dibuixen alineats.</p></div>
+    <div><p class="s2-sub">Sistema europeu</p><p>La <b>planta</b> va a sota de l'alçat i el <b>perfil esquerre</b>, a la seva dreta. Al perfil, la cara de davant de la peça queda a la dreta.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = n => n.toFixed(1);
+// peces com a mapes d'altures: h[y][x], y = 0 és la fila de davant (la que veu l'alçat)
+const PECES = [
+  { nom: 'L', h: [[2, 1, 1], [2, 0, 0]] },
+  { nom: 'Escala', h: [[1, 1, 1], [2, 2, 2], [3, 3, 3]] },
+  { nom: 'Torre', h: [[1, 1, 1], [1, 3, 1], [1, 1, 1]] },
+  { nom: 'Pont', h: [[2, 0, 2], [2, 1, 2]] },
+  { nom: 'Cantonada', h: [[3, 2, 1], [2, 1, 0], [1, 0, 0]] },
+  { nom: 'T', h: [[0, 3, 0], [1, 3, 1]] },
+  { nom: 'Graó', h: [[1, 1, 2, 2], [1, 3, 3, 2], [0, 1, 1, 0]] },
+  { nom: 'Muralla', h: [[2, 1, 2, 1], [2, 2, 2, 2]] }];
+const COL = { alc: '#c9daf8', pla: '#d9ead3', per: '#fff2cc', alt: '#efefef' };
+const VORA = { alc: '#1155cc', pla: '#38761d', per: '#7f6000' };
+function voxels(h) {
+  const Y = h.length, X = h[0].length, Z = Math.max(...h.flat()), s = new Set();
+  for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++) for (let z = 0; z < h[y][x]; z++) s.add(x + ',' + y + ',' + z);
+  return { X, Y, Z, s, has: (x, y, z) => s.has(x + ',' + y + ',' + z), h };
+}
+// ── les tres vistes: cada cel·la té una «profunditat»; es dibuixa una aresta on canvia ──
+function vista(P, tipus) {
+  const { X, Y, Z, h } = P; let W, H, d;
+  if (tipus === 'alc') { W = X; H = Z; d = (u, v) => { for (let y = 0; y < Y; y++) if (h[y][u] > v) return y; return null; }; }
+  else if (tipus === 'pla') { W = X; H = Y; d = (u, v) => { const y = v, z = h[y][u]; return z > 0 ? -z : null; }; }
+  else { W = Y; H = Z; d = (u, v) => { const y = Y - 1 - u; for (let x = 0; x < X; x++) if (h[y][x] > v) return x; return null; }; }
+  const g = []; for (let u = 0; u < W; u++) { g.push([]); for (let v = 0; v < H; v++) g[u].push(d(u, v)); }
+  return { W, H, g };
+}
+const firma = V => V.W + 'x' + V.H + ':' + V.g.map(c => c.map(v => v === null ? '.' : 'o').join('')).join('|') + '#' + arestes(V, 1, 0, 0).join('');
+function arestes(V, c, ox, oy) {        // segments en coordenades de pantalla (v cap amunt)
+  const { W, H, g } = V, at = (u, v) => (u < 0 || v < 0 || u >= W || v >= H) ? null : g[u][v], seg = [];
+  const P = (u, v) => [ox + u * c, oy + (H - v) * c];
+  for (let u = 0; u <= W; u++) for (let v = 0; v < H; v++) { const a = at(u - 1, v), b = at(u, v); if (a !== b) seg.push([P(u, v), P(u, v + 1)]); }
+  for (let v = 0; v <= H; v++) for (let u = 0; u < W; u++) { const a = at(u, v - 1), b = at(u, v); if (a !== b) seg.push([P(u, v), P(u + 1, v)]); }
+  return seg.map(([p, q]) => `M${fx(p[0])} ${fx(p[1])}L${fx(q[0])} ${fx(q[1])}`);
+}
+function dibuixVista(V, tipus, c, ox, oy, sw = 2.5) {
+  let s = '';
+  for (let u = 0; u < V.W; u++) for (let v = 0; v < V.H; v++) if (V.g[u][v] !== null) s += `<rect x="${fx(ox + u * c)}" y="${fx(oy + (V.H - 1 - v) * c)}" width="${fx(c + .4)}" height="${fx(c + .4)}" fill="${COL[tipus]}"/>`;
+  return s + `<path d="${arestes(V, c, ox, oy).join('')}" stroke="#000" stroke-width="${sw}" stroke-linecap="square" fill="none"/>`;
+}
+function dibuixaVistes(P) {
+  const A = vista(P, 'alc'), B = vista(P, 'pla'), C = vista(P, 'per'), gap = 1.3, Wt = A.W + gap + C.W, Ht = A.H + gap + B.H;
+  const c = Math.min(250 / Wt, 230 / Ht), ox = (300 - Wt * c) / 2, oy = 34;
+  let s = '';
+  const lab = (x, y, t) => `<text x="${fx(x)}" y="${fx(y)}" font-size="14" font-weight="700" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" text-anchor="middle">${t}</text>`;
+  s += `<line x1="10" y1="${fx(oy + A.H * c + gap * c / 2)}" x2="290" y2="${fx(oy + A.H * c + gap * c / 2)}" stroke="#d9d9d9" stroke-dasharray="4 4"/><line x1="${fx(ox + A.W * c + gap * c / 2)}" y1="10" x2="${fx(ox + A.W * c + gap * c / 2)}" y2="290" stroke="#d9d9d9" stroke-dasharray="4 4"/>`;
+  s += dibuixVista(A, 'alc', c, ox, oy) + lab(ox + A.W * c / 2, oy - 10, 'Alçat');
+  s += dibuixVista(C, 'per', c, ox + (A.W + gap) * c, oy) + lab(ox + (A.W + gap + C.W / 2) * c, oy - 10, 'Perfil esquerre');
+  s += dibuixVista(B, 'pla', c, ox, oy + (A.H + gap) * c) + lab(ox + A.W * c / 2, oy + (A.H + gap + B.H) * c + 20, 'Planta');
+  $('vistes').innerHTML = s;
+}
+// ── la peça en 3D, projecció ortogonal amb càmera (gir θ, inclinació φ) ──
+function render3D(P, cam, W, H, fletxes) {
+  const { X, Y, Z } = P, ct = Math.cos(cam.t), st = Math.sin(cam.t), cp = Math.cos(cam.p), sp = Math.sin(cam.p);
+  const cx = X / 2, cy = Y / 2, cz = Z / 2, R = Math.hypot(X + 2.4, Y + 2.4, Z + 1.6) / 2, k = Math.min(W, H) / (2 * R) * 0.95;
+  const pr = (x, y, z) => { x -= cx; y -= cy; z -= cz; const xr = x * ct + y * st, yr = -x * st + y * ct;
+    return [W / 2 + k * xr, H / 2 - k * (z * cp + yr * sp), yr * cp - z * sp]; };
+  const nd = (nx, ny, nz) => (-nx * st + ny * ct) * cp - nz * sp;
+  const F = [
+    { n: [0, -1, 0], t: 'alc', q: (x, y, z) => [[x, y, z], [x + 1, y, z], [x + 1, y, z + 1], [x, y, z + 1]] },
+    { n: [0, 1, 0], t: 'alt', q: (x, y, z) => [[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]] },
+    { n: [-1, 0, 0], t: 'per', q: (x, y, z) => [[x, y, z], [x, y + 1, z], [x, y + 1, z + 1], [x, y, z + 1]] },
+    { n: [1, 0, 0], t: 'alt', q: (x, y, z) => [[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]] },
+    { n: [0, 0, 1], t: 'pla', q: (x, y, z) => [[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]] },
+    { n: [0, 0, -1], t: 'alt', q: (x, y, z) => [[x, y, z], [x + 1, y, z], [x + 1, y + 1, z], [x, y + 1, z]] }];
+  const cares = [];
+  P.s.forEach(key => { const [x, y, z] = key.split(',').map(Number);
+    F.forEach(f => { if (nd(...f.n) >= -1e-6) return; if (P.has(x + f.n[0], y + f.n[1], z + f.n[2])) return;
+      const raw = f.q(x, y, z), pts = raw.map(p => pr(...p)), c3 = [0, 1, 2].map(i => raw.reduce((a, p) => a + p[i], 0) / 4);
+      const vores = raw.map((p, i) => { const q = raw[(i + 1) % 4], e = [0, 1, 2].map(j => Math.round((p[j] + q[j] - 2 * c3[j]))), w = [x + e[0], y + e[1], z + e[2]];
+        const real = !(P.has(...w) && !P.has(w[0] + f.n[0], w[1] + f.n[1], w[2] + f.n[2])); return { a: pts[i], b: pts[(i + 1) % 4], real }; });
+      cares.push({ pts, vores, d: pts.reduce((a, p) => a + p[2], 0) / 4, t: f.t }); }); });
+  cares.sort((a, b) => b.d - a.d);
+  let s = `<ellipse cx="${fx(pr(cx, cy, 0)[0])}" cy="${fx(pr(cx, cy, 0)[1])}" rx="0" ry="0"/>`;
+  // terra
+  const terra = [[-.6, -.6, 0], [X + .6, -.6, 0], [X + .6, Y + .6, 0], [-.6, Y + .6, 0]].map(p => pr(...p));
+  if (cam.p > 0.05) s += `<path d="M${terra.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="#000" fill-opacity=".06"/>`;
+  const L = v => `M${fx(v.a[0])} ${fx(v.a[1])}L${fx(v.b[0])} ${fx(v.b[1])}`;
+  s += cares.map(c => `<path d="M${c.pts.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="${COL[c.t]}" stroke="${COL[c.t]}" stroke-width="1"/>` +
+    `<path d="${c.vores.filter(v => !v.real).map(L).join('')}" stroke="#000" stroke-opacity=".2" stroke-width="1"/><path d="${c.vores.filter(v => v.real).map(L).join('')}" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  if (fletxes) {
+    const ar = (a, b, col, txt) => { const A = pr(...a), B = pr(...b), ang = Math.atan2(B[1] - A[1], B[0] - A[0]), c = Math.cos(ang), sn = Math.sin(ang), L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      if (L < 8) return `<circle cx="${fx(B[0])}" cy="${fx(B[1])}" r="9" fill="${col}"/><circle cx="${fx(B[0])}" cy="${fx(B[1])}" r="3" fill="#fff"/>` + `<text class="rot" x="${fx(B[0] + 14)}" y="${fx(B[1] - 10)}" font-size="16" fill="${col}">${txt}</text>`;
+      const bx = B[0] - c * 14, by = B[1] - sn * 14;
+      return `<path d="M${fx(A[0])} ${fx(A[1])}L${fx(bx)} ${fx(by)}" stroke="${col}" stroke-width="4"/><polygon points="${fx(B[0])},${fx(B[1])} ${fx(bx - sn * 8)},${fx(by + c * 8)} ${fx(bx + sn * 8)},${fx(by - c * 8)}" fill="${col}"/>` +
+        `<text class="rot" x="${fx(A[0])}" y="${fx(A[1] - 8)}" font-size="16" text-anchor="middle" fill="${col}">${txt}</text>`; };
+    [[[X / 2, -2.4, Z / 2], [X / 2, -0.4, Z / 2], VORA.alc, 'A'], [[-2.4, Y / 2, Z / 2], [-0.4, Y / 2, Z / 2], VORA.per, 'P'], [[X / 2, Y / 2, Z + 2], [X / 2, Y / 2, Z + 0.3], VORA.pla, 'Pl']]
+      .forEach(([a, b, c, t]) => { const g = ar(a, b, c, t); if (pr(...a)[2] > 0.5) s = g + s; else s += g; });
+    // la fletxa A va davant o darrere segons la càmera
+  }
+  return s;
+}
+// ── el visor ──
+const svg = $('svg'), esc = $('esc');
+let P = voxels(PECES[0].h), act = 0;
+const CAMS = { iso: { t: -0.6, p: 0.55 }, alc: { t: 0, p: 0 }, pla: { t: 0, p: Math.PI / 2 - 0.001 }, per: { t: -Math.PI / 2, p: 0 } };
+const cam = { t: -0.6, p: 0.55 }, obj = { ...cam };
+let vw = 800, vh = 420;
+function pinta() { svg.innerHTML = render3D(P, cam, vw, vh, true); }
+function triaPeca(i, h) {
+  act = i; P = voxels(h || PECES[i].h);
+  $('peces').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  dibuixaVistes(P); pinta();
+}
+$('peces').innerHTML = PECES.map((p, i) => `<button type="button" data-i="${i}">${p.nom}</button>`).join('');
+$('peces').addEventListener('click', e => { const b = e.target.closest('button'); if (b) triaPeca(+b.dataset.i); });
+function aleatoria(X = 3 + Math.round(Math.random()), Y = 2 + Math.round(Math.random())) {
+  for (;;) { const h = Array.from({ length: Y }, () => Array.from({ length: X }, () => Math.floor(Math.random() * 4)));
+    const n = h.flat().filter(v => v > 0).length; if (n >= Math.ceil(X * Y * 0.6) && h.flat().some(v => v > 1) && h[0].some(v => v > 0) && h.some(r => r[0] > 0) && h.some(r => r[X - 1] > 0) && h[Y - 1].some(v => v > 0)) return h; }
+}
+$('aleat').addEventListener('click', () => triaPeca(-1, aleatoria()));
+$('cams').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Object.assign(obj, CAMS[b.dataset.c]); esc.classList.add('tocat'); if (QUIET) { Object.assign(cam, obj); pinta(); } });
+$('amaga').addEventListener('click', () => { const a = $('amaga').getAttribute('aria-pressed') !== 'true'; $('amaga').setAttribute('aria-pressed', String(a)); $('amaga').textContent = a ? 'Mostra les vistes' : 'Amaga les vistes'; $('vistes').style.visibility = a ? 'hidden' : 'visible'; });
+let drag = null;
+svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; try { svg.setPointerCapture(e.pointerId); } catch (x) {} svg.classList.add('agafat'); esc.classList.add('tocat'); });
+svg.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+  cam.t -= dx * 0.01; cam.p = Math.max(-0.2, Math.min(Math.PI / 2 - 0.001, cam.p + dy * 0.01)); Object.assign(obj, cam); pinta(); });
+const deixa = () => { drag = null; svg.classList.remove('agafat'); };
+svg.addEventListener('pointerup', deixa); svg.addEventListener('pointercancel', deixa);
+svg.addEventListener('keydown', e => { const m = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key]; if (!m) return; e.preventDefault();
+  obj.t = cam.t + m[0]; obj.p = Math.max(-0.2, Math.min(Math.PI / 2 - 0.001, cam.p + m[1])); esc.classList.add('tocat'); });
+function mesura() { const w = esc.clientWidth, h = esc.clientHeight; if (!w || !h) return; vh = 420; vw = Math.round(420 * w / h); svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); pinta(); }
+new ResizeObserver(mesura).observe(esc);
+function tic() {
+  let dt = obj.t - cam.t; dt = Math.atan2(Math.sin(dt), Math.cos(dt));
+  if (Math.abs(dt) + Math.abs(obj.p - cam.p) > 0.002) { const k = QUIET ? 1 : 0.15; cam.t += dt * k; cam.p += (obj.p - cam.p) * k; pinta(); }
+  requestAnimationFrame(tic);
+}
+triaPeca(0); mesura(); requestAnimationFrame(tic);
+
+// ── el joc ──
+const NOMV = { alc: "Quin és <b>l'alçat</b>", pla: 'Quina és <b>la planta</b>', per: 'Quin és <b>el perfil esquerre</b>' };
+let encerts = 0, fetes = 0, respost = false;
+const variants = h => [h, h.map(r => r.slice().reverse()), h.slice().reverse(), h.slice().reverse().map(r => r.slice().reverse())];
+function repte() {
+  respost = false; $('fb').textContent = '';
+  const h = Math.random() < 0.5 ? PECES[Math.floor(Math.random() * PECES.length)].h : aleatoria();
+  const Q = voxels(h), tipus = ['alc', 'pla', 'per'][Math.floor(Math.random() * 3)], bona = vista(Q, tipus);
+  const ops = [bona], fir = new Set([firma(bona)]);
+  const prova = V => { const f = firma(V); if (!fir.has(f) && ops.length < 4) { fir.add(f); ops.push(V); } };
+  // distractors: la mateixa vista de la peça girada o capgirada, les altres vistes i peces semblants
+  variants(h).forEach(v => prova(vista(voxels(v), tipus)));
+  ['alc', 'pla', 'per'].forEach(t => { const V = vista(Q, t); if (V.W === bona.W && V.H === bona.H) prova(V); });
+  let n = 0; while (ops.length < 4 && n++ < 200) { const h2 = h.map(r => r.map(v => Math.max(0, Math.min(3, v + (Math.random() < .3 ? (Math.random() < .5 ? -1 : 1) : 0))))); if (h2.flat().some(v => v > 0) && h2.flat().some(v => v > 0)) prova(vista(voxels(h2), tipus)); }
+  const ord = ops.map((v, i) => i).sort(() => Math.random() - .5);
+  $('q3d').innerHTML = render3D(Q, { t: -0.6, p: 0.55 }, 300, 300, true);
+  $('qtxt').innerHTML = `${NOMV[tipus]} d'aquesta peça?`;
+  $('opc').innerHTML = ord.map((i, k) => { const V = ops[i], c = Math.min(80 / V.W, 80 / V.H), ox = (100 - V.W * c) / 2, oy = (100 - V.H * c) / 2;
+    return `<button type="button" data-ok="${i === 0}"><svg viewBox="0 0 100 100" aria-hidden="true">${dibuixVista(V, tipus, c, ox, oy, 2)}</svg>Opció ${'ABCD'[k]}</button>`; }).join('');
+}
+$('opc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || respost) return; respost = true; fetes++;
+  const ok = b.dataset.ok === 'true'; if (ok) encerts++;
+  $('opc').querySelectorAll('button').forEach(x => { if (x.dataset.ok === 'true') x.classList.add('be'); else if (x === b) x.classList.add('mal'); });
+  $('fb').innerHTML = ok ? '<b>Correcte!</b>' : '<b>No és aquesta.</b> La correcta és la marcada en verd. Gira la peça al visor per comprovar-ho.';
+  $('punts').textContent = `${encerts} / ${fetes}`; });
+$('seg').addEventListener('click', repte);
+repte();
+
+}
+</script>
+</body>
+</html>

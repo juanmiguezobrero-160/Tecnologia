@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnologia i docència - Simuladors i recursos de classe</title>
+<meta name="description" content="Simuladors i activitats interactives per a les classes de Tecnologia i Digitalització d'ESO i Batxillerat.">
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--txt:#1f2328;--muted:#5d6670;--line:#e2ded5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--txt);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;
+    background:linear-gradient(90deg,#a85a14 0 25%,#1f5fbf 25% 50%,#b02a1f 50% 75%,#7d3cb5 75%)}
+  .eyebrow{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#aeb7c2}
+  header h1{margin:0 0 10px;font-size:clamp(1.9rem,4.8vw,2.9rem);letter-spacing:-.015em;line-height:1.1}
+  header p.lema{margin:0;color:#d4dae2;font-size:1.06rem;max-width:640px}
+  .xifres{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:#d4dae2;font-size:.92rem}
+  .xifres b{display:block;font-size:1.6rem;color:#fff;line-height:1.1}
+
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 6px}
+  .filtres{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+  .filtres button{border:1px solid var(--line);background:#fff;color:var(--txt);padding:7px 15px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+  .filtres button.actiu{background:var(--txt);color:#fff;border-color:var(--txt)}
+  .cerca{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:.95rem;min-width:230px}
+  .cerca:focus,.filtres button:focus-visible,a:focus-visible,.copia:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+
+  section.curs{margin-top:34px}
+  .curs-cap{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--c);padding-bottom:8px;margin-bottom:6px}
+  .curs-cap h2{margin:0;font-size:1.35rem;color:var(--c)}
+  .curs-cap span{color:var(--muted);font-size:.92rem}
+  h3.tipus{margin:18px 0 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px 18px 14px;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+  .card .tema{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .card h4{margin:4px 0 6px;font-size:1.06rem;line-height:1.3}
+  .card h4 a{color:inherit;text-decoration:none}
+  .card h4 a::after{content:"";position:absolute;inset:0}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem;flex:1}
+  .accions{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+  .obre{font-weight:600;font-size:.9rem;color:var(--c);text-decoration:none}
+  .copia{border:1px solid var(--line);background:#faf9f6;color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+  .copia:hover{color:var(--txt);border-color:#c9c3b6}
+  .buit{color:var(--muted);font-style:italic;margin:30px 0}
+
+  .info{margin:48px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  .info h2{margin:0 0 6px;font-size:1.05rem}
+  .info ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:.93rem}
+  footer{color:var(--muted);font-size:.85rem;padding:30px 0 36px}
+  #avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--txt);color:#fff;padding:9px 18px;border-radius:999px;font-size:.9rem;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none}
+  #avis.mostra{transform:translateX(-50%) translateY(0);opacity:1}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Tecnologia i docència</p>
+    <h1>Tecnologia i Digitalització</h1>
+    <p class="lema">Simuladors, animacions i activitats interactives per aprendre tecnologia provant, observant i equivocant-se.</p>
+    <div class="xifres" id="xifres"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="barra">
+    <div class="filtres" id="filtres" role="group" aria-label="Filtra per curs"></div>
+    <input class="cerca" id="cerca" type="search" placeholder="Cerca (engranatges, resistència…)" aria-label="Cerca un recurs">
+  </div>
+
+  <div id="llista"></div>
+
+  <div class="info">
+    <h2>Com incrustar un simulador a Google Sites</h2>
+    <ol>
+      <li>Prem <b>Copia l'enllaç</b> al simulador que vulguis.</li>
+      <li>A Google Sites: <b>Insereix → Insereix (incrusta) → Per URL</b> i enganxa l'enllaç.</li>
+      <li>Fes el quadre gran (amplada completa i força alçada) perquè el simulador es vegi bé.</li>
+    </ol>
+  </div>
+
+  <footer>Recursos creats per a les classes de Tecnologia i Digitalització · Illes Balears.</footer>
+</main>
+<div id="avis" role="status" aria-live="polite"></div>
+
+<script>
+/* =================================================================
+   AFEGEIX AQUÍ EL TEU CONTINGUT — una línia per recurs
+   -----------------------------------------------------------------
+   tipus:  "simuladors" | "activitats" | "apunts" | "altres"
+   curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx" | "General"
+   tema:   paraula curta (Mecanismes, Estructures, Electricitat…)
+   enllac: ruta del fitxer dins la web (p. ex. "simuladors/s2/arc.html")
+           o una adreça completa (https://...)
+   Recorda posar una coma al final de cada línia.
+   ================================================================= */
+const recursos = [
+  // ---------- 2n ESO ----------
+  { tipus: "simuladors", curs: "2n ESO", tema: "Mecanismes",  titol: "Banc d'engranatges", descripcio: "Combina rodes dentades, canvia el nombre de dents i observa la relació de transmissió i el sentit de gir.", enllac: "simuladors/s2/banc-engranatges.html" },
+  { tipus: "simuladors", curs: "2n ESO", tema: "Estructures", titol: "L'arc: construcció i tipus", descripcio: "Com es construeix un arc amb la cintra i la clau, i com es tracen sis tipus d'arc.", enllac: "simuladors/s2/arc.html" },
+  { tipus: "simuladors", curs: "2n ESO", tema: "Estructures", titol: "Laboratori d'esforços", descripcio: "Tracció, compressió, flexió, torsió i cisallament: aplica forces i mira com es deformen les peces.", enllac: "simuladors/s2/laboratori-esforcos.html" },
+  { tipus: "simuladors", curs: "2n ESO", tema: "Estructures", titol: "Triangulació i estabilitat", descripcio: "Quadrat, quadrat amb barra o cable, triangle: descobreix per què el triangle no es deforma.", enllac: "simuladors/s2/triangulacio.html" },
+  { tipus: "simuladors", curs: "2n ESO", tema: "Estructures", titol: "Muntatge de la cúpula de Leonardo", descripcio: "Pas a pas del muntatge d'una cúpula autoportant amb peces que s'entrecreuen.", enllac: "simuladors/s2/cupula-leonardo.html" },
+  { tipus: "simuladors", curs: "2n ESO", tema: "Expressió gràfica", titol: "Visor de vistes", descripcio: "Mira peces en perspectiva isomètrica i relaciona-les amb l'alçat, la planta i el perfil.", enllac: "simuladors/s2/visor-vistes.html" },
+
+  // ---------- 3r ESO ----------
+  { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Laboratori de circuits sèrie, paral·lel i mixt", descripcio: "Connecta bombetes en sèrie, en paral·lel o mixt, treu-ne una o obre l'interruptor i mira quines s'apaguen.", enllac: "simuladors/s3/laboratori-circuits.html" },
+  { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Analogia hidràulica de la llei d'Ohm", descripcio: "Dipòsits, bomba i canonades: la tensió és el desnivell, la resistència l'estrenyiment i la intensitat el cabal.", enllac: "simuladors/s3/analogia-hidraulica.html" },
+  { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Resolutor de circuits mixtos pas a pas", descripcio: "Circuits nous cada vegada per resoldre pas a pas, amb comprovació, pistes i solució de cada pas.", enllac: "simuladors/s3/resolutor-circuits-mixtos.html" },
+  { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Instal·lació elèctrica d'una habitació", descripcio: "Esquema i plànol d'una habitació: interruptors, commutadors i endolls, amb la intensitat de cada aparell.", enllac: "simuladors/s3/installacio-habitacio.html" },
+  { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Consum i factura elèctrica", descripcio: "Tria aparells i hores d'ús, calcula els kWh (E = P · t) i mira quant costa la factura i quant pots estalviar.", enllac: "simuladors/s3/consum-factura.html" },
+  { tipus: "activitats", curs: "3r ESO", tema: "Electricitat", titol: "UdP 2 - Electricitat: activitat multinivell", descripcio: "Activitat per nivells amb correcció automàtica i informe final en PDF.", enllac: "simuladors/s3/udp2-electricitat.html" },
+
+  // ---------- 4t ESO ----------
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electricitat", titol: "Circuit d'inversió de gir", descripcio: "Ascensor, cinta transportadora i pont llevadís: un motor que canvia de sentit amb finals de carrera.", enllac: "simuladors/s4/inversio-gir.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Mecanismes",  titol: "Mecanismes de transmissió", descripcio: "Tambor, politges, engranatges, cargol sense fi i pinyó-cremallera aixecant càrregues amb un motor.", enllac: "simuladors/s4/mecanismes-transmissio.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica", titol: "Codi de colors de resistències", descripcio: "Llegeix i forma el valor d'una resistència a partir de les bandes de colors.", enllac: "simuladors/s4/codi-colors.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica", titol: "Funcions de la resistència", descripcio: "La resistència com a limitadora de corrent d'un LED i com a divisor de tensió.", enllac: "simuladors/s4/funcions-resistencia.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Premsa hidràulica", descripcio: "El principi de Pascal en acció: forces, superfícies i desplaçaments dels èmbols.", enllac: "simuladors/s4/premsa-hidraulica.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica", titol: "Càrrega i descàrrega del condensador", descripcio: "Carrega el condensador, descarrega'l a través d'un LED i compara el temps amb t = 5 · R · C.", enllac: "simuladors/s4/condensador.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica", titol: "Transistor com a interruptor", descripcio: "Llum nocturn amb LDR o alarma amb NTC: tall, actiu i saturació del transistor.", enllac: "simuladors/s4/transistor.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Simulador pneumàtic bàsic", descripcio: "Acciona vàlvules i mira per on passa l'aire a pressió i com surt i torna el vàstag del cilindre.", enllac: "simuladors/s4/pneumatica.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica digital", titol: "Convertidor de sistemes de numeració", descripcio: "Binari, octal, decimal i hexadecimal: encén bits i mira com canvia el nombre a cada base.", enllac: "simuladors/s4/sistemes-numeracio.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica digital", titol: "Laboratori de portes lògiques", descripcio: "Portes lògiques, taules de veritat, funció canònica, simulador de circuits i exercicis.", enllac: "simuladors/s4/laboratori-portes-logiques.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica digital", titol: "Mapes de Karnaugh", descripcio: "Simplifica funcions lògiques agrupant uns al mapa de Karnaugh.", enllac: "simuladors/s4/mapes-karnaugh.html" },
+  { tipus: "simuladors", curs: "4t ESO", tema: "Electricitat", titol: "Llei d'Ohm", descripcio: "Canvia la tensió i la resistència i observa com varia el corrent.", enllac: "simuladors/llei-ohm.html" },
+  { tipus: "activitats", curs: "4t ESO", tema: "Electrònica digital", titol: "Activitat entregable de portes lògiques", descripcio: "L'alumnat la respon i obté un codi per entregar al professor.", enllac: "simuladors/s4/activitat-portes-logiques.html" },
+  { tipus: "activitats", curs: "4t ESO", tema: "Electrònica", titol: "UdP 3 - Electrònica analògica: activitat multinivell", descripcio: "Activitat per nivells amb correcció automàtica i informe final en PDF.", enllac: "simuladors/s4/udp3-electronica-analogica.html" },
+];
+
+/* Colors de cada curs (pots canviar-los) */
+const colors = { "2n ESO": "#a85a14", "3r ESO": "#1f5fbf", "4t ESO": "#b02a1f", "1r Batx": "#7d3cb5", "General": "#5d6670" };
+const noms = { simuladors: "Simuladors", activitats: "Activitats", apunts: "Apunts", altres: "Altres recursos" };
+
+/* ---------- A partir d'aquí no cal tocar res ---------- */
+let filtre = "Tots", text = "";
+const net = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function pintaXifres() {
+  const n = t => recursos.filter(r => r.tipus === t).length;
+  document.getElementById("xifres").innerHTML =
+    `<div><b>${n("simuladors")}</b>simuladors</div><div><b>${n("activitats")}</b>activitats</div>` +
+    `<div><b>${new Set(recursos.map(r => r.curs)).size}</b>cursos</div>`;
+}
+
+function pintaFiltres() {
+  const cursos = ["Tots", ...Object.keys(colors).filter(c => recursos.some(r => r.curs === c))];
+  document.getElementById("filtres").innerHTML = cursos.map(c =>
+    `<button type="button" class="${c === filtre ? "actiu" : ""}" aria-pressed="${c === filtre}" data-curs="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function pinta() {
+  pintaFiltres();
+  const q = net(text);
+  const visibles = recursos.filter(r => (filtre === "Tots" || r.curs === filtre) &&
+    (!q || net(r.titol + " " + r.descripcio + " " + r.tema).includes(q)));
+  const cursos = Object.keys(colors).filter(c => visibles.some(r => r.curs === c));
+  document.getElementById("llista").innerHTML = cursos.length ? cursos.map(c => {
+    const delCurs = visibles.filter(r => r.curs === c);
+    const blocs = Object.keys(noms).map(t => {
+      const llista = delCurs.filter(r => r.tipus === t);
+      if (!llista.length) return "";
+      return `<h3 class="tipus">${noms[t]}</h3><div class="grid">` + llista.map(r => `
+        <article class="card">
+          <span class="tema">${esc(r.tema)}</span>
+          <h4><a href="${esc(r.enllac)}">${esc(r.titol)}</a></h4>
+          <p>${esc(r.descripcio)}</p>
+          <div class="accions">
+            <a class="obre" href="${esc(r.enllac)}" tabindex="-1" aria-hidden="true">Obre →</a>
+            <button type="button" class="copia" data-enllac="${esc(r.enllac)}">Copia l'enllaç</button>
+          </div>
+        </article>`).join("") + `</div>`;
+    }).join("");
+    return `<section class="curs" style="--c:${colors[c]}">
+      <div class="curs-cap"><h2>${esc(c)}</h2><span>${delCurs.length} ${delCurs.length === 1 ? "recurs" : "recursos"}</span></div>${blocs}</section>`;
+  }).join("") : `<p class="buit">No hi ha cap recurs que coincideixi amb la cerca.</p>`;
+}
+
+document.getElementById("filtres").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtre = b.dataset.curs; pinta();
+});
+document.getElementById("cerca").addEventListener("input", e => { text = e.target.value; pinta(); });
+document.getElementById("llista").addEventListener("click", async e => {
+  const b = e.target.closest(".copia"); if (!b) return;
+  const url = new URL(b.dataset.enllac, location.href).href;
+  try { await navigator.clipboard.writeText(url); avisa("Enllaç copiat"); }
+  catch { prompt("Copia aquest enllaç:", url); }
+});
+function avisa(m) {
+  const a = document.getElementById("avis"); a.textContent = m; a.classList.add("mostra");
+  clearTimeout(avisa.t); avisa.t = setTimeout(() => a.classList.remove("mostra"), 1800);
+}
+pintaXifres();
+pinta();
+</script>
+</body>
+</html>

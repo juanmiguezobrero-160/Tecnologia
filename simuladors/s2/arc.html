@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'arc: construcció i tipus (S2)</title>
+<meta name="claude:search" content="Dues animacions per a Tecnologia i digitalització I de 2n d'ESO, tema d'estructures, amb el disseny de les fitxes del curs: capçalera marró i taronja i vores negres. La primera mostra pas a pas com es construeix un arc de dovelles sobre una cintra, com entra la clau i com l'arc s'aguanta tot sol quan es retira. La segona compara sis tipus d'arc (mig punt, apuntat, rebaixat, ferradura, carpanell i catenari) i n'anima el traçat amb compàs o amb una cadena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fitxa de classe de 2n d'ESO (S2 Tecno), clara i adreçada a l'alumne, en català de les Illes.
+   IDEA: la plantilla «Fitxa» del departament amb dues animacions vives per projectar i replicar.
+   PICTURE: un arc de dovelles que es munta sobre la cintra; sis arcs costat a costat i un compàs que en traça un.
+   COLOUR and TYPE: tokens S2 (orange-800 veu, orange-500 clau i cel·la forta, orange-100 ressaltat, ink a les vores); Helvetica Neue; Barlow Condensed als xips.
+   LAYOUT: logo i taula de capçalera, apartats numerats, escenari + tauler de passos, comparativa i preguntes; sense ombres ni cantonades arrodonides. */
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --border-table:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--border-table) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:30px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+.intro{margin:0 0 12px;max-width:82ch;text-align:justify}
+
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--border-table) solid var(--ink)}
+.esc{position:relative;display:flex;align-items:center;border-right:var(--border-table) solid var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc svg{display:block;width:100%;height:auto}
+.avis{position:absolute;top:12px;left:12px;margin:0;padding:6px 10px;background:var(--orange-500);border:var(--border-table) solid var(--ink);font-weight:700;font-size:15px;pointer-events:none;max-width:calc(100% - 24px)}
+.avis:empty{display:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+ol.passos{margin:0;padding:0;list-style:none;counter-reset:p;border-top:var(--border-table) solid var(--ink)}
+ol.passos li{counter-increment:p;position:relative;padding:7px 6px 7px 40px;border-bottom:1px solid var(--grey-300);font-size:15px;line-height:1.3;transition:background-color .2s}
+ol.passos li::before{content:counter(p);position:absolute;left:6px;top:6px;width:24px;font:700 18px/1.1 var(--font-label);color:var(--orange-800);text-align:center}
+ol.passos li.fet{color:var(--ink-soft)}
+ol.passos li.ara{background:var(--orange-100);color:var(--ink)}
+ol.passos li.ara::before{background:var(--orange-500);color:var(--ink)}
+.ctrl{grid-column:1/-1;border-top:var(--border-table) solid var(--ink);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.boto{min-height:44px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--border-table) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer;transition:background-color .15s}
+.boto:hover{background:var(--orange-100)}
+.boto.prim{background:var(--orange-500);min-width:9.5em}
+.boto:focus-visible,.temps:focus-visible,.tipus button:focus-visible{outline:3px solid var(--orange-800);outline-offset:2px}
+.temps{flex:1 1 180px;height:44px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+
+/* dibuix */
+.terra{stroke:var(--ink);stroke-width:2}
+.ratlla{stroke:var(--ink-soft);stroke-width:1}
+.pedra{fill:var(--card-neutral);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.salmer{fill:var(--yellow-tint);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.clau{fill:var(--orange-500);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.nova{fill:var(--orange-300)}
+.premsa{fill:var(--info-tint)}
+.pilar{fill:var(--grey-300);stroke:var(--ink);stroke-width:1.6}
+.fusta{fill:#f6e3c6;stroke:var(--orange-900);stroke-width:1.6;stroke-linejoin:round}
+.fusta-l{stroke:var(--orange-900);stroke-width:1;fill:none}
+.biga{stroke:var(--orange-900);stroke-width:5;stroke-linecap:square}
+.et{font:700 15px var(--font-sans);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.et.fi{font-weight:300}
+.et.tar{fill:var(--orange-800)}
+.et.blau{fill:var(--blue-ink)}
+.guia{stroke:var(--ink);stroke-width:1}
+.cota{stroke:var(--ink-soft);stroke-width:1.2;fill:none}
+.forca{fill:none;stroke:var(--blue-ink);stroke-width:5;stroke-linecap:round}
+.carrega{stroke:var(--orange-800);stroke-width:6}
+.constr{fill:none;stroke:var(--ink-soft);stroke-width:1.2;stroke-dasharray:6 5}
+.traç{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.centre{fill:var(--paper);stroke:var(--orange-800);stroke-width:2.5}
+.punt{fill:var(--ink)}
+.compas{stroke:var(--ink-soft);stroke-width:5;stroke-linecap:round}
+.cadena{fill:none;stroke:var(--teal-ink);stroke-width:4;stroke-dasharray:7 3}
+
+/* tipus d'arc */
+.tipus{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:var(--border-table) solid var(--ink);margin:0 0 14px}
+.tipus button{background:var(--paper);border:0;border-right:var(--border-table) solid var(--ink);border-radius:0;padding:6px 4px 8px;cursor:pointer;font:700 15px/1.15 var(--font-sans);color:var(--ink);transition:background-color .15s}
+.tipus button:last-child{border-right:0}
+.tipus button:hover{background:var(--orange-100)}
+.tipus button[aria-pressed=true]{background:var(--orange-100);box-shadow:inset 0 -6px 0 var(--orange-500)}
+.tipus svg{display:block;width:100%;height:auto;margin:0 0 4px}
+.tipus small{display:block;font-weight:300;font-size:13px}
+.fitxa-t h3{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+.fitxa-t p{margin:0}
+.dades{border-collapse:collapse;width:100%;font-size:14px}
+.dades td{border:1.5px solid var(--ink);padding:5px 8px;vertical-align:top}
+.dades td:first-child{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:38%}
+.badge{display:inline-block;font:700 17px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--teal-tint);color:var(--teal-ink)}
+
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--border-table) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));text-align:justify}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--border-table) solid var(--ink)}.ctrl{grid-row:2;border-top:0;border-bottom:var(--border-table) solid var(--ink)}}
+@media(max-width:600px){.tipus{grid-template-columns:repeat(3,minmax(0,1fr))}.tipus button:nth-child(3){border-right:0}.tipus button:nth-child(-n+3){border-bottom:var(--border-table) solid var(--ink)}
+  .s2-head .lbl{width:40%}.repte{grid-template-columns:minmax(0,1fr)}.repte .boto{margin-left:var(--space-hang);justify-self:start}.avis{font-size:13px}.boto.prim{min-width:0}}
+@media(prefers-reduced-motion:reduce){ol.passos li,.boto,.tipus button{transition:none}}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Animacions d'estructures</td><td class="strong">L'arc: com es construeix i quins tipus hi ha</td></tr></table>
+
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> es construeix un arc?</h2>
+  <p class="intro">Un arc està fet de peces de pedra en forma de falca, les <b>dovelles</b>. Mentre es munta no s'aguanta tot sol: necessita un motlle de fusta, la <b>cintra</b>. Mira l'animació pas a pas i fixa't en què passa quan entra la <b>clau</b>.</p>
+  <section class="maq" aria-label="Construcció d'un arc amb cintra">
+    <div class="esc">
+      <svg id="e1" viewBox="0 30 820 420" role="img" aria-label="Animació: construcció d'un arc de dovelles sobre una cintra"></svg>
+      <p class="avis" id="avis1" aria-live="polite"></p>
+    </div>
+    <div class="pan">
+      <p class="s2-sub">Passos</p>
+      <ol class="passos" id="p1">
+        <li>Es fan els <b>brancals</b> (els pilars) i es col·loca la <b>cintra</b>, el motlle de fusta.</li>
+        <li>Es posen els <b>salmers</b>, les primeres dovelles, sobre els brancals.</li>
+        <li>Es col·loquen les <b>dovelles</b> de dues en dues, una a cada costat, perquè la cintra no es desequilibri.</li>
+        <li>Entra la <b>clau</b>, la dovella de dalt de tot, que tanca l'arc.</li>
+        <li>Es baixa i es retira la <b>cintra</b>: l'arc s'aguanta tot sol.</li>
+        <li>Si hi posam una <b>càrrega</b>, les dovelles es premen entre si (<b>compressió</b>) i la força baixa fins als brancals.</li>
+      </ol>
+      <p class="nota">Les dovelles no van enganxades: és la forma de l'arc i el seu pes el que les manté juntes.</p>
+    </div>
+    <div class="ctrl">
+      <button type="button" class="boto prim" id="play1">▶ Reprodueix</button>
+      <button type="button" class="boto" id="ant1">◀ Pas anterior</button>
+      <button type="button" class="boto" id="seg1">Pas següent ▶</button>
+      <input type="range" class="temps" id="t1" min="0" max="14" step="0.05" value="0" aria-label="Moment de l'animació">
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">2.</span> <b>Tipus</b> d'arc i com es tracen</h2>
+  <p class="intro">Tots els arcs tenen la mateixa <b>llum</b> (l'amplada entre els brancals). Compara'ls i tria'n un per veure com es traça amb <b>regle i compàs</b>. Després el pots dibuixar a la llibreta seguint els mateixos passos.</p>
+  <div class="tipus" id="tipus" role="group" aria-label="Tria un tipus d'arc"></div>
+  <section class="maq" aria-label="Traçat de l'arc triat">
+    <div class="esc">
+      <svg id="e2" viewBox="0 40 820 480" role="img" aria-label="Animació: traçat geomètric de l'arc triat"></svg>
+      <p class="avis" id="avis2" aria-live="polite"></p>
+    </div>
+    <div class="pan fitxa-t">
+      <h3 id="nom2">Arc de mig punt</h3>
+      <p><span class="badge" id="epoca2"></span></p>
+      <p id="desc2"></p>
+      <ol class="passos" id="p2"></ol>
+      <table class="dades"><tbody id="dades2"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <button type="button" class="boto prim" id="play2">▶ Reprodueix</button>
+      <button type="button" class="boto" id="ant2">◀ Pas anterior</button>
+      <button type="button" class="boto" id="seg2">Pas següent ▶</button>
+      <input type="range" class="temps" id="t2" min="0" max="10" step="0.05" value="0" aria-label="Moment del traçat">
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Preguntes</b></h2>
+  <p class="intro">Pensa la resposta i escriu-la a la llibreta. Després mira la solució.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Per què les dovelles es col·loquen <b>de dues en dues</b>, una a cada costat?</p><p class="resp" hidden>Per repartir el pes igual als dos costats de la cintra. Si només en carregàssim un costat, la cintra es podria deformar o tombar.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Per què no es pot treure la cintra <b>abans de posar la clau</b>?</p><p class="resp" hidden>Sense la clau, les dues meitats de l'arc no es recolzen l'una en l'altra i cada meitat cauria cap a dins. La clau les tanca i fa que totes les dovelles es premin entre si.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>A quin <b>esforç</b> treballen les dovelles d'un arc quan hi ha una càrrega a sobre?</p><p class="resp" hidden>A <b>compressió</b>: les dovelles es premen les unes contra les altres. Per això es poden fer amb pedra, que resisteix molt bé la compressió.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>En quin tipus d'arc la <b>fletxa</b> és exactament la meitat de la <b>llum</b>? Quants centres necessites per traçar-lo?</p><p class="resp" hidden>En l'arc de <b>mig punt</b>. Només té <b>un centre</b>, al punt mitjà de la llum.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Quin tipus d'arc trobaràs a la <b>Seu de Palma</b>? I a la <b>Mesquita de Còrdova</b>?</p><p class="resp" hidden>A la Seu, que és gòtica, arcs <b>apuntats</b>. A la Mesquita de Còrdova, arcs de <b>ferradura</b>.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+    <li class="repte"><div><p class="enun"><span class="n">6</span>Has de fer un pont molt pla i baix. Quin arc triaries? Quin inconvenient té?</p><p class="resp" hidden>Un arc <b>rebaixat</b> (o carpanell). Ocupa poca alçada, però empeny molt cap als costats: necessita brancals o estreps molt forts.</p></div><button type="button" class="boto sol" aria-expanded="false">Solució</button></li>
+  </ol>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAD = Math.PI / 180, f1 = n => n.toFixed(1);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - (1 - x) ** 3;
+const cl = x => Math.max(0, Math.min(1, x));
+const pt = (cx, cy, r, th) => [cx + r * Math.cos(th * RAD), cy - r * Math.sin(th * RAD)];
+const P = p => f1(p[0]) + ' ' + f1(p[1]);
+function etiqueta(x, y, tx, ty, txt, cls = '', anc = 'start') {
+  return `<line class="guia" x1="${f1(tx)}" y1="${f1(ty)}" x2="${f1(x)}" y2="${f1(y - 5)}"/><circle class="punt" cx="${f1(tx)}" cy="${f1(ty)}" r="3"/>` +
+    `<text class="et ${cls}" x="${f1(x)}" y="${f1(y + (y < ty ? -4 : 12))}" text-anchor="${anc}">${txt}</text>`;
+}
+function fletxa(x1, y1, x2, y2, cls, mida = 14) {          // punta de fletxa al final
+  const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a);
+  return `<polygon class="${cls}" points="${f1(x2)},${f1(y2)} ${f1(x2 - mida * c + mida * .55 * s)},${f1(y2 - mida * s - mida * .55 * c)} ${f1(x2 - mida * c - mida * .55 * s)},${f1(y2 - mida * s + mida * .55 * c)}"/>`;
+}
+function cotaH(x1, x2, y, txt) {
+  return `<path class="cota" d="M${f1(x1)} ${y}H${f1(x2)}M${f1(x1)} ${y - 7}v14M${f1(x2)} ${y - 7}v14"/><text class="et fi" x="${f1((x1 + x2) / 2)}" y="${y + 20}" text-anchor="middle">${txt}</text>`;
+}
+function cotaV(x, y1, y2, txt) {
+  return `<path class="cota" d="M${x} ${f1(y1)}V${f1(y2)}M${x - 7} ${f1(y1)}h14M${x - 7} ${f1(y2)}h14"/><text class="et fi" x="${x + 10}" y="${f1((y1 + y2) / 2 + 5)}">${txt}</text>`;
+}
+
+// motor comú: temps, passos, reproducció pas a pas
+function reproductor(o) {
+  const S = { t: 0, fi: 0, play: false };
+  const fi = () => o.B()[o.B().length - 1];
+  const pas = () => {
+    const B = o.B(), t = S.t;
+    if (t >= fi() - 1e-3) return B.length - 2;
+    let k = 0; while (k < B.length - 2 && t >= B[k + 1] - 1e-3) k++;
+    if (!S.play && k > 0 && Math.abs(t - B[k]) < 1e-3) k--;
+    return k;
+  };
+  function pinta() {
+    o.dibuixa(S.t);
+    o.rang.max = fi(); o.rang.value = S.t;
+    const k = pas();
+    [...o.llista.children].forEach((li, i) => { li.className = i < k ? 'fet' : i === k ? 'ara' : ''; });
+    o.play.textContent = S.play ? '❚❚ Pausa' : (S.t >= fi() - 1e-3 ? '↺ Torna a començar' : '▶ Reprodueix');
+  }
+  function anar(fiT) { if (QUIET) { S.t = fiT; S.play = false; } else { S.fi = fiT; S.play = true; } pinta(); }
+  o.play.addEventListener('click', () => {
+    if (S.play) { S.play = false; pinta(); return; }
+    if (S.t >= fi() - 1e-3) S.t = 0;
+    anar(fi());
+  });
+  o.seg.addEventListener('click', () => { const n = o.B().find(b => b > S.t + 0.01); if (n !== undefined) anar(n); });
+  o.ant.addEventListener('click', () => { const B = o.B(); let p = 0; B.forEach(b => { if (b < S.t - 0.05) p = b; }); S.t = p; S.play = false; pinta(); });
+  o.rang.addEventListener('input', () => { S.t = +o.rang.value; S.play = false; pinta(); });
+  let tAnt = performance.now();
+  function tic(t) {
+    const dt = Math.min(0.1, (t - tAnt) / 1000); tAnt = t;
+    if (S.play) { S.t = Math.min(S.fi, S.t + dt); if (S.t >= S.fi) S.play = false; pinta(); }
+    requestAnimationFrame(tic);
+  }
+  requestAnimationFrame(tic);
+  return { S, pinta, inici() { S.t = 0; anar(fi()); }, final() { S.t = fi(); S.play = false; pinta(); } };
+}
+
+// ───────────── 1. Construcció d'un arc amb cintra ─────────────
+const CX = 410, CY = 300, RI = 140, RO = 190, TERRA = 420, ND = 9, DA = 180 / ND;
+const B1 = [0, 1.5, 3.0, 6.6, 8.0, 10.5, 14.0];
+const COL = [[0, 8, 1.5], [1, 7, 3.0], [2, 6, 4.2], [3, 5, 5.4], [4, null, 6.6]];   // dovelles i moment en què arriben
+function dovella(k) {
+  const a0 = 180 - k * DA, a1 = a0 - DA;
+  return `M${P(pt(CX, CY, RI, a0))}A${RI} ${RI} 0 0 1 ${P(pt(CX, CY, RI, a1))}L${P(pt(CX, CY, RO, a1))}A${RO} ${RO} 0 0 0 ${P(pt(CX, CY, RO, a0))}Z`;
+}
+function terra(x1, x2, y) {
+  let h = `<line class="terra" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+  for (let x = x1 + 6; x < x2; x += 16) h += `<line class="ratlla" x1="${x}" y1="${y + 2}" x2="${x - 10}" y2="${y + 12}"/>`;
+  return h;
+}
+function cintra() {
+  const r = RI - 1;
+  let h = '';
+  [-100, 0, 100].forEach(dx => { h += `<line class="biga" x1="${CX + dx}" y1="${CY + 4}" x2="${CX + dx}" y2="${TERRA - 12}"/>`; });
+  h += `<line class="biga" x1="${CX - 100}" y1="${TERRA - 70}" x2="${CX}" y2="${CY + 8}"/><line class="biga" x1="${CX + 100}" y1="${TERRA - 70}" x2="${CX}" y2="${CY + 8}"/>`;
+  [-100, 0, 100].forEach(dx => { h += `<polygon class="fusta" points="${CX + dx - 14},${TERRA - 1} ${CX + dx + 14},${TERRA - 1} ${CX + dx + 14},${TERRA - 12} ${CX + dx - 14},${TERRA - 6}"/>`; });
+  h += `<path class="fusta" d="M${CX - r} ${CY}A${r} ${r} 0 0 1 ${CX + r} ${CY}Z"/><path class="fusta-l" d="M${CX - r * .62} ${CY}A${r * .62} ${r * .62} 0 0 1 ${CX + r * .62} ${CY}"/>`;
+  for (let a = 22.5; a < 180; a += 22.5) { const p = pt(CX, CY, r * .62, a), q = pt(CX, CY, r, a); h += `<line class="fusta-l" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`; }
+  return h + `<line class="biga" x1="${CX - r}" y1="${CY + 4}" x2="${CX + r}" y2="${CY + 4}"/><text class="et" x="${CX}" y="${CY - 40}" text-anchor="middle">Cintra</text>`;
+}
+const AVIS1 = ['Es preparen els brancals i la cintra', 'Primer, els salmers', 'Dovelles de dues en dues', 'Entra la clau: l\'arc es tanca', 'Fora la cintra… l\'arc s\'aguanta tot sol!', 'Les dovelles treballen a compressió'];
+function dibuixa1(t) {
+  let h = terra(60, 760, TERRA);
+  const hp = (TERRA - CY) * ease(t / 1.1);
+  h += `<rect class="pilar" x="${CX - RO}" y="${f1(TERRA - hp)}" width="${RO - RI}" height="${f1(hp)}"/><rect class="pilar" x="${CX + RI}" y="${f1(TERRA - hp)}" width="${RO - RI}" height="${f1(hp)}"/>`;
+  // cintra: entra de dalt, es baixa amb les falques i se'n va
+  if (t < 10.5) {
+    const op = cl(t / 0.8) * (t > 9 ? 1 - ease((t - 9) / 1.4) : 1);
+    const dy = -(1 - ease(t / 1.4)) * 50 + (t > 8 ? 10 * ease((t - 8) / 0.8) : 0) + (t > 9 ? 140 * ease((t - 9) / 1.4) : 0);
+    h += `<g opacity="${op.toFixed(2)}" transform="translate(0 ${f1(dy)})">${cintra()}</g>`;
+  }
+  // dovelles
+  const premsa = t > 11;
+  COL.forEach(([a, b, t0]) => {
+    if (t < t0) return;
+    const dur = b === null ? 1.2 : 1.0, p = ease((t - t0) / dur), dy = -(1 - p) * 170, op = cl((t - t0) / 0.3);
+    [a, b].forEach(k => {
+      if (k === null) return;
+      let c = k === 4 ? 'clau' : (k === 0 || k === 8) ? 'salmer' : 'pedra';
+      if (k !== 4 && t - t0 < dur + 0.5) c += ' nova';
+      if (premsa && k !== 4) c = (k === 0 || k === 8 ? 'salmer' : 'pedra') + ' premsa';
+      h += `<path class="${c}" d="${dovella(k)}" transform="translate(0 ${f1(dy)})" opacity="${op.toFixed(2)}"/>`;
+    });
+  });
+  // noms de les parts
+  if (t >= 0.6) h += etiqueta(120, 380, CX - RO, 380, 'Brancal', '', 'end');
+  if (t >= 2.6) h += etiqueta(120, 250, ...pt(CX, CY, RO - 6, 172), 'Salmer', '', 'end');
+  if (t >= 4.6) h += etiqueta(660, 150, ...pt(CX, CY, RO - 8, 50), 'Dovella', '', 'start');
+  if (t >= 7.7) h += etiqueta(560, 70, ...pt(CX, CY, RO - 8, 84), 'Clau', 'tar', 'start');
+  if (t >= 10.2) {
+    h += cotaH(CX - RI, CX + RI, 372, 'llum') + cotaV(CX, CY, CY - RI, 'fletxa');
+    h += etiqueta(300, 255, ...pt(CX, CY, RI, 140), 'Intradós', 'fi', 'middle');
+    h += etiqueta(130, 140, ...pt(CX, CY, RO, 145), 'Extradós', 'fi', 'end');
+  }
+  // forces
+  if (t > 10.5) {
+    const p = ease((t - 10.9) / 2.2), pc = ease((t - 10.5) / 0.6), Rm = (RI + RO) / 2, top = CY - RO;
+    h += `<line class="carrega" x1="${CX}" y1="${f1(top - 80)}" x2="${CX}" y2="${f1(top - 80 + 62 * pc)}"/>` + (pc > .9 ? fletxa(CX, top - 40, CX, top - 4, 'clau', 18) : '') +
+      `<text class="et tar" x="${CX - 14}" y="${top - 60}" text-anchor="end">Càrrega</text>`;
+    [[180, 0], [0, 1]].forEach(([fa, sw]) => {
+      const e = pt(CX, CY, Rm, fa);
+      h += `<path class="forca" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${f1(100 - 100 * p)}" d="M${P(pt(CX, CY, Rm, 90))}A${Rm} ${Rm} 0 0 ${sw} ${P(e)}L${f1(e[0])} ${TERRA - 18}"/>`;
+      if (p > .97) h += fletxa(e[0], TERRA - 40, e[0], TERRA - 4, 'premsa', 20);
+    });
+    if (p > .5) h += `<text class="et blau" x="${CX + RO + 22}" y="${CY + 40}">Compressió</text>`;
+  }
+  $('e1').innerHTML = h;
+  const k = t >= 14 - 1e-3 ? 5 : B1.findIndex((b, i) => t >= b && t < B1[i + 1]);
+  $('avis1').textContent = t < 0.01 ? '' : AVIS1[Math.max(0, k)];
+}
+const R1 = reproductor({ B: () => B1, dibuixa: dibuixa1, rang: $('t1'), llista: $('p1'), play: $('play1'), seg: $('seg1'), ant: $('ant1') });
+
+// ───────────── 2. Tipus d'arc ─────────────
+const X0 = 410, Y0 = 330, A = 130, D = 34, BASE = 410;
+const TIPUS = [
+  { id: 'mig', nom: 'Mig punt', llarg: 'Arc de mig punt', altres: 'semicircular', epoca: 'Romà i romànic', centres: '1, al punt mitjà de la llum',
+    desc: 'És mitja circumferència. La fletxa és la meitat de la llum. És el més senzill de traçar.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'Busca el punt mitjà de AB: és el centre O.', 'Amb el compàs a O i obertura OA, traça mitja circumferència d\'A a B.', 'Dona gruix a l\'arc i divideix-lo en dovelles.'] },
+  { id: 'apu', nom: 'Apuntat', llarg: 'Arc apuntat', altres: 'ogival', epoca: 'Gòtic (la Seu de Palma)', centres: '2, als extrems A i B',
+    desc: 'Té punta a dalt. És més alt i empeny menys cap als costats: permet edificis més alts i finestres més grans.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'Els centres són els mateixos extrems: O₁ = B i O₂ = A.', 'Amb centre a B traça l\'arc que surt d\'A; amb centre a A, el que surt de B. Es tallen a dalt: la punta.', 'Dona gruix a l\'arc i divideix-lo en dovelles.'] },
+  { id: 'reb', nom: 'Rebaixat', llarg: 'Arc rebaixat', altres: 'escarser', epoca: 'Ponts i portals', centres: '1, per sota de la línia d\'arrencada',
+    desc: 'La fletxa és més petita que la meitat de la llum. Ocupa poca alçada, però empeny molt cap als costats.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'Marca la fletxa F. El centre O és a la vertical del punt mitjà, per sota, a la mateixa distància d\'A, B i F.', 'Amb centre a O, traça l\'arc d\'A a B passant per F.', 'Dona gruix. Els salmers queden inclinats perquè l\'arc empeny cap als costats.'] },
+  { id: 'fer', nom: 'Ferradura', llarg: 'Arc de ferradura', altres: 'túmid', epoca: 'Visigot i islàmic (Mesquita de Còrdova)', centres: '1, per sobre de la línia d\'arrencada',
+    desc: 'Passa de mitja circumferència: per baix es tanca i l\'obertura és més estreta que l\'arc.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'El centre O és a la vertical del punt mitjà, per sobre de la línia d\'arrencada.', 'Amb centre a O i obertura OA, traça l\'arc d\'A a B per dalt: és més que mitja circumferència.', 'Dona gruix a l\'arc i divideix-lo en dovelles.'] },
+  { id: 'car', nom: 'Carpanell', llarg: 'Arc carpanell', altres: 'de tres centres', epoca: 'Ponts i portals del Renaixement', centres: '3: dos de petits i un de gran',
+    desc: 'És rebaixat però arrodonit als costats: tres arcs que s\'enllacen sense fer angle.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'Marca dos centres petits, O₁ i O₂, sobre la línia, i un de gran, O₃, per sota.', 'Traça l\'arc petit amb centre O₁, el gran amb centre O₃ i l\'altre petit amb centre O₂. S\'enllacen sobre les rectes que uneixen els centres.', 'Dona gruix a l\'arc i divideix-lo en dovelles.'] },
+  { id: 'cat', nom: 'Catenari', llarg: 'Arc catenari', altres: 'de catenària', epoca: 'Gaudí (Casa Milà, les Teresianes)', centres: 'cap: es fa amb una cadena',
+    desc: 'Té la forma d\'una cadena penjada, però cap per amunt. Totes les dovelles treballen només a compressió: és la forma més eficient.',
+    passos: ['Traça la línia d\'arrencada i marca la llum AB.', 'Penja una cadena dels punts A i B: la corba que fa és una catenària.', 'Gira la corba cap per amunt: aquesta és la forma de l\'arc.', 'Dona gruix a l\'arc i divideix-lo en dovelles.'] }];
+
+function arcPts(c, r, t0, t1, n = 40) {               // punts d'un arc amb la normal cap enfora
+  const o = [];
+  for (let i = 0; i <= n; i++) { const th = t0 + (t1 - t0) * i / n; o.push({ x: c[0] + r * Math.cos(th * RAD), y: c[1] - r * Math.sin(th * RAD), nx: Math.cos(th * RAD), ny: -Math.sin(th * RAD) }); }
+  return o;
+}
+const mirall = pts => pts.slice(0, -1).reverse().map(p => ({ x: 2 * X0 - p.x, y: p.y, nx: -p.nx, ny: p.ny }));
+const CAT = 0.5 * A, catY = (x, s) => Y0 - s * CAT * (Math.cosh(A / CAT) - Math.cosh((x - X0) / CAT));
+function geometria(id) {                              // mitja corba esquerra (d'A a dalt), arcs per al compàs i centres
+  const a = A, g = { arcs: [], centres: [], constr: '' };
+  if (id === 'mig') { g.mitja = arcPts([X0, Y0], a, 180, 90); g.arcs = [{ c: [X0, Y0], r: a, t0: 180, t1: 0 }]; g.centres = [[X0, Y0, 'O']]; }
+  if (id === 'apu') {
+    g.mitja = arcPts([X0 + a, Y0], 2 * a, 180, 120);
+    g.arcs = [{ c: [X0 + a, Y0], r: 2 * a, t0: 180, t1: 120 }, { c: [X0 - a, Y0], r: 2 * a, t0: 0, t1: 60 }];
+    g.centres = [[X0 + a, Y0, 'O₁'], [X0 - a, Y0, 'O₂']];
+    const to = Math.acos(-a / (2 * a + D)) / RAD; g.extra = arcPts([X0 + a, Y0], 2 * a + D, 180, to);
+  }
+  if (id === 'reb') {
+    const f = 0.5 * a, r = (a * a + f * f) / (2 * f), oy = Y0 + r - f, tA = 180 - Math.atan2(r - f, a) / RAD;
+    g.mitja = arcPts([X0, oy], r, tA, 90); g.arcs = [{ c: [X0, oy], r, t0: tA, t1: 180 - tA }]; g.centres = [[X0, oy, 'O']];
+    g.constr = `<path class="constr" d="M${X0} ${Y0 - f - 30}V${f1(oy + 14)}M${X0 - a} ${Y0}L${X0} ${f1(oy)}L${X0 + a} ${Y0}"/><circle class="punt" cx="${X0}" cy="${Y0 - f}" r="4"/><text class="et" x="${X0 + 10}" y="${Y0 - f - 8}">F</text>`;
+  }
+  if (id === 'fer') {
+    const h = 0.4 * a, r = Math.hypot(a, h), gm = Math.atan2(h, a) / RAD;
+    g.mitja = arcPts([X0, Y0 - h], r, 180 + gm, 90); g.arcs = [{ c: [X0, Y0 - h], r, t0: 180 + gm, t1: -gm }]; g.centres = [[X0, Y0 - h, 'O']];
+    g.constr = `<path class="constr" d="M${X0} ${Y0 + 20}V${f1(Y0 - h - r - 20)}M${X0 - a} ${Y0}L${X0} ${f1(Y0 - h)}L${X0 + a} ${Y0}"/>`;
+  }
+  if (id === 'car') {
+    const r1 = 0.4 * a, f = 0.66 * a, k = ((a - r1) ** 2 - (f - r1) ** 2) / (2 * (f - r1)), R = f + k, fi = 180 - Math.atan2(k, a - r1) / RAD;
+    const c1 = [X0 - a + r1, Y0], c2 = [X0 + a - r1, Y0], c3 = [X0, Y0 + k];
+    g.mitja = arcPts(c1, r1, 180, fi, 20).concat(arcPts(c3, R, fi, 90, 30).slice(1));
+    g.arcs = [{ c: c1, r: r1, t0: 180, t1: fi }, { c: c3, r: R, t0: fi, t1: 180 - fi }, { c: c2, r: r1, t0: 180 - fi, t1: 0 }];
+    g.centres = [[...c1, 'O₁'], [...c2, 'O₂'], [...c3, 'O₃']];
+    const e1 = pt(...c3, R + 18, fi), e2 = pt(...c3, R + 18, 180 - fi);
+    g.constr = `<path class="constr" d="M${P(c3)}L${P(e1)}M${P(c3)}L${P(e2)}"/>`;
+  }
+  if (id === 'cat') {
+    g.mitja = [];
+    for (let i = 0; i <= 50; i++) { const x = X0 - A + A * i / 50, s = -Math.sinh((x - X0) / CAT), n = Math.hypot(s, 1);
+      g.mitja.push({ x, y: catY(x, 1), nx: -s / n, ny: -1 / n }); }
+    g.cat = true;
+  }
+  g.intra = g.mitja.concat(mirall(g.mitja));
+  const ext = g.mitja.map(p => ({ x: p.x + D * p.nx, y: p.y + D * p.ny, nx: p.nx, ny: p.ny }));
+  const mExt = g.extra || ext;
+  g.extra2 = mExt.concat(mirall(mExt.map((p, i) => i === mExt.length - 1 ? { ...p, x: X0 } : p)));
+  g.f = Y0 - Math.min(...g.intra.map(p => p.y));
+  // junts de les dovelles, repartits per longitud
+  const L = [0]; for (let i = 1; i < g.intra.length; i++) L.push(L[i - 1] + Math.hypot(g.intra[i].x - g.intra[i - 1].x, g.intra[i].y - g.intra[i - 1].y));
+  const tot = L[L.length - 1]; let N = Math.round(tot / 48); if (N % 2 === 0) N++;
+  g.junts = [];
+  for (let k = 1; k < N; k++) {
+    const s = tot * k / N; let i = 1; while (L[i] < s) i++;
+    const u = (s - L[i - 1]) / (L[i] - L[i - 1]), p = g.intra[i - 1], q = g.intra[i];
+    let nx = p.nx + (q.nx - p.nx) * u, ny = p.ny + (q.ny - p.ny) * u; const m = Math.hypot(nx, ny); nx /= m; ny /= m;
+    const x = p.x + (q.x - p.x) * u, y = p.y + (q.y - p.y) * u;
+    g.junts.push({ x, y, ex: x + D * nx, ey: y + D * ny, i: i - 1 + u });
+  }
+  return g;
+}
+const GEO = Object.fromEntries(TIPUS.map(t => [t.id, geometria(t.id)]));
+const poli = pts => pts.map(p => f1(p.x) + ',' + f1(p.y)).join(' ');
+function anell(g) {                                   // brancals, anell, clau i junts
+  const ext = g.extra2, pOut = Math.min(X0 - A - D, ...ext.map(p => p.x)), e0 = ext[0];
+  let h = `<rect class="pilar" x="${f1(pOut)}" y="${Y0}" width="${f1(X0 - A - pOut)}" height="${BASE - Y0}"/><rect class="pilar" x="${X0 + A}" y="${Y0}" width="${f1(X0 - A - pOut)}" height="${BASE - Y0}"/>`;
+  if (e0.y < Y0 - 0.5) { const s = [[X0 - A, Y0], [e0.x, e0.y], [pOut, e0.y], [pOut, Y0]];
+    h += `<polygon class="pilar" points="${s.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}"/><polygon class="pilar" points="${s.map(p => f1(2 * X0 - p[0]) + ',' + f1(p[1])).join(' ')}"/>`; }
+  h += `<polygon class="pedra" points="${poli(g.intra)} ${poli(ext.slice().reverse())}"/>`;
+  const m = g.junts.length / 2 - 1, j1 = g.junts[m], j2 = g.junts[m + 1];
+  const dins = g.intra.filter((p, i) => i > j1.i && i < j2.i), fora = ext.filter(p => p.x > j1.ex && p.x < j2.ex).reverse();
+  h += `<polygon class="clau" points="${f1(j1.x)},${f1(j1.y)} ${poli(dins)} ${f1(j2.x)},${f1(j2.y)} ${f1(j2.ex)},${f1(j2.ey)} ${poli(fora)} ${f1(j1.ex)},${f1(j1.ey)}"/>`;
+  h += `<path class="ratlla" style="stroke:#000;stroke-width:1.4" d="${g.junts.map(j => `M${f1(j.x)} ${f1(j.y)}L${f1(j.ex)} ${f1(j.ey)}`).join('')}"/>`;
+  return h;
+}
+function compas(c, p) {
+  const r = Math.hypot(p[0] - c[0], p[1] - c[1]), L = r * 0.6 + 16, mx = (c[0] + p[0]) / 2, my = (c[1] + p[1]) / 2;
+  let ux = -(p[1] - c[1]) / r, uy = (p[0] - c[0]) / r; if (uy > 0) { ux = -ux; uy = -uy; }
+  const hh = Math.sqrt(Math.max(0, L * L - r * r / 4)), H = [mx + ux * hh, my + uy * hh];
+  return `<line class="compas" x1="${f1(c[0])}" y1="${f1(c[1])}" x2="${f1(H[0])}" y2="${f1(H[1])}"/><line class="compas" x1="${f1(H[0])}" y1="${f1(H[1])}" x2="${f1(p[0])}" y2="${f1(p[1])}"/>` +
+    `<line class="compas" style="stroke:#000;stroke-width:6" x1="${f1(H[0])}" y1="${f1(H[1])}" x2="${f1(H[0] + ux * 22)}" y2="${f1(H[1] + uy * 22)}"/><circle cx="${f1(H[0])}" cy="${f1(H[1])}" r="7" fill="#000"/>` +
+    `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="5" fill="#e69138" stroke="#000" stroke-width="1.5"/>`;
+}
+const camiArc = (a, fins) => { let d = ''; const n = Math.max(2, Math.ceil(Math.abs(fins - a.t0) / 3));
+  for (let i = 0; i <= n; i++) d += (i ? 'L' : 'M') + P(pt(a.c[0], a.c[1], a.r, a.t0 + (fins - a.t0) * i / n)); return d; };
+let tria = 'mig';
+const B2 = () => { const g = GEO[tria], n = g.cat ? 1.5 : 1.4 * g.arcs.length; return [0, 1.0, 2.4, 2.4 + n, 3.8 + n + 0.6]; };
+const AVIS2 = { line: 'Línia d\'arrencada i llum', cen: 'Els centres', tra: 'Traçam l\'arc amb el compàs', ane: 'Gruix i dovelles' };
+function dibuixa2(t) {
+  const g = GEO[tria], B = B2();
+  let h = '';
+  const p0 = ease(t / 0.9);
+  h += `<line class="constr" x1="${f1(X0 - (A + 90) * p0)}" y1="${Y0}" x2="${f1(X0 + (A + 90) * p0)}" y2="${Y0}"/>`;
+  if (t >= B[3]) h += `<g opacity="${cl((t - B[3]) / 0.8).toFixed(2)}">${terra(170, 650, BASE)}${anell(g)}</g>`;
+  if (t > 0.3) h += `<circle class="punt" cx="${X0 - A}" cy="${Y0}" r="4"/><circle class="punt" cx="${X0 + A}" cy="${Y0}" r="4"/><text class="et" x="${X0 - A - 8}" y="${Y0 + 22}" text-anchor="end">A</text><text class="et" x="${X0 + A + 8}" y="${Y0 + 22}">B</text>`;
+  if (t > 0.6) h += `<g opacity="${cl((t - 0.6) / 0.4).toFixed(2)}">${cotaH(X0 - A, X0 + A, Y0 + 32, 'llum')}</g>`;
+  // centres i línies auxiliars
+  if (t >= B[1] && !g.cat) {
+    const op = cl((t - B[1]) / 0.8) * (t > B[3] + 0.6 ? 0.45 : 1);
+    h += `<g opacity="${op.toFixed(2)}">${g.constr}${g.centres.map(([x, y, n]) => `<circle class="centre" cx="${f1(x)}" cy="${f1(y)}" r="6"/><text class="et tar" x="${f1(x + 10)}" y="${f1(y - 10)}">${n}</text>`).join('')}</g>`;
+  }
+  // traçat
+  if (g.cat) {
+    if (t >= B[1]) {
+      const s = t < B[2] ? -1 : -1 + 2 * ease((t - B[2]) / 1.4);
+      const drop = t < B[2] ? ease((t - B[1]) / 1.1) : 1;
+      let d = ''; for (let i = 0; i <= 60; i++) { const x = X0 - A + 2 * A * i / 60, y = Y0 + (catY(x, s * drop) - Y0); d += (i ? 'L' : 'M') + f1(x) + ' ' + f1(y); }
+      if (t < B[3] + 0.4) h += `<path class="cadena" d="${d}"/><circle cx="${X0 - A}" cy="${Y0}" r="7" class="centre"/><circle cx="${X0 + A}" cy="${Y0}" r="7" class="centre"/>`;
+      else h += `<path class="traç" d="${d}"/>`;
+      if (t < B[2]) h += `<text class="et" x="${X0 + 16}" y="${f1(Y0 + 150 * drop + 20)}">Cadena penjada</text>`;
+    }
+  } else if (t >= B[2]) {
+    const u = (t - B[2]) / 1.4;
+    g.arcs.forEach((a, i) => {
+      if (u < i) return;
+      const p = ease(Math.min(1, u - i)), fins = a.t0 + (a.t1 - a.t0) * p;
+      h += `<path class="traç" d="${camiArc(a, fins)}"/>`;
+      if (u - i < 1 && t < B[3]) h += compas(a.c, pt(a.c[0], a.c[1], a.r, fins));
+    });
+  }
+  if (t >= B[3] + 0.6) h += `<g opacity="${cl((t - B[3] - 0.6) / 0.5).toFixed(2)}">${cotaV(X0, Y0, Y0 - g.f, 'fletxa')}</g>`;
+  $('e2').innerHTML = h;
+  const k = t >= B[4] - 1e-3 ? 3 : B.findIndex((b, i) => t >= b && t < B[i + 1]);
+  const T = TIPUS.find(x => x.id === tria);
+  $('avis2').textContent = t < 0.01 ? '' : (g.cat && k === 1 ? 'Penjam una cadena' : g.cat && k === 2 ? 'La giram cap per amunt' : Object.values(AVIS2)[Math.max(0, k)]);
+}
+const R2 = reproductor({ B: B2, dibuixa: dibuixa2, rang: $('t2'), llista: $('p2'), play: $('play2'), seg: $('seg2'), ant: $('ant2') });
+
+// miniatures costat a costat, a la mateixa escala
+$('tipus').innerHTML = TIPUS.map(T => { const g = GEO[T.id];
+  return `<button type="button" data-id="${T.id}" aria-pressed="false"><svg viewBox="215 60 390 360" aria-hidden="true">${terra(215, 605, BASE)}${anell(g)}</svg>${T.nom}<small>f / l = ${(g.f / (2 * A)).toFixed(2).replace('.', ',')}</small></button>`; }).join('');
+function triar(id, jugar) {
+  tria = id; const T = TIPUS.find(x => x.id === id), g = GEO[id];
+  $('tipus').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  $('nom2').textContent = T.llarg; $('epoca2').textContent = T.epoca; $('desc2').textContent = T.desc;
+  $('p2').innerHTML = T.passos.map(p => `<li>${p}</li>`).join('');
+  const fl = g.f / (2 * A);
+  $('dades2').innerHTML = `<tr><td>També es diu</td><td>${T.altres}</td></tr><tr><td>Centres</td><td>${T.centres}</td></tr><tr><td>Fletxa / llum</td><td>${fl.toFixed(2).replace('.', ',')} ${Math.abs(fl - .5) < .01 ? '(la meitat)' : fl > .5 ? '(més de la meitat)' : '(menys de la meitat)'}</td></tr>`;
+  if (jugar) R2.inici(); else R2.final();
+}
+$('tipus').addEventListener('click', e => { const b = e.target.closest('button'); if (b) triar(b.dataset.id, true); });
+triar('mig', false);
+R1.pinta();
+
+// les animacions arrenquen soles quan es veuen per primera vegada
+const vist = new Set();
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting || vist.has(en.target.id)) return; vist.add(en.target.id);
+  if (en.target.id === 'e1') { QUIET ? R1.final() : R1.inici(); } else if (!QUIET) R2.inici();
+}), { threshold: 0.5 });
+io.observe($('e1')); io.observe($('e2'));
+
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+});
+}
+</script>
+</body>
+</html>

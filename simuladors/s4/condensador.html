@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Càrrega i descàrrega del condensador (S4)</title>
+<meta name="claude:search" content="Simulador d'un temporitzador amb condensador: carrega'l amb la pila i descarrega'l a través d'una resistència i un LED. Canvia R i C i mira la corba de tensió i el temps t = 5·R·C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--red-tint);color:var(--red-ink);width:50%}
+.dades td{font-weight:700}
+.formula{margin:0;font-size:15px;padding:6px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.fum{animation:fum 1.6s ease-out infinite}
+@keyframes fum{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.lliscador{min-width:300px}
+.esc{--ar:760/400}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Càrrega i descàrrega del condensador</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Posa el commutador a <b>Carrega</b>: el condensador queda connectat directament a la pila de 4,5 V i es carrega a l'instant.</li>
+    <li>Passa'l a <b>Descarrega</b>: el condensador cedeix l'energia a través de la resistència i del LED, que s'encén i es va apagant a poc a poc.</li>
+    <li>Canvia <b>R</b> i <b>C</b> i compara el temps amb la fórmula <b>t = 5 · R · C</b>. A la gràfica veuràs la corba de la tensió.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Temporitzador amb condensador">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 400" role="img" aria-label="Circuit temporitzador i gràfica de la tensió del condensador"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="formula" id="form"></p>
+      <table class="dades"><tbody id="dades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Commutador</p><div class="seg" id="cm" role="group" aria-label="Commutador">
+        <button type="button" data-v="c">Carrega</button><button type="button" data-v="d">Descarrega</button></div></div>
+      <div><p class="s2-sub">Resistència R</p><div class="seg" id="rr" role="group" aria-label="Resistència"></div></div>
+      <div><p class="s2-sub">Capacitat C</p><div class="seg" id="cc" role="group" aria-label="Capacitat"></div></div>
+      <div><p class="s2-sub">Velocitat de la simulació</p><div class="seg" id="vel" role="group" aria-label="Velocitat">
+        <button type="button" data-s="1">Real</button><button type="button" data-s="5">× 5</button><button type="button" data-s="20">× 20</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Recorda: 1 µF = 0,000001 F i 1 kΩ = 1.000 Ω.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Amb <b>R = 10 kΩ</b> i <b>C = 1.000 µF</b>, quant de temps tarda a descarregar-se el condensador?</p><p class="resp" hidden>t = 5 · R · C = 5 · 10.000 · 0,001 = <b>50 s</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="10000,1000">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Si dobles la capacitat del condensador, què passa amb el temps? I si redueixes la resistència a la meitat?</p><p class="resp" hidden>El temps és proporcional a R i a C: amb el <b>doble de C</b>, el <b>doble de temps</b>; amb la <b>meitat de R</b>, la <b>meitat de temps</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="10000,2200">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Vols que el LED duri uns <b>10 s</b> amb un condensador de <b>470 µF</b>. Quina resistència necessites?</p><p class="resp" hidden>R = t / (5 · C) = 10 / (5 · 0,00047) ≈ <b>4.255 Ω</b> → comercial <b>4,7 kΩ</b> (t ≈ 11 s).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="4700,470">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Mira la gràfica: per què el LED s'apaga abans que el condensador estigui del tot descarregat?</p><p class="resp" hidden>Perquè el LED necessita uns <b>1,8 V</b> per encendre's. Quan la tensió del condensador baixa d'aquest valor, ja no hi passa prou corrent i el LED s'apaga, encara que quedi una mica de càrrega.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="4700,1000">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Emmagatzema energia</p><p>El condensador es <b>carrega</b> quan el connectam a la pila i <b>cedeix</b> l'energia al circuit quan es descarrega.</p></div>
+    <div><p class="s2-sub">La corba</p><p>La tensió no baixa en línia recta: baixa <b>ràpid al principi i lent al final</b>. Després de 5 · R · C es considera descarregat.</p></div>
+    <div><p class="s2-sub">Temporitzador</p><p>Triant <b>R</b> i <b>C</b> decidim quant de temps funciona el LED. Més resistència o més capacitat, més temps.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const V0 = 4.5, VF = 1.8, IOFF = 0.0003;
+const RV = [1000, 2200, 4700, 10000, 22000, 47000], CV = [100, 220, 470, 1000, 2200];
+const S = { cm: 'c', R: 10000, C: 1000, vc: 0, t: 0, sim: 1, hist: [], tOff: null, tmax: 60 };
+const ohm = r => r >= 1000 ? f(r / 1000, 1) + ' kΩ' : r + ' Ω';
+const tau = () => S.R * S.C * 1e-6;
+const lit = () => S.cm === 'd' && S.vc - VF > 0.018;
+const corrent = () => S.cm === 'd' ? Math.max(0, (S.vc - VF) / S.R) : 0;
+function pinta() {
+  const I = corrent(), on = lit(), br = Math.min(1, I / 0.0015), cw = S.cm === 'c' && S.vc < V0 - 0.01, wB = on ? '#cc0000' : '#777';
+  let s = '';
+  // circuit
+  s += `<polyline points="50,150 50,40 150,40" fill="none" stroke="${S.cm === 'c' ? '#cc0000' : '#777'}" stroke-width="2.5"/>
+    <polyline points="250,40 330,40 330,80" fill="none" stroke="${wB}" stroke-width="2.5"/><polyline points="330,150 330,195" fill="none" stroke="${wB}" stroke-width="2.5"/><polyline points="330,245 330,330 200,330" fill="none" stroke="${wB}" stroke-width="2.5"/>
+    <polyline points="200,330 50,330 50,250" fill="none" stroke="${S.cm === 'c' ? '#cc0000' : '#777'}" stroke-width="2.5"/>
+    <line x1="200" y1="80" x2="200" y2="176" stroke="${S.cm === 'c' || on ? '#cc0000' : '#777'}" stroke-width="2.5"/><line x1="200" y1="196" x2="200" y2="330" stroke="${S.cm === 'c' || on ? '#cc0000' : '#777'}" stroke-width="2.5"/>
+    <circle cx="200" cy="330" r="4" fill="#000"/>`;
+  if (on && !QUIET) ['200,176 200,80 250,40 330,40 330,80', '330,150 330,195', '330,245 330,330 200,330 200,196'].forEach(p => s += `<polyline class="flux" points="${p}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13" style="animation-duration:${(0.9 / Math.max(0.15, br)).toFixed(2)}s"/>`);
+  // pila
+  s += `<line x1="26" y1="150" x2="74" y2="150" stroke="#000" stroke-width="2.5"/><line x1="38" y1="164" x2="62" y2="164" stroke="#000" stroke-width="6"/><line x1="50" y1="164" x2="50" y2="250" stroke="${S.cm === 'c' ? '#cc0000' : '#777'}" stroke-width="2.5"/>
+    <text x="80" y="148" font-size="16" font-weight="700">+</text><text x="80" y="182" font-size="14" font-weight="700">4,5 V</text>`;
+  // commutador
+  s += `<circle cx="150" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="250" cy="40" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="200" cy="80" r="4" fill="#000"/>
+    <line x1="200" y1="80" x2="${S.cm === 'c' ? 150 : 250}" y2="40" stroke="#000" stroke-width="3" stroke-linecap="round"/><text x="200" y="24" text-anchor="middle" font-size="12" font-weight="700">commutador</text>`;
+  // condensador amb nivell de càrrega
+  const q = S.vc / V0;
+  s += `<line x1="176" y1="178" x2="224" y2="178" stroke="#000" stroke-width="3"/><line x1="176" y1="194" x2="224" y2="194" stroke="#000" stroke-width="3"/><text x="232" y="174" font-size="16" font-weight="700">+</text>
+    <text x="150" y="190" text-anchor="end" font-size="14" font-weight="700">C</text><text x="150" y="206" text-anchor="end" font-size="12">${f(S.C, 0)} µF</text>
+    <rect x="236" y="190" width="16" height="70" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="236" y="${(260 - 70 * q).toFixed(1)}" width="16" height="${(70 * q).toFixed(1)}" fill="#1155cc" opacity=".8"/><text x="244" y="276" text-anchor="middle" font-size="11" font-weight="700">${f(S.vc, 2)} V</text>`;
+  // resistència i LED
+  s += `<rect x="316" y="80" width="28" height="70" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="352" y="112" font-size="14" font-weight="700">R</text><text x="352" y="128" font-size="12">${ohm(S.R)}</text>
+    <path d="M314 202 H346 L330 232 Z" fill="${on ? `rgba(255,42,26,${(0.3 + 0.7 * br).toFixed(2)})` : '#fff'}" stroke="#000" stroke-width="2.5"/><line x1="314" y1="236" x2="346" y2="236" stroke="#000" stroke-width="3"/>
+    <line x1="330" y1="195" x2="330" y2="202" stroke="${wB}" stroke-width="2.5"/><line x1="330" y1="236" x2="330" y2="245" stroke="${wB}" stroke-width="2.5"/>`;
+  if (on) s += `<circle cx="330" cy="218" r="${(18 + 26 * br).toFixed(0)}" fill="#ff2a1a" opacity="${(0.15 + 0.35 * br).toFixed(2)}"/>`;
+  // gràfica
+  const gx = 410, gy = 340, gw = 320, gh = 260, T = S.tmax, X = t => gx + gw * Math.min(1, t / T), Y = v => gy - gh * v / 5;
+  s += `<line x1="${gx}" y1="${gy}" x2="${gx + gw + 8}" y2="${gy}" stroke="#000" stroke-width="2"/><line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy - gh - 10}" stroke="#000" stroke-width="2"/>
+    <text x="${gx - 8}" y="${gy - gh - 16}" font-size="12" font-weight="700">V<tspan font-size="9" dy="3">C</tspan><tspan dy="-3"> (V)</tspan></text><text x="${gx + gw + 4}" y="${gy + 30}" text-anchor="end" font-size="12" font-weight="700">t (s)</text>`;
+  for (let v = 0; v <= 5; v++) s += `<line x1="${gx - 4}" y1="${Y(v)}" x2="${gx + gw}" y2="${Y(v)}" stroke="#eee"/><text x="${gx - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11">${v}</text>`;
+  const step = T <= 12 ? 2 : T <= 30 ? 5 : T <= 60 ? 10 : T <= 150 ? 25 : T <= 300 ? 50 : 100;
+  for (let t = 0; t <= T + 1e-9; t += step) s += `<line x1="${X(t)}" y1="${gy}" x2="${X(t)}" y2="${gy + 4}" stroke="#000"/><text x="${X(t)}" y="${gy + 17}" text-anchor="middle" font-size="11">${t}</text>`;
+  const t5 = 5 * tau(); if (t5 <= T) s += `<line x1="${X(t5)}" y1="${gy}" x2="${X(t5)}" y2="${gy - gh}" stroke="#990000" stroke-dasharray="5 4"/><text x="${X(t5) - 4}" y="${gy - gh + 12}" text-anchor="end" font-size="12" font-weight="700" fill="#990000">5·R·C</text>`;
+  s += `<line x1="${gx}" y1="${Y(VF)}" x2="${gx + gw}" y2="${Y(VF)}" stroke="#cc0000" stroke-dasharray="2 4"/><text x="${gx + gw}" y="${Y(VF) - 5}" text-anchor="end" font-size="11" fill="#cc0000">1,8 V: el LED s'apaga</text>`;
+  if (S.hist.length > 1) s += `<polyline points="${S.hist.map(([t, v]) => X(t).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#1155cc" stroke-width="3"/>`;
+  if (S.tOff !== null) s += `<circle cx="${X(S.tOff)}" cy="${Y(VF + 0.018)}" r="5" fill="#cc0000"/>`;
+  svg.innerHTML = s;
+}
+function panell() {
+  const I = corrent(), b = $('badge'), t5 = 5 * tau();
+  if (S.cm === 'c') { b.textContent = S.vc > V0 - 0.01 ? 'Carregat' : 'Carregant'; b.className = 'badge b-neu'; }
+  else if (lit()) { b.textContent = 'LED encès'; b.className = 'badge b-ok'; } else { b.textContent = 'LED apagat'; b.className = 'badge b-neu'; }
+  $('expl').innerHTML = S.cm === 'c' ? 'El condensador està connectat directament a la pila: es <b>carrega</b> a l\'instant fins a 4,5 V. Passa el commutador a <b>Descarrega</b>.'
+    : lit() ? `El condensador es <b>descarrega</b> a través de la resistència i del LED. La tensió baixa ràpid al principi i cada cop més a poc a poc.`
+    : S.tOff !== null ? `El LED ha estat encès <b>${f(S.tOff, 1)} s</b>. La tensió del condensador ha baixat fins a la del LED (1,8 V). Torna a carregar-lo per repetir-ho.` : 'El condensador és descarregat. Carrega\'l primer.';
+  $('form').innerHTML = `t = 5 · R · C = 5 · ${f(S.R, 0)} · ${f(S.C * 1e-6, 6)} = <b>${f(t5, 1)} s</b>`;
+  $('dades').innerHTML = `<tr><th>Tensió del condensador</th><td>${f(S.vc, 2)} V</td></tr><tr><th>Corrent pel LED</th><td>${f(I * 1000, 2)} mA</td></tr>
+    <tr><th>Temps de descàrrega</th><td>${S.cm === 'd' ? f(S.t, 1) + ' s' : '—'}</td></tr><tr><th>LED encès durant</th><td>${S.tOff !== null ? f(S.tOff, 1) + ' s' : lit() ? 'encara encès' : '—'}</td></tr>`;
+}
+function botons() {
+  $('cm').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.cm)));
+  $('rr').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r === S.R)));
+  $('cc').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.c === S.C)));
+  $('vel').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === S.sim)));
+}
+function escala() { const t5 = 5 * tau(); const nice = [10, 20, 30, 60, 120, 180, 300, 600]; S.tmax = nice.find(n => n >= t5 * 1.15) || 600; }
+function tot() { botons(); panell(); pinta(); }
+$('rr').innerHTML = RV.map(r => `<button type="button" data-r="${r}">${ohm(r)}</button>`).join('');
+$('cc').innerHTML = CV.map(c => `<button type="button" data-c="${c}">${f(c, 0)} µF</button>`).join('');
+const nouVal = () => { if (S.cm === 'd') { S.t = 0; S.hist = [[0, S.vc]]; S.tOff = S.vc - VF > 0.018 ? null : S.tOff; } escala(); tot(); };
+$('rr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.R = +b.dataset.r; nouVal(); } });
+$('cc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.C = +b.dataset.c; nouVal(); } });
+$('vel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sim = +b.dataset.s; botons(); } });
+$('cm').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.cm = b.dataset.v;
+  if (S.cm === 'd') { S.t = 0; S.hist = [[0, S.vc]]; S.tOff = null; escala(); } tot(); });
+let t0 = performance.now(), acc = 0;
+function tic(t) {
+  const dt = Math.min(0.05, (t - t0) / 1000) * S.sim; t0 = t; let canvi = false;
+  if (S.cm === 'c' && S.vc < V0) { S.vc = QUIET ? V0 : Math.min(V0, S.vc + (V0 - S.vc) * Math.min(1, dt / S.sim * 8) + 0.002); canvi = true; }
+  if (S.cm === 'd' && S.vc > 0.001) {
+    const n = 20, h = dt / n; for (let k = 0; k < n; k++) { const I = Math.max(0, (S.vc - VF) / S.R) + S.vc / 1e6; S.vc = Math.max(0, S.vc - I * h / (S.C * 1e-6)); }
+    S.t += dt; if (S.tOff === null && !lit()) S.tOff = S.t; canvi = true;
+    acc += dt; if (acc > S.tmax / 300) { acc = 0; S.hist.push([S.t, S.vc]); }
+  }
+  if (canvi) { panell(); pinta(); }
+  requestAnimationFrame(tic);
+}
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [R, C] = p.dataset.p.split(',').map(Number); S.R = R; S.C = C; S.cm = 'c'; S.hist = []; S.tOff = null; S.t = 0; escala(); tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+escala(); tot(); requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

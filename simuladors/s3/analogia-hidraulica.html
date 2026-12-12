@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analogia hidràulica de la llei d'Ohm (S3)</title>
+<meta name="claude:search" content="Simulador de l'analogia hidràulica del circuit elèctric: el desnivell és la tensió, l'estrenyiment de la canonada és la resistència i el cabal és la intensitat. Llei d'Ohm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/420}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-16}}
+.gira{transform-box:fill-box;transform-origin:center;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--orange-100);color:var(--orange-800)}
+.dades td.v{font-weight:700;white-space:nowrap;text-align:center}
+.formula{margin:0;font-size:16px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.lliscador{min-width:280px}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Analogia hidràulica de la llei d'Ohm</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>L'aigua baixa del dipòsit de dalt al de baix per una canonada, i una <b>bomba</b> la torna a pujar. En un circuit, la <b>pila</b> fa de bomba i els electrons fan de aigua.</li>
+    <li>Puja o baixa el dipòsit: el <b>desnivell</b> és com la <b>tensió</b> (V). Com més desnivell, més empenta té l'aigua.</li>
+    <li>Estreny la canonada: l'<b>estrenyiment</b> és com la <b>resistència</b> (R). Com més estreta, més costa que passi l'aigua.</li>
+    <li>Mira el <b>cabal</b> (la roda que gira i les gotes): és com la <b>intensitat</b> (I). Compara-ho amb el circuit de la dreta: I = V / R.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Analogia hidràulica">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 420" role="img" aria-label="Circuit hidràulic i circuit elèctric equivalents"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-comp" id="badge"></span></div>
+      <p class="formula" id="formula"></p>
+      <table class="dades"><tr><th>Circuit hidràulic</th><th>Circuit elèctric</th><th></th></tr>
+        <tr><td>Desnivell</td><td>Tensió (V)</td><td class="v" id="tV"></td></tr>
+        <tr><td>Estrenyiment</td><td>Resistència (R)</td><td class="v" id="tR"></td></tr>
+        <tr><td>Cabal</td><td>Intensitat (I)</td><td class="v" id="tI"></td></tr>
+        <tr><td>Bomba</td><td>Pila</td><td class="v">-</td></tr>
+        <tr><td>Canonada</td><td>Cable</td><td class="v">-</td></tr></table>
+    </div>
+    <div class="ctrl">
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Desnivell = tensió</span><input type="range" id="v" min="0" max="12" step="0.5" value="6"><output id="vv"></output></label>
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Estrenyiment = resistència</span><input type="range" id="r" min="10" max="100" step="5" value="30"><output id="rv"></output></label>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Amb R = 30 Ω, passa de 6 V a 12 V. Què li passa al cabal? I a la intensitat?</p><p class="resp" hidden>El cabal es <b>duplica</b>: amb el doble de desnivell l'aigua baixa amb més empenta. La intensitat passa de 0,2 A a <b>0,4 A</b>. Tensió i intensitat són <b>directament proporcionals</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="12,30">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Amb 6 V, passa de R = 30 Ω a R = 60 Ω. Què passa?</p><p class="resp" hidden>La canonada és més estreta i el cabal es redueix a la <b>meitat</b>: de 0,2 A a <b>0,1 A</b>. Resistència i intensitat són <b>inversament proporcionals</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="6,60">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Posa el desnivell a 0. Per què no circula l'aigua encara que la canonada sigui ampla? Què vol dir en un circuit?</p><p class="resp" hidden>Sense desnivell l'aigua no té cap empenta per moure's. En un circuit, sense <b>tensió</b> (pila gastada o desconnectada) no circula <b>corrent</b>, per poca resistència que hi hagi.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="0,10">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Calcula la intensitat amb 9 V i 45 Ω. I quina resistència cal per tenir 0,5 A amb 5 V?</p><p class="resp" hidden>I = 9 / 45 = <b>0,2 A</b>. R = V / I = 5 / 0,5 = <b>10 Ω</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="9,45">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Tensió</p><p>És l'<b>empenta</b> que dona la pila als electrons, com el desnivell entre dipòsits. Es mesura en <b>volts (V)</b> amb el voltímetre.</p></div>
+    <div><p class="s2-sub">Intensitat</p><p>És la <b>quantitat de càrrega</b> que passa cada segon, com el cabal d'aigua. Es mesura en <b>ampers (A)</b> amb l'amperímetre.</p></div>
+    <div><p class="s2-sub">Resistència</p><p>És la <b>dificultat</b> per passar, com un estrenyiment de la canonada. Es mesura en <b>ohms (Ω)</b>. Llei d'Ohm: <b>V = I · R</b>.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const S = { V: 6, R: 30 };
+const AIGUA = '#6d9eeb', FOSC = '#0b5394';
+function dur(I) { return I > 0.004 ? Math.max(0.15, Math.min(4, 0.18 / I)).toFixed(2) + 's' : '0s'; }
+function pinta() {
+  const I = S.V / S.R, d = dur(I), mou = I > 0.004 && !QUIET;
+  const yl = 330, ys = yl - S.V * 21, yp = 318;
+  const w = Math.max(4, 16 * Math.sqrt(10 / S.R));
+  let s = `<text x="200" y="24" font-size="15" font-weight="700" text-anchor="middle">Circuit hidràulic</text><text x="595" y="24" font-size="15" font-weight="700" text-anchor="middle">Circuit elèctric</text><line x1="428" y1="40" x2="428" y2="400" stroke="#bbb" stroke-dasharray="4 6"/>`;
+  const out = `M140,${yp} H277`, ret = 'M365,385 H400 V40 H100 V58';
+  [out, ret].forEach(c => s += `<path d="${c}" fill="none" stroke="#000" stroke-width="24"/><path d="${c}" fill="none" stroke="${AIGUA}" stroke-width="18"/>`);
+  if (mou) [out, ret].forEach(c => s += `<path class="flux" d="${c}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16" style="animation-duration:${d}"/>`);
+  // estrenyiment
+  s += `<rect x="160" y="${yp - 12}" width="46" height="${12 - w / 2}" fill="#666"/><rect x="160" y="${yp + w / 2}" width="46" height="${12 - w / 2}" fill="#666"/>`;
+  s += `<text x="183" y="${yp - 22}" font-size="13" font-weight="700" text-anchor="middle">Estrenyiment</text><text x="183" y="${yp + 32}" font-size="13" text-anchor="middle">${S.R} Ω</text>`;
+  // dipòsits
+  s += `<rect x="60" y="${ys}" width="80" height="${yl - ys}" fill="${AIGUA}" fill-opacity=".85"/><path d="M60,60 V${yl} H140 V60" fill="none" stroke="#000" stroke-width="3"/>`;
+  s += `<rect x="275" y="${yl}" width="90" height="70" fill="${AIGUA}" fill-opacity=".85"/><path d="M275,290 V400 H365 V290" fill="none" stroke="#000" stroke-width="3"/>`;
+  s += `<rect x="273" y="${yp - 9}" width="4" height="18" fill="${AIGUA}"/><rect x="363" y="376" width="4" height="18" fill="${AIGUA}"/>`;
+  if (mou) s += `<rect x="277" y="${yp + 9}" width="8" height="${yl - yp - 9}" fill="${AIGUA}"/>`;
+  // roda de paletes
+  s += `<g transform="translate(245,${yp})"><circle r="20" fill="#fff" stroke="#000" stroke-width="2.5"/><g class="${mou ? 'gira' : ''}" style="animation-duration:${(parseFloat(d) * 4 || 1).toFixed(2)}s">${[0, 45, 90, 135].map(a => `<line x1="-15" y1="0" x2="15" y2="0" stroke="${FOSC}" stroke-width="4" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#000"/></g></g>`;
+  s += `<text x="245" y="${yp + 40}" font-size="13" font-weight="700" text-anchor="middle">Cabal</text><text x="245" y="${yp + 56}" font-size="13" text-anchor="middle">${f(I, 3)} A</text>`;
+  // bomba
+  s += `<circle cx="400" cy="200" r="20" fill="#fff" stroke="#000" stroke-width="3"/><path d="M389,209 L400,187 L411,209 Z" fill="#000"/><text x="374" y="205" font-size="13" font-weight="700" text-anchor="end">Bomba</text>`;
+  // cota desnivell
+  if (S.V > 0) s += `<line x1="38" y1="${ys}" x2="38" y2="${yl}" stroke="${FOSC}" stroke-width="2" marker-start="url(#fl)" marker-end="url(#fl)"/><line x1="30" y1="${ys}" x2="60" y2="${ys}" stroke="${FOSC}" stroke-dasharray="3 3"/><line x1="30" y1="${yl}" x2="60" y2="${yl}" stroke="${FOSC}" stroke-dasharray="3 3"/>`;
+  if (S.V > 0) s += `<text transform="translate(28,${(ys + yl) / 2}) rotate(-90)" font-size="13" font-weight="700" fill="${FOSC}" text-anchor="middle">Desnivell ${f(S.V, 1)} V</text>`;
+  // circuit elèctric
+  const cam = 'M490,220 V90 H700 V330 H490 V236';
+  s += `<path d="${cam}" fill="none" stroke="#000" stroke-width="2.5"/>`;
+  if (mou) s += `<path class="flux" d="M490,220 V90 H700 V330 H490 V236" fill="none" stroke="#3c78d8" stroke-width="2.5" stroke-dasharray="5 11" style="animation-duration:${d}"/>`;
+  s += `<line x1="466" y1="220" x2="514" y2="220" stroke="#000" stroke-width="2.5"/><line x1="478" y1="236" x2="502" y2="236" stroke="#000" stroke-width="7"/><text x="458" y="216" font-size="16" font-weight="700" text-anchor="end">+</text><text x="458" y="244" font-size="14" font-weight="700" text-anchor="end">${f(S.V, 1)} V</text><text x="530" y="232" font-size="13">Pila</text>`;
+  s += `<rect x="689" y="160" width="22" height="80" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="722" y="196" font-size="13" font-weight="700">R</text><text x="722" y="212" font-size="13">${S.R} Ω</text>`;
+  s += `<circle cx="595" cy="330" r="17" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="595" y="335" font-size="15" font-weight="700" text-anchor="middle">A</text><text x="595" y="368" font-size="13" font-weight="700" text-anchor="middle">${f(I, 3)} A</text>`;
+  svg.innerHTML = `<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${FOSC}"/></marker></defs>` + s;
+  $('vv').textContent = f(S.V, 1) + ' V'; $('rv').textContent = S.R + ' Ω';
+  $('tV').textContent = f(S.V, 1) + ' V'; $('tR').textContent = S.R + ' Ω'; $('tI').textContent = f(I, 3) + ' A';
+  $('formula').innerHTML = `I = V / R = ${f(S.V, 1)} V / ${S.R} Ω = <b>${f(I, 3)} A</b>`;
+  const b = $('badge'); b.className = 'badge ' + (I > 0.004 ? 'b-comp' : 'b-mal');
+  b.textContent = I === 0 ? 'No circula' : I < 0.1 ? 'Cabal petit' : I < 0.4 ? 'Cabal mitjà' : 'Cabal gran';
+}
+$('v').addEventListener('input', e => { S.V = +e.target.value; pinta(); });
+$('r').addEventListener('input', e => { S.R = +e.target.value; pinta(); });
+document.querySelectorAll('.repte').forEach(rp => {
+  const q = rp.querySelector('.sol'), res = rp.querySelector('.resp'), p = rp.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [v, r] = p.dataset.p.split(',').map(Number); S.V = v; S.R = r; $('v').value = v; $('r').value = r; pinta(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+pinta();
+
+}
+</script>
+</body>
+</html>

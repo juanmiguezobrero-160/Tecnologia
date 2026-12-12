@@ -1,0 +1,1652 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mapes de Karnaugh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: capçalera tipus document de Tecnologia S4 (taula UdP + banda vermella), pestanyes quadrades, contingut en una columna de lectura amb panells de mapa + resultat */
+:root{
+  --paper:#ffffff; --surface:#f7f4f4; --ink:#141010; --muted:#5f5656; --line:#000000; --line-soft:#b9b0b0;
+  --brand-ink:#990000; --brand-strong:#cc0000; --brand-tint:#f4cccc; --on-brand:#ffffff;
+  --cell:#ffffff; --cell-hover:#fbeeee; --sel:#ffe9a8; --adj:#c9daf8;
+  --ok:#17703a; --ok-tint:#dcf1e3; --bad:#b3261e; --bad-tint:#fadcd9; --warn-tint:#ffe2bf;
+  --lamp:#f5b800; --sig:#cc0000; --g1:#1f63c6; --g2:#14864a; --g3:#d96c00; --g4:#7a3fc4; --g5:#00838f; --g6:#c2187a; --g7:#6b7a00; --g8:#8a5a2b;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#151212; --surface:#1e1a1a; --ink:#f3eded; --muted:#b4a9a9; --line:#e6dddd; --line-soft:#5a5050;
+  --brand-ink:#ff9d9d; --brand-strong:#d93636; --brand-tint:#3d2020; --on-brand:#ffffff;
+  --cell:#1b1717; --cell-hover:#2a2222; --sel:#5a4a12; --adj:#22365c;
+  --ok:#6fd99a; --ok-tint:#173523; --bad:#ff8f86; --bad-tint:#4a1f1c; --warn-tint:#4a3214;
+  --lamp:#ffd23f; --sig:#ff5a5a; --g1:#6ea4ff; --g2:#4fd08b; --g3:#ffa142; --g4:#b78cff; --g5:#3fd0dc; --g6:#ff6fb5; --g7:#c4d43a; --g8:#d6a272;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151212; --surface:#1e1a1a; --ink:#f3eded; --muted:#b4a9a9; --line:#e6dddd; --line-soft:#5a5050;
+  --brand-ink:#ff9d9d; --brand-strong:#d93636; --brand-tint:#3d2020; --on-brand:#ffffff;
+  --cell:#1b1717; --cell-hover:#2a2222; --sel:#5a4a12; --adj:#22365c;
+  --ok:#6fd99a; --ok-tint:#173523; --bad:#ff8f86; --bad-tint:#4a1f1c; --warn-tint:#4a3214;
+  --lamp:#ffd23f; --sig:#ff5a5a; --g1:#6ea4ff; --g2:#4fd08b; --g3:#ffa142; --g4:#b78cff; --g5:#3fd0dc; --g6:#ff6fb5; --g7:#c4d43a; --g8:#d6a272;
+  color-scheme:dark}
+
+body[data-level="batx"]{--brand-ink:#7a5200;--brand-strong:#f2c200;--brand-tint:#fff3c2;--on-brand:#1f1700;--sel:#bdeee6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body[data-level="batx"]{--brand-ink:#ffd65c;--brand-strong:#e6b400;--brand-tint:#3a3010;--on-brand:#1f1700;--sel:#1d4a45}}
+:root[data-theme="dark"] body[data-level="batx"]{--brand-ink:#ffd65c;--brand-strong:#e6b400;--brand-tint:#3a3010;--on-brand:#1f1700;--sel:#1d4a45}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;font-weight:400}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4vw,30px);font-weight:300;color:var(--brand-ink)}
+h2 b,h1 b{font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.prose{max-width:68ch;display:flex;flex-direction:column;gap:12px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.nb{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand-strong);outline-offset:2px}
+
+/* Capçalera */
+.head{padding-block:20px 0}
+.doc{border:2px solid var(--line);display:grid;grid-template-columns:1fr auto}
+.doc>div{padding:8px 12px;border-bottom:2px solid var(--line)}
+.doc .udp{background:var(--brand-tint);color:var(--brand-ink);font-weight:700;border-right:2px solid var(--line);display:flex;align-items:center}
+.doc .lvl{background:var(--brand-tint);color:var(--brand-ink);display:flex;align-items:center;gap:8px;padding:5px 8px;flex-wrap:wrap}
+.doc .lvl>span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.lvlseg button{padding:4px 10px;font-weight:700;background:var(--paper)}
+body[data-level="eso"] .only-batx{display:none!important}
+body[data-level="batx"] .only-eso{display:none!important}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc button{border:1.5px solid var(--line-soft);background:var(--paper);padding:6px 12px;cursor:pointer;font-size:14px}
+.toc button:hover{border-color:var(--line);background:var(--cell-hover)}
+.toc button.hl{border:2px solid var(--brand-strong);color:var(--brand-ink);font-weight:700}
+.tsec{display:flex;flex-direction:column;gap:18px;border-top:2px solid var(--line);padding-top:22px;scroll-margin-top:70px}
+h3.big{font-size:clamp(22px,3.4vw,27px);font-weight:300;color:var(--brand-ink)}
+h3.big b{font-weight:700}
+h4{margin:6px 0 0;font-size:17px;font-weight:700}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
+.flow li{flex:1 1 150px;padding:10px 12px;border:2px solid var(--line);margin-right:-2px;margin-bottom:-2px;display:flex;flex-direction:column;position:relative;min-width:0}
+.flow li small{color:var(--muted);font-size:13px}
+.flow li.hl{background:var(--brand-strong);color:var(--on-brand)}
+.flow li.hl small{color:var(--on-brand)}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:6px;top:8px;color:var(--muted);font-weight:700}
+.flow li.hl::after{color:var(--on-brand)}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.gates{margin:0;padding-left:1.2em;font-size:15px}
+.gloss{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.gloss>div{border:1px solid var(--line-soft);padding:10px 12px}
+.gloss dt{font-weight:700;color:var(--brand-ink)}
+.gloss dd{margin:4px 0 0;font-size:15px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.howto figure{margin:0;border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.howto figcaption{font-size:14.5px}
+.howto figcaption b{display:block;font-size:16px}
+.stepn{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--brand-strong);color:var(--on-brand);font-weight:700;font-size:14px;margin-right:8px;vertical-align:middle;font-family:var(--mono)}
+.howto .stepn{float:left;margin-top:2px}
+.howread{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.howread li{display:flex;gap:8px;align-items:center}
+.howread .sw{margin-top:0;flex:none}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.guide article{border:2px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.guide h4{margin:0;display:flex;align-items:center}
+.guide ul{margin:0;padding-left:1.1em;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.guide p{font-size:15px}
+.theory{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+.lnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);padding:12px}
+.lnav-h{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.lnav ol,.lnav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lnav button{width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;cursor:pointer;font-size:14.5px;display:flex;gap:8px;align-items:baseline}
+.lnav button span{font-family:var(--mono);font-size:12.5px;color:var(--muted);min-width:1.2em}
+.lnav button:hover{background:var(--cell-hover)}
+.lnav button[aria-current="true"]{background:var(--brand-strong);color:var(--on-brand);font-weight:700}
+.lnav button[aria-current="true"] span{color:var(--on-brand)}
+.lnav button.batx::after{content:"Batx";margin-left:auto;font-size:11px;font-weight:700;border:1px solid currentColor;padding:0 4px;align-self:center;opacity:.8}
+.lbody{display:flex;flex-direction:column;gap:20px;min-width:0}
+.lprog{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-ink)}
+.lesson{display:flex;flex-direction:column;gap:20px;min-width:0}
+.lesson h3{font-size:19px}
+.lpager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:16px}
+.lpager .btn{max-width:100%;white-space:normal;text-align:left}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;align-items:end}
+.sizes figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;border:1px solid var(--line-soft);padding:10px}
+.sizes figcaption{font-size:14px;text-align:center}
+.sizes figcaption b{display:block}
+table.rt td.keep{background:var(--ok-tint);font-weight:700}
+table.rt td.chg{color:var(--muted);font-weight:400}
+@media (max-width:820px){.theory{grid-template-columns:minmax(0,1fr);gap:16px}.lnav{position:static;flex-direction:row;padding:6px;overflow-x:auto;gap:2px}.lnav-h{display:none}.lnav ol,.lnav ul{flex-direction:row;gap:2px}.lnav button{white-space:nowrap;width:auto}}
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:38px}
+.pipe>li{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:20px;align-items:center;border:2px solid var(--line);padding:16px;position:relative;background:var(--paper)}
+.pipe>li.hl{border-color:var(--brand-strong);box-shadow:inset 6px 0 0 var(--brand-strong)}
+.pipe>li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-38px;width:3px;height:30px;background:var(--brand-strong);transform:translateX(-50%)}
+.pipe>li:not(:last-child)::before{content:"";position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);border:9px solid transparent;border-top:11px solid var(--brand-strong);border-bottom:0;z-index:1}
+.pipe h4{margin:0 0 6px;font-size:20px;display:flex;align-items:center}
+.pipe-txt p{font-size:15px}
+.pipe-vis{display:flex;justify-content:center;align-items:center;min-width:0}
+.pipe-head{display:flex;flex-direction:column;gap:6px;max-width:72ch}
+@media (max-width:640px){.pipe>li{grid-template-columns:minmax(0,1fr)}}
+.judges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.judge{border:2px solid var(--line);background:var(--paper);cursor:pointer;padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;font-weight:700}
+.judge svg{width:34px;height:34px}
+.judge .vote{font-size:13px;padding:1px 8px;border:1.5px solid var(--line-soft);color:var(--muted)}
+.judge[aria-pressed="true"] .vote{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.judge:hover{background:var(--cell-hover)}
+.lampbox{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700;gap:2px;min-width:70px}
+.lampbox svg{width:52px;height:52px}
+.lamp-glass{fill:var(--paper);stroke:var(--line);stroke-width:2.5}
+.lamp-on .lamp-glass{fill:var(--lamp)}
+.lamp-ray{stroke:var(--lamp);stroke-width:3;stroke-linecap:round;opacity:0}
+.lamp-on .lamp-ray{opacity:1}
+.lamp-base{fill:var(--muted)}
+table.mini{border-collapse:collapse;font-family:var(--mono);font-size:13px}
+.mini th,.mini td{border:1px solid var(--line-soft);padding:1px 9px;text-align:center}
+.mini th{background:var(--brand-tint);color:var(--brand-ink)}
+.mini tbody tr{cursor:pointer}
+.mini tbody tr:hover td{background:var(--cell-hover)}
+.mini tr.cur td{background:var(--sel);font-weight:700;color:var(--ink)}
+.mini td.f1{color:var(--brand-ink);font-weight:700}
+.fexpr{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.fexpr .expr{font-size:28px}
+.fexpr .tm{padding:0 6px;border:2px solid transparent;border-bottom:4px solid var(--gc)}
+.fexpr .tm.on{background:var(--ok-tint);border-color:var(--ok);border-bottom-color:var(--gc)}
+.fexpr .ev{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.fexpr .ev b{color:var(--ink)}
+.circ{width:100%;max-width:440px;height:auto;font-family:var(--mono)}
+.circ .w{fill:none;stroke:var(--muted);stroke-width:2}
+.circ .w.on{stroke:var(--sig);stroke-width:3.5}
+.circ .dot{fill:var(--muted)}
+.circ .dot.on{fill:var(--sig)}
+.circ .gate{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.circ .gate.on{fill:var(--brand-tint)}
+.circ text{fill:var(--ink);font-size:12px}
+.circ text.v{font-weight:700;font-size:12px}
+.circ text.v.on{fill:var(--brand-ink)}
+.circ text.lab{font-weight:700;font-size:14px;fill:var(--brand-ink)}
+.ci-wrap{overflow-x:auto;border:1px solid var(--line-soft);background:var(--surface);padding:8px}
+.ci{display:block;height:auto;font-family:var(--mono);margin:0 auto}
+.ci .w{fill:none;stroke:var(--muted);stroke-width:2}
+.ci .w.on{stroke:var(--sig);stroke-width:3.5}
+.ci .dot{fill:var(--muted)}.ci .dot.on{fill:var(--sig)}
+.ci .gate{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.ci .gate.on{fill:var(--brand-tint)}
+.ci text{fill:var(--ink);font-size:12px}
+.ci text.gl{font-size:10px;font-weight:700}
+.ci text.gn{font-size:11px;fill:var(--muted);font-weight:700}
+.ci text.v{font-weight:700}.ci text.v.on{fill:var(--brand-ink)}
+.ci text.lab{font-weight:700;font-size:14px;fill:var(--brand-ink)}
+.ci line.ov{stroke:var(--brand-ink);stroke-width:1.5}
+.ci .in{cursor:pointer}
+.ci .in rect{fill:var(--paper);stroke:var(--line);stroke-width:2}
+.ci .in.on rect{fill:var(--brand-strong);stroke:var(--brand-strong)}
+.ci .in text{font-weight:700;font-size:12px}
+.ci .in.on text{fill:var(--on-brand)}
+.ci .in:hover rect{stroke-width:3}
+.ci .in:focus{outline:none}.ci .in:focus-visible rect{stroke:var(--ink);stroke-width:4}
+.ci-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px;font-size:14.5px}
+.ci-legend li{border:1px solid var(--line-soft);padding:6px 10px}
+.ci-legend b.gn{font-family:var(--mono);color:var(--muted);margin-right:6px}
+.parts{border-collapse:collapse;font-size:14.5px;width:100%}
+.parts th,.parts td{border:1px solid var(--line-soft);padding:5px 8px;text-align:left}
+.parts th{background:var(--brand-tint);color:var(--brand-ink)}
+.parts td.n{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.gates-ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.gates-ref figure{margin:0;border:2px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.gates-ref figcaption{text-align:center;font-size:14px}
+.gates-ref figcaption b{display:block;font-size:16px}
+.gates-ref svg{width:150px;height:auto}
+.chip{display:inline-block;width:14px;height:14px;border:1px solid var(--line-soft);vertical-align:-2px;margin-right:4px}
+.doc .band{grid-column:1/-1;background:var(--brand-strong);color:var(--on-brand);padding:16px 12px;border-bottom:0}
+.doc h1{font-size:clamp(30px,6vw,46px);font-weight:300}
+.doc .band p{margin-top:6px;max-width:70ch;opacity:.95}
+@media (max-width:560px){.doc{grid-template-columns:1fr}.doc .udp{border-right:0}}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--line);margin-top:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.tabs .wrap{display:flex;gap:0;overflow-x:auto}
+.tabs a{display:flex;align-items:baseline;gap:8px;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:700;border-right:1px solid var(--line-soft);white-space:nowrap}
+.tabs a:first-child{border-left:1px solid var(--line-soft)}
+.tabs a span{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:13px}
+.tabs a[aria-current="page"]{background:var(--brand-strong);color:var(--on-brand)}
+.tabs a[aria-current="page"] span{color:var(--on-brand)}
+.tabs a:hover:not([aria-current]){background:var(--cell-hover)}
+
+main{padding-block:28px 64px}
+section.view{display:flex;flex-direction:column;gap:28px}
+.sec-head{display:flex;flex-direction:column;gap:8px;max-width:72ch}
+.sec-head p{color:var(--muted)}
+
+/* Panells */
+.panel{border:2px solid var(--line);background:var(--paper)}
+.panel>.ph{padding:8px 12px;border-bottom:2px solid var(--line);background:var(--brand-tint);color:var(--brand-ink);font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.panel>.pb{padding:16px;display:flex;flex-direction:column;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.mapbox{display:flex;justify-content:center;min-width:0}
+.mapbox svg{max-width:100%;height:auto}
+
+.callout{background:var(--brand-tint);color:var(--brand-ink);padding:12px 14px;border:1px solid var(--brand-ink)}
+.callout b{font-weight:700}
+.note{color:var(--muted);font-size:14px}
+
+/* Controls */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line)}
+.seg button{border:0;background:var(--paper);padding:6px 12px;cursor:pointer;border-right:1px solid var(--line-soft)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.btn{border:2px solid var(--line);background:var(--paper);padding:7px 14px;cursor:pointer;font-weight:700}
+.btn:hover{background:var(--cell-hover)}
+.btn.primary{background:var(--brand-strong);border-color:var(--brand-strong);color:var(--on-brand)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label.lbl{font-weight:700;font-size:14px}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);padding:6px 10px;min-width:0}
+input[type=text]{font-family:var(--mono);font-size:15px}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+
+/* Resultats */
+.expr{font-size:clamp(22px,4vw,30px);font-weight:400;line-height:1.4;overflow-wrap:anywhere}
+.expr .t{border-bottom:4px solid var(--gc);padding:0 2px}
+.formula{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.glist li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line-soft)}
+.sw{width:16px;height:16px;margin-top:3px;border:3px solid var(--gc);background:color-mix(in srgb,var(--gc) 18%,transparent)}
+.glist .gt{font-size:18px}
+.glist small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+.stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-soft)}
+.stats div{flex:1 1 120px;padding:8px 12px;border-right:1px solid var(--line-soft)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+.msg{padding:10px 12px;border:2px solid;font-size:15px}
+.msg.ok{border-color:var(--ok);background:var(--ok-tint);color:var(--ink)}
+.msg.bad{border-color:var(--bad);background:var(--bad-tint);color:var(--ink)}
+.msg.info{border-color:var(--line-soft);background:var(--surface)}
+.msg b{font-weight:700}
+
+/* Taula de veritat */
+.tt-wrap{overflow-x:auto;max-height:520px;overflow-y:auto;border:2px solid var(--line)}
+table.tt{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+.tt th,.tt td{border:1px solid var(--line-soft);padding:3px 8px;text-align:center}
+.tt thead th{position:sticky;top:0;background:var(--brand-tint);color:var(--brand-ink)}
+.tt td.m{color:var(--muted);font-size:12px}
+.tt td.f{padding:0}
+.tt td.f button{width:100%;border:0;background:transparent;padding:3px 8px;cursor:pointer;font-family:var(--mono);font-weight:700}
+.tt td.f button:hover{background:var(--cell-hover)}
+.tt tr.one td{background:color-mix(in srgb,var(--brand-tint) 55%,transparent)}
+
+/* Mapa SVG */
+.kmap{display:block;max-width:100%;height:auto;font-family:var(--sans)}
+.km-cell rect{fill:var(--cell)}
+.km-cell.click{cursor:pointer}
+.km-cell.click:hover rect{fill:var(--cell-hover)}
+.km-cell:focus{outline:none}
+.km-cell:focus-visible rect{stroke:var(--brand-strong);stroke-width:4}
+.km-cell.sel rect{fill:var(--sel)}
+.km-cell.wrong rect{fill:var(--bad-tint)}
+.km-cell.uncov rect{fill:var(--warn-tint)}
+.km-cell.origin rect{fill:var(--brand-tint)}
+.km-cell.adj rect{fill:var(--adj)}
+.km-cell.bad rect{fill:var(--bad-tint)}
+.km-val{fill:var(--ink);font-weight:700;font-family:var(--mono)}
+.km-val.zero{fill:var(--muted);font-weight:400}
+.km-val.x{fill:var(--brand-ink)}
+.km-idx{fill:var(--muted);font-family:var(--mono)}
+.km-code{fill:var(--ink);font-family:var(--mono)}
+.km-var{fill:var(--brand-ink);font-weight:700}
+.km-diag{stroke:var(--line);stroke-width:1.5}
+.km-inner{stroke:var(--line-soft);stroke-width:1}
+.km-outer{fill:none;stroke:var(--line);stroke-width:2.5}
+.km-g{pointer-events:none}
+.km-g rect{fill-opacity:.13;stroke-width:3.2}
+.km-g.dim rect{fill-opacity:.05;stroke-opacity:.45}
+
+/* Teoria */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.gallery figure{margin:0;border:1px solid var(--line-soft);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gallery figcaption{font-size:14px}
+.gallery figcaption b{display:block}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border:1.5px solid}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.tag.bad{color:var(--bad);border-color:var(--bad)}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+table.rules{border-collapse:collapse;font-size:15px}
+.rules th,.rules td{border:1px solid var(--line-soft);padding:6px 12px;text-align:center}
+.rules th{background:var(--brand-tint);color:var(--brand-ink)}
+.algebra{font-size:20px;background:var(--surface);padding:12px 14px;border-left:0;border:1px solid var(--line-soft);overflow-x:auto}
+.adjinfo{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.adjinfo .bits{font-family:var(--mono)}
+.adjinfo .bits em{font-style:normal;background:var(--sel);color:var(--ink);padding:0 2px;font-weight:700}
+
+/* Exemples */
+.ex-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ex-tabs button{border:2px solid var(--line);background:var(--paper);padding:8px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;flex:1 1 180px}
+.ex-tabs button small{color:var(--muted);font-size:12.5px}
+.ex-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.ex-tabs button[aria-pressed="true"] small{color:var(--paper);opacity:.8}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:22px;height:6px;background:var(--line-soft)}
+.dots i.on{background:var(--brand-strong)}
+
+/* Pràctica */
+.stages{display:flex;flex-wrap:wrap;border:2px solid var(--line)}
+.stages div{flex:1 1 160px;padding:8px 12px;border-right:1px solid var(--line-soft);font-size:14px;color:var(--muted)}
+.stages div:last-child{border-right:0}
+.stages div b{display:block;color:var(--ink)}
+.stages div.cur{background:var(--brand-strong);color:var(--on-brand)}
+.stages div.cur b{color:var(--on-brand)}
+.stages div.done b::after{content:" ✓";color:var(--ok)}
+.statement{font-size:20px;overflow-wrap:anywhere}
+.mini-del{border:1px solid var(--line-soft);background:transparent;cursor:pointer;padding:2px 8px;font-size:13px}
+.mini-del:hover{background:var(--bad-tint)}
+details summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.km-g{transition:opacity .2s}}
+footer{border-top:2px solid var(--line);padding-block:16px;color:var(--muted);font-size:14px}
+</style>
+
+<div class="head wrap">
+  <div class="doc">
+    <div class="udp">Tecnologia - Electrònica digital</div>
+    <div class="lvl"><span>Nivell</span><div class="seg lvlseg" id="lvlSeg" role="group" aria-label="Nivell"><button type="button" data-l="eso">4t ESO</button><button type="button" data-l="batx">2n Batxillerat</button></div></div>
+    <div class="band">
+      <h1>Mapes de <b>Karnaugh</b></h1>
+      <p>Simplifica funcions lògiques amb el mètode gràfic: entén per què funciona, segueix exemples resolts, crea els teus propis mapes i practica les agrupacions.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Seccions">
+  <div class="wrap">
+    <a href="#teoria" data-v="teoria"><span>1</span>Teoria</a>
+    <a href="#exemples" data-v="exemples"><span>2</span>Exemples resolts</a>
+    <a href="#laboratori" data-v="laboratori"><span>3</span>Laboratori</a>
+    <a href="#practica" data-v="practica"><span>4</span>Pràctica</a>
+    <a href="#circuits" data-v="circuits"><span>5</span>Circuits</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== TEORIA ===================== -->
+<section class="view" id="v-teoria">
+ <div class="theory">
+  <aside class="lnav" aria-label="Índex de la teoria">
+    <div class="lnav-h">Lliçons</div>
+    <ol id="lessonList"></ol>
+    <div class="lnav-h">Ajuda</div>
+    <ul id="helpList"></ul>
+  </aside>
+
+  <div class="lbody" id="lbody">
+   <div class="lprog" id="lprog"></div>
+
+   <!-- 1 -->
+   <article class="lesson" data-lesson="serveix" data-title="Per a què serveix">
+    <h2>Per a què <b>serveix</b> un mapa de Karnaugh?</h2>
+    <div class="callout row" style="justify-content:space-between"><span><b>Primera vegada?</b> Mira com funciona aquesta web abans de començar.</span><button class="btn" type="button" data-goto="web">Guia d'ús</button></div>
+    <div class="prose">
+      <p>Quan dissenyem un circuit digital (una alarma, el control d'una porta, un display), primer escrivim què ha de fer en una <b>taula de veritat</b>. D'aquesta taula en surt una <b>funció lògica</b>, i cada part de la funció es construeix amb <b>portes lògiques</b> (AND, OR, NOT).</p>
+      <p>La funció que surt directament de la taula sol ser llarga. El mapa de Karnaugh és un mètode gràfic per <b>simplificar-la</b>: obtenim una funció que fa exactament el mateix, però amb menys termes i menys variables. Així el circuit necessita menys portes: és més barat, més petit i consumeix menys.</p>
+    </div>
+    <div class="pipe-head">
+      <h3>Del problema al circuit, en 5 etapes</h3>
+      <p>Exemple: <b>tres jutges</b> (A, B i C) voten i el llum F s'encén quan almenys dos voten sí. <b>Canvia els vots</b> de l'etapa 1 i mira com el senyal recorre totes les etapes fins al llum. També pots fer clic a una fila de la taula o a una cel·la del mapa.</p>
+    </div>
+    <ol class="pipe" id="pipe" aria-label="Procés de disseny d'un circuit digital">
+      <li>
+        <div class="pipe-txt"><h4><span class="stepn">1</span>Problema</h4><p>Descrivim amb paraules què ha de fer el circuit. <b>Entrades:</b> els vots A, B i C (1 = sí). <b>Sortida:</b> el llum F.</p></div>
+        <div class="pipe-vis" id="pv1"></div>
+      </li>
+      <li>
+        <div class="pipe-txt"><h4><span class="stepn">2</span>Taula de veritat</h4><p>Escrivim totes les combinacions de vots (2³ = 8) i si el llum s'encén. La fila marcada és la dels vots d'ara.</p></div>
+        <div class="pipe-vis" id="pv2"></div>
+      </li>
+      <li class="hl">
+        <div class="pipe-txt"><h4><span class="stepn">3</span>Mapa de Karnaugh</h4><p>Passem els 1 de la taula al mapa i fem els grups més grans possibles. <b>Aquí és on simplifiquem.</b></p></div>
+        <div class="pipe-vis" id="pv3"></div>
+      </li>
+      <li>
+        <div class="pipe-txt"><h4><span class="stepn">4</span>Funció simplificada</h4><p>Cada grup es converteix en un terme (el color del subratllat és el del grup). Si algun terme val 1, el llum s'encén.</p></div>
+        <div class="pipe-vis" id="pv4"></div>
+      </li>
+      <li>
+        <div class="pipe-txt"><h4><span class="stepn">5</span>Circuit</h4><p>Cada terme és una porta <b>AND</b> i la suma és una porta <b>OR</b>. Les línies vermelles porten un 1.</p></div>
+        <div class="pipe-vis" id="pv5"></div>
+      </li>
+    </ol>
+    <h3>I què hi guanyem?</h3>
+    <div class="compare">
+      <div class="panel">
+        <div class="ph">Sense simplificar</div>
+        <div class="pb">
+          <div class="expr" style="font-size:22px">F = <span class="nb">A</span>BC + A<span class="nb">B</span>C + AB<span class="nb">C</span> + ABC</div>
+          <ul class="gates"><li>4 portes AND de 3 entrades</li><li>1 porta OR de 4 entrades</li><li>3 portes NOT</li><li><b>8 portes en total</b></li></ul>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph">Simplificada amb Karnaugh</div>
+        <div class="pb">
+          <div class="expr" style="font-size:22px">F = AB + AC + BC</div>
+          <ul class="gates"><li>3 portes AND de 2 entrades</li><li>1 porta OR de 3 entrades</li><li>Cap porta NOT</li><li><b>4 portes en total</b></li></ul>
+        </div>
+      </div>
+    </div>
+    <p>Totes dues funcions encenen el llum exactament en els mateixos casos. Al llarg d'aquestes lliçons aprendràs a passar de la primera a la segona.</p>
+   </article>
+
+   <!-- 2 -->
+   <article class="lesson" data-lesson="conceptes" data-title="Conceptes previs">
+    <h2>Conceptes <b>previs</b></h2>
+    <p class="prose">Abans de començar, repassa aquestes paraules. Les trobaràs a totes les lliçons.</p>
+    <dl class="gloss">
+      <div><dt>Variable d'entrada</dt><dd>Un senyal que només pot valer 0 o 1, com un polsador, un interruptor o un sensor. Les anomenem A, B, C i D.</dd></div>
+      <div><dt>Funció lògica (F)</dt><dd>La sortida del circuit. El seu valor (0 o 1) depèn de les variables d'entrada.</dd></div>
+      <div><dt>Taula de veritat</dt><dd>Llista totes les combinacions de les entrades i el valor de F en cadascuna. Amb 2 variables té 4 files; amb 3, 8 files; amb 4, 16 files.</dd></div>
+      <div><dt>Minterme (m)</dt><dd>Cada fila de la taula on F = 1. El numerem amb el valor decimal de la combinació: la fila 0101 és el <b>m5</b>.</dd></div>
+      <div><dt>Negació</dt><dd>La ratlla de damunt vol dir «no»: <span class="nb">A</span> val 1 quan A val 0. Es llegeix «A negada».</dd></div>
+      <div><dt>Literal</dt><dd>Cada variable que apareix en una expressió, negada o no. <span class="nb">A</span>BC té 3 literals. Com menys literals, més senzill és el circuit.</dd></div>
+      <div><dt>Suma de productes</dt><dd>Una funció escrita com a productes (AND) units per sumes (OR): F = AB + <span class="nb">C</span>D. És la forma que obtenim amb el mapa.</dd></div>
+      <div><dt>Forma Σm</dt><dd>Manera curta d'escriure una funció: la llista dels seus mintermes. F = Σm(3, 5, 6, 7) vol dir que F val 1 a les files 3, 5, 6 i 7.</dd></div>
+      <div class="only-batx"><dt>Maxterme (M)</dt><dd>Cada fila de la taula on F = 0. Serveixen per escriure la funció com a <b>producte de sumes</b>: F = (A + B)(<span class="nb">C</span> + D).</dd></div>
+      <div class="only-batx"><dt>Indiferent (X)</dt><dd>Una combinació d'entrada que no es donarà mai, o que no ens importa. La podem tractar com a 0 o com a 1, segons ens convingui.</dd></div>
+    </dl>
+   </article>
+
+   <!-- 3 -->
+   <article class="lesson" data-lesson="mapa" data-title="Com és el mapa">
+    <h2>Com és un <b>mapa de Karnaugh</b></h2>
+    <div class="prose">
+      <p>Un mapa de Karnaugh és la <b>taula de veritat dibuixada en forma de quadrícula</b>. Cada cel·la correspon a una fila de la taula. El número petit de la cantonada és el número de minterme de la cel·la.</p>
+    </div>
+    <h3>Mides del mapa</h3>
+    <div class="sizes">
+      <figure><div class="mapbox" id="size2"></div><figcaption><b>2 variables</b>4 cel·les (2 × 2)</figcaption></figure>
+      <figure><div class="mapbox" id="size3"></div><figcaption><b>3 variables</b>8 cel·les (2 × 4)</figcaption></figure>
+      <figure><div class="mapbox" id="size4"></div><figcaption><b>4 variables</b>16 cel·les (4 × 4)</figcaption></figure>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <h3>L'ordre 00, 01, 11, 10 (codi Gray)</h3>
+        <p>Fixa't en les etiquetes de les files i les columnes: no van en ordre binari (00, 01, 10, 11), sinó en <b>codi Gray</b>. D'una etiqueta a la següent només canvia un bit.</p>
+        <p>Gràcies a això, <b>dues cel·les veïnes només es diferencien en una variable</b>. Aquesta és la propietat que fa funcionar tot el mètode.</p>
+        <h3>Els extrems es toquen</h3>
+        <p>El mapa és com un <b>cilindre</b> per les dues bandes: la primera columna és veïna de l'última, i la fila de dalt és veïna de la de baix. Per això les quatre cantonades també són veïnes entre elles.</p>
+        <div class="callout">Compte en omplir el mapa: com que l'ordre és 00, 01, <b>11</b>, 10, la tercera columna és la del 11. Guia't sempre pel número petit de cada cel·la.</div>
+      </div>
+      <div class="panel">
+        <div class="ph">Prova-ho: veïns d'una cel·la</div>
+        <div class="pb">
+          <p class="note">Fes clic a qualsevol cel·la. Cada cel·la mostra el seu codi binari ABCD. Les seves veïnes surten en blau.</p>
+          <div class="mapbox" id="adjMap"></div>
+          <div class="adjinfo" id="adjInfo" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+   </article>
+
+   <!-- 4 -->
+   <article class="lesson" data-lesson="grups" data-title="Com es fan els grups">
+    <h2>Com es fan els <b>grups</b></h2>
+    <div class="split">
+      <div class="prose">
+        <h3>Per què agrupem?</h3>
+        <p>Si dos 1 són veïns, només es diferencien en una variable. Quan els sumem, aquesta variable desapareix:</p>
+        <div class="algebra"><span class="nb">A</span>·B + A·B = B·(<span class="nb">A</span> + A) = B·1 = <b>B</b></div>
+        <p>Encerclar dos 1 veïns (fer un <b>grup</b>) és el mateix que fer aquesta simplificació, però sense càlculs. Com més gran és el grup, més variables desapareixen.</p>
+      </div>
+      <div class="prose">
+        <h3>Les regles</h3>
+        <ol class="steps">
+          <li>Només s'agrupen <b>1</b><span class="only-batx"> (i, si convé, <b>X</b>)</span>. Un grup mai pot contenir un 0.</li>
+          <li>Cada grup ha de tenir <b>1, 2, 4, 8 o 16</b> cel·les.</li>
+          <li>Els grups són <b>rectangles</b> de cel·les veïnes. Mai en diagonal, però sí donant la volta pels extrems.</li>
+          <li>Fes els grups <b>tan grans com puguis</b>.</li>
+          <li>Fes el <b>mínim nombre de grups</b> que cobreixin tots els 1. Una cel·la pot ser a més d'un grup.</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Exemples de grups</h3>
+    <div class="gallery" id="gallery"></div>
+   </article>
+
+   <!-- 5 -->
+   <article class="lesson" data-lesson="llegir" data-title="Com es llegeix un grup">
+    <h2>Com es <b>llegeix</b> un grup</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Cada grup es converteix en un producte. Per escriure'l, mira quines variables <b>no canvien</b> dins del grup:</p>
+        <ul style="margin:0;padding-left:1.2em">
+          <li>Les variables que <b>canvien</b> (valen 0 en unes cel·les i 1 en d'altres) <b>desapareixen</b>.</li>
+          <li>Si una variable val sempre <b>1</b>, s'escriu tal qual: <b>A</b>.</li>
+          <li>Si val sempre <b>0</b>, s'escriu negada: <b><span class="nb">A</span></b>.</li>
+        </ul>
+        <p>A l'exemple de la dreta, el grup té quatre cel·les. A i C canvien, i per tant desapareixen. B i D valen sempre 1. El terme és <b>BD</b>.</p>
+        <h3>Quantes variables desapareixen?</h3>
+        <div style="overflow-x:auto"><table class="rules">
+          <thead><tr><th>Cel·les del grup</th><th>Variables eliminades</th><th>Amb 4 variables queden</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>4 literals</td></tr>
+            <tr><td>2</td><td>1</td><td>3 literals</td></tr>
+            <tr><td>4</td><td>2</td><td>2 literals</td></tr>
+            <tr><td>8</td><td>3</td><td>1 literal</td></tr>
+            <tr><td>16</td><td>4</td><td>F = 1</td></tr>
+          </tbody>
+        </table></div>
+        <p>Quan tens el terme de cada grup, la funció simplificada és la <b>suma</b> de tots els termes.</p>
+      </div>
+      <div class="panel">
+        <div class="ph">Exemple: un quadrat de 4 cel·les</div>
+        <div class="pb">
+          <div class="mapbox" id="readMap"></div>
+          <div style="overflow-x:auto" id="readTable"></div>
+        </div>
+      </div>
+    </div>
+   </article>
+
+   <!-- 6 -->
+   <article class="lesson" data-lesson="resol" data-title="Exemple complet">
+    <h2>Un exemple <b>complet</b>, pas a pas</h2>
+    <p class="note">Tornem als tres jutges: el llum F s'encén quan almenys dos jutges voten sí. Ara ja saps fer tots els passos.</p>
+    <div class="howto">
+      <figure><figcaption><span class="stepn">1</span><b>Fes la taula de veritat</b>F = 1 a les files m3, m5, m6 i m7.</figcaption><div class="tt-wrap" id="howTT" style="max-height:none"></div></figure>
+      <figure><figcaption><span class="stepn">2</span><b>Omple el mapa</b>Posa cada 1 a la cel·la del seu minterme. La resta són 0.</figcaption><div class="mapbox" id="howMap1"></div></figure>
+      <figure><figcaption><span class="stepn">3</span><b>Fes els grups</b>No hi ha quartets possibles. Surten tres parelles, totes amb el m7.</figcaption><div class="mapbox" id="howMap2"></div></figure>
+      <figure><figcaption><span class="stepn">4</span><b>Llegeix i suma</b>De cada grup, queda't amb les variables que no canvien.</figcaption>
+        <ul class="howread"><li><span class="sw" style="--gc:var(--g1)"></span>m3, m7: canvia A → <b>BC</b></li><li><span class="sw" style="--gc:var(--g2)"></span>m5, m7: canvia B → <b>AC</b></li><li><span class="sw" style="--gc:var(--g3)"></span>m6, m7: canvia C → <b>AB</b></li></ul>
+        <div class="expr" style="font-size:22px">F = BC + AC + AB</div></figure>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <h3>Resum del mètode</h3>
+        <ol class="steps">
+          <li>Fes la taula de veritat del problema.</li>
+          <li>Dibuixa el mapa (2, 3 o 4 variables) amb l'ordre 00, 01, 11, 10.</li>
+          <li>Posa cada 1<span class="only-batx"> (i cada X)</span> a la cel·la del seu minterme.</li>
+          <li>Fes els grups, començant pels més grans.</li>
+          <li>Escriu el terme de cada grup i suma'ls.</li>
+        </ol>
+      </div>
+      <div class="prose only-batx">
+        <h3>Implicants primers i essencials</h3>
+        <p>Un <b>implicant primer</b> és un grup que ja no es pot fer més gran. És <b>essencial</b> si cobreix algun 1 que cap altre grup pot cobrir: segur que és a la solució.</p>
+        <div class="callout">Estratègia: comença pels 1 que només es poden agrupar d'una manera (els essencials). Després cobreix els 1 que quedin amb el mínim de grups.</div>
+      </div>
+    </div>
+   </article>
+
+   <!-- 7 Batx -->
+   <article class="lesson only-batx" data-lesson="x" data-title="Condicions indiferents (X)">
+    <h2>Condicions <b>indiferents (X)</b></h2>
+    <div class="split">
+      <div class="prose">
+        <p>De vegades hi ha combinacions d'entrada que no es donaran mai. Per exemple, un circuit que rep un dígit decimal en BCD només rep els valors 0 a 9: les combinacions 10 a 15 no arriben mai.</p>
+        <p>A aquestes cel·les hi posem una <b>X</b>. A la forma Σm s'escriuen a part, amb d: F = Σm(0, 2, 6, 8) + d(10, 11, 12, 13, 14, 15).</p>
+        <ul style="margin:0;padding-left:1.2em">
+          <li>Una X es pot fer servir com a 1 si ajuda a fer un grup <b>més gran</b>.</li>
+          <li>Si no ajuda, es deixa fora. <b>No cal cobrir les X.</b></li>
+          <li>Un grup fet només de X no serveix.</li>
+        </ul>
+        <p>A l'exemple (segment e d'un display), les X permeten fer dos quartets en lloc de parelles: F = <b><span class="nb">B</span><span class="nb">D</span> + C<span class="nb">D</span></b>.</p>
+      </div>
+      <div class="panel">
+        <div class="ph">Exemple: display de 7 segments</div>
+        <div class="pb"><div class="mapbox" id="dcMini"></div></div>
+      </div>
+    </div>
+   </article>
+
+   <!-- 8 Batx -->
+   <article class="lesson only-batx" data-lesson="pos" data-title="Producte de sumes">
+    <h2>Producte de <b>sumes</b> (agrupar els 0)</h2>
+    <div class="split">
+      <div class="prose">
+        <p>En lloc d'agrupar els 1, podem agrupar els <b>0</b>. Cada grup de 0 dona una <b>suma</b>, i la funció és el <b>producte</b> de totes les sumes. Aquesta és la forma POS. La lectura de les variables s'inverteix:</p>
+        <div style="overflow-x:auto"><table class="rules">
+          <thead><tr><th></th><th>Agrupant 1 (SOP)</th><th>Agrupant 0 (POS)</th></tr></thead>
+          <tbody>
+            <tr><td>La variable val 1</td><td>A</td><td><span class="nb">A</span></td></tr>
+            <tr><td>La variable val 0</td><td><span class="nb">A</span></td><td>A</td></tr>
+            <tr><td>Cada grup dona</td><td>un producte</td><td>una suma</td></tr>
+            <tr><td>Els grups s'uneixen amb</td><td>+</td><td>·</td></tr>
+          </tbody>
+        </table></div>
+        <p>Convé agrupar els 0 quan n'hi ha menys que d'1, o quan volem muntar el circuit amb portes NOR.</p>
+      </div>
+      <div class="panel">
+        <div class="ph">Exemple: dos grups de zeros</div>
+        <div class="pb">
+          <div class="mapbox" id="posMini"></div>
+          <p class="note">Grup blau: A = 0, B = 1 → (A + <span class="nb">B</span>). Grup verd: B = 1, D = 1 → (<span class="nb">B</span> + <span class="nb">D</span>).</p>
+          <div class="expr" style="font-size:22px">F = (A + <span class="nb">B</span>)(<span class="nb">B</span> + <span class="nb">D</span>)</div>
+        </div>
+      </div>
+    </div>
+   </article>
+
+   <!-- Guia -->
+   <article class="lesson" data-lesson="web" data-help="1" data-title="Com fer servir aquesta web">
+    <h2>Com fer servir <b>aquesta web</b></h2>
+    <div class="prose">
+      <p>Primer tria el teu <b>nivell</b> a la part de dalt: <b>4t ESO</b> o <b>2n Batxillerat</b>. El contingut s'adapta. A Batxillerat apareixen les condicions indiferents (X), el producte de sumes i exercicis més complets.</p>
+      <p>Segueix les pestanyes en ordre:</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h4><span class="stepn">1</span>Teoria</h4>
+        <ul><li>Llegeix les lliçons en ordre amb el botó <b>Següent</b>, o salta a una lliçó des de l'índex.</li><li>Prova el mapa de «veïns d'una cel·la» de la lliçó 3.</li></ul>
+      </article>
+      <article>
+        <h4><span class="stepn">2</span>Exemples resolts</h4>
+        <ul><li>Tria un exemple a les pestanyes de dalt.</li><li>Prem <b>Següent →</b> per veure cada grup i com es llegeix.</li><li>Al final pots obrir l'exemple al Laboratori o practicar-lo tu.</li></ul>
+      </article>
+      <article>
+        <h4><span class="stepn">3</span>Laboratori</h4>
+        <ul><li>Tria el nombre de variables (2, 3 o 4).</li><li>Fes clic a una cel·la per canviar-ne el valor: 0 → 1<span class="only-batx"> → X</span> → 0. També pots fer clic a la columna F de la taula.</li><li>O escriu els mintermes (per exemple <code>0, 2, 5-7</code>) i prem <b>Aplica</b>.</li><li>La solució i l'explicació de cada grup apareixen al moment.</li><li class="only-batx">Amb «Agrupar els 0» obtens el producte de sumes.</li></ul>
+      </article>
+      <article>
+        <h4><span class="stepn">4</span>Pràctica</h4>
+        <ul><li>Tria la dificultat i prem <b>Nou exercici</b>.</li><li><b>Pas 1:</b> posa els 1 al mapa i prem <b>Comprova el mapa</b>.</li><li><b>Pas 2:</b> fes clic a les cel·les d'un grup (es <span class="only-eso">tornen grogues</span><span class="only-batx">pinten de turquesa</span>) i prem <b>Afegeix el grup</b>. Quan acabis, prem <b>Comprova els grups</b>.</li><li><b>Pas 3:</b> escriu la funció i prem <b>Comprova</b>.</li></ul>
+      </article>
+      <article>
+        <h4><span class="stepn">5</span>Circuits</h4>
+        <ul><li>Tria si vols el circuit de la funció del Laboratori o escriu-ne una.</li><li>Prem les entrades A, B, C i D (a dalt del circuit) per encendre-les i apagar-les i mira com arriba el senyal al llum.</li><li>Consulta el material que necessites per muntar-lo al taller.</li></ul>
+      </article>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <h3>Com escriure les expressions</h3>
+        <div style="overflow-x:auto"><table class="rules">
+          <thead><tr><th>Vull escriure</th><th>Escriu</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nb">A</span></td><td><code>A'</code> o <code>!A</code></td></tr>
+            <tr><td>A·B</td><td><code>AB</code>, <code>A*B</code> o <code>A·B</code></td></tr>
+            <tr><td>A + B</td><td><code>A+B</code></td></tr>
+            <tr><td><span class="nb">A</span>B + C<span class="nb">D</span></td><td><code>A'B + CD'</code></td></tr>
+            <tr class="only-batx"><td>(A + <span class="nb">B</span>)(C + D)</td><td><code>(A+B')(C+D)</code></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="prose">
+        <h3>Colors i senyals</h3>
+        <ul style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px">
+          <li><span class="chip" style="background:var(--sel)"></span> <span class="only-eso">Groc</span><span class="only-batx">Turquesa</span>: cel·les que has seleccionat.</li>
+          <li><span class="chip" style="background:var(--bad-tint)"></span> Vermell: cel·les mal omplertes.</li>
+          <li><span class="chip" style="background:var(--warn-tint)"></span> Taronja: 1 que encara no són en cap grup.</li>
+          <li>Cada grup té un color, i el seu terme surt subratllat del mateix color.</li>
+        </ul>
+        <div class="callout">Si t'equivoques no passa res: pots esborrar grups, tornar a comprovar o prémer «Mostra la solució» per comparar.</div>
+      </div>
+    </div>
+   </article>
+
+   <div class="lpager">
+     <button class="btn" type="button" id="lPrev"></button>
+     <button class="btn primary" type="button" id="lNext"></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== EXEMPLES ===================== -->
+<section class="view" id="v-exemples" hidden>
+  <div class="sec-head">
+    <h2>Exemples <b>resolts</b> pas a pas</h2>
+    <p>Tria un exemple i avança amb els botons. Cada pas afegeix un grup i explica d'on surt el seu terme.</p>
+  </div>
+  <div class="ex-tabs" id="exTabs"></div>
+  <div class="split">
+    <div class="panel">
+      <div class="ph"><span id="exTitle"></span><span class="dots" id="exDots"></span></div>
+      <div class="pb">
+        <div class="mapbox" id="exMap"></div>
+        <div class="row" style="justify-content:space-between">
+          <button class="btn" id="exPrev">← Anterior</button>
+          <button class="btn primary" id="exNext">Següent →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prose" id="exText" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== LABORATORI ===================== -->
+<section class="view" id="v-laboratori" hidden>
+  <div class="sec-head">
+    <h2>Laboratori: <b>crea el teu mapa</b></h2>
+    <p>Fes clic a les cel·les del mapa o a la columna F de la taula per canviar el valor (0 → 1<span class="only-batx"> → X</span> → 0). També pots escriure directament els mintermes. La solució mínima es calcula a l'instant.</p>
+  </div>
+
+  <div class="row" style="gap:16px">
+    <div class="row"><span class="lbl">Variables</span>
+      <div class="seg" id="labN"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+    </div>
+    <div class="row only-batx"><span class="lbl">Agrupar</span>
+      <div class="seg" id="labMode"><button data-mode="sop">els 1 (suma de productes)</button><button data-mode="pos">els 0 (producte de sumes)</button></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="ph"><span>Mapa de Karnaugh</span>
+        <span class="row"><button class="btn" id="labClear" style="padding:3px 10px">Buida</button><button class="btn" id="labRand" style="padding:3px 10px">Aleatori</button></span>
+      </div>
+      <div class="pb">
+        <div class="mapbox" id="labMap"></div>
+        <form class="row" id="labForm" style="align-items:flex-end">
+          <div class="field"><label class="lbl" for="labOnes">Mintermes amb 1 (Σm)</label><input type="text" id="labOnes" placeholder="p. ex. 0, 2, 5, 7"></div>
+          <div class="field only-batx"><label class="lbl" for="labDcs">Indiferents X (d)</label><input type="text" id="labDcs" placeholder="p. ex. 10, 11"></div>
+          <button class="btn primary" type="submit">Aplica</button>
+        </form>
+        <div id="labFormMsg" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span>Resultat</span><span class="note" style="color:var(--brand-ink)" id="labModeLbl"></span></div>
+      <div class="pb" id="labResult" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="ph">Taula de veritat</div>
+      <div class="pb"><div class="tt-wrap" id="labTT"></div></div>
+    </div>
+    <div class="panel">
+      <div class="ph">Com s'ha obtingut cada terme</div>
+      <div class="pb" id="labExplain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRÀCTICA ===================== -->
+<section class="view" id="v-practica" hidden>
+  <div class="sec-head">
+    <h2>Practica: <b>fes tu les agrupacions</b></h2>
+    <p>Primer omple el mapa a partir dels mintermes, després encercla els grups seleccionant cel·les i, finalment, escriu la funció simplificada. Rebràs correccions a cada pas.</p>
+  </div>
+
+  <div class="row" style="gap:16px">
+    <div class="row"><label class="lbl" for="prLevel">Nivell</label>
+      <select id="prLevel">
+      </select>
+    </div>
+    <label class="row" style="gap:6px"><input type="checkbox" id="prFill" checked> Comença omplint el mapa</label>
+    <button class="btn primary" id="prNew">Nou exercici</button>
+  </div>
+
+  <div class="stages" id="prStages"></div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="ph"><span>Enunciat</span><span id="prHint" class="note" style="color:var(--brand-ink)"></span></div>
+      <div class="pb">
+        <div class="statement" id="prStatement"></div>
+        <details><summary>Mostra la taula de veritat</summary><div class="tt-wrap" id="prTT" style="margin-top:8px;max-height:320px"></div></details>
+        <div class="mapbox" id="prMap"></div>
+        <div class="row" id="prActions"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph" id="prSideTitle">Correcció</div>
+      <div class="pb" id="prSide" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CIRCUITS ===================== -->
+<section class="view" id="v-circuits" hidden>
+  <div class="sec-head">
+    <h2>Circuits amb <b>portes lògiques</b></h2>
+    <p>Converteix una funció simplificada en un circuit. Prem les entrades (A, B, C, D) de la part de dalt del circuit per veure com circula el senyal: les línies vermelles porten un 1.</p>
+  </div>
+
+  <div class="row" style="gap:16px">
+    <div class="row"><span class="lbl">Funció</span>
+      <div class="seg" id="ciSrc"><button type="button" data-src="lab">La del Laboratori</button><button type="button" data-src="expr">Escriu-la tu</button></div>
+    </div>
+    <div class="row only-batx"><span class="lbl">Portes</span>
+      <div class="seg" id="ciOnly"><button type="button" data-only="0">AND, OR i NOT</button><button type="button" data-only="1">Només NAND / NOR</button></div>
+    </div>
+  </div>
+  <form class="row" id="ciForm" style="align-items:flex-end" hidden>
+    <div class="field" style="max-width:520px"><label class="lbl" for="ciExpr">F =</label><input type="text" id="ciExpr" autocomplete="off" spellcheck="false" value="A'B + CD'"></div>
+    <button class="btn primary" type="submit">Dibuixa el circuit</button>
+    <p class="note" style="flex-basis:100%">Escriu una suma de productes, per exemple <code>A'B + CD'</code><span class="only-batx">, o un producte de sumes, per exemple <code>(A+B')(C+D)</code></span>. Negació: <code>A'</code> o <code>!A</code>.</p>
+  </form>
+  <div id="ciMsg" aria-live="polite"></div>
+
+  <div class="panel">
+    <div class="ph"><span id="ciTitle">Circuit</span><span class="note" style="color:var(--brand-ink)">Clic a les entrades per canviar-les</span></div>
+    <div class="pb">
+      <div class="ci-wrap" id="ciMap"></div>
+      <ul class="ci-legend" id="ciLegend"></ul>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="ph">Material per al taller</div>
+      <div class="pb" id="ciParts"></div>
+    </div>
+    <div class="panel">
+      <div class="ph">Comprova el circuit</div>
+      <div class="pb">
+        <p class="note">Aquesta taula s'ha calculat a partir del circuit. Compara-la amb la taula de veritat del teu problema.</p>
+        <div class="tt-wrap" id="ciTT" style="max-height:380px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose" style="max-width:none">
+    <h3>Les portes lògiques</h3>
+    <div class="gates-ref" id="gatesRef"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Notació: <span class="nb">A</span> = A negada. Els mintermes es numeren amb A com a bit de més pes (m = A·8 + B·4 + C·2 + D en 4 variables). Enllaç directe per nivell: afegeix <code>#eso</code> o <code>#batx</code> al final de l'adreça.</div></footer>
+
+<script>
+(()=>{
+"use strict";
+const VARS=['A','B','C','D'];
+let level='eso';
+const GRAY2=['00','01','11','10'];
+const LAY={
+  2:{cv:1,cc:['0','1'],rc:['0','1'],cl:'A',rl:'B'},
+  3:{cv:2,cc:GRAY2,rc:['0','1'],cl:'AB',rl:'C'},
+  4:{cv:2,cc:GRAY2,rc:GRAY2,cl:'AB',rl:'CD'}
+};
+const GC=n=>`var(--g${(n%8)+1})`;
+let uid=0;
+const $=s=>document.querySelector(s);
+const range=n=>[...Array(n).keys()];
+const bits=(m,n)=>m.toString(2).padStart(n,'0');
+const covers=(cube,m)=>{const b=bits(m,cube.length);for(let i=0;i<cube.length;i++){if(cube[i]!=='-'&&cube[i]!==b[i])return false}return true};
+const cubeCells=(cube)=>range(1<<cube.length).filter(m=>covers(cube,m));
+const litCount=c=>[...c].filter(ch=>ch!=='-').length;
+const isSub=(a,b)=>{for(let i=0;i<a.length;i++){if(b[i]!=='-'&&b[i]!==a[i])return false}return true}; // a ⊆ b
+function allCubes(n){let r=[''];for(let i=0;i<n;i++){r=r.flatMap(s=>[s+'0',s+'1',s+'-'])}return r}
+function cubeOfSet(set,n){const s=[...set].sort((a,b)=>a-b);return allCubes(n).find(c=>{const cc=cubeCells(c);return cc.length===s.length&&cc.every((m,i)=>m===s[i])})||null}
+function posOf(n,m){const b=bits(m,n),L=LAY[n];return{c:L.cc.indexOf(b.slice(0,L.cv)),r:L.rc.indexOf(b.slice(L.cv))}}
+function mAt(n,r,c){const L=LAY[n];return parseInt(L.cc[c]+L.rc[r],2)}
+
+/* ---------- Quine–McCluskey + cobertura mínima ---------- */
+function primesOf(n,targets,dcs){
+  const all=[...new Set([...targets,...dcs])];
+  if(!all.length)return[];
+  let level=all.map(m=>bits(m,n));const primes=new Set();
+  while(level.length){
+    const used=new Set(),next=new Set();
+    for(let i=0;i<level.length;i++)for(let j=i+1;j<level.length;j++){
+      const a=level[i],b=level[j];let d=-1,ok=true;
+      for(let k=0;k<n;k++){if(a[k]!==b[k]){if(a[k]==='-'||b[k]==='-'||d>=0){ok=false;break}d=k}}
+      if(ok&&d>=0){used.add(a);used.add(b);next.add(a.slice(0,d)+'-'+a.slice(d+1))}
+    }
+    level.forEach(t=>{if(!used.has(t))primes.add(t)});
+    level=[...next];
+  }
+  return[...primes];
+}
+function solve(n,targets,dcs){
+  if(!targets.length)return[];
+  const primes=primesOf(n,targets,dcs).filter(p=>targets.some(m=>covers(p,m)));
+  let best=null,bestL=0;
+  (function rec(ch,unc){
+    if(!unc.length){const L=ch.reduce((s,c)=>s+litCount(c),0);if(!best||ch.length<best.length||(ch.length===best.length&&L<bestL)){best=[...ch];bestL=L}return}
+    if(best&&ch.length+1>best.length)return;
+    const m=unc[0];
+    primes.filter(p=>covers(p,m)).sort((a,b)=>litCount(a)-litCount(b)).forEach(p=>rec([...ch,p],unc.filter(x=>!covers(p,x))));
+  })([],[...targets].sort((a,b)=>a-b));
+  return best.sort((a,b)=>litCount(a)-litCount(b)||cubeCells(a)[0]-cubeCells(b)[0]);
+}
+
+/* ---------- Format d'expressions ---------- */
+const lit=(v,neg)=>neg?`<span class="nb">${v}</span>`:v;
+function termHTML(cube,mode){
+  if(mode==='pos'){
+    const l=[...cube].map((ch,i)=>ch==='-'?null:lit(VARS[i],ch==='1')).filter(Boolean);
+    if(!l.length)return'0';
+    return l.length>1?'('+l.join(' + ')+')':l[0];
+  }
+  const l=[...cube].map((ch,i)=>ch==='-'?'':lit(VARS[i],ch==='0')).join('');
+  return l||'1';
+}
+function exprHTML(cubes,mode,colored=true){
+  if(!cubes.length)return mode==='pos'?'1':'0';
+  return cubes.map((c,i)=>colored?`<span class="t" style="--gc:${GC(i)}">${termHTML(c,mode)}</span>`:termHTML(c,mode)).join(mode==='pos'?' · ':' + ');
+}
+function explainHTML(cube,n,mode){
+  const cells=cubeCells(cube);
+  const elim=[...cube].map((c,i)=>c==='-'?VARS[i]:null).filter(Boolean);
+  const keep=[...cube].map((c,i)=>c==='-'?null:{v:VARS[i],b:c}).filter(Boolean);
+  let s=`Cel·les ${cells.map(m=>'m'+m).join(', ')} (${cells.length} cel·l${cells.length>1?'es':'a'}). `;
+  s+=elim.length?`Canvien ${elim.join(', ')} → s'elimin${elim.length>1?'en':'a'}. `:`No canvia cap variable. `;
+  if(keep.length){
+    s+='Es mantenen: '+keep.map(k=>`${k.v}=${k.b} → ${mode==='pos'?lit(k.v,k.b==='1'):lit(k.v,k.b==='0')}`).join(', ')+'.';
+  }else s+='El grup ocupa tot el mapa.';
+  return s;
+}
+function parseList(str,n){
+  const max=(1<<n)-1;const out=new Set();
+  const parts=str.split(/[\s,;]+/).filter(Boolean);
+  for(const p of parts){
+    const r=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(r){const a=+r[1],b=+r[2];if(a>max||b>max)throw`El minterme ${Math.max(a,b)} no existeix amb ${n} variables (màxim ${max}).`;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)out.add(i);continue}
+    if(!/^\d+$/.test(p))throw`«${p}» no és un número de minterme.`;
+    const v=+p;if(v>max)throw`El minterme ${v} no existeix amb ${n} variables (màxim ${max}).`;
+    out.add(v);
+  }
+  return[...out].sort((a,b)=>a-b);
+}
+
+/* ---------- Dibuix del mapa (SVG) ---------- */
+function segs(set,L){
+  const s=[...set].sort((a,b)=>a-b);
+  if(s.length===L||s[s.length-1]-s[0]+1===s.length)return[[s[0],s[s.length-1]+1]];
+  // dona la volta: hi ha un forat al mig
+  const tailStart=s.find((v,i)=>i>0&&v!==s[i-1]+1);
+  const headEnd=s[s.indexOf(tailStart)-1];
+  return[[tailStart,L+0.7],[-0.7,headEnd+1]];
+}
+function mapSVG(o){
+  const n=o.n,L=LAY[n],cs=o.cs||60,cols=L.cc.length,rows=L.rc.length;
+  const Lm=Math.round(cs*1.0)+14,Tm=Math.round(cs*0.85)+12;
+  const W=Lm+cols*cs+6,H=Tm+rows*cs+6;
+  const fsV=cs*0.4,fsI=Math.max(8.5,cs*0.19),fsH=Math.max(10,cs*0.25);
+  const id='kc'+(++uid);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" class="kmap" role="group" aria-label="${o.label||'Mapa de Karnaugh de '+n+' variables'}">`;
+  s+=`<defs><clipPath id="${id}"><rect x="${Lm-1}" y="${Tm-1}" width="${cols*cs+2}" height="${rows*cs+2}"/></clipPath></defs>`;
+  s+=`<line class="km-diag" x1="${Lm*0.12}" y1="${Tm*0.12}" x2="${Lm}" y2="${Tm}"/>`;
+  s+=`<text class="km-var" x="${Lm-6}" y="${Tm*0.42}" text-anchor="end" font-size="${fsH}">${L.cl}</text>`;
+  s+=`<text class="km-var" x="${Lm*0.08}" y="${Tm-4}" font-size="${fsH}">${L.rl}</text>`;
+  L.cc.forEach((c,i)=>{s+=`<text class="km-code" x="${Lm+i*cs+cs/2}" y="${Tm-8}" text-anchor="middle" font-size="${fsH*0.9}">${c}</text>`});
+  L.rc.forEach((c,i)=>{s+=`<text class="km-code" x="${Lm-8}" y="${Tm+i*cs+cs/2+fsH*0.33}" text-anchor="end" font-size="${fsH*0.9}">${c}</text>`});
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const m=mAt(n,r,c),x=Lm+c*cs,y=Tm+r*cs;
+    const cls=(o.cellClass?o.cellClass(m):'')+(o.onCell?' click':'');
+    const v=o.values?o.values[m]:undefined;
+    const txt=o.text?o.text(m):(v===undefined||v===null||v===''?'':String(v));
+    const vcls=v===0||v==='0'?'zero':(v==='X'?'x':'');
+    const aria=`m${m}${txt!==''?', valor '+txt:''}`;
+    s+=`<g class="km-cell ${cls}" data-m="${m}"${o.onCell?` tabindex="0" role="button"`:''} aria-label="${aria}">`;
+    s+=`<rect x="${x}" y="${y}" width="${cs}" height="${cs}"/>`;
+    if(o.showIdx!==false)s+=`<text class="km-idx" x="${x+4}" y="${y+fsI+2}" font-size="${fsI}">${m}</text>`;
+    if(txt!=='')s+=`<text class="km-val ${vcls}" x="${x+cs/2}" y="${y+cs/2+fsV*0.38+(o.showIdx!==false?cs*0.05:0)}" text-anchor="middle" font-size="${o.textSize?o.textSize*cs:fsV}">${txt}</text>`;
+    s+=`</g>`;
+  }
+  for(let c=1;c<cols;c++)s+=`<line class="km-inner" x1="${Lm+c*cs}" y1="${Tm}" x2="${Lm+c*cs}" y2="${Tm+rows*cs}"/>`;
+  for(let r=1;r<rows;r++)s+=`<line class="km-inner" x1="${Lm}" y1="${Tm+r*cs}" x2="${Lm+cols*cs}" y2="${Tm+r*cs}"/>`;
+  s+=`<rect class="km-outer" x="${Lm}" y="${Tm}" width="${cols*cs}" height="${rows*cs}"/>`;
+  (o.groups||[]).forEach((g,k)=>{
+    const cells=cubeCells(g.cube);
+    const cset=new Set(),rset=new Set();
+    cells.forEach(m=>{const p=posOf(n,m);cset.add(p.c);rset.add(p.r)});
+    const inset=cs*0.07+((g.slot??k)%4)*cs*0.045,rx=cs*0.2;
+    const col=g.color||GC(k);
+    s+=`<g class="km-g${g.dim?' dim':''}" clip-path="url(#${id})">`;
+    segs(cset,cols).forEach(([c0,c1])=>segs(rset,rows).forEach(([r0,r1])=>{
+      s+=`<rect x="${Lm+c0*cs+inset}" y="${Tm+r0*cs+inset}" width="${(c1-c0)*cs-2*inset}" height="${(r1-r0)*cs-2*inset}" rx="${rx}" style="fill:${col};stroke:${col}"/>`;
+    }));
+    s+=`</g>`;
+  });
+  return s+`</svg>`;
+}
+function mount(el,o){
+  el.innerHTML=mapSVG(o);
+  el.onclick=e=>{const c=e.target.closest('[data-m]');if(c&&o.onCell)o.onCell(+c.dataset.m)};
+  el.onkeydown=e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const c=e.target.closest('[data-m]');if(!c||!o.onCell)return;
+    e.preventDefault();const m=c.dataset.m;o.onCell(+m);
+    const again=el.querySelector(`[data-m="${m}"]`);if(again)again.focus();
+  };
+}
+function ttHTML(n,vals,clickable){
+  let s='<table class="tt"><thead><tr><th>m</th>'+VARS.slice(0,n).map(v=>`<th>${v}</th>`).join('')+'<th>F</th></tr></thead><tbody>';
+  range(1<<n).forEach(m=>{
+    const v=vals[m];const b=bits(m,n);
+    s+=`<tr class="${v===1?'one':''}"><td class="m">${m}</td>${[...b].map(x=>`<td>${x}</td>`).join('')}<td class="f">${clickable?`<button type="button" data-tm="${m}" aria-label="F per a m${m}: ${v}">${v}</button>`:`<b>${v}</b>`}</td></tr>`;
+  });
+  return s+'</tbody></table>';
+}
+const sigma=(ones,dcs,n)=>`F(${VARS.slice(0,n).join(',')}) = Σm(${ones.join(', ')||'—'})${dcs.length?` + d(${dcs.join(', ')})`:''}`;
+
+/* ===================== NAVEGACIÓ ===================== */
+const VIEWS=['teoria','exemples','laboratori','practica','circuits'];
+function route(){
+  const h=location.hash.replace('#','');if((h==='eso'||h==='batx')&&h!==level)setLevel(h);const v=VIEWS.includes(h)?h:'teoria';
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});if(v==='circuits'&&typeof renderCirc==='function')renderCirc();
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:Math.min(window.scrollY,document.querySelector('nav.tabs').offsetTop)})});
+
+/* ===================== TEORIA ===================== */
+let adjOrigin=0;
+function renderAdj(){
+  const nb=range(4).map(i=>adjOrigin^(1<<(3-i)));
+  mount($('#adjMap'),{n:4,cs:62,text:m=>bits(m,4),textSize:0.24,
+    cellClass:m=>m===adjOrigin?'origin':(nb.includes(m)?'adj':''),
+    onCell:m=>{adjOrigin=m;renderAdj()},label:'Mapa per explorar cel·les veïnes'});
+  const ob=bits(adjOrigin,4);
+  const rows=range(4).map(i=>{const m=adjOrigin^(1<<(3-i));const b=bits(m,4);
+    return `<div>m${m} = <span class="bits">${[...b].map((x,j)=>j===i?`<em>${x}</em>`:x).join('')}</span> · canvia <b>${VARS[i]}</b></div>`}).join('');
+  const p=posOf(4,adjOrigin);const edge=(p.r===0||p.r===3||p.c===0||p.c===3);
+  $('#adjInfo').innerHTML=`<div><b>m${adjOrigin} = <span class="bits">${ob}</span></b> té 4 veïns (en blau):</div>${rows}${edge?'<div class="note">Fixa\'t que algun veí és a l\'altre extrem del mapa: els costats es toquen.</div>':''}`;
+}
+function renderGallery(){
+  const items=[
+    {ok:true,t:'Parella',d:'2 cel·les: s\'elimina 1 variable.',cube:'01-1'},
+    {ok:true,t:'Quartet en fila',d:'4 cel·les en línia.',cube:'--11'},
+    {ok:true,t:'Quadrat',d:'4 cel·les en quadrat.',cube:'-1-1'},
+    {ok:true,t:'Pels extrems',d:'La primera i l\'última columna es toquen.',cube:'-000'},
+    {ok:true,t:'Les 4 cantonades',d:'També són adjacents entre elles.',cube:'-0-0'},
+    {ok:true,t:'Octet',d:'8 cel·les: queda 1 sola variable.',cube:'-1--'},
+    {ok:false,t:'Tres cel·les',d:'3 no és potència de 2. Fes dues parelles.',cells:[5,7,13]},
+    {ok:false,t:'En diagonal',d:'Les cel·les en diagonal no són veïnes.',cells:[5,15]},
+    {ok:false,t:'Sis cel·les',d:'6 no és potència de 2. Fes dos quartets.',cells:[0,1,4,5,12,13]},
+  ];
+  const g=$('#gallery');g.innerHTML='';
+  items.forEach(it=>{
+    const f=document.createElement('figure');
+    const cells=it.cube?cubeCells(it.cube):it.cells;
+    const vals=range(16).map(m=>cells.includes(m)?1:'');
+    f.innerHTML=mapSVG({n:4,cs:30,values:vals,showIdx:false,groups:it.cube?[{cube:it.cube,color:'var(--g1)'}]:[],cellClass:m=>!it.ok&&cells.includes(m)?'bad':'',label:it.t})+
+      `<figcaption><span class="tag ${it.ok?'ok':'bad'}">${it.ok?'Correcte':'Incorrecte'}</span><b>${it.t}</b>${it.d}${it.cube?` → <b>${termHTML(it.cube)}</b>`:''}</figcaption>`;
+    g.appendChild(f);
+  });
+}
+
+/* ===================== EXEMPLES ===================== */
+const EX_TIMBRE={title:'Timbre amb dos polsadors',sub:'2 variables',n:2,ones:[1,2,3],dcs:[],groups:['1-','-1'],
+   ctx:'Un timbre F sona quan es prem el polsador A, el polsador B o tots dos alhora.',
+   notes:['La columna A = 1 té dos 1 (m2 i m3): formen una parella vertical.','La fila B = 1 també té dos 1 (m1 i m3). El m3 ja era en un grup, però el podem tornar a fer servir: així el grup és més gran.']};
+const EX_JUTGES={title:'Votació de tres jutges',sub:'3 variables - tres parelles',n:3,ones:[3,5,6,7],dcs:[],groups:['-11','1-1','11-'],
+   ctx:'Tres jutges A, B i C voten sí (1) o no (0). El llum verd F s\'encén quan almenys dos jutges voten sí.',
+   notes:['m3 i m7 són veïns: només canvia A. Es mantenen B = 1 i C = 1.','m5 i m7: les columnes 11 i 10 són veïnes. Només canvia B.','m6 i m7: parella vertical, només canvia C. El m7 és a tots tres grups i no passa res.']};
+const EX_CLASSIC={title:'Funció de 4 variables',sub:'Octet i grups que donen la volta',n:4,ones:[0,1,2,4,5,6,8,9,12,13,14],dcs:[],groups:['--0-','0--0','-1-0'],
+   ctx:'Simplifica la funció F = Σm(0, 1, 2, 4, 5, 6, 8, 9, 12, 13, 14). És un exemple clàssic: té 11 mintermes!',
+   notes:['Comencem pel grup més gran: les dues files de dalt (CD = 00 i CD = 01) són plenes d\'1. És un octet de 8 cel·les.','Queden m2, m6 i m14 sense cobrir. m2 i m6 s\'agrupen amb m0 i m4: la fila de dalt i la de baix es toquen.','Finalment m14 s\'agrupa amb m4, m6 i m12, també donant la volta de dalt a baix.']};
+const EX={
+ eso:[EX_TIMBRE,
+  {title:'Porta del garatge',sub:'3 variables - un quartet',n:3,ones:[3,4,5,6,7],dcs:[],groups:['1--','-11'],
+   ctx:'La porta d\'un garatge s\'obre (F = 1) si el propietari prem el comandament (A = 1), o bé si hi ha un cotxe davant (B = 1) i és de dia (C = 1).',
+   notes:['Les columnes AB = 11 i AB = 10 són plenes d\'1: és un quartet. Canvien B i C; només es manté A = 1.','Queda m3 sense cobrir. S\'agrupa amb el seu veí m7: canvia A i es mantenen B = 1 i C = 1.']},
+  EX_JUTGES,
+  {title:'Primer mapa de 4 variables',sub:'Un quadrat i una parella pels extrems',n:4,ones:[0,5,7,8,13,15],dcs:[],groups:['-1-1','-000'],
+   ctx:'Simplifica F = Σm(0, 5, 7, 8, 13, 15). Veuràs un quadrat al centre del mapa i una parella que dona la volta.',
+   notes:['m5, m7, m13 i m15 formen un quadrat al centre. Canvien A i C; es mantenen B = 1 i D = 1.','m0 i m8 semblen lluny, però són a la primera i a l\'última columna de la mateixa fila: són veïns! Només canvia A.']},
+ ],
+ batx:[EX_CLASSIC,
+  {title:'Comparador de 2 bits',sub:'Problema de disseny',n:4,ones:[4,8,9,12,13,14],dcs:[],groups:['1-0-','-100','11-0'],
+   ctx:'Un comparador rep dos nombres de 2 bits: X = AB i Y = CD. La sortida F val 1 quan X > Y. Per exemple, X = 10 (2) i Y = 01 (1) dona F = 1, que és el m9.',
+   notes:['m8, m9, m12 i m13 formen un quadrat (columnes AB = 11 i 10, files CD = 00 i 01). Vol dir: si A = 1 i C = 0, X ja és més gran que Y.','m4 només es pot agrupar amb m12: és un implicant essencial. Parella horitzontal a la fila CD = 00.','m14 només es pot agrupar amb m12 (la fila de dalt i la de baix es toquen). És un altre implicant essencial.']},
+  {title:'Display de 7 segments',sub:'Segment e, amb indiferents',n:4,ones:[0,2,6,8],dcs:[10,11,12,13,14,15],groups:['-0-0','--10'],
+   ctx:'Un descodificador rep un dígit decimal en BCD (ABCD, amb A el bit de més pes) i ha d\'encendre el segment e. Aquest segment s\'encén amb els dígits 0, 2, 6 i 8. Les combinacions de 10 a 15 no arribaran mai: són indiferents (X).',
+   notes:['Les quatre cantonades (m0, m2, m8 i m10) són veïnes. m10 és una X i la fem servir com un 1 perquè el grup sigui més gran.','m6 s\'agrupa amb m2, m14 (X) i m10 (X): és la fila CD = 10 sencera.']},
+  {title:'Producte de sumes',sub:'Agrupant els 0',n:4,mode:'pos',ones:[0,1,2,3,8,9,10,11,12,14],dcs:[],groups:['01--','-1-1'],
+   ctx:'Expressa F = Σm(0, 1, 2, 3, 8, 9, 10, 11, 12, 14) com a producte de sumes. Només hi ha sis 0 (m4, m5, m6, m7, m13, m15), així que agruparem els 0.',
+   notes:['Els 0 de la columna AB = 01 formen un quartet vertical. Es mantenen A = 0 i B = 1. En agrupar 0 la lectura s\'inverteix: A = 0 → A i B = 1 → B̄.','m13 i m15 s\'agrupen amb m5 i m7 en un quadrat. Es mantenen B = 1 i D = 1, que donen B̄ i D̄.'],
+   final:'Si obres aquest mapa al Laboratori i agrupes els 1, obtindràs F = B̄ + AD̄. Les dues expressions són equivalents: fan exactament el mateix.'},
+ ]};
+const EXL=()=>EX[level];
+let exI=0,exS=0;
+function exVals(e){return range(1<<e.n).map(m=>e.ones.includes(m)?1:e.dcs.includes(m)?'X':0)}
+function renderExTabs(){
+  $('#exTabs').innerHTML=EXL().map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===exI}">${e.title}<small>${e.sub}</small></button>`).join('');
+}
+function renderEx(){
+  const e=EXL()[exI],k=e.groups.length,last=k+1,md=e.mode||'sop';
+  $('#exTitle').textContent=e.title;
+  $('#exDots').innerHTML=range(last+1).map(i=>`<i class="${i<=exS?'on':''}"></i>`).join('');
+  const shown=exS===0?[]:e.groups.slice(0,Math.min(exS,k));
+  mount($('#exMap'),{n:e.n,cs:e.n===2?80:66,values:exVals(e),
+    groups:shown.map((c,i)=>({cube:c,dim:exS<=k&&i<exS-1}))});
+  $('#exPrev').disabled=exS===0;
+  $('#exNext').textContent=exS===last?'Torna a començar':'Següent →';
+  let h='';
+  if(exS===0){
+    h=`<h3>Pas 1 - Omplim el mapa</h3><p>${e.ctx}</p><p class="formula">${sigma(e.ones,e.dcs,e.n)}</p>
+    <p>Posem un <b>1</b> a les cel·les ${e.ones.map(m=>'m'+m).join(', ')}${e.dcs.length?`, una <b>X</b> a ${e.dcs.map(m=>'m'+m).join(', ')}`:''} i un 0 a la resta.${md==='pos'?' Aquesta vegada farem els grups amb els <b>0</b>.':''} Fixa't en el número petit de cada cel·la: és el número de minterme.</p>
+    <details><summary>Taula de veritat</summary><div class="tt-wrap" style="margin-top:8px;max-height:300px">${ttHTML(e.n,exVals(e),false)}</div></details>`;
+  }else if(exS<=k){
+    const c=e.groups[exS-1];
+    h=`<h3>Pas ${exS+1} - Grup ${exS} <span class="t" style="--gc:${GC(exS-1)};border-bottom:4px solid var(--gc)">${termHTML(c,md)}</span></h3>
+    <p>${e.notes[exS-1]}</p><div class="msg info">${explainHTML(c,e.n,md)}</div>
+    <p class="note">Terme obtingut: <b>${termHTML(c,md)}</b></p>`;
+  }else{
+    const nT=md==='pos'?(1<<e.n)-e.ones.length-e.dcs.length:e.ones.length,can=nT*e.n,simp=e.groups.reduce((s,c)=>s+litCount(c),0);
+    h=`<h3>Resultat</h3><p>${md==='pos'?'Multipliquem les sumes de tots els grups:':'Sumem els termes de tots els grups:'}</p>
+    <div class="expr">F = ${exprHTML(e.groups,md)}</div>
+    <div class="stats"><div><b>${nT}</b><span>Termes canònics</span></div><div><b>${can}</b><span>Literals canònics</span></div><div><b>${e.groups.length}</b><span>Termes simplif.</span></div><div><b>${simp}</b><span>Literals simplif.</span></div></div>
+    <p>Menys literals vol dir un circuit amb menys portes lògiques: més barat, més petit i més ràpid.</p>${e.final?`<div class="callout">${e.final}</div>`:''}
+    <div class="row"><button class="btn" data-open-lab>Obre aquest mapa al Laboratori</button><button class="btn" data-open-pr>Practica aquest exercici</button><button class="btn" data-open-ci>Fes-ne el circuit</button></div>`;
+  }
+  $('#exText').innerHTML=h;
+  $('#exTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===exI));
+}
+$('#exTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;exI=+b.dataset.i;exS=0;renderEx()});
+$('#exPrev').onclick=()=>{if(exS>0){exS--;renderEx()}};
+$('#exNext').onclick=()=>{const last=EXL()[exI].groups.length+1;exS=exS===last?0:exS+1;renderEx()};
+$('#exText').addEventListener('click',ev=>{
+  const e=EXL()[exI];
+  if(ev.target.closest('[data-open-lab]')){lab.n=e.n;lab.vals=exVals(e);lab.mode=e.mode||'sop';renderLab();location.hash='laboratori'}
+  if(ev.target.closest('[data-open-ci]')){lab.n=e.n;lab.vals=exVals(e);lab.mode=e.mode||'sop';renderLab();circ.src='lab';location.hash='circuits'}
+  if(ev.target.closest('[data-open-pr]')){startPractice(e.n,e.ones,e.dcs,e.mode||'sop');location.hash='practica'}
+});
+
+/* ===================== LABORATORI ===================== */
+const lab={n:4,mode:'sop',vals:range(16).map(m=>[0,1,2,4,5,6,8,9,12,13,14].includes(m)?1:0)};
+const nextVal=v=>level==='eso'?(v===1?0:1):(v===0?1:v===1?'X':0);
+function labCell(m){lab.vals[m]=nextVal(lab.vals[m]);renderLab()}
+function renderLab(){
+  const n=lab.n,vals=lab.vals;
+  const ones=range(1<<n).filter(m=>vals[m]===1),dcs=range(1<<n).filter(m=>vals[m]==='X'),zeros=range(1<<n).filter(m=>vals[m]===0);
+  const mode=lab.mode;
+  const sol=solve(n,mode==='sop'?ones:zeros,dcs);
+  $('#labN').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+  $('#labMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('#labModeLbl').textContent=mode==='sop'?'Forma SOP':'Forma POS';
+  mount($('#labMap'),{n,cs:n===2?84:n===3?72:66,values:vals,groups:sol.map(c=>({cube:c})),onCell:labCell});
+  if(document.activeElement!==$('#labOnes'))$('#labOnes').value=ones.join(', ');
+  if(document.activeElement!==$('#labDcs'))$('#labDcs').value=dcs.join(', ');
+  const can=mode==='sop'?ones.length:zeros.length;
+  const simpL=sol.reduce((s,c)=>s+litCount(c),0);
+  const canon=mode==='sop'?sigma(ones,dcs,n):`F(${VARS.slice(0,n).join(',')}) = ΠM(${zeros.join(', ')||'—'})${dcs.length?` · d(${dcs.join(', ')})`:''}`;
+  let r=`<div><div class="note">Forma canònica</div><div class="formula">${canon}</div></div>`;
+  r+=`<div><div class="note">Funció simplificada</div><div class="expr">F = ${exprHTML(sol,mode)}</div></div>`;
+  r+=`<div class="stats"><div><b>${can}</b><span>${mode==='sop'?'Mintermes':'Maxtermes'}</span></div><div><b>${can*n}</b><span>Literals abans</span></div><div><b>${sol.length}</b><span>Grups</span></div><div><b>${simpL}</b><span>Literals després</span></div></div>`;
+  if(!ones.length)r+=`<div class="msg info">No hi ha cap 1: la funció val sempre 0.</div>`;
+  else if(!zeros.length)r+=`<div class="msg info">No hi ha cap 0: la funció val sempre 1.</div>`;
+  r+=`<div class="row"><button class="btn" id="labToPr" type="button">Practica amb aquest mapa</button><button class="btn" id="labToCi" type="button">Fes-ne el circuit</button></div>`;
+  $('#labResult').innerHTML=r;
+  $('#labToCi').onclick=()=>{circ.src='lab';location.hash='circuits'};
+  $('#labToPr').onclick=()=>{if(ones.length<1){$('#labFormMsg').innerHTML='<div class="msg bad">Posa almenys un 1 al mapa per poder practicar.</div>';return}startPractice(n,ones,dcs,mode);location.hash='practica'};
+  $('#labExplain').innerHTML=sol.length?`<ul class="glist">${sol.map((c,i)=>`<li style="--gc:${GC(i)}"><span class="sw"></span><div><span class="gt">${termHTML(c,mode)}</span><small>${explainHTML(c,n,mode)}</small></div><span></span></li>`).join('')}</ul>${mode==='pos'?'<p class="note">En agrupar 0, cada grup dóna una suma i les variables es llegeixen invertides (0 → A, 1 → <span class="nb">A</span>). La funció és el producte de totes les sumes.</p>':''}`:'<p class="note">No hi ha res a agrupar.</p>';
+  $('#labTT').innerHTML=ttHTML(n,vals,true);
+}
+$('#labTT').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b)labCell(+b.dataset.tm)});
+$('#labN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(n===lab.n)return;
+  const old=lab;const nv=range(1<<n).map(m=>m<(1<<old.n)?old.vals[m]:0);lab.n=n;lab.vals=nv;$('#labFormMsg').innerHTML='';renderLab()});
+$('#labMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lab.mode=b.dataset.mode;renderLab()});
+$('#labClear').onclick=()=>{lab.vals=range(1<<lab.n).map(()=>0);renderLab()};
+$('#labRand').onclick=()=>{const f=randomFunc(lab.n,level==='batx'&&lab.n===4&&Math.random()<0.4);lab.vals=range(1<<lab.n).map(m=>f.ones.includes(m)?1:f.dcs.includes(m)?'X':0);renderLab()};
+$('#labForm').addEventListener('submit',e=>{e.preventDefault();
+  try{const n=lab.n;const o=parseList($('#labOnes').value,n),d=level==='batx'?parseList($('#labDcs').value,n):[];
+    const both=o.filter(m=>d.includes(m));if(both.length)throw`El minterme ${both[0]} no pot ser alhora 1 i X.`;
+    lab.vals=range(1<<n).map(m=>o.includes(m)?1:d.includes(m)?'X':0);$('#labFormMsg').innerHTML='';
+    document.activeElement.blur();renderLab();
+  }catch(err){$('#labFormMsg').innerHTML=`<div class="msg bad">${err}</div>`}
+});
+
+/* ===================== PRÀCTICA ===================== */
+function randomFunc(n,withDC,mode='sop'){
+  for(let t=0;t<400;t++){
+    const N=1<<n;const ones=[],dcs=[];
+    range(N).forEach(m=>{const r=Math.random();if(r<0.42)ones.push(m);else if(withDC&&r<0.58)dcs.push(m)});
+    if(ones.length<3||ones.length+dcs.length>N-2)continue;
+    if(withDC&&dcs.length<2)continue;
+    const zeros=range(N).filter(m=>!ones.includes(m)&&!dcs.includes(m));
+    if(mode==='pos'&&zeros.length<3)continue;
+    const s=solve(n,mode==='pos'?zeros:ones,dcs);
+    if(s.length<2||s.length>(n===3?3:4))continue;
+    if(s.every(c=>litCount(c)===n))continue;
+    return{ones,dcs};
+  }
+  return n===3?{ones:[0,2,3,7],dcs:[]}:{ones:[0,1,2,4,5,6,8,9,12,13,14],dcs:[]};
+}
+const pr={mode:'sop',n:4,ones:[],dcs:[],stage:1,fill:true,student:[],groups:[],sel:new Set(),marks:{},sol:[],primes:[],msg:'',exprMsg:'',done:[false,false,false],exprVal:''};
+const prVal=m=>pr.ones.includes(m)?1:pr.dcs.includes(m)?'X':0;
+const prT=()=>pr.mode==='pos'?range(1<<pr.n).filter(m=>prVal(m)===0):pr.ones;
+const prBit=()=>pr.mode==='pos'?'0':'1';
+function startPractice(n,ones,dcs,mode='sop'){
+  if(level==='eso'){dcs=[];mode='sop'}
+  Object.assign(pr,{mode,showSol:false,n,ones:[...ones],dcs:[...dcs],groups:[],sel:new Set(),marks:{},msg:'',exprMsg:'',exprVal:'',done:[false,false,false]});
+  pr.fill=$('#prFill').checked;
+  pr.stage=pr.fill?1:2;
+  if(!pr.fill)pr.done[0]=true;
+  pr.student=range(1<<n).map(m=>pr.fill?'':prVal(m));
+  pr.sol=solve(n,prT(),dcs);pr.primes=primesOf(n,prT(),dcs);
+  renderPractice();
+}
+function newPractice(){
+  const lv=$('#prLevel').value;const n=lv==='3'?3:4;const mode=lv.startsWith('pos')?'pos':'sop';
+  const f=randomFunc(n,lv==='4x'||lv==='posx',mode);
+  startPractice(n,f.ones,f.dcs,mode);
+}
+function prCell(m){
+  if(pr.stage===1){
+    const v=pr.student[m];const hasX=pr.dcs.length>0;
+    pr.student[m]=v===''?1:v===1?(hasX?'X':''):'';
+    delete pr.marks[m];pr.msg='';
+  }else if(pr.stage===2){
+    pr.sel.has(m)?pr.sel.delete(m):pr.sel.add(m);pr.marks={};
+  }
+  renderPractice();
+}
+function checkFill(){
+  const wrong=range(1<<pr.n).filter(m=>{const s=pr.student[m]===''?0:pr.student[m];return s!==prVal(m)});
+  pr.marks={};wrong.forEach(m=>pr.marks[m]='wrong');
+  if(!wrong.length){
+    pr.done[0]=true;pr.stage=2;pr.student=range(1<<pr.n).map(prVal);
+    pr.msg=`<div class="msg ok"><b>Mapa correcte!</b> Ara fes els grups ${pr.mode==='pos'?'de <b>0</b>':'de 1'}: selecciona les cel·les d'un grup i prem «Afegeix el grup».</div>`;
+  }else{
+    pr.msg=`<div class="msg bad"><b>${wrong.length} cel·l${wrong.length>1?'es':'a'} incorrect${wrong.length>1?'es':'a'}</b> (en vermell). Recorda: les columnes van en ordre 00, 01, 11, 10, i el número petit de cada cel·la és el seu minterme.</div>`;
+  }
+  renderPractice();
+}
+function addGroup(){
+  const sel=[...pr.sel].sort((a,b)=>a-b),n=pr.n;
+  const fail=t=>{pr.msg=`<div class="msg bad">${t}</div>`;renderPractice()};
+  if(!sel.length)return fail('Selecciona primer les cel·les del grup fent-hi clic.');
+  if(![1,2,4,8,16].includes(sel.length))return fail(`Un grup ha de tenir 1, 2, 4, 8 o 16 cel·les. N'has seleccionat <b>${sel.length}</b>.`);
+  const cube=cubeOfSet(sel,n);
+  if(!cube)return fail('Aquestes cel·les no formen un rectangle de cel·les veïnes. Recorda que no valen les diagonals, però sí els grups que donen la volta pels extrems.');
+  const forb=pr.mode==='pos'?1:0;const z=sel.filter(m=>prVal(m)===forb);
+  if(z.length)return fail(`El grup inclou ${z.length>1?'cel·les':'una cel·la'} amb ${forb} (${z.map(m=>'m'+m).join(', ')}). Només pots agrupar ${prBit()}${pr.dcs.length?' i X':''}.`);
+  if(sel.every(m=>prVal(m)==='X'))return fail(`Un grup fet només de X no serveix: ha de cobrir almenys un ${prBit()}.`);
+  if(pr.groups.includes(cube))return fail('Ja tens aquest grup.');
+  pr.groups.push(cube);pr.sel.clear();pr.marks={};
+  const bigger=pr.primes.some(p=>p!==cube&&isSub(cube,p));
+  pr.msg=`<div class="msg ${bigger?'info':'ok'}">Grup afegit: <b>${termHTML(cube,pr.mode)}</b>.${bigger?' És vàlid, però <b>es podria fer més gran</b>. Pensa-hi abans de comprovar.':''}</div>`;
+  renderPractice();
+}
+function checkGroups(){
+  const n=pr.n,g=pr.groups;pr.marks={};
+  const T=prT(),b1=prBit();const unc=T.filter(m=>!g.some(c=>covers(c,m)));
+  const small=g.filter(c=>pr.primes.some(p=>p!==c&&isSub(c,p)));
+  const red=g.filter((c,i)=>T.filter(m=>covers(c,m)).every(m=>g.some((d,j)=>j!==i&&covers(d,m))));
+  const best=pr.sol.length,bestL=pr.sol.reduce((s,c)=>s+litCount(c),0),myL=g.reduce((s,c)=>s+litCount(c),0);
+  let out=[];
+  if(unc.length){unc.forEach(m=>pr.marks[m]='uncov');out.push(`<b>Falten ${b1} per cobrir:</b> ${unc.map(m=>'m'+m).join(', ')} (en taronja).`)}
+  if(small.length)out.push(`<b>Grups que es poden fer més grans:</b> ${small.map(c=>termHTML(c,pr.mode)).join(', ')}.`);
+  if(red.length&&!unc.length)out.push(`<b>Grups que sobren</b> (tots els seus ${b1} ja són a altres grups): ${red.map(c=>termHTML(c,pr.mode)).join(', ')}.`);
+  if(!unc.length&&!small.length&&!red.length&&g.length>best)out.push(`Tens ${g.length} grups, però es pot fer amb <b>${best}</b>. Prova una altra combinació.`);
+  if(!out.length&&g.length<=best&&myL<=bestL){
+    pr.done[1]=true;
+    pr.msg=`<div class="msg ok"><b>Perfecte!</b> Has trobat una agrupació mínima: ${g.length} grups i ${myL} literals. Ara escriu la funció.</div>`;
+    pr.stage=3;
+  }else if(!out.length){
+    out.push(`Totes les agrupacions són vàlides, però es pot arribar a ${bestL} literals (tu en tens ${myL}).`);
+    pr.msg=`<div class="msg bad">${out.join('<br>')}</div>`;
+  }else pr.msg=`<div class="msg bad">${out.join('<br>')}</div>`;
+  renderPractice();
+}
+/* Analitzador d'expressions: A'B + !C·D + (A+B)' */
+function parseExpr(str,n){
+  const toks=[];const s=str.replace(/\s+/g,'');
+  for(let i=0;i<s.length;i++){
+    const ch=s[i];
+    if(/[a-dA-D]/.test(ch)){const v=ch.toUpperCase();const idx=VARS.indexOf(v);if(idx>=n)throw`La variable ${v} no existeix en una funció de ${n} variables.`;toks.push({t:'v',i:idx})}
+    else if(ch==="'"||ch==='’'||ch==='̄')toks.push({t:'post'});
+    else if(ch==='!'||ch==='~'||ch==='¬')toks.push({t:'pre'});
+    else if(ch==='+'||ch==='|')toks.push({t:'or'});
+    else if(ch==='*'||ch==='·'||ch==='.'||ch==='&'||ch==='⋅')toks.push({t:'and'});
+    else if(ch==='('||ch===')')toks.push({t:ch});
+    else if(ch==='0'||ch==='1')toks.push({t:'c',v:+ch});
+    else throw`No entenc el símbol «${ch}».`;
+  }
+  let p=0;const peek=()=>toks[p];
+  function expr(){const a=[term()];while(peek()&&peek().t==='or'){p++;a.push(term())}return a.length>1?{t:'or',a}:a[0]}
+  function term(){const a=[fact()];while(peek()&&(peek().t==='and'||['v','c','(','pre'].includes(peek().t))){if(peek().t==='and')p++;a.push(fact())}return a.length>1?{t:'and',a}:a[0]}
+  function fact(){const k=peek();if(!k)throw'L\'expressió acaba de cop. Falta alguna variable.';
+    if(k.t==='pre'){p++;return{t:'not',a:fact()}}
+    let x;
+    if(k.t==='v'){p++;x={t:'v',i:k.i}}else if(k.t==='c'){p++;x={t:'c',v:k.v}}
+    else if(k.t==='('){p++;x=expr();if(!peek()||peek().t!==')')throw'Falta tancar un parèntesi.';p++}
+    else throw'Hi ha un operador mal col·locat.';
+    while(peek()&&peek().t==='post'){p++;x={t:'not',a:x}}
+    return x}
+  if(!toks.length)throw'Escriu una expressió.';
+  const tree=expr();if(p<toks.length)throw'Hi ha un parèntesi o operador que sobra.';
+  return tree;
+}
+function evalT(t,b){switch(t.t){case'v':return b[t.i]==='1'?1:0;case'c':return t.v;case'not':return 1-evalT(t.a,b);case'and':return t.a.every(x=>evalT(x,b))?1:0;case'or':return t.a.some(x=>evalT(x,b))?1:0}}
+const countLits=t=>t.t==='v'?1:t.t==='c'?0:t.t==='not'?countLits(t.a):t.a.reduce((s,x)=>s+countLits(x),0);
+function checkExpr(){
+  const v=$('#prExpr').value;pr.exprVal=v;
+  try{
+    const t=parseExpr(v,pr.n);
+    const bad=range(1<<pr.n).filter(m=>prVal(m)!=='X'&&evalT(t,bits(m,pr.n))!==prVal(m));
+    if(bad.length){pr.exprMsg=`<div class="msg bad"><b>No és equivalent.</b> Falla per a ${bad.slice(0,5).map(m=>`m${m} (hauria de valer ${prVal(m)})`).join(', ')}${bad.length>5?'…':''}.</div>`}
+    else{
+      const L=countLits(t),bestL=pr.sol.reduce((s,c)=>s+litCount(c),0);
+      if(L<=bestL){pr.done[2]=true;pr.exprMsg=`<div class="msg ok"><b>Correcte i mínima!</b> La teva expressió té ${L} literals. Solució: F = ${exprHTML(pr.sol,pr.mode,false)}</div>`}
+      else pr.exprMsg=`<div class="msg info"><b>És correcta</b>, però té ${L} literals i es pot simplificar fins a ${bestL}. Revisa els grups.</div>`;
+    }
+  }catch(err){pr.exprMsg=`<div class="msg bad">${err}</div>`}
+  renderPractice();
+  const inp=$('#prExpr');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+}
+function renderPractice(){
+  const n=pr.n;
+  const names=['Omple el mapa','Fes els grups','Escriu la funció'];
+  $('#prStages').innerHTML=names.map((t,i)=>`<div class="${pr.stage===i+1?'cur':''} ${pr.done[i]?'done':''}"><b>${i+1}. ${t}</b>${[pr.dcs.length?'Posa els 1 i les X al seu lloc':'Posa els 1 al seu lloc','Selecciona cel·les i afegeix grups','Comprova la teva expressió'][i]}</div>`).join('');
+  $('#prStatement').innerHTML=`<span class="formula" style="font-size:inherit">${sigma(pr.ones,pr.dcs,n)}</span>${pr.mode==='pos'?'<p class="callout" style="font-size:15px;margin-top:8px">Repte: expressa la funció com a <b>producte de sumes</b>. Fes els grups amb els <b>0</b>.</p>':''}`;
+  $('#prTT').innerHTML=ttHTML(n,range(1<<n).map(prVal),false);
+  $('#prHint').textContent=pr.stage===1?'Clic: buit → 1'+(pr.dcs.length?' → X':'')+' → buit':pr.stage===2?'Clic per seleccionar cel·les':'';
+  const vals=pr.stage===1?pr.student:range(1<<n).map(prVal);
+  mount($('#prMap'),{n,cs:n===3?74:66,values:vals,
+    groups:pr.groups.map(c=>({cube:c})).concat(pr.showSol?pr.sol.map((c,i)=>({cube:c,color:'var(--ink)',slot:i+2,dim:true})):[]),
+    cellClass:m=>(pr.sel.has(m)?'sel ':'')+(pr.marks[m]||''),
+    onCell:pr.stage<3?prCell:null});
+  let a='';
+  if(pr.stage===1)a=`<button class="btn primary" id="prCheckFill">Comprova el mapa</button>`;
+  else if(pr.stage===2)a=`<button class="btn primary" id="prAdd">Afegeix el grup</button><button class="btn" id="prClearSel">Desselecciona</button><button class="btn" id="prCheckG">Comprova els grups</button><button class="btn" id="prSol">${pr.showSol?'Amaga':'Mostra'} la solució</button>`;
+  else a=`<button class="btn" id="prBack">Torna als grups</button><button class="btn" id="prSol">${pr.showSol?'Amaga':'Mostra'} la solució</button>`;
+  $('#prActions').innerHTML=a;
+  let side='';
+  if(pr.stage===1){
+    $('#prSideTitle').textContent='Pas 1 - Omple el mapa';
+    side=`<p>Posa un <b>1</b> a cada minterme de la llista Σm${pr.dcs.length?' i una <b>X</b> a cada indiferent d()':''}. Les cel·les buides compten com a 0.</p>${pr.msg}`;
+  }else{
+    $('#prSideTitle').textContent=pr.stage===2?'Pas 2 - Els teus grups':'Pas 3 - Escriu la funció';
+    side=pr.msg;
+    side+=pr.groups.length?`<ul class="glist">${pr.groups.map((c,i)=>`<li style="--gc:${GC(i)}"><span class="sw"></span><div><span class="gt">${termHTML(c,pr.mode)}</span><small>${explainHTML(c,n,pr.mode)}</small></div>${pr.stage===2?`<button class="mini-del" data-del="${i}" aria-label="Esborra el grup ${i+1}">Esborra</button>`:'<span></span>'}</li>`).join('')}</ul>`:'<p class="note">Encara no has fet cap grup. Selecciona cel·les amb '+prBit()+' al mapa (es '+(level==='batx'?'pinten de turquesa':'tornen grogues')+') i prem «Afegeix el grup».</p>';
+    if(pr.groups.length)side+=`<div><div class="note">Amb els teus grups:</div><div class="expr" style="font-size:22px">F = ${exprHTML(pr.groups,pr.mode)}</div></div>`;
+    if(pr.stage===3){
+      side+=`<form id="prExprForm" class="row" style="align-items:flex-end"><div class="field"><label class="lbl" for="prExpr">F =</label><input type="text" id="prExpr" autocomplete="off" spellcheck="false" placeholder="${pr.mode==='pos'?"p. ex. (A+B')(C+D)":"p. ex. A'B + CD'"}" value="${pr.exprVal.replace(/"/g,'&quot;')}"></div><button class="btn primary" type="submit">Comprova</button></form>
+      <p class="note">Escriu la negació amb un apòstrof (A') o amb ! (!A). El producte pot ser A·B, A*B o simplement AB. La suma, amb +.${pr.mode==='pos'?' Cada suma va entre parèntesis: (A+B\')(C+D).':''}</p>${pr.exprMsg}`;
+    }
+    if(pr.showSol)side+=`<div class="msg info">Una solució mínima (contorns negres al mapa): <b>F = ${exprHTML(pr.sol,pr.mode,false)}</b>${pr.sol.length>0?` · ${pr.sol.length} grups`:''}</div>`;
+    if(pr.done[2])side+=`<button class="btn primary" id="prNext2">Següent exercici →</button>`;
+  }
+  $('#prSide').innerHTML=side;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('#prCheckFill',checkFill);on('#prAdd',addGroup);on('#prCheckG',checkGroups);
+  on('#prClearSel',()=>{pr.sel.clear();renderPractice()});
+  on('#prSol',()=>{pr.showSol=!pr.showSol;renderPractice()});
+  on('#prBack',()=>{pr.stage=2;pr.msg='';renderPractice()});
+  on('#prNext2',newPractice);
+  const f=$('#prExprForm');if(f)f.onsubmit=e=>{e.preventDefault();checkExpr()};
+}
+$('#prSide').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;pr.groups.splice(+b.dataset.del,1);pr.msg='';pr.marks={};renderPractice()});
+$('#prNew').onclick=()=>{pr.showSol=false;newPractice()};
+
+/* ===================== INICI ===================== */
+
+
+/* ===================== CIRCUITS ===================== */
+const circ={src:'lab',expr:"A'B + CD'",only:false,vals:[1,0,0,0]};
+const gfn=(t,ins)=>t==='AND'?+ins.every(x=>x):t==='OR'?+ins.some(x=>x):t==='NAND'?+!ins.every(x=>x):+!ins.some(x=>x);
+function gateSVG(type,x,y,h,cls,label){
+  const isOr=type==='OR'||type==='NOR',bub=type==='NAND'||type==='NOR';
+  let d,ox;
+  if(!isOr){d=`M${x} ${y} H${x+24} A22 ${h/2} 0 0 1 ${x+24} ${y+h} H${x} Z`;ox=x+46}
+  else{d=`M${x} ${y} Q${x+12} ${y+h/2} ${x} ${y+h} Q${x+34} ${y+h} ${x+50} ${y+h/2} Q${x+34} ${y} ${x} ${y} Z`;ox=x+50}
+  let svg=`<path class="gate ${cls}" d="${d}"/>`;
+  if(bub){svg+=`<circle class="gate ${cls}" cx="${ox+4.5}" cy="${y+h/2}" r="4.5"/>`;ox+=9}
+  if(label!==false)svg+=`<text class="gl" x="${x+(isOr?22:19)}" y="${y+h/2+3.5}" text-anchor="middle">${label||type}</text>`;
+  return{svg,out:ox,pinX:py=>isOr?x+24*((py-y)/h)*(1-(py-y)/h):x};
+}
+function varLabel(i,neg,x,y,anchor='middle'){
+  let s=`<text class="lab" x="${x}" y="${y}" text-anchor="${anchor}">${VARS[i]}</text>`;
+  if(neg){const dx=anchor==='start'?0:-4.5;s+=`<line class="ov" x1="${x+dx}" y1="${y-12}" x2="${x+dx+9.5}" y2="${y-12}"/>`}
+  return s;
+}
+function toTwoLevel(ast){
+  const litOf=t=>{if(t.t==='v')return{i:t.i,neg:false};if(t.t==='not'&&t.a.t==='v')return{i:t.a.i,neg:true};return null};
+  const group=(node,op)=>(node.t===op?node.a:[node]);
+  const collect=(items,inner,form)=>items.map(it=>{
+    const lits=group(it,inner).map(litOf);
+    if(lits.some(l=>!l))throw null;
+    const m=new Map();
+    for(const l of lits){if(m.has(l.i)&&m.get(l.i)!==l.neg)throw`Un terme conté ${VARS[l.i]} i ${VARS[l.i]} negada alhora. Aquest terme ${form==='sop'?'sempre val 0':'sempre val 1'}: treu-lo.`;m.set(l.i,l.neg)}
+    return[...m].map(([i,neg])=>({i,neg}));
+  });
+  try{return{form:'sop',terms:collect(group(ast,'or'),'and','sop')}}catch(e){if(typeof e==='string')throw e}
+  if(level==='batx'){try{return{form:'pos',terms:collect(group(ast,'and'),'or','pos')}}catch(e){if(typeof e==='string')throw e}}
+  throw level==='batx'?'Escriu la funció com a suma de productes (A\'B + CD) o com a producte de sumes ((A+B)(C+D\')).':'Escriu la funció com a suma de productes, per exemple A\'B + CD.';
+}
+function circuitModel(){
+  if(circ.src==='lab'){
+    const n=lab.n,vals=lab.vals,ones=range(1<<n).filter(m=>vals[m]===1),dcs=range(1<<n).filter(m=>vals[m]==='X'),zeros=range(1<<n).filter(m=>vals[m]===0);
+    const form=lab.mode,cubes=solve(n,form==='sop'?ones:zeros,dcs);
+    if(!cubes.length)return{n,constant:form==='sop'?0:1};
+    if(cubes.some(c=>!c.includes('0')&&!c.includes('1')))return{n,constant:form==='sop'?1:0};
+    const terms=cubes.map(c=>[...c].map((ch,i)=>ch==='-'?null:{i,neg:form==='sop'?ch==='0':ch==='1'}).filter(Boolean));
+    return{n,form,terms,title:exprHTML(cubes,form,false)};
+  }
+  const ast=parseExpr(circ.expr,4);
+  if(JSON.stringify(ast).includes('"t":"c"'))throw'No facis servir 0 ni 1 a l\'expressió.';
+  const tl=toTwoLevel(ast);
+  const n=Math.max(2,...tl.terms.flat().map(l=>l.i+1));
+  const cubes=tl.terms.map(t=>range(n).map(i=>{const l=t.find(x=>x.i===i);return !l?'-':(tl.form==='sop'?(l.neg?'0':'1'):(l.neg?'1':'0'))}).join(''));
+  return{n,form:tl.form,terms:tl.terms,title:exprHTML(cubes,tl.form,false)};
+}
+function layoutCircuit(M){
+  const only=circ.only&&level==='batx',form=M.form;
+  const L1=form==='sop'?(only?'NAND':'AND'):(only?'NOR':'OR');
+  const L2=form==='sop'?(only?'NAND':'OR'):(only?'NOR':'AND');
+  const needL2=M.terms.length>1||(only&&M.terms[0].length>1);
+  const slots=M.terms.map(t=>t.length===1?{pass:true,lits:[(only&&needL2)?{i:t[0].i,neg:!t[0].neg}:t[0]]}:{pass:false,lits:[...t].sort((a,b)=>a.i-b.i)});
+  const used=[...new Set(slots.flatMap(s=>s.lits.map(l=>l.i)))].sort((a,b)=>a-b);
+  const negNeed=new Set(slots.flatMap(s=>s.lits.filter(l=>l.neg).map(l=>l.i)));
+  const railX={},railN={};let x=40;
+  used.forEach(i=>{railX[i]=x;x+=32;if(negNeed.has(i)){railN[i]=x;x+=32}x+=10});
+  const lastRail=x-42,xG=lastRail+60;
+  let y=126;
+  slots.forEach(sl=>{const p=sl.lits.length;sl.h=sl.pass?30:Math.max(44,p*18+10);sl.y=y;sl.mid=y+sl.h/2;y+=sl.h+20});
+  const railBottom=y-10;
+  return{only,L1,L2,needL2,slots,used,negNeed,railX,railN,xG,railBottom};
+}
+function renderCirc(){
+  const T=$('#ciTitle');
+  $('#ciSrc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===circ.src));
+  $('#ciOnly').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.only==='1')===circ.only));
+  $('#ciForm').hidden=circ.src!=='expr';
+  let M;
+  try{M=circuitModel();$('#ciMsg').innerHTML=''}
+  catch(err){$('#ciMsg').innerHTML=`<div class="msg bad">${err}</div>`;return}
+  if(M.constant!==undefined){
+    T.textContent=`Circuit - F = ${M.constant}`;
+    $('#ciMap').innerHTML=`<p class="msg info">La funció val sempre <b>${M.constant}</b>: no cal cap porta. ${M.constant?'Connecta el llum directament a l\'alimentació.':'El llum no s\'encén mai.'}</p>`;
+    $('#ciLegend').innerHTML='';$('#ciParts').innerHTML='<p class="note">No cal cap xip.</p>';$('#ciTT').innerHTML='';return;
+  }
+  T.innerHTML=`Circuit - F = ${M.title}`;
+  const G=layoutCircuit(M),{slots,railX,railN,xG}=G;
+  const v=i=>circ.vals[i]?1:0;
+  const lit=l=>l.neg?1-v(l.i):v(l.i);
+  slots.forEach(sl=>{sl.ins=sl.lits.map(lit);sl.val=sl.pass?sl.ins[0]:gfn(G.L1,sl.ins)});
+  const F=G.needL2?gfn(G.L2,slots.map(s=>s.val)):slots[0].val;
+  const on=b=>b?' on':'';
+  let svg='',maxOut=xG+46;
+  // entrades i rails
+  G.used.forEach(i=>{
+    const X=railX[i],val=v(i);
+    svg+=`<g class="in${on(val)}" data-in="${i}" tabindex="0" role="button" aria-label="Entrada ${VARS[i]} = ${val}. Prem per canviar-la"><rect x="${X-18}" y="6" width="36" height="26" rx="4"/><text x="${X}" y="24" text-anchor="middle">${VARS[i]}=${val}</text></g>`;
+    svg+=`<path class="w${on(val)}" d="M${X} 32 V${G.railBottom}"/>`;
+    if(railN[i]!==undefined){
+      const N=railN[i],nv=1-val;
+      svg+=`<path class="w${on(val)}" d="M${X} 48 H${N} V58"/><circle class="dot${on(val)}" cx="${X}" cy="48" r="3.5"/>`;
+      svg+=`<path class="gate${on(nv)}" d="M${N-10} 58 H${N+10} L${N} 76 Z"/><circle class="gate${on(nv)}" cx="${N}" cy="80.5" r="4.5"/>`;
+      svg+=`<path class="w${on(nv)}" d="M${N} 85 V${G.railBottom}"/>`+varLabel(i,true,N+8,104,'start');
+    }
+  });
+  // portes de primer nivell
+  let gNum=0;
+  slots.forEach((sl,k)=>{
+    if(sl.pass)return;gNum++;
+    const g=gateSVG(G.L1,xG,sl.y,sl.h,on(sl.val));
+    sl.lits.forEach((l,j)=>{
+      const py=sl.y+sl.h*(j+1)/(sl.lits.length+1),rx=l.neg?railN[l.i]:railX[l.i],val=lit(l);
+      svg+=`<path class="w${on(val)}" d="M${rx} ${py} H${g.pinX(py)}"/><circle class="dot${on(val)}" cx="${rx}" cy="${py}" r="3.5"/>`;
+    });
+    svg+=g.svg+`<text class="gn" x="${xG}" y="${sl.y-5}">P${gNum}</text>`;
+    sl.out=g.out;maxOut=Math.max(maxOut,g.out);
+  });
+  let outX,outY,y2=0,h2=0;
+  if(G.needL2){
+    const k=slots.length;h2=Math.max(44,k*18+10);
+    const center=slots.reduce((s,sl)=>s+sl.mid,0)/k;y2=Math.max(110,center-h2/2);
+    const x2=maxOut+34+8*Math.ceil(k/2)+14;
+    const g2=gateSVG(G.L2,x2,y2,h2,on(F));
+    const ci=(k-1)/2,base=maxOut+18;
+    slots.forEach((sl,j)=>{
+      const py=y2+h2*(j+1)/(k+1),bx=base+Math.round(Math.abs(j-ci))*8;
+      const sx=sl.pass?(sl.lits[0].neg?railN[sl.lits[0].i]:railX[sl.lits[0].i]):sl.out;
+      const path=Math.abs(sl.mid-py)<0.5?`M${sx} ${py} H${g2.pinX(py)}`:`M${sx} ${sl.mid} H${bx} V${py} H${g2.pinX(py)}`;
+      svg+=`<path class="w${on(sl.val)}" d="${path}"/>`;
+      if(sl.pass)svg+=`<circle class="dot${on(sl.val)}" cx="${sx}" cy="${sl.mid}" r="3.5"/>`;
+      else svg+=`<text class="v${on(sl.val)}" x="${sl.out+3}" y="${sl.mid-5}">${sl.val}</text>`;
+    });
+    svg+=g2.svg+`<text class="gn" x="${x2}" y="${y2-5}">P${slots.filter(s=>!s.pass).length+1}</text>`;
+    outX=g2.out;outY=y2+h2/2;
+  }else{
+    const sl=slots[0];
+    if(sl.pass){const l=sl.lits[0];outX=xG+40;outY=sl.mid;const sx=l.neg?railN[l.i]:railX[l.i];svg+=`<path class="w${on(F)}" d="M${sx} ${outY} H${outX}"/><circle class="dot${on(F)}" cx="${sx}" cy="${outY}" r="3.5"/>`}
+    else{outX=sl.out;outY=sl.mid}
+  }
+  const lx=outX+40;
+  svg+=`<path class="w${on(F)}" d="M${outX} ${outY} H${lx+13}"/><text class="v${on(F)}" x="${outX+5}" y="${outY-6}">${F}</text>`;
+  svg+=`<g transform="translate(${lx} ${outY-26})" class="${F?'lamp-on':''}">${[[26,3,26,8],[8,10,12,14],[44,10,40,14],[49,26,44,26]].map(([a,b,c,d])=>`<line class="lamp-ray" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}<circle class="lamp-glass" cx="26" cy="26" r="13"/><rect class="lamp-base" x="20" y="40" width="12" height="7"/></g><text class="lab" x="${lx+26}" y="${outY+40}" text-anchor="middle">F = ${F}</text>`;
+  const W=lx+70,H=Math.max(G.railBottom,y2+h2,outY+44)+16;
+  $('#ciMap').innerHTML=`<svg class="ci" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Circuit de portes lògiques. Sortida F = ${F}">${svg}</svg>`;
+  // llegenda
+  const litH=l=>lit_(l);const lit_=l=>l.neg?`<span class="nb">${VARS[l.i]}</span>`:VARS[l.i];
+  const termH=sl=>sl.lits.map(lit_).join(M.form==='sop'?'·':' + ');
+  let leg='';
+  if(G.negNeed.size)leg+=`<li><b class="gn">NOT</b>${[...G.negNeed].sort().map(i=>`<span class="nb">${VARS[i]}</span>`).join(', ')}: ${G.only?`porta ${M.form==='sop'?'NAND':'NOR'} amb les entrades unides, que fa de NOT`:'porta NOT (inversor) a la sortida de cada entrada'}.</li>`;
+  let gi=0;
+  slots.forEach(sl=>{
+    if(sl.pass)leg+=`<li><b class="gn">—</b>${lit_(sl.lits[0])} no necessita porta: va directa ${G.needL2?'a l\'última porta':'al llum'}.${G.only&&G.needL2?' Hi entra invertida perquè l\'última porta torna a invertir-la.':''}</li>`;
+    else{gi++;leg+=`<li><b class="gn">P${gi}</b>Porta ${G.L1} de ${sl.lits.length} entrades → ${G.only?'el contrari de ':''}${M.form==='sop'?termH(sl):'('+termH(sl)+')'}</li>`}
+  });
+  if(G.needL2)leg+=`<li><b class="gn">P${gi+1}</b>Porta ${G.L2} de ${slots.length} entrad${slots.length>1?'es':'a'}: ${M.form==='sop'?(G.only?'equival a sumar els termes':'suma tots els termes'):(G.only?'equival a multiplicar les sumes':'multiplica totes les sumes')} → F.</li>`;
+  $('#ciLegend').innerHTML=leg;
+  // material
+  const cnt={};const add=(t,p,q=1)=>{const k=t+p;cnt[k]=(cnt[k]||0)+q};
+  if(G.negNeed.size){if(G.only)add(M.form==='sop'?'NAND':'NOR',2,G.negNeed.size);else add('NOT',1,G.negNeed.size)}
+  slots.forEach(sl=>{if(!sl.pass)add(G.L1,sl.lits.length)});
+  if(G.needL2){const k=slots.length;if(k===1)add(G.L2,2);else add(G.L2,k)}
+  const CHIP={NOT1:['74HC04',6],AND2:['74HC08',4],AND3:['74HC11',3],AND4:['74HC21',2],OR2:['74HC32',4],OR3:['4075',3],OR4:['4072',2],NAND2:['74HC00',4],NAND3:['74HC10',3],NAND4:['74HC20',2],NOR2:['74HC02',4],NOR3:['74HC27',3],NOR4:['4002',2]};
+  let rows='',total=0,warn=false;
+  Object.keys(cnt).sort().forEach(k=>{
+    const t=k.replace(/\d+$/,''),p=+k.match(/\d+$/)[0],q=cnt[k],c=CHIP[k];
+    const name=t==='NOT'?'NOT (inversor)':`${t} de ${p} entrades`;
+    if(c){const n=Math.ceil(q/c[1]);total+=n;rows+=`<tr><td>${name}</td><td class="n">${q}</td><td>${c[0]} (${c[1]} portes per xip)</td><td class="n">${n}</td></tr>`}
+    else{warn=true;rows+=`<tr><td>${name}</td><td class="n">${q}</td><td colspan="2">No hi ha xip estàndard. Fes-la encadenant portes ${t.replace('N','')==='AND'||t==='AND'?'AND':'OR'} de 2 entrades.</td></tr>`}
+  });
+  const nGates=Object.values(cnt).reduce((a,b)=>a+b,0);
+  $('#ciParts').innerHTML=`<div class="stats"><div><b>${nGates}</b><span>Portes</span></div><div><b>${total}</b><span>Xips${warn?' (aprox.)':''}</span></div><div><b>${G.used.length}</b><span>Entrades</span></div></div>
+   <div style="overflow-x:auto"><table class="parts"><thead><tr><th>Porta</th><th>Quantes</th><th>Xip suggerit</th><th>Xips</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="note">Orientatiu. A més, necessites una placa de proves, alimentació de 5 V, un interruptor per a cada entrada i un LED amb resistència (per exemple, 330 Ω) per a la sortida. Comprova el patillatge al full de dades de cada xip.</p>`;
+  // taula de veritat del circuit
+  const nV=M.n;
+  const evalAt=m=>{const b=bits(m,nV).split('').map(Number);const vv=i=>b[i];const lv=l=>l.neg?1-vv(l.i):vv(l.i);const outs=slots.map(sl=>sl.pass?lv(sl.lits[0]):gfn(G.L1,sl.lits.map(lv)));return G.needL2?gfn(G.L2,outs):outs[0]};
+  const cur=parseInt(range(nV).map(i=>v(i)).join(''),2);
+  $('#ciTT').innerHTML='<table class="tt"><thead><tr><th>m</th>'+VARS.slice(0,nV).map(x=>`<th>${x}</th>`).join('')+'<th>F</th></tr></thead><tbody>'+range(1<<nV).map(m=>{const f=evalAt(m);return `<tr class="${f?'one':''}"${m===cur?' style="outline:3px solid var(--brand-strong);outline-offset:-3px"':''}><td class="m">${m}</td>${[...bits(m,nV)].map(x=>`<td>${x}</td>`).join('')}<td><b>${f}</b></td></tr>`}).join('')+'</tbody></table>';
+}
+function renderGatesRef(){
+  const list=[['NOT','<span class="nb">A</span>','Inverteix: dona el contrari de l\'entrada.'],['AND','A·B','Val 1 només si totes les entrades valen 1.'],['OR','A + B','Val 1 si alguna entrada val 1.']];
+  if(level==='batx')list.push(['NAND','<span class="nb">A·B</span>','El contrari d\'una AND. Amb només NAND es pot fer qualsevol circuit.'],['NOR','<span class="nb">A + B</span>','El contrari d\'una OR. També és una porta universal.']);
+  $('#gatesRef').innerHTML=list.map(([t,e,d])=>{
+    let s='<svg viewBox="0 0 150 70" class="ci" aria-hidden="true">';
+    if(t==='NOT'){s+=`<path class="w" d="M10 35 H50"/><path class="gate" d="M50 20 L50 50 L78 35 Z"/><circle class="gate" cx="82.5" cy="35" r="4.5"/><path class="w" d="M87 35 H125"/><text class="lab" x="6" y="30">A</text>`}
+    else{const g=gateSVG(t,52,13,44,'',false);s+=`<path class="w" d="M10 24 H${g.pinX(24)}"/><path class="w" d="M10 46 H${g.pinX(46)}"/>`+g.svg+`<path class="w" d="M${g.out} 35 H125"/><text class="lab" x="6" y="19">A</text><text class="lab" x="6" y="62">B</text>`}
+    s+='<text class="lab" x="130" y="40">F</text></svg>';
+    const rows=t==='NOT'?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+    const tb=`<table class="mini"><thead><tr>${t==='NOT'?'<th>A</th>':'<th>A</th><th>B</th>'}<th>F</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}<td class="${(t==='NOT'?1-r[0]:gfn(t,r))?'f1':''}">${t==='NOT'?1-r[0]:gfn(t,r)}</td></tr>`).join('')}</tbody></table>`;
+    return `<figure>${s}<figcaption><b>${t}</b>F = ${e}<br><span class="note">${d}</span></figcaption>${tb}</figure>`;
+  }).join('');
+}
+$('#ciMap').addEventListener('click',e=>{const g=e.target.closest('[data-in]');if(!g)return;const i=+g.dataset.in;circ.vals[i]=circ.vals[i]?0:1;renderCirc()});
+$('#ciMap').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-in]');if(!g)return;e.preventDefault();const i=+g.dataset.in;circ.vals[i]=circ.vals[i]?0:1;renderCirc();const a=$('#ciMap').querySelector(`[data-in="${i}"]`);if(a)a.focus()});
+$('#ciSrc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;circ.src=b.dataset.src;renderCirc()});
+$('#ciOnly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;circ.only=b.dataset.only==='1';renderCirc()});
+$('#ciForm').addEventListener('submit',e=>{e.preventDefault();circ.expr=$('#ciExpr').value;renderCirc()});
+/* ---------- Esquema interactiu: del problema al circuit ---------- */
+const pipe={v:[1,1,0]};
+const personSVG='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="11" r="7" fill="currentColor"/><path d="M4 33c0-8 6-13 13-13s13 5 13 13z" fill="currentColor"/></svg>';
+function lampSVG(on){return `<svg viewBox="0 0 52 52" class="${on?'lamp-on':''}" aria-hidden="true">${[[26,3,26,8],[8,10,12,14],[44,10,40,14],[3,26,8,26],[49,26,44,26]].map(([a,b,c,d])=>`<line class="lamp-ray" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}<circle class="lamp-glass" cx="26" cy="26" r="13"/><rect class="lamp-base" x="20" y="40" width="12" height="7"/></svg>`}
+function renderPipe(){
+  const [A,B,C]=pipe.v,m=A*4+B*2+C;
+  const t=[A&&B,A&&C,B&&C].map(x=>x?1:0),F=t.some(x=>x)?1:0;
+  $('#pv1').innerHTML=`<div class="judges">${['A','B','C'].map((n,i)=>`<button type="button" class="judge" data-j="${i}" aria-pressed="${!!pipe.v[i]}" aria-label="Jutge ${n}: ${pipe.v[i]?'vota sí':'vota no'}">${personSVG}Jutge ${n}<span class="vote">${pipe.v[i]?'SÍ · 1':'NO · 0'}</span></button>`).join('')}<div class="lampbox">${lampSVG(F)}Llum F = ${F}</div></div>`;
+  $('#pv2').innerHTML=`<table class="mini"><thead><tr><th>A</th><th>B</th><th>C</th><th>F</th></tr></thead><tbody>${range(8).map(r=>{const b=bits(r,3),f=[3,5,6,7].includes(r)?1:0;return `<tr data-row="${r}" class="${r===m?'cur':''}">${[...b].map(x=>`<td>${x}</td>`).join('')}<td class="${f?'f1':''}">${f}</td></tr>`}).join('')}</tbody></table>`;
+  mount($('#pv3'),{n:3,cs:50,values:range(8).map(r=>[3,5,6,7].includes(r)?1:0),groups:['11-','1-1','-11'].map(c=>({cube:c})),cellClass:r=>r===m?'sel':'',onCell:r=>{pipe.v=[...bits(r,3)].map(Number);renderPipe()},label:'Mapa dels tres jutges'});
+  const names=['AB','AC','BC'];
+  $('#pv4').innerHTML=`<div class="fexpr"><div class="expr">F = ${names.map((n,i)=>`<span class="tm ${t[i]?'on':''}" style="--gc:${GC(i)}">${n}</span>`).join(' + ')}</div><div class="ev">F = ${A}·${B} + ${A}·${C} + ${B}·${C} = ${t.join(' + ')} = <b>${F}</b></div></div>`;
+  $('#pv5').innerHTML=circuitSVG(A,B,C,t,F);
+}
+function circuitSVG(A,B,C,t,F){
+  const on=x=>x?' on':'',rails=[[30,A,'A'],[70,B,'B'],[110,C,'C']];
+  const gy=[45,100,155],pins=[[[35,0],[55,1]],[[90,0],[110,2]],[[145,1],[165,2]]];
+  const iv=[A,B,C];
+  let s=`<svg class="circ" viewBox="0 0 430 200" role="img" aria-label="Circuit amb tres portes AND i una porta OR. Sortida F = ${F}">`;
+  rails.forEach(([x,v,n])=>{s+=`<text class="lab" x="${x}" y="15" text-anchor="end">${n}</text><text class="v${on(v)}" x="${x+3}" y="15">=${v}</text><path class="w${on(v)}" d="M${x} 20 V172"/>`});
+  pins.forEach((pp,g)=>pp.forEach(([y,r])=>{const x=rails[r][0],v=iv[r];s+=`<path class="w${on(v)}" d="M${x} ${y} H150"/><circle class="dot${on(v)}" cx="${x}" cy="${y}" r="3.5"/>`}));
+  const ow=[`M190 45 H225 V85 H264`,`M190 100 H264`,`M190 155 H235 V115 H264`];
+  gy.forEach((y,g)=>{s+=`<path class="w${on(t[g])}" d="${ow[g]}"/><path class="gate${on(t[g])}" d="M150 ${y-20} H170 A20 20 0 0 1 170 ${y+20} H150 Z"/><text x="166" y="${y+4}" text-anchor="middle" font-weight="700">${['AB','AC','BC'][g]}</text><text class="v${on(t[g])}" x="196" y="${y-6}">${t[g]}</text>`});
+  s+=`<path class="gate${on(F)}" d="M255 72 Q277 100 255 128 Q300 128 318 100 Q300 72 255 72 Z"/><text x="282" y="104" text-anchor="middle" font-weight="700">OR</text>`;
+  s+=`<path class="w${on(F)}" d="M318 100 H368"/><text class="v${on(F)}" x="326" y="94">${F}</text>`;
+  s+=`<g transform="translate(366 74)" class="${F?'lamp-on':''}">${[[26,3,26,8],[8,10,12,14],[44,10,40,14],[49,26,44,26]].map(([a,b,c,d])=>`<line class="lamp-ray" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}<circle class="lamp-glass" cx="26" cy="26" r="13"/><rect class="lamp-base" x="20" y="40" width="12" height="7"/></g><text class="lab" x="392" y="140" text-anchor="middle">F</text>`;
+  return s+'</svg>';
+}
+$('#pv1').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const i=+b.dataset.j;pipe.v[i]=pipe.v[i]?0:1;renderPipe();$('#pv1').querySelector(`[data-j="${i}"]`).focus()});
+$('#pv2').addEventListener('click',e=>{const r=e.target.closest('[data-row]');if(!r)return;pipe.v=[...bits(+r.dataset.row,3)].map(Number);renderPipe()});
+function renderHow(){
+  const j=[3,5,6,7],v=range(8).map(m=>j.includes(m)?1:0);
+  $('#howTT').innerHTML=ttHTML(3,v,false);
+  mount($('#howMap1'),{n:3,cs:46,values:v});
+  mount($('#howMap2'),{n:3,cs:46,values:v,groups:['-11','1-1','11-'].map(c=>({cube:c}))});
+  const pv=range(16).map(m=>[4,5,6,7,13,15].includes(m)?0:1);
+  [2,3,4].forEach(n=>mount($('#size'+n),{n,cs:n===2?44:38,values:range(1<<n).map(()=>''),label:'Mapa buit de '+n+' variables'}));
+  const rv=range(16).map(m=>[5,7,13,15].includes(m)?1:0);
+  mount($('#readMap'),{n:4,cs:46,values:rv,groups:[{cube:'-1-1'}],label:'Grup BD'});
+  $('#readTable').innerHTML='<table class="tt rt"><thead><tr><th>Cel·la</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>'+[5,7,13,15].map(m=>'<tr><td class="m">m'+m+'</td>'+[...bits(m,4)].map((x,i)=>`<td class="${i===1||i===3?'keep':'chg'}">${x}</td>`).join('')+'</tr>').join('')+'</tbody><tfoot><tr><td class="m">Resultat</td><td class="chg">canvia</td><td class="keep">B</td><td class="chg">canvia</td><td class="keep">D</td></tr></tfoot></table>';
+  mount($('#dcMini'),{n:4,cs:46,values:range(16).map(m=>[0,2,6,8].includes(m)?1:m>=10?'X':0),groups:['-0-0','--10'].map(c=>({cube:c})),label:'Segment e amb indiferents'});
+  mount($('#posMini'),{n:4,cs:40,values:pv,groups:['01--','-1-1'].map(c=>({cube:c})),label:'Exemple de grups de zeros'});
+}
+const PRL={eso:[['3','Fàcil - 3 variables'],['4','Mitjà - 4 variables']],
+  batx:[['3','Fàcil - 3 variables'],['4','Mitjà - 4 variables'],['4x','Difícil - 4 variables amb X'],['pos','Repte - producte de sumes (agrupa 0)'],['posx','Repte - producte de sumes amb X']]};
+function setLevel(l){
+  level=l;document.body.dataset.level=l;
+  try{localStorage.setItem('km-level',l)}catch(e){}
+  document.querySelectorAll('#lvlSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(l==='eso'){lab.mode='sop';lab.vals=lab.vals.map(v=>v==='X'?0:v)}
+  exI=0;exS=0;renderExTabs();renderEx();renderLab();renderLessons();
+  if(l==='eso')circ.only=false;renderCirc();renderGatesRef();
+  $('#prLevel').innerHTML=PRL[l].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  $('#prLevel').value='4';
+  if(l==='eso')startPractice(4,[1,3,5,7,9,11,12,13],[]);else startPractice(4,[0,2,5,7,8,10,13,15],[1,9],'sop');
+}
+$('#lvlSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==level)setLevel(b.dataset.l)});
+let curL='serveix';try{curL=localStorage.getItem('km-lesson')||'serveix'}catch(e){}
+function lessonsAll(){return[...document.querySelectorAll('#v-teoria .lesson')].filter(a=>!(level==='eso'&&a.classList.contains('only-batx')))}
+function renderLessons(){
+  const all=lessonsAll(),main=all.filter(a=>!a.dataset.help),help=all.filter(a=>a.dataset.help);
+  if(!all.some(a=>a.dataset.lesson===curL))curL=main[0].dataset.lesson;
+  document.querySelectorAll('#v-teoria .lesson').forEach(a=>a.hidden=a.dataset.lesson!==curL);
+  const btn=(a,num)=>`<li><button type="button" data-goto="${a.dataset.lesson}" class="${a.classList.contains('only-batx')?'batx':''}" aria-current="${a.dataset.lesson===curL}"><span>${num}</span>${a.dataset.title}</button></li>`;
+  $('#lessonList').innerHTML=main.map((a,i)=>btn(a,i+1)).join('');
+  $('#helpList').innerHTML=help.map(a=>btn(a,'?')).join('');
+  const i=main.findIndex(a=>a.dataset.lesson===curL);
+  $('#lprog').textContent=i<0?'Ajuda':`Lliçó ${i+1} de ${main.length}`;
+  const prev=$('#lPrev'),next=$('#lNext');
+  if(i<0){prev.hidden=true;next.textContent='Comença per la lliçó 1 →';next.dataset.goto=main[0].dataset.lesson;delete next.dataset.view}
+  else{
+    prev.hidden=i===0;if(i>0){prev.textContent='← '+main[i-1].dataset.title;prev.dataset.goto=main[i-1].dataset.lesson}
+    if(i<main.length-1){next.textContent='Següent: '+main[i+1].dataset.title+' →';next.dataset.goto=main[i+1].dataset.lesson;delete next.dataset.view}
+    else{next.textContent='Ara, els exemples resolts →';delete next.dataset.goto;next.dataset.view='exemples'}
+  }
+  try{localStorage.setItem('km-lesson',curL)}catch(e){}
+}
+$('#v-teoria').addEventListener('click',e=>{
+  const b=e.target.closest('[data-goto],[data-view]');if(!b)return;
+  if(b.dataset.view){location.hash=b.dataset.view;return}
+  curL=b.dataset.goto;renderLessons();
+  const top=$('#v-teoria').getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>top)window.scrollTo({top});
+});
+renderAdj();renderGallery();renderHow();renderPipe();
+let initL='eso';try{initL=localStorage.getItem('km-level')||'eso'}catch(e){}
+const hl=location.hash.replace('#','');if(hl==='eso'||hl==='batx')initL=hl;
+setLevel(initL==='batx'?'batx':'eso');
+route();
+})();
+</script>
+
+</body></html>

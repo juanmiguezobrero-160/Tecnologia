@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratori d'esforços (S2)</title>
+<meta name="claude:search" content="Simulador interactiu dels cinc tipus d'esforç (tracció, compressió, flexió, torsió i cisallament) per a Tecnologia i digitalització I de 2n d'ESO, amb el disseny de les fitxes del curs. L'alumne tria un esforç, augmenta la força amb un lliscador i veu com la peça s'estira, s'aixafa, es corba, es retorça o es talla, amb fletxes de força. Inclou un joc de preguntes amb situacions quotidianes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.forca{fill:var(--orange-800)}
+.fl{stroke:var(--orange-800);stroke-width:5;fill:none;stroke-linecap:square}
+.peca{stroke:#000;stroke-width:2;stroke-linejoin:round}
+.fibra{stroke:#000;stroke-opacity:.35;stroke-width:1.2;fill:none}
+.suport{fill:var(--card-neutral);stroke:#000;stroke-width:2}
+.quiz{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 260px}
+.quiz .q{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.quiz .sit{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.2;margin:0}
+.quiz .opc{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .marc{border-left:var(--bt) solid var(--ink);padding:18px 20px;background:var(--orange-100);display:flex;flex-direction:column;gap:8px;justify-content:center}
+.quiz .marc b{font-size:40px;line-height:1}
+.fb{margin:0;font-size:16px;min-height:1.4em}
+.opc .boto.be{background:var(--green-tint)}.opc .boto.mal{background:var(--red-tint)}
+.verb{font:700 28px/1 var(--font-label);text-transform:uppercase;color:var(--orange-800);margin:0}
+.ex{margin:0;padding-left:20px;font-size:15px}
+@media(max-width:700px){.quiz{grid-template-columns:minmax(0,1fr)}.quiz .marc{border-left:0;border-top:var(--bt) solid var(--ink)}}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Laboratori d'esforços</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria un <b>tipus d'esforç</b> amb els botons de sota el laboratori.</li>
+    <li>Mou el lliscador de la <b>força</b> i observa com es deforma la peça. Les <b>fletxes taronges</b> són les forces.</li>
+    <li>Llegeix la definició i els exemples del tauler i resol el joc de l'apartat 3.</li>
+  </ol>
+
+  <h2 class="s2-section" id="lab"><span class="num">2.</span> <b>Laboratori</b></h2>
+  <section class="maq" aria-label="Laboratori d'esforços">
+    <div class="esc"><svg id="svg" viewBox="0 0 800 400" role="img" aria-label="Peça sotmesa a l'esforç triat"></svg></div>
+    <div class="pan">
+      <p class="s2-sub">Esforç</p>
+      <p><span class="badge b-neu" id="nom">Tracció</span></p>
+      <p class="verb" id="verb">Estirar</p>
+      <p class="def" id="def"></p>
+      <p class="s2-sub">Exemples</p>
+      <ul class="ex" id="ex"></ul>
+      <p class="nota" id="nota"></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Tipus d'esforç</p>
+        <div class="seg" id="tipus" role="group" aria-label="Tipus d'esforç"></div></div>
+      <div class="lliscador"><div><p class="s2-sub"><label for="f">Força aplicada</label></p><input type="range" id="f" min="0" max="100" value="60"></div><output id="fv" for="f">60 %</output></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Posa't</b> a prova</h2>
+  <p class="intro">Quin esforç suporta cada cosa? Tria la resposta i passa a la següent. Són situacions de la fitxa de forces i esforços.</p>
+  <div class="quiz">
+    <div class="q">
+      <p class="sit" id="sit"></p>
+      <div class="opc" id="opc"></div>
+      <p class="fb" id="fb" aria-live="polite"></p>
+      <div class="accions"><button type="button" class="boto" id="seg">Següent</button><button type="button" class="boto" id="reinici">Torna a començar</button></div>
+    </div>
+    <div class="marc"><span>Encerts</span><b id="punts">0 / 0</b><span id="queden"></span></div>
+  </div>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Tracció i compressió</p><p>Les dues forces tenen la <b>mateixa direcció</b>. Si van cap a fora, estiren (<b>tracció</b>); si van cap a dins, aixafen (<b>compressió</b>).</p></div>
+    <div><p class="s2-sub">Flexió</p><p>Una biga que es corba té les fibres de <b>dalt comprimides</b> i les de <b>baix estirades</b>. Per això la flexió és una barreja de compressió i tracció.</p></div>
+    <div><p class="s2-sub">Torsió i cisallament</p><p>A la <b>torsió</b> les forces fan girar la peça en sentits contraris. Al <b>cisallament</b> són paral·leles, oposades i <b>molt properes</b>, i tendeixen a tallar.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = {
+  trac: { nom: 'Tracció', verb: 'Estirar', cls: 'b-trac',
+    def: 'Un cos està sotmès a <b>tracció</b> quan se li apliquen dues forces de sentit contrari que tendeixen a <b>estirar-lo o allargar-lo</b>.',
+    ex: ['El cable d\'una grua', 'Una corda de penjar la roba', 'Els braços quan et penges d\'una barra'],
+    nota: 'Fixa\'t que la peça s\'allarga i alhora s\'aprima.' },
+  comp: { nom: 'Compressió', verb: 'Aixafar', cls: 'b-comp',
+    def: 'Un cos està sotmès a <b>compressió</b> quan se li apliquen dues forces de sentit oposat que actuen <b>aixafant-lo o escurçant-lo</b>.',
+    ex: ['Les potes d\'un tamboret', 'Els pilars d\'un edifici', 'El fèmur quan estàs dret'],
+    nota: 'La peça s\'escurça i s\'eixampla pel mig.' },
+  flex: { nom: 'Flexió', verb: 'Doblegar', cls: 'b-neu',
+    def: 'Un cos està sotmès a <b>flexió</b> quan rep una força perpendicular al seu eix longitudinal que fa que la peça <b>es corbi</b>.',
+    ex: ['Un trampolí de piscina', 'Una prestatgeria carregada de llibres', 'Les bigues d\'un pont'],
+    nota: 'La part de dalt es comprimeix (blau) i la de baix s\'estira (vermell).' },
+  tors: { nom: 'Torsió', verb: 'Retorçar', cls: 'b-neu',
+    def: 'Un cos està sotmès a <b>torsió</b> quan dues forces en sentit oposat i separades tendeixen a <b>retorçar-lo</b> sobre el seu eix central.',
+    ex: ['Una clau dins el pany', 'Un tornavís', 'Escórrer un drap mullat'],
+    nota: 'Les línies rectes de la peça es tornen espirals.' },
+  cisa: { nom: 'Cisallament', verb: 'Tallar', cls: 'b-neu',
+    def: 'Un cos està sotmès a <b>cisallament</b> (o esforç de tall) quan dues forces oposades, aplicades a la <b>mateixa zona</b>, tendeixen a <b>tallar-lo</b>.',
+    ex: ['El pern de les tisores', 'Un paper que tallam amb tisores', 'Els cargols que uneixen dues planxes'],
+    nota: 'Una part de la peça llisca respecte de l\'altra per la secció on actuen les forces.' }
+};
+const ORD = ['trac', 'comp', 'flex', 'tors', 'cisa'];
+let tipus = 'trac', fObj = 0.6, f = 0;
+$('tipus').innerHTML = ORD.map(k => `<button type="button" data-k="${k}">${T[k].nom}</button>`).join('');
+const svg = $('svg');
+const fx = n => n.toFixed(1);
+function fletxa(x1, y1, x2, y2) {           // fletxa de força de (x1,y1) a (x2,y2), punta a (x2,y2)
+  const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a), L = Math.hypot(x2 - x1, y2 - y1);
+  if (L < 4) return '';
+  const bx = x2 - c * 16, by = y2 - s * 16;
+  return `<path class="fl" d="M${fx(x1)} ${fx(y1)}L${fx(bx)} ${fx(by)}"/><polygon class="forca" points="${fx(x2)},${fx(y2)} ${fx(bx - s * 10)},${fx(by + c * 10)} ${fx(bx + s * 10)},${fx(by - c * 10)}"/>`;
+}
+function tint(t) { return t === 'trac' ? '#f4cccc' : t === 'comp' ? '#c9daf8' : '#fce5cd'; }
+function dibuixa() {
+  const cx = 400, cy = 200, L0 = 380, H0 = 70, A = 40 + 110 * f;
+  let s = '';
+  if (tipus === 'trac' || tipus === 'comp') {
+    const tr = tipus === 'trac', L = L0 * (tr ? 1 + 0.32 * f : 1 - 0.28 * f), H = H0 * (tr ? 1 - 0.3 * f : 1 + 0.3 * f);
+    const x0 = cx - L / 2, x1 = cx + L / 2, b = tr ? 0 : 18 * f;   // b: bombament de la compressió
+    s += `<path class="peca" fill="${f > 0.02 ? tint(tipus) : '#fce5cd'}" d="M${fx(x0)} ${fx(cy - H / 2)}Q${cx} ${fx(cy - H / 2 - b * 2)} ${fx(x1)} ${fx(cy - H / 2)}L${fx(x1)} ${fx(cy + H / 2)}Q${cx} ${fx(cy + H / 2 + b * 2)} ${fx(x0)} ${fx(cy + H / 2)}Z"/>`;
+    for (let i = 1; i < 8; i++) { const x = x0 + L * i / 8; s += `<line class="fibra" x1="${fx(x)}" y1="${fx(cy - H / 2 - b * 1.4 * Math.sin(Math.PI * i / 8))}" x2="${fx(x)}" y2="${fx(cy + H / 2 + b * 1.4 * Math.sin(Math.PI * i / 8))}"/>`; }
+    if (tr) s += fletxa(x0, cy, x0 - A, cy) + fletxa(x1, cy, x1 + A, cy);
+    else s += fletxa(x0 - A - 8, cy, x0 - 6, cy) + fletxa(x1 + A + 8, cy, x1 + 6, cy);
+    s += `<text class="rot" x="${cx}" y="${fx(cy + H / 2 + 44)}" text-anchor="middle" font-size="16">Llargària: ${Math.round(L / L0 * 100)} %</text>`;
+  } else if (tipus === 'flex') {
+    const L = 520, x0 = cx - L / 2, x1 = cx + L / 2, H = 46, d = 110 * f, N = 40;
+    const y = x => cy - 30 + d * Math.sin(Math.PI * (x - x0) / L);
+    let top = [], bot = [];
+    for (let i = 0; i <= N; i++) { const x = x0 + L * i / N; top.push(fx(x) + ' ' + fx(y(x) - H / 2)); bot.unshift(fx(x) + ' ' + fx(y(x) + H / 2)); }
+    s += `<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f > 0.02 ? '#c9daf8' : '#fce5cd'}"/><stop offset=".5" stop-color="#fce5cd"/><stop offset="1" stop-color="${f > 0.02 ? '#f4cccc' : '#fce5cd'}"/></linearGradient></defs>`;
+    s += `<path class="peca" fill="url(#gf)" d="M${top.join('L')}L${bot.join('L')}Z"/>`;
+    s += `<polyline class="fibra" points="${Array.from({ length: N + 1 }, (_, i) => { const x = x0 + L * i / N; return fx(x) + ',' + fx(y(x)); }).join(' ')}" stroke-dasharray="6 5"/>`;
+    for (const xs of [x0 + 14, x1 - 14]) s += `<polygon class="suport" points="${xs},${fx(y(xs) + H / 2)} ${xs - 26},${fx(y(xs) + H / 2 + 46)} ${xs + 26},${fx(y(xs) + H / 2 + 46)}"/>`;
+    s += fletxa(cx, y(cx) - H / 2 - A - 6, cx, y(cx) - H / 2 - 4);
+    s += fletxa(x0 + 14, y(x0) + H / 2 + 46 + 12 + 30 * f + 20, x0 + 14, y(x0) + H / 2 + 50) + fletxa(x1 - 14, y(x1) + H / 2 + 46 + 12 + 30 * f + 20, x1 - 14, y(x1) + H / 2 + 50);
+    if (f > 0.15) s += `<text class="rot" x="${cx - 150}" y="${fx(y(cx - 150) - H / 2 - 12)}" text-anchor="middle" font-size="15" fill="#1155cc">compressió</text><text class="rot" x="${cx + 150}" y="${fx(y(cx + 150) + H / 2 + 24)}" text-anchor="middle" font-size="15" fill="#990000">tracció</text>`;
+  } else if (tipus === 'tors') {
+    const L = 440, R = 60, x0 = cx - L / 2, x1 = cx + L / 2, th = f * Math.PI * 0.9, N = 10, M = 60;
+    s += `<path class="peca" fill="#fce5cd" d="M${x0} ${cy - R}L${x1} ${cy - R}A16 ${R} 0 0 1 ${x1} ${cy + R}L${x0} ${cy + R}Z"/>`;
+    s += `<ellipse class="peca" fill="#f9cb9c" cx="${x0}" cy="${cy}" rx="16" ry="${R}"/>`;
+    for (let k = 0; k < N; k++) {
+      const p0 = 2 * Math.PI * k / N; let seg = [], d = '';
+      for (let i = 0; i <= M; i++) {
+        const t = i / M, p = p0 + th * (t - 0.5) * 2, vis = Math.cos(p) > 0, x = x0 + L * t, yy = cy - R * Math.sin(p);
+        if (vis) seg.push(fx(x) + ' ' + fx(yy)); else if (seg.length) { d += 'M' + seg.join('L'); seg = []; }
+      }
+      if (seg.length) d += 'M' + seg.join('L');
+      s += `<path class="fibra" d="${d}" stroke-opacity=".55"/>`;
+    }
+    const gir = (x, rev) => { const r = R + 22; let pts = []; for (let i = 0; i <= 16; i++) { const a = -Math.PI * 0.8 + Math.PI * 1.6 * i / 16; pts.push([x - 26 * Math.cos(a), cy - r * Math.sin(a)]); }
+      if (rev) pts.reverse(); const [ex, ey] = pts[16], [px, py] = pts[14]; return `<path class="fl" d="M${pts.slice(0, 15).map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}"/>` + fletxa(px, py, ex, ey); };
+    if (f > 0.02) s += gir(x0 - 30, false) + gir(x1 + 40, true);
+    s += `<text class="rot" x="${cx}" y="${cy + R + 60}" text-anchor="middle" font-size="16">Gir entre els extrems: ${Math.round(th * 180 / Math.PI)}°</text>`;
+  } else {
+    const L = 460, H = 80, x0 = cx - L / 2, x1 = cx + L / 2, g = 14, d = 46 * f;
+    s += `<rect class="suport" x="${x0 - 40}" y="${cy + H / 2}" width="${L / 2 + 40 - g / 2}" height="30"/>`;
+    s += `<path class="peca" fill="#fce5cd" d="M${x0} ${cy - H / 2}H${cx - g / 2}V${cy + H / 2}H${x0}Z"/>`;
+    s += `<path class="peca" fill="${f > 0.02 ? '#f9cb9c' : '#fce5cd'}" d="M${cx - g / 2} ${cy - H / 2}L${cx + g / 2} ${fx(cy - H / 2 - d)}V${fx(cy + H / 2 - d)}L${cx - g / 2} ${cy + H / 2}Z"/>`;
+    s += `<path class="peca" fill="#fce5cd" d="M${cx + g / 2} ${fx(cy - H / 2 - d)}H${x1}V${fx(cy + H / 2 - d)}H${cx + g / 2}Z"/>`;
+    s += fletxa(cx - 34, cy - H / 2 - A - 10, cx - 34, cy - H / 2 - 4) + fletxa(cx + 34, cy + H / 2 - d + A + 10, cx + 34, cy + H / 2 - d + 4);
+    if (f > 0.15) s += `<line x1="${cx}" y1="${cy - H / 2 - 30 - d}" x2="${cx}" y2="${cy + H / 2 + 50}" stroke="#990000" stroke-width="2" stroke-dasharray="6 5"/><text class="rot" x="${cx}" y="${cy + H / 2 + 70}" text-anchor="middle" font-size="15" fill="#990000">secció de tall</text>`;
+  }
+  svg.innerHTML = s;
+}
+function posaTipus(k) {
+  tipus = k; const t = T[k];
+  $('tipus').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
+  $('nom').textContent = t.nom; $('nom').className = 'badge ' + t.cls; $('verb').textContent = t.verb;
+  $('def').innerHTML = t.def; $('ex').innerHTML = t.ex.map(e => `<li>${e}</li>`).join(''); $('nota').textContent = t.nota;
+  f = 0; dibuixa();
+}
+$('tipus').addEventListener('click', e => { const b = e.target.closest('button'); if (b) posaTipus(b.dataset.k); });
+$('f').addEventListener('input', () => { fObj = $('f').value / 100; $('fv').textContent = $('f').value + ' %'; if (QUIET) { f = fObj; dibuixa(); } });
+function tic() { if (Math.abs(f - fObj) > 0.002) { f += (fObj - f) * 0.12; dibuixa(); } requestAnimationFrame(tic); }
+posaTipus('trac'); if (QUIET) { f = fObj; dibuixa(); } else requestAnimationFrame(tic);
+
+// el joc
+const SIT = [
+  ['El fèmur quan estàs dret', 'comp'], ['El fèmur quan estàs dret amb l\'altra cama aixecada', 'flex'],
+  ['El radi quan estàs dret amb els braços caiguts', 'trac'], ['Els braços quan fas el pi', 'comp'],
+  ['Els braços quan et penges d\'una barra', 'trac'], ['La goma d\'un globus quan l\'infles', 'trac'],
+  ['Els botons d\'un comandament quan els prems', 'comp'], ['El pern de les tisores', 'cisa'],
+  ['El cable d\'una grua', 'trac'], ['Les potes d\'un tamboret', 'comp'], ['El trampolí d\'una piscina', 'flex'],
+  ['Una clau quan obres el pany', 'tors'], ['Un drap mullat quan l\'escorres', 'tors'],
+  ['Una prestatgeria plena de llibres', 'flex'], ['Un paper quan el talles amb tisores', 'cisa'], ['El tornavís quan cargoles', 'tors']];
+let ordre = [], idx = 0, encerts = 0, respost = false;
+const barreja = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function nova() {
+  ordre = barreja(SIT.map((_, i) => i)); idx = 0; encerts = 0; mostra();
+}
+function mostra() {
+  respost = false; $('fb').textContent = ''; $('seg').disabled = true;
+  if (idx >= ordre.length) {
+    $('sit').textContent = `Has acabat! ${encerts} encerts de ${ordre.length}.`; $('opc').innerHTML = ''; $('queden').textContent = ''; return;
+  }
+  $('sit').textContent = SIT[ordre[idx]][0];
+  $('opc').innerHTML = ORD.map(k => `<button type="button" class="boto" data-k="${k}">${T[k].nom}</button>`).join('');
+  $('punts').textContent = `${encerts} / ${idx}`; $('queden').textContent = `Pregunta ${idx + 1} de ${ordre.length}`;
+}
+$('opc').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || respost) return; respost = true;
+  const bona = SIT[ordre[idx]][1], ok = b.dataset.k === bona;
+  if (ok) encerts++;
+  $('opc').querySelectorAll('button').forEach(x => { if (x.dataset.k === bona) x.classList.add('be'); else if (x === b) x.classList.add('mal'); });
+  $('fb').innerHTML = ok ? '<b>Molt bé!</b> És ' + T[bona].nom.toLowerCase() + '.' : `<b>No.</b> És <b>${T[bona].nom.toLowerCase()}</b>: ${T[bona].verb.toLowerCase()}.`;
+  $('punts').textContent = `${encerts} / ${idx + 1}`; $('seg').disabled = false;
+});
+$('seg').addEventListener('click', () => { idx++; mostra(); });
+$('reinici').addEventListener('click', nova);
+nova();
+
+}
+</script>
+</body>
+</html>

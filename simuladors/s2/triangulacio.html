@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triangulació i estabilitat (S2)</title>
+<meta name="claude:search" content="Dos simuladors d'estructures per a Tecnologia i digitalització I de 2n d'ESO, amb el disseny de les fitxes del curs. En el primer, l'alumne empeny un bastiment articulat quadrat o triangular, amb barra o cable diagonal, i veu si es deforma i quines barres treballen a tracció o a compressió. En el segon inclina objectes com un tassó, una copa o una torre i veu quan bolquen segons la base i el centre de gravetat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.estat{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.estat p{margin:0}
+.taula{border-collapse:collapse;width:100%;font-size:15px}
+.taula td{border:1.5px solid #000;padding:5px 8px}
+.taula td:first-child{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:55%}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--orange-800)}
+.maq+.maq{margin-top:0}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Triangulació i estabilitat</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Al <b>banc de rigidesa</b>, tria un bastiment i mou el lliscador per <b>empènyer-lo</b> cap a un costat o l'altre. Les barres són de fusta i les unions són articulades: poden girar.</li>
+    <li>Mira quines barres es tornen <b>vermelles</b> (tracció) o <b>blaves</b> (compressió).</li>
+    <li>Al <b>banc d'estabilitat</b>, tria un objecte, inclina'l i descobreix quan <b>bolca</b>. Prova d'afegir pes a la base o d'ancorar-lo al terra.</li>
+  </ol>
+
+  <h2 class="s2-section" id="rig"><span class="num">2.</span> <b>Rigidesa</b>: per què triangulam?</h2>
+  <section class="maq" aria-label="Banc de rigidesa">
+    <div class="esc" id="escA"><svg id="svgA" viewBox="0 0 800 420" role="img" aria-label="Bastiment articulat empès per una força"></svg></div>
+    <div class="pan">
+      <p class="s2-sub">Resultat</p>
+      <div class="estat"><span class="badge b-neu" id="estA">Sense força</span></div>
+      <p class="def" id="txtA"></p>
+      <p class="s2-sub">Llegenda</p>
+      <p class="def"><span class="badge b-trac">Tracció</span> la barra s'estira<br><span class="badge b-comp" style="margin-top:6px">Compressió</span> la barra s'aixafa</p>
+      <p class="nota">Un cable només aguanta <b>tracció</b>: si l'intentes aixafar, s'arrufa i no fa res.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Bastiment</p><div class="seg" id="tipA" role="group" aria-label="Bastiment">
+        <button type="button" data-k="quad">Quadrat</button><button type="button" data-k="barra">Quadrat + barra</button><button type="button" data-k="cable">Quadrat + cable</button><button type="button" data-k="tri">Triangle</button></div></div>
+      <div class="lliscador"><div><p class="s2-sub"><label for="fA">Empenta (esquerra ← → dreta)</label></p><input type="range" id="fA" min="-100" max="100" value="0"></div><output id="fAv" for="fA">0</output></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section" id="est"><span class="num">3.</span> <b>Estabilitat</b>: quan bolca?</h2>
+  <section class="maq" aria-label="Banc d'estabilitat">
+    <div class="esc" id="escB"><svg id="svgB" viewBox="0 0 800 420" role="img" aria-label="Objecte inclinat sobre el terra"></svg></div>
+    <div class="pan">
+      <p class="s2-sub">Resultat</p>
+      <div class="estat"><span class="badge b-ok" id="estB">Estable</span></div>
+      <table class="taula"><tr><td>Amplada de la base</td><td id="tbB"></td></tr><tr><td>Altura del centre de gravetat</td><td id="tgB"></td></tr><tr><td>Angle límit per bolcar</td><td id="taB"></td></tr></table>
+      <p class="def" id="txtB"></p>
+      <p class="nota">El <b>centre de gravetat</b> (cdg) és el punt on es concentra tot el pes. Si la seva vertical surt de la base, l'objecte bolca.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Objecte</p><div class="seg" id="tipB" role="group" aria-label="Objecte"></div></div>
+      <div class="lliscador"><div><p class="s2-sub"><label for="aB">Inclinació</label></p><input type="range" id="aB" min="0" max="45" value="0"></div><output id="aBv" for="aB">0°</output></div>
+      <div class="lliscador"><div><p class="s2-sub"><label for="mB">Pes afegit a la base</label></p><input type="range" id="mB" min="0" max="100" value="0"></div><output id="mBv" for="mB">0 %</output></div>
+      <label class="check"><input type="checkbox" id="ancB"> Ancorada al terra</label>
+      <button type="button" class="boto" id="dretaB">Torna-la a posar dreta</button>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Reptes</b></h2>
+  <p class="intro">Pensa la resposta, comprova-la amb <b>Prova-ho</b> i, si vols, mira la solució.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Empeny el <b>quadrat</b> sense reforç. Què passa? Quina condició de les estructures no compleix?</p><p class="resp" hidden>Es deforma fins a aplanar-se: no és <b>rígid</b>. Un polígon de quatre costats articulat pot canviar de forma sense que cap barra canviï de llargària.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-a="quad,70">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Posa una <b>barra diagonal</b> i empeny cap a la dreta i després cap a l'esquerra. La barra treballa igual en els dos casos?</p><p class="resp" hidden>No. Empenyent cap a la dreta, la diagonal treballa a <b>tracció</b>; cap a l'esquerra, a <b>compressió</b>. La barra aguanta les dues coses i el quadrat queda rígid.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-a="barra,70">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Canvia la barra per un <b>cable</b>. Cap a quin costat aguanta l'empenta i cap a quin no? Per què?</p><p class="resp" hidden>Aguanta cap a la <b>dreta</b>, perquè el cable queda estirat (tracció). Cap a l'<b>esquerra</b> el cable s'hauria d'aixafar i s'arrufa: el bastiment es deforma. Per això els cables es posen en creu.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-a="cable,-70">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Un <b>tassó</b> i una <b>copa</b> tenen la base de la mateixa mida. Quin bolca abans? Per què?</p><p class="resp" hidden>Bolca abans la <b>copa</b>: té el centre de gravetat <b>més alt</b> (tot el pes és a dalt) i l'angle límit és més petit.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-b="copa">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Les dues torres tenen la mateixa altura. Quina és més estable, l'estreta o la de base ampla? Escriu dues maneres de fer més estable la torre estreta.</p><p class="resp" hidden>La de <b>base ampla</b>. Per fer més estable l'estreta: <b>afegir pes a la base</b> (baixa el cdg), <b>fer la base més ampla</b> o <b>ancorar-la al terra</b> (o posar-hi tensors).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-b="estreta">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">5.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Rigidesa</p><p>El <b>triangle</b> és l'únic polígon que no es deforma si les unions giren. Per això les grues, les torres elèctriques i els ponts estan fets de triangles.</p></div>
+    <div><p class="s2-sub">Estabilitat</p><p>Una estructura és més estable si té la <b>base més ampla</b>, el <b>centre de gravetat més baix</b> o està <b>ancorada al terra</b>.</p></div>
+    <div><p class="s2-sub">No ho confonguis</p><p><b>Rígida</b>: no es deforma. <b>Estable</b>: no bolca. <b>Resistent</b>: no es trenca.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = n => n.toFixed(1);
+const C = { trac: '#cc0000', comp: '#1155cc', fusta: '#f9cb9c' };
+function fletxa(x1, y1, x2, y2, col = '#b45f06') {
+  const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a), bx = x2 - c * 16, by = y2 - s * 16;
+  return `<path d="M${fx(x1)} ${fx(y1)}L${fx(bx)} ${fx(by)}" stroke="${col}" stroke-width="5"/><polygon points="${fx(x2)},${fx(y2)} ${fx(bx - s * 10)},${fx(by + c * 10)} ${fx(bx + s * 10)},${fx(by - c * 10)}" fill="${col}"/>`;
+}
+function suport(x, y) { let s = `<polygon points="${x},${y} ${x - 24},${y + 36} ${x + 24},${y + 36}" fill="#efefef" stroke="#000" stroke-width="2"/>`;
+  for (let i = -3; i <= 3; i++) s += `<line x1="${x + i * 9}" y1="${y + 36}" x2="${x + i * 9 - 9}" y2="${y + 46}" stroke="#000" stroke-width="1.5"/>`; return s; }
+// ── A: rigidesa ──
+let tipA = 'quad', FA = 0, fA = 0, phi = 0;
+const svgA = $('svgA');
+function barra(p, q, esf, cable, flonjo) {
+  if (cable) {
+    if (flonjo) { const mx = (p[0] + q[0]) / 2 + 18, my = (p[1] + q[1]) / 2 + 24; return `<path d="M${fx(p[0])} ${fx(p[1])}Q${fx(mx)} ${fx(my)} ${fx(q[0])} ${fx(q[1])}" fill="none" stroke="#595959" stroke-width="3" stroke-dasharray="2 0"/>`; }
+    return `<line x1="${fx(p[0])}" y1="${fx(p[1])}" x2="${fx(q[0])}" y2="${fx(q[1])}" stroke="${esf ? C[esf] : '#595959'}" stroke-width="4"/>`;
+  }
+  const col = esf ? C[esf] : '#000';
+  return `<line x1="${fx(p[0])}" y1="${fx(p[1])}" x2="${fx(q[0])}" y2="${fx(q[1])}" stroke="${col}" stroke-width="20" stroke-linecap="round"/><line x1="${fx(p[0])}" y1="${fx(p[1])}" x2="${fx(q[0])}" y2="${fx(q[1])}" stroke="${esf ? (esf === 'trac' ? '#f4cccc' : '#c9daf8') : C.fusta}" stroke-width="15" stroke-linecap="round"/>`;
+}
+const pern = p => `<circle cx="${fx(p[0])}" cy="${fx(p[1])}" r="7" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+function pintaA() {
+  const W = +svgA.viewBox.baseVal.width, L = 230, x0 = W / 2 - L / 2 - 20, y0 = 340, P = (x, y) => [x0 + x * L, y0 - y * L];
+  const d = fA, sg = Math.sign(d), mag = Math.abs(d); let s = '', estat, txt, cls;
+  if (tipA === 'tri') {
+    const A = P(0, 0), B = P(1, 0), Cc = P(0.5, 0.866), sh = d * 3;
+    const Cp = [Cc[0] + sh, Cc[1]];
+    s += barra(A, B) + barra(A, Cp, mag > .05 ? (sg > 0 ? 'trac' : 'comp') : null) + barra(B, Cp, mag > .05 ? (sg > 0 ? 'comp' : 'trac') : null);
+    s += [A, B, Cp].map(pern).join('') + suport(A[0], A[1] + 8) + suport(B[0], B[1] + 8);
+    if (mag > .02) s += sg > 0 ? fletxa(Cp[0] - 40 - 90 * mag, Cp[1], Cp[0] - 12, Cp[1]) : fletxa(Cp[0] + 40 + 90 * mag, Cp[1], Cp[0] + 12, Cp[1]);
+    estat = mag > .02 ? 'Rígid' : 'Sense força'; cls = mag > .02 ? 'b-ok' : 'b-neu';
+    txt = mag > .02 ? `El triangle <b>no es deforma</b>. Una barra treballa a tracció i l'altra a compressió. Si empenys cap a l'${sg > 0 ? 'altre costat' : 'altre costat'}, s'intercanvien.` : 'Mou el lliscador per empènyer el vèrtex de dalt.';
+  } else {
+    const rigid = tipA === 'barra' || (tipA === 'cable' && d >= 0);
+    const A = P(0, 0), B = P(1, 0), D = [x0 + Math.sin(phi) * L, y0 - Math.cos(phi) * L], Cq = [D[0] + L, D[1]];
+    const act = mag > .05 && rigid;
+    s += barra(A, B) + barra(A, D) + barra(D, Cq, act ? (sg > 0 ? 'comp' : 'trac') : null) + barra(B, Cq, act ? (sg > 0 ? 'comp' : 'trac') : null);
+    if (tipA === 'barra') s += barra(A, Cq, act ? (sg > 0 ? 'trac' : 'comp') : null);
+    if (tipA === 'cable') s += barra(A, Cq, act ? 'trac' : null, true, d < -0.02);
+    s += [A, B, D, Cq].map(pern).join('') + suport(A[0], A[1] + 8) + suport(B[0], B[1] + 8);
+    if (mag > .02) s += sg > 0 ? fletxa(D[0] - 40 - 90 * mag, D[1], D[0] - 12, D[1]) : fletxa(Cq[0] + 40 + 90 * mag, Cq[1], Cq[0] + 12, Cq[1]);
+    if (mag <= .02) { estat = 'Sense força'; cls = 'b-neu'; txt = 'Mou el lliscador per empènyer el bastiment per dalt.'; }
+    else if (!rigid) { estat = 'Es deforma!'; cls = 'b-mal';
+      txt = tipA === 'quad' ? 'El quadrat <b>es deforma</b>: les unions giren i es converteix en un romboide. Cap barra no s\'estira ni s\'aixafa, per això no ho poden impedir.'
+        : 'El cable <b>s\'arrufa</b>: empenyent cap a l\'esquerra s\'hauria d\'aixafar, i un cable no aguanta compressió. El quadrat es deforma.'; }
+    else { estat = 'Rígid'; cls = 'b-ok';
+      txt = tipA === 'barra' ? `La diagonal divideix el quadrat en <b>dos triangles</b> i ja no es deforma. Ara la diagonal treballa a <b>${sg > 0 ? 'tracció' : 'compressió'}</b>.`
+        : 'El cable queda <b>estirat</b> (tracció) i impedeix que el quadrat es deformi cap a la dreta.'; }
+  }
+  svgA.innerHTML = `<line x1="0" y1="${y0 + 54}" x2="${W}" y2="${y0 + 54}" stroke="#000" stroke-width="2"/>` + s;
+  $('estA').textContent = estat; $('estA').className = 'badge ' + cls; $('txtA').innerHTML = txt;
+}
+function objectiuPhi() { const rigid = tipA === 'tri' || tipA === 'barra' || (tipA === 'cable' && fA >= 0); return rigid ? fA * 0.012 : fA * 0.75; }
+$('tipA').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; posaA(b.dataset.k); });
+function posaA(k) { tipA = k; $('tipA').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')); pintaA(); }
+$('fA').addEventListener('input', () => { FA = $('fA').value / 100; $('fAv').textContent = $('fA').value; if (QUIET) { fA = FA; phi = objectiuPhi(); pintaA(); } });
+
+// ── B: estabilitat ──
+const OBJ = {
+  tasso: { nom: 'Tassó', pol: [[-3, 0], [3, 0], [4, 10], [-4, 10]] },
+  copa: { nom: 'Copa', pol: [[-3, 0], [3, 0], [3, .6], [.5, .9], [.5, 5.5], [4, 6.5], [4.4, 11], [-4.4, 11], [-4, 6.5], [-.5, 5.5], [-.5, .9], [-3, .6]], pesos: [[0, 8.5, 26]] },
+  estreta: { nom: 'Torre estreta', pol: [[-1.6, 0], [1.6, 0], [1.6, 14], [-1.6, 14]] },
+  ampla: { nom: 'Torre de base ampla', pol: [[-4.5, 0], [4.5, 0], [1.2, 14], [-1.2, 14]] }
+};
+let tipB = 'tasso', alfa = 0, alfaObj = 0, caigut = false;
+const svgB = $('svgB');
+$('tipB').innerHTML = Object.entries(OBJ).map(([k, o]) => `<button type="button" data-k="${k}">${o.nom}</button>`).join('');
+function centroide(pol) { let A = 0, cx = 0, cy = 0; for (let i = 0; i < pol.length; i++) { const [x0, y0] = pol[i], [x1, y1] = pol[(i + 1) % pol.length], c = x0 * y1 - x1 * y0; A += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c; } A /= 2; return { A: Math.abs(A), x: cx / (6 * A), y: cy / (6 * A) }; }
+function cdg() {
+  const o = OBJ[tipB], c = centroide(o.pol); let M = c.A, X = c.x * c.A, Y = c.y * c.A;
+  (o.pesos || []).forEach(([x, y, m]) => { M += m; X += x * m; Y += y * m; });   // la copa: el líquid és a dalt
+  const mb = $('mB').value / 100 * M; M += mb; Y += 0.35 * mb;
+  return { x: X / M, y: Y / M };
+}
+const baseB = () => Math.max(...OBJ[tipB].pol.filter(p => p[1] === 0).map(p => p[0]));
+const limit = () => { const g = cdg(); return Math.atan2(baseB() - g.x, g.y); };
+function pintaB() {
+  const W = +svgB.viewBox.baseVal.width, k = 22, gx = Math.min(W / 2 + 60, W - 330), gy = 360, b = baseB(), g = cdg(), a = alfa * Math.PI / 180;
+  const T = ([x, y]) => { const u = x - b, X = u * Math.cos(a) + y * Math.sin(a), Y = -u * Math.sin(a) + y * Math.cos(a); return [gx + (X + b - b) * k + 0 , gy - Y * k]; };
+  const piv = [gx, gy], pol = OBJ[tipB].pol.map(T), G = T([g.x, g.y]), ix = gx - b * k * 2;
+  let s = `<rect x="0" y="${gy}" width="${W}" height="60" fill="#efefef"/><line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#000" stroke-width="2"/>`;
+  const B0 = T([-b, 0]), B1 = T([b, 0]);
+  s += `<line x1="${fx(B0[0])}" y1="${fx(B0[1] + 6)}" x2="${fx(B1[0])}" y2="${fx(B1[1] + 6)}" stroke="#38761d" stroke-width="6"/>`;
+  if ($('ancB').checked) s += `<path d="M${fx(B0[0])} ${gy}l-14 18M${fx(B1[0])} ${gy}l14 18" stroke="#000" stroke-width="4"/><text class="rot" x="${fx(B0[0] - 18)}" y="${gy + 40}" font-size="14">ancoratge</text>`;
+  s += `<path d="M${pol.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="#fce5cd" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (tipB === 'copa') { const liq = [[-4.25, 9.2], [4.25, 9.2], [4.05, 6.9], [-4.05, 6.9]].map(T); s += `<path d="M${liq.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="#c9daf8" stroke="none"/>`; }
+  const mb = +$('mB').value; if (mb > 0) { const w = OBJ[tipB].pol.filter(p => p[1] === 0)[1][0] * 0.9, h = 0.7 * mb / 100 + 0.1; const r = [[-w, .05], [w, .05], [w, h], [-w, h]].map(T); s += `<path d="M${r.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="#595959"/>`; }
+  const fora = G[0] > piv[0] + 0.5;
+  s += `<line x1="${fx(G[0])}" y1="${fx(G[1])}" x2="${fx(G[0])}" y2="${gy + 30}" stroke="${fora ? '#cc0000' : '#38761d'}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  s += `<circle cx="${fx(G[0])}" cy="${fx(G[1])}" r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M${fx(G[0])} ${fx(G[1] - 10)}A10 10 0 0 1 ${fx(G[0] + 10)} ${fx(G[1])}L${fx(G[0])} ${fx(G[1])}ZM${fx(G[0])} ${fx(G[1] + 10)}A10 10 0 0 1 ${fx(G[0] - 10)} ${fx(G[1])}L${fx(G[0])} ${fx(G[1])}Z" fill="#000"/>`;
+  s += `<text class="rot" x="${fx(G[0] - 16)}" y="${fx(G[1] + 5)}" text-anchor="end" font-size="16">cdg</text>`;
+  if (alfa > 0.5 && !caigut) s += fletxa(T([-b - 3, 11])[0] - 50, T([-b, 11])[1], T([-b, 11])[0] - 6, T([-b, 11])[1]);
+  svgB.innerHTML = s;
+  const lim = limit() * 180 / Math.PI, anc = $('ancB').checked;
+  $('tbB').textContent = (2 * b * 10).toFixed(0) + ' mm'; $('tgB').textContent = (g.y * 10).toFixed(0) + ' mm'; $('taB').textContent = anc ? 'no bolca' : lim.toFixed(0) + '°';
+  const e = $('estB');
+  if (caigut) { e.textContent = 'Ha bolcat!'; e.className = 'badge b-mal'; $('txtB').innerHTML = 'La vertical del cdg ha sortit de la base. Prova d\'afegir pes a la base o d\'ancorar-la.'; }
+  else if (fora && anc) { e.textContent = 'Aguanta (ancorada)'; e.className = 'badge b-ok'; $('txtB').innerHTML = 'La vertical del cdg ja és fora de la base, però l\'<b>ancoratge</b> la subjecta al terra.'; }
+  else if (alfa > lim - 4 && alfa > 0.5) { e.textContent = 'A punt de bolcar'; e.className = 'badge b-neu'; $('txtB').innerHTML = 'La vertical del cdg és a prop de la vora de la base.'; }
+  else { e.textContent = 'Estable'; e.className = 'badge b-ok'; $('txtB').innerHTML = 'La vertical del cdg cau <b>dins la base</b>: si la deixes anar, torna a la seva posició.'; }
+}
+function posaB(k) { tipB = k; caigut = false; alfa = alfaObj = 0; $('aB').value = 0; $('aBv').textContent = '0°';
+  $('tipB').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')); pintaB(); }
+$('tipB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) posaB(b.dataset.k); });
+$('aB').addEventListener('input', () => { if (caigut) { $('aB').value = Math.round(alfa); return; } alfaObj = +$('aB').value; $('aBv').textContent = alfaObj + '°'; if (QUIET) { alfa = alfaObj; comprova(); pintaB(); } });
+$('mB').addEventListener('input', () => { $('mBv').textContent = $('mB').value + ' %'; comprova(); pintaB(); });
+$('ancB').addEventListener('change', () => { comprova(); pintaB(); });
+$('dretaB').addEventListener('click', () => { caigut = false; alfa = alfaObj = 0; $('aB').value = 0; $('aBv').textContent = '0°'; pintaB(); });
+function angleTerra() {                 // l'angle en què una altra vora de l'objecte toca el terra
+  const b = baseB(), pol = OBJ[tipB].pol;
+  for (let d = Math.ceil(alfa); d <= 90; d += 0.5) { const a = d * Math.PI / 180;
+    if (pol.some(([x, y]) => -(x - b) * Math.sin(a) + y * Math.cos(a) < -0.02)) return d - 0.5; }
+  return 90;
+}
+function comprova() { if (!caigut && !$('ancB').checked && alfa > limit() * 180 / Math.PI) { caigut = true; alfaObj = angleTerra(); if (QUIET) alfa = alfaObj; } }
+
+function tic() {
+  let canvi = false;
+  if (Math.abs(fA - FA) > 0.002) { fA += (FA - fA) * 0.15; canvi = true; }
+  const po = objectiuPhi(); if (Math.abs(phi - po) > 0.001) { phi += (po - phi) * 0.12; canvi = true; }
+  if (canvi) pintaA();
+  if (Math.abs(alfa - alfaObj) > 0.05) { alfa += (alfaObj - alfa) * (caigut ? 0.08 : 0.2); comprova(); pintaB(); }
+  requestAnimationFrame(tic);
+}
+function mesura(esc, svg, pinta) { const w = esc.clientWidth, h = esc.clientHeight; if (!w || !h) return; svg.setAttribute('viewBox', `0 0 ${Math.max(560, Math.round(420 * w / h))} 420`); pinta(); }
+new ResizeObserver(() => mesura($('escA'), svgA, pintaA)).observe($('escA'));
+new ResizeObserver(() => mesura($('escB'), svgB, pintaB)).observe($('escB'));
+posaA('quad'); posaB('tasso');
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => {
+    if (p.dataset.a) { const [k, f] = p.dataset.a.split(','); posaA(k); $('fA').value = f; $('fA').dispatchEvent(new Event('input')); $('rig').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); }
+    else { posaB(p.dataset.b); $('mB').value = 0; $('mBv').textContent = '0 %'; $('ancB').checked = false; pintaB(); $('est').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); }
+  });
+});
+requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

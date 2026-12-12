@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit d'inversió de gir amb finals de carrera (S4)</title>
+<meta name="claude:search" content="Simulador del circuit d'inversió de gir d'un motor amb commutador doble, interruptor general i dos finals de carrera, aplicat a un ascensor, una cinta transportadora i un pont llevadís.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.esc{--ar:860/440}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Circuit d'inversió de gir amb finals de carrera</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria el <b>projecte</b>: ascensor, cinta transportadora o pont llevadís. El circuit és el mateix per als tres.</li>
+    <li>Tanca l'<b>interruptor general</b> i tria el sentit amb el <b>commutador doble</b>. El corrent es veu circular en vermell per l'esquema.</li>
+    <li>Observa com cada <b>final de carrera</b> s'obre quan la part mòbil arriba a l'extrem i atura el motor, però deixa que torni a arrencar en sentit contrari.</li>
+    <li>Prova les <b>avaries</b> per veure què passa si un cable està mal connectat.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Circuit d'inversió de gir">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 860 440" role="img" aria-label="Esquema elèctric del circuit i maqueta en moviment"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge">Aturat</span></div>
+      <p class="def" id="expl"></p>
+      <p class="leg"><span><i style="background:#cc0000"></i>Hi passa corrent</span><span><i style="background:#777"></i>Sense corrent</span></p>
+      <p class="s2-sub">Estat dels components</p>
+      <table class="comps"><tbody id="comps"></tbody></table>
+      <p class="nota" id="nota"></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Projecte</p><div class="seg" id="proj" role="group" aria-label="Projecte">
+        <button type="button" data-p="asc">Ascensor</button><button type="button" data-p="cin">Cinta transportadora</button><button type="button" data-p="pon">Pont llevadís</button></div></div>
+      <div><p class="s2-sub">Interruptor general</p><div class="seg" id="ig" role="group" aria-label="Interruptor general">
+        <button type="button" data-v="0">Obert</button><button type="button" data-v="1">Tancat</button></div></div>
+      <div><p class="s2-sub">Commutador doble</p><div class="seg" id="cm" role="group" aria-label="Commutador doble">
+        <button type="button" data-v="A" id="cmA">Puja</button><button type="button" data-v="B" id="cmB">Baixa</button></div></div>
+      <div><p class="s2-sub">Avaries</p>
+        <label class="check"><input type="checkbox" id="avM"> Cables del motor intercanviats</label>
+        <label class="check"><input type="checkbox" id="avF"> Finals de carrera intercanviats</label></div>
+      <div><p class="s2-sub">Maqueta</p><div class="navega"><button type="button" class="boto" id="mig">Posa-la al mig</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Pensa la resposta i comprova-la al simulador. Et serviran per a l'apartat 3.2.1 de la memòria.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>L'ascensor és a baix. Tanques l'interruptor general amb el commutador a <b>Puja</b>. Què passa quan la cabina arriba a dalt?</p><p class="resp" hidden>La cabina prem el <b>final de carrera de dalt</b>, que s'obre i talla el corrent del camí de pujada: el motor s'atura tot sol.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="asc,0,A,1">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Amb la cabina aturada a dalt, el motor torna a arrencar si canvies el commutador a <b>Baixa</b>? Per què?</p><p class="resp" hidden>Sí. En posició Baixa el corrent passa per l'<b>altre camí</b>, el del final de carrera de baix, que està tancat. El final de carrera de dalt només talla el sentit que hi porta.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="asc,1,A,1">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Al pont llevadís, què fa exactament el commutador doble amb el motor? Mira el sentit del corrent al motor en les dues posicions.</p><p class="resp" hidden>Inverteix la <b>polaritat</b> del motor: en una posició el corrent hi entra per un borne i en l'altra per l'altre. Per això el motor canvia el <b>sentit de gir</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="pon,0.5,A,1">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Avaria: els <b>cables del motor</b> estan intercanviats. Què passa quan poses Puja? Com ho arreglaries?</p><p class="resp" hidden>El motor gira al revés i la cabina baixa. A més, el final de carrera de baix no és al camí actiu i <b>no l'atura</b>: la maqueta xoca. S'arregla intercanviant els dos cables del motor a la regleta.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="asc,0.5,A,1,avM">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Avaria: els <b>finals de carrera</b> estan intercanviats a la cinta. Què passa quan la caixa arriba a l'extrem?</p><p class="resp" hidden>El final de carrera que es prem és el de l'altre camí, que ara no porta corrent. El motor <b>no s'atura</b> i la cinta continua forçant. Cada final de carrera ha d'anar al camí del sentit que el fa prémer.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="cin,0.3,A,1,avF">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">6</span>Si ja tenim el commutador doble, per què cal un <b>interruptor general</b>?</p><p class="resp" hidden>Perquè el commutador només tria el sentit: en qualsevol posició pot passar corrent. L'interruptor general <b>talla tot el circuit d'un sol cop</b>, per seguretat i per no gastar la pila.</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Dos camins</p><p>El commutador doble crea <b>dos camins</b> per al corrent. En cada un, el corrent entra al motor per un borne diferent i el motor gira en un sentit o en l'altre.</p></div>
+    <div><p class="s2-sub">Finals de carrera</p><p>Són <b>normalment tancats</b>. Cadascun va en sèrie al camí del sentit que el fa prémer: quan la part mòbil hi arriba, l'obren i el motor s'atura.</p></div>
+    <div><p class="s2-sub">Polaritat</p><p>Si el motor gira al revés, no cal refer el circuit: n'hi ha prou d'<b>intercanviar els dos cables del motor</b>.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), esc = $('esc');
+const PROJ = {
+  asc: { nom: 'ascensor', mob: 'la cabina', A: 'Puja', B: 'Baixa', e1: 'dalt', e0: 'baix', vA: 'puja', vB: 'baixa' },
+  cin: { nom: 'cinta', mob: 'la caixa', A: 'Endavant', B: 'Endarrere', e1: 'dreta', e0: 'esquerra', vA: 'avança cap a la dreta', vB: 'torna cap a l\'esquerra' },
+  pon: { nom: 'pont', mob: 'el tauler', A: 'Aixeca', B: 'Baixa', e1: 'aixecat', e0: 'baixat', vA: 's\'aixeca', vB: 'baixa' }
+};
+const S = { p: 'asc', ig: 0, cm: 'A', pos: 0, ang: 0, xoc: false };
+const P = a => a.map(p => p.join(',')).join(' ');
+// ── traçat de l'esquema (sentit convencional del corrent) ──
+const W = {
+  mesA: [[40, 150], [40, 60], [100, 60]], mesB: [[150, 60], [190, 60], [190, 130], [220, 130]],
+  a1: [[270, 105], [320, 105]], a2: [[370, 105], [430, 105], [430, 164]], a3: [[430, 216], [430, 300]], a4: [[430, 300], [310, 300], [310, 225], [270, 225]],
+  b1: [[270, 155], [285, 155], [285, 380], [320, 380]], b2: [[370, 380], [470, 380], [470, 300], [430, 300], [430, 216]], b3: [[430, 164], [430, 140]], b4: [[430, 140], [340, 140], [340, 275], [270, 275]],
+  men: [[220, 250], [190, 250], [190, 350], [40, 350], [40, 290]]
+};
+const ACT = { A: ['mesA', 'mesB', 'a1', 'a2', 'a3', 'a4', 'men'], B: ['mesA', 'mesB', 'b1', 'b2', 'b3', 'b4', 'men'] };
+const premut = e => e === 1 ? S.pos >= 0.999 : S.pos <= 0.001;
+const fcA = () => $('avF').checked ? 0 : 1;      // quin extrem acciona el FC del camí A
+const tancat = cami => !premut(cami === 'A' ? fcA() : 1 - fcA());
+const corrent = () => S.ig === 1 && tancat(S.cm);
+const gir = () => corrent() ? (S.cm === 'A' ? 1 : -1) * ($('avM').checked ? -1 : 1) : 0;
+
+function interruptor(x1, x2, y, obert, etq, col) {
+  const bx = obert ? x2 - 6 : x2, by = obert ? y - 24 : y;
+  return `<circle cx="${x1}" cy="${y}" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="${x2}" cy="${y}" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+  <line x1="${x1}" y1="${y}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>${etq ? `<text x="${(x1 + x2) / 2}" y="${y - 30}" text-anchor="middle" font-size="13" font-weight="700">${etq}</text>` : ''}`;
+}
+function esquema() {
+  const on = corrent(), act = on ? new Set(ACT[S.cm]) : new Set(), pr = PROJ[S.p];
+  let s = '';
+  Object.entries(W).forEach(([k, pts]) => { s += `<polyline points="${P(pts)}" fill="none" stroke="${act.has(k) ? '#cc0000' : '#777'}" stroke-width="${act.has(k) ? 3.5 : 2}"/>`;
+    if (act.has(k)) s += `<polyline class="flux" points="${P(pts)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 13"/>`; });
+  // salts als creuaments (el fil vertical del camí B passa per sobre)
+  [225, 275].forEach(y => { const c = act.has('b1') ? '#cc0000' : '#777', wb = act.has('b1') ? 3.5 : 2, k = y === 225 ? 'a4' : 'b4', c2 = act.has(k) ? '#cc0000' : '#777';
+    s += `<rect x="278" y="${y - 8}" width="14" height="16" fill="#fff"/><line x1="276" y1="${y}" x2="294" y2="${y}" stroke="${c2}" stroke-width="${act.has(k) ? 3.5 : 2}"/>
+      <line x1="285" y1="${y - 9}" x2="285" y2="${y - 6}" stroke="${c}" stroke-width="${wb}"/><line x1="285" y1="${y + 6}" x2="285" y2="${y + 9}" stroke="${c}" stroke-width="${wb}"/><path d="M285 ${y - 6}A6 6 0 0 1 285 ${y + 6}" fill="none" stroke="${c}" stroke-width="${wb}"/>`; });
+  s += `<text x="300" y="124" font-size="12" font-weight="700" fill="${act.has('a1') ? '#cc0000' : '#777'}">camí A</text><text x="291" y="342" font-size="12" font-weight="700" fill="${act.has('b1') ? '#cc0000' : '#777'}">camí B</text>`;
+  // pila
+  s += `<rect x="18" y="196" width="44" height="30" fill="#fff"/><line x1="40" y1="150" x2="40" y2="203" stroke="${on ? '#cc0000' : '#000'}" stroke-width="2"/><line x1="40" y1="219" x2="40" y2="290" stroke="${on ? '#cc0000' : '#000'}" stroke-width="2"/>
+    <line x1="20" y1="203" x2="60" y2="203" stroke="#000" stroke-width="2.5"/><line x1="30" y1="219" x2="50" y2="219" stroke="#000" stroke-width="6"/>
+    <text x="66" y="200" font-size="15" font-weight="700">+</text><text x="66" y="234" font-size="13">4,5 V</text>`;
+  // interruptor general
+  s += `<rect x="100" y="30" width="50" height="34" fill="#fff"/>` + interruptor(100, 150, 60, !S.ig, 'Interruptor general', on ? '#cc0000' : '#000');
+  // commutador doble
+  const c = S.cm, col = on ? '#cc0000' : '#000';
+  s += `<rect x="214" y="92" width="62" height="190" fill="#fff"/>`;
+  [[220, 130, 105, 155], [220, 250, 225, 275]].forEach(([x, y, ya, yb]) => {
+    s += `<line x1="${x}" y1="${y}" x2="270" y2="${c === 'A' ? ya : yb}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+    [ya, yb].forEach((yy, i) => s += `<circle cx="270" cy="${yy}" r="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="258" y="${yy + (i ? 16 : -7)}" font-size="11" font-weight="700" text-anchor="middle">${i ? 'B' : 'A'}</text>`);
+    s += `<circle cx="${x}" cy="${y}" r="4" fill="#000"/>`; });
+  s += `<line x1="245" y1="${c === 'A' ? 117 : 142}" x2="245" y2="${c === 'A' ? 237 : 262}" stroke="#000" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="232" y="84" text-anchor="middle" font-size="13" font-weight="700">Commutador doble</text>`;
+  // finals de carrera
+  const fc = (x, y, cami) => { const e = cami === 'A' ? fcA() : 1 - fcA(), pm = premut(e), nom = 'FC ' + (e ? pr.e1 : pr.e0);
+    return `<rect x="${x - 4}" y="${y - 30}" width="58" height="34" fill="#fff"/>` + interruptor(x, x + 50, y, pm, '', act.has(cami === 'A' ? 'a1' : 'b1') ? '#cc0000' : '#000') +
+      `<text x="${x + 25}" y="${cami === 'A' ? y - 30 : y + 24}" text-anchor="middle" font-size="13" font-weight="700" fill="${pm ? '#cc0000' : '#000'}">${nom}${pm ? ' (premut)' : ''}</text>`; };
+  s += fc(320, 105, 'A') + fc(320, 380, 'B');
+  // motor
+  const g = gir();
+  s += `<circle cx="430" cy="140" r="4.5" fill="#000"/><circle cx="430" cy="300" r="4.5" fill="#000"/>
+    <circle cx="430" cy="190" r="26" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="430" y="197" text-anchor="middle" font-size="20" font-weight="700">M</text>
+    <g transform="rotate(${S.ang.toFixed(1)} 430 190)"><path d="M398 190A32 32 0 0 1 430 158" fill="none" stroke="${g ? '#cc0000' : '#bbb'}" stroke-width="2.5"/>
+    <path d="M${g >= 0 ? '423 152L432 158L423 164' : '392 197L398 188L404 197'}" fill="none" stroke="${g ? '#cc0000' : '#bbb'}" stroke-width="2.5"/></g>
+    <text x="466" y="186" font-size="12" font-weight="700">M1</text><text x="466" y="214" font-size="12" font-weight="700">M2</text>`;
+  if ($('avM').checked) s += `<text x="430" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#cc0000">⚠ cables invertits</text>`;
+  return s;
+}
+// ── maquetes ──
+function fcMaq(x, y, pm, rot, nom) {
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-12" y="0" width="24" height="16" fill="${pm ? '#f4cccc' : '#fff'}" stroke="#000" stroke-width="1.5"/>
+    <line x1="-8" y1="0" x2="${pm ? 10 : 12}" y2="${pm ? -3 : -12}" stroke="${pm ? '#cc0000' : '#000'}" stroke-width="2.5" stroke-linecap="round"/></g>
+    <text x="${x}" y="${y + (rot === 180 ? -26 : 34)}" text-anchor="middle" font-size="12" font-weight="700" fill="${pm ? '#cc0000' : '#000'}">${nom}</text>`;
+}
+function maqueta() {
+  const pr = PROJ[S.p], p = S.pos, x0 = 540; let s = `<line x1="${x0 - 14}" y1="20" x2="${x0 - 14}" y2="420" stroke="#000" stroke-width="2"/>`;
+  if (S.p === 'asc') {
+    const y = 330 - p * 250;
+    s += `<rect x="620" y="40" width="160" height="370" fill="#f3f3f3" stroke="#000" stroke-width="2"/><line x1="600" y1="410" x2="820" y2="410" stroke="#000" stroke-width="3"/>
+      <line x1="620" y1="110" x2="780" y2="110" stroke="#999" stroke-dasharray="6 5"/><text x="786" y="114" font-size="12">planta 1</text><text x="786" y="406" font-size="12">planta 0</text>
+      <circle cx="700" cy="30" r="13" fill="#fff" stroke="#000" stroke-width="2"/><g transform="rotate(${(S.ang * 0.4).toFixed(1)} 700 30)"><line x1="700" y1="19" x2="700" y2="41" stroke="#000" stroke-width="2"/><line x1="689" y1="30" x2="711" y2="30" stroke="#000" stroke-width="2"/></g>
+      <rect x="716" y="20" width="40" height="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="736" y="36" text-anchor="middle" font-size="12" font-weight="700">M</text>
+      <line x1="${700 - 13}" y1="30" x2="${700 - 13}" y2="${y}" stroke="#000" stroke-width="1.5"/>
+      <rect x="650" y="${y}" width="100" height="72" fill="#ea9999" stroke="#000" stroke-width="2"/><rect x="668" y="${y + 14}" width="64" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+    s += fcMaq(770, 62, premut(1), 180, 'FC ' + pr.e1) + fcMaq(770, 394, premut(0), 0, 'FC ' + pr.e0);
+  } else if (S.p === 'cin') {
+    const x = 585 + p * 175, off = (p * 175) % 24;
+    s += `<circle cx="590" cy="280" r="24" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="800" cy="280" r="24" fill="#fff" stroke="#000" stroke-width="2"/>
+      <line x1="590" y1="256" x2="800" y2="256" stroke="#000" stroke-width="3"/><line x1="590" y1="304" x2="800" y2="304" stroke="#000" stroke-width="3"/>
+      <line x1="590" y1="256" x2="800" y2="256" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 14" stroke-dashoffset="${(-off).toFixed(1)}"/>
+      <g transform="rotate(${(S.ang * 0.6).toFixed(1)} 590 280)"><line x1="590" y1="260" x2="590" y2="300" stroke="#000" stroke-width="2"/><line x1="570" y1="280" x2="610" y2="280" stroke="#000" stroke-width="2"/></g>
+      <g transform="rotate(${(S.ang * 0.6).toFixed(1)} 800 280)"><line x1="800" y1="260" x2="800" y2="300" stroke="#000" stroke-width="2"/><line x1="780" y1="280" x2="820" y2="280" stroke="#000" stroke-width="2"/></g>
+      <rect x="560" y="330" width="40" height="24" fill="#fff" stroke="#000" stroke-width="2"/><text x="580" y="347" text-anchor="middle" font-size="12" font-weight="700">M</text><line x1="580" y1="330" x2="590" y2="292" stroke="#000" stroke-width="1.5"/>
+      <line x1="560" y1="420" x2="830" y2="420" stroke="#000" stroke-width="3"/><line x1="600" y1="304" x2="600" y2="420" stroke="#000" stroke-width="3"/><line x1="790" y1="304" x2="790" y2="420" stroke="#000" stroke-width="3"/>
+      <rect x="${x}" y="212" width="50" height="44" fill="#f6b26b" stroke="#000" stroke-width="2"/><line x1="${x}" y1="226" x2="${x + 50}" y2="226" stroke="#000"/>`;
+    s += fcMaq(574, 222, premut(0), 90, 'FC ' + pr.e0) + fcMaq(646 + 175, 222, premut(1), -90, 'FC ' + pr.e1);
+  } else {
+    const a = p * 75 * Math.PI / 180, hx = 610, hy = 300, L = 210, tx = hx + L * Math.cos(a), ty = hy - L * Math.sin(a);
+    s += `<rect x="560" y="300" width="50" height="120" fill="#d9d9d9" stroke="#000" stroke-width="2"/><rect x="570" y="80" width="26" height="220" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+      <path d="M610 340 Q 640 330 670 340 T 730 340 T 790 340 T 850 340" fill="none" stroke="#1155cc" stroke-width="2"/><rect x="820" y="300" width="30" height="120" fill="#d9d9d9" stroke="#000" stroke-width="2"/>
+      <line x1="${hx}" y1="${hy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#a96324" stroke-width="12" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="#000"/>
+      <line x1="583" y1="90" x2="${(hx + 0.8 * L * Math.cos(a)).toFixed(1)}" y2="${(hy - 0.8 * L * Math.sin(a)).toFixed(1)}" stroke="#000" stroke-width="1.5"/>
+      <circle cx="583" cy="90" r="10" fill="#fff" stroke="#000" stroke-width="2"/><rect x="540" y="60" width="34" height="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="557" y="76" text-anchor="middle" font-size="12" font-weight="700">M</text>`;
+    s += fcMaq(800, 292, premut(0), 180, 'FC ' + pr.e0) + fcMaq(620, 112, premut(1), 90, 'FC ' + pr.e1);
+  }
+  if (S.xoc) s += `<g class="xoc"><rect x="610" y="190" width="200" height="40" fill="#cc0000"/><text x="710" y="217" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">XOC! El motor força</text></g>`;
+  return s;
+}
+function pinta() { svg.innerHTML = esquema() + maqueta(); }
+function panell() {
+  const pr = PROJ[S.p], on = corrent(), g = gir(), b = $('badge');
+  if (S.xoc) { b.textContent = 'Xoc!'; b.className = 'badge b-mal'; }
+  else if (on) { b.textContent = 'En marxa: ' + (g > 0 ? pr.vA : pr.vB).split(' ')[0]; b.className = 'badge b-ok'; }
+  else { b.textContent = 'Aturat'; b.className = 'badge b-neu'; }
+  let t;
+  const fcCami = S.cm === 'A' ? fcA() : 1 - fcA();
+  if (!S.ig) t = `L'<b>interruptor general</b> és obert: no passa corrent per enlloc i el motor no gira.`;
+  else if (!on) t = `El commutador és a <b>${pr[S.cm]}</b>, però el <b>final de carrera ${fcCami ? pr.e1 : pr.e0}</b> està premut i obert: talla el corrent d'aquest camí. Canvia el commutador per tornar en sentit contrari.`;
+  else if (S.xoc) t = `${pr.mob[0].toUpperCase() + pr.mob.slice(1)} ha arribat a l'extrem, però el final de carrera que ha premut <b>no és al camí que porta corrent</b>. El motor continua forçant: es pot cremar o trencar la maqueta.`;
+  else t = `El corrent passa pel <b>camí ${S.cm}</b> i entra al motor per <b>${S.cm === 'A' ? 'M1' : 'M2'}</b>. El motor gira en sentit <b>${(S.cm === 'A') !== $('avM').checked ? 'horari' : 'antihorari'}</b> i ${pr.mob} ${g > 0 ? pr.vA : pr.vB}.`;
+  $('expl').innerHTML = t;
+  const fe = e => premut(e) ? '<td class="alerta">Obert (premut)</td>' : '<td class="on">Tancat</td>';
+  $('comps').innerHTML = `<tr><th>Interruptor general</th>${S.ig ? '<td class="on">Tancat</td>' : '<td class="off">Obert</td>'}</tr>
+    <tr><th>Commutador doble</th><td>${pr[S.cm]} (camí ${S.cm})</td></tr>
+    <tr><th>FC ${pr.e1}</th>${fe(1)}</tr><tr><th>FC ${pr.e0}</th>${fe(0)}</tr>
+    <tr><th>Motor</th>${S.xoc ? '<td class="alerta">Força contra l\'extrem</td>' : g ? `<td class="on">Gira ${(S.cm === 'A') !== $('avM').checked ? '↻ horari' : '↺ antihorari'}</td>` : '<td class="off">Aturat</td>'}</tr>`;
+  $('nota').innerHTML = `Circuit amb pila de 4,5 V. Interruptor general, commutador i motor en <b>sèrie</b>; cada final de carrera va en sèrie al seu camí.`;
+}
+function botons() {
+  const pr = PROJ[S.p];
+  $('proj').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === S.p)));
+  $('ig').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.ig)));
+  $('cm').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.cm)));
+  $('cmA').textContent = pr.A; $('cmB').textContent = pr.B;
+}
+function tot() { botons(); panell(); pinta(); }
+$('proj').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.p = b.dataset.p; S.xoc = false; tot(); });
+$('ig').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ig = +b.dataset.v; S.xoc = false; tot(); });
+$('cm').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.cm = b.dataset.v; S.xoc = false; tot(); });
+['avM', 'avF'].forEach(id => $(id).addEventListener('change', () => { S.xoc = false; tot(); }));
+$('mig').addEventListener('click', () => { S.pos = 0.5; S.xoc = false; tot(); });
+let t0 = performance.now(), ant = '';
+function tic(t) {
+  const dt = Math.min(0.05, (t - t0) / 1000); t0 = t;
+  const g = gir();
+  if (g) { S.ang += g * dt * 240; const np = S.pos + g * dt * (QUIET ? 0.5 : 0.22);
+    if (np >= 1 || np <= 0) { S.pos = np >= 1 ? 1 : 0; if (corrent()) S.xoc = true; } else S.pos = np; }
+  const k = [S.pos.toFixed(3), S.ang.toFixed(0), S.xoc, corrent()].join();
+  if (k !== ant) { ant = k; panell(); pinta(); }
+  requestAnimationFrame(tic);
+}
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [pj, pos, cm, ig, ...fl] = p.dataset.p.split(',');
+    S.p = pj; S.pos = +pos; S.cm = cm; S.ig = 0; S.xoc = false; $('avM').checked = fl.includes('avM'); $('avF').checked = fl.includes('avF'); tot();
+    $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); setTimeout(() => { S.ig = +ig; tot(); }, QUIET ? 0 : 900); });
+});
+tot(); requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muntatge de la cúpula de Leonardo (S2)</title>
+<meta name="claude:search" content="Animació en 3D del muntatge pas a pas d'una cúpula de Leonardo, una estructura recíproca de llistons de fusta sense cola, per a Tecnologia i digitalització I de 2n d'ESO, amb el disseny de les fitxes del curs. L'alumne tria el polígon central (triangle, quadrat o hexàgon), avança pas a pas des de l'anell central fins a la base, gira la cúpula i compta els llistons de cada anell. També mostra on treballen la flexió, la compressió i l'empenta de la base.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{cursor:grab;touch-action:none}
+.esc>svg.agafat{cursor:grabbing}
+.pista{position:absolute;top:14px;right:14px;margin:0;padding:7px 10px;background:var(--orange-500);border:var(--bt) solid var(--ink);font-weight:700;font-size:14px;pointer-events:none;transition:opacity .3s}
+.esc.tocat .pista{opacity:0}
+.pasnum{font:700 30px/1 var(--font-label);color:var(--orange-800);margin:0;text-transform:uppercase}
+.pastit{font-size:19px;font-weight:700;margin:0;line-height:1.2}
+.comptes{border-collapse:collapse;width:100%;font-size:14px}
+.comptes th,.comptes td{border:1.5px solid #000;padding:4px 6px;text-align:center}
+.comptes th{background:var(--orange-100);color:var(--orange-800)}
+.comptes td:nth-child(2){text-align:left}
+.comptes tr.ara td{background:var(--orange-500);font-weight:700}
+.comptes tr.futur td{color:#999}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--orange-800)}
+.angle{margin:0;font-size:15px}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">La cúpula de Leonardo</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria el <b>polígon central</b> i prem <b>Següent</b> per col·locar els llistons pas a pas, com a la Fitxa 4. Amb <b>Munta-la sencera</b> la veus créixer tota sola.</li>
+    <li><b>Agafa la cúpula</b> amb el ratolí o el dit per girar-la, o mira-la des de dalt per veure com es creuen els llistons.</li>
+    <li>Compta els llistons de cada anell a la taula del tauler i activa <b>Mostra els esforços</b> per veure com treballa.</li>
+  </ol>
+
+  <h2 class="s2-section" id="cup"><span class="num">2.</span> <b>Muntatge</b> pas a pas</h2>
+  <section class="maq" aria-label="Muntatge de la cúpula de Leonardo">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 800 440" role="application" tabindex="0" aria-label="Cúpula de Leonardo en 3D. Amb les fletxes del teclat la gires."></svg><p class="pista" aria-hidden="true">Agafa la cúpula i gira-la</p></div>
+    <div class="pan">
+      <p class="pasnum" id="pasnum">Pas 1</p>
+      <p class="pastit" id="pastit"></p>
+      <p class="def" id="pastxt"></p>
+      <p class="angle" id="angle"></p>
+      <p class="s2-sub">Llistons per pas</p>
+      <table class="comptes"><thead><tr><th>Pas</th><th>Què es fa</th><th>Llistons</th><th>Total</th></tr></thead><tbody id="taula"></tbody></table>
+      <p class="nota" id="nesf">Tots els llistons són <b>iguals</b>: és la manera d'encaixar-los el que crea la forma.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Polígon central</p><div class="seg" id="tip" role="group" aria-label="Polígon central">
+        <button type="button" data-k="3">Triangle</button><button type="button" data-k="4">Quadrat</button><button type="button" data-k="6">Hexàgon</button></div></div>
+      <div><p class="s2-sub">Muntatge</p><div class="navega">
+        <button type="button" class="boto" id="ant">← Anterior</button><button type="button" class="boto" id="seg">Següent →</button><button type="button" class="boto" id="play">Munta-la sencera</button><button type="button" class="boto" id="buida">Comença de nou</button></div></div>
+      <div><p class="s2-sub">Càmera</p><div class="navega"><button type="button" class="boto" id="persp">Perspectiva</button><button type="button" class="boto" id="dalt">Des de dalt</button><button type="button" class="boto" id="costat">De costat</button></div></div>
+      <label class="check"><input type="checkbox" id="esf"> Mostra els esforços</label>
+      <label class="check"><input type="checkbox" id="cercol"> Posa un cèrcol a la base</label>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Pensa la resposta i comprova-la al simulador. Les preguntes segueixen les fitxes 3 i 4.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Munta només el <b>pas 1</b> amb el triangle i mira'l des de dalt. Com es creuen els tres llistons? Què passaria si en traguessis un?</p><p class="resp" hidden>Cada llistó passa <b>per sobre del següent i per sota de l'anterior</b>. Si en treus un, els altres cauen: cada peça depèn de l'anterior i de la següent.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="3,1,dalt">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Calcula l'angle interior del polígon central quan és un triangle, un quadrat i un hexàgon. Fórmula: angle = (n − 2) × 180° / n.</p><p class="resp" hidden>Triangle <b>60°</b>, quadrat <b>90°</b>, hexàgon <b>120°</b> (el pentàgon en fa 108°).</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Activa <b>Mostra els esforços</b>. Quin esforç fa cada llistó i quin fan els punts on es toquen?</p><p class="resp" hidden>Cada llistó es recolza pels extrems i en sosté un altre pel mig: treballa a <b>flexió</b>. Els punts de contacte treballen a <b>compressió</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="6,99,persp,esf">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Per què la <b>base</b> és la part més delicada de la cúpula? Com ho pots evitar sense cola?</p><p class="resp" hidden>Tot el pes hi arriba i els llistons tendeixen a <b>obrir-se cap enfora</b> (empenta). Es pot aturar amb un <b>cèrcol</b> o una corda perimetral, que treballa a tracció, o amb topalls.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="4,99,costat,esf,cercol">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Estructura recíproca</p><p>Cada llistó <b>recolza sobre el següent</b> i, alhora, <b>sosté l'anterior</b>, fins que el cercle es tanca. Per això s'aguanta sense claus, cordes ni cola.</p></div>
+    <div><p class="s2-sub">Peces curtes, llum gran</p><p>Amb llistons curts es cobreix una <b>llum</b> (distància entre suports) molt més gran que la llargària de cada llistó.</p></div>
+    <div><p class="s2-sub">Com treballa</p><p>Els llistons treballen a <b>flexió</b>, els contactes a <b>compressió</b> i la base empeny cap enfora, com un <b>arc</b>.</p></div>
+  </div>
+
+</main>
+<script>
+{
+// ── geometria: estructura recíproca a partir d'una xarxa (cada vèrtex de grau k → un polígon de k llistons) ──
+const TIPUS = {
+  3: { nom: 'triangle', D: 4, alfa: 26, dirs: (tp) => tp ? [90, 210, 330] : [270, 30, 150] },
+  4: { nom: 'quadrat', D: 3, alfa: 22, dirs: () => [0, 90, 180, 270] },
+  6: { nom: 'hexàgon', D: 2, alfa: 16, dirs: () => [0, 60, 120, 180, 240, 300] }
+};
+function construeix(k) {
+  const T = TIPUS[k], V = [], idx = new Map(), key = (x, y) => Math.round(x * 1000) + ',' + Math.round(y * 1000);
+  const afegeix = (x, y, tp, d) => { const kk = key(x, y); if (idx.has(kk)) return idx.get(kk); const i = V.length; V.push({ x, y, tp, d, nb: [] }); idx.set(kk, i); return i; };
+  afegeix(0, 0, true, 0);
+  const E = [], ekey = new Map();
+  for (let q = 0; q < V.length; q++) {          // BFS fins a D + 1
+    const v = V[q]; if (v.d > T.D) continue;
+    T.dirs(v.tp).forEach(a => { const r = a * Math.PI / 180, w = afegeix(v.x + Math.cos(r), v.y + Math.sin(r), !v.tp, v.d + 1);
+      const kk = Math.min(q, w) + '-' + Math.max(q, w); if (!ekey.has(kk)) { ekey.set(kk, E.length); E.push({ a: q, b: w }); V[q].nb.push(E.length - 1); V[w].nb.push(E.length - 1); }
+      else { const e = ekey.get(kk); if (!V[q].nb.includes(e)) V[q].nb.push(e); if (!V[w].nb.includes(e)) V[w].nb.push(e); } });
+  }
+  const al = T.alfa * Math.PI / 180, rot = (x, y) => [x * Math.cos(al) - y * Math.sin(al), x * Math.sin(al) + y * Math.cos(al)];
+  E.forEach(e => { const A = V[e.a], B = V[e.b]; e.m = [(A.x + B.x) / 2, (A.y + B.y) / 2];
+    e.u = {}; const [ux, uy] = rot(A.x - e.m[0], A.y - e.m[1]), n = Math.hypot(ux, uy); e.u[e.a] = [ux / n, uy / n]; e.u[e.b] = [-ux / n, -uy / n]; });
+  const talla = (e, f, v) => { // paràmetres s (sobre e) i r (sobre f) cap a v
+    const p = e.m, u = e.u[v], q = f.m, w = f.u[v], den = u[0] * (-w[1]) - u[1] * (-w[0]);
+    const dx = q[0] - p[0], dy = q[1] - p[1]; return [(dx * (-w[1]) - dy * (-w[0])) / den, (u[0] * dy - u[1] * dx) / den]; };
+  // a cada vèrtex, ordena els veïns per angle i mira sobre quin llistó recolza cada extrem
+  let tmax = 0;
+  V.forEach((v, vi) => { if (v.d > T.D || v.nb.length < 2) return;
+    const ang = ei => { const e = E[ei], o = V[e.a === vi ? e.b : e.a]; return Math.atan2(o.y - v.y, o.x - v.x); };
+    const ord = v.nb.slice().sort((p, q) => ang(p) - ang(q)), n = ord.length;
+    ord.forEach((ei, j) => { const e = E[ei], f1 = E[ord[(j + 1) % n]], f2 = E[ord[(j + n - 1) % n]];
+      const [s1, r1] = talla(e, f1, vi), [s2, r2] = talla(e, f2, vi);
+      const [s, f, r] = s1 > s2 ? [s1, ord[(j + 1) % n], r1] : [s2, ord[(j + n - 1) % n], r2];
+      e.sobre = e.sobre || {}; e.sobre[vi] = { f, r }; if (v.d === 0) tmax = Math.max(tmax, s); }); });
+  const t = tmax + 0.07;
+  // nivells de muntatge
+  const inc = E.map((e, i) => i).filter(i => Math.max(V[E[i].a].d, V[E[i].b].d) <= T.D);
+  inc.forEach(i => { const e = E[i], da = V[e.a].d, db = V[e.b].d; e.niv = da === db ? 2 * da : 2 * Math.max(da, db) - 1; e.tanca = da === db; });
+  const nivs = [...new Set(inc.map(i => E[i].niv))].sort((a, b) => a - b);
+  const passos = nivs.map(n => inc.filter(i => E[i].niv === n));
+  return { V, E, t, passos, T, k };
+}
+// alçades: els extrems lliures toquen la taula; un extrem recolzat queda un gruix per sobre del llistó que el sosté
+function alcades(G, set, th) {
+  const { E, t } = G, z = {}; set.forEach(i => { z[i] = { [E[i].a]: 0, [E[i].b]: 0 }; });
+  const zAt = (f, v, r) => { const e = E[f], o = e.a === +v ? e.b : e.a, fr = (r + t) / (2 * t); return z[f][o] + (z[f][v] - z[f][o]) * fr; };
+  for (let it = 0; it < 400; it++) set.forEach(i => { const e = E[i]; [e.a, e.b].forEach(v => { const s = e.sobre && e.sobre[v];
+    z[i][v] = s && z[s.f] ? zAt(s.f, v, s.r) + th : 0; }); });
+  return z;
+}
+function planta(G, i, v) { const e = G.E[i], u = e.u[v]; return [e.m[0] + G.t * u[0], e.m[1] + G.t * u[1]]; }
+
+// ── interfície ──
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = n => n.toFixed(1);
+const svg = $('svg'), esc = $('esc');
+const NOMS = { 3: 'Triangle', 4: 'Quadrat', 6: 'Hexàgon' };
+const CAMS = { persp: { t: -0.45, p: 0.62 }, dalt: { t: -0.45, p: Math.PI / 2 - 0.001 }, costat: { t: -0.45, p: 0.05 } };
+const cam = { ...CAMS.persp }, obj = { ...CAMS.persp };
+let G, k = 3, pas = 0, th = 0.05, Rf = 3, Hf = 1, tgt = {}, cur = {}, joc = null, vw = 800, vh = 440;
+
+function tria(nk) {
+  k = nk; G = construeix(k);
+  const all = G.passos.flat(); let mx = 0; Rf = 0;
+  const z1 = alcades(G, all, 1);
+  all.forEach(i => [G.E[i].a, G.E[i].b].forEach(v => { mx = Math.max(mx, z1[i][v]); Rf = Math.max(Rf, Math.hypot(...planta(G, i, v))); }));
+  Hf = 0.45 * Rf; th = Hf / mx;
+  $('tip').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+  cur = {}; posaPas(0);
+}
+function setActual() { return G.passos.slice(0, pas).flat(); }
+function posaPas(n) {
+  pas = Math.max(0, Math.min(G.passos.length, n));
+  const set = setActual(), z = alcades(G, set, th), nou = {};
+  set.forEach(i => { const e = G.E[i]; nou[i] = { A: [...planta(G, i, e.a), z[i][e.a]], B: [...planta(G, i, e.b), z[i][e.b]] }; });
+  Object.keys(cur).forEach(i => { if (!nou[i]) delete cur[i]; });
+  Object.keys(nou).forEach(i => { if (!cur[i]) cur[i] = QUIET ? { A: nou[i].A.slice(), B: nou[i].B.slice(), op: 1 } : { A: [nou[i].A[0], nou[i].A[1], nou[i].A[2] + 1.6], B: [nou[i].B[0], nou[i].B[1], nou[i].B[2] + 1.6], op: 0 }; });
+  tgt = nou; textos(); pinta();
+}
+function textos() {
+  const N = G.passos.length, nom = NOMS[k].toLowerCase();
+  $('pasnum').textContent = pas === 0 ? 'Abans de començar' : `Pas ${pas} de ${N}`;
+  let tit, txt;
+  if (pas === 0) { tit = 'Taula buida'; txt = `Prem <b>Següent</b> per col·locar el primer anell: ${k} llistons que formaran un ${nom}.`; }
+  else if (pas === 1) { tit = 'Anell central'; txt = `Encaixa ${k} llistons formant un <b>${nom}</b>. Cada llistó passa <b>per sobre del següent i per sota de l'anterior</b>: s'aguanten entre ells.`; }
+  else if (G.E[G.passos[pas - 1][0]].tanca) { tit = 'Tanca els polígons'; txt = 'Uneix els extrems dels llistons nous entre ells, sempre per sobre d\'un i per sota d\'un altre, perquè es tanquin els polígons del voltant.'; }
+  else { tit = 'Nou anell'; txt = 'A cada <b>extrem lliure</b> hi encaixes llistons nous, que passen per sota del que ja hi ha. Així apareixen nous polígons al voltant.'; }
+  if (pas === N) txt += ' <b>Ja està!</b> Els extrems de fora toquen la taula: són la <b>base</b> de la cúpula.';
+  $('pastit').textContent = tit; $('pastxt').innerHTML = txt;
+  const ang = (k - 2) * 180 / k;
+  $('angle').innerHTML = `Angle interior del ${nom}: (${k} − 2) × 180° / ${k} = <b>${ang}°</b>`;
+  let tot = 0;
+  $('taula').innerHTML = G.passos.map((p, j) => { tot += p.length; const q = j === 0 ? 'Anell central' : (G.E[p[0]].tanca ? 'Tanca polígons' : 'Nou anell');
+    return `<tr class="${j === pas - 1 ? 'ara' : j >= pas ? 'futur' : ''}"><td>${j + 1}</td><td>${q}</td><td>${p.length}</td><td>${tot}</td></tr>`; }).join('');
+  $('ant').disabled = pas === 0; $('seg').disabled = pas === N;
+  $('nesf').innerHTML = $('esf').checked
+    ? '<b style="color:#1155cc">●</b> Els punts de contacte treballen a <b>compressió</b>. Cada llistó es recolza pels extrems i aguanta un altre pel mig: treballa a <b>flexió</b>. <b style="color:#cc0000">→</b> La base empeny cap enfora' + ($('cercol').checked ? ', però el <b>cèrcol</b> ho aguanta treballant a <b>tracció</b>.' : '.')
+    : `Tots els llistons són <b>iguals</b>: és la manera d'encaixar-los el que crea la forma. Ara n'hi ha <b>${setActual().length}</b>.`;
+}
+function pinta() {
+  const ct = Math.cos(cam.t), st = Math.sin(cam.t), cp = Math.cos(cam.p), sp = Math.sin(cam.p), zc = Hf * 0.45;
+  const K = Math.min(vw / (2.4 * Rf), vh * 0.86 / (Rf * 2.24 * sp + Hf * cp));
+  const pr = (x, y, z) => { const xr = x * ct + y * st, yr = -x * st + y * ct; return [vw / 2 + K * xr, vh / 2 - K * ((z - zc) * cp + yr * sp), yr * cp - (z - zc) * sp]; };
+  let s = '';
+  // taula
+  const disc = []; for (let a = 0; a < 64; a++) { const r = a / 64 * 2 * Math.PI; disc.push(pr(Rf * 1.12 * Math.cos(r), Rf * 1.12 * Math.sin(r), 0)); }
+  s += `<path d="M${disc.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="#8a6a45" fill-opacity=".12" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>`;
+  // llistons trossejats
+  const w = Math.max(3, K * 0.075), ara = new Set(pas ? G.passos[pas - 1] : []), NS = 10, trossos = [];
+  Object.keys(cur).forEach(i => { const c = cur[i], A = c.A, B = c.B, col = ara.has(+i) ? '#f6a54a' : '#e2c493';
+    for (let j = 0; j < NS; j++) { const p = [0, 1, 2].map(q => A[q] + (B[q] - A[q]) * j / NS), q = [0, 1, 2].map(m => A[m] + (B[m] - A[m]) * (j + 1) / NS);
+      const a = pr(...p), b = pr(...q); trossos.push({ a, b, d: (a[2] + b[2]) / 2 - (j === 0 || j === NS - 1 ? th * 0.5 : 0), col, op: c.op, cap0: j === 0, cap1: j === NS - 1 }); } });
+  trossos.sort((x, y) => y.d - x.d);
+  trossos.forEach(t => { let dx = t.b[0] - t.a[0], dy = t.b[1] - t.a[1]; const n = Math.hypot(dx, dy) || 1, nx = -dy / n * w / 2, ny = dx / n * w / 2, ex = dx / n * 0.6, ey = dy / n * 0.6;
+    const a1 = [t.a[0] + nx - (t.cap0 ? 0 : ex), t.a[1] + ny - (t.cap0 ? 0 : ey)], a2 = [t.a[0] - nx - (t.cap0 ? 0 : ex), t.a[1] - ny - (t.cap0 ? 0 : ey)], b1 = [t.b[0] + nx + (t.cap1 ? 0 : ex), t.b[1] + ny + (t.cap1 ? 0 : ey)], b2 = [t.b[0] - nx + (t.cap1 ? 0 : ex), t.b[1] - ny + (t.cap1 ? 0 : ey)];
+    const P = p => fx(p[0]) + ' ' + fx(p[1]);
+    s += `<g opacity="${t.op.toFixed(2)}"><path d="M${P(a1)}L${P(b1)}L${P(b2)}L${P(a2)}Z" fill="${t.col}"/><path d="M${P(a1)}L${P(b1)}M${P(a2)}L${P(b2)}${t.cap0 ? `M${P(a1)}L${P(a2)}` : ''}${t.cap1 ? `M${P(b1)}L${P(b2)}` : ''}" stroke="#3d2410" stroke-width="1.3" fill="none"/></g>`; });
+  // esforços i cèrcol
+  const lliures = [];
+  Object.keys(cur).forEach(i => { const e = G.E[i]; [e.a, e.b].forEach(v => { const so = e.sobre && e.sobre[v]; if (!(so && cur[so.f])) lliures.push(v === e.a ? cur[i].A : cur[i].B); }); });
+  if ($('cercol').checked && lliures.length > 2) {
+    const ord = lliures.slice().sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0])), pts = ord.map(p => pr(p[0] * 1.02, p[1] * 1.02, 0.02));
+    s += `<path d="M${pts.map(p => fx(p[0]) + ' ' + fx(p[1])).join('L')}Z" fill="none" stroke="#990000" stroke-width="${fx(Math.max(3, K * 0.05))}" stroke-linejoin="round"/>`;
+  }
+  if ($('esf').checked && pas > 0) {
+    Object.keys(cur).forEach(i => { const e = G.E[i]; [e.a, e.b].forEach(v => { const so = e.sobre && e.sobre[v]; if (!(so && cur[so.f])) return;
+      const f = G.E[so.f], c = cur[so.f], fr = (so.r + G.t) / (2 * G.t), [P0, P1] = f.a === v ? [c.B, c.A] : [c.A, c.B];
+      const p = pr(...[0, 1, 2].map(q => P0[q] + (P1[q] - P0[q]) * fr + (q === 2 ? th * 0.5 : 0)));
+      s += `<circle cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(Math.max(3.5, w * 0.55))}" fill="#1155cc" stroke="#fff" stroke-width="1.5" opacity="${cur[i].op.toFixed(2)}"/>`; }); });
+    const L = $('cercol').checked ? 0.22 : 0.5;
+    lliures.forEach(p => { const r = Math.hypot(p[0], p[1]) || 1, a = pr(p[0], p[1], 0.02), b = pr(p[0] + p[0] / r * L, p[1] + p[1] / r * L, 0.02);
+      const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy); if (n < 3) return; const ux = dx / n, uy = dy / n;
+      s += `<path d="M${fx(a[0])} ${fx(a[1])}L${fx(b[0])} ${fx(b[1])}M${fx(b[0] - ux * 8 - uy * 5)} ${fx(b[1] - uy * 8 + ux * 5)}L${fx(b[0])} ${fx(b[1])}L${fx(b[0] - ux * 8 + uy * 5)} ${fx(b[1] - uy * 8 - ux * 5)}" stroke="#cc0000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; });
+    let y = 22; const lg = (ico, txt) => { s += `<g transform="translate(16 ${y})">${ico}<text x="28" y="5" font-size="15" font-weight="700" fill="#000">${txt}</text></g>`; y += 24; };
+    lg('<circle cx="9" r="6" fill="#1155cc" stroke="#fff" stroke-width="1.5"/>', 'Contacte: compressió');
+    lg('<rect x="0" y="-4" width="20" height="8" fill="#e2c493" stroke="#3d2410"/>', 'Llistó: flexió');
+    lg('<path d="M0 0H18M12 -5L18 0L12 5" stroke="#cc0000" stroke-width="2.5" fill="none"/>', 'Base: empenta cap enfora');
+    if ($('cercol').checked) lg('<path d="M0 0H20" stroke="#990000" stroke-width="4"/>', 'Cèrcol: tracció');
+  } else if ($('cercol').checked) { s += `<text x="16" y="27" font-size="15" font-weight="700" fill="#990000">Cèrcol a la base</text>`; }
+  svg.innerHTML = s;
+}
+
+// controls
+$('tip').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { atura(); tria(+b.dataset.k); } });
+$('seg').addEventListener('click', () => { atura(); posaPas(pas + 1); });
+$('ant').addEventListener('click', () => { atura(); posaPas(pas - 1); });
+$('buida').addEventListener('click', () => { atura(); posaPas(0); });
+function atura() { if (joc) { clearInterval(joc); joc = null; } $('play').textContent = 'Munta-la sencera'; }
+$('play').addEventListener('click', () => {
+  if (joc) { atura(); return; }
+  if (pas === G.passos.length) posaPas(0);
+  $('play').textContent = 'Atura';
+  const avanca = () => { if (pas >= G.passos.length) { atura(); return; } posaPas(pas + 1); };
+  avanca(); joc = setInterval(avanca, QUIET ? 900 : 1500);
+});
+['esf', 'cercol'].forEach(id => $(id).addEventListener('change', () => { textos(); pinta(); }));
+const camera = c => { Object.assign(obj, { t: cam.t, ...CAMS[c], ...(c === 'dalt' ? {} : {}) }); if (c !== 'persp') obj.t = cam.t; esc.classList.add('tocat'); if (QUIET) { Object.assign(cam, obj); pinta(); } };
+['persp', 'dalt', 'costat'].forEach(c => $(c).addEventListener('click', () => camera(c)));
+let drag = null;
+svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; try { svg.setPointerCapture(e.pointerId); } catch (x) {} svg.classList.add('agafat'); esc.classList.add('tocat'); });
+svg.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+  cam.t -= dx * 0.01; cam.p = Math.max(0.02, Math.min(Math.PI / 2 - 0.001, cam.p + dy * 0.01)); Object.assign(obj, cam); pinta(); });
+const deixa = () => { drag = null; svg.classList.remove('agafat'); };
+svg.addEventListener('pointerup', deixa); svg.addEventListener('pointercancel', deixa);
+svg.addEventListener('keydown', e => { const m = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key]; if (!m) return; e.preventDefault();
+  obj.t = cam.t + m[0]; obj.p = Math.max(0.02, Math.min(Math.PI / 2 - 0.001, cam.p + m[1])); esc.classList.add('tocat'); });
+function mesura() { const w = esc.clientWidth, h = esc.clientHeight; if (!w || !h) return; vh = 440; vw = Math.round(440 * w / h); svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`); pinta(); }
+new ResizeObserver(mesura).observe(esc);
+function tic() {
+  let mou = false, dt = obj.t - cam.t; dt = Math.atan2(Math.sin(dt), Math.cos(dt));
+  if (Math.abs(dt) + Math.abs(obj.p - cam.p) > 0.002) { const q = QUIET ? 1 : 0.15; cam.t += dt * q; cam.p += (obj.p - cam.p) * q; mou = true; }
+  Object.keys(cur).forEach(i => { const c = cur[i], g = tgt[i]; if (!g) return; const q = QUIET ? 1 : 0.13;
+    ['A', 'B'].forEach(X => [0, 1, 2].forEach(j => { const d = g[X][j] - c[X][j]; if (Math.abs(d) > 1e-4) { c[X][j] += d * q; mou = true; } else c[X][j] = g[X][j]; }));
+    if (c.op < 1) { c.op = Math.min(1, c.op + (QUIET ? 1 : 0.08)); mou = true; } });
+  if (mou) pinta();
+  requestAnimationFrame(tic);
+}
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [nk, ps, c, ...fl] = p.dataset.p.split(','); atura();
+    $('esf').checked = fl.includes('esf'); $('cercol').checked = fl.includes('cercol'); tria(+nk); posaPas(+ps); camera(c);
+    $('cup').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tria(3); mesura(); requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

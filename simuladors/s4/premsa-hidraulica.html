@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premsa hidràulica: principi de Pascal (S4)</title>
+<meta name="claude:search" content="Simulador d'una premsa hidràulica: canvia els diàmetres dels èmbols i la força aplicada, calcula la pressió i la força obtinguda, i fes pujar un cotxe amb un elevador hidràulic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--red-tint);color:var(--red-ink);width:50%}
+.dades td{font-weight:700}
+.formula{margin:0;font-size:15px;padding:6px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.fum{animation:fum 1.6s ease-out infinite}
+@keyframes fum{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.lliscador{min-width:300px}
+.esc{--ar:640/420}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Premsa hidràulica: principi de Pascal</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria la <b>càrrega</b> que vols aixecar i els <b>diàmetres</b> de l'èmbol petit i de l'èmbol gran.</li>
+    <li>Tria la <b>força</b> que fas a l'èmbol petit i prem <b>Empeny l'èmbol</b>. La pressió és la mateixa a tot el líquid (principi de Pascal): p = F₁ / S₁ = F₂ / S₂.</li>
+    <li>Fixa't en el <b>recorregut</b> de cada èmbol: el que guanyes en força ho perds en distància.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Premsa hidràulica">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 640 420" role="img" aria-label="Premsa hidràulica amb dos èmbols i una càrrega"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="formula" id="form"></p>
+      <table class="dades"><tbody id="dades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Càrrega</p><div class="seg" id="car" role="group" aria-label="Càrrega">
+        <button type="button" data-k="100">Caixa 100 kg</button><button type="button" data-k="250">Moto 250 kg</button><button type="button" data-k="1200">Cotxe 1.200 kg</button></div></div>
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Diàmetre de l'èmbol petit d₁</span><input type="range" id="d1" min="1" max="10" step="0.5" value="2"><output id="d1v"></output></label>
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Diàmetre de l'èmbol gran d₂</span><input type="range" id="d2" min="10" max="60" step="1" value="20"><output id="d2v"></output></label>
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Força a l'èmbol petit F₁</span><input type="range" id="f1" min="10" max="500" step="10" value="100"><output id="f1v"></output></label>
+      <div><p class="s2-sub">Acció</p><div class="navega"><button type="button" class="boto" id="empeny">Empeny l'èmbol</button><button type="button" class="boto" id="deu">10 empentes</button><button type="button" class="boto" id="baixa">Baixa la càrrega</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Agafa g = 10 N/kg. Recorda que S = π · d² / 4.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Èmbols de <b>2 cm</b> i <b>20 cm</b> de diàmetre. Quantes vegades és més gran la superfície de l'èmbol gran? Quina força obtens si fas 100 N?</p><p class="resp" hidden>El diàmetre és 10 vegades més gran, i la superfície <b>10² = 100 vegades</b>. F₂ = 100 · 100 = <b>10.000 N</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="1200,2,20,100">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Amb aquests èmbols, pots aixecar el <b>cotxe de 1.200 kg</b> fent 100 N? Quina força mínima has de fer?</p><p class="resp" hidden>El cotxe pesa 12.000 N i amb 100 N només n'obtens 10.000: <b>no puja</b>. Cal F₁ = 12.000 / 100 = <b>120 N</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="1200,2,20,100">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>L'èmbol petit baixa <b>10 cm</b> a cada empenta. Quant puja el cotxe amb els èmbols de 2 i 20 cm? Quantes empentes calen per pujar-lo 1 cm?</p><p class="resp" hidden>El volum de líquid que es desplaça és el mateix: d₂ = 10 cm / 100 = <b>0,1 cm = 1 mm</b> per empenta. Per pujar 1 cm calen <b>10 empentes</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="1200,2,20,150">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Si fas l'èmbol petit més estret, necessites menys força. Quin inconvenient té?</p><p class="resp" hidden>Cada empenta desplaça menys líquid i la càrrega puja menys: calen <b>moltes més empentes</b>. La força es multiplica, però el treball (F · d) és el mateix.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="1200,1,20,40">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Principi de Pascal</p><p>La pressió que fas en un punt d'un líquid tancat es transmet <b>igual a tot el líquid</b>: p = F₁ / S₁ = F₂ / S₂.</p></div>
+    <div><p class="s2-sub">Multiplica la força</p><p>La força es multiplica tantes vegades com l'èmbol gran és més gran que el petit: <b>F₂ = F₁ · S₂ / S₁</b>.</p></div>
+    <div><p class="s2-sub">Però no l'energia</p><p>El volum desplaçat és el mateix als dos èmbols: l'èmbol gran puja <b>molt menys</b> del que baixa el petit.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const STROKE = 10, KX = 4, KH = 14, HMAX = 12;
+const S = { kg: 1200, d1: 2, d2: 20, F1: 100, h: 0, emp: 0, anim: null, msg: '', n: 0 };
+const area = d => Math.PI * d * d / 4;
+function calc() { const S1 = area(S.d1), S2 = area(S.d2), p = S.F1 / S1, F2 = p * S2, W = S.kg * 10;
+  return { S1, S2, p, F2, W, puja: F2 >= W - 1e-9, dh: STROKE * S1 / S2, Fmin: W * S1 / S2 }; }
+function cotxe(x, y, kg) {
+  if (kg === 1200) return `<path d="M${x - 70} ${y - 12} V${y - 34} Q${x - 66} ${y - 40} ${x - 40} ${y - 42} L${x - 22} ${y - 64} H${x + 26} L${x + 46} ${y - 42} Q${x + 70} ${y - 40} ${x + 72} ${y - 30} V${y - 12} Z" fill="#cc0000" stroke="#000" stroke-width="2"/><path d="M${x - 16} ${y - 58} H${x + 2} V${y - 44} H${x - 28} Z M${x + 8} ${y - 58} H${x + 22} L${x + 36} ${y - 44} H${x + 8} Z" fill="#c9daf8" stroke="#000" stroke-width="1.5"/>
+    <circle cx="${x - 40}" cy="${y - 10}" r="12" fill="#222"/><circle cx="${x + 42}" cy="${y - 10}" r="12" fill="#222"/><circle cx="${x - 40}" cy="${y - 10}" r="5" fill="#ccc"/><circle cx="${x + 42}" cy="${y - 10}" r="5" fill="#ccc"/>`;
+  if (kg === 250) return `<circle cx="${x - 34}" cy="${y - 16}" r="15" fill="#222"/><circle cx="${x + 34}" cy="${y - 16}" r="15" fill="#222"/><path d="M${x - 34} ${y - 16} L${x - 10} ${y - 42} H${x + 18} L${x + 34} ${y - 16} M${x - 16} ${y - 42} L${x - 22} ${y - 56} H${x - 6}" fill="none" stroke="#000" stroke-width="4"/><rect x="${x - 8}" y="${y - 50}" width="28" height="12" fill="#cc0000" stroke="#000"/>`;
+  return `<rect x="${x - 30}" y="${y - 50}" width="60" height="50" fill="#c69c6d" stroke="#000" stroke-width="2"/><text x="${x}" y="${y - 20}" text-anchor="middle" font-size="14" font-weight="700">100 kg</text>`;
+}
+function pinta() {
+  const c = calc(), w1 = Math.max(10, S.d1 * KX), w2 = Math.max(40, S.d2 * KX), x1 = 90, x2 = 370, base = 370;
+  const y1 = 170 + S.emp * 100, y2 = 290 - S.h * KH, liq = '#9fc5e8';
+  let s = `<path d="M${x1 - w1 / 2} ${y1} V${base - 30} H${x2 - w2 / 2} V${y2} H${x2 + w2 / 2} V${base} H${x1 - w1 / 2 - 20}" fill="none"/>
+    <rect x="${x1 - w1 / 2 - 20}" y="${base - 30}" width="${x2 + w2 / 2 - (x1 - w1 / 2 - 20)}" height="30" fill="${liq}"/>
+    <rect x="${x1 - w1 / 2}" y="${y1}" width="${w1}" height="${base - 30 - y1}" fill="${liq}"/><rect x="${x2 - w2 / 2}" y="${y2}" width="${w2}" height="${base - 30 - y2}" fill="${liq}"/>
+    <path d="M${x1 - w1 / 2} 120 V${base - 30} H${x1 - w1 / 2 - 20} V${base} H${x2 + w2 / 2} V${base - 30} V170 M${x2 - w2 / 2} 170 V${base - 30} H${x1 + w1 / 2} V120" fill="none" stroke="#000" stroke-width="3"/>`;
+  // èmbols
+  s += `<rect x="${x1 - w1 / 2}" y="${y1 - 12}" width="${w1}" height="12" fill="#666" stroke="#000" stroke-width="1.5"/><line x1="${x1}" y1="${y1 - 12}" x2="${x1}" y2="${y1 - 50}" stroke="#000" stroke-width="4"/>
+    <rect x="${x2 - w2 / 2}" y="${y2 - 14}" width="${w2}" height="14" fill="#666" stroke="#000" stroke-width="1.5"/><rect x="${x2 - 70}" y="${y2 - 22}" width="140" height="8" fill="#444" stroke="#000"/>`;
+  s += cotxe(x2, y2 - 22, S.kg);
+  // fletxes
+  const fl = (x, y, len, up, col, txt) => { const y2_ = up ? y - len : y + len; return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y2_}" stroke="${col}" stroke-width="4"/><path d="M${x - 8} ${up ? y2_ + 12 : y2_ - 12}L${x} ${y2_}L${x + 8} ${up ? y2_ + 12 : y2_ - 12}" fill="none" stroke="${col}" stroke-width="4"/><text x="${x + 14}" y="${(y + y2_) / 2 + 5}" font-size="14" font-weight="700" fill="${col}">${txt}</text>`; };
+  s += fl(x1, y1 - 100, 40, false, '#cc0000', 'F₁ = ' + f(S.F1, 0) + ' N');
+  s += fl(x2 + w2 / 2 + 30, y2 + 10, 50, true, c.puja ? '#1e7a34' : '#999', 'F₂ = ' + f(c.F2, 0) + ' N');
+  s += `<text x="${x2}" y="${y2 - 100}" text-anchor="middle" font-size="13" font-weight="700">Pes = ${f(c.W, 0)} N</text>`;
+  s += `<text x="${x1}" y="${base + 22}" text-anchor="middle" font-size="13" font-weight="700">S₁ = ${f(c.S1, 1)} cm²</text><text x="${x2}" y="${base + 22}" text-anchor="middle" font-size="13" font-weight="700">S₂ = ${f(c.S2, 0)} cm²</text>`;
+  { const gx = x1 + 70, gy = base - 95, bar = c.p / 10, MX = 20, an = (-135 + 270 * Math.min(bar, MX) / MX) * Math.PI / 180;
+    s += `<line x1="${gx}" y1="${base - 30}" x2="${gx}" y2="${gy + 28}" stroke="#000" stroke-width="5"/><circle cx="${gx}" cy="${gy}" r="30" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+    for (let k = 0; k <= 4; k++) { const b = (-135 + 270 * k / 4) * Math.PI / 180; s += `<line x1="${(gx + 22 * Math.sin(b)).toFixed(1)}" y1="${(gy - 22 * Math.cos(b)).toFixed(1)}" x2="${(gx + 28 * Math.sin(b)).toFixed(1)}" y2="${(gy - 28 * Math.cos(b)).toFixed(1)}" stroke="#000" stroke-width="1.5"/>`; }
+    s += `<line x1="${gx}" y1="${gy}" x2="${(gx + 24 * Math.sin(an)).toFixed(1)}" y2="${(gy - 24 * Math.cos(an)).toFixed(1)}" stroke="#cc0000" stroke-width="2.5"/><circle cx="${gx}" cy="${gy}" r="3" fill="#000"/>
+      <text x="${gx}" y="${gy + 16}" text-anchor="middle" font-size="10" font-weight="700">${f(bar, 1)} bar</text><text x="${gx + 36}" y="${gy - 18}" font-size="11">manòmetre</text>`; }
+  s += `<text x="${(x1 + x2) / 2 - 20}" y="${base - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="#134f5c">p = ${f(c.p, 1)} N/cm² a tot el líquid</text>`;
+  const xs = x2 - w2 / 2 - 14; s += `<line x1="${xs}" y1="290" x2="${xs}" y2="${290 - HMAX * KH}" stroke="#999" stroke-dasharray="4 4"/><text x="${xs - 4}" y="294" text-anchor="end" font-size="11">0</text><text x="${xs - 4}" y="${294 - HMAX * KH}" text-anchor="end" font-size="11">${HMAX} cm</text>`;
+  svg.innerHTML = s;
+}
+function panell() {
+  const c = calc(), b = $('badge');
+  if (S.anim && !c.puja) { b.textContent = 'No es mou'; b.className = 'badge b-mal'; }
+  else if (c.puja) { b.textContent = 'Pot aixecar-lo'; b.className = 'badge b-ok'; }
+  else { b.textContent = 'Massa poca força'; b.className = 'badge b-mal'; }
+  $('expl').innerHTML = (c.puja ? `La força a l'èmbol gran (${f(c.F2, 0)} N) supera el pes (${f(c.W, 0)} N). Cada empenta de ${STROKE} cm puja la càrrega <b>${f(c.dh * 10, 2)} mm</b>.` :
+    `La força a l'èmbol gran (${f(c.F2, 0)} N) no arriba al pes (${f(c.W, 0)} N). Cal fer com a mínim <b>${f(c.Fmin, 1)} N</b> o canviar els èmbols.`) + (S.msg ? ' ' + S.msg : '');
+  $('form').innerHTML = `p = F₁ / S₁ = ${f(S.F1, 0)} / ${f(c.S1, 2)} = <b>${f(c.p, 2)} N/cm²</b><br>F₂ = p · S₂ = ${f(c.p, 2)} · ${f(c.S2, 1)} = <b>${f(c.F2, 0)} N</b>`;
+  $('dades').innerHTML = `<tr><th>S₂ / S₁ (multiplica la força)</th><td>× ${f(c.S2 / c.S1, 1)}</td></tr><tr><th>Pressió</th><td>${f(c.p, 2)} N/cm² = ${f(c.p * 1e4 / 1e5, 2)} bar</td></tr>
+    <tr><th>Recorregut èmbol petit</th><td>${STROKE} cm per empenta</td></tr><tr><th>Recorregut èmbol gran</th><td>${f(c.dh * 10, 2)} mm per empenta</td></tr>
+    <tr><th>Volum desplaçat per empenta</th><td>${f(c.S1 * STROKE, 1)} cm³ als dos èmbols</td></tr>
+    <tr><th>Altura de la càrrega</th><td>${f(S.h, 2)} cm (${S.n} empentes)</td></tr>`;
+}
+function tot() {
+  ['d1', 'd2', 'f1'].forEach(k => { $(k).value = k === 'f1' ? S.F1 : S[k]; });
+  $('d1v').textContent = f(S.d1, 1) + ' cm'; $('d2v').textContent = f(S.d2, 0) + ' cm'; $('f1v').textContent = f(S.F1, 0) + ' N';
+  $('car').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === S.kg)));
+  panell(); pinta();
+}
+$('car').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.kg = +b.dataset.k; S.msg = ''; tot(); } });
+$('d1').addEventListener('input', () => { S.d1 = +$('d1').value; S.msg = ''; tot(); });
+$('d2').addEventListener('input', () => { S.d2 = +$('d2').value; S.msg = ''; tot(); });
+$('f1').addEventListener('input', () => { S.F1 = +$('f1').value; S.msg = ''; tot(); });
+$('deu').addEventListener('click', () => { if (S.anim) return; S.cua = 9; $('empeny').click(); });
+$('baixa').addEventListener('click', () => { S.h = 0; S.n = 0; S.msg = ''; tot(); });
+$('empeny').addEventListener('click', () => {
+  if (S.anim) return; const c = calc();
+  if (!c.puja) { S.msg = '<b>Empenys però no es mou res.</b>'; S.anim = 1; panell(); setTimeout(() => { S.anim = null; panell(); }, 900); return; }
+  if (S.h >= HMAX) { S.msg = 'Ja ha arribat al màxim.'; panell(); return; }
+  const h0 = S.h, t0 = performance.now(), D = QUIET ? 1 : (S.cua > 0 ? 450 : 900); S.msg = ''; S.anim = 1; $('empeny').disabled = true;
+  const pas = t => { const k = Math.min(1, (t - t0) / D), e = k < 0.6 ? k / 0.6 : 1 - (k - 0.6) / 0.4;
+    S.emp = QUIET ? 0 : e; S.h = Math.min(HMAX, h0 + c.dh * Math.min(1, k / 0.6)); pinta();
+    if (k < 1) requestAnimationFrame(pas); else { S.emp = 0; S.anim = null; S.n++; $('empeny').disabled = false; tot(); if (S.cua > 0 && S.h < HMAX) { S.cua--; $('empeny').click(); } else S.cua = 0; } };
+  requestAnimationFrame(pas);
+});
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [kg, d1, d2, F] = p.dataset.p.split(',').map(Number); Object.assign(S, { kg, d1, d2, F1: F, h: 0, n: 0, msg: '' }); tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador pneumàtic bàsic (S4)</title>
+<meta name="claude:search" content="Simulador de circuits pneumàtics bàsics: cilindre de simple efecte amb vàlvula 3/2, cilindre de doble efecte amb vàlvula 5/2, i funcions lògiques O i I amb dos polsadors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--red-tint);color:var(--red-ink);width:50%}
+.dades td{font-weight:700}
+.formula{margin:0;font-size:15px;padding:6px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.fum{animation:fum 1.6s ease-out infinite}
+@keyframes fum{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.lliscador{min-width:300px}
+.esc{--ar:760/420}
+[hidden]{display:none!important}
+.taulav{border-collapse:collapse;font-size:14.5px}
+.taulav th,.taulav td{border:1.5px solid #000;padding:3px 12px;text-align:center}
+.taulav th{background:var(--red-tint);color:var(--red-ink)}
+.taulav tr.ara td{background:#c9daf8;font-weight:700}
+.esc svg .clic{cursor:pointer}
+#acc .boto[aria-pressed=true]{background:#1155cc;color:#fff}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Simulador pneumàtic bàsic</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria un <b>circuit</b>. Els conductes amb aire a pressió es pinten de <b>blau</b>; els que estan a l'atmosfera, de gris.</li>
+    <li>Acciona les vàlvules amb els botons o clicant-les a l'esquema. Fixa't com es <b>desplaça la vàlvula</b> i canvia el camí de l'aire.</li>
+    <li>Observa el <b>vàstag</b> del cilindre: surt quan entra aire a la cambra del darrere i torna per la molla o per l'aire de l'altra cambra.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Simulador pneumàtic">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 420" role="img" aria-label="Esquema pneumàtic"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <div id="tv"></div>
+      <p class="leg"><span><i style="background:#1155cc;height:5px"></i>Aire a pressió</span><span><i style="background:#999"></i>Sense pressió</span></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Circuit</p><div class="seg" id="circ" role="group" aria-label="Circuit">
+        <button type="button" data-c="se">Simple efecte + 3/2</button><button type="button" data-c="de">Doble efecte + 5/2</button><button type="button" data-c="o">Funció O</button><button type="button" data-c="i">Funció I</button></div></div>
+      <div><p class="s2-sub">Accionament (clic per prémer o deixar anar)</p><div class="navega" id="acc"></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Al circuit de <b>simple efecte</b>, prem el polsador i deixa'l anar. Què fa tornar el vàstag enrere? On va l'aire de dins?</p><p class="resp" hidden>El fa tornar la <b>molla</b> del cilindre. En deixar anar el polsador, la vàlvula 3/2 torna a repòs i l'aire del cilindre surt a l'atmosfera per l'<b>escapament</b> (R).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="se">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Per què el cilindre de <b>doble efecte</b> necessita una vàlvula 5/2 i no una 3/2?</p><p class="resp" hidden>Perquè té <b>dues cambres</b>: cal donar aire a una i alhora deixar escapar l'aire de l'altra. La 5/2 té dues sortides (A i B) i dos escapaments; la 3/2 només en té una.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="de">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Amb la <b>funció O</b>, quan surt el vàstag? Pensa una aplicació.</p><p class="resp" hidden>Quan es prem el polsador 1 <b>o</b> el 2 (o tots dos). Serveix per accionar una porta o una barrera <b>des de dos llocs</b> diferents.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="o">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Amb la <b>funció I</b>, què has de fer perquè surti el vàstag? Per què és un sistema de seguretat?</p><p class="resp" hidden>Cal prémer els <b>dos polsadors alhora</b>. A una premsa, l'operari ha de tenir les dues mans als polsadors i així no les pot posar sota la premsa.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="i">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Vàlvules x/y</p><p>El primer nombre són les <b>vies</b> (orificis) i el segon les <b>posicions</b>. Cada quadre del símbol és una posició: la vàlvula «llisca» per canviar el camí de l'aire.</p></div>
+    <div><p class="s2-sub">Simple i doble efecte</p><p>El de <b>simple efecte</b> fa força només en un sentit i torna per molla. El de <b>doble efecte</b> fa força en els dos sentits.</p></div>
+    <div><p class="s2-sub">Funcions lògiques</p><p>La vàlvula <b>O</b> (selectora) dona sortida si arriba aire per qualsevol entrada; la vàlvula <b>I</b> (de simultaneïtat), només si n'arriba per totes dues.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg');
+const ON = '#1155cc', OFF = '#999', TINT = '#c9daf8';
+const S = { c: 'se', p1: false, p2: false, v5: false, pos: 0 };
+const NOMS = { se: 'Simple efecte + vàlvula 3/2', de: 'Doble efecte + vàlvula 5/2', o: 'Funció O', i: 'Funció I' };
+const ln = (pts, on, extra = '') => `<polyline points="${pts}" fill="none" stroke="${on ? ON : OFF}" stroke-width="${on ? 3.5 : 2.5}" stroke-linejoin="round" ${extra}/>`;
+const zig = (x1, x2, y, a, n) => { let p = `${x1},${y}`; const d = (x2 - x1) / n; for (let k = 1; k < n; k++) p += ` ${x1 + k * d},${y + (k % 2 ? -a : a)}`; return p + ` ${x2},${y}`; };
+function caixa(x, y, q, items) {
+  let s = `<rect x="${x}" y="${y}" width="${q}" height="${q}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  items.forEach(it => {
+    if (it[0] === 'a') { const y1 = it[2] === 'b' ? y + q - 2 : y + 2, y2 = it[4] === 'b' ? y + q - 6 : y + 6; s += `<line x1="${x + it[1]}" y1="${y1}" x2="${x + it[3]}" y2="${y2}" stroke="#000" stroke-width="1.8" marker-end="url(#ah)"/>`; }
+    else { const yb = it[2] === 'b' ? y + q : y, d = it[2] === 'b' ? -11 : 11; s += `<line x1="${x + it[1]}" y1="${yb}" x2="${x + it[1]}" y2="${yb + d}" stroke="#000" stroke-width="1.8"/><line x1="${x + it[1] - 6}" y1="${yb + d}" x2="${x + it[1] + 6}" y2="${yb + d}" stroke="#000" stroke-width="1.8"/>`; }
+  });
+  return s;
+}
+// vàlvula: x0 = esquerra del quadre actiu davant dels orificis
+function valv(id, x0, y, q, act, rep, on, tipus) {
+  const bx = on ? x0 : x0 - q, m = y + q / 2;
+  let s = `<g class="clic" data-v="${id}">` + caixa(bx, y, q, act) + caixa(bx + q, y, q, rep);
+  if (tipus === 'pol') s += `<line x1="${bx}" y1="${m}" x2="${bx - 16}" y2="${m}" stroke="#000" stroke-width="2"/><path d="M${bx - 16},${m - 11} A11,11 0 0 0 ${bx - 16},${m + 11} Z" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  else s += `<line x1="${bx}" y1="${m}" x2="${bx - 14}" y2="${m}" stroke="#000" stroke-width="2"/><line x1="${bx - 14}" y1="${m}" x2="${bx - 30}" y2="${m - 20}" stroke="#000" stroke-width="2"/><circle cx="${bx - 31}" cy="${m - 21}" r="4" fill="#000"/>
+    <polyline points="${bx + 20},${y - 4} ${bx + 20},${y - 12} ${bx + 2 * q - 20},${y - 12} ${bx + 2 * q - 20},${y - 4}" fill="none" stroke="#000" stroke-width="1.5"/><polyline points="${bx + 0.5 * q - 6},${y - 12} ${bx + 0.5 * q},${y - 18} ${bx + 0.5 * q + 6},${y - 12}" fill="none" stroke="#000" stroke-width="1.5"/><polyline points="${bx + 1.5 * q - 6},${y - 12} ${bx + 1.5 * q},${y - 18} ${bx + 1.5 * q + 6},${y - 12}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  if (tipus === 'pol') s += `<polyline points="${zig(bx + 2 * q, bx + 2 * q + 30, m, 9, 6)}" fill="none" stroke="#000" stroke-width="1.8"/>`;
+  s += `<rect x="${bx - 36}" y="${y - 22}" width="${2 * q + 72}" height="${q + 30}" fill="transparent"/></g>`;
+  return s;
+}
+const font = (x, y, t, a = 'start', sz = 13, w = 700) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" text-anchor="${a}">${t}</text>`;
+function font_p(x, y) { return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 26}" stroke="${ON}" stroke-width="3.5"/><circle cx="${x}" cy="${y + 36}" r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M${x},${y + 28} l6,10 h-12 z" fill="#000"/>`; }
+function escap(x, y) { return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" stroke="${OFF}" stroke-width="2.5"/><path d="M${x - 7},${y + 10} h14 l-7,12 z" fill="#fff" stroke="#000" stroke-width="1.8"/>`; }
+function cilindre(cx, cy, pos, darrere, davant, simple, mou) {
+  const L = 120, px = cx + 10 + pos * L, h = 50, m = cy + h / 2, rx = cx + 220 + pos * L;
+  let s = `<rect x="${cx}" y="${cy}" width="200" height="${h}" fill="#fff" stroke="none"/>`;
+  if (darrere) s += `<rect x="${cx}" y="${cy}" width="${px - cx}" height="${h}" fill="${TINT}"/>`;
+  if (davant) s += `<rect x="${px + 12}" y="${cy}" width="${cx + 200 - px - 12}" height="${h}" fill="${TINT}"/>`;
+  s += `<rect x="${cx}" y="${cy}" width="200" height="${h}" fill="none" stroke="#000" stroke-width="2.5"/>`;
+  if (simple) s += `<polyline points="${zig(px + 12, cx + 200, m, 16, 9)}" fill="none" stroke="#555" stroke-width="1.8"/>`;
+  s += `<rect x="${px + 6}" y="${m - 5}" width="${rx - px - 6}" height="10" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="${rx}" y="${m - 12}" width="8" height="24" fill="#555"/>
+    <rect x="${px}" y="${cy + 2}" width="12" height="${h - 4}" fill="#666" stroke="#000" stroke-width="1.5"/>`;
+  return s;
+}
+const fluxe = pts => QUIET ? '' : `<polyline class="flux" points="${pts}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13"/>`;
+const V32a = [['a', 11, 'b', 22, 't'], ['t', 33, 'b']], V32r = [['a', 22, 't', 33, 'b'], ['t', 11, 'b']];
+const V52a = [['a', 30, 'b', 18, 't'], ['a', 42, 't', 50, 'b'], ['t', 10, 'b']], V52r = [['a', 30, 'b', 42, 't'], ['a', 18, 't', 10, 'b'], ['t', 50, 'b']];
+function sortida() { return S.c === 'se' ? S.p1 : S.c === 'de' ? S.v5 : S.c === 'o' ? (S.p1 || S.p2) : (S.p1 && S.p2); }
+function pinta() {
+  svg.setAttribute('viewBox', S.c === 'se' ? '170 30 520 330' : S.c === 'de' ? '170 30 560 330' : '60 30 640 380');
+  const out = sortida(), mou = Math.abs(S.pos - (out ? 1 : 0)) > 0.001;
+  let s = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>`;
+  if (S.c === 'se') {
+    s += ln('315,230 315,120', S.p1) + (S.p1 && mou ? fluxe('315,230 315,120') : '');
+    s += cilindre(300, 70, S.pos, S.p1, false, true) + font(300, 60, 'Cilindre de simple efecte');
+    s += font_p(304, 274) + escap(326, 274) + valv('1', 293, 230, 44, V32a, V32r, S.p1, 'pol');
+    s += font(320, 222, 'A', 'start', 12) + font(298, 292, 'P', 'end', 12) + font(334, 292, 'R', 'start', 12);
+    s += font(430, 246, 'Vàlvula 3/2 NT', 'start', 13) + font(430, 264, 'polsador i molla', 'start', 13, 400);
+  } else if (S.c === 'de') {
+    const A = S.v5, B = !S.v5;
+    s += ln('395,230 395,180 315,180 315,120', A) + ln('419,230 419,160 485,160 485,120', B);
+    if (mou) s += fluxe(A ? '395,230 395,180 315,180 315,120' : '419,230 419,160 485,160 485,120');
+    s += cilindre(300, 70, S.pos, A, B, false) + font(300, 60, 'Cilindre de doble efecte');
+    s += font_p(407, 290) + escap(387, 290) + escap(427, 290) + valv('5', 377, 230, 60, V52a, V52r, S.v5, 'pal');
+    s += font(320, 176, 'A', 'start', 12) + font(490, 156, 'B', 'start', 12) + font(381, 306, 'R', 'end', 12) + font(413, 312, 'P', 'start', 12) + font(434, 306, 'S', 'start', 12);
+    s += font(530, 246, 'Vàlvula 5/2', 'start', 13) + font(540, 264, 'palanca amb enclavament', 'start', 13, 400);
+  } else {
+    s += ln('200,300 200,207 320,207', S.p1) + ln('520,300 520,207 400,207', S.p2) + ln('360,190 360,110', out);
+    if (out && mou) s += fluxe('360,190 360,110');
+    s += cilindre(345, 60, S.pos, out, false, true) + font(345, 50, 'Cilindre de simple efecte');
+    s += `<rect x="320" y="190" width="80" height="34" fill="#fff" stroke="#000" stroke-width="2"/>`;
+    if (S.c === 'o') {
+      const bx = S.p1 && !S.p2 ? 389 : S.p2 && !S.p1 ? 331 : 360;
+      s += `<path d="M326,196 l8,11 l-8,11 M394,196 l-8,11 l8,11" fill="none" stroke="#000" stroke-width="1.8"/><circle cx="${bx}" cy="207" r="9" fill="#333"/>` + font(410, 186, 'Vàlvula O (selectora)', 'start', 13);
+    } else {
+      const sx = S.p1 && !S.p2 ? 12 : S.p2 && !S.p1 ? -12 : 0;
+      s += `<g transform="translate(${sx},0)"><rect x="338" y="200" width="10" height="14" fill="#333"/><rect x="372" y="200" width="10" height="14" fill="#333"/><line x1="348" y1="207" x2="372" y2="207" stroke="#333" stroke-width="3"/></g>` + font(410, 186, 'Vàlvula I (simultaneïtat)', 'start', 13);
+    }
+    s += font_p(189, 344) + escap(211, 344) + valv('1', 178, 300, 44, V32a, V32r, S.p1, 'pol');
+    s += font_p(509, 344) + escap(531, 344) + valv('2', 498, 300, 44, V32a, V32r, S.p2, 'pol');
+    s += font(120, 352, 'Polsador 1', 'middle', 13) + font(600, 352, 'Polsador 2', 'middle', 13);
+  }
+  svg.innerHTML = s;
+}
+function panell() {
+  const out = sortida(), b = $('badge');
+  const fora = S.pos > 0.999, dins = S.pos < 0.001;
+  b.className = 'badge ' + (fora ? 'b-ok' : dins ? 'b-neu' : 'b-comp');
+  b.textContent = fora ? 'Vàstag fora' : dins ? 'Vàstag dins' : out ? 'El vàstag surt' : 'El vàstag torna';
+  let t = '';
+  if (S.c === 'se') t = S.p1 ? "El polsador desplaça la vàlvula: l'aire va de <b>P a A</b> i entra a la cambra del darrere. El vàstag surt i comprimeix la molla." : "En repòs la molla manté la vàlvula tancada: <b>P està bloquejat</b> i A comunica amb l'escapament R. La molla del cilindre fa tornar el vàstag.";
+  else if (S.c === 'de') t = S.v5 ? "Amb la palanca accionada l'aire va de <b>P a A</b> (cambra del darrere) i la cambra del davant es buida per <b>B a S</b>. El vàstag surt amb força." : "En repòs l'aire va de <b>P a B</b> (cambra del davant) i la del darrere es buida per <b>A a R</b>. L'aire fa tornar el vàstag: no cal molla.";
+  else if (S.c === 'o') t = out ? `Arriba aire per ${S.p1 && S.p2 ? 'les dues entrades' : "l'entrada " + (S.p1 ? 1 : 2)}. La bola tapa l'entrada sense pressió i l'aire passa cap al cilindre.` : "Cap polsador no està premut: no arriba aire a la vàlvula selectora i el vàstag és dins.";
+  else t = out ? "Arriba aire per <b>les dues entrades</b>: la vàlvula de simultaneïtat deixa passar l'aire i el vàstag surt." : (S.p1 || S.p2) ? `Només arriba aire per l'entrada ${S.p1 ? 1 : 2}: empeny la corredissa i ella mateixa es tanca el pas. <b>Falta l'altre polsador.</b>` : "Cap polsador no està premut. Cal prémer els dos alhora.";
+  $('expl').innerHTML = t;
+  let h = '<table class="taulav"><tr>';
+  if (S.c === 'se' || S.c === 'de') {
+    const nom = S.c === 'se' ? 'Polsador' : 'Palanca', v = S.c === 'se' ? S.p1 : S.v5;
+    h += `<th>${nom}</th><th>Vàstag</th></tr><tr${!v ? ' class="ara"' : ''}><td>0</td><td>dins</td></tr><tr${v ? ' class="ara"' : ''}><td>1</td><td>fora</td></tr>`;
+  } else {
+    h += '<th>P1</th><th>P2</th><th>Vàstag</th></tr>';
+    [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([a, c]) => { const r = S.c === 'o' ? a || c : a && c; h += `<tr${+S.p1 === a && +S.p2 === c ? ' class="ara"' : ''}><td>${a}</td><td>${c}</td><td>${r ? 'fora' : 'dins'}</td></tr>`; });
+  }
+  $('tv').innerHTML = h + '</table>';
+}
+function botons() {
+  document.querySelectorAll('#circ button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === S.c)));
+  const ll = S.c === 'se' ? [['1', 'Polsador', S.p1]] : S.c === 'de' ? [['5', 'Palanca', S.v5]] : [['1', 'Polsador 1', S.p1], ['2', 'Polsador 2', S.p2]];
+  $('acc').innerHTML = ll.map(([v, n, on]) => `<button type="button" class="boto" data-v="${v}" aria-pressed="${on}">${n}: ${on ? 'premut' : 'repòs'}</button>`).join('');
+}
+function tot() { botons(); panell(); pinta(); }
+function acciona(v) { if (v === '1') S.p1 = !S.p1; else if (v === '2') S.p2 = !S.p2; else S.v5 = !S.v5; tot(); }
+function circuit(c) { S.c = c; S.p1 = S.p2 = S.v5 = false; S.pos = 0; tot(); }
+$('circ').addEventListener('click', e => { const b = e.target.closest('button'); if (b) circuit(b.dataset.c); });
+$('acc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) acciona(b.dataset.v); });
+svg.addEventListener('click', e => { const g = e.target.closest('.clic'); if (g) acciona(g.dataset.v); });
+let t0 = performance.now();
+function tic(t) {
+  const dt = Math.min(0.05, (t - t0) / 1000); t0 = t;
+  const obj = sortida() ? 1 : 0;
+  if (S.pos !== obj) { S.pos = QUIET ? obj : obj > S.pos ? Math.min(obj, S.pos + dt * 1.1) : Math.max(obj, S.pos - dt * 1.1); panell(); pinta(); }
+  requestAnimationFrame(tic);
+}
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { circuit(p.dataset.p); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot(); requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

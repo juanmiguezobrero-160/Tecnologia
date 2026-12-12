@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UdP 2 - Electricitat: Activitat multinivell</title>
+<style>
+:root{
+  --brand-ink:#0b5394;--brand-title:#1155cc;--brand-deep:#1c4587;--brand-mid:#3c78d8;
+  --brand-strong:#6d9eeb;--brand-tint:#c9daf8;--brand-tint-2:#cfe2f3;
+  --group-fill:#d9d9d9;--ink:#000;--paper:#fff;
+  --ok:#1e7a34;--ok-tint:#d9ead3;
+  --space-cell:6.67px;--border-table:2px solid #000;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:#f2f5fb;color:var(--ink);font-family:var(--font-sans);font-weight:300}
+.page{max-width:820px;margin:0 auto;background:var(--paper);min-height:100vh;padding:28px 40px 48px}
+@media (max-width:600px){.page{padding:18px 14px 32px}}
+b,strong{font-weight:700}
+.rotol{font-size:14px;font-weight:700;color:var(--brand-ink);margin:0 0 8px;letter-spacing:.02em}
+.rotol span{font-weight:300}
+
+/* Capçalera */
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:22px}
+.pt-head td{border:var(--border-table);padding:var(--space-cell);vertical-align:middle;line-height:1.1}
+.pt-head .unit{background:var(--brand-tint);color:var(--brand-ink);text-align:center;font-size:16px}
+.pt-head .unit b{font-weight:700}
+.pt-head .doctype{background:var(--brand-strong);color:var(--paper);text-align:center;font-size:16px;font-weight:700}
+.pt-head .grade{text-align:center;vertical-align:top;font-size:10.67px;font-weight:700}
+.pt-head .grade .val{display:block;font-size:30px;margin-top:6px;color:var(--brand-ink)}
+.pt-head .label{font-size:14.67px;font-weight:700}
+.pt-head .label span{font-weight:300}
+.pt-head .group{background:var(--group-fill);text-align:center;font-size:14.67px;font-weight:700}
+
+/* Secció */
+.pt-sec{display:flex;align-items:baseline;gap:10px;font-size:26.67px;line-height:1.15;color:var(--brand-title);margin:0 0 14px;font-weight:300}
+.pt-sec .num{background:var(--brand-tint-2);font-weight:700;padding:0 6px}
+.pt-callout{background:var(--brand-tint);color:var(--brand-ink);font-size:16px;font-weight:700;line-height:1.35;padding:8px 12px;margin:0 0 16px}
+.pt-callout span{font-weight:300}
+p.txt{font-size:16px;line-height:1.4;margin:0 0 12px;text-align:justify}
+
+/* Formulari d'inici */
+.field{margin:0 0 14px}
+.field label{display:block;font-size:14.67px;font-weight:700;margin-bottom:6px}
+.field input[type=text]{width:100%;font:300 16px var(--font-sans);padding:9px 10px;border:var(--border-table)}
+.groups{display:flex;gap:8px;flex-wrap:wrap}
+.groups label{display:flex;align-items:center;gap:6px;border:var(--border-table);padding:8px 14px;font-weight:700;cursor:pointer;background:var(--paper)}
+.groups input{accent-color:var(--brand-mid)}
+.levels-info{border-collapse:collapse;width:100%;margin:6px 0 18px;font-size:14.67px}
+.levels-info td,.levels-info th{border:var(--border-table);padding:var(--space-cell) 8px;text-align:left;vertical-align:top}
+.levels-info th{background:var(--brand-tint);color:var(--brand-ink);font-weight:700}
+
+.btn{font:700 16px var(--font-sans);border:var(--border-table);background:var(--brand-mid);color:var(--paper);padding:11px 22px;cursor:pointer}
+.btn:hover{background:var(--brand-ink)}
+.btn:disabled{background:#bbb;cursor:not-allowed}
+.btn.sec{background:var(--paper);color:var(--ink)}
+.btn.sec:hover{background:var(--brand-tint)}
+.err{color:var(--brand-ink);font-weight:700;font-size:14px;min-height:18px;margin:6px 0}
+
+/* Barra d'estat */
+.status{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin-bottom:14px}
+@media (max-width:600px){.status{grid-template-columns:1fr auto}.status .lvl{grid-column:1/-1}}
+.lvl{display:flex;gap:0;border:var(--border-table)}
+.lvl div{flex:1;text-align:center;padding:6px 4px;font-size:13px;font-weight:700;border-right:var(--border-table);background:var(--paper);color:#777}
+.lvl div:last-child{border-right:0}
+.lvl div.on{background:var(--brand-mid);color:var(--paper)}
+.counter{font-size:14.67px;font-weight:700;white-space:nowrap}
+.progress{height:8px;border:var(--border-table);margin-bottom:18px}
+.progress i{display:block;height:100%;background:var(--brand-ink);width:0;transition:width .3s}
+.flash{font-size:14px;font-weight:700;padding:6px 10px;margin-bottom:12px;border:var(--border-table)}
+.flash.up{background:var(--ok-tint)}
+.flash.down{background:var(--brand-tint);color:var(--brand-ink)}
+
+/* Pregunta */
+.q{font-size:16px;line-height:1.4;text-align:justify;margin:0 0 14px}
+.q .n{font-weight:700;color:var(--brand-mid);margin-right:4px}
+.q .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--group-fill);padding:2px 6px;margin-left:6px;vertical-align:middle}
+.qdata{font-size:15px;line-height:1.45;margin:-6px 0 14px;padding:8px 12px;border-left:6px solid var(--brand-tint)}
+.figure{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px 0 16px}
+.figure svg .s{stroke:#000;stroke-width:2.2;fill:none}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.opt{display:flex;align-items:stretch;border:var(--border-table);background:var(--paper);cursor:pointer;text-align:left;font:300 16px/1.3 var(--font-sans);padding:0;color:var(--ink)}
+.opt .k{flex:0 0 40px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--brand-tint);color:var(--brand-ink);border-right:var(--border-table)}
+.opt .t{padding:10px 12px;flex:1}
+.opt:hover:not(:disabled){background:var(--brand-tint-2)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-tint)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--group-fill)}
+.opt.wrong .k{background:#555;color:#fff}
+.opt.wrong .t{text-decoration:line-through}
+.opt.dim{opacity:.55}
+.fb{border:var(--border-table);padding:10px 12px;margin-bottom:16px;font-size:15px;line-height:1.45}
+.fb.ok{background:var(--ok-tint)}
+.fb.ko{background:var(--brand-tint-2)}
+.fb b.h{display:block;margin-bottom:4px}
+.fb .st{display:block}
+.fb .st b{color:var(--brand-mid)}
+.fb .ans{display:block;margin-top:6px;font-style:italic;font-weight:700}
+.row-end{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+/* Resultats */
+.res{border-collapse:collapse;width:100%;font-size:14.67px;margin:0 0 18px}
+.res td,.res th{border:var(--border-table);padding:var(--space-cell) 8px;text-align:center}
+.res th{background:var(--brand-tint);color:var(--brand-ink);font-weight:700}
+.review{font-size:13.5px;line-height:1.35;margin:0 0 18px;padding:0;list-style:none}
+.review li{border-left:6px solid var(--ok);padding:6px 10px;margin-bottom:6px;background:#fafafa}
+.review li.ko{border-left-color:#555}
+.review .ans{font-style:italic;font-size:12.5px;display:block;margin-top:3px}
+.summary{width:100%;font:300 13px/1.35 ui-monospace,Menlo,monospace;border:var(--border-table);padding:8px;height:110px;resize:vertical;margin-bottom:10px}
+.small{font-size:12px;font-style:italic}
+.hintrow{display:flex;justify-content:flex-start;margin:-4px 0 16px}
+.btn.hint{background:var(--brand-tint-2);color:var(--ink);font-size:14.67px;padding:8px 14px}
+.btn.hint:hover{background:var(--brand-tint)}
+.btn.hint:disabled{background:#e6e6e6;color:#888}
+.hintbox{border:var(--border-table);border-style:dashed;background:var(--brand-tint-2);padding:10px 12px;margin:0 0 16px;font-size:15px;line-height:1.4}
+.restart{font:700 13px var(--font-sans);background:var(--paper);border:var(--border-table);padding:6px 10px;cursor:pointer;white-space:nowrap}
+.restart:hover{background:var(--brand-tint)}
+.confirm{border:var(--border-table);background:var(--brand-tint);color:var(--brand-ink);padding:10px 12px;margin:0 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:15px}
+.confirm span{flex:1;min-width:200px}
+.confirm .btn{font-size:14px;padding:7px 14px}
+.tips{margin:0 0 18px;padding:0;list-style:none;font-size:14.67px;line-height:1.4}
+.tips li{border:var(--border-table);border-left:8px solid var(--brand-ink);padding:8px 10px;margin-bottom:8px}
+.tips li b{color:var(--brand-ink)}
+.manual{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px}
+.btn.man{background:var(--paper);color:var(--brand-ink);font-size:13.5px;padding:6px 12px}
+.btn.man:hover:not(:disabled){background:var(--brand-tint)}
+.btn.man:disabled{background:#f1f1f1;color:#999;border-color:#999;cursor:not-allowed}
+.manual .why{font-size:12.5px;font-style:italic;color:#333;flex:1;min-width:180px}
+.review li.chg{border-left-color:var(--brand-mid);background:var(--brand-tint-2);font-weight:700}
+.hidden{display:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="page">
+  <p class="rotol">Tecnologia i digitalització II <span>S3</span></p>
+  <table class="pt-head">
+    <colgroup><col style="width:55%"><col style="width:13.6%"><col style="width:31.4%"></colgroup>
+    <tr><td class="unit" colspan="2"><b>UdP 2 - Electricitat</b></td><td class="grade" rowspan="2">QUALIFICACIÓ:<span class="val" id="hGrade">&nbsp;</span></td></tr>
+    <tr><td class="doctype" colspan="2">Activitat multinivell</td></tr>
+    <tr><td class="label" colspan="2">NOM I LLINATGES: <span id="hName"></span></td><td class="group">GRUP: <span id="hGroup">🔲A 🔲B 🔲C 🔲D</span></td></tr>
+  </table>
+
+  <!-- INICI -->
+  <section id="vStart">
+    <div class="pt-sec"><span class="num">1</span><span><b>Com</b> funciona</span></div>
+    <p class="txt">Respondràs <b>15 preguntes</b> tipus test sobre la UdP 2. Cada pregunta té <b>5 opcions</b> i <b>només una és correcta</b>. L'activitat s'adapta a tu: tries el nivell amb què comences i el nivell canvia segons com responguis.</p>
+    <table class="levels-info">
+      <tr><th style="width:24%">Nivell</th><th>Què trobaràs</th><th style="width:20%">Valor de l'encert</th></tr>
+      <tr><td><b>1 - Bàsic</b></td><td>Àtom i electricitat, elements del circuit, símbols, magnituds i unitats, llei d'Ohm directa, potència i consum senzills.</td><td>0,6 punts</td></tr>
+      <tr><td><b>2 - Intermedi</b></td><td>Canvis d'unitats, llei d'Ohm amb mA i kΩ, potència, energia en kWh i J, cost, càrrega, sèrie i paral·lel, curtcircuits.</td><td>0,8 punts</td></tr>
+      <tr><td><b>3 - Avançat</b></td><td>Problemes de diversos passos: energia i cost, estalvi, límits de potència, resistivitat, associacions mixtes i detecció d'errors.</td><td>1 punt</td></tr>
+    </table>
+    <div class="pt-callout">Encerta 2 preguntes seguides → puges de nivell. <span>Falla una pregunta → baixes de nivell.</span></div>
+    <div class="pt-callout">També pots canviar de nivell tu mateix/a: <span>després de respondre, si el nivell et resulta <b>massa fàcil</b> o <b>massa difícil</b>, pots demanar pujar o baixar. Per pujar has d'haver encertat la pregunta sense pista. Només pots fer un canvi manual cada 3 preguntes i quedarà registrat a l'informe.</span></div>
+    <div class="pt-callout" style="background:var(--brand-tint-2);color:var(--ink)">💡 Pista: <span>a cada pregunta pots demanar una pista abans de respondre. Si l'encertes amb pista, només suma <b>la meitat</b> del seu valor (0,3 · 0,4 · 0,5 punts). Fes-la servir només si la necessites.</span></div>
+    <p class="txt">Tingues a mà una calculadora i paper. Llegeix l'explicació de cada resposta: és part de l'activitat. Les preguntes de transistors són només teòriques.</p>
+    <div class="field"><label for="iName">NOM I LLINATGES</label><input type="text" id="iName" autocomplete="off"></div>
+    <div class="field"><label>GRUP</label>
+      <div class="groups" id="iGroup">
+        <label><input type="radio" name="g" value="A">A</label>
+        <label><input type="radio" name="g" value="B">B</label>
+        <label><input type="radio" name="g" value="C">C</label>
+        <label><input type="radio" name="g" value="D">D</label>
+      </div>
+    </div>
+    <div class="field"><label>NIVELL INICIAL</label>
+      <div class="groups" id="iLevel">
+        <label><input type="radio" name="lv" value="1">1 - Bàsic</label>
+        <label><input type="radio" name="lv" value="2" checked>2 - Intermedi</label>
+        <label><input type="radio" name="lv" value="3">3 - Avançat</label>
+      </div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row-end"><button class="btn" id="bStart">Comença</button></div>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section id="vQuiz" class="hidden">
+    <div class="status">
+      <div class="lvl" id="lvlBar"><div>Nivell 1 - Bàsic</div><div>Nivell 2 - Intermedi</div><div>Nivell 3 - Avançat</div></div>
+      <div class="counter" id="counter"></div>
+      <button class="restart" id="bRestart" title="Torna a començar l'activitat">↺ Torna a començar</button>
+    </div>
+    <div class="confirm hidden" id="confirmBox"><span>Vols tornar a començar? Perdràs les respostes d'aquest intent.</span><button class="btn" id="bYes">Sí, torna a començar</button><button class="btn sec" id="bNo">No, continua</button></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div id="flash"></div>
+    <p class="q" id="qText"></p>
+    <div class="qdata hidden" id="qData"></div>
+    <div class="figure" id="qFig"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="hintrow"><button class="btn hint" id="bHint">💡 Pista (resta la meitat del valor de la pregunta)</button></div>
+    <div id="qHint"></div>
+    <div id="qFb"></div>
+    <div class="manual hidden" id="manualRow">
+      <button class="btn man" id="bUp">⬆ Massa fàcil: puja de nivell</button>
+      <button class="btn man" id="bDown">⬇ Massa difícil: baixa de nivell</button>
+      <span class="why" id="manWhy"></span>
+    </div>
+    <div class="row-end"><button class="btn hidden" id="bNext">Següent</button></div>
+  </section>
+
+  <!-- RESULTATS -->
+  <section id="vEnd" class="hidden">
+    <div class="pt-sec"><span class="num">2</span><span><b>Resultats</b></span></div>
+    <div class="pt-callout" id="endMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div class="pt-sec" style="font-size:20px"><span><b>Consells</b> d'estudi</span></div>
+    <ul class="tips" id="tips"></ul>
+    <div class="pt-sec" style="font-size:20px"><span><b>Revisió</b> de les respostes</span></div>
+    <ul class="review" id="review"></ul>
+    <p class="txt"><b>Informe en PDF.</b> Descarrega l'informe amb la qualificació, els resultats per nivell, els consells d'estudi i la revisió de les respostes, i lliura'l on t'hagi indicat el professor.</p>
+    <p class="small" id="pdfMsg"></p>
+    <p class="txt"><b>Resum en text.</b> Si no pots descarregar el PDF, copia aquest resum.</p>
+    <textarea class="summary" id="summary" readonly></textarea>
+    <div class="row-end">
+      <button class="btn" id="bPdf">⬇ Descarrega l'informe (PDF)</button>
+      <button class="btn sec" id="bCopy">Copia el resum</button>
+      <button class="btn sec" id="bAgain">↺ Torna a començar</button>
+    </div>
+    <p class="small" id="copyMsg"></p>
+  </section>
+</div>
+
+<script>
+/* ---------- Símbols ---------- */
+const SVG = {
+  bombeta:'<svg width="160" height="70" viewBox="0 0 160 70" role="img" aria-label="Símbol"><line class="s" x1="10" y1="35" x2="55" y2="35"/><circle class="s" cx="80" cy="35" r="25"/><line class="s" x1="62.3" y1="17.3" x2="97.7" y2="52.7"/><line class="s" x1="97.7" y1="17.3" x2="62.3" y2="52.7"/><line class="s" x1="105" y1="35" x2="150" y2="35"/></svg>',
+  fusible:'<svg width="160" height="60" viewBox="0 0 160 60" role="img" aria-label="Símbol"><line class="s" x1="10" y1="30" x2="45" y2="30"/><rect class="s" x="45" y="18" width="70" height="24"/><line class="s" x1="45" y1="30" x2="115" y2="30"/><line class="s" x1="115" y1="30" x2="150" y2="30"/></svg>',
+  transistor:'<svg width="130" height="110" viewBox="0 0 130 110" role="img" aria-label="Símbol del transistor"><circle class="s" cx="70" cy="55" r="38"/><line class="s" x1="10" y1="55" x2="58" y2="55"/><line class="s" x1="58" y1="32" x2="58" y2="78"/><line class="s" x1="58" y1="45" x2="88" y2="22"/><line class="s" x1="88" y1="22" x2="88" y2="4"/><line class="s" x1="58" y1="65" x2="88" y2="88"/><line class="s" x1="88" y1="88" x2="88" y2="106"/><polygon points="88,88 76,86 82,78" fill="#000"/><text x="2" y="48" font-size="13" font-family="Helvetica,Arial" font-weight="700">1</text><text x="96" y="16" font-size="13" font-family="Helvetica,Arial" font-weight="700">2</text><text x="96" y="104" font-size="13" font-family="Helvetica,Arial" font-weight="700">3</text></svg>'
+};
+
+/* ---------- Banc de preguntes (fonts: Presentació UdP 2, Exercicis (I), (II) i de repàs, Prova d'avaluació; transistors: Teoria, apartat 3.1)
+   o[0] = opció correcta (es barregen en mostrar-les) · h = pista · s = passos de la solució · r = resultat (R:) ---------- */
+const LIST = [
+/* ---------- ⭐ BÀSIC ---------- */
+{id:'B01',l:1,t:'Electricitat',q:'La matèria està formada per àtoms. Quines partícules el formen i quines es desplacen d\'un àtom a un altre quan hi ha electricitat?',
+ o:['Protons, neutrons i electrons; es desplacen els electrons','Protons, neutrons i electrons; es desplacen els protons','Protons, neutrons i electrons; es desplacen els neutrons','Només protons i electrons; es desplacen els protons','Protons, neutrons i electrons; es desplaça el nucli sencer'],
+ h:'Pensa en quines partícules giren al voltant del nucli, a les capes exteriors.',s:[['Raonament','Els protons i els neutrons són al nucli. Els electrons giren al voltant, repartits en capes.'],['Conclusió','El pas d\'electrons de la capa exterior d\'un àtom a un altre és l\'electricitat.']],r:'Es desplacen els electrons.'},
+{id:'B02',l:1,t:'Elements del circuit',q:'Quina funció té el generador en un circuit elèctric?',
+ o:['Proporciona l\'energia necessària perquè els electrons es moguin','Transforma l\'energia elèctrica en llum, calor o moviment','Obre o tanca el circuit a voluntat','Talla el pas de corrent quan és excessiu','Uneix els elements perquè hi passi el corrent'],
+ h:'Piles, bateries, dinamos i plaques solars són generadors.',s:[['Raonament','Els receptors transformen l\'energia, els elements de control obren o tanquen el circuit i els conductors uneixen els elements.']],r:'El generador proporciona l\'energia als electrons.'},
+{id:'B03',l:1,t:'Receptors',q:'Un motor és un receptor. De quin tipus és?',
+ o:['Mecànic: transforma l\'energia elèctrica en moviment','Tèrmic: transforma l\'energia elèctrica en calor','Lluminós: transforma l\'energia elèctrica en llum','Químic: transforma l\'energia química en elèctrica','Solar: transforma la llum en energia elèctrica'],
+ h:'Quin efecte produeix un motor quan funciona?',s:[['Raonament','Receptors tèrmics → resistències; lluminosos → bombetes; mecànics → motors. Les opcions químic i solar descriuen generadors.']],r:'Receptor mecànic.'},
+{id:'B04',l:1,t:'Conductors i aïllants',q:'Quin d\'aquests materials és un aïllant elèctric?',
+ o:['La fusta','El coure','L\'aigua','L\'alumini','El ferro'],
+ h:'Els aïllants no deixen passar els electrons.',s:[['Raonament','Els metalls (coure, alumini, ferro) i l\'aigua són conductors. La fusta i el plàstic són aïllants.']],r:'La fusta.'},
+{id:'B05',l:1,t:'Elements de control',q:'Quin element dirigeix el corrent per una branca del circuit i impedeix que passi per una altra?',
+ o:['El commutador','L\'interruptor','El polsador','El fusible','La resistència'],
+ h:'Serveix, per exemple, per encendre un llum des de dos punts diferents.',s:[['Raonament','L\'interruptor i el polsador només permeten o interrompen el pas. El commutador tria per quina branca passa el corrent.']],r:'El commutador.'},
+{id:'B06',l:1,t:'Elements de protecció',q:'Quin és l\'element de protecció que talla el pas de corrent quan la intensitat és excessiva?',
+ o:['El fusible','El brunzidor','El commutador','El polsador','La bateria'],
+ h:'Protegeix el circuit i les persones que l\'utilitzen.',s:[['Raonament','El fusible es fon quan hi passa massa corrent i deixa el circuit obert.']],r:'El fusible.'},
+{id:'B07',l:1,t:'Circuit obert i tancat',q:'En un circuit amb una pila, un interruptor i una bombeta, l\'interruptor està obert. Què passa?',
+ o:['No hi circula corrent i la bombeta no llueix','Hi circula corrent i la bombeta llueix','Hi circula corrent, però la bombeta no llueix','La bombeta llueix menys que amb l\'interruptor tancat','Es produeix un curtcircuit'],
+ h:'Obert vol dir que el camí dels electrons queda interromput.',s:[['Raonament','Amb l\'interruptor obert el circuit no és tancat: els electrons no poden recórrer el camí complet.']],r:'No circula corrent: la bombeta no llueix.'},
+{id:'B08',l:1,t:'Curtcircuit',q:'Quan diem que en un circuit hi ha un curtcircuit?',
+ o:['Quan el corrent passa pels cables sense passar per cap receptor','Quan l\'interruptor està obert','Quan una bombeta es fon','Quan la pila s\'ha esgotat','Quan els receptors estan connectats en sèrie'],
+ h:'Els electrons sempre segueixen el camí que els oposa menys resistència.',s:[['Raonament','Si hi ha un cable que uneix directament dos punts, el corrent hi passa i evita els receptors.']],r:'El corrent no passa per cap receptor.'},
+{id:'B09',l:1,t:'Magnituds i unitats',q:'Quina és la unitat de la resistència elèctrica al Sistema Internacional?',
+ o:['L\'ohm (Ω)','L\'amper (A)','El volt (V)','El watt (W)','El quilowatt hora (kWh)'],
+ h:'El seu símbol és una lletra grega.',s:[['Raonament','I → amper (A); V → volt (V); R → ohm (Ω); P → watt (W); energia → kWh.']],r:'L\'ohm (Ω).'},
+{id:'B10',l:1,t:'Mesura',q:'Quin instrument mesura la intensitat de corrent i com s\'hi ha de connectar?',
+ o:['L\'amperímetre, connectat en sèrie','L\'amperímetre, connectat en paral·lel','El voltímetre, connectat en paral·lel','El voltímetre, connectat en sèrie','L\'ohmímetre, connectat en sèrie'],
+ h:'El corrent que vols mesurar ha de passar per dins de l\'aparell.',s:[['Raonament','L\'amperímetre es connecta en sèrie; el voltímetre, en paral·lel entre els dos punts.']],r:'Amperímetre en sèrie.'},
+{id:'B11',l:1,t:'Llei d\'Ohm',q:'Una pila de 9 V alimenta una resistència de 45 Ω. Quina intensitat hi circula?',
+ o:['0,2 A','5 A','405 A','0,02 A','2 A'],
+ h:'Aïlla la intensitat a la llei d\'Ohm: divideix la tensió entre la resistència.',s:[['Dades','V = 9 V ; R = 45 Ω'],['Fórmula','I = V / R'],['Substitució','I = 9 V / 45 Ω']],r:'I = 0,2 A'},
+{id:'B12',l:1,t:'Llei d\'Ohm',q:'Per una resistència de 24 Ω hi circulen 0,5 A. Quina tensió té la pila?',
+ o:['12 V','48 V','0,02 V','24,5 V','1,2 V'],
+ h:'V = I · R',s:[['Dades','I = 0,5 A ; R = 24 Ω'],['Fórmula','V = I · R'],['Substitució','V = 0,5 A · 24 Ω']],r:'V = 12 V'},
+{id:'B13',l:1,t:'Canvis d\'unitats',q:'El polímetre marca 0,08 A. A quants mil·liampers equival?',
+ o:['80 mA','8 mA','800 mA','0,8 mA','0,00008 mA'],
+ h:'1 A = 1.000 mA',s:[['Factor','1 A = 1.000 mA'],['Substitució','0,08 A · 1.000 mA/A']],r:'80 mA'},
+{id:'B14',l:1,t:'Canvis d\'unitats',q:'Una resistència té un valor de 3,3 kΩ. Quants ohms són?',
+ o:['3.300 Ω','330 Ω','33 Ω','33.000 Ω','0,0033 Ω'],
+ h:'1 kΩ = 1.000 Ω',s:[['Factor','1 kΩ = 1.000 Ω'],['Substitució','3,3 kΩ · 1.000 Ω/kΩ']],r:'3.300 Ω'},
+{id:'B15',l:1,t:'Potència',q:'El motor d\'una joguina funciona a 12 V i hi circulen 2 A. Quina potència rep?',
+ o:['24 W','6 W','14 W','0,17 W','240 W'],
+ h:'P = V · I',s:[['Dades','V = 12 V ; I = 2 A'],['Fórmula','P = V · I'],['Substitució','P = 12 V · 2 A']],r:'P = 24 W'},
+{id:'B16',l:1,t:'Consum elèctric',q:'Una estufa de 2 kW funciona durant 3 hores. Quanta energia consumeix?',
+ o:['6 kWh','0,67 kWh','5 kWh','1,5 kWh','6.000 kWh'],
+ h:'Amb la potència en kW i el temps en h, l\'energia surt en kWh.',s:[['Dades','P = 2 kW ; t = 3 h'],['Fórmula','E = P · t'],['Substitució','E = 2 kW · 3 h']],r:'E = 6 kWh'},
+{id:'B17',l:1,t:'Cost energètic',q:'Hem consumit 5 kWh i el preu és de 0,20 €/kWh. Quant hem de pagar?',
+ o:['1,00 €','25,00 €','0,04 €','5,20 €','0,10 €'],
+ h:'Multiplica l\'energia pel preu de cada kWh.',s:[['Dades','E = 5 kWh ; preu = 0,20 €/kWh'],['Fórmula','Cost = E · preu'],['Substitució','Cost = 5 kWh · 0,20 €/kWh']],r:'Cost = 1,00 €'},
+{id:'B18',l:1,t:'Tipus de circuits',q:'Com estan connectats els llums i els endolls d\'una casa? Per què?',
+ o:['En paral·lel, perquè cada aparell pugui funcionar de manera independent','En sèrie, perquè cada aparell pugui funcionar de manera independent','En sèrie, perquè si un es fon s\'apaguen tots i és més segur','En paral·lel, perquè així tots s\'encenen alhora amb un sol interruptor','En curtcircuit, perquè el corrent arribi més ràpid'],
+ h:'Si s\'espatlla la torradora, la gelera continua funcionant.',s:[['Raonament','En paral·lel cada receptor té el seu propi camí: pots encendre\'n un sense dependre dels altres.']],r:'En paral·lel.'},
+{id:'B19',l:1,t:'Eficiència energètica',q:'Què indica l\'etiqueta energètica d\'un electrodomèstic?',
+ o:['La seva eficiència energètica, amb una escala de lletres i colors','El preu de l\'aparell en euros','La tensió a la qual s\'ha de connectar','Els anys de garantia de l\'aparell','La intensitat màxima que suporta l\'endoll'],
+ h:'Ens ajuda a triar aparells que gastin menys energia.',s:[['Raonament','L\'etiqueta classifica els aparells per lletres i colors segons l\'ús eficient de l\'energia.']],r:'L\'eficiència energètica.'},
+{id:'B20',l:1,t:'Simbologia',q:'Quin element representa aquest símbol?',fig:'bombeta',
+ o:['Bombeta o làmpada','Motor','Brunzidor','Resistència','Pila'],
+ h:'Fixa\'t en la creu dins el cercle.',s:[['Raonament','El cercle amb una M és el motor. El cercle amb una creu és la bombeta, que produeix llum.']],r:'Bombeta.'},
+{id:'B21',l:1,t:'Simbologia',q:'Quin element representa aquest símbol?',fig:'fusible',
+ o:['Fusible','Resistència','Interruptor tancat','Pila','Commutador'],
+ h:'És un rectangle travessat per una línia: el fil que es fon.',s:[['Raonament','La resistència és un rectangle buit. Si el travessa una línia, és el fusible, element de protecció.']],r:'Fusible.'},
+{id:'BT1',l:1,t:'Transistors - teoria',q:'Quants terminals té un transistor i com s\'anomenen?',
+ o:['Tres: emissor, base i col·lector','Dos: ànode i càtode','Tres: positiu, negatiu i terra','Quatre: entrada, sortida, base i terra','Tres: entrada, sortida i control'],
+ h:'Les seves inicials són E, B i C.',s:[['Raonament','El transistor és un semiconductor amb tres terminals: emissor (E), base (B) i col·lector (C).']],r:'Emissor, base i col·lector.'},
+{id:'BT2',l:1,t:'Transistors - teoria',q:'De quin tipus de material està fet un transistor?',
+ o:['D\'un material semiconductor','D\'un material conductor, com el coure','D\'un material aïllant, com el plàstic','D\'un material magnètic','D\'un material superconductor'],
+ h:'L\'electrònica estudia el moviment dels electrons en uns materials especials.',s:[['Raonament','L\'electricitat treballa amb conductors; l\'electrònica, amb semiconductors, com el material dels transistors.']],r:'Semiconductor.'},
+{id:'BT3',l:1,t:'Transistors - teoria',q:'Quins són els dos usos principals d\'un transistor?',
+ o:['Funcionar com un interruptor i com un amplificador de corrent','Produir llum i calor','Emmagatzemar energia i generar corrent','Mesurar la tensió i la intensitat','Protegir el circuit i fondre\'s si hi ha massa corrent'],
+ h:'Pot deixar passar o no el corrent, i també fer-lo més gran.',s:[['Raonament','El transistor pot controlar el pas de corrent (interruptor) i amplificar el corrent que entra per la base.']],r:'Interruptor i amplificador.'},
+
+/* ---------- ⭐⭐ INTERMEDI ---------- */
+{id:'I01',l:2,t:'Llei d\'Ohm',q:'Entre els borns d\'un component hi ha 9 V i hi circulen 30 mA. Quina resistència té?',
+ o:['300 Ω','0,3 Ω','270 Ω','3.000 Ω','3,33 Ω'],
+ h:'Passa primer els mA a A.',s:[['Dades','V = 9 V ; I = 30 mA = 0,030 A'],['Fórmula','R = V / I'],['Substitució','R = 9 V / 0,030 A']],r:'R = 300 Ω'},
+{id:'I02',l:2,t:'Llei d\'Ohm',q:'Per una resistència d\'1,5 kΩ hi circulen 4 mA. Quina tensió hi ha als seus borns?',
+ o:['6 V','6.000 V','0,375 V','375 V','0,006 V'],
+ h:'Passa els kΩ a Ω i els mA a A abans de multiplicar.',s:[['Dades','R = 1,5 kΩ = 1.500 Ω ; I = 4 mA = 0,004 A'],['Fórmula','V = I · R'],['Substitució','V = 0,004 A · 1.500 Ω']],r:'V = 6 V'},
+{id:'I03',l:2,t:'Llei d\'Ohm',q:'En un circuit, triplicam la tensió de la pila i la resistència es manté igual. Què passa amb la intensitat?',
+ o:['Es triplica','Es redueix a la tercera part','Es manté igual','Es duplica','Es multiplica per nou'],
+ h:'La llei d\'Ohm diu que V i I són directament proporcionals.',s:[['Fórmula','I = V / R'],['Raonament','Si V es multiplica per 3 i R no canvia, I també es multiplica per 3.']],r:'Es triplica.'},
+{id:'I04',l:2,t:'Llei d\'Ohm',q:'Mantenim la mateixa pila, però canviam la resistència per una que val la meitat. Què passa amb la intensitat?',
+ o:['Es duplica','Es redueix a la meitat','Es manté igual','Es redueix a la quarta part','Es quadruplica'],
+ h:'La resistència és la dificultat al pas dels electrons.',s:[['Fórmula','I = V / R'],['Raonament','Si dividim R entre 2 amb V constant, I es multiplica per 2.']],r:'Es duplica.'},
+{id:'I05',l:2,t:'Potència',q:'Un assecador de 1.150 W es connecta a la xarxa de 230 V. Quina intensitat hi circula?',
+ o:['5 A','0,20 A','4,6 A','50 A','1.380 A'],
+ h:'Aïlla la intensitat de P = V · I.',s:[['Dades','P = 1.150 W ; V = 230 V'],['Fórmula','I = P / V'],['Substitució','I = 1.150 W / 230 V']],r:'I = 5 A'},
+{id:'I06',l:2,t:'Consum elèctric',q:'Una placa de cuina de 1.500 W funciona durant 40 minuts. Quanta energia consumeix?',
+ o:['1,0 kWh','60 kWh','60.000 kWh','0,6 kWh','37,5 kWh'],
+ h:'Passa els W a kW i els minuts a hores.',s:[['Dades','P = 1.500 W = 1,5 kW ; t = 40 min = 0,667 h'],['Fórmula','E = P · t'],['Substitució','E = 1,5 kW · 0,667 h']],r:'E = 1,0 kWh'},
+{id:'I07',l:2,t:'Consum elèctric',q:'Un ventilador de 60 W funciona durant 5 minuts. Quanta energia consumeix, en joules?',
+ o:['18.000 J','300 J','12 J','1.080.000 J','0,005 J'],
+ h:'Per obtenir joules, la potència ha d\'anar en W i el temps en segons.',s:[['Dades','P = 60 W ; t = 5 min = 300 s'],['Fórmula','E = P · t'],['Substitució','E = 60 W · 300 s']],r:'E = 18.000 J'},
+{id:'I08',l:2,t:'Cost energètic',q:'Un forn de 2.000 W s\'utilitza 30 minuts cada dia durant 30 dies. Si el preu és de 0,15 €/kWh, quant costa?',
+ o:['4,50 €','0,15 €','9,00 €','135,00 €','0,45 €'],
+ h:'Calcula primer l\'energia total en kWh (temps total en hores).',s:[['Dades','P = 2 kW ; t = 0,5 h/dia · 30 dies = 15 h ; preu = 0,15 €/kWh'],['Energia','E = P · t = 2 kW · 15 h = 30 kWh'],['Cost','Cost = 30 kWh · 0,15 €/kWh']],r:'Cost = 4,50 €'},
+{id:'I09',l:2,t:'Càrrega elèctrica',q:'Per un conductor circula un corrent de 0,5 A durant 2 minuts. Quina càrrega l\'ha travessat?',
+ o:['60 C','1 C','0,25 C','240 C','3.600 C'],
+ h:'La intensitat és la càrrega que passa per unitat de temps. Temps en segons.',s:[['Dades','I = 0,5 A ; t = 2 min = 120 s'],['Fórmula','I = Q / t → Q = I · t'],['Substitució','Q = 0,5 A · 120 s']],r:'Q = 60 C'},
+{id:'I10',l:2,t:'Associació de resistències',q:'Connectam una resistència de 100 Ω i una de 200 Ω en sèrie. Quina és la resistència equivalent?',
+ o:['300 Ω','66,7 Ω','100 Ω','200 Ω','20.000 Ω'],
+ h:'En sèrie, les resistències se sumen.',s:[['Fórmula','Req = R₁ + R₂'],['Substitució','Req = 100 Ω + 200 Ω']],r:'Req = 300 Ω'},
+{id:'I11',l:2,t:'Associació de resistències',q:'Connectam dues resistències iguals de 60 Ω en paral·lel. Quina és la resistència equivalent?',
+ o:['30 Ω','120 Ω','60 Ω','15 Ω','3.600 Ω'],
+ h:'En paral·lel, la resistència equivalent és més petita que la més petita de les dues.',s:[['Fórmula','1/Req = 1/R₁ + 1/R₂'],['Substitució','1/Req = 1/60 + 1/60 = 2/60'],['Aïllam','Req = 60 / 2']],r:'Req = 30 Ω'},
+{id:'I12',l:2,t:'Mesura',q:'Vols mesurar la tensió d\'una bombeta encesa amb el polímetre. Com ho fas?',
+ o:['Mode V i una punta a cada born de la bombeta (en paral·lel)','Mode A i una punta a cada born de la bombeta','Mode V i el polímetre intercalat en sèrie al cable','Mode Ω amb el circuit funcionant','Mode V i les dues puntes al mateix born'],
+ h:'La tensió és una diferència entre dos punts.',s:[['Raonament','El voltímetre mesura la diferència de potencial entre dos punts: es connecta en paral·lel amb el receptor.']],r:'Mode V, en paral·lel.'},
+{id:'I13',l:2,t:'Curtcircuit',q:'Un circuit té dues bombetes en sèrie. Connectam un cable directament entre els dos borns de la bombeta 2. Què passa?',
+ o:['La bombeta 2 s\'apaga i la bombeta 1 llueix més','S\'apaguen les dues bombetes','Les dues bombetes llueixen igual que abans','La bombeta 1 s\'apaga i la bombeta 2 llueix més','Les dues bombetes llueixen més'],
+ h:'Els electrons segueixen el camí que oposa menys resistència.',s:[['Raonament','El corrent passa pel cable i no per la bombeta 2 (curtcircuit en aquesta bombeta).'],['Conseqüència','Només queda la resistència de la bombeta 1: la resistència total baixa i hi passa més intensitat.']],r:'B2 s\'apaga i B1 llueix més.'},
+{id:'I14',l:2,t:'Tipus de circuits',q:'Tres bombetes estan connectades en sèrie i se\'n fon una. Què passa amb les altres?',
+ o:['S\'apaguen totes, perquè el circuit queda obert','Les altres dues continuen enceses igual','Les altres dues llueixen més','Les altres dues llueixen menys','Només s\'apaga la següent bombeta'],
+ h:'En sèrie, el corrent només té un camí.',s:[['Raonament','La bombeta fosa actua com un circuit obert. Com que només hi ha un camí, no hi circula corrent.']],r:'S\'apaguen totes.'},
+{id:'I15',l:2,t:'Tipus de circuits',q:'Tres bombetes estan connectades en paral·lel a una pila i se\'n fon una. Què passa amb les altres?',
+ o:['Continuen enceses, perquè cada una té el seu propi camí','S\'apaguen totes, perquè el circuit queda obert','Es produeix un curtcircuit','Llueixen la meitat','Només continua encesa la més propera a la pila'],
+ h:'En paral·lel, cada receptor està connectat directament a la pila.',s:[['Raonament','Cada branca és independent: la branca de la bombeta fosa queda oberta, però les altres continuen tancades.']],r:'Continuen enceses.'},
+{id:'I16',l:2,t:'Resistivitat',q:'Tenim un fil de coure. Si en fem servir un del mateix material i la mateixa secció, però amb el doble de longitud, què passa amb la seva resistència?',
+ o:['Es duplica','Es redueix a la meitat','Es manté igual','Es quadruplica','Es redueix a la quarta part'],
+ h:'R = ρ · L / S',s:[['Fórmula','R = ρ · L / S'],['Raonament','R és directament proporcional a la longitud L: si L es duplica, R també.']],r:'Es duplica.'},
+{id:'I17',l:2,t:'Canvis d\'unitats',q:'Un aparell ha consumit 7.200.000 J. Quants kWh són?',
+ o:['2 kWh','7.200 kWh','0,5 kWh','20 kWh','0,002 kWh'],
+ h:'1 kWh = 3.600.000 J',s:[['Factor','1 kWh = 3.600.000 J'],['Substitució','7.200.000 J / 3.600.000 J/kWh']],r:'2 kWh'},
+{id:'I18',l:2,t:'Potència',q:'Una resistència de 50 Ω està connectada a una font de 10 V. Quina potència dissipa?',
+ o:['2 W','500 W','5 W','0,2 W','60 W'],
+ h:'Calcula primer la intensitat amb la llei d\'Ohm.',s:[['Dades','R = 50 Ω ; V = 10 V'],['Intensitat','I = V / R = 10 V / 50 Ω = 0,2 A'],['Potència','P = V · I = 10 V · 0,2 A']],r:'P = 2 W'},
+{id:'IT1',l:2,t:'Transistors - teoria',q:'Si no circula corrent per la base d\'un transistor (IB = 0), en quin estat es troba i com es comporta?',
+ o:['En tall: es comporta com un interruptor obert','En tall: es comporta com un interruptor tancat','En saturació: es comporta com un interruptor obert','En saturació: es comporta com un interruptor tancat','En actiu: amplifica el corrent de la base'],
+ h:'Si no entra corrent per la base, tampoc no en passa entre el col·lector i l\'emissor.',s:[['Raonament','Amb IB = 0 el transistor està en tall: IC = IE = 0. No hi passa corrent, com un interruptor obert.']],r:'En tall, interruptor obert.'},
+{id:'IT2',l:2,t:'Transistors - teoria',q:'En aquest símbol de transistor, quin número correspon a la base?',fig:'transistor',
+ o:['1','2','3','El cercle exterior','Cap: el transistor no té base'],
+ h:'La base és el terminal que arriba a la línia vertical del mig.',s:[['Raonament','El terminal 1 arriba a la barra central: és la base (B). El 2 és el col·lector (C) i el 3, amb la fletxa, l\'emissor (E).']],r:'1 = base.'},
+{id:'IT3',l:2,t:'Transistors - teoria',q:'Per què es diu que un transistor és un component actiu i una resistència és un component passiu?',
+ o:['Perquè el transistor pot controlar i amplificar senyals, i la resistència no','Perquè el transistor genera energia elèctrica, com una pila','Perquè la resistència no deixa passar mai el corrent','Perquè el transistor és més gran que la resistència','Perquè la resistència només funciona en corrent altern'],
+ h:'Els components actius són díodes, transistors i circuits integrats.',s:[['Raonament','Els components passius (resistències, condensadors) no amplifiquen. Els actius, com els transistors, permeten controlar i amplificar senyals elèctrics.']],r:'Controla i amplifica senyals.'},
+
+/* ---------- ⭐⭐⭐ AVANÇAT ---------- */
+{id:'A01',l:3,t:'Llei d\'Ohm',q:'Un sensor té una resistència de 2,2 kΩ i no pot suportar més de 5 mA. Quina és la tensió màxima que li podem aplicar?',
+ o:['11 V','0,44 V','11.000 V','2,27 V','440 V'],
+ h:'Converteix les unitats i aplica V = I · R amb la intensitat màxima.',s:[['Dades','R = 2,2 kΩ = 2.200 Ω ; Imàx = 5 mA = 0,005 A'],['Fórmula','V = I · R'],['Substitució','V = 0,005 A · 2.200 Ω']],r:'Vmàx = 11 V'},
+{id:'A02',l:3,t:'Consum elèctric',q:'Connectam una resistència de 24 Ω a una font de 12 V durant 10 minuts. Quanta energia dissipa, en joules?',
+ o:['3.600 J','60 J','6 J','300 J','172.800 J'],
+ h:'Els passos estan encadenats: intensitat → potència → energia (temps en s).',s:[['Dades','R = 24 Ω ; V = 12 V ; t = 10 min = 600 s'],['Intensitat','I = V / R = 12 / 24 = 0,5 A'],['Potència','P = V · I = 12 V · 0,5 A = 6 W'],['Energia','E = P · t = 6 W · 600 s']],r:'E = 3.600 J'},
+{id:'A03',l:3,t:'Detecta l\'error',q:'Na Marta vol calcular l\'energia d\'un forn de 2.000 W que funciona 15 minuts. Fa 2.000 × 15 = 30.000 i escriu «30.000 kWh». Quin és el valor correcte?',
+ o:['0,5 kWh','30 kWh','3 kWh','30.000 Wh','0,03 kWh'],
+ h:'Per obtenir kWh, la potència ha d\'anar en kW i el temps en hores.',s:[['Error','Ha multiplicat W per minuts: el resultat no és en kWh.'],['Unitats','P = 2 kW ; t = 15 min = 0,25 h'],['Substitució','E = 2 kW · 0,25 h']],r:'E = 0,5 kWh'},
+{id:'A04',l:3,t:'Consum elèctric',q:'Quin d\'aquests aparells consumeix més energia durant el temps indicat?',
+ d:'Forn: 2.400 W durant 10 min · Bombeta: 100 W durant 5 h · Planxa: 800 W durant 30 min · Rentadora: 1.800 W durant 15 min · Ventilador: 50 W durant 8 h',
+ o:['La bombeta','El forn','La planxa','La rentadora','El ventilador'],
+ h:'Calcula l\'energia de cada aparell en kWh: no basta mirar la potència.',s:[['Forn','2,4 kW · 1/6 h = 0,40 kWh'],['Bombeta','0,1 kW · 5 h = 0,50 kWh'],['Planxa','0,8 kW · 0,5 h = 0,40 kWh'],['Rentadora','1,8 kW · 0,25 h = 0,45 kWh'],['Ventilador','0,05 kW · 8 h = 0,40 kWh']],r:'La bombeta (0,50 kWh).'},
+{id:'A05',l:3,t:'Potència',q:'Mantenim la tensió d\'un circuit però canviam la resistència per una que val la meitat. Què passa amb la potència que dissipa?',
+ o:['Es duplica','Es redueix a la meitat','Es manté igual','Es quadruplica','Es redueix a la quarta part'],
+ h:'Pensa primer què passa amb la intensitat i després aplica P = V · I.',s:[['Intensitat','I = V / R: si R es divideix entre 2, I es multiplica per 2.'],['Potència','P = V · I: V no canvia i I es duplica, per tant P es duplica.']],r:'Es duplica.'},
+{id:'A06',l:3,t:'Cost energètic',q:'Canviam una bombeta de 60 W per una LED de 8 W que fa la mateixa llum. Està encesa 5 h cada dia durant 30 dies i el preu és de 0,20 €/kWh. Quant estalviam?',
+ o:['1,56 €','1,80 €','0,24 €','7,80 €','0,05 €'],
+ h:'Calcula la diferència de potència i el temps total d\'ús.',s:[['Dades','ΔP = 60 W − 8 W = 52 W = 0,052 kW ; t = 5 h · 30 = 150 h'],['Energia estalviada','E = 0,052 kW · 150 h = 7,8 kWh'],['Estalvi','7,8 kWh · 0,20 €/kWh']],r:'Estalvi = 1,56 €'},
+{id:'A07',l:3,t:'Potència',q:'Un endoll de 230 V admet com a màxim 16 A. Hi podem connectar alhora un forn de 2.000 W, un assecador de 1.500 W i una estufa de 1.200 W?',
+ o:['No: en total són 4.700 W i el màxim és 3.680 W','Sí: en total són 4.700 W i el màxim és 5.000 W','Sí: cada aparell, per separat, gasta menys de 16 A','No: el màxim de l\'endoll és només 246 W','Sí: si estan en paral·lel, les potències no se sumen'],
+ h:'Calcula la potència màxima de l\'endoll amb P = V · I i compara-la amb la suma.',s:[['Màxim','Pmàx = V · Imàx = 230 V · 16 A = 3.680 W'],['Total','2.000 + 1.500 + 1.200 = 4.700 W'],['Comparació','4.700 W > 3.680 W']],r:'No es poden connectar alhora.'},
+{id:'A08',l:3,t:'Resistivitat',q:'Un fil de coure fa 20 m de llarg i té una secció de 0,5 mm². Quina resistència té? (ρ coure = 0,017 Ω·mm²/m)',
+ o:['0,68 Ω','0,17 Ω','6,8 Ω','0,000425 Ω','2.352 Ω'],
+ h:'R = ρ · L / S, amb L en m i S en mm².',s:[['Dades','ρ = 0,017 Ω·mm²/m ; L = 20 m ; S = 0,5 mm²'],['Fórmula','R = ρ · L / S'],['Substitució','R = 0,017 · 20 / 0,5']],r:'R = 0,68 Ω'},
+{id:'A09',l:3,t:'Resistivitat',q:'Substituïm un cable per un altre del mateix material i la mateixa longitud, però amb el doble de diàmetre. Què passa amb la resistència?',
+ o:['Es redueix a la quarta part','Es redueix a la meitat','Es duplica','Es quadruplica','Es manté igual'],
+ h:'La secció d\'un cable circular depèn del quadrat del diàmetre.',s:[['Secció','S = π · d² / 4: si d es duplica, S es multiplica per 4.'],['Resistència','R = ρ · L / S: si S és 4 vegades més gran, R és 4 vegades més petita.']],r:'Es redueix a la quarta part.'},
+{id:'A10',l:3,t:'Càrrega elèctrica',q:'Per un conductor circulen 0,32 A durant 5 s. Quants electrons hi han passat? (1 electró = 1,6·10⁻¹⁹ C)',
+ o:['1·10¹⁹ electrons','1,6·10¹⁹ electrons','2,56·10⁻¹⁹ electrons','1·10⁻¹⁹ electrons','5·10¹⁸ electrons'],
+ h:'Calcula primer la càrrega Q = I · t i després divideix-la per la càrrega d\'un electró.',s:[['Càrrega','Q = I · t = 0,32 A · 5 s = 1,6 C'],['Electrons','N = Q / e = 1,6 C / 1,6·10⁻¹⁹ C']],r:'N = 1·10¹⁹ electrons'},
+{id:'A11',l:3,t:'Associació de resistències',q:'R₁ = 20 Ω està en sèrie amb un grup de dues resistències en paral·lel, R₂ = R₃ = 40 Ω. Quina és la resistència equivalent del circuit?',
+ o:['40 Ω','100 Ω','60 Ω','10 Ω','20 Ω'],
+ h:'Simplifica primer el paral·lel i després suma la de la sèrie.',s:[['Paral·lel','1/R₂₃ = 1/40 + 1/40 = 2/40 → R₂₃ = 20 Ω'],['Sèrie','Req = R₁ + R₂₃ = 20 Ω + 20 Ω']],r:'Req = 40 Ω'},
+{id:'A12',l:3,t:'Associació de resistències',q:'El circuit anterior (R₁ = 20 Ω en sèrie amb R₂ = R₃ = 40 Ω en paral·lel) es connecta a 12 V. Quina intensitat passa per R₂?',
+ o:['0,15 A','0,3 A','0,6 A','0,2 A','0,1 A'],
+ h:'Calcula la intensitat total amb Req = 40 Ω. Al paral·lel es reparteix entre dues branques iguals.',s:[['Intensitat total','I = V / Req = 12 V / 40 Ω = 0,3 A'],['Repartiment','R₂ = R₃: el corrent es divideix en dues parts iguals → I₂ = 0,3 / 2']],r:'I₂ = 0,15 A'},
+{id:'A13',l:3,t:'Curtcircuit',q:'Per què un curtcircuit pot ser perillós?',
+ o:['Perquè la resistència és gairebé zero, la intensitat es fa molt gran i els cables s\'escalfen','Perquè la intensitat es fa zero i el circuit s\'atura','Perquè la tensió de la pila augmenta molt','Perquè els receptors reben massa energia i llueixen més','Perquè el corrent canvia de sentit'],
+ h:'Aplica la llei d\'Ohm a un camí sense receptors: I = V / R amb R molt petita.',s:[['Raonament','Sense receptors, la resistència del camí és molt petita. Amb I = V / R, la intensitat es fa molt gran, els cables s\'escalfen i hi ha risc d\'incendi: per això hi ha fusibles.']],r:'La intensitat es fa molt gran.'},
+{id:'A14',l:3,t:'Potència',q:'Un calefactor (resistència fixa) passa de funcionar a 230 V a funcionar a 115 V. Què passa amb el seu consum durant el mateix temps?',
+ o:['Es redueix a la quarta part','Es redueix a la meitat','Es manté igual','Es duplica','Es redueix a la tercera part'],
+ h:'Si la tensió baixa a la meitat, què passa amb la intensitat? I amb P = V · I?',s:[['Intensitat','I = V / R: amb V a la meitat, I també a la meitat.'],['Potència','P = V · I = (½ V) · (½ I) = ¼ P'],['Consum','E = P · t: amb el mateix temps, l\'energia també es redueix a la quarta part.']],r:'Es redueix a la quarta part, no a la meitat.'},
+{id:'A15',l:3,t:'Consum elèctric',q:'Una placa d\'1,8 kW ha consumit 0,6 kWh. Quant de temps ha funcionat?',
+ o:['20 min','3 min','33 min','1,08 h','108 min'],
+ h:'Aïlla el temps de E = P · t i passa les hores a minuts.',s:[['Dades','P = 1,8 kW ; E = 0,6 kWh'],['Fórmula','t = E / P'],['Substitució','t = 0,6 kWh / 1,8 kW = 0,333 h = 0,333 · 60 min']],r:'t = 20 min'},
+{id:'AT1',l:3,t:'Transistors - teoria',q:'Per què el transistor és tan útil en els sistemes de control?',
+ o:['Perquè un corrent petit a la base permet controlar un corrent més gran entre col·lector i emissor','Perquè genera l\'energia que necessita el circuit','Perquè transforma l\'energia elèctrica en moviment','Perquè deixa passar sempre el mateix corrent, passi el que passi a la base','Perquè substitueix la pila en els circuits petits'],
+ h:'Pensa en el terminal que controla i en el que és controlat.',s:[['Raonament','Amb un corrent petit a la base (IB) el transistor deixa passar o no un corrent més gran entre C i E, i el pot amplificar. Així un senyal petit pot activar un actuador.']],r:'Un corrent petit en controla un de més gran.'},
+{id:'AT2',l:3,t:'Transistors - teoria',q:'Quan un transistor treballa com a amplificador, què representa el nombre β (guany)?',
+ o:['Quantes vegades és més gran el corrent del col·lector que el de la base','La tensió màxima que suporta el transistor','La resistència entre la base i l\'emissor','El temps que tarda a passar de tall a saturació','La potència que consumeix el transistor'],
+ h:'Relaciona IC amb IB.',s:[['Raonament','En actiu, el corrent del col·lector és el de la base multiplicat per β: IC = β · IB. β indica quantes vegades s\'amplifica.']],r:'IC és β vegades IB.'},
+{id:'AT3',l:3,t:'Transistors - teoria',q:'Quina d\'aquestes afirmacions sobre el transistor és FALSA?',
+ o:['És un component passiu, igual que les resistències','Té tres terminals: emissor, base i col·lector','En tall es comporta com un interruptor obert','La seva invenció, el 1947, va permetre fer aparells més petits','Els circuits integrats contenen molts transistors diminuts'],
+ h:'Recorda la diferència entre components passius i actius.',s:[['Raonament','Totes són certes excepte una: el transistor és un component actiu (controla i amplifica). Les resistències i els condensadors són passius.']],r:'La falsa és: «és un component passiu».'}
+];
+const BANK = {1:LIST.filter(q=>q.l===1), 2:LIST.filter(q=>q.l===2), 3:LIST.filter(q=>q.l===3)};
+
+const TOTAL = 15, WEIGHT = {1:0.6, 2:0.8, 3:1}, HINT_FACTOR = 0.5, LETTERS = "ABCDE";
+const SEEN = {1:new Set(),2:new Set(),3:new Set()}; // preguntes vistes en intents anteriors (dins la mateixa sessió)
+
+/* Consells d'estudi per tema (remeten als materials de la UdP 2) */
+const TOPIC = {
+ "Electricitat":["L'àtom i l'electricitat","Repassa l'apartat 1 de la presentació: protons i neutrons al nucli, electrons a les capes; l'electricitat és el pas d'electrons d'un àtom a un altre."],
+ "Elements del circuit":["Elements d'un circuit","Repassa l'apartat 2 de la presentació: generadors, receptors, conductors i elements de control i de protecció, amb la seva funció."],
+ "Receptors":["Elements d'un circuit","Repassa l'apartat 2 de la presentació: receptors tèrmics, lluminosos i mecànics, i en quina energia transforma cada un l'energia elèctrica."],
+ "Conductors i aïllants":["Conductors i aïllants","Repassa l'apartat 2 de la presentació: metalls i aigua condueixen; fusta i plàstic aïllen."],
+ "Elements de control":["Elements de control i protecció","Repassa la taula de simbologia: interruptor, polsador, commutador i fusible. Torna a fer els circuits de les Pràctiques de Tinkercad."],
+ "Elements de protecció":["Elements de control i protecció","Repassa la taula de simbologia: el fusible talla el corrent quan és excessiu."],
+ "Simbologia":["Simbologia","Repassa les taules de símbols de la presentació i fes de nou els Exercicis (I): Representació de circuits."],
+ "Circuit obert i tancat":["Circuits oberts, tancats i curtcircuits","Repassa l'apartat 5 de la presentació i els Exercicis (I): segueix el camí del corrent des del + fins al −."],
+ "Curtcircuit":["Circuits oberts, tancats i curtcircuits","Repassa l'apartat 5 de la presentació: el corrent segueix el camí que oposa menys resistència i evita els receptors."],
+ "Tipus de circuits":["Sèrie i paral·lel","Repassa l'apartat 3 de la presentació i els Exercicis (I): què passa a la resta de receptors si un es fon, en sèrie i en paral·lel."],
+ "Magnituds i unitats":["Magnituds elèctriques","Repassa l'apartat 6 de la presentació: I (A), V (V), R (Ω), P (W) i energia (kWh), amb la seva unitat i l'instrument de mesura."],
+ "Mesura":["Instruments de mesura","Repassa l'apartat 6 de la presentació: amperímetre en sèrie, voltímetre en paral·lel, ohmímetre amb el circuit desconnectat."],
+ "Llei d'Ohm":["Llei d'Ohm","Fes de nou els exercicis 1–11 dels Exercicis (II). Escriu les dades, aïlla la magnitud (V = I · R) i passa mA a A i kΩ a Ω abans de calcular."],
+ "Canvis d'unitats":["Canvis d'unitats","Repeteix l'exercici 4 dels Exercicis (II): 1 A = 1.000 mA, 1 kΩ = 1.000 Ω, 1 kW = 1.000 W, 1 h = 3.600 s, 1 kWh = 3.600.000 J."],
+ "Potència":["Potència elèctrica","Repassa l'apartat 8 de la presentació i els exercicis 12–14 i 19 dels Exercicis (II): P = V · I, combinada amb la llei d'Ohm."],
+ "Consum elèctric":["Energia i consum","Repassa els exercicis 15–20 dels Exercicis (II) i el 5 de repàs: E = P · t. Per obtenir kWh, kW i hores; per obtenir J, W i segons."],
+ "Cost energètic":["Cost energètic","Repassa els exercicis 21–23 dels Exercicis (II) i el 5 i el 6 de repàs: primer l'energia en kWh, després multiplica pel preu."],
+ "Eficiència energètica":["Eficiència energètica","Repassa l'últim apartat de la presentació: l'etiqueta d'eficiència classifica els aparells per lletres i colors."],
+ "Càrrega elèctrica":["Càrrega i electrons","Repassa els exercicis 1 i 2 de repàs: Q = I · t (t en s) i nombre d'electrons = Q / 1,6·10⁻¹⁹ C."],
+ "Resistivitat":["Resistivitat","Repassa els exercicis 3 i 4 de repàs: R = ρ · L / S, amb L en m i S en mm². Més longitud → més resistència; més secció → menys."],
+ "Associació de resistències":["Associació de resistències","Repassa l'exercici 7 de repàs: en sèrie se sumen; en paral·lel, 1/Req = 1/R₁ + 1/R₂. Simplifica per parts."],
+ "Detecta l'error":["Unitats en l'energia","Abans d'escriure el resultat comprova les unitats: W · min no són kWh. Passa a kW i h, o a W i s."],
+ "Transistors - teoria":["Transistors","Repassa l'apartat 3.1 de la Teoria: terminals E, B i C; tall (interruptor obert), saturació i amplificació (IC = β · IB); component actiu."]
+};
+
+function buildTips(){
+  const tips=[], weak={};
+  S.log.forEach(r=>{ if(!r.ok||r.hint){ const k=TOPIC[r.t]?TOPIC[r.t][0]:r.t; (weak[k]=weak[k]||{n:0,txt:(TOPIC[r.t]||["",""])[1]}).n++; } });
+  const g=S.grade, hints=S.log.filter(r=>r.hint).length;
+  if(g>=8) tips.push(["Molt bon resultat","Domines la unitat. Per consolidar-ho, resol els Exercicis de repàs i els problemes competencials sense mirar les solucions."]);
+  else if(g>=5) tips.push(["Vas pel bon camí","Tens la base. Centra't en els temes de sota i torna a fer l'activitat per intentar arribar i mantenir-te al nivell 3."]);
+  else tips.push(["Cal repassar","Torna a mirar la presentació de la UdP 2 abans de fer més exercicis. Després repeteix aquesta activitat: veuràs preguntes noves."]);
+  Object.entries(weak).sort((a,b)=>b[1].n-a[1].n).forEach(([k,v])=>tips.push([k+" ("+v.n+(v.n>1?" preguntes":" pregunta")+" fallada o amb pista)",v.txt]));
+  if(hints>=4) tips.push(["Ús de pistes","Has fet servir "+hints+" pistes. Intenta primer resoldre-ho tot sol amb paper i calculadora, i deixa la pista per quan no sàpigues per on començar."]);
+  if(S.log.some(r=>!r.ok&&r.level>=2)) tips.push(["Abans de respondre","Escriu les dades, la fórmula i la substitució amb unitats, i comprova que el resultat té sentit (per exemple, un aparell de casa no consumeix milers de kWh en uns minuts)."]);
+  return tips;
+}
+
+let S;
+const $ = id => document.getElementById(id);
+const fmt = (x,d=1) => x.toFixed(d).replace(".",",");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const expl = q => q.s.map(([a,b])=>`<span class="st"><b>${a}:</b> ${b}</span>`).join("")+`<span class="ans">R: ${q.r}</span>`;
+
+function start(){
+  const name=$("iName").value.trim(), g=document.querySelector('input[name=g]:checked');
+  if(!name||!g){ $("startErr").textContent="Escriu el nom i llinatges i marca el grup."; return; }
+  $("startErr").textContent="";
+  const lv=+(document.querySelector('input[name=lv]:checked')||{value:2}).value;
+  S={name,group:g.value,level:lv,startLevel:lv,streak:0,n:0,used:{1:new Set(),2:new Set(),3:new Set()},log:[],maxLevel:lv,changes:[],lastManual:-99,lastClean:false,pendingMsg:""};
+  $("hName").textContent=name;
+  $("hGroup").textContent=["A","B","C","D"].map(x=>(x===g.value?"☒":"🔲")+x).join(" ");
+  $("hGrade").innerHTML="&nbsp;";
+  $("vStart").classList.add("hidden"); $("vEnd").classList.add("hidden"); $("vQuiz").classList.remove("hidden");
+  $("flash").innerHTML="";
+  ask();
+}
+
+/* Mai repeteix una pregunta dins el mateix intent; si es torna a començar, prioritza les que encara no ha vist */
+function pick(level){
+  const free=BANK[level].map((_,i)=>i).filter(i=>!S.used[level].has(i));
+  const fresh=free.filter(i=>!SEEN[level].has(i));
+  const pool=fresh.length?fresh:free;
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  S.used[level].add(idx); SEEN[level].add(idx);
+  if(SEEN[level].size>=BANK[level].length) SEEN[level].clear();
+  return BANK[level][idx];
+}
+
+function ask(){
+  const q=pick(S.level); S.cur=q; S.n++; S.hint=false;
+  [...$("lvlBar").children].forEach((d,i)=>d.classList.toggle("on",i+1===S.level));
+  $("counter").textContent=`Pregunta ${S.n} de ${TOTAL}`;
+  $("prog").style.width=((S.n-1)/TOTAL*100)+"%";
+  $("qText").innerHTML=`<span class="n">${S.n}.</span>${q.q}<span class="tag">${q.t}</span>`;
+  $("qData").innerHTML=q.d?q.d.split(" · ").map(x=>"• "+x).join("<br>"):"";
+  $("qData").classList.toggle("hidden",!q.d);
+  $("qFig").innerHTML=q.fig?SVG[q.fig]:"";
+  $("qFig").style.display=q.fig?"flex":"none";
+  $("qFb").innerHTML=""; $("qHint").innerHTML=""; $("bNext").classList.add("hidden"); $("manualRow").classList.add("hidden");
+  const v=WEIGHT[S.level];
+  $("bHint").disabled=false;
+  $("bHint").textContent=`💡 Pista (aquesta pregunta passa de ${fmt(v)} a ${fmt(v*HINT_FACTOR)} punts)`;
+  const order=shuffle(q.o.map((_,i)=>i));
+  $("qOpts").innerHTML="";
+  order.forEach((oi,k)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.oi=oi;
+    b.innerHTML=`<span class="k">${LETTERS[k]}</span><span class="t">${q.o[oi]}</span>`;
+    b.onclick=()=>answer(oi);
+    $("qOpts").appendChild(b);
+  });
+}
+
+function showHint(){
+  if(S.hint) return;
+  S.hint=true; $("bHint").disabled=true; $("bHint").textContent="💡 Pista utilitzada";
+  $("qHint").innerHTML=`<div class="hintbox"><b>Pista:</b> ${S.cur.h}</div>`;
+}
+
+function answer(oi){
+  const q=S.cur, ok=oi===0, lvl=S.level;
+  $("bHint").disabled=true;
+  [...$("qOpts").children].forEach(b=>{
+    b.disabled=true; const i=+b.dataset.oi;
+    if(i===0) b.classList.add("right"); else if(i===oi) b.classList.add("wrong"); else b.classList.add("dim");
+  });
+  const pts = ok ? WEIGHT[lvl]*(S.hint?HINT_FACTOR:1) : 0;
+  S.log.push({n:S.n,level:lvl,q:q.q,t:q.t,ok,hint:S.hint,pts,chosen:q.o[oi],correct:q.o[0],r:q.r});
+  let move="";
+  if(ok){ S.streak++; if(S.streak>=2&&S.level<3){S.level++;S.streak=0;move="up";} }
+  else { S.streak=0; if(S.level>1){S.level--;move="down";} }
+  S.maxLevel=Math.max(S.maxLevel,S.level);
+  const ptsTxt = ok ? ` (+${fmt(pts)} punts${S.hint?" amb pista":""})` : "";
+  $("qFb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b class="h">${ok?"✔ Correcte!"+ptsTxt:"✘ No és correcte."}</b>${ok?"":"La resposta correcta és: <b>"+q.o[0]+"</b>.<br>"}${expl(q)}</div>`;
+  S.pendingMsg = move==="up" ? `⬆ Molt bé! Puges al nivell ${S.level}.` : move==="down" ? `⬇ Baixes al nivell ${S.level} per reforçar.` : "";
+  S.lastClean = ok && !S.hint;
+  setManual();
+  $("bNext").textContent = S.n>=TOTAL ? "Veure resultats" : "Següent";
+  $("bNext").classList.remove("hidden"); $("bNext").focus();
+}
+
+function next(){
+  if(S.n>=TOTAL) return finish();
+  const m=S.pendingMsg;
+  $("flash").innerHTML = m ? `<div class="flash ${m.startsWith("⬆")?"up":"down"}">${m}</div>` : "";
+  ask(); window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* Canvi manual de nivell: només després de respondre, un cada 3 preguntes; per pujar cal haver encertat sense pista */
+function setManual(){
+  const row=$("manualRow");
+  if(S.n>=TOTAL){ row.classList.add("hidden"); return; }
+  row.classList.remove("hidden");
+  const wait = 3-(S.n-S.lastManual);
+  const cool = wait>0;
+  const canUp = !cool && S.level<3 && S.lastClean;
+  const canDown = !cool && S.level>1;
+  $("bUp").disabled=!canUp; $("bDown").disabled=!canDown;
+  let why;
+  if(cool) why=`Has canviat de nivell fa poc: podràs tornar-ho a fer d'aquí a ${wait} ${wait>1?"preguntes":"pregunta"}.`;
+  else if(S.level===3 && S.level>1) why="Ja ets al nivell més alt. Si et resulta massa difícil, pots baixar.";
+  else if(!S.lastClean) why="Per pujar has d'encertar la pregunta sense pista. Si et resulta massa difícil, pots baixar.";
+  else if(S.level===1) why="Ets al nivell 1. Si et resulta massa fàcil, pots pujar.";
+  else why="La pròxima pregunta serà del nivell "+S.level+". Pots canviar-lo si et va massa fàcil o massa difícil.";
+  $("manWhy").textContent=why;
+}
+function manual(dir){
+  const from=S.level, to=from+dir;
+  if(to<1||to>3) return;
+  S.level=to; S.streak=0; S.lastManual=S.n; S.maxLevel=Math.max(S.maxLevel,to);
+  S.changes.push({after:S.n,from,to});
+  S.pendingMsg = dir>0 ? `⬆ Has triat pujar al nivell ${to}: la pregunta val més.` : `⬇ Has triat baixar al nivell ${to}.`;
+  $("bUp").disabled=true; $("bDown").disabled=true;
+  $("manWhy").textContent=`Canvi fet: la pròxima pregunta serà del nivell ${to}.`;
+}
+$("bUp").onclick=()=>manual(1);
+$("bDown").onclick=()=>manual(-1);
+
+function finish(){
+  $("prog").style.width="100%";
+  const pts=S.log.reduce((s,r)=>s+r.pts,0);
+  const grade=Math.round(pts/TOTAL*100)/10, gradeStr=fmt(grade);
+  const per=[1,2,3].map(l=>{const r=S.log.filter(x=>x.level===l);return {l,n:r.length,ok:r.filter(x=>x.ok).length,hints:r.filter(x=>x.hint).length,pts:r.reduce((s,x)=>s+x.pts,0)};});
+  const okTot=S.log.filter(r=>r.ok).length, hintTot=S.log.filter(r=>r.hint).length;
+  S.grade=grade; S.gradeStr=gradeStr; S.per=per; S.okTot=okTot; S.hintTot=hintTot; S.pts=pts; S.date=new Date();
+  S.tips=buildTips();
+  $("tips").innerHTML=S.tips.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join("");
+  $("pdfMsg").textContent="";
+  $("hGrade").textContent=gradeStr;
+  $("vQuiz").classList.add("hidden"); $("vEnd").classList.remove("hidden");
+  const msg = grade>=8?"Excel·lent feina! Domines la unitat.": grade>=6.5?"Molt bé! Tens una base sòlida.": grade>=5?"Aprovat. Repassa les preguntes que has fallat.":"Cal repassar. Torna a mirar la presentació i fes de nou l'activitat.";
+  $("endMsg").innerHTML=`Nota: ${gradeStr} / 10 · <span>${okTot} encerts de ${TOTAL} · Pistes: ${hintTot} · Nivell inicial: ${S.startLevel} · Nivell màxim assolit: ${S.maxLevel} · Canvis manuals: ${S.changes.length}. ${msg}</span>`;
+  $("resTable").innerHTML=`<tr><th>Nivell</th><th>Preguntes</th><th>Encerts</th><th>Pistes</th><th>Valor de l'encert</th><th>Punts</th></tr>`+
+    per.map(p=>`<tr><td><b>${p.l}</b></td><td>${p.n}</td><td>${p.ok}</td><td>${p.hints}</td><td>${fmt(WEIGHT[p.l])} <span class="small">(${fmt(WEIGHT[p.l]*HINT_FACTOR)} amb pista)</span></td><td>${fmt(p.pts,2)}</td></tr>`).join("")+
+    `<tr><td><b>Total</b></td><td>${TOTAL}</td><td>${okTot}</td><td>${hintTot}</td><td>—</td><td><b>${fmt(pts,2)}</b> / ${TOTAL}</td></tr>`;
+  $("review").innerHTML=S.log.map(r=>`<li class="${r.ok?"":"ko"}"><b>${r.n}. [N${r.level}] ${r.ok?"✔":"✘"}${r.hint?" 💡":""}</b> ${r.q}<span class="ans">${r.ok?"Resposta: "+r.correct:"La teva: "+r.chosen+" · Correcta: "+r.correct}</span></li>`+
+    S.changes.filter(c=>c.after===r.n).map(c=>`<li class="chg">${c.to>c.from?"⬆ Canvi manual: puja":"⬇ Canvi manual: baixa"} del nivell ${c.from} al ${c.to}</li>`).join("")).join("");
+  const chgTxt = S.changes.length ? S.changes.map(c=>`després de la P${c.after} ${c.to>c.from?"puja":"baixa"} N${c.from}→N${c.to}`).join(", ") : "cap";
+  const d=new Date();
+  $("summary").value=
+`UdP 2 - Electricitat - Activitat multinivell
+Alumne/a: ${S.name} · Grup: ${S.group} · Data: ${d.toLocaleDateString("ca-ES")} ${d.toLocaleTimeString("ca-ES",{hour:"2-digit",minute:"2-digit"})}
+Nota: ${gradeStr}/10 · Encerts: ${okTot}/${TOTAL} · Pistes: ${hintTot} · Nivell inicial: ${S.startLevel} · Nivell màxim: ${S.maxLevel}
+Per nivells: N1 ${per[0].ok}/${per[0].n} · N2 ${per[1].ok}/${per[1].n} · N3 ${per[2].ok}/${per[2].n}
+Recorregut: ${S.log.map(r=>"N"+r.level+(r.ok?"✔":"✘")+(r.hint?"P":"")+S.changes.filter(c=>c.after===r.n).map(c=>c.to>c.from?" [⬆manual]":" [⬇manual]").join("")).join(" ")}
+Canvis manuals: ${chgTxt}
+Fallades: ${S.log.filter(r=>!r.ok).map(r=>r.n+" ("+r.t+")").join(", ")||"cap"}`;
+  $("copyMsg").textContent="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("bStart").onclick=start;
+$("bNext").onclick=next;
+$("bHint").onclick=showHint;
+function toStart(){
+  ["vEnd","vQuiz","confirmBox"].forEach(id=>$(id).classList.add("hidden"));
+  $("vStart").classList.remove("hidden");
+  $("hName").textContent=""; $("hGroup").textContent="🔲A 🔲B 🔲C 🔲D"; $("hGrade").innerHTML="&nbsp;";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("bAgain").onclick=toStart;
+$("bRestart").onclick=()=>$("confirmBox").classList.remove("hidden");
+$("bNo").onclick=()=>$("confirmBox").classList.add("hidden");
+$("bYes").onclick=toStart;
+
+/* ---------- Informe PDF (jsPDF + capacitat de descàrrega) ---------- */
+const SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"};
+const latin = t => String(t)
+  .replace(/<sub>(.*?)<\/sub>/g,"$1").replace(/<br>/g," ").replace(/<[^>]+>/g,"")
+  .replace(/&nbsp;/g," ").replace(/kΩ/g,"kohm").replace(/MΩ/g,"Mohm").replace(/Ω/g,"ohm")
+  .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}/g,m=>"^"+[...m].map(c=>SUP[c]).join(""))
+  .replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>String(c.charCodeAt(0)-8320))
+  .replace(/€/g," EUR").replace(/Δ/g,"Dif. ").replace(/π/g,"pi").replace(/ρ/g,"rho")
+  .replace(/≈/g,"aprox.").replace(/[→]/g,"->").replace(/[−–]/g,"-")
+  .replace(/β/g,"beta").replace(/[^\x20-\xFF]/g,"").replace(/ {2,}/g," ").trim();
+
+function buildPdf(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm",format:"a4"});
+  const M=15.4, W=210-2*M; let y=M;
+  const MID=[60,120,216], INK=[11,83,148], STRONG=[109,158,235], TINT=[201,218,248], GREY=[217,217,217];
+  const cell=(x,yy,w,h,fill)=>{ if(fill){doc.setFillColor(...fill);doc.rect(x,yy,w,h,"FD");} else doc.rect(x,yy,w,h); };
+  doc.setLineWidth(0.53); doc.setDrawColor(0);
+  doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(...INK);
+  doc.text(latin("Tecnologia i digitalització II S3"),M,y); y+=3;
+  const w1=W*0.686, w2=W-w1;
+  cell(M,y,w1,8,TINT); doc.setFontSize(12); doc.setTextColor(...INK);
+  doc.text(latin("UdP 2 - Electricitat"),M+w1/2,y+5.5,{align:"center"});
+  cell(M+w1,y,w2,16); doc.setTextColor(0); doc.setFontSize(8); doc.text("QUALIFICACIÓ:",M+w1+w2/2,y+4,{align:"center"});
+  doc.setFontSize(20); doc.setTextColor(...INK); doc.text(S.gradeStr+" / 10",M+w1+w2/2,y+12.5,{align:"center"});
+  y+=8; cell(M,y,w1,8,STRONG); doc.setTextColor(255); doc.setFontSize(12); doc.text(latin("Activitat multinivell - Informe"),M+w1/2,y+5.5,{align:"center"});
+  y+=8; cell(M,y,w1,8); cell(M+w1,y,w2,8,GREY); doc.setTextColor(0); doc.setFontSize(11);
+  doc.text("NOM I LLINATGES: ",M+2,y+5.5); doc.setFont("helvetica","normal"); doc.text(latin(S.name),M+2+doc.getTextWidth("NOM I LLINATGES: ")+1,y+5.5);
+  doc.setFont("helvetica","bold"); doc.text("GRUP: "+S.group,M+w1+w2/2,y+5.5,{align:"center"});
+  y+=14;
+  doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text(latin(`Data: ${S.date.toLocaleDateString("ca-ES")} · Encerts: ${S.okTot} de ${TOTAL} · Pistes: ${S.hintTot} · Nivell inicial: ${S.startLevel} · Nivell màxim: ${S.maxLevel} · Canvis manuals: ${S.changes.length}`),M,y); y+=8;
+
+  const section=(title)=>{ if(y>265){doc.addPage();y=M;} doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...INK); doc.text(latin(title),M,y); doc.setTextColor(0); y+=6; };
+  section("Resultats per nivell");
+  const cols=[["Nivell",22],["Preguntes",28],["Encerts",24],["Pistes",22],["Valor encert",48],["Punts",W-144]];
+  let x=M; doc.setFontSize(10);
+  cols.forEach(([t,w])=>{cell(x,y,w,7,TINT);doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.text(t,x+w/2,y+4.8,{align:"center"});x+=w;});
+  y+=7; doc.setTextColor(0);
+  const rows=S.per.map(p=>[String(p.l),String(p.n),String(p.ok),String(p.hints),`${fmt(WEIGHT[p.l])} (${fmt(WEIGHT[p.l]*HINT_FACTOR)} amb pista)`,fmt(p.pts,2)]);
+  rows.push(["Total",String(TOTAL),String(S.okTot),String(S.hintTot),"-",fmt(S.pts,2)+" / "+TOTAL]);
+  rows.forEach((r,ri)=>{ x=M; r.forEach((v,i)=>{ const w=cols[i][1]; cell(x,y,w,7); doc.setFont("helvetica",ri===rows.length-1?"bold":"normal"); doc.text(v,x+w/2,y+4.8,{align:"center"}); x+=w; }); y+=7; });
+  y+=3; doc.setFont("helvetica","italic"); doc.setFontSize(8.5);
+  doc.text(latin("Nota = punts / 15 × 10. Encert: N1 0,6 · N2 0,8 · N3 1 punt; amb pista, la meitat. Error: 0 punts."),M,y); y+=8;
+
+  const para=(txt,size=10,style="normal",indent=0)=>{ doc.setFont("helvetica",style); doc.setFontSize(size); const lines=doc.splitTextToSize(latin(txt),W-indent); lines.forEach(l=>{ if(y>282){doc.addPage();y=M;} doc.text(l,M+indent,y); y+=size*0.45; }); };
+  section("Consells d'estudi");
+  S.tips.forEach(t=>{ doc.setFillColor(...INK); if(y>278){doc.addPage();y=M;} doc.rect(M,y-3,1.6,4,"F"); para(t[0],10.5,"bold",4); para(t[1],10,"normal",4); y+=2.5; });
+  y+=2;
+  section("Revisió de les respostes");
+  S.log.forEach(r=>{
+    doc.setTextColor(...(r.ok?[30,122,52]:[85,85,85]));
+    para(`${r.n}. [Nivell ${r.level}] ${r.ok?"Correcta":"Incorrecta"}${r.hint?" · amb pista":""} · ${r.t}`,9.5,"bold");
+    doc.setTextColor(0); para(r.q,9.5,"normal",3);
+    para(r.ok?`Resposta: ${r.correct}`:`La teva: ${r.chosen}  ·  Correcta: ${r.correct}`,9,"italic",3); y+=1.8;
+    S.changes.filter(c=>c.after===r.n).forEach(c=>{ doc.setTextColor(...INK); para(`>> Canvi manual: ${c.to>c.from?"puja":"baixa"} del nivell ${c.from} al ${c.to}`,9.5,"bold",3); doc.setTextColor(0); y+=1.5; });
+  });
+  const pages=doc.getNumberOfPages();
+  for(let i=1;i<=pages;i++){ doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(120); doc.text(latin(`Tecnologia i digitalització II S3 · UdP 2 - Electricitat · ${S.name} · pàgina ${i} de ${pages}`),M,292); }
+  return doc;
+}
+
+$("bPdf").onclick=async()=>{
+  const msg=$("pdfMsg");
+  if(!window.jspdf){ msg.textContent="No s'ha pogut carregar el generador de PDF. Copia el resum en text."; return; }
+  let dl=null; try{ dl = window.claude && await window.claude.use("downloads"); }catch(e){}
+  if(!dl){ dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}}; }
+  try{
+    const blob=buildPdf().output("blob");
+    const safe=S.name.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");
+    await dl.save({filename:`UdP2_Electricitat_${S.group}_${safe||"alumne"}.pdf`, data:blob});
+    msg.textContent="Informe descarregat.";
+  }catch(e){
+    msg.textContent = e&&e.code==="declined" ? "Has cancel·lat la descàrrega." : e&&e.code==="rate_limited" ? "Espera un moment i torna-ho a provar." : "No s'ha pogut descarregar. Copia el resum en text.";
+  }
+};
+$("bCopy").onclick=async()=>{
+  try{ await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent="Resum copiat."; }
+  catch(e){ $("summary").select(); $("copyMsg").textContent="Selecciona el text i copia'l amb Ctrl+C."; }
+};
+</script>
+</body>
+</html>

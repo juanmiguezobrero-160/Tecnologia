@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consum i factura elèctrica (S3)</title>
+<meta name="claude:search" content="Calculadora visual del consum elèctric de casa: potència, hores d'ús, kWh, intensitat i cost a la factura. Compara bombetes incandescents i LED i l'efecte Joule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/400}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--orange-100);color:var(--orange-800)}
+.dades td.v{font-weight:700;text-align:right;white-space:nowrap}
+.lliscador{min-width:280px}
+.ctrl .ample{flex:1 1 100%;overflow-x:auto}
+.aparells{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+.aparells th,.aparells td{border:1.5px solid #000;padding:3px 6px;text-align:right;white-space:nowrap}
+.aparells th{background:var(--orange-100);color:var(--orange-800);text-align:center}
+.aparells td.n{text-align:left}
+.aparells tr.off td{color:#999}
+.aparells input[type=number]{width:72px;min-height:36px;border:2px solid #000;font:700 15px var(--font-sans);padding:0 6px}
+.aparells input[type=checkbox]{width:22px;height:22px;accent-color:#0b5394;vertical-align:middle}
+.aparells tfoot td{font-weight:700;background:#f3f3f3}
+.disc{transform-box:fill-box;transform-origin:center;animation:gira 2s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Consum i factura elèctrica</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>A la taula d'aparells, marca els que fas servir i quantes <b>hores al dia</b> funcionen.</li>
+    <li>L'energia consumida és <b>E = P · t</b>. Amb la potència en kW i el temps en hores, surt en <b>kWh</b>, que és el que comptabilitza el comptador.</li>
+    <li>La factura multiplica els kWh pel <b>preu del kWh</b> i hi afegeix l'IVA. Canvia el preu i el tipus de bombetes i mira quant estalvies.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Consum i factura">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 400" role="img" aria-label="Gràfica de consum i factura"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-comp" id="badge"></span></div>
+      <table class="dades" id="tot"></table>
+      <p class="def" id="expl"></p>
+    </div>
+    <div class="ctrl">
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Preu de l'energia</span><input type="range" id="preu" min="0.08" max="0.30" step="0.01" value="0.15"><output id="preuv"></output></label>
+      <div><p class="s2-sub">Bombetes de casa</p><div class="seg" id="bomb" role="group" aria-label="Tipus de bombetes"><button type="button" data-b="inc">Incandescents</button><button type="button" data-b="led">LED</button></div></div>
+      <div class="ample"><p class="s2-sub">Aparells</p><table class="aparells" id="ap"></table></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>La <b>rentadora</b> (2000 W) funciona 1 hora al dia. Calcula quants kWh consumeix al mes i quant costa a 0,15 €/kWh (sense IVA).</p><p class="resp" hidden>E = 2 kW · 1 h = <b>2 kWh</b> al dia, i 2 · 30 = <b>60 kWh</b> al mes. Cost: 60 · 0,15 = <b>9 €</b> al mes.</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Canvia les bombetes d'<b>incandescents</b> a <b>LED</b>. Quants kWh i quants euros estalvies al mes?</p><p class="resp" hidden>Incandescents: 0,3 kW · 5 h · 30 = 45 kWh (6,75 €). LED: 0,04 kW · 5 h · 30 = 6 kWh (0,90 €). Estalvies <b>39 kWh</b> i uns <b>5,85 €</b> al mes, sense IVA. Les incandescents perden gairebé tota l'energia en <b>calor</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="led">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Quina intensitat passa per l'<b>estufa</b> de 2000 W? Per què s'escalfa tant la resistència?</p><p class="resp" hidden>I = P / V = 2000 / 230 ≈ <b>8,7 A</b>. Pel <b>efecte Joule</b>, quan el corrent passa per una resistència l'energia elèctrica es transforma en calor: com més intensitat, més calor (Q = I² · R · t).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="estufa">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Un carregador de 10 W queda endollat <b>tot el dia</b>. Quant costa a l'any a 0,15 €/kWh?</p><p class="resp" hidden>0,01 kW · 24 h = 0,24 kWh al dia; · 365 = <b>87,6 kWh</b> l'any. Cost: 87,6 · 0,15 ≈ <b>13,14 €</b> l'any, sense IVA. Petits consums tot el dia també compten.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="carr">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Potència</p><p>És l'energia que gasta un aparell <b>cada segon</b>. Es mesura en <b>watts (W)</b>: P = V · I. 1 kW = 1000 W.</p></div>
+    <div><p class="s2-sub">Energia</p><p>E = P · t. A la factura es mesura en <b>kWh</b>: un aparell d'1 kW funcionant 1 hora. 1 kWh = 3 600 000 J.</p></div>
+    <div><p class="s2-sub">Efecte Joule</p><p>Tota resistència per on passa corrent <b>s'escalfa</b>. És útil a estufes, forns i assecadors, però a les bombetes incandescents és energia perduda.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { minimumFractionDigits: 0, maximumFractionDigits: d });
+const eur = n => n.toLocaleString('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const AP0 = [['llums', 'Llums (5 bombetes)', 300, 5, true], ['nevera', 'Nevera (funciona a estones)', 150, 8, true], ['rent', 'Rentadora', 2000, 1, true], ['forn', 'Forn', 2200, 0.5, true], ['tv', 'Televisor', 100, 4, true], ['pc', 'Ordinador', 200, 3, true], ['micro', 'Microones', 800, 0.25, true], ['carr', 'Carregador de mòbil', 10, 3, true], ['estufa', 'Estufa elèctrica', 2000, 3, false], ['aire', 'Aire condicionat', 1200, 4, false]];
+const S = { preu: 0.15, led: false, ap: AP0.map(a => ({ id: a[0], nom: a[1], P: a[2], h: a[3], on: a[4] })) };
+const potencia = a => a.id === 'llums' ? (S.led ? 40 : 300) : a.P;
+const COLS = ['#0b5394', '#3c78d8', '#6d9eeb', '#1c4587', '#a4c2f4', '#134f5c', '#45818e', '#76a5af', '#741b47', '#b45f06'];
+function calc() {
+  const r = S.ap.map((a, i) => { const P = potencia(a), dia = a.on ? P / 1000 * a.h : 0; return { a, i, P, I: P / 230, dia, mes: dia * 30, eur: dia * 30 * S.preu }; });
+  const mes = r.reduce((s, x) => s + x.mes, 0), imp = mes * S.preu, iva = imp * 0.21;
+  const Pmax = r.filter(x => x.a.on).reduce((s, x) => s + x.P, 0);
+  return { r, mes, imp, iva, tot: imp + iva, Pmax };
+}
+function pinta(c) {
+  let s = `<text x="20" y="30" font-size="15" font-weight="700">Consum al mes (kWh)</text>`;
+  const rows = c.r.filter(x => x.a.on && x.mes > 0).sort((a, b) => b.mes - a.mes), mx = Math.max(1, ...rows.map(x => x.mes)), y0 = 48, rh = Math.min(32, 320 / Math.max(1, rows.length));
+  rows.forEach((x, k) => {
+    const y = y0 + k * rh, w = 230 * x.mes / mx;
+    s += `<text x="168" y="${y + rh / 2 + 4}" font-size="12.5" text-anchor="end">${x.a.nom.split(' (')[0]}</text><rect x="176" y="${y + 3}" width="${Math.max(1, w)}" height="${rh - 8}" fill="${COLS[x.i]}"/><text x="${182 + w}" y="${y + rh / 2 + 4}" font-size="12.5" font-weight="700">${f(x.mes, 1)}</text>`;
+  });
+  if (!rows.length) s += `<text x="20" y="80" font-size="14">Cap aparell en marxa.</text>`;
+  // factura
+  const X = 495;
+  s += `<rect x="${X}" y="20" width="250" height="230" fill="#fff" stroke="#000" stroke-width="2"/><rect x="${X}" y="20" width="250" height="34" fill="#0b5394"/><text x="${X + 125}" y="43" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">FACTURA DE LA LLUM</text>`;
+  const lin = [['Període', '30 dies'], ['Energia consumida', f(c.mes, 1) + ' kWh'], ['Preu', f(S.preu) + ' €/kWh'], ['Import energia', eur(c.imp)], ['IVA (21 %)', eur(c.iva)]];
+  lin.forEach(([a, b], k) => s += `<text x="${X + 12}" y="${78 + k * 25}" font-size="13">${a}</text><text x="${X + 238}" y="${78 + k * 25}" font-size="13" font-weight="700" text-anchor="end">${b}</text>`);
+  s += `<line x1="${X + 10}" y1="${78 + 4 * 25 + 10}" x2="${X + 240}" y2="${78 + 4 * 25 + 10}" stroke="#000" stroke-width="1.5"/><text x="${X + 12}" y="${78 + 5 * 25 + 8}" font-size="16" font-weight="700">Total</text><text x="${X + 238}" y="${78 + 5 * 25 + 8}" font-size="18" font-weight="700" text-anchor="end" fill="#0b5394">${eur(c.tot)}</text>`;
+  // comptador
+  const on = c.Pmax > 0 && !QUIET;
+  s += `<rect x="${X}" y="270" width="110" height="110" rx="8" fill="#eee" stroke="#000" stroke-width="2"/><rect x="${X + 12}" y="284" width="86" height="24" fill="#222"/><text x="${X + 55}" y="301" font-size="14" font-weight="700" fill="#7CFC00" text-anchor="middle" font-family="monospace">${String(Math.round(c.mes)).padStart(5, '0')}</text>`;
+  s += `<circle cx="${X + 55}" cy="345" r="22" fill="#fff" stroke="#000" stroke-width="2"/><g class="${on ? 'disc' : ''}" style="animation-duration:${on ? Math.max(0.3, 6000 / c.Pmax).toFixed(2) : 2}s"><circle cx="${X + 55}" cy="345" r="18" fill="#ddd"/><rect x="${X + 53}" y="327" width="4" height="10" fill="#cc0000"/></g><text x="${X + 55}" y="394" font-size="11" text-anchor="middle">Comptador (kWh)</text>`;
+  // bombetes: llum i calor
+  const BX = X + 125, llumP = S.led ? 0.4 : 0.05;
+  s += `<text x="${BX}" y="285" font-size="13" font-weight="700">Bombetes</text><text x="${BX}" y="302" font-size="12">${S.led ? 'LED, 5 × 8 W' : 'incandescents, 5 × 60 W'}</text>`;
+  s += `<rect x="${BX}" y="312" width="${125 * llumP}" height="22" fill="#ffd600"/><rect x="${BX + 125 * llumP}" y="312" width="${125 * (1 - llumP)}" height="22" fill="#e06666"/><rect x="${BX}" y="312" width="125" height="22" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  s += `<text x="${BX}" y="352" font-size="12"><tspan font-weight="700">${Math.round(llumP * 100)} %</tspan> llum</text><text x="${BX}" y="368" font-size="12"><tspan font-weight="700">${Math.round((1 - llumP) * 100)} %</tspan> calor (Joule)</text>`;
+  svg.innerHTML = s;
+}
+function panell(c) {
+  $('badge').textContent = eur(c.tot) + ' al mes';
+  $('tot').innerHTML = `<tr><td>Energia al dia</td><td class="v">${f(c.mes / 30)} kWh</td></tr><tr><td>Energia al mes</td><td class="v">${f(c.mes, 1)} kWh</td></tr><tr><td>Factura al mes (amb IVA)</td><td class="v">${eur(c.tot)}</td></tr><tr><td>Factura a l'any</td><td class="v">${eur(c.tot * 12)}</td></tr><tr><td>Potència si tot funciona alhora</td><td class="v">${f(c.Pmax, 0)} W</td></tr><tr><td>Intensitat total I = P / V</td><td class="v">${f(c.Pmax / 230)} A</td></tr>`;
+  const top = c.r.filter(x => x.a.on).sort((a, b) => b.mes - a.mes)[0];
+  $('expl').innerHTML = top && top.mes > 0 ? `L'aparell que més gasta és <b>${top.a.nom.split(' (')[0].toLowerCase()}</b>: ${f(top.P / 1000)} kW · ${f(top.a.h)} h · 30 dies = <b>${f(top.mes, 1)} kWh</b> al mes.` : '';
+}
+function taula(c) {
+  $('ap').innerHTML = `<thead><tr><th>Ús</th><th>Aparell</th><th>Potència</th><th>Hores/dia</th><th>I = P / V</th><th>kWh/dia</th><th>kWh/mes</th><th>€/mes</th></tr></thead><tbody>` +
+    c.r.map(x => `<tr class="${x.a.on ? '' : 'off'}"><td style="text-align:center"><input type="checkbox" data-i="${x.i}" ${x.a.on ? 'checked' : ''} aria-label="Fer servir ${x.a.nom}"></td><td class="n">${x.a.nom}</td><td>${x.P} W</td><td><input type="number" min="0" max="24" step="0.25" value="${x.a.h}" data-i="${x.i}" aria-label="Hores al dia de ${x.a.nom}"></td><td>${f(x.I)} A</td><td>${f(x.dia)}</td><td>${f(x.mes, 1)}</td><td>${eur(x.eur).replace(' €', '')}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td></td><td class="n">Total (sense IVA)</td><td></td><td></td><td></td><td>${f(c.mes / 30)}</td><td>${f(c.mes, 1)}</td><td>${eur(c.imp).replace(' €', '')}</td></tr></tfoot>`;
+}
+function tot(refa = true) {
+  const c = calc(); pinta(c); panell(c); if (refa) taula(c); else actualitzaTaula(c);
+  $('preuv').textContent = f(S.preu) + ' €/kWh';
+  document.querySelectorAll('#bomb button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.b === 'led') === S.led)));
+}
+function actualitzaTaula(c) {
+  const files = $('ap').tBodies[0].rows;
+  c.r.forEach((x, k) => { const t = files[k].cells; files[k].className = x.a.on ? '' : 'off'; t[2].textContent = x.P + ' W'; t[4].textContent = f(x.I) + ' A'; t[5].textContent = f(x.dia); t[6].textContent = f(x.mes, 1); t[7].textContent = eur(x.eur).replace(' €', ''); });
+  const ft = $('ap').tFoot.rows[0].cells; ft[5].textContent = f(c.mes / 30); ft[6].textContent = f(c.mes, 1); ft[7].textContent = eur(c.imp).replace(' €', '');
+}
+$('ap').addEventListener('change', e => { const t = e.target, i = +t.dataset.i; if (t.type === 'checkbox') S.ap[i].on = t.checked; else S.ap[i].h = Math.min(24, Math.max(0, parseFloat(t.value) || 0)); tot(false); });
+$('ap').addEventListener('input', e => { const t = e.target; if (t.type === 'number') { const v = parseFloat(t.value); if (!isNaN(v)) { S.ap[+t.dataset.i].h = Math.min(24, Math.max(0, v)); tot(false); } } });
+$('preu').addEventListener('input', e => { S.preu = +e.target.value; tot(false); });
+$('bomb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.led = b.dataset.b === 'led'; tot(false); } });
+document.querySelectorAll('.repte').forEach(rp => {
+  const q = rp.querySelector('.sol'), res = rp.querySelector('.resp'), p = rp.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => {
+    const k = p.dataset.p;
+    if (k === 'led') S.led = true;
+    else { const a = S.ap.find(x => x.id === k); a.on = true; if (k === 'carr') a.h = 24; }
+    tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' });
+  });
+});
+tot();
+
+}
+</script>
+</body>
+</html>

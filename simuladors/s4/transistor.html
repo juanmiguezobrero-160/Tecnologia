@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transistor com a interruptor (S4)</title>
+<meta name="claude:search" content="Simulador d'un transistor com a interruptor controlat per un divisor de tensió amb LDR (llum nocturn) o NTC (alarma de temperatura): corrent de base, corrent de col·lector IC = β·IB, tall i saturació.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--red-tint);color:var(--red-ink);width:50%}
+.dades td{font-weight:700}
+.formula{margin:0;font-size:15px;padding:6px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.fum{animation:fum 1.6s ease-out infinite}
+@keyframes fum{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.lliscador{min-width:300px}
+.esc{--ar:760/420}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Transistor com a interruptor</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria l'aplicació: un <b>llum nocturn</b> amb una LDR o una <b>alarma de temperatura</b> amb una NTC. El sensor forma un divisor de tensió amb una resistència fixa.</li>
+    <li>Canvia la <b>llum</b> o la <b>temperatura</b>. Quan la tensió de la base supera uns 0,7 V, comença a passar corrent per la base (I<sub>B</sub>).</li>
+    <li>El transistor amplifica aquest corrent: <b>I<sub>C</sub> = β · I<sub>B</sub></b>. Mira a la dreta com es comporta l'interruptor entre col·lector i emissor.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Transistor com a interruptor">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 420" role="img" aria-label="Circuit amb sensor, transistor i LED"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="formula" id="form"></p>
+      <table class="dades"><tbody id="dades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Aplicació</p><div class="seg" id="app" role="group" aria-label="Aplicació">
+        <button type="button" data-a="ldr">Llum nocturn (LDR)</button><button type="button" data-a="ntc">Alarma de temperatura (NTC)</button></div></div>
+      <label class="lliscador" id="g-llum"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Llum ambiental</span><input type="range" id="llum" min="0" max="100" step="1"><output id="llumv"></output></label>
+      <label class="lliscador" id="g-temp"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Temperatura</span><input type="range" id="temp" min="0" max="90" step="1"><output id="tempv"></output></label>
+      <label class="lliscador"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Resistència fixa del divisor</span><input type="range" id="rf" min="0" max="4" step="1"><output id="rfv"></output></label>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Al <b>llum nocturn</b>, ves baixant la llum. Quan s'encén el LED? Per què la LDR va a baix del divisor?</p><p class="resp" hidden>Amb poca llum la LDR té <b>molta resistència</b> i es queda gran part de la tensió: la base supera els 0,7 V i el transistor condueix. Si estigués a dalt, el LED s'encendria amb llum.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="ldr,80,2">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Si el transistor té <b>β = 100</b> i pel corrent de base passen <b>50 µA</b>, quin corrent passa pel col·lector?</p><p class="resp" hidden>I<sub>C</sub> = β · I<sub>B</sub> = 100 · 50 µA = <b>5.000 µA = 5 mA</b>. Un corrent petit a la base en controla un de 100 vegades més gran.</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Posa el llum nocturn a les fosques del tot. Per què I<sub>C</sub> no continua pujant encara que pugi I<sub>B</sub>?</p><p class="resp" hidden>El transistor està en <b>saturació</b>: ja deixa passar tot el corrent que permeten la resistència i el LED del col·lector. Funciona com un <b>interruptor tancat</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="ldr,0,2">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>A l'<b>alarma de temperatura</b>, la NTC està a dalt del divisor. Escalfa-la: per què ara el LED s'encén amb calor?</p><p class="resp" hidden>Amb calor la NTC <b>baixa la resistència</b> i es queda menys tensió; la resistència fixa de baix se'n queda més i la base puja per sobre de 0,7 V.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="ntc,20,2">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Canvia la <b>resistència fixa</b> del divisor. Què aconsegueixes?</p><p class="resp" hidden>Canvies el <b>punt d'activació</b>: amb un altre valor, el LED s'encén amb més o menys llum (o a una altra temperatura). Als circuits reals es posa un <b>potenciòmetre</b> per ajustar-ho.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="ldr,50,4">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Tall</p><p>Si no passa corrent per la base (I<sub>B</sub> = 0), tampoc no en passa entre col·lector i emissor: és un <b>interruptor obert</b>.</p></div>
+    <div><p class="s2-sub">Actiu i saturació</p><p>Amb un corrent de base petit, I<sub>C</sub> = β · I<sub>B</sub>. Si I<sub>B</sub> és prou gran, el transistor es <b>satura</b> i fa d'<b>interruptor tancat</b>.</p></div>
+    <div><p class="s2-sub">El divisor és el sensor</p><p>La LDR o la NTC canvien la tensió de la base. Així la <b>llum</b> o la <b>temperatura</b> encenen el LED.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const VCC = 9, VBE = 0.7, RB = 10000, RC = 330, VLED = 2, BETA = 100, RFL = [10000, 22000, 47000, 100000, 220000], RFN = [330, 470, 680, 1000, 1500], RFS = () => S.a === 'ldr' ? RFL : RFN;
+const S = { a: 'ldr', llum: 60, temp: 20, rf: 2 };
+const ohm = r => r >= 1e6 ? f(r / 1e6, 2) + ' MΩ' : r >= 1000 ? f(r / 1000, 1) + ' kΩ' : f(r, 0) + ' Ω';
+const sensor = () => S.a === 'ldr' ? 100 * Math.pow(10, 4 * (1 - S.llum / 100)) : 10000 * Math.exp(3950 * (1 / (S.temp + 273.15) - 1 / 298.15));
+function calc() {
+  const Rs = sensor(), Rf = RFS()[S.rf], [Rt, Rb_] = S.a === 'ldr' ? [Rf, Rs] : [Rs, Rf];
+  const Vth = VCC * Rb_ / (Rt + Rb_), Rth = Rt * Rb_ / (Rt + Rb_);
+  const IB = Math.max(0, (Vth - VBE) / RB), ICsat = (VCC - VLED - 0.2) / RC, IC = IB < 2e-6 ? 0 : Math.min(BETA * IB, ICsat);
+  const est = IB < 2e-6 ? 'tall' : BETA * IB >= ICsat ? 'sat' : 'actiu';
+  const VB = IB > 0 ? VBE + IB * 0 : Vth;
+  return { Rs, Rf, Rt, Rb_, Vth, IB, IC, ICsat, est, VB: Math.min(Vth, VBE + (IB > 0 ? 0.05 * Math.min(1, IB / 50e-6) : 0)) > 0 ? (IB > 0 ? VBE : Vth) : Vth };
+}
+function fletxa(x1, y1, x2, y2, col, w) { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/><path d="M${(x2 - h * Math.cos(a - 0.5)).toFixed(1)} ${(y2 - h * Math.sin(a - 0.5)).toFixed(1)}L${x2} ${y2}L${(x2 - h * Math.cos(a + 0.5)).toFixed(1)} ${(y2 - h * Math.sin(a + 0.5)).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/>`; }
+function resV(x, y1, y2, t, nom, val, left) {
+  let s = `<rect x="${x - 13}" y="${y1}" width="26" height="${y2 - y1}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+  if (t === 'ldr') s += `<circle cx="${x}" cy="${(y1 + y2) / 2}" r="${(y2 - y1) / 2 + 7}" fill="none" stroke="#000" stroke-width="1.5"/><path d="M${x - 44} ${y1 + 4} l20 13 m-6 -1 l6 1 l-2 -6 M${x - 44} ${y1 + 24} l20 13 m-6 -1 l6 1 l-2 -6" stroke="#000" stroke-width="1.8" fill="none"/>`;
+  if (t === 'ntc') s += `<path d="M${x - 22} ${y2 + 4} L${x + 22} ${y1 - 4} H${x + 32}" stroke="#000" stroke-width="1.8" fill="none"/><text x="${x + 20}" y="${y1 - 9}" font-size="12" font-weight="700">−t°</text>`;
+  const tx = left ? x - 24 - (t === 'ldr' ? 26 : 0) : x + 24 + (t === 'ntc' ? 14 : 0);
+  return s + `<text x="${tx}" y="${(y1 + y2) / 2 - 2}" text-anchor="${left ? 'end' : 'start'}" font-size="14" font-weight="700">${nom}</text><text x="${tx}" y="${(y1 + y2) / 2 + 15}" text-anchor="${left ? 'end' : 'start'}" font-size="12">${val}</text>`;
+}
+function pinta() {
+  const c = calc(), onB = c.IB > 1e-6, onC = c.IC > 1e-6, br = Math.min(1, c.IC / 0.015), red = '#cc0000', gr = '#777';
+  const cB = onB ? red : gr, cC = onC ? red : gr, cD = '#cc0000';
+  let s = `<polyline points="60,170 60,40 470,40 470,60" fill="none" stroke="${cD}" stroke-width="2.5"/><polyline points="60,236 60,380 470,380 470,262" fill="none" stroke="${cD}" stroke-width="2.5"/>
+    <line x1="200" y1="40" x2="200" y2="80" stroke="${cD}" stroke-width="2.5"/><line x1="200" y1="150" x2="200" y2="250" stroke="${cD}" stroke-width="2.5"/><line x1="200" y1="320" x2="200" y2="380" stroke="${cD}" stroke-width="2.5"/>
+    <line x1="200" y1="200" x2="270" y2="200" stroke="${cB}" stroke-width="2.5"/><line x1="330" y1="200" x2="430" y2="200" stroke="${cB}" stroke-width="2.5"/>
+    <line x1="470" y1="120" x2="470" y2="140" stroke="${cC}" stroke-width="2.5"/><line x1="470" y1="172" x2="470" y2="185" stroke="${cC}" stroke-width="2.5"/>`;
+  if (!QUIET) { s += `<polyline class="flux" points="60,170 60,40 200,40 200,80" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13"/>`;
+    if (onC) s += `<polyline class="flux" points="470,40 470,60" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13"/><polyline class="flux" points="470,262 470,380 60,380 60,236" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13"/>`; }
+  // pila
+  s += `<line x1="36" y1="170" x2="84" y2="170" stroke="#000" stroke-width="2.5"/><line x1="48" y1="184" x2="72" y2="184" stroke="#000" stroke-width="6"/><line x1="60" y1="184" x2="60" y2="236" stroke="${cD}" stroke-width="2.5"/>
+    <text x="80" y="166" font-size="16" font-weight="700">+</text><text x="80" y="206" font-size="14" font-weight="700">9 V</text>`;
+  // divisor
+  const top = S.a === 'ldr' ? 'fix' : 'ntc', bot = S.a === 'ldr' ? 'ldr' : 'fix';
+  s += resV(200, 80, 150, top, top === 'fix' ? 'R fixa' : 'NTC', ohm(c.Rt), true) + resV(200, 250, 320, bot, bot === 'fix' ? 'R fixa' : 'LDR', ohm(c.Rb_), true);
+  s += `<circle cx="200" cy="200" r="4.5" fill="#000"/><text x="208" y="226" font-size="12" font-weight="700" fill="#1155cc">V = ${f(c.Vth, 2)} V</text>`;
+  if (S.a === 'ldr') { const b = S.llum / 100; s += `<g transform="translate(110 360)"><circle r="${8 + 6 * b}" fill="#ffd400" opacity="${(0.25 + 0.75 * b).toFixed(2)}" stroke="#7f6000"/></g><text x="130" y="364" font-size="12" font-weight="700">${S.llum} %</text>`; }
+  else { const h = 8 + S.temp * 0.7; s += `<rect x="105" y="40" width="10" height="70" rx="5" fill="#fff" stroke="#000" stroke-width="1.5" transform="translate(0 30)"/><rect x="108" y="${(105 - h + 30).toFixed(0)}" width="4" height="${h.toFixed(0)}" fill="#cc0000"/><circle cx="110" cy="138" r="8" fill="#cc0000" stroke="#000" stroke-width="1.5"/><text x="124" y="142" font-size="12" font-weight="700">${S.temp} °C</text>`; }
+  // resistència de base
+  s += `<rect x="270" y="187" width="60" height="26" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="300" y="180" text-anchor="middle" font-size="12" font-weight="700">R<tspan font-size="9" dy="3">B</tspan><tspan dy="-3"> 10 kΩ</tspan></text>`;
+  // transistor NPN
+  s += `<circle cx="458" cy="223" r="34" fill="#fff" stroke="#000" stroke-width="2"/><line x1="430" y1="200" x2="440" y2="200" stroke="${cB}" stroke-width="2.5"/><line x1="440" y1="200" x2="440" y2="246" stroke="#000" stroke-width="4"/>
+    <line x1="440" y1="214" x2="470" y2="192" stroke="${cC}" stroke-width="2.5"/><line x1="470" y1="192" x2="470" y2="185" stroke="${cC}" stroke-width="2.5"/>
+    <line x1="440" y1="232" x2="470" y2="254" stroke="${cC}" stroke-width="2.5"/><line x1="470" y1="254" x2="470" y2="262" stroke="${cC}" stroke-width="2.5"/><path d="M458 252 L470 254 L464 243" fill="none" stroke="#000" stroke-width="2.5"/>
+    <text x="424" y="194" font-size="12" font-weight="700">B</text><text x="478" y="190" font-size="12" font-weight="700">C</text><text x="478" y="262" font-size="12" font-weight="700">E</text>`;
+  // RC i LED
+  s += `<rect x="457" y="60" width="26" height="60" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="492" y="88" font-size="12" font-weight="700">R<tspan font-size="9" dy="3">C</tspan></text><text x="492" y="104" font-size="12">330 Ω</text>
+    <path d="M455 140 H485 L470 168 Z" fill="${onC ? `rgba(255,190,0,${(0.3 + 0.7 * br).toFixed(2)})` : '#fff'}" stroke="#000" stroke-width="2.5"/><line x1="455" y1="172" x2="485" y2="172" stroke="#000" stroke-width="3"/>`;
+  if (onC) s += `<circle cx="470" cy="155" r="${(16 + 30 * br).toFixed(0)}" fill="#ffbe00" opacity="${(0.15 + 0.4 * br).toFixed(2)}"/>`;
+  // fletxes de corrent
+  if (onB) s += fletxa(340, 214, 405, 214, '#1155cc', 1.5 + 2 * Math.min(1, c.IB / 3e-4)) + `<text x="372" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#1155cc">I<tspan font-size="9" dy="3">B</tspan><tspan dy="-3"> = ${f(c.IB * 1e6, 0)} µA</tspan></text>`;
+  if (onC) s += fletxa(512, 120, 512, 180, '#cc0000', 1.5 + 4 * br) + `<text x="520" y="150" font-size="12" font-weight="700" fill="#cc0000">I<tspan font-size="9" dy="3">C</tspan><tspan dy="-3"> = ${f(c.IC * 1000, 1)} mA</tspan></text>`;
+  // interruptor equivalent
+  const ox = 670, op = c.est === 'tall';
+  s += `<rect x="${ox - 50}" y="140" width="140" height="190" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${ox + 20}" y="160" text-anchor="middle" font-size="12" font-weight="700">Interruptor C–E</text>
+    <line x1="${ox + 20}" y1="175" x2="${ox + 20}" y2="215" stroke="#000" stroke-width="2"/><line x1="${ox + 20}" y1="265" x2="${ox + 20}" y2="300" stroke="#000" stroke-width="2"/>
+    <circle cx="${ox + 20}" cy="215" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="${ox + 20}" cy="265" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+    <line x1="${ox + 20}" y1="265" x2="${op ? ox + 45 : c.est === 'sat' ? ox + 20 : ox + 30}" y2="${op ? 222 : c.est === 'sat' ? 215 : 220}" stroke="${op ? '#000' : '#cc0000'}" stroke-width="3" stroke-linecap="round"/>
+    <text x="${ox - 30}" y="200" font-size="12" font-weight="700">C</text><text x="${ox - 30}" y="290" font-size="12" font-weight="700">E</text>
+    <text x="${ox + 20}" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="${op ? '#000' : '#cc0000'}">${op ? 'obert' : c.est === 'sat' ? 'tancat' : 'mig obert'}</text>`;
+  svg.innerHTML = s;
+}
+function panell() {
+  const c = calc(), b = $('badge');
+  const M = { tall: ['Tall', 'b-neu'], actiu: ['Zona activa', 'b-neu'], sat: ['Saturació', 'b-ok'] }[c.est]; b.textContent = M[0]; b.className = 'badge ' + M[1];
+  const ap = S.a === 'ldr' ? (S.llum > 50 ? 'Hi ha prou llum' : 'Hi ha poca llum') : (S.temp > 40 ? 'Fa calor' : 'La temperatura és normal');
+  $('expl').innerHTML = `${ap}: la base és a <b>${f(c.Vth, 2)} V</b>. ` + { tall: `No arriba als 0,7 V, no passa corrent per la base i el transistor és en <b>tall</b>: el LED està apagat.`,
+    actiu: `Passa un corrent petit per la base i el transistor l'amplifica: I<sub>C</sub> = β · I<sub>B</sub>. El LED fa poca llum.`,
+    sat: `El corrent de base és prou gran i el transistor és en <b>saturació</b>: fa d'interruptor tancat i el LED brilla del tot.` }[c.est];
+  $('form').innerHTML = `I<sub>C</sub> = β · I<sub>B</sub> = 100 · ${f(c.IB * 1e6, 1)} µA = ${f(BETA * c.IB * 1000, 2)} mA` + (c.est === 'sat' ? `<br>però el col·lector només en deixa passar <b>${f(c.ICsat * 1000, 1)} mA</b> (saturació)` : '');
+  $('dades').innerHTML = `<tr><th>${S.a === 'ldr' ? 'LDR' : 'NTC'}</th><td>${ohm(c.Rs)}</td></tr><tr><th>Tensió del divisor</th><td>${f(c.Vth, 2)} V</td></tr>
+    <tr><th>Corrent de base I<sub>B</sub></th><td>${f(c.IB * 1e6, 1)} µA</td></tr><tr><th>Corrent de col·lector I<sub>C</sub></th><td>${f(c.IC * 1000, 2)} mA</td></tr><tr><th>Guany β</th><td>100</td></tr>`;
+}
+function tot() {
+  $('app').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.a === S.a)));
+  $('g-llum').hidden = S.a !== 'ldr'; $('g-temp').hidden = S.a !== 'ntc';
+  $('llum').value = S.llum; $('llumv').textContent = S.llum + ' %'; $('temp').value = S.temp; $('tempv').textContent = S.temp + ' °C'; $('rf').value = S.rf; $('rfv').textContent = ohm(RFS()[S.rf]);
+  panell(); pinta();
+}
+$('app').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.a = b.dataset.a; tot(); } });
+['llum', 'temp', 'rf'].forEach(k => $(k).addEventListener('input', () => { S[k] = +$(k).value; tot(); }));
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const [a, v, rf] = p.dataset.p.split(','); S.a = a; if (a === 'ldr') S.llum = +v; else S.temp = +v; S.rf = +rf; tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot();
+
+}
+</script>
+</body>
+</html>

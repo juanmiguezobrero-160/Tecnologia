@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratori de circuits sèrie, paral·lel i mixt (S3)</title>
+<meta name="claude:search" content="Simulador de circuits elèctrics amb bombetes en sèrie, en paral·lel i mixt: resistència equivalent, llei d'Ohm, tensions, intensitats i potència de cada bombeta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/420}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.navega{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:center}
+.dades th{background:var(--orange-100);color:var(--orange-800)}
+.dades td{font-weight:700}
+.dades td.k{text-align:left;font-weight:400}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#0b5394}
+.esc svg .clic{cursor:pointer}
+.bomb{display:grid;grid-template-columns:auto auto auto;gap:6px 8px;align-items:center}
+.bomb select{min-height:42px;border:2px solid #000;font:700 15px var(--font-sans);padding:0 6px;background:#fff}
+.bomb .boto[aria-pressed=true]{background:var(--orange-100)}
+.calc input{width:96px;min-height:42px;border:2px solid #000;font:700 16px var(--font-sans);padding:0 8px}
+.nota.ok{color:var(--green-ink);font-weight:700}.nota.mal{color:var(--red-ink);font-weight:700}
+.dades td{white-space:nowrap}.dades td.k{white-space:normal}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Laboratori de circuits sèrie, paral·lel i mixt</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria com connectes les bombetes: en <b>sèrie</b>, en <b>paral·lel</b> o <b>mixt</b>. Cada bombeta es comporta com una resistència.</li>
+    <li>Canvia la <b>pila</b> i la resistència de cada bombeta. Com més <b>potència</b> rep una bombeta, més brilla.</li>
+    <li>Clica una bombeta a l'esquema per <b>treure-la</b> del portalàmpades, o clica l'interruptor per obrir el circuit. Mira quines s'apaguen.</li>
+    <li>Marca <b>Amaga els resultats</b> per calcular tu la resistència equivalent i la intensitat abans de mirar-les.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Laboratori de circuits">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 420" role="img" aria-label="Esquema del circuit"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <div id="taula"></div>
+      <label class="check"><input type="checkbox" id="amaga"> Amaga els resultats</label>
+      <div class="calc" id="calc" hidden><p class="s2-sub">Comprova el teu càlcul</p>
+        <div class="navega"><input type="text" inputmode="decimal" id="cReq" placeholder="Req en Ω" aria-label="Resistència equivalent en ohms"><input type="text" inputmode="decimal" id="cI" placeholder="I en A" aria-label="Intensitat total en ampers"><button type="button" class="boto" id="comp">Comprova</button></div>
+        <p class="nota" id="compMsg">Escriu la resistència equivalent i la intensitat total.</p></div>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Connexió</p><div class="seg" id="tipus" role="group" aria-label="Connexió">
+        <button type="button" data-t="s">Sèrie</button><button type="button" data-t="p">Paral·lel</button><button type="button" data-t="m">Mixt</button></div></div>
+      <div id="g-n"><p class="s2-sub">Bombetes</p><div class="seg" id="nb" role="group" aria-label="Nombre de bombetes">
+        <button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div></div>
+      <div><p class="s2-sub">Pila</p><div class="seg" id="pila" role="group" aria-label="Tensió de la pila">
+        <button type="button" data-v="4.5">4,5 V</button><button type="button" data-v="9">9 V</button><button type="button" data-v="12">12 V</button></div></div>
+      <div><p class="s2-sub">Resistència de cada bombeta</p><div class="bomb" id="bomb"></div></div>
+      <div><p class="s2-sub">Interruptor</p><button type="button" class="boto" id="sw"></button></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>Tres bombetes de <b>30 Ω en sèrie</b> amb una pila de 9 V. Calcula la resistència equivalent, la intensitat i la tensió de cada bombeta.</p><p class="resp" hidden>R<sub>eq</sub> = 30 + 30 + 30 = <b>90 Ω</b>. I = 9 / 90 = <b>0,1 A</b>, la mateixa per a totes. Cada bombeta: V = 0,1 · 30 = <b>3 V</b> (3 + 3 + 3 = 9 V).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="s,3,9,30,30,30">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Les mateixes tres bombetes ara en <b>paral·lel</b>. Quina és la resistència equivalent? Brillen més o menys que en sèrie?</p><p class="resp" hidden>1/R<sub>eq</sub> = 1/30 + 1/30 + 1/30, R<sub>eq</sub> = <b>10 Ω</b>. I = 9 / 10 = <b>0,9 A</b>, 0,3 A per branca. Cada bombeta té <b>9 V</b>, i per això brillen molt més (2,7 W en lloc de 0,3 W).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="p,3,9,30,30,30">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Treu una bombeta del circuit en sèrie i després del circuit en paral·lel. Què passa amb les altres? Com estan connectats els endolls de casa?</p><p class="resp" hidden>En <b>sèrie</b> s'apaguen totes, perquè el circuit queda obert i no hi passa corrent. En <b>paral·lel</b> les altres segueixen enceses amb la mateixa llum. A casa tot es connecta <b>en paral·lel</b>, així cada aparell rep 230 V i funciona tot sol.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="s,3,9,30,30,30">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Circuit <b>mixt</b>: B1 = 10 Ω en sèrie amb B2 = 20 Ω i B3 = 20 Ω en paral·lel, pila de 9 V. Calcula R<sub>eq</sub>, I i la tensió de B1.</p><p class="resp" hidden>Primer el paral·lel: 20 · 20 / (20 + 20) = 10 Ω. R<sub>eq</sub> = 10 + 10 = <b>20 Ω</b>. I = 9 / 20 = <b>0,45 A</b>. V<sub>1</sub> = 0,45 · 10 = <b>4,5 V</b>; el paral·lel té els altres 4,5 V i per cada branca passen 0,225 A.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="m,3,9,10,20,20">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Bombetes de <b>10, 20 i 60 Ω en sèrie</b> a 9 V. Quina brilla més? I si les connectes en paral·lel?</p><p class="resp" hidden>En sèrie la intensitat és la mateixa (0,1 A) i P = I² · R: brilla més la de <b>60 Ω</b> (0,6 W). En paral·lel la tensió és la mateixa (9 V) i P = V² / R: brilla més la de <b>10 Ω</b> (8,1 W).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="s,3,9,10,20,60">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Sèrie</p><p>Un sol camí: la <b>intensitat és la mateixa</b> a totes les bombetes i la tensió de la pila es reparteix. R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>.</p></div>
+    <div><p class="s2-sub">Paral·lel</p><p>Diversos camins: totes les bombetes tenen <b>la mateixa tensió</b> i la intensitat es reparteix. 1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>. R<sub>eq</sub> és més petita que la més petita.</p></div>
+    <div><p class="s2-sub">Mixt</p><p>Resol primer el tros en <b>paral·lel</b>, després suma-hi la resistència en sèrie. Amb la intensitat total calcula la tensió de cada part.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg');
+const f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const RV = [10, 20, 30, 47, 60, 100];
+const S = { t: 's', n: 3, V: 9, R: [30, 30, 30], fora: [false, false, false], sw: true, amaga: false };
+const nB = () => S.t === 'm' ? 3 : S.n;
+function calcula() {
+  const n = nB(), R = S.R.slice(0, n), on = S.fora.slice(0, n).map(x => !x);
+  const r = { Req: Infinity, I: 0, V: [0, 0, 0], Ib: [0, 0, 0] };
+  if (S.t === 's') { r.Req = R.reduce((a, b) => a + b, 0); if (S.sw && on.every(x => x)) { r.I = S.V / r.Req; R.forEach((x, i) => { r.Ib[i] = r.I; r.V[i] = r.I * x; }); } else if (S.sw) { const k = on.indexOf(false); r.V[k] = S.V; } }
+  else if (S.t === 'p') { const g = R.reduce((a, x, i) => a + (on[i] ? 1 / x : 0), 0); r.Req = g ? 1 / g : Infinity; if (S.sw) R.forEach((x, i) => { r.V[i] = S.V; if (on[i]) r.Ib[i] = S.V / x; }); r.I = r.Ib.reduce((a, b) => a + b, 0); }
+  else { const g = (on[1] ? 1 / R[1] : 0) + (on[2] ? 1 / R[2] : 0), Rp = g ? 1 / g : Infinity; r.Req = R[0] + Rp;
+    if (S.sw && on[0] && g) { r.I = S.V / r.Req; r.V[0] = r.I * R[0]; const vp = r.I * Rp; [1, 2].forEach(i => { r.V[i] = vp; if (on[i]) r.Ib[i] = vp / R[i]; }); r.Ib[0] = r.I; }
+    else if (S.sw && !on[0]) r.V[0] = S.V; else if (S.sw) { r.V[1] = r.V[2] = S.V; } }
+  if (S.t === 'p') r.Ib.forEach((x, i) => { if (!on[i]) r.V[i] = S.V; });
+  r.P = r.V.map((v, i) => v * r.Ib[i]); r.on = on; return r;
+}
+const nombre = (v, u, d) => S.amaga ? '? ' + u : f(v, d) + ' ' + u;
+function fil(pts, I) {
+  let s = `<polyline points="${pts}" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (I > 1e-6 && !QUIET) s += `<polyline class="flux" points="${pts}" fill="none" stroke="#3c78d8" stroke-width="2.5" stroke-dasharray="5 13" style="animation-duration:${Math.max(0.12, Math.min(3, 0.12 / I)).toFixed(2)}s"/>`;
+  return s;
+}
+function bombeta(i, x, y, r, horitz) {
+  const P = r.P[i], g = P > 0.02 ? Math.min(1, Math.sqrt(P / 3)) : 0, fora = S.fora[i];
+  let s = `<g class="clic" data-b="${i}" role="button" aria-label="Bombeta ${i + 1}">`;
+  if (g) s += `<circle cx="${x}" cy="${y}" r="${24 + 26 * g}" fill="url(#llum)" opacity="${(0.35 + 0.65 * g).toFixed(2)}"/>`;
+  if (fora) s += `<circle cx="${x}" cy="${y}" r="22" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle">treta</text>`;
+  else s += `<circle cx="${x}" cy="${y}" r="22" fill="${g ? `rgba(255,214,0,${(0.25 + 0.75 * g).toFixed(2)})` : '#fff'}" stroke="#000" stroke-width="2.5"/><path d="M${x - 15.5},${y - 15.5} L${x + 15.5},${y + 15.5} M${x + 15.5},${y - 15.5} L${x - 15.5},${y + 15.5}" stroke="#000" stroke-width="2"/>`;
+  s += `<rect x="${x - 30}" y="${y - 30}" width="60" height="60" fill="transparent"/></g>`;
+  const nom = `B${i + 1} - ${S.R[i]} Ω`, l2 = nombre(r.V[i], 'V', 2), l3 = nombre(r.Ib[i], 'A', 3);
+  if (horitz) s += `<text x="${x}" y="${y - 34}" font-size="13" font-weight="700" text-anchor="middle">${nom}</text><text x="${x}" y="${y + 44}" font-size="13" text-anchor="middle">${l2}</text><text x="${x}" y="${y + 60}" font-size="13" text-anchor="middle">${l3}</text>`;
+  else s += `<text x="${x + 32}" y="${y - 10}" font-size="13" font-weight="700">${nom}</text><text x="${x + 32}" y="${y + 8}" font-size="13">${l2}</text><text x="${x + 32}" y="${y + 24}" font-size="13">${l3}</text>`;
+  return s;
+}
+function pinta() {
+  const r = calcula(), n = nB(), T = 80, B = 340, I = r.I;
+  let s = `<defs><radialGradient id="llum"><stop offset="0" stop-color="#ffd600" stop-opacity=".9"/><stop offset="1" stop-color="#ffd600" stop-opacity="0"/></radialGradient></defs>`;
+  let xs, xr;
+  if (S.t === 's') {
+    xs = n === 3 ? [280, 440, 600] : [320, 540]; xr = 700;
+    s += fil(`80,200 80,${T} ${xr},${T} ${xr},${B} 210,${B}`, I) + fil(`170,${B} 80,${B} 80,214`, I);
+    xs.forEach((x, i) => s += bombeta(i, x, T, r, true));
+  } else if (S.t === 'p') {
+    xs = n === 3 ? [330, 490, 650] : [380, 600]; xr = xs[n - 1];
+    let resta = I; const segT = [], segB = [];
+    s += fil(`80,200 80,${T} ${xs[0]},${T}`, I);
+    for (let k = 0; k < n; k++) { if (k > 0) s += fil(`${xs[k - 1]},${T} ${xs[k]},${T}`, resta); s += fil(`${xs[k]},${T} ${xs[k]},${B}`, r.Ib[k]); if (k > 0) segB.push([k, resta]); resta -= r.Ib[k]; }
+    resta = 0; for (let k = n - 1; k > 0; k--) { resta += r.Ib[k]; s += fil(`${xs[k]},${B} ${xs[k - 1]},${B}`, resta); }
+    s += fil(`${xs[0]},${B} 210,${B}`, I) + fil(`170,${B} 80,${B} 80,214`, I);
+    xs.forEach((x, i) => { s += `<circle cx="${x}" cy="${T}" r="4"/><circle cx="${x}" cy="${B}" r="4"/>`; s += bombeta(i, x, 210, r, false); });
+    if (n === 3) { s += `<circle cx="${xs[0]}" cy="${T}" r="0"/>`; }
+  } else {
+    xs = [230, 460, 640];
+    s += fil(`80,200 80,${T} 460,${T}`, I) + fil(`460,${T} 640,${T}`, r.Ib[2]) + fil(`460,${T} 460,${B}`, r.Ib[1]) + fil(`640,${T} 640,${B}`, r.Ib[2]) + fil(`640,${B} 460,${B}`, r.Ib[2]) + fil(`460,${B} 210,${B}`, I) + fil(`170,${B} 80,${B} 80,214`, I);
+    s += `<circle cx="460" cy="${T}" r="4"/><circle cx="460" cy="${B}" r="4"/>`;
+    s += bombeta(0, 230, T, r, true) + bombeta(1, 460, 210, r, false) + bombeta(2, 640, 210, r, false);
+  }
+  // pila
+  s += `<line x1="56" y1="200" x2="104" y2="200" stroke="#000" stroke-width="2.5"/><line x1="68" y1="214" x2="92" y2="214" stroke="#000" stroke-width="7"/>
+    <text x="50" y="196" font-size="16" font-weight="700" text-anchor="end">+</text><text x="50" y="222" font-size="15" font-weight="700" text-anchor="end">${f(S.V, 1)} V</text>`;
+  // amperímetre
+  s += `<circle cx="80" cy="140" r="15" fill="#fff" stroke="#000" stroke-width="2"/><text x="80" y="145" font-size="15" font-weight="700" text-anchor="middle">A</text><text x="102" y="136" font-size="13" font-weight="700">${nombre(I, 'A', 3)}</text>`;
+  // interruptor
+  s += `<g class="clic" data-sw="1" role="button" aria-label="Interruptor"><circle cx="170" cy="${B}" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="210" cy="${B}" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+    <line x1="173" y1="${B - 2}" x2="${S.sw ? 207 : 202}" y2="${S.sw ? B - 3 : B - 24}" stroke="#000" stroke-width="2.5"/><rect x="155" y="${B - 34}" width="70" height="48" fill="transparent"/></g>
+    <text x="190" y="${B + 30}" font-size="13" text-anchor="middle">${S.sw ? 'tancat' : 'obert'}</text>`;
+  svg.innerHTML = s;
+  panell(r);
+}
+function panell(r) {
+  const n = nB(), b = $('badge'), passa = r.I > 1e-6;
+  b.className = 'badge ' + (passa ? 'b-ok' : 'b-mal');
+  b.textContent = (S.t === 's' ? 'Sèrie' : S.t === 'p' ? 'Paral·lel' : 'Mixt') + (passa ? ' - passa corrent' : ' - circuit obert');
+  const Rq = isFinite(r.Req) ? nombre(r.Req, 'Ω', 2) : '∞';
+  let h = `<table class="dades"><tr><td class="k">Resistència equivalent</td><td colspan="3">${Rq}</td></tr><tr><td class="k">Intensitat total</td><td colspan="3">${nombre(r.I, 'A', 3)}</td></tr>
+    <tr><th>Bombeta</th><th>V</th><th>I</th><th>P</th></tr>`;
+  for (let i = 0; i < n; i++) h += `<tr><td class="k">B${i + 1} (${S.R[i]} Ω)${S.fora[i] ? ' - treta' : ''}</td><td>${nombre(r.V[i], 'V', 2)}</td><td>${nombre(r.Ib[i], 'A', 3)}</td><td>${nombre(r.P[i], 'W', 2)}</td></tr>`;
+  $('taula').innerHTML = h + '</table>';
+}
+function controls() {
+  document.querySelectorAll('#tipus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === S.t)));
+  document.querySelectorAll('#nb button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === S.n)));
+  document.querySelectorAll('#pila button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.V)));
+  $('g-n').hidden = S.t === 'm';
+  let h = '';
+  for (let i = 0; i < nB(); i++) h += `<span style="font-weight:700">B${i + 1}</span><select data-i="${i}" aria-label="Resistència de B${i + 1}">${RV.map(v => `<option value="${v}"${v === S.R[i] ? ' selected' : ''}>${v} Ω</option>`).join('')}</select><button type="button" class="boto" data-i="${i}" aria-pressed="${S.fora[i]}">${S.fora[i] ? 'Posa-la' : 'Treu-la'}</button>`;
+  $('bomb').innerHTML = h;
+  $('sw').textContent = S.sw ? 'Obre el circuit' : 'Tanca el circuit';
+  $('calc').hidden = !S.amaga; $('amaga').checked = S.amaga;
+}
+function tot() { controls(); pinta(); }
+function nou() { $('compMsg').textContent = 'Escriu la resistència equivalent i la intensitat total.'; $('compMsg').className = 'nota'; }
+$('tipus').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.t = b.dataset.t; nou(); tot(); } });
+$('nb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.n = +b.dataset.n; nou(); tot(); } });
+$('pila').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.V = +b.dataset.v; nou(); tot(); } });
+$('bomb').addEventListener('change', e => { const s = e.target.closest('select'); if (s) { S.R[+s.dataset.i] = +s.value; nou(); tot(); } });
+$('bomb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; S.fora[i] = !S.fora[i]; tot(); } });
+$('sw').addEventListener('click', () => { S.sw = !S.sw; tot(); });
+svg.addEventListener('click', e => { const g = e.target.closest('.clic'); if (!g) return; if (g.dataset.sw) S.sw = !S.sw; else { const i = +g.dataset.b; S.fora[i] = !S.fora[i]; } tot(); });
+$('amaga').addEventListener('change', e => { S.amaga = e.target.checked; tot(); });
+const llegeix = v => parseFloat(v.replace(',', '.').replace(/[^0-9.]/g, ''));
+$('comp').addEventListener('click', () => {
+  const r = calcula(), q = llegeix($('cReq').value), i = llegeix($('cI').value), m = $('compMsg');
+  const okR = isFinite(r.Req) && Math.abs(q - r.Req) <= r.Req * 0.02 + 0.05, okI = Math.abs(i - r.I) <= r.I * 0.02 + 0.002;
+  if (isNaN(q) || isNaN(i)) { m.textContent = 'Escriu els dos valors (pots usar coma decimal).'; m.className = 'nota'; return; }
+  m.className = 'nota ' + (okR && okI ? 'ok' : 'mal');
+  m.textContent = okR && okI ? 'Correcte! Desmarca «Amaga els resultats» per veure tots els valors.' : (okR ? 'Req és correcta, però revisa la intensitat: I = V / Req.' : okI ? 'La intensitat és correcta, però revisa Req.' : (S.t === 'p' ? 'Revisa Req: en paral·lel 1/Req = 1/R1 + 1/R2 + …' : S.t === 'm' ? 'Revisa Req: resol primer el paral·lel i suma-hi B1.' : 'Revisa Req: en sèrie se sumen les resistències.'));
+});
+document.querySelectorAll('.repte').forEach(rp => {
+  const q = rp.querySelector('.sol'), res = rp.querySelector('.resp'), p = rp.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const a = p.dataset.p.split(','); S.t = a[0]; S.n = +a[1]; S.V = +a[2]; S.R = a.slice(3).map(Number); S.fora = [false, false, false]; S.sw = true; nou(); tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot();
+
+}
+</script>
+</body>
+</html>

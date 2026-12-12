@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resolutor de circuits mixtos pas a pas (S3)</title>
+<meta name="claude:search" content="Exercici autocorregible de circuits mixtos: calcula pas a pas la resistència equivalent, la intensitat total i la tensió i la intensitat de cada resistència, amb circuits aleatoris de tres nivells.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/400}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.navega{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ol.passos{margin:0;padding-left:26px;display:grid;gap:6px;font-size:15px}
+ol.passos li{padding:4px 6px;border:1.5px solid transparent}
+ol.passos li.fut{color:#999}
+ol.passos li.ara{border-color:#000;background:var(--orange-100)}
+ol.passos li.fet b.res{color:var(--green-ink)}
+ol.passos li.vist b.res{color:var(--yellow-ink)}
+.entrada{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.entrada input{width:96px;min-height:42px;border:2px solid #000;font:700 16px var(--font-sans);padding:0 8px}
+.pista{margin:6px 0 0;font-size:14px}
+.nota.ok{color:var(--green-ink);font-weight:700}.nota.mal{color:var(--red-ink);font-weight:700}
+.marcador{font-weight:700;font-size:15px}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Resolutor de circuits mixtos pas a pas</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria el <b>nivell</b> i prem <b>Circuit nou</b>. Cada vegada surt un circuit diferent, amb la pila i les resistències donades.</li>
+    <li>Resol-lo <b>pas a pas</b>: escriu el resultat de cada pas i prem <b>Comprova</b>. No pots passar al següent fins que l'encertes.</li>
+    <li>Si et bloqueges, demana una <b>pista</b> amb la fórmula, o mira la solució del pas (no compta com a encert).</li>
+    <li>Els valors que vas trobant apareixen a l'esquema, al costat de cada resistència.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Exercici</b></h2>
+  <section class="maq" aria-label="Resolutor de circuits">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 760 400" role="img" aria-label="Esquema del circuit"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-comp" id="badge"></span><span class="marcador" id="marc"></span></div>
+      <ol class="passos" id="passos"></ol>
+      <p class="nota" id="msg" aria-live="polite"></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Nivell</p><div class="seg" id="niv" role="group" aria-label="Nivell">
+        <button type="button" data-n="1">1: R1 + (R2 ∥ R3)</button><button type="button" data-n="2">2: (R1 + R2) ∥ R3</button><button type="button" data-n="3">3: (R1 ∥ R2) + (R3 ∥ R4)</button></div></div>
+      <div><p class="s2-sub">Exercici</p><div class="navega"><button type="button" class="boto" id="nou">Circuit nou</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Recorda</b> les fórmules</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Sèrie</p><p>R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub>. La <b>intensitat</b> és la mateixa per totes dues; la tensió es reparteix.</p></div>
+    <div><p class="s2-sub">Paral·lel de dues</p><p>R<sub>eq</sub> = R<sub>1</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>). La <b>tensió</b> és la mateixa per totes dues; la intensitat es reparteix.</p></div>
+    <div><p class="s2-sub">Llei d'Ohm</p><p>V = I · R, I = V / R, R = V / I. Aplica-la a tot el circuit (V, I<sub>T</sub>, R<sub>eq</sub>) o a una sola resistència.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const svg = $('svg'), f = (n, d = 3) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const PAR = [[3, 6], [6, 12], [10, 15], [20, 30], [10, 40], [30, 60], [4, 12], [12, 24], [6, 6], [10, 10], [20, 20], [8, 8], [15, 30], [12, 12], [5, 20]];
+const SER = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20];
+const tria = a => a[Math.floor(Math.random() * a.length)];
+const par = (a, b) => a * b / (a + b);
+const sub = t => t.replace(/R(\d+|eq|T)/g, 'R<sub>$1</sub>').replace(/([VI])(\d+|T)/g, '$1<sub>$2</sub>');
+const S = { niv: 1, R: [], V: 0, passos: [], ara: 0, vist: new Set(), pista: false, encerts: 0, fets: 0 };
+function parell() { const p = tria(PAR).slice(); return Math.random() < 0.5 ? p : p.reverse(); }
+function tensio(Req) { const ok = [0.25, 0.5, 1, 1.5, 2, 3].map(i => i * Req).filter(v => v >= 3 && v <= 24 && Math.abs(v * 2 - Math.round(v * 2)) < 1e-9); return ok.length ? tria(ok) : 12; }
+function genera() {
+  const n = S.niv; let R, st;
+  if (n === 1) {
+    const [a, b] = parell(); R = [tria(SER), a, b]; const R23 = par(a, b), Req = R[0] + R23; S.V = tensio(Req); const IT = S.V / Req, V23 = IT * R23;
+    st = [['R23', 'R23 = R2 ∥ R3', 'Ω', R23, 'R23 = R2 · R3 / (R2 + R3)', []], ['Req', 'Req del circuit', 'Ω', Req, 'Req = R1 + R23', []], ['IT', 'Intensitat total IT', 'A', IT, 'IT = V / Req', [[0, 'I']]],
+      ['V1', 'Tensió de R1 (V1)', 'V', IT * R[0], 'V1 = IT · R1', [[0, 'V']]], ['V23', 'Tensió del paral·lel (V2 = V3)', 'V', V23, 'V23 = IT · R23, o bé V − V1', [[1, 'V'], [2, 'V']]],
+      ['I2', 'Intensitat per R2 (I2)', 'A', V23 / b, 'I2 = V23 / R2', [[1, 'I']]], ['I3', 'Intensitat per R3 (I3)', 'A', V23 / R[2], 'I3 = V23 / R3', [[2, 'I']]]];
+  } else if (n === 2) {
+    const [a, b] = parell(); let r1 = Math.max(1, Math.round(a * (0.3 + Math.random() * 0.4))); if (r1 >= a) r1 = a - 1; if (a < 2) r1 = 1;
+    R = [r1, a - r1, b]; if (R[1] <= 0) { R = [1, 2, 6]; }
+    const R12 = R[0] + R[1], Req = par(R12, R[2]); S.V = tensio(Req); const IT = S.V / Req, I12 = S.V / R12;
+    st = [['R12', 'R12 = R1 + R2 (branca en sèrie)', 'Ω', R12, 'R12 = R1 + R2', []], ['Req', 'Req del circuit', 'Ω', Req, 'Req = R12 · R3 / (R12 + R3)', []], ['IT', 'Intensitat total IT', 'A', IT, 'IT = V / Req', []],
+      ['I12', 'Intensitat per la branca R1 + R2 (I1 = I2)', 'A', I12, 'Cada branca té la tensió de la pila: I12 = V / R12', [[0, 'I'], [1, 'I']]], ['I3', 'Intensitat per R3 (I3)', 'A', S.V / R[2], 'I3 = V / R3 (comprova: I12 + I3 = IT)', [[2, 'I'], [2, 'V']]],
+      ['V1', 'Tensió de R1 (V1)', 'V', I12 * R[0], 'V1 = I12 · R1', [[0, 'V']]], ['V2', 'Tensió de R2 (V2)', 'V', I12 * R[1], 'V2 = I12 · R2, o bé V − V1', [[1, 'V']]]];
+  } else {
+    const [a, b] = parell(), [c, d] = parell(); R = [a, b, c, d]; const R12 = par(a, b), R34 = par(c, d), Req = R12 + R34; S.V = tensio(Req); const IT = S.V / Req, V12 = IT * R12, V34 = IT * R34;
+    st = [['R12', 'R12 = R1 ∥ R2', 'Ω', R12, 'R12 = R1 · R2 / (R1 + R2)', []], ['R34', 'R34 = R3 ∥ R4', 'Ω', R34, 'R34 = R3 · R4 / (R3 + R4)', []], ['Req', 'Req del circuit', 'Ω', Req, 'Req = R12 + R34', []],
+      ['IT', 'Intensitat total IT', 'A', IT, 'IT = V / Req', []], ['V12', 'Tensió del primer paral·lel (V1 = V2)', 'V', V12, 'V12 = IT · R12', [[0, 'V'], [1, 'V']]], ['V34', 'Tensió del segon paral·lel (V3 = V4)', 'V', V34, 'V34 = IT · R34, o bé V − V12', [[2, 'V'], [3, 'V']]],
+      ['I1', 'Intensitat per R1', 'A', V12 / a, 'I1 = V12 / R1', [[0, 'I']]], ['I2', 'Intensitat per R2', 'A', V12 / b, 'I2 = V12 / R2', [[1, 'I']]], ['I3', 'Intensitat per R3', 'A', V34 / c, 'I3 = V34 / R3', [[2, 'I']]], ['I4', 'Intensitat per R4', 'A', V34 / d, 'I4 = V34 / R4', [[3, 'I']]]];
+  }
+  S.R = R; S.passos = st.map(([k, t, u, v, h, m]) => ({ k, t, u, v, h, m })); S.ara = 0; S.vist = new Set(); S.pista = false; S.encerts = 0; S.fets = 0;
+  $('msg').textContent = ''; $('msg').className = 'nota'; tot();
+}
+function conegut() { const k = {}; S.passos.slice(0, S.ara).forEach(p => p.m.forEach(([i, c]) => k[i + c] = p.v)); return k; }
+function resis(i, x, y, vert, lx, ly, vx = lx, vy = ly + 17) {
+  const k = conegut(), w = vert ? 22 : 62, h = vert ? 62 : 22;
+  let s = `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+  s += `<text x="${lx}" y="${ly}" font-size="14" font-weight="700">R${i + 1} = ${S.R[i]} Ω</text>`;
+  if (k[i + 'V'] !== undefined) s += `<text x="${vx}" y="${vy}" font-size="13" fill="#0b5394">V${i + 1} = ${f(k[i + 'V'])} V</text>`;
+  if (k[i + 'I'] !== undefined) s += `<text x="${vx}" y="${vy + 16}" font-size="13" fill="#0b5394">I${i + 1} = ${f(k[i + 'I'])} A</text>`;
+  return s;
+}
+const fil = p => `<polyline points="${p}" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>`;
+const nus = (x, y) => `<circle cx="${x}" cy="${y}" r="4.5"/>`;
+function pinta() {
+  const T = 80, B = 340; let s = '';
+  if (S.niv === 1) {
+    s += fil(`80,200 80,${T} 600,${T} 600,${B} 80,${B} 80,214`) + fil(`420,${T} 420,${B}`) + nus(420, T) + nus(420, B);
+    s += resis(0, 240, T, false, 200, 58, 210, 112) + resis(1, 420, 210, true, 438, 196) + resis(2, 600, 210, true, 618, 196);
+  } else if (S.niv === 2) {
+    s += fil(`80,200 80,${T} 560,${T} 560,${B} 80,${B} 80,214`) + fil(`330,${T} 330,${B}`) + nus(330, T) + nus(330, B);
+    s += resis(0, 330, 150, true, 348, 136) + resis(1, 330, 270, true, 348, 256) + resis(2, 560, 210, true, 578, 196);
+  } else {
+    s += fil(`80,200 80,${T} 180,${T}`) + fil(`180,40 180,120`) + fil(`180,40 380,40 380,120 180,120`) + fil(`380,${T} 640,${T} 640,${B} 80,${B} 80,214`) + fil(`500,${T} 500,${B}`);
+    s += nus(180, T) + nus(380, T) + nus(500, T) + nus(500, B);
+    s += resis(0, 280, 40, false, 240, 22, 395, 30) + resis(1, 280, 120, false, 240, 150, 240, 167) + resis(2, 500, 210, true, 518, 196) + resis(3, 640, 210, true, 658, 196);
+  }
+  const k = S.passos.slice(0, S.ara).find(p => p.k === 'IT');
+  s += `<line x1="56" y1="200" x2="104" y2="200" stroke="#000" stroke-width="2.5"/><line x1="68" y1="214" x2="92" y2="214" stroke="#000" stroke-width="7"/>
+    <text x="50" y="196" font-size="16" font-weight="700" text-anchor="end">+</text><text x="50" y="222" font-size="15" font-weight="700" text-anchor="end">${f(S.V, 1)} V</text>`;
+  if (k) s += `<text x="90" y="${T - 10}" font-size="13" font-weight="700" fill="#0b5394">IT = ${f(k.v)} A</text>`;
+  const rq = S.passos.slice(0, S.ara).find(p => p.k === 'Req');
+  if (rq) s += `<text x="90" y="${B + 30}" font-size="13" font-weight="700" fill="#0b5394">Req = ${f(rq.v)} Ω</text>`;
+  svg.innerHTML = s.replace(/>(I|V)(\d|T) =/g, '>$1<tspan baseline-shift="sub" font-size="10">$2</tspan> =').replace(/>Req =/g, '>R<tspan baseline-shift="sub" font-size="10">eq</tspan> =');
+}
+function llista() {
+  const n = S.passos.length;
+  $('passos').innerHTML = S.passos.map((p, i) => {
+    if (i < S.ara) return `<li class="${S.vist.has(i) ? 'vist' : 'fet'}">${sub(p.t)}: <b class="res">${f(p.v)} ${p.u}</b> ${S.vist.has(i) ? '(vist)' : '✓'}</li>`;
+    if (i > S.ara) return `<li class="fut">${sub(p.t)}</li>`;
+    return `<li class="ara"><b>${sub(p.t)}</b><div class="entrada"><input type="text" inputmode="decimal" id="resp" aria-label="${p.t} en ${p.u}" placeholder="${p.u}"><button type="button" class="boto" id="comp">Comprova</button><button type="button" class="boto" id="pis">Pista</button><button type="button" class="boto" id="sol">Solució</button></div>${S.pista ? `<p class="pista">${sub(p.h)}</p>` : ''}</li>`;
+  }).join('');
+  const fi = S.ara >= n;
+  $('badge').className = 'badge ' + (fi ? 'b-ok' : 'b-comp');
+  $('badge').textContent = fi ? 'Circuit resolt' : `Pas ${S.ara + 1} de ${n}`;
+  $('marc').textContent = `Encerts a la primera: ${S.encerts} / ${S.fets}`;
+  if (!fi) {
+    const inp = $('resp'); inp.addEventListener('keydown', e => { if (e.key === 'Enter') comprova(); });
+    $('comp').addEventListener('click', comprova); $('pis').addEventListener('click', () => { S.pista = true; llista(); $('resp').focus(); });
+    $('sol').addEventListener('click', () => { const p = S.passos[S.ara]; S.vist.add(S.ara); S.fets++; seguent(`La solució era ${f(p.v)} ${p.u}. Fixa-t'hi: ${sub(p.h)}.`, 'nota'); });
+  }
+}
+let intents = 0;
+function seguent(txt, cls) { S.ara++; S.pista = false; intents = 0; $('msg').innerHTML = S.ara >= S.passos.length ? txt + ' Has resolt tot el circuit! Prem «Circuit nou» per fer-ne un altre.' : txt; $('msg').className = cls; tot(); const r = $('resp'); if (r) r.focus({ preventScroll: true }); }
+function comprova() {
+  const p = S.passos[S.ara], x = parseFloat($('resp').value.replace(',', '.').replace(/[^0-9.\-]/g, ''));
+  if (isNaN(x)) { $('msg').textContent = 'Escriu un nombre (pots usar coma decimal).'; $('msg').className = 'nota'; return; }
+  if (Math.abs(x - p.v) <= Math.max(Math.abs(p.v) * 0.01, 0.005)) { if (!intents) S.encerts++; S.fets++; seguent(`Correcte: ${f(p.v)} ${p.u}.`, 'nota ok'); }
+  else { intents++; $('msg').innerHTML = `No és correcte. ${intents === 1 ? 'Revisa el càlcul o demana una pista.' : 'Fórmula: ' + sub(p.h)}`; $('msg').className = 'nota mal'; }
+}
+function tot() { document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === S.niv))); pinta(); llista(); }
+$('niv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.niv = +b.dataset.n; genera(); } });
+$('nou').addEventListener('click', genera);
+genera();
+
+}
+</script>
+</body>
+</html>

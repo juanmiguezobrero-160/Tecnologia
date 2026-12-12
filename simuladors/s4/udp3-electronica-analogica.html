@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UdP 3 - Electrònica analògica: Activitat multinivell</title>
+<style>
+:root{
+  --brand-ink:#990000;--brand-strong:#cc0000;--brand-tint:#f4cccc;--brand-soft:#e06666;
+  --group-fill:#d9d9d9;--info-tint:#c9daf8;--ink:#000;--paper:#fff;
+  --ok:#1e7a34;--ok-tint:#d9ead3;
+  --space-cell:6.67px;--border-table:2px solid #000;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f3f3f3;color:var(--ink);font-family:var(--font-sans);font-weight:300}
+.page{max-width:820px;margin:0 auto;background:var(--paper);min-height:100vh;padding:32px 40px 48px}
+@media (max-width:600px){.page{padding:18px 14px 32px}}
+b,strong{font-weight:700}
+
+/* Capçalera */
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:22px}
+.pt-head td{border:var(--border-table);padding:var(--space-cell);vertical-align:middle;line-height:1.1}
+.pt-head .unit{background:var(--brand-tint);color:var(--brand-ink);text-align:center;font-size:16px}
+.pt-head .unit b{font-weight:700}
+.pt-head .doctype{background:var(--brand-strong);color:var(--paper);text-align:center;font-size:16px;font-weight:700}
+.pt-head .grade{text-align:center;vertical-align:top;font-size:10.67px;font-weight:700}
+.pt-head .grade .val{display:block;font-size:30px;margin-top:6px;color:var(--brand-ink)}
+.pt-head .label{font-size:14.67px;font-weight:700}
+.pt-head .label span{font-weight:300}
+.pt-head .group{background:var(--group-fill);text-align:center;font-size:14.67px;font-weight:700}
+
+/* Secció */
+.pt-sec{display:flex;align-items:baseline;gap:10px;font-size:26.67px;line-height:1.15;color:var(--brand-ink);margin:0 0 14px}
+.pt-sec .num{background:var(--brand-tint);font-weight:700;padding:0 6px}
+.pt-callout{background:var(--brand-tint);color:var(--brand-ink);font-size:16px;font-weight:700;line-height:1.35;padding:8px 12px;margin:0 0 16px}
+.pt-callout span{font-weight:300}
+p.txt{font-size:16px;line-height:1.4;margin:0 0 12px;text-align:justify}
+
+/* Formulari d'inici */
+.field{margin:0 0 14px}
+.field label{display:block;font-size:14.67px;font-weight:700;margin-bottom:6px}
+.field input[type=text]{width:100%;font:300 16px var(--font-sans);padding:9px 10px;border:var(--border-table);border-radius:0}
+.groups{display:flex;gap:8px;flex-wrap:wrap}
+.groups label{display:flex;align-items:center;gap:6px;border:var(--border-table);padding:8px 14px;font-weight:700;cursor:pointer;background:var(--paper)}
+.groups input{accent-color:var(--brand-strong)}
+.levels-info{border-collapse:collapse;width:100%;margin:6px 0 18px;font-size:14.67px}
+.levels-info td,.levels-info th{border:var(--border-table);padding:var(--space-cell) 8px;text-align:left;vertical-align:top}
+.levels-info th{background:var(--brand-tint);color:var(--brand-ink);font-weight:700}
+
+.btn{font:700 16px var(--font-sans);border:var(--border-table);border-radius:0;background:var(--brand-strong);color:var(--paper);padding:11px 22px;cursor:pointer}
+.btn:hover{background:var(--brand-ink)}
+.btn:disabled{background:#bbb;cursor:not-allowed}
+.btn.sec{background:var(--paper);color:var(--ink)}
+.btn.sec:hover{background:var(--brand-tint)}
+.err{color:var(--brand-strong);font-weight:700;font-size:14px;min-height:18px;margin:6px 0}
+
+/* Barra d'estat */
+.status{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin-bottom:14px}
+.lvl{display:flex;gap:0;border:var(--border-table)}
+.lvl div{flex:1;text-align:center;padding:6px 4px;font-size:13px;font-weight:700;border-right:var(--border-table);background:var(--paper);color:#777}
+.lvl div:last-child{border-right:0}
+.lvl div.on{background:var(--brand-strong);color:var(--paper)}
+.counter{font-size:14.67px;font-weight:700;white-space:nowrap}
+.progress{height:8px;border:var(--border-table);margin-bottom:18px}
+.progress i{display:block;height:100%;background:var(--brand-ink);width:0;transition:width .3s}
+.flash{font-size:14px;font-weight:700;padding:6px 10px;margin-bottom:12px;border:var(--border-table)}
+.flash.up{background:var(--ok-tint)}
+.flash.down{background:var(--brand-tint);color:var(--brand-ink)}
+
+/* Pregunta */
+.q{font-size:16px;line-height:1.4;text-align:justify;margin:0 0 14px}
+.q .n{font-weight:700;color:var(--brand-strong);margin-right:4px}
+.q .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--group-fill);padding:2px 6px;margin-left:6px;vertical-align:middle}
+.figure{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px 0 16px}
+.ctab{border-collapse:collapse;font-size:13.5px;min-width:340px}
+.ctab th,.ctab td{border:1.5px solid #000;padding:3px 10px;text-align:center}
+.ctab th{background:#f3f3f3;font-weight:700}
+.ctab td.c{text-align:left;font-weight:700;white-space:nowrap}
+.ctab td.r{text-align:right}
+.ctab caption{font-size:12px;font-style:italic;caption-side:bottom;padding-top:4px}
+@media (max-width:420px){.ctab{min-width:0;font-size:12px}.ctab th,.ctab td{padding:2px 5px}}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.opt{display:flex;align-items:stretch;border:var(--border-table);background:var(--paper);cursor:pointer;text-align:left;font:300 16px/1.3 var(--font-sans);padding:0;color:var(--ink)}
+.opt .k{flex:0 0 40px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--brand-tint);color:var(--brand-ink);border-right:var(--border-table)}
+.opt .t{padding:10px 12px;flex:1}
+.opt:hover:not(:disabled){background:#fff5f5}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-tint)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--brand-tint)}
+.opt.wrong .k{background:var(--brand-strong);color:#fff}
+.opt.dim{opacity:.55}
+.fb{border:var(--border-table);padding:10px 12px;margin-bottom:16px;font-size:15px;line-height:1.4}
+.fb.ok{background:var(--ok-tint)}
+.fb.ko{background:var(--brand-tint)}
+.fb b.h{display:block;margin-bottom:4px}
+.row-end{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+/* Resultats */
+.res{border-collapse:collapse;width:100%;font-size:14.67px;margin:0 0 18px}
+.res td,.res th{border:var(--border-table);padding:var(--space-cell) 8px;text-align:center}
+.res th{background:var(--brand-tint);color:var(--brand-ink);font-weight:700}
+.review{font-size:13.5px;line-height:1.35;margin:0 0 18px;padding:0;list-style:none}
+.review li{border-left:6px solid var(--ok);padding:6px 10px;margin-bottom:6px;background:#fafafa}
+.review li.ko{border-left-color:var(--brand-strong)}
+.review .ans{font-style:italic;font-size:12.5px;display:block;margin-top:3px}
+.summary{width:100%;font:300 13px/1.35 ui-monospace,Menlo,monospace;border:var(--border-table);padding:8px;height:110px;resize:vertical;margin-bottom:10px}
+.small{font-size:12px;font-style:italic}
+.hintrow{display:flex;justify-content:flex-start;margin:-4px 0 16px}
+.btn.hint{background:var(--info-tint);color:var(--ink);font-size:14.67px;padding:8px 14px}
+.btn.hint:hover{background:#aec6f2}
+.btn.hint:disabled{background:#e6e6e6;color:#888}
+.hintbox{border:var(--border-table);background:var(--info-tint);padding:10px 12px;margin:0 0 16px;font-size:15px;line-height:1.4}
+.restart{font:700 13px var(--font-sans);background:var(--paper);border:var(--border-table);padding:6px 10px;cursor:pointer;white-space:nowrap}
+.restart:hover{background:var(--brand-tint)}
+.confirm{border:var(--border-table);background:var(--brand-tint);color:var(--brand-ink);padding:10px 12px;margin:0 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:15px}
+.confirm span{flex:1;min-width:200px}
+.confirm .btn{font-size:14px;padding:7px 14px}
+.tips{margin:0 0 18px;padding:0;list-style:none;font-size:14.67px;line-height:1.4}
+.tips li{border:var(--border-table);border-left:8px solid var(--brand-ink);padding:8px 10px;margin-bottom:8px}
+.tips li b{color:var(--brand-ink)}
+.hidden{display:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <table class="pt-head">
+    <colgroup><col style="width:55%"><col style="width:13.6%"><col style="width:31.4%"></colgroup>
+    <tr><td class="unit" colspan="2"><b>UdP 3 - Electrònica analògica</b></td><td class="grade" rowspan="2">QUALIFICACIÓ:<span class="val" id="hGrade">&nbsp;</span></td></tr>
+    <tr><td class="doctype" colspan="2">Activitat multinivell</td></tr>
+    <tr><td class="label" colspan="2">NOM I LLINATGES: <span id="hName"></span></td><td class="group">GRUP: <span id="hGroup">🔲A 🔲B 🔲C 🔲D</span></td></tr>
+  </table>
+
+  <!-- INICI -->
+  <section id="vStart">
+    <div class="pt-sec"><span class="num">1</span><span><b>Com</b> funciona</span></div>
+    <p class="txt">Respondràs <b>15 preguntes</b> tipus test sobre la UdP 3. Cada pregunta té <b>5 opcions</b> i <b>només una és correcta</b>. L'activitat s'adapta a tu: comences al nivell 2 i el nivell canvia segons com responguis.</p>
+    <table class="levels-info">
+      <tr><th style="width:24%">Nivell</th><th>Què trobaràs</th><th style="width:20%">Valor de l'encert</th></tr>
+      <tr><td><b>1 - Bàsic</b></td><td>Conceptes, components, símbols i comportament (LDR, NTC/PTC, díodes, LED, transistor).</td><td>0,6 punts</td></tr>
+      <tr><td><b>2 - Mitjà</b></td><td>Codi de colors, tolerància, LED amb resistència, divisor de tensió, capacitat i temps de càrrega.</td><td>0,8 punts</td></tr>
+      <tr><td><b>3 - Avançat</b></td><td>Problemes de diversos passos: potències, càlculs inversos, sensors en divisors, associacions mixtes i avaries.</td><td>1 punt</td></tr>
+    </table>
+    <div class="pt-callout">Encerta 2 preguntes seguides → puges de nivell. <span>Falla una pregunta → baixes de nivell.</span></div>
+    <div class="pt-callout" style="background:var(--info-tint);color:var(--ink)">💡 Pista: <span>a cada pregunta pots demanar una pista abans de respondre. Si l'encertes amb pista, només suma <b>la meitat</b> del seu valor (0,3 · 0,4 · 0,5 punts). Fes-la servir només si la necessites.</span></div>
+    <p class="txt">Tingues a mà una calculadora i paper. Llegeix l'explicació de cada resposta: és part de l'activitat. Les preguntes de transistors són només teòriques.</p>
+    <div class="field"><label for="iName">NOM I LLINATGES</label><input type="text" id="iName" autocomplete="off"></div>
+    <div class="field"><label>GRUP</label>
+      <div class="groups" id="iGroup">
+        <label><input type="radio" name="g" value="A">A</label>
+        <label><input type="radio" name="g" value="B">B</label>
+        <label><input type="radio" name="g" value="C">C</label>
+        <label><input type="radio" name="g" value="D">D</label>
+      </div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row-end"><button class="btn" id="bStart">Comença</button></div>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section id="vQuiz" class="hidden">
+    <div class="status">
+      <div class="lvl" id="lvlBar"><div>Nivell 1 - Bàsic</div><div>Nivell 2 - Mitjà</div><div>Nivell 3 - Avançat</div></div>
+      <div class="counter" id="counter"></div>
+      <button class="restart" id="bRestart" title="Torna a començar l'activitat">↺ Torna a començar</button>
+    </div>
+    <div class="confirm hidden" id="confirmBox"><span>Vols tornar a començar? Perdràs les respostes d'aquest intent.</span><button class="btn" id="bYes">Sí, torna a començar</button><button class="btn sec" id="bNo">No, continua</button></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div id="flash"></div>
+    <p class="q" id="qText"></p>
+    <div class="figure" id="qFig"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="hintrow"><button class="btn hint" id="bHint">💡 Pista (resta la meitat del valor de la pregunta)</button></div>
+    <div id="qHint"></div>
+    <div id="qFb"></div>
+    <div class="row-end"><button class="btn hidden" id="bNext">Següent</button></div>
+  </section>
+
+  <!-- RESULTATS -->
+  <section id="vEnd" class="hidden">
+    <div class="pt-sec"><span class="num">2</span><span><b>Resultats</b></span></div>
+    <div class="pt-callout" id="endMsg"></div>
+    <table class="res" id="resTable"></table>
+    <div class="pt-sec" style="font-size:20px"><span><b>Consells</b> d'estudi</span></div>
+    <ul class="tips" id="tips"></ul>
+    <div class="pt-sec" style="font-size:20px"><span><b>Revisió</b> de les respostes</span></div>
+    <ul class="review" id="review"></ul>
+    <p class="txt"><b>Informe en PDF.</b> Descarrega l'informe amb la qualificació, els resultats per nivell, els consells d'estudi i les preguntes fallades, i lliura'l on t'hagi indicat el professor.</p>
+    <p class="small" id="pdfMsg"></p>
+    <p class="txt"><b>Resum en text.</b> Si no pots descarregar el PDF, copia aquest resum.</p>
+    <textarea class="summary" id="summary" readonly></textarea>
+    <div class="row-end">
+      <button class="btn" id="bPdf">⬇ Descarrega l'informe (PDF)</button>
+      <button class="btn sec" id="bCopy">Copia el resum</button>
+      <button class="btn sec" id="bAgain">↺ Torna a començar</button>
+    </div>
+    <p class="small" id="copyMsg"></p>
+  </section>
+
+</div>
+
+<script>
+/* ---------- Banc de preguntes (fonts: Teoria, Exercicis guiats i Exercicis de repàs de la UdP 3) ----------
+   o[c] = opció correcta (les opcions es barregen en mostrar-les) · h = pista · e = explicació
+   bands = colors per dibuixar una resistència (opcional) */
+const BANK = {
+1: [
+ {t:"Teoria", q:"Què estudia i desenvolupa l'<b>electrònica</b>?", o:["Circuits que utilitzen senyals elèctrics per transmetre, processar i controlar informació","Aparells que transformen l'energia elèctrica en llum, calor o moviment","La producció d'energia elèctrica a les centrals","Només els circuits que funcionen a 220 V","El funcionament dels imants i dels motors"], c:0, h:"Pensa en la paraula <b>informació</b>: sons, imatges, dades… L'electricitat «només» transforma energia.", e:"L'electricitat aprofita l'energia per transformar-la (llum, calor, moviment). L'electrònica usa variacions de tensió o intensitat com a <b>senyals que representen informació</b>."},
+ {t:"Teoria", q:"Un senyal <b>analògic</b> és aquell que…", o:["pot variar de manera contínua i prendre qualsevol valor dins un interval","només pot valer 0 o 1","només pot prendre valors enters","sempre té una tensió de 5 V","només existeix dins els ordinadors"], c:0, h:"Recorda el micròfon: si parles fort o fluix, el senyal canvia a poc a poc, sense salts.", e:"L'electrònica analògica treballa amb senyals continus (qualsevol valor). La digital només usa un conjunt de valors, normalment 0 (0 V) i 1 (5 V)."},
+ {t:"Teoria", q:"Quin d'aquests aparells treballa amb <b>senyals digitals</b>?", o:["Una calculadora","Un micròfon","Un termòmetre de mercuri","Una LDR","Un potenciòmetre"], c:0, h:"Busca l'aparell que mostra els resultats en forma de nombres a una pantalla i treballa amb el sistema binari.", e:"Calculadores, ordinadors i mòbils processen la informació amb circuits digitals. El micròfon genera un senyal que varia contínuament: és analògic."},
+ {t:"Teoria", q:"Quin d'aquests components és <b>passiu</b>?", o:["Una resistència","Un transistor","Un circuit integrat 555","Un LM35","Un DHT11"], c:0, h:"Els passius no poden amplificar: només limiten el corrent o emmagatzemen energia. Els circuits integrats i els transistors són actius.", e:"Els passius (resistències, condensadors) no poden amplificar: limiten el corrent o emmagatzemen energia. Transistors i circuits integrats (555, LM35, DHT11) són actius."},
+ {t:"Teoria", q:"Quin d'aquests components és <b>actiu</b>?", o:["Un transistor","Una resistència","Un condensador electrolític","Una LDR","Un potenciòmetre"], c:0, h:"Un component actiu pot <b>controlar el corrent i amplificar senyals</b>.", e:"Transistors i circuits integrats són actius. Resistències (fixes o variables) i condensadors són passius."},
+ {t:"Teoria", q:"Què fa un <b>díode</b>?", o:["Permet el pas del corrent en un sol sentit (d'ànode a càtode)","Emmagatzema energia elèctrica","Amplifica el corrent de base","Varia la seva resistència amb la llum","Genera senyals periòdics"], c:0, h:"Pensa en una vàlvula antiretorn d'aigua: deixa passar en un sentit i en l'altre no.", e:"El díode deixa passar el corrent en polarització directa (ànode → càtode) i l'impedeix en polarització inversa."},
+ {t:"Teoria", q:"Quan diem que un díode està en <b>polarització directa</b>?", o:["Quan el corrent va d'ànode a càtode i el díode condueix","Quan el corrent va de càtode a ànode","Quan el díode està desconnectat","Quan el díode emet calor","Quan es connecta en paral·lel amb un condensador"], c:0, h:"«Directa» és el sentit en què el díode <b>sí</b> deixa passar el corrent.", e:"Polarització directa: ànode → càtode, el díode condueix. Polarització inversa: càtode → ànode, el bloqueja."},
+ {t:"Teoria", q:"En un LED, quina pota és l'<b>ànode</b>?", o:["La pota més llarga","La pota més curta","Totes dues, perquè el LED no té polaritat","La del costat pla de l'encapsulat","La que està connectada al negatiu"], c:0, h:"L'ànode es connecta cap al positiu. Fixa't en la longitud de les potes.", e:"L'ànode és la pota llarga i es connecta cap al positiu; el càtode és la curta. El LED té polaritat com qualsevol díode."},
+ {t:"Teoria", q:"Què és un <b>LED RGB</b>?", o:["Tres díodes emissors de llum (vermell, verd i blau) en un mateix encapsulat","Un LED que canvia de color segons la temperatura","Un LED sense polaritat","Un LED que només fa llum blanca","Un sensor de llum amb tres potes"], c:0, h:"R, G i B són les inicials en anglès de tres colors: <i>red, green, blue</i>.", e:"Integra tres LEDs (R, G, B) amb quatre terminals: un per color i un de comú. Combinant-los s'obtenen molts colors."},
+ {t:"Teoria", q:"Què passa amb una <b>LDR</b> quan hi arriba més llum?", o:["La seva resistència disminueix","La seva resistència augmenta","La seva resistència no canvia","Deixa de conduir","Emet llum"], c:0, h:"Amb molta llum una LDR deixa passar <b>més</b> corrent. Què ha de fer la resistència perquè passi?", e:"LDR: <b>llum ⬆️ → resistència ⬇️</b>, i per tant passa més corrent."},
+ {t:"Teoria", q:"En un termistor <b>NTC</b>, quan la temperatura augmenta…", o:["la resistència disminueix","la resistència augmenta","la resistència no varia","el component s'encén","la capacitat augmenta"], c:0, h:"La N de NTC vol dir <b>negative</b>: la resistència va al revés que la temperatura.", e:"NTC = coeficient de temperatura negatiu: <b>temperatura ⬆️ → resistència ⬇️</b>. En el PTC passa el contrari."},
+ {t:"Teoria", q:"En un termistor <b>PTC</b>, quan la temperatura augmenta…", o:["la resistència augmenta","la resistència disminueix","la resistència no varia","deixa passar el corrent en un sol sentit","es descarrega"], c:0, h:"La P de PTC vol dir <b>positive</b>: la resistència va en el mateix sentit que la temperatura.", e:"PTC = coeficient de temperatura positiu: <b>temperatura ⬆️ → resistència ⬆️</b>."},
+ {t:"Teoria", q:"Per què un LED s'ha de connectar <b>en sèrie amb una resistència</b>?", o:["Per limitar el corrent i evitar que es faci malbé","Per augmentar la llum que fa","Perquè el LED no té polaritat","Per emmagatzemar energia","Per convertir el senyal en digital"], c:0, h:"Recorda les dues funcions de les resistències: divisor de tensió i <b>limitador de …</b>", e:"La resistència actua com a <b>limitador de corrent</b>: consumeix part de la tensió perquè el LED funcioni amb el corrent adequat (sovint uns 20 mA)."},
+ {t:"Teoria", q:"Què és un <b>divisor de tensió</b>?", o:["Dues o més resistències en sèrie amb una font, on cada una rep una fracció de la tensió","Un díode que deixa passar la meitat del corrent","Dues resistències en paral·lel que dupliquen la tensió","Un condensador que divideix la càrrega","Un transistor en tall"], c:0, h:"Les resistències estan connectades <b>una darrere l'altra</b> i es «reparteixen» la tensió de la font.", e:"S'usa quan necessitam alimentar un component amb una tensió menor que la de la font."},
+ {t:"Teoria", q:"Què indica la <b>tolerància</b> d'una resistència?", o:["El percentatge que pot variar el valor real respecte del valor nominal","La potència màxima que pot dissipar","La tensió màxima que suporta","El temps que tarda a escalfar-se","El nombre de bandes de colors"], c:0, h:"El valor que marca el fabricant no és exacte. La tolerància diu <b>quant</b> se'n pot allunyar.", e:"Exemple: 1.000 Ω ±5% pot valer realment entre 950 Ω i 1.050 Ω."},
+ {t:"Teoria", q:"Com són les <b>resistències fixes</b>?", o:["Tenen un valor determinat en fabricar-les i no tenen polaritat","Canvien de valor amb la llum","Canvien de valor amb un cursor","Tenen polaritat com els LEDs","Emmagatzemen energia"], c:0, h:"«Fixa» vol dir que el valor no canvia. Pensa també si importa el sentit en què la connectes.", e:"El valor nominal es fixa en fabricar-les i es poden connectar en qualsevol sentit (no tenen polaritat)."},
+ {t:"Teoria", q:"En el codi de colors d'una resistència de quatre bandes, què indica la <b>tercera banda</b>?", o:["El multiplicador","La primera xifra","La segona xifra","La tolerància","La potència màxima"], c:0, h:"Les dues primeres bandes són xifres i la darrera és la tolerància.", e:"Bandes 1 i 2: xifres. Banda 3: multiplicador. Banda 4: tolerància."},
+ {t:"Teoria", q:"Una resistència <b>no té banda de tolerància</b>. Quina tolerància té?", o:["±20%","±5%","±10%","±1%","0%: és exacta"], c:0, h:"És la tolerància més gran de la taula, la de «sense color».", e:"Si no hi ha quarta banda (sense color), la tolerància és ±20%."},
+ {t:"Codi de colors", bands:["marro","negre","vermell","daurat"], q:"Quin valor té aquesta resistència? <i>(marró · negre · vermell · daurat)</i>", o:["1 kΩ ±5%","100 Ω ±5%","10 kΩ ±5%","102 Ω ±5%","1 kΩ ±10%"], c:0, h:"Marró = 1, negre = 0. El vermell de la tercera banda és ×100. El daurat és la tolerància.", e:"Marró (1) i negre (0) → 10; vermell → ×100 → 1.000 Ω = 1 kΩ; daurat → ±5%."},
+ {t:"Unitats", q:"Quants ohms són <b>4,7 kΩ</b>?", o:["4.700 Ω","470 Ω","47 Ω","47.000 Ω","4.700.000 Ω"], c:0, h:"k (quilo) vol dir ×1.000.", e:"4,7 × 1.000 = 4.700 Ω."},
+ {t:"Teoria", q:"Quina és la funció d'un <b>condensador</b>?", o:["Emmagatzemar energia elèctrica quan es carrega i cedir-la quan es descarrega","Deixar passar el corrent en un sol sentit","Amplificar el corrent","Mesurar la temperatura","Variar la resistència amb un cursor"], c:0, h:"Pensa en el circuit en què el LED continua encès una estona després de deixar de prémer el commutador.", e:"El condensador es carrega (emmagatzema energia) i després la cedeix al circuit en descarregar-se."},
+ {t:"Teoria", q:"Quina és la unitat de la <b>capacitat</b> d'un condensador?", o:["El farad (F)","L'ohm (Ω)","El volt (V)","L'ampere (A)","El watt (W)"], c:0, h:"Els submúltiples són µF, nF i pF.", e:"La capacitat es mesura en farads. Com que és una unitat molt gran, usam µF (10⁻⁶), nF (10⁻⁹) i pF (10⁻¹²)."},
+ {t:"Teoria", q:"Quin tipus de condensador té habitualment <b>polaritat</b> i ofereix capacitats més elevades?", o:["L'electrolític d'alumini","El ceràmic","Tots dos per igual","Cap dels dos","El que té menys capacitat"], c:0, h:"És el de forma cilíndrica que té marcat el terminal negatiu.", e:"Els electrolítics tenen capacitats més grans i polaritat (cal respectar + i −). Els ceràmics són petits i no tenen polaritat."},
+ {t:"Teoria", q:"Com és un <b>potenciòmetre</b>?", o:["Una resistència que canvia de valor quan desplaçam un cursor; té tres terminals","Una resistència que canvia de valor amb la llum","Una resistència que canvia de valor amb la temperatura","Un díode que fa llum","Un condensador ajustable de dos terminals"], c:0, h:"Pensa en el control de volum d'una ràdio antiga: el gires amb la mà.", e:"Té dos terminals fixos als extrems del material resistiu i un tercer terminal mòbil, el <b>cursor</b>."},
+ {t:"Circuits integrats", q:"Què és un <b>circuit integrat</b> (xip)?", o:["Molts components diminuts connectats dins un mateix xip semiconductor, protegit per un encapsulat amb pins","Una resistència molt gran","Un conjunt de piles connectades en sèrie","Un díode que fa llum de colors","Un cable amb molts fils"], c:0, h:"Dins hi ha transistors, resistències i díodes molt petits. Es connecta al circuit amb potes metàl·liques anomenades <b>pins</b>.", e:"Integrar els components fa els aparells més petits, lleugers i econòmics."},
+ {t:"Circuits integrats", q:"Què fa l'<b>LM35</b>?", o:["És un sensor de temperatura: dona una tensió proporcional als °C","Genera temporitzacions","Mesura la humitat de l'aire","Limita el corrent d'un LED","Emmagatzema energia"], c:0, h:"És un circuit integrat que funciona com a sensor. Només mesura una magnitud.", e:"L'LM35 proporciona una tensió de sortida proporcional a la temperatura en °C."},
+ {t:"Transistors - teoria", q:"Com s'anomenen els tres terminals d'un <b>transistor</b>?", o:["Emissor, base i col·lector","Ànode, càtode i base","Positiu, negatiu i comú","Entrada, sortida i cursor","Emissor, receptor i càtode"], c:0, h:"Les inicials són E, B i C.", e:"Emissor (E), base (B) i col·lector (C)."},
+ {t:"Transistors - teoria", q:"Quin any es va inventar el <b>transistor</b>, un dels grans avenços de l'electrònica?", o:["1947","1897","1969","1981","1920"], c:0, h:"Va ser poc després de la Segona Guerra Mundial.", e:"El 1947. Va permetre fabricar aparells més petits, eficients i fiables."}
+],
+2: [
+ {t:"Codi de colors", bands:["groc","violeta","marro","daurat"], q:"Quin és el valor nominal i la tolerància? <i>(groc · violeta · marró · daurat)</i>", o:["470 Ω ±5%","4,7 kΩ ±5%","47 Ω ±5%","470 Ω ±10%","471 Ω ±5%"], c:0, h:"Groc = 4, violeta = 7. La tercera banda és el multiplicador: marró = ×10.", e:"Groc (4), violeta (7) → 47; marró → ×10 → 470 Ω; daurat → ±5%."},
+ {t:"Codi de colors", bands:["vermell","vermell","vermell","daurat"], q:"Quin és el valor nominal i la tolerància? <i>(vermell · vermell · vermell · daurat)</i>", o:["2,2 kΩ ±5%","222 Ω ±5%","220 Ω ±5%","22 kΩ ±5%","2,2 kΩ ±2%"], c:0, h:"La tercera banda no és una xifra: és el multiplicador (vermell = ×100).", e:"22 × 100 = 2.200 Ω = 2,2 kΩ. La quarta banda és daurada: ±5% (el vermell com a tolerància seria ±2%)."},
+ {t:"Codi de colors", bands:["marro","negre","taronja","platejat"], q:"Quin és el valor nominal i la tolerància? <i>(marró · negre · taronja · platejat)</i>", o:["10 kΩ ±10%","1 kΩ ±10%","100 kΩ ±10%","10 kΩ ±5%","103 Ω ±10%"], c:0, h:"Taronja com a multiplicador = ×1.000. Platejat = ±10%.", e:"10 × 1.000 = 10.000 Ω = 10 kΩ; platejat → ±10%."},
+ {t:"Codi de colors", bands:["blau","gris","marro","vermell"], q:"Quin és el valor nominal i la tolerància? <i>(blau · gris · marró · vermell)</i>", o:["680 Ω ±2%","6,8 kΩ ±2%","68 Ω ±2%","680 Ω ±5%","681 Ω ±2%"], c:0, h:"Blau = 6, gris = 8, marró = ×10. Vermell a la quarta banda és tolerància.", e:"68 × 10 = 680 Ω; vermell → ±2%."},
+ {t:"Codi de colors", bands:["blanc","taronja","blau","marro"], q:"Quin és el valor nominal i la tolerància? <i>(blanc · taronja · blau · marró)</i>", o:["93 MΩ ±1%","9,3 MΩ ±1%","930 kΩ ±1%","93 MΩ ±2%","936 Ω ±1%"], c:0, h:"Blanc = 9, taronja = 3. Blau com a multiplicador = ×1.000.000 (mega).", e:"93 × 1.000.000 = 93.000.000 Ω = 93 MΩ; marró → ±1%."},
+ {t:"Codi de colors", q:"Quins colors té una resistència de <b>330 Ω ±5%</b>?", o:["taronja · taronja · marró · daurat","taronja · taronja · vermell · daurat","taronja · taronja · negre · daurat","taronja · taronja · marró · platejat","groc · groc · marró · daurat"], c:0, h:"330 = 33 × ?. Busca el color del multiplicador que fa aquesta operació.", e:"33 × 10 = 330 → taronja (3), taronja (3), marró (×10), daurat (±5%)."},
+ {t:"Codi de colors", q:"Quins colors té una resistència de <b>4,7 kΩ ±5%</b>?", o:["groc · violeta · vermell · daurat","groc · violeta · taronja · daurat","groc · violeta · marró · daurat","violeta · groc · vermell · daurat","groc · violeta · vermell · platejat"], c:0, h:"Passa-ho a ohms primer: 4,7 kΩ = 4.700 Ω = 47 × ?", e:"4,7 kΩ = 4.700 Ω = 47 × 100 → groc, violeta, vermell, daurat."},
+ {t:"Codi de colors", q:"Quins colors té una resistència de <b>220 Ω ±2%</b>?", o:["vermell · vermell · marró · vermell","vermell · vermell · vermell · vermell","vermell · vermell · marró · daurat","vermell · vermell · negre · vermell","vermell · vermell · marró · marró"], c:0, h:"220 = 22 × 10. Quin color de tolerància correspon a ±2%?", e:"Vermell (2), vermell (2), marró (×10), vermell (±2%)."},
+ {t:"Codi de colors", q:"Quins colors té una resistència de <b>110 kΩ ±10%</b>?", o:["marró · marró · groc · platejat","marró · marró · taronja · platejat","marró · marró · groc · daurat","marró · negre · groc · platejat","marró · marró · verd · platejat"], c:0, h:"110 kΩ = 110.000 Ω = 11 × 10.000. Quin color multiplica per 10.000?", e:"Marró (1), marró (1), groc (×10.000), platejat (±10%)."},
+ {t:"Tolerància", q:"Entre quins valors pot estar realment una resistència de <b>220 Ω ±5%</b>?", o:["Entre 209 Ω i 231 Ω","Entre 215 Ω i 225 Ω","Entre 198 Ω i 242 Ω","Entre 220 Ω i 231 Ω","Entre 210 Ω i 230 Ω"], c:0, h:"Variació = valor nominal × percentatge / 100. Després resta-la i suma-la.", e:"Variació = 220 × 5 / 100 = 11 Ω. Mínim 220 − 11 = 209 Ω; màxim 220 + 11 = 231 Ω."},
+ {t:"Tolerància", q:"Entre quins valors pot estar una resistència de <b>5,6 kΩ ±10%</b>?", o:["Entre 5,04 kΩ i 6,16 kΩ","Entre 5,32 kΩ i 5,88 kΩ","Entre 5,5 kΩ i 5,7 kΩ","Entre 4,6 kΩ i 6,6 kΩ","Entre 5,6 kΩ i 6,16 kΩ"], c:0, h:"El 10% de 5.600 Ω és 560 Ω.", e:"Variació = 5.600 × 10 / 100 = 560 Ω. Mínim 5.040 Ω; màxim 6.160 Ω."},
+ {t:"Tolerància", bands:["groc","vermell","vermell","daurat"], q:"Entre quins valors pot estar aquesta resistència? <i>(groc · vermell · vermell · daurat)</i>", o:["Entre 3,99 kΩ i 4,41 kΩ","Entre 4,2 kΩ i 4,41 kΩ","Entre 3,78 kΩ i 4,62 kΩ","Entre 4,15 kΩ i 4,25 kΩ","Entre 3,99 kΩ i 4,2 kΩ"], c:0, h:"Primer descodifica: 42 × 100 Ω amb daurat (±5%). Després calcula la variació.", e:"4.200 Ω ±5% → variació 210 Ω → de 3.990 Ω a 4.410 Ω."},
+ {t:"LED", q:"Un LED vermell funciona amb <b>2 V</b> i <b>20 mA</b>. El connectam a una font de <b>9 V</b>. Quina resistència de protecció necessita?", o:["350 Ω","450 Ω","100 Ω","0,35 Ω","550 Ω"], c:0, h:"R = (V<sub>FONT</sub> − V<sub>LED</sub>) / I. Passa els mA a A: 20 mA = 0,02 A.", e:"R = (9 − 2) / 0,02 = 350 Ω."},
+ {t:"LED", q:"Un LED blau (<b>3,2 V</b>) es connecta a <b>5 V</b> amb una resistència de <b>150 Ω</b>. Quin corrent hi circula?", o:["12 mA","33,3 mA","21,3 mA","120 mA","1,2 mA"], c:0, h:"I = (V<sub>FONT</sub> − V<sub>LED</sub>) / R. Primer resta les tensions.", e:"I = (5 − 3,2) / 150 = 1,8 / 150 = 0,012 A = 12 mA."},
+ {t:"Potència", q:"Font de <b>9 V</b>, LED de <b>2 V</b> i resistència de <b>350 Ω</b> (20 mA). Quina potència dissipa la <b>resistència</b>?", o:["0,14 W","0,18 W","0,04 W","0,7 W","140 W"], c:0, h:"P = V · I, amb la tensió que queda a la resistència (no la de la font).", e:"V<sub>R</sub> = 9 − 2 = 7 V; P = 7 · 0,02 = 0,14 W. (0,18 W és la potència total de la font.)"},
+ {t:"Divisor de tensió", q:"Un divisor s'alimenta amb <b>9 V</b>. R<sub>1</sub> = 200 Ω (a dalt) i R<sub>2</sub> = 100 Ω (a baix). Quina tensió hi ha <b>als extrems de R<sub>1</sub></b>?", o:["6 V","3 V","4,5 V","18 V","9 V"], c:0, h:"V = V<sub>FONT</sub> · R<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>). La resistència on mesures va al numerador.", e:"9 · 200 / 300 = 6 V."},
+ {t:"Divisor de tensió", q:"Un divisor s'alimenta amb <b>10 V</b>. R<sub>1</sub> = 3,3 kΩ va del positiu al punt intermedi i R<sub>2</sub> = 2,2 kΩ del punt intermedi a 0 V. Quina és la sortida <b>als extrems de R<sub>2</sub></b>?", o:["4 V","6 V","5 V","2,2 V","10 V"], c:0, h:"Ara mesures a R<sub>2</sub>: posa R<sub>2</sub> al numerador. Pots treballar en kΩ a dalt i a baix.", e:"V<sub>out</sub> = 10 · 2,2 / 5,5 = 4 V. A R<sub>1</sub> hi queden els altres 6 V."},
+ {t:"Divisor de tensió", q:"Un divisor amb dues resistències <b>iguals</b> de 1 kΩ s'alimenta amb <b>12 V</b>. Quina tensió hi ha als extrems de cada una?", o:["6 V","12 V","3 V","24 V","1 V"], c:0, h:"Si les dues resistències són iguals, com es reparteixen la tensió?", e:"12 · 1 / (1 + 1) = 6 V a cada una."},
+ {t:"Condensadors", q:"Un condensador ceràmic indica <b>100 nF</b>. Quants <b>µF</b> són?", o:["0,1 µF","100.000 µF","10 µF","0,001 µF","1 µF"], c:0, h:"De nF a µF es divideix entre 1.000.", e:"100 / 1.000 = 0,1 µF."},
+ {t:"Condensadors", q:"Quants <b>farads</b> són <b>470 µF</b>?", o:["0,00047 F","0,47 F","0,047 F","470.000 F","0,0000047 F"], c:0, h:"1 µF = 10⁻⁶ F: divideix entre 1.000.000.", e:"470 / 1.000.000 = 0,00047 F."},
+ {t:"Condensadors", q:"Tres condensadors de <b>10 µF, 20 µF i 40 µF</b> estan connectats <b>en paral·lel</b>. Quina és la capacitat equivalent?", o:["70 µF","5,71 µF","23,3 µF","40 µF","8.000 µF"], c:0, h:"Els condensadors es calculen «a la inversa» que les resistències: en paral·lel se…", e:"En paral·lel les capacitats se sumen: 10 + 20 + 40 = 70 µF."},
+ {t:"Condensadors", q:"Dos condensadors de <b>10 µF i 20 µF</b> estan connectats <b>en sèrie</b>. Quina és la capacitat equivalent?", o:["6,67 µF","30 µF","15 µF","200 µF","0,15 µF"], c:0, h:"En sèrie: 1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub>. El resultat ha de ser més petit que el menor.", e:"1/C<sub>eq</sub> = 1/10 + 1/20 = 3/20 → C<sub>eq</sub> ≈ 6,67 µF."},
+ {t:"Condensadors", q:"Un condensador de <b>100 µF</b> es carrega a través d'una resistència de <b>10 kΩ</b>. Quant tarda aproximadament (t ≈ 5·R·C)?", o:["5 s","1 s","50 s","5.000 s","0,5 s"], c:0, h:"Posa R en ohms (10.000 Ω) i C en farads (0,0001 F).", e:"t = 5 · 10.000 · 0,0001 = 5 s."},
+ {t:"Condensadors", q:"Un condensador de <b>200 µF</b> es carrega a través de <b>22 kΩ</b>. Quant tarda aproximadament (t ≈ 5·R·C)?", o:["22 s","4,4 s","2,2 s","220 s","22.000 s"], c:0, h:"22 kΩ = 22.000 Ω i 200 µF = 0,0002 F.", e:"t = 5 · 22.000 · 0,0002 = 22 s."},
+ {t:"Circuits integrats", q:"El 555 ha de fer funcionar el <b>pilot intermitent d'una bicicleta</b>. En quin mode ha de treballar?", o:["Astable","Monoestable","En tall","En saturació","Com a sensor de temperatura"], c:0, h:"El pilot s'encén i s'apaga una vegada i una altra, sense aturar-se.", e:"Astable: successió contínua d'impulsos. Monoestable: un únic impuls de durada fixa."},
+ {t:"Circuits integrats", q:"El 555 ha de mantenir <b>el llum d'una escala encès 30 s</b> després de prémer un polsador. En quin mode ha de treballar?", o:["Monoestable","Astable","En tall","En saturació","Com a amplificador"], c:0, h:"Hi ha un sol senyal d'activació i un sol impuls de durada fixa.", e:"Monoestable: en rebre el senyal d'activació genera un sol impuls d'una durada determinada."},
+ {t:"Circuits integrats", q:"Quins components externs necessita el 555 per fixar els <b>temps de funcionament</b>?", o:["Resistències i condensadors","Díodes i LEDs","Transistors i relés","LDR i termistors","Cap: el temps ja ve fixat de fàbrica"], c:0, h:"Recorda l'expressió t ≈ 5·R·C dels temporitzadors.", e:"Els valors de les resistències i dels condensadors externs determinen la durada dels impulsos."},
+ {t:"Circuits integrats", q:"Quin component permet mesurar la <b>temperatura i la humitat relativa</b> de l'aire?", o:["DHT11","LM35","555","LDR","Potenciòmetre"], c:0, h:"L'LM35 només mesura una magnitud. Necessites el que en mesura dues.", e:"El DHT11 mesura temperatura i humitat. L'LM35 només la temperatura."},
+ {t:"Transistors - teoria", q:"Quins són els dos usos principals d'un <b>transistor</b>?", o:["Interruptor i amplificador de corrent","Emmagatzemar energia i temporitzar","Mesurar temperatura i humitat","Rectificar i emetre llum","Dividir tensions i limitar corrent"], c:0, h:"Pot obrir/tancar el pas del corrent i també fer-lo més gran.", e:"El transistor pot actuar com a <b>interruptor</b> (tall/saturació) o com a <b>amplificador</b> del corrent de base."},
+ {t:"Transistors - teoria", q:"Un transistor està <b>en tall</b>. Què passa?", o:["No circula corrent per la base i tampoc entre col·lector i emissor: és un interruptor obert","Circula el màxim corrent entre col·lector i emissor","El corrent de col·lector és β vegades el de base","El transistor emet llum","Es comporta com un interruptor tancat"], c:0, h:"«Tall» vol dir que el pas del corrent queda tallat. Quin corrent hi ha a la base?", e:"En tall I<sub>B</sub> = 0 (o molt petita) i I<sub>C</sub> = I<sub>E</sub> = 0: interruptor <b>obert</b>."}
+],
+3: [
+ {t:"LED", q:"Un LED blanc té <b>3 V</b> i no ha de superar <b>20 mA</b>. Font de <b>12 V</b>. Quina resistència tries per tenir el màxim corrent <b>sense superar</b> el límit (valors nominals)?", o:["470 Ω","330 Ω","390 Ω","510 Ω","560 Ω"], c:0, h:"Calcula la R mínima. Qualsevol valor per davall deixa passar massa corrent; dels que queden per sobre, el més petit dona més corrent.", e:"R mínima = (12 − 3) / 0,02 = 450 Ω. 330 i 390 Ω superarien 20 mA. De 470, 510 i 560 Ω, el de 470 Ω dona més corrent sense passar-se."},
+ {t:"LED - tolerància", q:"Al circuit anterior (12 V, LED de 3 V, màxim 20 mA) posam <b>470 Ω ±5%</b>. En el cas més desfavorable, es garanteix el límit?", o:["No: amb 446,5 Ω el corrent seria ≈ 20,2 mA","Sí: amb 446,5 Ω el corrent seria ≈ 19,1 mA","Sí: la tolerància no afecta el corrent","No: amb 493,5 Ω el corrent seria ≈ 18,2 mA","Sí: el corrent sempre és 19,1 mA"], c:0, h:"El cas més desfavorable és quan la resistència és la més <b>petita</b> possible: 470 − 5%.", e:"R mín = 470 − 23,5 = 446,5 Ω → I = 9 / 446,5 ≈ 20,2 mA > 20 mA. Caldria triar 510 Ω."},
+ {t:"Potència", q:"Font de <b>12 V</b>, LED blanc de <b>3,3 V</b> i resistència de <b>470 Ω</b>. Quina potència dissipa la <b>resistència</b>?", o:["≈ 0,16 W","≈ 0,22 W","≈ 0,06 W","≈ 0,17 W","≈ 0,31 W"], c:0, h:"Primer calcula el corrent real amb V<sub>R</sub> = 12 − 3,3. Després P<sub>R</sub> = V<sub>R</sub> · I.", e:"V<sub>R</sub> = 8,7 V; I = 8,7 / 470 ≈ 0,0185 A; P<sub>R</sub> = 8,7 · 0,0185 ≈ 0,16 W. (0,22 W seria la potència total de la font.)"},
+ {t:"Divisor de tensió", q:"Volem <b>4 V</b> als extrems de R<sub>1</sub>. La font és de <b>12 V</b> i R<sub>2</sub> = 600 Ω. Quin valor ha de tenir R<sub>1</sub>?", o:["300 Ω","1.200 Ω","200 Ω","900 Ω","1.800 Ω"], c:0, h:"R<sub>1</sub> = V<sub>out</sub> · R<sub>2</sub> / (V<sub>FONT</sub> − V<sub>out</sub>). Comprova-ho després amb la fórmula del divisor.", e:"R<sub>1</sub> = 4 · 600 / 8 = 300 Ω. Comprovació: 12 · 300 / 900 = 4 V."},
+ {t:"Divisor de tensió", q:"En un divisor mesuram <b>3 V</b> als extrems de R<sub>1</sub> = 1,5 kΩ. L'altra resistència és R<sub>2</sub> = 1 kΩ. Quina és la tensió de la font?", o:["5 V","2 V","7,5 V","4,5 V","1,8 V"], c:0, h:"V<sub>FONT</sub> = V<sub>out</sub> · (R<sub>1</sub> + R<sub>2</sub>) / R<sub>1</sub>.", e:"V<sub>FONT</sub> = 3 · 2,5 / 1,5 = 5 V."},
+ {t:"Divisor de tensió", q:"Divisor de <b>10 V</b> amb R<sub>1</sub> = 3,3 kΩ a dalt i sortida <b>als extrems de R<sub>2</sub></b>. Quin valor ha de tenir R<sub>2</sub> per obtenir <b>6 V</b>?", o:["4,95 kΩ","2,2 kΩ","5,5 kΩ","1,98 kΩ","3,3 kΩ"], c:0, h:"A R<sub>1</sub> hi queden 10 − 6 = 4 V. El corrent és el mateix a les dues resistències.", e:"I = 4 / 3,3 kΩ; R<sub>2</sub> = 6 / I = 6 · 3,3 / 4 = 4,95 kΩ."},
+ {t:"Sensors", q:"Detector de llum: LDR entre <b>+9 V</b> i la sortida, i <b>10 kΩ</b> entre la sortida i 0 V. Amb molta llum la LDR val <b>4 kΩ</b>. Quina és V<sub>out</sub>?", o:["6,43 V","2,57 V","1,80 V","7,20 V","4,50 V"], c:0, h:"La sortida es mesura a la resistència fixa (la de baix): posa-la al numerador.", e:"V<sub>out</sub> = 9 · 10 / (4 + 10) ≈ 6,43 V. A les fosques (40 kΩ) seria 9 · 10 / 50 = 1,80 V."},
+ {t:"Sensors", q:"Al mateix detector (LDR a dalt, 10 kΩ a baix, 9 V) <b>intercanviam</b> la LDR i la resistència fixa. Què passa ara?", o:["V<sub>out</sub> és alta a les fosques i baixa amb llum","V<sub>out</sub> és alta amb llum i baixa a les fosques","V<sub>out</sub> sempre val 4,5 V","V<sub>out</sub> sempre val 0 V","V<sub>out</sub> no depèn de la llum"], c:0, h:"Ara mesures als extrems de la LDR. A les fosques la LDR és molt gran: on queda la major part de la tensió?", e:"A les fosques: 9 · 40 / 50 = 7,2 V. Amb llum: 9 · 4 / 14 ≈ 2,57 V."},
+ {t:"Sensors", q:"Dos sensors: a 25 °C, A val 12 kΩ i B val 1 kΩ; a 60 °C, A val 3 kΩ i B val 4 kΩ. Quina afirmació és correcta?", o:["A és NTC i B és PTC","A és PTC i B és NTC","Tots dos són NTC","Tots dos són PTC","A és una LDR i B un potenciòmetre"], c:0, h:"Mira cada sensor per separat: quan puja la temperatura, la resistència puja o baixa?", e:"A: temperatura ⬆️ → resistència ⬇️ (NTC). B: temperatura ⬆️ → resistència ⬆️ (PTC)."},
+ {t:"Sensors", q:"Divisor de <b>6 V</b>: 6 kΩ entre el positiu i la sortida; el sensor A (NTC: 12 kΩ a 25 °C, 3 kΩ a 60 °C) entre la sortida i 0 V. Quina és V<sub>out</sub> a <b>60 °C</b>?", o:["2 V","4 V","3 V","1,2 V","0,86 V"], c:0, h:"La sortida es mesura al sensor. Usa el valor de 60 °C: 3 kΩ.", e:"V<sub>out</sub> = 6 · 3 / (6 + 3) = 2 V. A 25 °C seria 6 · 12 / 18 = 4 V."},
+ {t:"Condensadors", q:"Dos condensadors de <b>100 µF</b> en sèrie, i aquesta associació en paral·lel amb un de <b>150 µF</b>. Quina és la capacitat equivalent?", o:["200 µF","350 µF","50 µF","37,5 µF","250 µF"], c:0, h:"Fes-ho per parts: primer la sèrie (dos iguals → la meitat) i després el paral·lel (suma).", e:"Sèrie: 100 / 2 = 50 µF. Paral·lel: 50 + 150 = 200 µF."},
+ {t:"Condensadors", q:"De l'associació anterior retiram el condensador de <b>150 µF</b> i queden els dos de 100 µF en sèrie. Amb <b>22 kΩ</b>, quant tarda a carregar-se (t ≈ 5·R·C)?", o:["5,5 s","22 s","11 s","1,1 s","16,5 s"], c:0, h:"Dos de 100 µF en sèrie fan 50 µF = 0,00005 F.", e:"t = 5 · 22.000 · 0,00005 = 5,5 s."},
+ {t:"Condensadors", q:"Volem que un condensador de <b>100 µF</b> tardi <b>10 s</b> a carregar-se (t ≈ 5·R·C). Quina resistència necessitam?", o:["20 kΩ","2 kΩ","200 kΩ","100 kΩ","50 Ω"], c:0, h:"Aïlla R: R = t / (5 · C), amb C en farads.", e:"R = 10 / (5 · 0,0001) = 20.000 Ω = 20 kΩ."},
+ {t:"Condensadors", q:"Volem <b>duplicar</b> el temps de càrrega d'un temporitzador RC <b>sense canviar els condensadors</b>. Què hem de fer?", o:["Duplicar el valor de la resistència","Reduir la resistència a la meitat","Duplicar la tensió de la font","Afegir un condensador igual en sèrie","Treure la resistència"], c:0, h:"A t ≈ 5·R·C, si C no canvia, què has de canviar perquè t sigui el doble?", e:"El temps és proporcional a R. Doble R → doble temps."},
+ {t:"LED RGB", q:"LED RGB d'ànode comú a <b>+5 V</b>. El <b>verd</b> funciona amb <b>3 V</b> i <b>20 mA</b>. Quina resistència necessita aquest color?", o:["100 Ω","150 Ω","250 Ω","400 Ω","160 Ω"], c:0, h:"Cada color es calcula com un LED normal: (5 − V<sub>LED</sub>) / I.", e:"R = (5 − 3) / 0,02 = 100 Ω. El vermell (2 V) necessitaria 150 Ω."},
+ {t:"LED RGB", q:"LED RGB a <b>5 V</b> amb els tres colors encesos alhora, <b>20 mA</b> cada un. Quina potència subministra la font?", o:["0,30 W","0,14 W","0,10 W","0,06 W","0,20 W"], c:0, h:"Els tres corrents se sumen. Després P = V<sub>FONT</sub> · I<sub>total</sub>.", e:"I<sub>T</sub> = 3 · 20 = 60 mA; P = 5 · 0,06 = 0,30 W."},
+ {t:"LED RGB", q:"Per al <b>vermell</b> (2 V) d'un LED RGB a 5 V només tenim resistències de <b>220 Ω</b> (en lloc de 150 Ω). Què passarà?", o:["Hi circularan ≈ 13,6 mA: farà menys llum però no perilla","Hi circularan ≈ 20 mA: farà la mateixa llum","Hi circularan ≈ 22,7 mA: es farà malbé","Hi circularan ≈ 9,1 mA: no s'encendrà","No hi circularà corrent"], c:0, h:"I = (5 − 2) / 220. Compara-ho amb els 20 mA de funcionament.", e:"I = 3 / 220 ≈ 13,6 mA: menys de 20 mA, fa menys llum però el LED no perilla."},
+ {t:"LED en paral·lel", q:"Font de <b>9 V</b> amb dues branques en paral·lel: A = LED vermell (2 V) + 350 Ω; B = LED blau (3 V) + 600 Ω. Quin corrent dona la font?", o:["30 mA","20 mA","10 mA","15 mA","9,5 mA"], c:0, h:"Calcula el corrent de cada branca per separat. En paral·lel, els corrents se sumen.", e:"I<sub>A</sub> = 7 / 350 = 20 mA; I<sub>B</sub> = 6 / 600 = 10 mA. Total: 30 mA."},
+ {t:"LED en paral·lel", q:"Al circuit anterior (9 V, corrent total 30 mA), quina potència subministra la <b>font</b>?", o:["0,27 W","0,14 W","0,20 W","0,09 W","2,7 W"], c:0, h:"P<sub>font</sub> = V<sub>FONT</sub> · I<sub>total</sub>.", e:"P = 9 · 0,03 = 0,27 W, que és la suma de les potències de les resistències i dels LEDs."},
+ {t:"Díodes", q:"Una pila alimenta dues branques en paral·lel: la 1 amb D1 en <b>sentit directe</b> i la bombeta L1; la 2 amb D2 en <b>sentit invers</b> i la bombeta L2. Si <b>invertim la pila</b>, què passa?", o:["S'encén L2 i s'apaga L1","S'encenen totes dues","No s'encén cap","Continua encesa només L1","S'encén L2 i L1 continua encesa"], c:0, h:"En invertir la pila, cada díode canvia de polarització.", e:"D2 queda en directa (L2 s'encén) i D1 en inversa (L1 s'apaga)."},
+ {t:"Díodes", q:"En el mateix circuit (pila sense invertir), <b>D2 queda curtcircuitat</b> per una avaria. Què passa?", o:["S'encenen L1 i L2","Només s'encén L1","Només s'encén L2","No s'encén cap","S'encén L2 i s'apaga L1"], c:0, h:"Un díode curtcircuitat es comporta com un cable: ja no bloqueja res.", e:"D1 continua en directa (L1 encesa) i D2 ja no bloqueja el corrent: L2 també s'encén."},
+ {t:"Díodes", q:"En el mateix circuit (pila sense invertir), <b>D1 queda obert</b> per una avaria. Què passa?", o:["No s'encén cap bombeta","S'encenen L1 i L2","Només s'encén L1","Només s'encén L2","S'encén L1 amb més intensitat"], c:0, h:"Un díode obert talla la seva branca. I la branca 2 ja estava bloquejada per D2.", e:"La branca 1 queda tallada (L1 apagada) i D2 continua en inversa (L2 apagada)."},
+ {t:"Tolerància", bands:["verd","blau","vermell","daurat"], q:"Desconnectada del circuit, mesuram <b>5,92 kΩ</b> a aquesta resistència <i>(verd · blau · vermell · daurat)</i>. És compatible amb la tolerància?", o:["No: el màxim admès és 5,88 kΩ","Sí: el màxim admès és 6,16 kΩ","Sí: és més gran que el valor nominal","No: el màxim admès és 5,61 kΩ","Sí: el rang és de 5,32 a 5,92 kΩ"], c:0, h:"Descodifica (verd = 5, blau = 6, vermell = ×100, daurat = ±5%) i calcula el màxim.", e:"5,6 kΩ ±5% → variació 280 Ω → rang 5,32–5,88 kΩ. 5,92 kΩ queda fora."},
+ {t:"Potenciòmetre", q:"Un potenciòmetre de <b>10 kΩ</b> està connectat entre <b>+10 V</b> i 0 V. Per obtenir <b>6 V</b> al cursor, quina resistència hi ha d'haver entre el cursor i cada extrem?", o:["6 kΩ cap a 0 V i 4 kΩ cap a +10 V","4 kΩ cap a 0 V i 6 kΩ cap a +10 V","5 kΩ cap a cada extrem","6 kΩ cap a cada extrem","10 kΩ cap a 0 V i 0 kΩ cap a +10 V"], c:0, h:"És un divisor: la tensió del cursor és la que cau a la part entre el cursor i 0 V.", e:"10 · R<sub>baix</sub> / 10 = 6 → R<sub>baix</sub> = 6 kΩ; la resta, 4 kΩ, cap a +10 V."},
+ {t:"Transistors - teoria", q:"Quan el transistor treballa <b>en actiu</b> com a amplificador, quina relació hi ha entre els corrents?", o:["I<sub>C</sub> = β · I<sub>B</sub>","I<sub>B</sub> = β · I<sub>C</sub>","I<sub>C</sub> = I<sub>B</sub> + β","I<sub>C</sub> = I<sub>B</sub>","I<sub>C</sub> = I<sub>B</sub> / β"], c:0, h:"β és el <b>guany</b>: un corrent petit de base es converteix en un de col·lector molt més gran.", e:"El corrent de col·lector és el de base multiplicat pel guany β."},
+ {t:"Transistors - teoria", q:"Quina afirmació sobre el transistor com a <b>interruptor</b> és correcta?", o:["Amb corrent a la base passa a saturació i deixa circular corrent entre col·lector i emissor","Amb I<sub>B</sub> = 0 el transistor deixa passar el màxim corrent","El transistor necessita un cursor per commutar","En tall, I<sub>C</sub> = β · I<sub>B</sub> és màxim","El transistor commuta segons la llum que hi arriba"], c:0, h:"Recorda els dos estats: tall (interruptor obert) i saturació (interruptor tancat). Qui els controla?", e:"I<sub>B</sub> = 0 → tall (interruptor obert). Amb corrent a la base → saturació: interruptor tancat."},
+ {t:"Circuits integrats", q:"Quin és un avantatge dels <b>circuits integrats</b> respecte de muntar els components per separat?", o:["Aparells més petits, lleugers i econòmics, sovint amb menys consum","No necessiten alimentació","Sempre funcionen amb 220 V","Només poden treballar amb senyals analògics","No tenen pins de connexió"], c:0, h:"Pensa en com han canviat de mida els mòbils i els ordinadors.", e:"Integrar molts components diminuts en un sol xip fa els aparells més petits, lleugers, econòmics i eficients."}
+]};
+
+const TOTAL = 15, WEIGHT = {1:0.6, 2:0.8, 3:1}, HINT_FACTOR = 0.5, LETTERS = "ABCDE";
+const COLORS = {negre:"#000",marro:"#7b4a1e",vermell:"#d00",taronja:"#f28c00",groc:"#f6d000",verd:"#1f9a3a",blau:"#1d5fd1",violeta:"#7a3fb5",gris:"#888",blanc:"#fff",daurat:"#c9a227",platejat:"#c0c0c0"};
+const SEEN = {1:new Set(),2:new Set(),3:new Set()}; // preguntes vistes en intents anteriors (dins la mateixa sessió)
+
+/* Consells d'estudi per tema (remeten als apunts i exercicis de la UdP 3) */
+const TOPIC = {
+ "Teoria":["Conceptes i components","Repassa els apartats 1 i 2 de la Teoria: electricitat i electrònica, analògica i digital, components passius i actius, i com es comporta cada component (LDR, NTC, PTC, díode, LED, condensador)."],
+ "Unitats":["Unitats i prefixos","Practica els canvis d'unitats: k = ×1.000, M = ×1.000.000; µF = 10⁻⁶ F, nF = 10⁻⁹ F. Fes tots els càlculs en Ω, A, V, F i s."],
+ "Codi de colors":["Codi de colors","Fes de nou els exercicis 4 i 5 dels Exercicis guiats. Bandes 1 i 2: xifres; banda 3: multiplicador; banda 4: tolerància. Comprova sempre el resultat en Ω."],
+ "Tolerància":["Tolerància","Repeteix l'exercici 6 dels guiats: variació = valor nominal × % / 100; mínim = nominal − variació; màxim = nominal + variació."],
+ "LED - tolerància":["Tolerància","Repeteix l'exercici 6 dels guiats i el 2 de repàs: per al cas més desfavorable usa la resistència mínima possible."],
+ "LED":["LEDs i resistència de protecció","Repassa els exercicis 10 i 11 dels guiats i el 2 de repàs. R = (V<sub>FONT</sub> − V<sub>LED</sub>) / I, amb el corrent en A."],
+ "LED RGB":["LED RGB","Repassa l'exercici 11 de repàs: cada color té la seva tensió i necessita la seva pròpia resistència."],
+ "LED en paral·lel":["LEDs en paral·lel","Repassa l'exercici 3 de repàs: calcula cada branca per separat i suma els corrents."],
+ "Potència":["Potència","Repassa l'exercici 12 dels guiats: primer el corrent real, després P<sub>R</sub> = V<sub>R</sub> · I i P<sub>T</sub> = V<sub>FONT</sub> · I."],
+ "Divisor de tensió":["Divisor de tensió","Repassa els exercicis 7, 8 i 9 dels guiats i el 4 de repàs. La resistència on mesures la sortida va al numerador."],
+ "Potenciòmetre":["Potenciòmetre","El potenciòmetre és un divisor de tensió: la tensió del cursor és la de la part entre el cursor i 0 V (exercici 4 de repàs)."],
+ "Sensors":["Sensors en divisors","Repassa els exercicis 13, 14 i 15 dels guiats i el 5 i el 6 de repàs: decideix primer si la resistència del sensor puja o baixa i després on mesures."],
+ "Condensadors":["Condensadors","Repassa els exercicis 18, 19 i 20 dels guiats i el 7 de repàs. En sèrie i en paral·lel es calcula a la inversa que les resistències; t ≈ 5·R·C amb R en Ω i C en F."],
+ "Díodes":["Díodes","Repassa l'exercici 17 dels guiats i el 8 de repàs: dibuixa el corrent convencional del + al − i comprova el sentit de cada díode."],
+ "Circuits integrats":["Circuits integrats","Repassa l'apartat 3.2 de la Teoria: el 555 (monoestable i astable), l'LM35 i el DHT11."],
+ "Transistors - teoria":["Transistors","Repassa l'apartat 3.1 de la Teoria: terminals E, B i C; tall (interruptor obert), saturació (interruptor tancat) i amplificació I<sub>C</sub> = β · I<sub>B</sub>."]
+};
+
+function buildTips(){
+  const tips=[], weak={};
+  S.log.forEach(r=>{ if(!r.ok||r.hint){ const k=TOPIC[r.t]?TOPIC[r.t][0]:r.t; (weak[k]=weak[k]||{n:0,txt:(TOPIC[r.t]||["",""])[1]}).n++; } });
+  const g=S.grade, hints=S.log.filter(r=>r.hint).length;
+  if(g>=8) tips.push(["Molt bon resultat","Domines la unitat. Per consolidar-ho, resol els exercicis de repàs de nivell alt sense mirar les solucions."]);
+  else if(g>=5) tips.push(["Vas pel bon camí","Tens la base. Centra't en els temes de sota i torna a fer l'activitat per intentar arribar i mantenir-te al nivell 3."]);
+  else tips.push(["Cal repassar","Torna a llegir la Teoria i els Apunts guiats abans de fer més exercicis. Després repeteix aquesta activitat: veuràs preguntes noves."]);
+  Object.entries(weak).sort((a,b)=>b[1].n-a[1].n).forEach(([k,v])=>tips.push([k+" ("+v.n+(v.n>1?" preguntes":" pregunta")+" fallada o amb pista)",v.txt]));
+  if(hints>=4) tips.push(["Ús de pistes","Has fet servir "+hints+" pistes. Intenta primer resoldre-ho tot sol amb paper i calculadora, i deixa la pista per quan no sàpigues per on començar."]);
+  if(S.log.some(r=>!r.ok&&r.level>=2)) tips.push(["Abans de respondre","Escriu la fórmula, substitueix amb unitats i comprova que el resultat té sentit (per exemple, un LED no sol passar de 20 mA)."]);
+  return tips;
+}
+
+let S;
+const $ = id => document.getElementById(id);
+const fmt = (x,d=1) => x.toFixed(d).replace(".",",");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* Taula del codi de colors (la mateixa que es fa servir a classe) */
+const CTAB=[["Negre","#222","#fff","0","0","×1",""],["Marró","#a8784c","#fff","1","1","×10","1%"],["Vermell","#c4281c","#fff","2","2","×100","2%"],["Taronja","#f0b67a","#000","3","3","×1.000",""],["Groc","#f9dc83","#000","4","4","×10.000",""],["Verd","#9fcb8b","#000","5","5","×100.000",""],["Blau","#79a1e5","#000","6","6","×1.000.000",""],["Violeta","#8e7fc3","#fff","7","7","",""],["Gris","#b9b9b9","#000","8","8","",""],["Blanc","#fff","#000","9","9","",""],["Daurat","#e9cf4e","#000","","","","5%"],["Platejat","#d6d6d6","#000","","","","10%"],["Sense color","#fff","#000","","","","20%"]];
+function colorTable(){
+  return `<table class="ctab"><thead><tr><th>Ordre</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>`+
+    CTAB.map(r=>`<tr><td class="c" style="background:${r[1]};color:${r[2]}">${r[0]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="r">${r[5]}</td><td>${r[6]}</td></tr>`).join("")+
+    `</tbody><caption>Bandes 1 i 2: xifres · Banda 3: multiplicador · Banda 4: tolerància</caption></table>`;
+}
+
+function resistorSVG(b){
+  const x=[78,100,122,160];
+  return `<svg width="260" height="70" viewBox="0 0 260 70" role="img" aria-label="Resistència amb bandes ${b.join(', ')}">
+   <line x1="0" y1="35" x2="260" y2="35" stroke="#555" stroke-width="4"/>
+   <rect x="55" y="14" width="150" height="42" rx="16" fill="#e8d3a8" stroke="#000" stroke-width="2"/>
+   ${b.map((c,i)=>`<rect x="${x[i]}" y="15" width="12" height="40" fill="${COLORS[c]}" stroke="#00000033"/>`).join("")}
+  </svg>`;
+}
+
+function start(){
+  const name=$("iName").value.trim(), g=document.querySelector('input[name=g]:checked');
+  if(!name||!g){ $("startErr").textContent="Escriu el nom i llinatges i marca el grup."; return; }
+  $("startErr").textContent="";
+  S={name,group:g.value,level:2,streak:0,n:0,used:{1:new Set(),2:new Set(),3:new Set()},log:[],maxLevel:2};
+  $("hName").textContent=name;
+  $("hGroup").textContent=["A","B","C","D"].map(x=>(x===g.value?"☒":"🔲")+x).join(" ");
+  $("hGrade").innerHTML="&nbsp;";
+  $("vStart").classList.add("hidden"); $("vEnd").classList.add("hidden"); $("vQuiz").classList.remove("hidden");
+  $("flash").innerHTML="";
+  ask();
+}
+
+/* Mai repeteix una pregunta dins el mateix intent; si es torna a començar, prioritza les que encara no ha vist */
+function pick(level){
+  const free=BANK[level].map((_,i)=>i).filter(i=>!S.used[level].has(i));
+  const fresh=free.filter(i=>!SEEN[level].has(i));
+  const pool=fresh.length?fresh:free;
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  S.used[level].add(idx); SEEN[level].add(idx);
+  if(SEEN[level].size>=BANK[level].length) SEEN[level].clear();
+  return BANK[level][idx];
+}
+
+function ask(){
+  const q=pick(S.level); S.cur=q; S.n++; S.hint=false;
+  [...$("lvlBar").children].forEach((d,i)=>d.classList.toggle("on",i+1===S.level));
+  $("counter").textContent=`Pregunta ${S.n} de ${TOTAL}`;
+  $("prog").style.width=((S.n-1)/TOTAL*100)+"%";
+  $("qText").innerHTML=`<span class="n">${S.n}.</span>${q.q}<span class="tag">${q.t}</span>`;
+  const needTable = q.t==="Codi de colors" || !!q.bands;
+  $("qFig").innerHTML=(q.bands?resistorSVG(q.bands):"")+(needTable?colorTable():"");
+  $("qFig").style.display=needTable?"flex":"none";
+  $("qFb").innerHTML=""; $("qHint").innerHTML=""; $("bNext").classList.add("hidden");
+  const v=WEIGHT[S.level];
+  $("bHint").disabled=false;
+  $("bHint").textContent=`💡 Pista (aquesta pregunta passa de ${fmt(v)} a ${fmt(v*HINT_FACTOR)} punts)`;
+  const order=shuffle(q.o.map((_,i)=>i));
+  $("qOpts").innerHTML="";
+  order.forEach((oi,k)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.oi=oi;
+    b.innerHTML=`<span class="k">${LETTERS[k]}</span><span class="t">${q.o[oi]}</span>`;
+    b.onclick=()=>answer(oi);
+    $("qOpts").appendChild(b);
+  });
+}
+
+function showHint(){
+  if(S.hint) return;
+  S.hint=true; $("bHint").disabled=true; $("bHint").textContent="💡 Pista utilitzada";
+  $("qHint").innerHTML=`<div class="hintbox"><b>Pista:</b> ${S.cur.h}</div>`;
+}
+
+function answer(oi){
+  const q=S.cur, ok=oi===q.c, lvl=S.level;
+  $("bHint").disabled=true;
+  [...$("qOpts").children].forEach(b=>{
+    b.disabled=true; const i=+b.dataset.oi;
+    if(i===q.c) b.classList.add("right"); else if(i===oi) b.classList.add("wrong"); else b.classList.add("dim");
+  });
+  const pts = ok ? WEIGHT[lvl]*(S.hint?HINT_FACTOR:1) : 0;
+  S.log.push({n:S.n,level:lvl,q:q.q,t:q.t,ok,hint:S.hint,pts,chosen:q.o[oi],correct:q.o[q.c]});
+  let move="";
+  if(ok){ S.streak++; if(S.streak>=2&&S.level<3){S.level++;S.streak=0;move="up";} }
+  else { S.streak=0; if(S.level>1){S.level--;move="down";} }
+  S.maxLevel=Math.max(S.maxLevel,S.level);
+  const ptsTxt = ok ? ` (+${fmt(pts)} punts${S.hint?" amb pista":""})` : "";
+  $("qFb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b class="h">${ok?"✔ Correcte!"+ptsTxt:"✘ No és correcte."}</b>${ok?"":"La resposta correcta és: <b>"+q.o[q.c]+"</b>.<br>"}${q.e}</div>`;
+  S.pending=move;
+  $("bNext").textContent = S.n>=TOTAL ? "Veure resultats" : "Següent";
+  $("bNext").classList.remove("hidden"); $("bNext").focus();
+}
+
+function next(){
+  if(S.n>=TOTAL) return finish();
+  const m=S.pending;
+  $("flash").innerHTML = m==="up" ? `<div class="flash up">⬆ Molt bé! Puges al nivell ${S.level}.</div>` : m==="down" ? `<div class="flash down">⬇ Baixes al nivell ${S.level} per reforçar.</div>` : "";
+  ask(); window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function finish(){
+  $("prog").style.width="100%";
+  const pts=S.log.reduce((s,r)=>s+r.pts,0);
+  const grade=Math.round(pts/TOTAL*100)/10, gradeStr=fmt(grade);
+  const per=[1,2,3].map(l=>{const r=S.log.filter(x=>x.level===l);return {l,n:r.length,ok:r.filter(x=>x.ok).length,hints:r.filter(x=>x.hint).length,pts:r.reduce((s,x)=>s+x.pts,0)};});
+  const okTot=S.log.filter(r=>r.ok).length, hintTot=S.log.filter(r=>r.hint).length;
+  S.grade=grade; S.gradeStr=gradeStr; S.per=per; S.okTot=okTot; S.hintTot=hintTot; S.pts=pts; S.date=new Date();
+  S.tips=buildTips();
+  $("tips").innerHTML=S.tips.map(t=>`<li><b>${t[0]}.</b> ${t[1]}</li>`).join("");
+  $("pdfMsg").textContent="";
+  $("hGrade").textContent=gradeStr;
+  $("vQuiz").classList.add("hidden"); $("vEnd").classList.remove("hidden");
+  const msg = grade>=8?"Excel·lent feina! Domines la unitat.": grade>=6.5?"Molt bé! Tens una base sòlida.": grade>=5?"Aprovat. Repassa les preguntes que has fallat.":"Cal repassar. Torna a llegir la teoria i fes de nou l'activitat.";
+  $("endMsg").innerHTML=`Nota: ${gradeStr} / 10 · <span>${okTot} encerts de ${TOTAL} · Pistes: ${hintTot} · Nivell màxim assolit: ${S.maxLevel}. ${msg}</span>`;
+  $("resTable").innerHTML=`<tr><th>Nivell</th><th>Preguntes</th><th>Encerts</th><th>Pistes</th><th>Valor de l'encert</th><th>Punts</th></tr>`+
+    per.map(p=>`<tr><td><b>${p.l}</b></td><td>${p.n}</td><td>${p.ok}</td><td>${p.hints}</td><td>${fmt(WEIGHT[p.l])} <span class="small">(${fmt(WEIGHT[p.l]*HINT_FACTOR)} amb pista)</span></td><td>${fmt(p.pts,2)}</td></tr>`).join("")+
+    `<tr><td><b>Total</b></td><td>${TOTAL}</td><td>${okTot}</td><td>${hintTot}</td><td>—</td><td><b>${fmt(pts,2)}</b> / ${TOTAL}</td></tr>`;
+  $("review").innerHTML=S.log.map(r=>`<li class="${r.ok?"":"ko"}"><b>${r.n}. [N${r.level}] ${r.ok?"✔":"✘"}${r.hint?" 💡":""}</b> ${r.q}<span class="ans">${r.ok?"Resposta: "+r.correct:"La teva: "+r.chosen+" · Correcta: "+r.correct}</span></li>`).join("");
+  const d=new Date();
+  $("summary").value=
+`UdP 3 - Electrònica analògica - Activitat multinivell
+Alumne/a: ${S.name} · Grup: ${S.group} · Data: ${d.toLocaleDateString("ca-ES")} ${d.toLocaleTimeString("ca-ES",{hour:"2-digit",minute:"2-digit"})}
+Nota: ${gradeStr}/10 · Encerts: ${okTot}/${TOTAL} · Pistes: ${hintTot} · Nivell màxim: ${S.maxLevel}
+Per nivells: N1 ${per[0].ok}/${per[0].n} · N2 ${per[1].ok}/${per[1].n} · N3 ${per[2].ok}/${per[2].n}
+Recorregut: ${S.log.map(r=>"N"+r.level+(r.ok?"✔":"✘")+(r.hint?"P":"")).join(" ")}
+Fallades: ${S.log.filter(r=>!r.ok).map(r=>r.n+" ("+r.t+")").join(", ")||"cap"}`;
+  $("copyMsg").textContent="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("bStart").onclick=start;
+$("bNext").onclick=next;
+$("bHint").onclick=showHint;
+function toStart(){
+  ["vEnd","vQuiz","confirmBox"].forEach(id=>$(id).classList.add("hidden"));
+  $("vStart").classList.remove("hidden");
+  $("hName").textContent=""; $("hGroup").textContent="🔲A 🔲B 🔲C 🔲D"; $("hGrade").innerHTML="&nbsp;";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("bAgain").onclick=toStart;
+$("bRestart").onclick=()=>$("confirmBox").classList.remove("hidden");
+$("bNo").onclick=()=>$("confirmBox").classList.add("hidden");
+$("bYes").onclick=toStart;
+
+/* ---------- Informe PDF (jsPDF + capacitat de descàrrega) ---------- */
+const latin = t => String(t)
+  .replace(/<sub>(.*?)<\/sub>/g,"$1").replace(/<br>/g," ").replace(/<[^>]+>/g,"")
+  .replace(/&nbsp;/g," ").replace(/kΩ/g,"kohm").replace(/MΩ/g,"Mohm").replace(/Ω/g,"ohm")
+  .replace(/≈/g,"aprox.").replace(/[→]/g,"->").replace(/[−–]/g,"-").replace(/⁻⁶/g,"^-6").replace(/⁻⁹/g,"^-9").replace(/⁻¹²/g,"^-12")
+  .replace(/β/g,"beta").replace(/[⬆️]/g,"").replace(/[^\x20-\xFF]/g,"").replace(/ {2,}/g," ").trim();
+
+function buildPdf(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm",format:"a4"});
+  const M=15.4, W=210-2*M; let y=M;
+  const RED=[204,0,0], INK=[153,0,0], TINT=[244,204,204], GREY=[217,217,217];
+  const cell=(x,yy,w,h,fill)=>{ if(fill){doc.setFillColor(...fill);doc.rect(x,yy,w,h,"FD");} else doc.rect(x,yy,w,h); };
+  doc.setLineWidth(0.53); doc.setDrawColor(0);
+  // Capçalera S4
+  const w1=W*0.686, w2=W-w1;
+  cell(M,y,w1,8,TINT); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(...INK);
+  doc.text(latin("UdP 3 - Electrònica analògica"),M+w1/2,y+5.5,{align:"center"});
+  cell(M+w1,y,w2,16); doc.setTextColor(0); doc.setFontSize(8); doc.text("QUALIFICACIÓ:",M+w1+w2/2,y+4,{align:"center"});
+  doc.setFontSize(20); doc.setTextColor(...INK); doc.text(S.gradeStr+" / 10",M+w1+w2/2,y+12.5,{align:"center"});
+  y+=8; cell(M,y,w1,8,RED); doc.setTextColor(255); doc.setFontSize(12); doc.text(latin("Activitat multinivell - Informe"),M+w1/2,y+5.5,{align:"center"});
+  y+=8; cell(M,y,w1,8); cell(M+w1,y,w2,8,GREY); doc.setTextColor(0); doc.setFontSize(11);
+  doc.text("NOM I LLINATGES: ",M+2,y+5.5); doc.setFont("helvetica","normal"); doc.text(latin(S.name),M+2+doc.getTextWidth("NOM I LLINATGES: ")+1,y+5.5);
+  doc.setFont("helvetica","bold"); doc.text("GRUP: "+S.group,M+w1+w2/2,y+5.5,{align:"center"});
+  y+=14;
+  doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text(latin(`Data: ${S.date.toLocaleDateString("ca-ES")} · Encerts: ${S.okTot} de ${TOTAL} · Pistes: ${S.hintTot} · Nivell màxim assolit: ${S.maxLevel}`),M,y); y+=8;
+
+  const section=(title)=>{ if(y>265){doc.addPage();y=M;} doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...INK); doc.text(latin(title),M,y); doc.setTextColor(0); y+=6; };
+  // Taula per nivells
+  section("Resultats per nivell");
+  const cols=[["Nivell",22],["Preguntes",28],["Encerts",24],["Pistes",22],["Valor encert",48],["Punts",W-144]];
+  let x=M; doc.setFontSize(10);
+  cols.forEach(([t,w])=>{cell(x,y,w,7,TINT);doc.setTextColor(...INK);doc.setFont("helvetica","bold");doc.text(t,x+w/2,y+4.8,{align:"center"});x+=w;});
+  y+=7; doc.setTextColor(0);
+  const rows=S.per.map(p=>[String(p.l),String(p.n),String(p.ok),String(p.hints),`${fmt(WEIGHT[p.l])} (${fmt(WEIGHT[p.l]*HINT_FACTOR)} amb pista)`,fmt(p.pts,2)]);
+  rows.push(["Total",String(TOTAL),String(S.okTot),String(S.hintTot),"-",fmt(S.pts,2)+" / "+TOTAL]);
+  rows.forEach((r,ri)=>{ x=M; r.forEach((v,i)=>{ const w=cols[i][1]; cell(x,y,w,7); doc.setFont("helvetica",ri===rows.length-1?"bold":"normal"); doc.text(v,x+w/2,y+4.8,{align:"center"}); x+=w; }); y+=7; });
+  y+=3; doc.setFont("helvetica","italic"); doc.setFontSize(8.5);
+  doc.text(latin("Nota = punts / 15 × 10. Encert: N1 0,6 · N2 0,8 · N3 1 punt; amb pista, la meitat. Error: 0 punts."),M,y); y+=8;
+
+  const para=(txt,size=10,style="normal",indent=0)=>{ doc.setFont("helvetica",style); doc.setFontSize(size); const lines=doc.splitTextToSize(latin(txt),W-indent); lines.forEach(l=>{ if(y>282){doc.addPage();y=M;} doc.text(l,M+indent,y); y+=size*0.45; }); };
+  section("Consells d'estudi");
+  S.tips.forEach(t=>{ doc.setFillColor(...INK); if(y>278){doc.addPage();y=M;} doc.rect(M,y-3,1.6,4,"F"); para(t[0],10.5,"bold",4); para(t[1],10,"normal",4); y+=2.5; });
+  y+=2;
+  section("Revisió de les respostes");
+  S.log.forEach(r=>{
+    doc.setTextColor(...(r.ok?[30,122,52]:RED));
+    para(`${r.n}. [Nivell ${r.level}] ${r.ok?"Correcta":"Incorrecta"}${r.hint?" · amb pista":""} · ${r.t}`,9.5,"bold");
+    doc.setTextColor(0); para(r.q,9.5,"normal",3);
+    para(r.ok?`Resposta: ${r.correct}`:`La teva: ${r.chosen}  ·  Correcta: ${r.correct}`,9,"italic",3); y+=1.8;
+  });
+  const pages=doc.getNumberOfPages();
+  for(let i=1;i<=pages;i++){ doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(120); doc.text(latin(`Tecnologia S4 · UdP 3 - Electrònica analògica · ${S.name} · pàgina ${i} de ${pages}`),M,292); }
+  return doc;
+}
+
+$("bPdf").onclick=async()=>{
+  const msg=$("pdfMsg");
+  if(!window.jspdf){ msg.textContent="No s'ha pogut carregar el generador de PDF. Copia el resum en text."; return; }
+  let dl=null; try{ dl = window.claude && await window.claude.use("downloads"); }catch(e){}
+  if(!dl){ dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}}; }
+  try{
+    const blob=buildPdf().output("blob");
+    const safe=S.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");
+    await dl.save({filename:`UdP3_Electronica_${S.group}_${safe||"alumne"}.pdf`, data:blob});
+    msg.textContent="Informe descarregat.";
+  }catch(e){
+    msg.textContent = e&&e.code==="declined" ? "Has cancel·lat la descàrrega." : e&&e.code==="rate_limited" ? "Espera un moment i torna-ho a provar." : "No s'ha pogut descarregar. Copia el resum en text.";
+  }
+};
+$("bCopy").onclick=async()=>{
+  try{ await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent="Resum copiat."; }
+  catch(e){ $("summary").select(); $("copyMsg").textContent="Selecciona el text i copia'l amb Ctrl+C."; }
+};
+</script>
+</body>
+</html>

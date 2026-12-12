@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banc d'engranatges (S2)</title>
+<meta name="claude:search" content="Simulador interactiu d'un tren d'engranatges de 2 a 4 rodes per a Tecnologia i digitalització I de 2n d'ESO, amb el disseny de les fitxes del curs: capçalera marró i taronja, taula de vores negres i tipografia Helvetica. Les rodes dentades giren sobre una quadrícula; es poden agafar i girar, es tria el nombre de rodes i les dents de cadascuna, dos tacòmetres i un tauler mostren les rpm i les voltes, i hi ha reptes amb solució.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fitxa de classe de 2n d'ESO (S2 Tecno): clara, plana, en català de les Illes, adreçada a l'alumne.
+   IDEA: la plantilla «Fitxa» del departament amb un banc de proves viu a dins.
+   PICTURE: un tren de 2 a 4 rodes dentades (evolvent a 20°) girant sobre paper mil·limetrat.
+   COLOUR and TYPE: tokens S2 (orange-800 veu del sistema, orange-500 cel·la forta, orange-100 ressaltat, ink a les vores); Helvetica Neue Light i negreta; Barlow Condensed als xips.
+   LAYOUT: logo i taula de capçalera, apartats numerats, banc (escenari, tauler i instruments) i reptes; sense ombres, degradats ni cantonades arrodonides. */
+:root{color-scheme:light;
+  --brand-brown:#a96324;--orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --border-table:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--border-table) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);text-align:justify;max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto;border:var(--border-table) solid var(--ink);background:var(--paper)}
+.esc{grid-column:1;grid-row:1;position:relative;min-height:380px;border-right:var(--border-table) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.esc svg.agafat{cursor:grabbing}
+.esc svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-5px}
+.caixeti{position:absolute;top:14px;left:14px;margin:0;border-collapse:collapse;background:var(--paper);font-size:13px;pointer-events:none}
+.caixeti td{border:1.5px solid var(--ink);padding:4px 8px;white-space:nowrap}
+.caixeti td:first-child{background:var(--orange-100);color:var(--orange-800);font-weight:700}
+.pista{position:absolute;top:14px;right:14px;margin:0;padding:7px 10px;background:var(--orange-500);border:var(--border-table) solid var(--ink);color:var(--ink);font-weight:700;font-size:14px;pointer-events:none;transition:opacity .3s}
+.esc.tocat .pista{opacity:0}
+.eix{fill:none;stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:14 5 2 5;vector-effect:non-scaling-stroke}
+.prim{fill:none;stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.contacte{fill:var(--orange-500);stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.onda{fill:none;stroke:var(--orange-800);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:onda 2.6s cubic-bezier(.2,.6,.3,1) infinite}
+.onda+.onda{animation-delay:1.3s}
+@keyframes onda{0%{transform:scale(1);opacity:.8}70%{opacity:0}100%{transform:scale(2.6);opacity:0}}
+.gir path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.gir polygon{fill:var(--ink)}
+.rot{fill:var(--ink);font-family:var(--font-sans);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.rot .fi{font-weight:300}
+
+.pan{grid-column:2;grid-row:1/3;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.rellotges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel{border:var(--border-table) solid var(--ink);padding:8px 6px;text-align:center}
+.rel svg{width:100%;height:auto;display:block}
+.rel b{display:block;font-size:24px;line-height:1.15;white-space:nowrap}
+.rel b small{font-size:14px;font-weight:300}
+.rel>span{font-size:14px;line-height:1.25;display:block}
+.formula{border:2px solid var(--brand-brown);background:var(--paper);padding:8px 12px;font-family:"Times New Roman",Times,serif;font-style:italic;font-size:22px;color:var(--ink)}
+.formula p{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;white-space:nowrap}
+.formula p+p{margin-top:6px}
+.formula .n{font-style:normal;font-family:var(--font-sans);font-weight:700;font-size:18px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-size:.85em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px}
+.formula .a{color:var(--blue-ink)}.formula .v{color:var(--orange-800)}
+.llegenda{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.35}
+.llegenda b{display:inline-block;min-width:1.2em;color:var(--orange-800)}
+.nota-mid{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.tipus{margin:0;display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.35}
+.sentit{margin:0;font-size:15px;line-height:1.35}
+.badge{flex:none;font:700 17px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.badge.mult{background:var(--yellow-tint);color:var(--yellow-ink)}.badge.red{background:var(--teal-tint);color:var(--teal-ink)}.badge.igual{background:var(--orange-100);color:var(--orange-900)}
+
+.ctrl{grid-column:1;grid-row:2;border-right:var(--border-table) solid var(--ink);border-top:var(--border-table) solid var(--ink);padding:12px 16px 16px;display:grid;gap:12px}
+.ctrl-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 24px;align-items:end}
+.seg,.sel{display:grid;grid-template-columns:repeat(4,1fr);border:var(--border-table) solid var(--ink)}
+.seg{grid-template-columns:repeat(5,46px)}
+.seg button,.sel button{min-height:42px;background:var(--paper);color:var(--ink);border:0;border-right:var(--border-table) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer;transition:background-color .15s}
+.seg button:last-child,.sel button:last-child{border-right:0}
+.seg button:hover,.sel button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true],.sel button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.sel button:focus-visible{outline:3px solid var(--orange-800);outline-offset:-5px}
+.motor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.motor input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.motor output{font-weight:700;font-size:17px;min-width:5.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--border-table) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer;transition:background-color .15s}
+.boto:hover{background:var(--orange-100)}
+.boto:focus-visible,.motor input:focus-visible{outline:3px solid var(--orange-800);outline-offset:2px}
+.tauler{border-top:1px solid var(--grey-300)}
+.dents{display:grid;grid-template-columns:44px 72px 44px;width:max-content;border:var(--border-table) solid var(--ink)}
+.dents button{min-height:40px;background:var(--paper);color:var(--ink);border:0;border-radius:0;font:700 20px/1 var(--font-sans);cursor:pointer;transition:background-color .15s}
+.dents button:hover{background:var(--orange-100)}
+.dents button:active{background:var(--orange-500)}
+.dents input{width:100%;min-height:40px;border:0;border-left:var(--border-table) solid var(--ink);border-right:var(--border-table) solid var(--ink);border-radius:0;background:var(--orange-100);color:var(--ink);font:700 18px var(--font-sans);text-align:center;-moz-appearance:textfield;appearance:textfield}
+.dents input::-webkit-inner-spin-button,.dents input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dents button:focus-visible,.dents input:focus-visible{outline:3px solid var(--orange-800);outline-offset:-5px}
+.fila{display:grid;grid-template-columns:120px minmax(0,1fr) 80px 80px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grey-300)}
+.fila.cap-f{font-weight:700;font-size:14px;color:var(--orange-800);padding:6px 0 4px}
+.nomr{font-weight:700;font-size:16px;line-height:1.15;display:grid;grid-template-columns:14px auto;column-gap:7px;align-items:center}
+.nomr i{width:12px;height:12px;border:1.5px solid var(--ink)}
+.nomr small{grid-column:2;font-weight:300;font-size:13px;color:var(--ink-soft)}
+.num{text-align:right;font-size:17px;white-space:nowrap}
+
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0;text-align:justify}
+.intro{margin:0 0 12px;max-width:82ch;text-align:justify}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--border-table) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{font-size:16px;line-height:1.35;margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));text-align:justify}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.esc,.ctrl,.pan{grid-column:1;grid-row:auto}.pan{order:2}
+  .ctrl{border-right:0;border-top:0;border-bottom:var(--border-table) solid var(--ink)}.esc{border-right:0;border-bottom:var(--border-table) solid var(--ink);min-height:360px}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.ctrl-top{grid-template-columns:minmax(0,1fr)}.ctrl-top>*{justify-self:stretch}.esc{min-height:300px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}
+  .seg{width:max-content}.fila{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px}.fila .dents{grid-column:1/-1;grid-row:2}.fila.cap-f{display:none}
+  .num{text-align:left}.num::before{content:attr(data-l) ": ";font-weight:300;font-size:14px}
+  .repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}.caixeti{display:none}}
+@media(prefers-reduced-motion:reduce){.onda{animation:none;opacity:0}.pista,.seg button,.sel button,.boto{transition:none}}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Banc d'engranatges</td></tr></table>
+
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li><b>Agafa una roda</b> amb el ratolí o el dit i fes-la girar. També la pots moure amb les fletxes del teclat.</li>
+    <li>Tria quantes <b>rodes</b> té el tren (de 2 a 6) i escriu quantes <b>dents</b> té cadascuna (de 8 a 60). També les pots canviar d'una en una amb els botons <b>−</b> i <b>+</b>.</li>
+    <li>Canvia la <b>velocitat del motor</b>, que mou la roda 1. La <b>marca taronja</b> de cada roda t'ajuda a comptar les voltes.</li>
+    <li>Mira al tauler les <b>rpm</b> i les <b>voltes</b> de cada roda, i comprova-les amb la fórmula.</li>
+    <li>Resol els <b>reptes</b> de l'apartat 4.</li>
+  </ol>
+
+  <h2 class="s2-section" id="banc"><span class="num">2.</span> <b>Banc</b> de proves</h2>
+  <section class="maq" aria-label="Banc d'engranatges">
+    <div class="esc" id="esc">
+      <svg id="svg" viewBox="0 0 820 400" preserveAspectRatio="xMidYMid meet" role="application" tabindex="0"
+           aria-label="Banc d'engranatges. Amb les fletxes esquerra i dreta gires les rodes; amb el ratolí o el dit, les agafes.">
+        <g id="cam"><g id="fix"></g><g id="rodes"></g><g id="dalt"></g></g>
+      </svg>
+      <table class="caixeti" aria-hidden="true"><tr><td>Mòdul</td><td>m = 10 mm</td></tr></table>
+      <p class="pista" aria-hidden="true">Agafa una roda i gira-la</p>
+    </div>
+
+    <div class="pan">
+      <p class="s2-sub">Tacòmetres</p>
+      <div class="rellotges">
+        <div class="rel"><svg id="t1" viewBox="0 0 160 96" aria-hidden="true"></svg><b><span id="v1">0,0</span> <small>rpm</small></b><span>n<sub>1</sub> roda 1 (motriu)</span></div>
+        <div class="rel"><svg id="t2" viewBox="0 0 160 96" aria-hidden="true"></svg><b><span id="v2">0,0</span> <small>rpm</small></b><span id="nom2">n<sub>2</sub> roda 2 (sortida)</span></div>
+      </div>
+      <p class="s2-sub">Velocitat de sortida</p>
+      <div class="formula">
+        <p>n<sub class="nN">2</sub> = n<sub>1</sub> × <span class="fr"><span>z<sub>1</sub></span><span>z<sub class="nN">2</sub></span></span></p>
+        <p class="n">= <span class="a" id="f1">0,0</span> × <span class="fr"><span id="fz1">20</span><span id="fzn">14</span></span> = <span class="v" id="f2">0,0</span> rpm</p>
+      </div>
+      <ul class="llegenda">
+        <li><b>n</b> velocitat de gir, en rpm</li>
+        <li><b>z</b> nombre de dents</li>
+        <li><b>1</b> roda motriu, la que mou el motor</li>
+        <li><b class="nN">2</b> roda de sortida, l'última del tren</li>
+      </ul>
+      <p class="nota-mid" id="fmid" hidden>Les rodes intermèdies no canvien la velocitat de sortida: només en canvien el sentit de gir.</p>
+      <p class="tipus" id="tipus"></p>
+      <p class="sentit" id="sentit"></p>
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-top">
+        <div><p class="s2-sub">Nombre de rodes</p>
+          <div class="seg" id="nrodes" role="group" aria-label="Nombre de rodes del tren"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button></div></div>
+        <div><p class="s2-sub"><label for="motor">Motor (mou la roda 1)</label></p>
+          <div class="motor"><input type="range" id="motor" min="0" max="20" step="0.5" value="6"><output id="motor-v" for="motor">6,0 rpm</output></div></div>
+        <button type="button" class="boto" id="zero">Posa les voltes a zero</button>
+      </div>
+      <div class="tauler">
+        <div class="fila cap-f" aria-hidden="true"><span>Roda</span><span>Dents (z), de 8 a 60</span><span class="num">rpm</span><span class="num">Voltes</span></div>
+        <div id="files"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Relació de transmissió</p><p>Es calcula dividint les <b>dents de la roda motriu</b> entre les <b>dents de la roda de sortida</b>. Si la de sortida en té menys, gira més de pressa; si en té més, més a poc a poc.</p></div>
+    <div><p class="s2-sub">Sentit de gir</p><p>Dues rodes que engranen giren en <b>sentits contraris</b>. Per això, en un tren, la roda 1 i la roda 3 giren en el mateix sentit.</p></div>
+    <div><p class="s2-sub">Rodes intermèdies</p><p>Les rodes del mig <b>no canvien la velocitat</b> de la roda de sortida: només en canvien el <b>sentit de gir</b>.</p></div>
+  </div>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Reptes</b></h2>
+  <p class="intro">Pensa la resposta i escriu-la a la llibreta. Després comprova-la al banc amb <b>Prova-ho</b> i, si vols, mira la solució.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>La roda 1 té <b>20 dents</b> i la roda 2 en té <b>10</b>. Quantes voltes fa la roda 2 per cada volta de la roda 1?</p><p class="resp" hidden>20 / 10 = <b>2 voltes</b>. Ho pots comprovar amb el comptador de voltes del tauler.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="20,10" data-rpm="6">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>El motor fa girar la roda 1 a <b>10 rpm</b>. Si la roda 1 té 28 dents i la roda 2 en té 14, a quantes rpm gira la roda 2?</p><p class="resp" hidden>n<sub>2</sub> = 10 × 28 / 14 = <b>20 rpm</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="28,14" data-rpm="10">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>Vols que la roda de sortida giri <b>més a poc a poc</b> que la motriu. Ha de tenir més dents o menys que la roda 1? Posa'n un exemple amb les rodes del banc.</p><p class="resp" hidden>Ha de tenir <b>més dents</b>. Per exemple, roda 1 de 10 dents i roda 2 de 20: la roda 2 gira a la meitat de velocitat. És un <b>reductor</b>.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="10,20" data-rpm="6">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>Munta un tren de <b>3 rodes</b> de 14, 28 i 14 dents. Quina gira més de pressa, la roda 1 o la roda 3? En quin sentit gira la roda 3?</p><p class="resp" hidden>Giren <b>igual de ràpid</b>, perquè 14 / 14 = 1: la roda del mig no canvia la velocitat. La roda 3 gira en el <b>mateix sentit</b> que la roda 1.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="14,28,14" data-rpm="6">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Tens un tren de <b>4 rodes</b> de 20, 10, 28 i 10 dents i el motor a <b>5 rpm</b>. A quantes rpm gira la roda 4? Gira en el mateix sentit que la roda 1?</p><p class="resp" hidden>n<sub>4</sub> = 5 × 20 / 10 = <b>10 rpm</b>. Gira en <b>sentit contrari</b>: amb un nombre parell de rodes, la de sortida gira al revés que la motriu.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="20,10,28,10" data-rpm="5">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">6</span>Munta un tren de <b>5 rodes</b> de 40, 12, 30, 15 i 16 dents, amb el motor a <b>4 rpm</b>. A quantes rpm gira la roda 5? Gira en el mateix sentit que la roda 1?</p><p class="resp" hidden>n<sub>5</sub> = 4 × 40 / 16 = <b>10 rpm</b>. Gira en el <b>mateix sentit</b>: amb un nombre senar de rodes, la de sortida gira igual que la motriu.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-rodes="40,12,30,15,16" data-rpm="4">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">7</span>Si la roda 1 gira en <b>sentit horari</b>, en quin sentit gira la roda 2? I la roda 3? Per què?</p><p class="resp" hidden>La roda 2 gira en <b>sentit antihorari</b> i la roda 3, en <b>sentit horari</b>: cada roda gira al revés que la que la mou.</p></div>
+      <div class="accions"><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── la pell S2: rodes planes amb els colors de categoria del sistema ──
+const PAL = [
+  { punt: '#c9daf8', vora: '#1155cc', dial: '#1155cc' },
+  { punt: '#d9ead3', vora: '#38761d', dial: '#38761d' },
+  { punt: '#fff2cc', vora: '#7f6000', dial: '#7f6000' },
+  { punt: '#ead1dc', vora: '#741b47', dial: '#741b47' },
+  { punt: '#d0e0e3', vora: '#134f5c', dial: '#134f5c' },
+  { punt: '#f9cb9c', vora: '#783f04', dial: '#783f04' }];
+const PILL = false, LLUM = false, ombra = null;
+function roda(z, k) {                                   // cos amb vora, llanta, marca taronja, cub, cargols i eix amb xaveta
+  const p = PAL[k], rc = radiCub(z), re = rc * 0.42, llanta = M * (z - 2.5) / 2 - 0.9 * M, ne = ' vector-effect="non-scaling-stroke"';
+  let s = `<path d="${contorn(z)}" fill="${p.punt}" fill-rule="evenodd" stroke="${p.vora}" stroke-width="2" stroke-linejoin="round"${ne}/>` +
+    `<circle r="${llanta.toFixed(1)}" fill="none" stroke="${p.vora}" stroke-dasharray="4 4"${ne}/>` +
+    `<line x1="${(rc + 4).toFixed(1)}" y1="0" x2="${(llanta - 4).toFixed(1)}" y2="0" stroke="#b45f06" stroke-width="4" stroke-linecap="square"${ne}/>` +
+    `<circle r="${rc.toFixed(1)}" fill="#efefef" stroke="#000" stroke-width="1.5"${ne}/>`;
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, d = rc * 0.72;
+    s += `<circle cx="${(d * Math.cos(a)).toFixed(1)}" cy="${(d * Math.sin(a)).toFixed(1)}" r="${(rc * .1).toFixed(1)}" fill="#fff" stroke="#000"${ne}/>`; }
+  return s + `<circle r="${re.toFixed(1)}" fill="#fff" stroke="#000" stroke-width="1.5"${ne}/>` +
+    `<rect x="${(-re * .3).toFixed(1)}" y="${(-re * 1.3).toFixed(1)}" width="${(re * .6).toFixed(1)}" height="${(re * .55).toFixed(1)}" fill="#fff"/>`;
+}
+function tacometre(el, color, id, max) {               // de 0 a max rpm: l'arc de color s'omple fins a l'agulla
+  const cx = 80, cy = 86, R = 64, arc = `M${cx - R} ${cy}A${R} ${R} 0 0 1 ${cx + R} ${cy}`;
+  let h = `<path d="${arc}" fill="none" stroke="#d9d9d9" stroke-width="8"/><path class="ple" d="${arc}" pathLength="100" fill="none" stroke="${color}" stroke-width="8" stroke-dasharray="100" stroke-dashoffset="100"/>`;
+  for (let i = 0; i <= 12; i++) {
+    const v = max * i / 12, a = Math.PI * (1 - i / 12), g = i % 4 === 0, r0 = R - (g ? 17 : 12), c = Math.cos(a), s = Math.sin(a);
+    h += `<line x1="${(cx + r0 * c).toFixed(1)}" y1="${(cy - r0 * s).toFixed(1)}" x2="${(cx + (R - 6) * c).toFixed(1)}" y2="${(cy - (R - 6) * s).toFixed(1)}" stroke="#000" stroke-opacity="${g ? 1 : .5}" stroke-width="${g ? 2 : 1}"/>`;
+    if (i % 6 === 0) h += `<text x="${(cx + (R - 30) * c).toFixed(1)}" y="${(cy - (R - 30) * s + 5).toFixed(1)}" fill="#595959" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle">${v}</text>`;
+  }
+  el.innerHTML = h + `<line class="ag" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 54}" stroke="#b45f06" stroke-width="3.5" stroke-linecap="square" transform="rotate(-90 ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="#000"/>`;
+  const ag = el.querySelector('.ag'), ple = el.querySelector('.ple'); let vist = -999;
+  return rpm => { const f = Math.min(1, rpm / max), g = -90 + f * 180; if (Math.abs(g - vist) < 0.25) return; vist = g;
+    ag.setAttribute('transform', `rotate(${g.toFixed(1)} ${cx} ${cy})`); ple.setAttribute('stroke-dashoffset', (100 - f * 100).toFixed(1)); };
+}
+// ── motor comú del banc: un tren de 2 a 4 rodes en filera ──
+const ALFA = 20 * Math.PI / 180, GR = 180 / Math.PI, M = 10, RPM = 2 * Math.PI / 60;
+const ZMIN = 8, ZMAX = 60, PER_DEFECTE = [20, 14, 20, 14, 28, 10];
+const fitar = v => Math.max(ZMIN, Math.min(ZMAX, Math.round(v)));
+const inv = a => Math.tan(a) - a;
+const dec = n => n.toFixed(1).replace('.', ',');
+const dec2 = n => n.toFixed(2).replace('.', ',');
+const ra = z => M * z / 2 + M, rp = z => M * z / 2;
+
+// perfil d'evolvent a 20°: peu, flanc d'evolvent, cap i flanc de tornada, per a cada dent
+function perfil(z) {
+  const r_p = M * z / 2, rb = r_p * Math.cos(ALFA), r_a = r_p + M, rf = r_p - 1.25 * M;
+  const P = 2 * Math.PI / z, psiP = Math.PI / (2 * z), iA = inv(ALFA);
+  const psi = r => psiP + iA - inv(Math.acos(Math.min(1, rb / r)));
+  const r0 = Math.max(rb, rf), p0 = psi(r0), N = 8, pts = [];
+  const pol = (r, a) => pts.push((r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2));
+  for (let k = 0; k < z; k++) {
+    const c = k * P;
+    if (r0 > rf) pol(rf, c - p0);
+    for (let i = 0; i <= N; i++) { const r = r0 + (r_a - r0) * i / N; pol(r, c - psi(r)); }
+    for (let i = N; i >= 0; i--) { const r = r0 + (r_a - r0) * i / N; pol(r, c + psi(r)); }
+    if (r0 > rf) pol(rf, c + p0);
+    for (let j = 1; j <= 3; j++) pol(rf, c + p0 + (P - 2 * p0) * j / 4);
+  }
+  return 'M' + pts.join('L') + 'Z';
+}
+const radiCub = z => 1.04 * Math.max(1.4 * M, 0.34 * M * (z - 2.5) / 2);
+function forats(z) {                                    // les rodes grans porten l'ànima foradada
+  if (z <= 20) return '';
+  const rf = M * (z - 2.5) / 2, rL = rf - 2 * M, rI = radiCub(z) + 0.5 * M, w = rL - rI;
+  const n = w >= 7 * M ? 6 : (w >= 4 * M ? 4 : 0), d = (rL + rI) / 2, r = 0.38 * w;
+  let s = '';
+  for (let i = 0; i < n; i++) { const a = (i + 0.5) * 2 * Math.PI / n, x = d * Math.cos(a), y = d * Math.sin(a);
+    s += `M${(x - r).toFixed(2)} ${y.toFixed(2)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0Z`; }
+  return s;
+}
+const contorn = z => perfil(z) + forats(z);
+function fletxaGir(r) {                                 // arc sobre la roda amb la punta en el sentit horari
+  const a0 = -122 / GR, a1 = -58 / GR, p = (a, k = 0) => ((r + k) * Math.cos(a)).toFixed(1) + ',' + ((r + k) * Math.sin(a)).toFixed(1);
+  const ex = r * Math.cos(a1), ey = r * Math.sin(a1), tx = -Math.sin(a1), ty = Math.cos(a1);
+  return `<path d="M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}"/><polygon points="${(ex + tx * 12).toFixed(1)},${(ey + ty * 12).toFixed(1)} ${p(a1, 6)} ${p(a1, -6)}"/>`;
+}
+// fase de la roda següent: gira al revés amb zA/zB i encaixa un buit davant de la dent de l'anterior
+const fase = (thA, zA, zB) => -thA * zA / zB + Math.PI - Math.PI / zB;
+
+const svg = $('svg'), esc = $('esc');
+const MOV = { th: 0.2, th0: 0.2, om: 0, pas: QUIET ? 0 : 6 * RPM, agafat: false, z: [20, 14] };
+const geo = { x: [0], R: 110 }, vista = { w: 820, h: 400 }, obj = { k: 1, tx: 0, ty: 0 };
+let cam = null, sentit = 0, agulla2 = null;
+const signe = k => (k % 2 ? -1 : 1);                    // cada roda gira al revés que l'anterior
+
+function angles() { const a = [MOV.th]; for (let k = 1; k < MOV.z.length; k++) a.push(fase(a[k - 1], MOV.z[k - 1], MOV.z[k])); return a; }
+function enquadrar() {                                  // que hi càpiguen totes les rodes, les fletxes i els rètols
+  const z = MOV.z, n = z.length, esq = ra(z[0]), dre = geo.x[n - 1] + ra(z[n - 1]), ample = esq + dre, dalt = 54;
+  // els rètols van tots a la mateixa altura; si no hi caben de costat, se'n baixen alguns a una fila de sota
+  const m = mida(), L = m * 1.25, W = m * 4.6;
+  let files = 1, niv = [];
+  for (let volta = 0; volta < 4; volta++) {
+    const rotols = (files * 2.45 - 0.2) * L + 14;
+    obj.k = Math.min((vista.w - 48) / ample, (vista.h - dalt - rotols) / (2 * geo.R + 50));
+    const fi = [];
+    niv = geo.x.map(xk => { const c = xk * obj.k; let l = 0; while (fi[l] !== undefined && c - W / 2 < fi[l]) l++; fi[l] = c + W / 2; return l; });
+    const noves = Math.max(...niv) + 1; if (noves <= files) break; files = noves;
+  }
+  svg.querySelectorAll('.rot .pr').forEach((t, k) => t.dataset.d = (1 + 2.45 * niv[k]) + 'em');
+  obj.tx = vista.w / 2 - obj.k * (dre - esq) / 2; obj.ty = dalt + obj.k * (geo.R + 26);
+  if (!cam) cam = { ...obj };
+}
+const mida = () => (svg.clientWidth < 520 ? 12 : 14) / ((svg.clientHeight || vista.h) / vista.h);   // rètols a 14 px (12 en el mòbil), en unitats de la vista
+function posarCamera() {
+  $('cam').setAttribute('transform', `translate(${cam.tx.toFixed(2)} ${cam.ty.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
+  const m = (mida() / cam.k).toFixed(2);
+  svg.querySelectorAll('.rot').forEach(t => { t.setAttribute('font-size', m); t.setAttribute('y', 0); });
+  svg.querySelectorAll('.rot .pr').forEach(t => t.setAttribute('dy', t.dataset.d));
+}
+function girar() {
+  angles().forEach((a, k) => { const g = `rotate(${(a * GR).toFixed(2)})`; $('r' + k).setAttribute('transform', g); const s = $('s' + k); if (s) s.setAttribute('transform', g); });
+}
+function fletxes(forca) {
+  const s = MOV.agafat ? sentit : (Math.abs(MOV.om) > 0.02 ? Math.sign(MOV.om) : (sentit || (MOV.pas >= 0 ? 1 : -1)));
+  if (!forca && s === sentit) return;
+  sentit = s || 1;
+  MOV.z.forEach((z, k) => $('g' + k).setAttribute('transform', `scale(${signe(k) * sentit} 1)`));
+}
+
+// el tauler: una fila per roda amb les dents, les rpm i les voltes
+function filesTauler() {
+  const z = MOV.z, n = z.length, cont = $('files');
+  if (cont.children.length !== n) {
+    cont.innerHTML = z.map((zk, k) => `<div class="fila">
+      <span class="nomr"><i style="background:${PAL[k].punt}"></i>Roda ${k + 1}<small id="paper${k}"></small></span>
+      <div class="dents"><button type="button" data-k="${k}" data-d="-1" aria-label="Una dent menys a la roda ${k + 1}">−</button><input type="number" id="z${k}" data-k="${k}" min="${ZMIN}" max="${ZMAX}" step="1" inputmode="numeric" aria-label="Dents de la roda ${k + 1}"><button type="button" data-k="${k}" data-d="1" aria-label="Una dent més a la roda ${k + 1}">+</button></div>
+      <span class="num" data-l="rpm"><b id="rpm${k}">0,0</b></span>
+      <span class="num" data-l="Voltes"><b id="vt${k}">0,00</b></span></div>`).join('');
+  }
+  z.forEach((zk, k) => {
+    const inp = $('z' + k); if (document.activeElement !== inp) inp.value = zk;
+    $('paper' + k).textContent = k === 0 ? 'motriu' : (k === n - 1 ? 'sortida' : 'intermèdia');
+  });
+}
+function muntar(zs) {
+  MOV.z = zs.slice(); MOV.th0 = MOV.th;                 // en canviar les rodes, el comptador de voltes torna a zero
+  const z = MOV.z, n = z.length, x = [0];
+  for (let k = 1; k < n; k++) x.push(x[k - 1] + rp(z[k - 1]) + rp(z[k]));
+  geo.x = x; geo.R = Math.max(...z.map(ra));
+  if (ombra) $('ombres').innerHTML = z.map((zk, k) => `<g transform="translate(${x[k] + 6} 9)"><g id="s${k}">${ombra(zk)}</g></g>`).join('');
+  $('rodes').innerHTML = z.map((zk, k) => `<g transform="translate(${x[k]} 0)"><g id="r${k}">${roda(zk, k)}</g></g>`).join('');
+  if (LLUM) $('llum').innerHTML = z.map((zk, k) => `<circle cx="${x[k]}" r="${(M * (zk - 2.5) / 2).toFixed(1)}" fill="url(#brill)"/>`).join('');
+  const L = ra(z[0]) + 24, D = x[n - 1] + ra(z[n - 1]) + 24;
+  $('fix').innerHTML = `<path class="eix" d="M${-L} 0H${D}${z.map((zk, k) => `M${x[k]} ${-ra(zk) - 24}V${ra(zk) + 24}`).join('')}"/>` +
+    z.map((zk, k) => `<circle class="prim" cx="${x[k]}" r="${rp(zk)}"/>`).join('');
+  let d = '';
+  for (let k = 1; k < n; k++) { const cx = x[k - 1] + rp(z[k - 1]);
+    d += `<circle class="onda" cx="${cx}" r="5.5"/><circle class="onda" cx="${cx}" r="5.5"/><circle class="contacte" cx="${cx}" r="5.5"/>`; }
+  d += z.map((zk, k) => `<g transform="translate(${x[k]} 0)"><g class="gir" id="g${k}">${fletxaGir(ra(zk) + 14)}</g>` +
+    `<g transform="translate(0 ${geo.R + 26})"><text class="rot"><tspan x="0" class="pr" data-d="1em">Roda ${k + 1}</tspan><tspan x="0" dy="1.25em" class="fi">${zk} dents</tspan></text></g></g>`).join('');
+  $('dalt').innerHTML = d;
+  // controls i instruments
+  $('nrodes').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n ? 'true' : 'false'));
+  const indN = $('nrodes').querySelector('.ind'); if (indN) indN.style.transform = `translateX(${(n - 2) * 100}%)`;
+  filesTauler();
+  $('nom2').innerHTML = `n<sub>${n}</sub> roda ${n} (sortida)`;
+  agulla2 = tacometre($('t2'), PAL[n - 1].dial, 2, escala2 = escalaPer(objectiu(n)));
+  document.querySelectorAll('.nN').forEach(e => e.textContent = n);
+  $('fz1').textContent = z[0]; $('fzn').textContent = z[n - 1];
+  $('fmid').hidden = n < 3;
+  const i = z[0] / z[n - 1], iTxt = Number.isInteger(i) ? String(i) : i.toFixed(2).replace('.', ',');
+  $('tipus').innerHTML = i > 1 ? `<span class="badge mult">Multiplicador</span><span><b>i = ${iTxt}</b>: la roda de sortida gira més de pressa que la motriu.</span>`
+    : i < 1 ? `<span class="badge red">Reductor</span><span><b>i = ${iTxt}</b>: la roda de sortida gira més a poc a poc que la motriu, però amb més força.</span>`
+    : `<span class="badge igual">i = 1</span><span>La roda de sortida gira igual de ràpid que la motriu.</span>`;
+  $('sentit').innerHTML = n % 2 ? `Amb ${n} rodes, la de sortida gira en el <b>mateix sentit</b> que la motriu.` : `Amb ${n} rodes, la de sortida gira en <b>sentit contrari</b> a la motriu.`;
+  enquadrar(); posarCamera(); girar(); fletxes(true);
+}
+function mesurar() {
+  const w = esc.clientWidth, h = esc.clientHeight; if (!w || !h) return;
+  vista.w = Math.max(430, Math.min(1100, Math.round(400 * w / h)));
+  svg.setAttribute('viewBox', `0 0 ${vista.w} ${vista.h}`);
+  enquadrar(); Object.assign(cam, obj); posarCamera();
+}
+const ESCALES = [60, 120, 240, 480];
+const escalaPer = rpm => ESCALES.find(e => e >= rpm * 1.02) || ESCALES[ESCALES.length - 1];
+const objectiu = (n = MOV.z.length) => Math.abs(MOV.pas) * 60 / (2 * Math.PI) * MOV.z[0] / MOV.z[n - 1];   // rpm de sortida que marca el motor
+let escala1 = 60, escala2 = 60;
+let agulla1 = tacometre($('t1'), PAL[0].dial, 1, 60);
+
+// agafar una roda: se segueix l'angle del dit al voltant del centre de la roda més propera
+let agafada = null;
+const aPantalla = (g, r) => { const m = g.getScreenCTM(); return { x: m.e, y: m.f, r: r * Math.hypot(m.a, m.b) }; };
+svg.addEventListener('pointerdown', e => {
+  if (agafada || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  let millor = null;
+  MOV.z.forEach((zk, k) => { const c = aPantalla($('r' + k), ra(zk)), d = Math.hypot(e.clientX - c.x, e.clientY - c.y) / c.r; if (!millor || d < millor.d) millor = { d, c, k }; });
+  agafada = { id: e.pointerId, n: millor.k, c: millor.c, a: Math.atan2(e.clientY - millor.c.y, e.clientX - millor.c.x), t: performance.now() };
+  MOV.agafat = true; MOV.om = 0;
+  try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+  svg.classList.add('agafat'); esc.classList.add('tocat');
+});
+svg.addEventListener('pointermove', e => {
+  if (!agafada || e.pointerId !== agafada.id) return;
+  const a = Math.atan2(e.clientY - agafada.c.y, e.clientX - agafada.c.x);
+  let da = a - agafada.a;
+  if (da > Math.PI) da -= 2 * Math.PI; else if (da < -Math.PI) da += 2 * Math.PI;
+  da = Math.max(-0.7, Math.min(0.7, da)); agafada.a = a;
+  const k = agafada.n, d1 = da * signe(k) * MOV.z[k] / MOV.z[0], ara = performance.now(), dt = Math.max(4, ara - agafada.t) / 1000;
+  MOV.th += d1; MOV.om = MOV.om * 0.6 + (d1 / dt) * 0.4; agafada.t = ara;
+  if (Math.abs(d1) > 0.0005) { sentit = d1 > 0 ? 1 : -1; fletxes(true); }
+  girar();
+});
+function deixar(e) {
+  if (!agafada || e.pointerId !== agafada.id) return;
+  if (QUIET || performance.now() - agafada.t > 90) MOV.om = 0;     // si s'ha aturat abans de deixar-la, no hi ha empenta
+  MOV.om = Math.max(-8, Math.min(8, MOV.om));
+  if (!QUIET && Math.abs(MOV.om) > 0.05) MOV.pas = Math.sign(MOV.om) * Math.abs(MOV.pas);   // continua cap on s'ha empès
+  agafada = null; MOV.agafat = false; svg.classList.remove('agafat');
+}
+svg.addEventListener('pointerup', deixar); svg.addEventListener('pointercancel', deixar);
+svg.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); const d = e.key === 'ArrowRight' ? 0.15 : -0.15;
+  MOV.th += d; sentit = Math.sign(d); esc.classList.add('tocat'); girar(); fletxes(true);
+});
+$('nrodes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = +b.dataset.n, zs = MOV.z.slice(0, n); while (zs.length < n) zs.push(PER_DEFECTE[zs.length]);
+  muntar(zs);
+});
+function posarDents(k, v) { if (v === MOV.z[k]) return; const zs = MOV.z.slice(); zs[k] = v; muntar(zs); }
+$('files').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const k = +b.dataset.k; posarDents(k, fitar(MOV.z[k] + +b.dataset.d)); $('z' + k).value = MOV.z[k];
+});
+$('files').addEventListener('input', e => {                 // mentre escrius, només es munta si el nombre ja és vàlid
+  const t = e.target; if (!t.dataset.k) return; const v = Number(t.value);
+  if (Number.isInteger(v) && v >= ZMIN && v <= ZMAX) posarDents(+t.dataset.k, v);
+});
+$('files').addEventListener('change', e => {                // en sortir de la casella, s'ajusta a l'interval
+  const t = e.target; if (!t.dataset.k) return; const k = +t.dataset.k, v = Number(t.value);
+  posarDents(k, Number.isFinite(v) && t.value !== '' ? fitar(v) : MOV.z[k]); t.value = MOV.z[k];
+});
+$('files').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) e.target.blur(); });
+// el motor: velocitat de la roda 1 en rpm (0 = aturat)
+const motor = $('motor');
+function posarMotor() {
+  const rpm = +motor.value; $('motor-v').textContent = dec(rpm) + ' rpm';
+  motor.style.setProperty('--p', (rpm / +motor.max * 100) + '%');
+  if (!QUIET) MOV.pas = (MOV.pas < 0 ? -1 : 1) * rpm * RPM;
+}
+motor.addEventListener('input', posarMotor);
+if (QUIET) { motor.value = 0; motor.disabled = true; }
+$('zero').addEventListener('click', () => { MOV.th0 = MOV.th; });
+// els reptes: «Solució» mostra la resposta i «Prova-ho» munta al banc les rodes del repte
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), prova = r.querySelector('.prova');
+  q.addEventListener('click', () => { const obert = res.hidden; res.hidden = !obert; q.setAttribute('aria-expanded', String(obert)); });
+  if (prova) prova.addEventListener('click', () => {
+    if (prova.dataset.rpm && !QUIET) { motor.value = prova.dataset.rpm; posarMotor(); }
+    muntar(prova.dataset.rodes.split(',').map(Number));
+    $('banc').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth', block: 'start' });
+  });
+});
+let yAbans = scrollY;
+addEventListener('scroll', () => { const y = scrollY; if (!QUIET && !MOV.agafat) MOV.th += (y - yAbans) * 0.004; yAbans = y; }, { passive: true });
+
+// el bucle del banc
+let tAnt = performance.now(), tLect = 0;
+function tic(t) {
+  const dt = Math.min(0.25, Math.max(0, (t - tAnt) / 1000)); tAnt = t;
+  if (MOV.agafat) { if (t - agafada.t > 90) MOV.om *= 0.8; }    // aguantada i quieta: l'agulla baixa
+  else if (QUIET) MOV.om = 0;
+  else { MOV.om += (MOV.pas - MOV.om) * (1 - Math.exp(-dt / 1.4)); MOV.th += MOV.om * dt; }
+  if (Math.abs(obj.k - cam.k) + Math.abs(obj.tx - cam.tx) / 100 + Math.abs(obj.ty - cam.ty) / 100 > 0.002) {   // reenquadrament suau
+    const k = QUIET ? 1 : 0.14; cam.k += (obj.k - cam.k) * k; cam.tx += (obj.tx - cam.tx) * k; cam.ty += (obj.ty - cam.ty) * k; posarCamera();
+  }
+  girar(); fletxes();
+  const z = MOV.z, n = z.length, n1 = Math.abs(MOV.om) * 60 / (2 * Math.PI), nN = n1 * z[0] / z[n - 1];
+  agulla1(n1); agulla2(nN);
+  if (t - tLect > 160) {
+    tLect = t; const v1 = Math.abs(MOV.th - MOV.th0) / (2 * Math.PI);
+    const e1 = escalaPer(Math.max(n1, Math.abs(MOV.pas) * 60 / (2 * Math.PI))), e2 = escalaPer(Math.max(nN, objectiu()));
+    if (e1 !== escala1) agulla1 = tacometre($('t1'), PAL[0].dial, 1, escala1 = e1);
+    if (e2 !== escala2) agulla2 = tacometre($('t2'), PAL[n - 1].dial, 2, escala2 = e2);
+    $('v1').textContent = dec(n1); $('v2').textContent = dec(nN); $('f1').textContent = dec(n1); $('f2').textContent = dec(nN);
+    z.forEach((zk, k) => { $('rpm' + k).textContent = dec(n1 * z[0] / zk); $('vt' + k).textContent = dec2(v1 * z[0] / zk); });
+  }
+  requestAnimationFrame(tic);
+}
+
+muntar(MOV.z); posarMotor();
+const ro = new ResizeObserver(mesurar); ro.observe(esc);
+mesurar();
+requestAnimationFrame(tic);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Activitat de portes lògiques</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: capçalera tipus fitxa de Tecnologia S4 (taula amb vora negra, fila rosada, banda vermella) + pestanyes en cel·les.
+   Cada pestanya: graella de dues columnes (circuit | taula i funció) que s'apila al mòbil. Tot quadrat, vores de 2px. */
+:root{
+  --paper:#ffffff; --ink:#000000; --muted:#555050;
+  --brand-ink:#990000; --brand-strong:#cc0000; --brand-tint:#f4cccc; --brand-soft:#e06666;
+  --group-fill:#d9d9d9; --info-tint:#c9daf8; --on-strong:#ffffff;
+  --wire0:#9a9494; --dot:#d6d0d0; --ok:#1b6b2c; --ok-tint:#d7efda; --focus:#2a5bd7;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#161313; --ink:#f2eded; --muted:#b5abab;
+  --brand-ink:#ff9c9c; --brand-strong:#ff5252; --brand-tint:#3b1d1d; --brand-soft:#a84444;
+  --group-fill:#363131; --info-tint:#1e2a45; --on-strong:#161313;
+  --wire0:#6f6767; --dot:#2c2626; --ok:#86d897; --ok-tint:#15301b; --focus:#8fb0ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#161313; --ink:#f2eded; --muted:#b5abab;
+  --brand-ink:#ff9c9c; --brand-strong:#ff5252; --brand-tint:#3b1d1d; --brand-soft:#a84444;
+  --group-fill:#363131; --info-tint:#1e2a45; --on-strong:#161313;
+  --wire0:#6f6767; --dot:#2c2626; --ok:#86d897; --ok-tint:#15301b; --focus:#8fb0ff; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:300;font-size:15px;line-height:1.45}
+b,strong{font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Capçalera */
+.cap{border:2px solid var(--ink)}
+.cap-1{background:var(--brand-tint);color:var(--brand-ink);font-weight:700;text-align:center;padding:7px 10px;border-bottom:2px solid var(--ink);font-size:15px}
+.cap-2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--brand-strong);color:var(--on-strong);padding:10px 14px}
+.cap-2 h1{margin:0;font-size:clamp(20px,3.2vw,28px);font-weight:700;text-wrap:balance;line-height:1.15}
+.seg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.seg button{border:2px solid var(--on-strong);background:transparent;color:var(--on-strong);padding:4px 10px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--on-strong);color:var(--brand-strong)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);border-top:0;margin-bottom:26px}
+.tabs button{border:0;border-right:2px solid var(--ink);background:var(--paper);padding:12px 8px;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--brand-tint);color:var(--brand-ink)}
+.tabs button span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
+.tabs button[aria-selected="true"] span{color:var(--brand-ink)}
+@media (max-width:640px){.tabs{grid-template-columns:1fr 1fr}.tabs button:nth-child(2){border-right:0}.tabs button:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+
+/* Tipografia */
+.stitle{font-size:clamp(22px,3vw,27px);font-weight:300;color:var(--brand-ink);margin:34px 0 10px;line-height:1.15;text-wrap:balance}
+.stitle:first-child{margin-top:0}
+.stitle b{font-weight:700}
+.h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.lead{max-width:68ch;margin:0 0 18px;font-size:16px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.callout{background:var(--brand-tint);color:var(--brand-ink);padding:14px 16px;border:2px solid var(--ink);max-width:80ch}
+.callout ol{margin:6px 0 0;padding-left:22px}
+.callout li{margin:3px 0}
+.ov{display:inline-block;border-top:1.6px solid currentColor;padding-top:1px;line-height:1.05}
+.expr{font-size:21px;font-weight:400;letter-spacing:.02em;line-height:1.9;overflow-wrap:anywhere}
+.expr .term{padding:0 2px}
+.sigma{font-size:15px;font-weight:700;color:var(--muted)}
+.qm{color:var(--brand-strong);font-weight:700}
+
+/* Botons */
+.btn{border:2px solid var(--ink);background:var(--paper);padding:7px 12px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;line-height:1.1}
+.btn:hover{background:var(--group-fill)}
+.btn.primary{background:var(--brand-strong);border-color:var(--brand-strong);color:var(--on-strong)}
+.btn.primary:hover{filter:brightness(.92)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{height:20px;width:auto;overflow:visible}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Taules de veritat */
+.ttwrap{overflow-x:auto}
+.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.tt th,.tt td{border:1.5px solid var(--ink);padding:4px 11px;text-align:center}
+.tt th{background:var(--group-fill);font-weight:700}
+.tt th.o{background:var(--brand-tint);color:var(--brand-ink)}
+.tt td.o{font-weight:700}
+.tt td.one{color:var(--brand-ink)}
+.tt .mcol{color:var(--muted);font-size:12px;font-weight:400}
+.tt tr.cur td{background:var(--brand-tint)}
+.tt tbody tr[data-m]{cursor:pointer}
+.tt tr.hl td{background:var(--info-tint)}
+.tt.small th,.tt.small td{padding:2px 9px;font-size:14px}
+.cellbtn{width:40px;height:30px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer;font-size:15px}
+.cellbtn.v1{background:var(--brand-tint);color:var(--brand-ink)}
+.cellbtn.ok{outline:3px solid var(--ok);outline-offset:-1px}
+.cellbtn.bad{outline:3px solid var(--brand-strong);outline-offset:-1px}
+.tt td.cbt{padding:3px 6px}
+
+/* Portes (aprèn) */
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.gcard{border:2px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.gcard header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:var(--brand-tint);color:var(--brand-ink);padding:6px 10px;border-bottom:2px solid var(--ink)}
+.gcard header b{font-size:18px}
+.gcard header span{font-size:13px;font-weight:700}
+.gc-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.gsvg{width:100%;height:auto;display:block}
+.gc-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gc-row .expr{font-size:20px}
+.gc-body p{margin:0;font-size:14px}
+.gc-body p.an{color:var(--muted)}
+.gin{cursor:pointer}
+
+/* Taula → funció */
+.tf-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.tf-grid{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:4px 0}
+.mlist{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.mlist li{padding:3px 6px;border-left:0}
+.mlist li.hl,.term.hl{background:var(--info-tint)}
+.fnbox{border:2px solid var(--ink);padding:10px 12px;margin-top:14px}
+.fn-l{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-ink);margin-top:6px}
+.fn-l:first-child{margin-top:0}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
+
+/* Tauler de circuits */
+.board{border:2px solid var(--ink);background:var(--paper);overflow-x:auto;position:relative}
+.board svg{display:block;width:100%;min-width:620px;height:auto;user-select:none;-webkit-user-select:none}
+.board svg.editable{touch-action:none}
+.board svg:focus{outline:none}
+.board:focus-within{box-shadow:0 0 0 3px var(--info-tint)}
+.dot{fill:var(--dot)}
+text{font-family:var(--font)}
+.g-body{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.g-back{fill:none;stroke:var(--ink);stroke-width:2}
+.g-iec{font-size:15px;font-weight:700;fill:var(--ink)}
+.stub{stroke:var(--ink);stroke-width:2}
+.gname{font-size:10px;fill:var(--muted);font-weight:700;letter-spacing:.08em}
+.in-box{fill:var(--paper);stroke:var(--ink);stroke-width:2;transition:fill .15s}
+.in-box.on{fill:var(--brand-tint)}
+.nlabel{font-size:17px;font-weight:700;fill:var(--ink)}
+.nval{font-size:15px;font-weight:700;fill:var(--muted)}
+.nval.on{fill:var(--brand-ink)}
+.led{fill:var(--group-fill);stroke:var(--ink);stroke-width:2;transition:fill .15s}
+.led.on{fill:var(--brand-strong)}
+.ledv{font-size:13px;font-weight:700;fill:var(--ink);pointer-events:none}
+.led.on + .ledv{fill:var(--on-strong)}
+.wire{fill:none;stroke-width:3;stroke:var(--wire0);stroke-linecap:round;pointer-events:none;transition:stroke .15s}
+.wire.on{stroke:var(--brand-strong)}
+.wire.neutral{stroke:var(--ink);stroke-width:2.2}
+.wire.sel{stroke-dasharray:8 5;stroke-width:4.5}
+.wire.temp{stroke:var(--brand-ink);stroke-dasharray:5 4}
+.hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.pin{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.pin.open{fill:var(--brand-soft)}
+.pin.pend{fill:var(--brand-strong);stroke-width:3}
+.pinhit{fill:transparent;cursor:crosshair}
+.editable .node{cursor:grab}
+.node.tg{cursor:pointer}
+.selbox{fill:none;stroke:var(--brand-strong);stroke-width:1.5;stroke-dasharray:5 4}
+@media (prefers-reduced-motion:reduce){.wire,.led,.in-box{transition:none}}
+
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:940px){.sim-grid{grid-template-columns:minmax(0,1fr)}}
+.toolbar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.panel{border:2px solid var(--ink);padding:12px 14px;min-width:0}
+.panel + .panel{margin-top:16px}
+.note{color:var(--muted);margin:0}
+.warn{background:var(--brand-tint);color:var(--brand-ink);padding:6px 10px;font-size:14px;margin:10px 0 0;font-weight:400}
+.help{font-size:13px;color:var(--muted);margin:8px 0 0;max-width:90ch}
+.help b{color:var(--ink)}
+input[type=text],textarea,select{font:inherit;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 8px;border-radius:0;min-width:0}
+textarea{width:100%;box-sizing:border-box;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.msg{font-size:13px;font-weight:700;color:var(--ok);min-height:1.2em;margin-top:4px}
+
+/* Exemples */
+.exm-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.exm-grid{grid-template-columns:minmax(0,1fr)}}
+.exlist{display:flex;flex-direction:column;border:2px solid var(--ink)}
+.exlist button{border:0;border-bottom:2px solid var(--ink);background:var(--paper);text-align:left;padding:10px 12px;cursor:pointer;font-weight:700}
+.exlist button:last-child{border-bottom:0}
+.exlist button span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
+.exlist button[aria-pressed="true"]{background:var(--brand-tint);color:var(--brand-ink)}
+@media (max-width:820px){.exlist{flex-direction:row;overflow-x:auto}.exlist button{border-bottom:0;border-right:2px solid var(--ink);min-width:150px}}
+.vars{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 12px;padding:0;list-style:none}
+.vars b{color:var(--brand-ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Exercicis */
+.modes{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);margin-bottom:16px;width:fit-content;max-width:100%}
+.modes button{border:0;border-right:2px solid var(--ink);background:var(--paper);padding:10px 14px;cursor:pointer;font-weight:700;text-align:left}
+.modes button:last-child{border-right:0}
+.modes button span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--brand-strong);color:var(--on-strong)}
+.modes button[aria-pressed="true"] span{color:var(--on-strong)}
+.exnums{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+.exnums .lbl{font-size:13px;font-weight:700;margin-right:4px}
+.exnums button{width:40px;height:36px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer;position:relative}
+.exnums button[aria-pressed="true"]{background:var(--brand-tint);color:var(--brand-ink)}
+.exnums button.done::after{content:"✓";position:absolute;top:-9px;right:-7px;background:var(--ok);color:var(--paper);font-size:10px;width:16px;height:16px;line-height:16px;border-radius:50%}
+.qhead{display:flex;gap:10px;align-items:baseline;margin:0 0 8px}
+.qnum{color:var(--brand-strong);font-weight:700;font-size:18px}
+.qtext{font-size:16px;margin:0;max-width:70ch}
+.kp{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.kp button{min-width:38px;height:36px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer;font-size:16px}
+.kp button:hover{background:var(--group-fill)}
+#exa-expr{width:100%;box-sizing:border-box;font-size:18px}
+.preview{min-height:40px;margin-top:4px}
+.preview .err{font-size:13px;color:var(--muted);font-weight:400}
+.fb{margin-top:12px;padding:10px 12px;border:2px solid var(--ink);font-size:14px}
+.fb.ok{background:var(--ok-tint);color:var(--ok);border-color:var(--ok)}
+.fb.bad{background:var(--brand-tint);color:var(--brand-ink)}
+.fb ul{margin:4px 0 0;padding-left:20px}
+/* Fitxa d'activitat entregable: capçalera S4 amb NOM I LLINATGES / GRUP / QUALIFICACIÓ, preguntes numerades amb [punts]. */
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 160px;border:2px solid var(--ink);border-top:0}
+.sheet > div{border-right:2px solid var(--ink);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;min-width:0}
+.sheet > div:last-child{border-right:0}
+.sheet .lab{font-weight:700;font-size:14px}
+.sheet .grade{flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center}
+.sheet-2{display:grid;grid-template-columns:minmax(0,1fr) 160px;border:2px solid var(--ink);border-top:0;margin-bottom:26px}
+.sheet-2 > div{padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-width:0}
+.sheet-2 > div:first-child{background:var(--group-fill);border-right:2px solid var(--ink)}
+#st-name{flex:1;min-width:180px}
+.grp label{display:inline-flex;gap:4px;align-items:center;font-weight:700;cursor:pointer}
+.grp input{width:18px;height:18px;accent-color:var(--brand-strong)}
+@media (max-width:640px){.sheet,.sheet-2{grid-template-columns:minmax(0,1fr)}.sheet > div,.sheet-2 > div:first-child{border-right:0}.sheet > div:first-child,.sheet-2 > div:first-child{border-bottom:2px solid var(--ink)}}
+.q{border-top:2px solid var(--ink);padding-block:22px;display:flex;flex-direction:column;gap:12px}
+.q:first-of-type{border-top:0;padding-top:0}
+.q h2{margin:0;font-size:17px;font-weight:300;line-height:1.35;max-width:75ch}
+.q h2 .n{color:var(--brand-strong);font-weight:700}
+.q h2 .p{font-weight:700}
+.mc{display:grid;gap:14px}
+.mc fieldset{border:0;padding:0;margin:0}
+.mc legend{font-weight:400;margin-bottom:6px;padding:0}
+.mc label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+.mc input{width:18px;height:18px;accent-color:var(--brand-strong);flex:none}
+.fx{display:flex;flex-direction:column;gap:2px;max-width:560px}
+.fx input{width:100%;box-sizing:border-box;font-size:18px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.send{border:2px solid var(--ink);margin-top:10px}
+.send-h{background:var(--brand-strong);color:var(--on-strong);font-weight:700;padding:8px 12px}
+.send-b{padding:14px;display:flex;flex-direction:column;gap:10px}
+.missing{background:var(--brand-tint);color:var(--brand-ink);padding:8px 12px;font-size:14px}
+.missing ul{margin:4px 0 0;padding-left:20px}
+#out-code{font-size:13px}
+.ok-box{background:var(--ok-tint);color:var(--ok);padding:8px 12px;font-size:14px;font-weight:700}
+/* Correcció */
+.gtable{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:100%}
+.gtable th,.gtable td{border:1.5px solid var(--ink);padding:5px 8px;text-align:center}
+.gtable th{background:var(--group-fill);font-weight:700}
+.gtable td.name{text-align:left;font-weight:700}
+.gtable td.tot{font-weight:700;background:var(--brand-tint);color:var(--brand-ink)}
+.gtable tr.bad td{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border:1.5px solid currentColor;margin-left:6px}
+.det{border:2px solid var(--ink);margin-top:18px}
+.det-h{background:var(--brand-tint);color:var(--brand-ink);font-weight:700;padding:8px 12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.det-b{padding:12px 14px;display:flex;flex-direction:column;gap:14px}
+.det-b h4{margin:0 0 4px;font-size:14px}
+.r-ok{color:var(--ok);font-weight:700}
+.r-bad{color:var(--brand-strong);font-weight:700}
+.answ{font-size:14px;margin:2px 0}
+</style>
+
+<div class="wrap">
+  <header class="cap">
+    <div class="cap-1">UdP - Electrònica digital - Tecnologia 4t d'ESO</div>
+    <div class="cap-2">
+      <h1>Activitat entregable - Portes lògiques</h1>
+      <div class="seg" role="group" aria-label="Tipus de símbols">Símbols:
+        <button id="sym-ansi" type="button">ANSI</button>
+        <button id="sym-iec" type="button">IEC</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seccions" style="grid-template-columns:1fr" hidden>
+    <button role="tab" data-tab="alumne" type="button">Activitat<span>Vista de l'alumnat</span></button>
+    <button role="tab" data-tab="correccio" type="button">Correcció<span>Només la veus tu, com a professor</span></button>
+  </nav>
+
+  <section id="tab-alumne">
+    <div class="sheet">
+      <div><span class="lab">NOM I LLINATGES:</span><input id="st-name" type="text" autocomplete="name" maxlength="80" aria-label="Nom i llinatges"></div>
+      <div class="grade">QUALIFICACIÓ:<span style="font-weight:300;font-size:12px;margin-top:4px">la posa el professor</span></div>
+    </div>
+    <div class="sheet-2">
+      <div class="grp"><span class="lab">GRUP:</span>
+        <label><input type="radio" name="grp" value="A" id="g-a">A</label><label><input type="radio" name="grp" value="B" id="g-b">B</label>
+        <label><input type="radio" name="grp" value="C" id="g-c">C</label><label><input type="radio" name="grp" value="D" id="g-d">D</label></div>
+      <div style="font-size:12px;color:var(--muted)">Total: 10 punts</div>
+    </div>
+
+    <p class="lead">Respon totes les preguntes. Les respostes es guarden en aquest navegador mentre treballes. Quan acabis, ves al final, prem <b>Genera el codi d'entrega</b> i enganxa el codi a la tasca de Classroom.</p>
+    <p class="hint" style="margin:-8px 0 22px">Per escriure una negació posa un apòstrof darrere la variable: <b>a'</b> vol dir <span class="ov">a</span>. Exemple: a'·b + a·b'</p>
+
+    <div class="q" id="q1">
+      <h2><span class="n">1.</span> <span class="p">[1 punt]</span> Tria la resposta correcta a cada pregunta.</h2>
+      <div class="mc" id="mc"></div>
+    </div>
+
+    <div class="q" id="q2">
+      <h2><span class="n">2.</span> <span class="p">[2 punts]</span> Omple la taula de veritat d'aquest circuit i escriu-ne la funció canònica (suma de mintermes, sense simplificar).</h2>
+      <div class="split">
+        <div id="b2" style="min-width:0"></div>
+        <div style="min-width:0"><div id="t2" class="ttwrap"></div><div id="f2" style="margin-top:12px"></div></div>
+      </div>
+    </div>
+
+    <div class="q" id="q3">
+      <h2><span class="n">3.</span> <span class="p">[3 punts]</span> Omple la taula de veritat d'aquest circuit i escriu-ne la funció canònica (suma de mintermes, sense simplificar).</h2>
+      <div class="split">
+        <div id="b3" style="min-width:0"></div>
+        <div style="min-width:0"><div id="t3" class="ttwrap"></div><div id="f3" style="margin-top:12px"></div></div>
+      </div>
+    </div>
+
+    <div class="q" id="q4">
+      <h2><span class="n">4.</span> <span class="p">[2 punts]</span> A partir d'aquesta taula de veritat, escriu la funció canònica (suma de mintermes, sense simplificar).</h2>
+      <div class="split">
+        <div id="t4" class="ttwrap"></div>
+        <div id="f4" style="min-width:0"></div>
+      </div>
+    </div>
+
+    <div class="q" id="q5">
+      <h2><span class="n">5.</span> <span class="p">[2 punts]</span> Un muntacàrregues només es mou (S = 1) si la porta està tancada (a = 1) i, a més, es prem el botó de pujar (b = 1) o el de baixar (c = 1). Dissenya el circuit amb portes lògiques.</h2>
+      <div class="toolbar">
+        <div id="pal5" class="row"></div>
+        <div class="row"><button id="del5" class="btn" type="button" disabled>Esborra la selecció</button><button id="reset5" class="btn" type="button">Torna a començar</button><span id="msg5" class="msg"></span></div>
+      </div>
+      <div id="b5"></div>
+      <p class="help"><b>Connectar:</b> arrossega des del punt de la dreta d'una peça fins al punt de l'esquerra d'una porta, o toca un punt i després l'altre. Els punts vermells encara no estan connectats. Toca les entrades per provar el circuit. <b>Esborrar:</b> selecciona una peça o un cable i prem «Esborra la selecció».</p>
+    </div>
+
+    <div class="send">
+      <div class="send-h">Entrega</div>
+      <div class="send-b">
+        <div class="row"><button id="gen" class="btn primary" type="button">Genera el codi d'entrega</button></div>
+        <div id="gen-msg"></div>
+        <div id="gen-out" hidden>
+          <textarea id="out-code" rows="4" readonly aria-label="Codi d'entrega"></textarea>
+          <div class="row" style="margin-top:8px"><button id="copy-out" class="btn primary" type="button">Copia el codi</button><span id="copy-msg" class="msg"></span></div>
+          <p class="help">Enganxa aquest codi a la tasca de Classroom (o al correu que t'hagi indicat el professor). Si després canvies alguna resposta, torna a generar el codi i envia el nou.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-correccio" hidden>
+    <h2 class="stitle"><b>Correcció</b> automàtica</h2>
+    <p class="lead">Enganxa aquí els codis d'entrega de l'alumnat. Pots enganxar-ne molts alhora (per exemple, tots els comentaris de la tasca de Classroom). Es corregeixen automàticament i es guarden en aquest navegador.</p>
+    <textarea id="t-in" rows="5" aria-label="Codis d'entrega" placeholder="ENT1:..."></textarea>
+    <div class="row" style="margin-top:8px"><button id="t-add" class="btn primary" type="button">Afegeix i corregeix</button><button id="t-copy" class="btn" type="button">Copia les notes (per al full de càlcul)</button><button id="t-clear" class="btn" type="button">Buida la llista</button><span id="t-msg" class="msg"></span></div>
+    <div id="t-list" style="margin-top:16px"></div>
+    <div id="t-det"></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SYM=store.get('pl-sym','ansi');
+
+const GATES={
+  AND:{n:2,fn:(a,b)=>a&b},OR:{n:2,fn:(a,b)=>a|b},NOT:{n:1,fn:a=>a^1},
+  NAND:{n:2,fn:(a,b)=>(a&b)^1},NOR:{n:2,fn:(a,b)=>(a|b)^1},
+  XOR:{n:2,fn:(a,b)=>a^b},XNOR:{n:2,fn:(a,b)=>(a^b)^1}};
+const ORDER=['AND','OR','NOT','NAND','NOR','XOR','XNOR'];
+const boards=[], palettes=[];
+
+/* ---------- Expressions ---------- */
+const ov=s=>`<span class="ov">${s}</span>`;
+const PREC={or:1,xor:2,and:3}, OPS={and:'·',or:' + ',xor:' ⊕ '};
+function html(n,p=0){
+  switch(n.t){
+    case 'var':return n.n;
+    case 'const':return String(n.v);
+    case '?':return '<span class="qm">?</span>';
+    case 'not':return ov(html(n.a,0));
+    case 'nand':return ov(bin('and',n,0));
+    case 'nor':return ov(bin('or',n,0));
+    case 'xnor':return ov(bin('xor',n,0));
+    default:return bin(n.t,n,p);
+  }
+}
+function bin(op,n,p){const q=PREC[op];const s=html(n.a,q)+OPS[op]+html(n.b,q);return q<p?`(${s})`:s}
+function ev(n,e){switch(n.t){
+  case 'var':return e[n.n]|0;case 'const':return n.v;case '?':return 0;
+  case 'not':return ev(n.a,e)^1;case 'and':return ev(n.a,e)&ev(n.b,e);case 'or':return ev(n.a,e)|ev(n.b,e);
+  case 'xor':return ev(n.a,e)^ev(n.b,e);case 'nand':return (ev(n.a,e)&ev(n.b,e))^1;
+  case 'nor':return (ev(n.a,e)|ev(n.b,e))^1;case 'xnor':return (ev(n.a,e)^ev(n.b,e))^1}}
+function varsOf(n,s=new Set()){if(n.t==='var')s.add(n.n);if(n.a)varsOf(n.a,s);if(n.b)varsOf(n.b,s);return [...s].sort()}
+const keyOf=n=>n.t==='var'?n.n:n.t==='const'?String(n.v):n.t==='not'?`!(${keyOf(n.a)})`:`${n.t}(${keyOf(n.a)},${keyOf(n.b)})`;
+const flatten=(n,t)=>n.t===t?[...flatten(n.a,t),...flatten(n.b,t)]:[n];
+
+function parse(src){
+  const s=src.normalize('NFD'), T=[];
+  for(const ch of s){
+    if(/\s/.test(ch))continue;
+    if(/[a-zA-Z]/.test(ch))T.push({k:'v',n:ch.toLowerCase()});
+    else if(ch==='0'||ch==='1')T.push({k:'c',v:+ch});
+    else if('·*.&∧⋅•'.includes(ch))T.push({k:'and'});
+    else if('+|∨'.includes(ch))T.push({k:'or'});
+    else if('⊕^'.includes(ch))T.push({k:'xor'});
+    else if('!¬~'.includes(ch))T.push({k:'pre'});
+    else if("'’´`̄̅".includes(ch))T.push({k:'post'});
+    else if(ch==='('||ch===')')T.push({k:ch});
+    else throw new Error(`El símbol «${ch}» no és vàlid.`);
+  }
+  if(!T.length)throw new Error('Escriu la funció.');
+  let i=0;const pk=()=>T[i]&&T[i].k;
+  const pOr=()=>{let l=pXor();while(pk()==='or'){i++;l={t:'or',a:l,b:pXor()}}return l};
+  const pXor=()=>{let l=pAnd();while(pk()==='xor'){i++;l={t:'xor',a:l,b:pAnd()}}return l};
+  const pAnd=()=>{let l=pUn();for(;;){if(pk()==='and'){i++;l={t:'and',a:l,b:pUn()}}else if(['v','c','(','pre'].includes(pk()))l={t:'and',a:l,b:pUn()};else break}return l};
+  const pUn=()=>{if(pk()==='pre'){i++;return{t:'not',a:pUn()}}let x=pPrim();while(pk()==='post'){i++;x={t:'not',a:x}}return x};
+  const pPrim=()=>{const t=T[i];
+    if(!t)throw new Error('La funció acaba de cop: hi falta una variable.');
+    if(t.k==='v'){i++;return{t:'var',n:t.n}}
+    if(t.k==='c'){i++;return{t:'const',v:t.v}}
+    if(t.k==='('){i++;const e=pOr();if(pk()!==')')throw new Error('Falta tancar un parèntesi.');i++;return e}
+    if(t.k==='post')throw new Error("L'apòstrof de negació va darrere de la variable: a'.");
+    throw new Error('Hi ha un operador (·, +) fora de lloc.');};
+  const r=pOr();
+  if(i<T.length)throw new Error(T[i].k===')'?'Sobra un parèntesi de tancament.':'Hi ha un símbol fora de lloc.');
+  return r;
+}
+function canonForm(ast,vars){
+  const lit=x=>x.t==='var'?x.n:(x.t==='not'&&x.a.t==='var'?x.a.n:null);
+  const ok=(outer,inner)=>{const seen=new Set();
+    for(const term of flatten(ast,outer)){const ls=flatten(term,inner),s=new Set();
+      for(const l of ls){const v=lit(l);if(!v||s.has(v))return false;s.add(v)}
+      if(s.size!==vars.length)return false;
+      const k=ls.map(l=>l.t==='var'?l.n:'!'+l.a.n).sort().join();if(seen.has(k))return false;seen.add(k)}
+    return true};
+  if(ok('or','and'))return 'sop';if(ok('and','or'))return 'pos';return null;
+}
+const bitsOf=(m,n)=>Array.from({length:n},(_,i)=>(m>>(n-1-i))&1);
+const litsHTML=(vars,m)=>bitsOf(m,vars.length).map((b,i)=>b?vars[i]:ov(vars[i])).join('·');
+function sopHTML(vars,ones){if(!ones.length)return '0';return ones.map(m=>`<span class="term" data-m="${m}">${litsHTML(vars,m)}</span>`).join(' + ')}
+function posHTML(vars,zeros){if(!zeros.length)return '1';return zeros.map(m=>'('+bitsOf(m,vars.length).map((b,i)=>b?ov(vars[i]):vars[i]).join(' + ')+')').join('·')}
+function sopAst(vars,ones){
+  const term=m=>bitsOf(m,vars.length).map((b,i)=>b?{t:'var',n:vars[i]}:{t:'not',a:{t:'var',n:vars[i]}}).reduce((x,y)=>({t:'and',a:x,b:y}));
+  return ones.map(term).reduce((x,y)=>({t:'or',a:x,b:y}));
+}
+
+/* ---------- Símbols ---------- */
+function gateShape(type){
+  const base={AND:'AND',NAND:'AND',OR:'OR',NOR:'OR',XOR:'XOR',XNOR:'XOR',NOT:'NOT'}[type];
+  const neg=type!==base||type==='NOT';
+  let s='',end,inX=0;
+  if(SYM==='iec'){s+=`<rect class="g-body" x="0" y="0" width="50" height="40"/><text class="g-iec" x="25" y="25" text-anchor="middle">${{AND:'&amp;',OR:'≥1',XOR:'=1',NOT:'1'}[base]}</text>`;end=50}
+  else if(base==='AND'){s+=`<path class="g-body" d="M0,0 H32 A20,20 0 0 1 32,40 H0 Z"/>`;end=52}
+  else if(base==='NOT'){s+=`<path class="g-body" d="M0,2 L44,20 L0,38 Z"/>`;end=44}
+  else{s+=`<path class="g-body" d="M0,0 Q12,20 0,40 Q38,40 56,20 Q38,0 0,0 Z"/>`;end=56;inX=4;
+    if(base==='XOR'){s+=`<path class="g-back" d="M-8,0 Q4,20 -8,40"/>`;inX=-3}}
+  if(neg){s+=`<circle class="g-body" cx="${end+5}" cy="20" r="5"/>`;end+=10}
+  const ins=base==='NOT'?[20]:[10,30];
+  let st=ins.map(y=>`<line class="stub" x1="-14" y1="${y}" x2="${inX}" y2="${y}"/>`).join('');
+  st+=`<line class="stub" x1="${end}" y1="20" x2="74" y2="20"/>`;
+  return st+s;
+}
+
+/* ---------- Circuits ---------- */
+function pinPos(n,k){
+  if(n.type==='IN')return{x:n.x+56,y:n.y+16};
+  if(n.type==='OUT')return{x:n.x-14,y:n.y+16};
+  if(k==='o')return{x:n.x+74,y:n.y+20};
+  return{x:n.x-14,y:n.y+(n.type==='NOT'?20:10+20*k)};
+}
+function wirePath(a,b){const dx=Math.max(24,Math.abs(b.x-a.x)/2);return `M${a.x},${a.y} C${a.x+dx},${a.y} ${b.x-dx},${b.y} ${b.x},${b.y}`}
+function evalCircuit(c,inp){
+  const by={},src={};c.nodes.forEach(n=>by[n.id]=n);c.wires.forEach(w=>src[w.t+':'+w.p]=w.f);
+  const memo={},st={},iss={open:false,loop:false};
+  const val=id=>{
+    if(id in memo)return memo[id];
+    if(st[id]){iss.loop=true;return 0}
+    st[id]=1;const n=by[id];let r;
+    if(n.type==='IN')r=inp?inp[id]|0:n.v|0;
+    else{const k=n.type==='OUT'?1:GATES[n.type].n,a=[];
+      for(let i=0;i<k;i++){const f=src[id+':'+i];if(f==null||!by[f]){iss.open=true;a.push(0)}else a.push(val(f))}
+      r=n.type==='OUT'?a[0]:GATES[n.type].fn(...a)}
+    memo[id]=r;return r};
+  c.nodes.forEach(n=>val(n.id));
+  return{vals:memo,iss};
+}
+function exprCircuit(c,outId){
+  const by={},src={};c.nodes.forEach(n=>by[n.id]=n);c.wires.forEach(w=>src[w.t+':'+w.p]=w.f);
+  const ex=(id,stk)=>{
+    if(stk.has(id))return{t:'?'};const n=by[id];
+    if(n.type==='IN')return{t:'var',n:n.name};
+    const s2=new Set(stk);s2.add(id);
+    const ch=i=>{const f=src[id+':'+i];return f&&by[f]?ex(f,s2):{t:'?'}};
+    if(n.type==='OUT')return ch(0);
+    if(n.type==='NOT')return{t:'not',a:ch(0)};
+    return{t:n.type.toLowerCase(),a:ch(0),b:ch(1)}};
+  return ex(outId,new Set());
+}
+const byName=(p,q)=>p.name.localeCompare(q.name);
+function analyze(c){
+  const ins=c.nodes.filter(n=>n.type==='IN').sort(byName),outs=c.nodes.filter(n=>n.type==='OUT').sort(byName);
+  const n=ins.length,rows=[];
+  for(let m=0;m<(1<<n);m++){const bits=bitsOf(m,n),inp={};ins.forEach((x,i)=>inp[x.id]=bits[i]);
+    const {vals}=evalCircuit(c,inp);rows.push({m,bits,outs:outs.map(o=>vals[o.id]|0)})}
+  return{ins,outs,rows};
+}
+function buildCircuit(outs,fuse){
+  const vars=[...new Set(outs.flatMap(o=>varsOf(o.ast)))].sort();
+  const nodes=[],wires=[],memo={},info={},inIds={};let seq=1;
+  const span=Math.max(90,vars.length?Math.min(130,360/vars.length):90);
+  vars.forEach((v,i)=>{const id='n'+seq++;nodes.push({id,type:'IN',name:v,v:0,x:30,y:30+i*span});inIds[v]=id;info[id]={lvl:0}});
+  const b=a=>{
+    if(a.t==='var')return inIds[a.n];
+    const key=keyOf(a);if(memo[key])return memo[key];
+    let type,kids;
+    if(a.t==='not'){const ch=a.a;if(fuse&&['and','or','xor'].includes(ch.t)){type={and:'NAND',or:'NOR',xor:'XNOR'}[ch.t];kids=[ch.a,ch.b]}else{type='NOT';kids=[ch]}}
+    else{type=a.t.toUpperCase();kids=[a.a,a.b]}
+    const ids=kids.map(b);const id='n'+seq++;nodes.push({id,type,x:0,y:0});
+    ids.forEach((k,p)=>wires.push({f:k,t:id,p}));
+    info[id]={lvl:1+Math.max(...ids.map(k=>info[k].lvl)),kids:ids};memo[key]=id;return id};
+  const roots=outs.map(o=>b(o.ast));
+  const get=id=>nodes.find(n=>n.id===id);
+  const center=id=>{const n=get(id);return n.type==='IN'?n.y+16:n.y+20};
+  const maxL=Math.max(0,...Object.values(info).map(i=>i.lvl));
+  for(let L=1;L<=maxL;L++){
+    const col=nodes.filter(n=>n.type!=='IN'&&info[n.id].lvl===L);
+    col.forEach(n=>{n.x=170+(L-1)*130;const ks=info[n.id].kids;n._c=ks.reduce((s,k)=>s+center(k),0)/ks.length});
+    col.sort((p,q)=>p._c-q._c);let last=-1e9;
+    col.forEach(n=>{let y=Math.round((n._c-20)/10)*10;if(y<last+74)y=last+74;n.y=Math.max(10,y);last=n.y;delete n._c});
+  }
+  let last=-1e9;
+  outs.forEach((o,i)=>{const id='n'+seq++;let y=Math.round((center(roots[i])-16)/10)*10;if(y<last+70)y=last+70;last=y;
+    nodes.push({id,type:'OUT',name:o.name,x:170+maxL*130+20,y:Math.max(10,y)});wires.push({f:roots[i],t:id,p:0})});
+  return{nodes,wires};
+}
+const exprCirc=(list,fuse)=>buildCircuit(list.map(([name,e])=>({name,ast:parse(e)})),fuse);
+
+/* ---------- Tauler interactiu ---------- */
+class Board{
+  constructor(host,opts={}){
+    this.o=Object.assign({editable:false,toggle:true,values:true,onChange:null,onSelect:null},opts);
+    this.c={nodes:[],wires:[]};this.seq=1;this.sel=null;this.drag=null;this.pending=null;this.vb=[0,0,900,380];
+    this.uid='b'+(boards.length+1);
+    host.classList.add('board');
+    this.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    this.svg.setAttribute('tabindex','0');
+    this.svg.setAttribute('role','img');
+    this.svg.setAttribute('aria-label','Tauler del circuit');
+    if(this.o.editable)this.svg.classList.add('editable');
+    host.appendChild(this.svg);
+    this.svg.addEventListener('pointerdown',e=>this.down(e));
+    this.svg.addEventListener('pointermove',e=>this.move(e));
+    this.svg.addEventListener('pointerup',e=>this.up(e));
+    this.svg.addEventListener('pointercancel',()=>{this.drag=null;this.render()});
+    this.svg.addEventListener('keydown',e=>{
+      if(!this.o.editable)return;
+      if((e.key==='Delete'||e.key==='Backspace')&&this.sel){e.preventDefault();this.deleteSel()}
+      if(e.key==='Escape'){this.pending=null;this.sel=null;this.render();this.notifySel()}});
+    boards.push(this);
+  }
+  load(c){this.c=JSON.parse(JSON.stringify(c));this.seq=1+Math.max(0,...this.c.nodes.map(n=>parseInt(n.id.slice(1))||0));
+    this.sel=null;this.pending=null;this.fitView();this.render();this.notifySel()}
+  node(id){return this.c.nodes.find(n=>n.id===id)}
+  changed(){this.render();this.o.onChange&&this.o.onChange(this)}
+  notifySel(){this.o.onSelect&&this.o.onSelect(this.sel)}
+  fitView(){let mx=0,my=0;this.c.nodes.forEach(n=>{mx=Math.max(mx,n.x+(n.type==='IN'?60:n.type==='OUT'?60:84));my=Math.max(my,n.y+60)});
+    this.vb=[0,0,Math.max(this.o.minW||900,mx+40),Math.max(this.o.minH||380,my+20)]}
+  pt(e){const p=this.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(this.svg.getScreenCTM().inverse())}
+  capture(e){try{this.svg.setPointerCapture(e.pointerId)}catch(_){}}
+  down(e){
+    const t=e.target,ed=this.o.editable;
+    const pin=t.closest('[data-pin]'),nodeEl=t.closest('[data-node]'),wireEl=t.closest('[data-wire]');
+    if(pin&&ed){const id=pin.dataset.node,k=pin.dataset.pin;e.preventDefault();
+      if(k==='o'){const p=this.pt(e);this.drag={kind:'wire',from:id,x:p.x,y:p.y,sx:e.clientX,sy:e.clientY,moved:false};this.pending=null;this.capture(e);this.render();return}
+      if(this.pending){this.connect(this.pending,id,+k);this.pending=null;this.changed();return}
+      const wi=this.c.wires.findIndex(w=>w.t===id&&w.p===+k);if(wi>=0){this.sel={kind:'wire',i:wi};this.render();this.notifySel()}
+      return}
+    if(nodeEl){const n=this.node(nodeEl.dataset.node),p=this.pt(e);
+      this.drag={kind:'node',id:n.id,ox:p.x-n.x,oy:p.y-n.y,sx:e.clientX,sy:e.clientY,moved:false};this.capture(e);e.preventDefault();return}
+    if(wireEl&&ed){this.sel={kind:'wire',i:+wireEl.dataset.wire};this.pending=null;this.render();this.notifySel();return}
+    if(this.sel||this.pending){this.sel=null;this.pending=null;this.render();this.notifySel()}
+  }
+  move(e){const d=this.drag;if(!d)return;
+    if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>4)d.moved=true;
+    const p=this.pt(e);
+    if(d.kind==='node'){if(!this.o.editable||!d.moved)return;const n=this.node(d.id);
+      n.x=Math.max(20,Math.round((p.x-d.ox)/10)*10);n.y=Math.max(10,Math.round((p.y-d.oy)/10)*10);this.render()}
+    else{d.x=p.x;d.y=p.y;this.render()}}
+  up(e){const d=this.drag;if(!d)return;this.drag=null;
+    if(d.kind==='node'){const n=this.node(d.id);
+      if(!d.moved){if(n.type==='IN'&&this.o.toggle)n.v=n.v?0:1;
+        if(this.o.editable){this.sel={kind:'node',id:n.id};this.notifySel()}
+        this.changed()}
+      else{this.fitView();this.changed()}}
+    else{const el=document.elementFromPoint(e.clientX,e.clientY);const pin=el&&el.closest&&el.closest('[data-pin]');
+      if(pin&&pin.dataset.pin!=='o'&&this.svg.contains(pin)){this.connect(d.from,pin.dataset.node,+pin.dataset.pin);this.changed()}
+      else if(!d.moved){this.pending=d.from;this.render()}
+      else this.render()}}
+  connect(f,t,p){if(f===t)return;const tn=this.node(t);if(!tn||tn.type==='IN')return;
+    this.c.wires=this.c.wires.filter(w=>!(w.t===t&&w.p===p));this.c.wires.push({f,t,p})}
+  deleteSel(){if(!this.sel)return;
+    if(this.sel.kind==='wire')this.c.wires.splice(this.sel.i,1);
+    else{const id=this.sel.id;this.c.nodes=this.c.nodes.filter(n=>n.id!==id);this.c.wires=this.c.wires.filter(w=>w.f!==id&&w.t!==id)}
+    this.sel=null;this.fitView();this.changed();this.notifySel()}
+  clear(){this.c={nodes:[],wires:[]};this.sel=null;this.pending=null;this.fitView();this.changed();this.notifySel()}
+  free(x,y){return !this.c.nodes.some(m=>Math.abs(m.x-x)<100&&Math.abs(m.y-y)<70)}
+  addNode(type){
+    const c=this.c,n={id:'n'+this.seq++,type,x:0,y:0};let xs;
+    if(type==='IN'){const used=new Set(c.nodes.filter(x=>x.type==='IN').map(x=>x.name));const nm=['a','b','c','d'].find(x=>!used.has(x));
+      if(!nm)return 'Com a màxim hi pot haver 4 entrades (a, b, c, d).';n.name=nm;n.v=0;xs=[30]}
+    else if(type==='OUT'){const used=new Set(c.nodes.filter(x=>x.type==='OUT').map(x=>x.name));const nm=['S','T'].find(x=>!used.has(x));
+      if(!nm)return 'Com a màxim hi pot haver 2 sortides (S, T).';n.name=nm;xs=[Math.max(760,...c.nodes.filter(x=>x.type!=='OUT').map(x=>x.x+130))]}
+    else xs=[240,370,500,630];
+    outer:for(let y=30;y<2000;y+=10)for(const x of xs)if(this.free(x,y)){n.x=x;n.y=y;break outer}
+    c.nodes.push(n);this.sel={kind:'node',id:n.id};this.fitView();this.changed();this.notifySel();return null;
+  }
+  render(){
+    const c=this.c,showV=this.o.values,ed=this.o.editable;
+    const {vals}=evalCircuit(c);
+    const [vx,vy,vw,vh]=this.vb;
+    this.svg.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+    const conn=new Set(c.wires.map(w=>w.t+':'+w.p));
+    let h=`<defs><pattern id="${this.uid}g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" class="dot"/></pattern></defs><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#${this.uid}g)"/>`;
+    c.wires.forEach((w,i)=>{const f=this.node(w.f),t=this.node(w.t);if(!f||!t)return;
+      const d=wirePath(pinPos(f,'o'),pinPos(t,w.p));
+      const cls=!showV?'neutral':(vals[w.f]?'on':'off');
+      const sel=this.sel&&this.sel.kind==='wire'&&this.sel.i===i?' sel':'';
+      h+=`<path class="wire ${cls}${sel}" d="${d}"/>`;if(ed)h+=`<path class="hit" data-wire="${i}" d="${d}"/>`});
+    if(this.drag&&this.drag.kind==='wire'){const a=pinPos(this.node(this.drag.from),'o');h+=`<path class="wire temp" d="${wirePath(a,{x:this.drag.x,y:this.drag.y})}"/>`}
+    c.nodes.forEach(n=>{
+      const sel=this.sel&&this.sel.kind==='node'&&this.sel.id===n.id;
+      const tg=n.type==='IN'&&this.o.toggle;
+      h+=`<g data-node="${n.id}" class="node${tg?' tg':''}" transform="translate(${n.x},${n.y})">`;
+      if(n.type==='IN'){const on=showV&&n.v;
+        h+=`<line class="stub" x1="44" y1="16" x2="56" y2="16"/><rect class="in-box${on?' on':''}" x="0" y="0" width="44" height="32"/><text class="nlabel" x="9" y="22">${n.name}</text>`;
+        if(showV)h+=`<text class="nval${on?' on':''}" x="33" y="22" text-anchor="middle">${n.v}</text>`;
+        if(sel)h+=`<rect class="selbox" x="-6" y="-6" width="56" height="44"/>`}
+      else if(n.type==='OUT'){const v=vals[n.id]|0,on=showV&&v;
+        h+=`<line class="stub" x1="-14" y1="16" x2="2" y2="16"/><circle class="led${on?' on':''}" cx="16" cy="16" r="14"/>`;
+        if(showV)h+=`<text class="ledv" x="16" y="21" text-anchor="middle">${v}</text>`;
+        h+=`<text class="nlabel" x="37" y="22">${n.name}</text>`;
+        if(sel)h+=`<rect class="selbox" x="-8" y="-6" width="70" height="44"/>`}
+      else{h+=gateShape(n.type)+`<text class="gname" x="30" y="56" text-anchor="middle">${n.type}</text>`;
+        if(sel)h+=`<rect class="selbox" x="-18" y="-8" width="98" height="70"/>`}
+      if(ed){
+        if(n.type!=='OUT'){const p=pinPos(n,'o'),x=p.x-n.x,y=p.y-n.y;
+          h+=`<circle class="pin${this.pending===n.id?' pend':''}" cx="${x}" cy="${y}" r="${this.pending===n.id?7:4.5}"/><circle class="pinhit" data-node="${n.id}" data-pin="o" cx="${x}" cy="${y}" r="12"/>`}
+        if(n.type!=='IN'){const k=n.type==='OUT'?1:GATES[n.type].n;
+          for(let i=0;i<k;i++){const p=pinPos(n,i),x=p.x-n.x,y=p.y-n.y,open=!conn.has(n.id+':'+i);
+            h+=`<circle class="pin${open?' open':''}" cx="${x}" cy="${y}" r="4.5"/><circle class="pinhit" data-node="${n.id}" data-pin="${i}" cx="${x}" cy="${y}" r="11"/>`}}}
+      h+='</g>'});
+    this.svg.innerHTML=h;
+  }
+}
+
+function paletteHTML(allowed){
+  const types=allowed||ORDER;
+  let h=`<button class="btn" type="button" data-add="IN">+ Entrada</button><button class="btn" type="button" data-add="OUT">+ Sortida</button>`;
+  types.forEach(t=>{h+=`<button class="btn" type="button" data-add="${t}" title="Afegeix una porta ${t}"><svg viewBox="-16 -2 92 44" aria-hidden="true">${gateShape(t)}</svg>${t}</button>`});
+  return h;
+}
+function mountPalette(el,board,allowed,onMsg){
+  const p={el,board,allowed};palettes.push(p);el.innerHTML=paletteHTML(allowed);
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const err=p.board.addNode(b.dataset.add);if(onMsg)onMsg(err)});
+  return p;
+}
+
+function renderAnalysis(el,c,board){
+  const A=analyze(c),{iss}=evalCircuit(c);
+  if(!A.outs.length){el.innerHTML='<p class="note">Afegeix una <b>sortida</b> i connecta-la per veure la taula de veritat i la funció.</p>';el.onclick=null;return}
+  const vars=A.ins.map(n=>n.name),cur=A.ins.reduce((m,n)=>m*2+(n.v|0),0);
+  let h='<h3 class="h3">Taula de veritat</h3><div class="ttwrap"><table class="tt"><thead><tr><th class="mcol">m</th>'+vars.map(v=>`<th>${v}</th>`).join('')+A.outs.map(n=>`<th class="o">${n.name}</th>`).join('')+'</tr></thead><tbody>';
+  A.rows.forEach(r=>{h+=`<tr data-m="${r.m}" class="${r.m===cur?'cur':''}"><td class="mcol">${r.m}</td>`+r.bits.map(b=>`<td>${b}</td>`).join('')+r.outs.map(b=>`<td class="o${b?' one':''}">${b}</td>`).join('')+'</tr>'});
+  h+='</tbody></table></div><p class="hint">Toca una fila per posar les entrades en aquell estat. La fila ressaltada és l\'estat actual.</p>';
+  A.outs.forEach((o,k)=>{
+    const ones=A.rows.filter(r=>r.outs[k]).map(r=>r.m),zeros=A.rows.filter(r=>!r.outs[k]).map(r=>r.m);
+    h+=`<div class="fnbox"><div class="fn-l">Funció llegida del circuit</div><div class="expr">${o.name} = ${html(exprCircuit(c,o.id))}</div>`;
+    if(vars.length){h+=`<div class="fn-l">Funció canònica - suma de mintermes (sense simplificar)</div><div class="expr">${o.name} = ${sopHTML(vars,ones)}</div><div class="sigma">${o.name} = Σm(${ones.join(', ')||'cap'})</div>
+      <details><summary>Producte de maxtermes</summary><div class="expr">${o.name} = ${posHTML(vars,zeros)}</div><div class="sigma">${o.name} = ΠM(${zeros.join(', ')||'cap'})</div></details>`}
+    h+='</div>'});
+  if(!vars.length)h+='<p class="warn">Afegeix alguna <b>entrada</b> (a, b, c…).</p>';
+  if(iss.open)h+='<p class="warn">Hi ha punts d\'entrada sense connectar (en vermell al tauler). Es compten com a 0 i surten com a «?» a la funció.</p>';
+  if(iss.loop)h+='<p class="warn">Hi ha un bucle: la sortida d\'una porta torna a entrar a ella mateixa. Aquest circuit no es pot analitzar amb una taula de veritat.</p>';
+  el.innerHTML=h;
+  el.onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr||!board)return;const m=+tr.dataset.m;
+    A.ins.forEach((n,i)=>{const node=board.node(n.id);if(node)node.v=(m>>(A.ins.length-1-i))&1});board.changed()};
+}
+
+
+function validCirc(c){return c&&Array.isArray(c.nodes)&&Array.isArray(c.wires)&&c.nodes.every(n=>n&&typeof n.id==='string'&&(n.type==='IN'||n.type==='OUT'||GATES[n.type])&&isFinite(n.x)&&isFinite(n.y))}
+/* ================= ACTIVITAT ================= */
+const MC=[
+  {q:'Quina porta dona 1 només quan totes les entrades valen 1?',o:['OR','AND','XOR','NOR'],c:1},
+  {q:'Quantes files té la taula de veritat d\'un circuit amb 3 entrades?',o:['3','6','8','9'],c:2},
+  {q:'La funció S = <span class="ov">a + b</span> correspon a una porta…',o:['NAND','NOR','XNOR','NOT'],c:1},
+  {q:'Quina porta es fa servir per encendre el llum d\'una escala amb dos commutadors?',o:['AND','OR','NOT','XOR'],c:3},
+  {q:'A la funció canònica per mintermes, cada producte…',o:['conté totes les variables, negades o no','conté només les variables que valen 1','conté només les variables que valen 0','és una suma de variables'],c:0}];
+const E2={expr:'!(a·b)·(a+b)',fuse:true}, E3={expr:"a·b+b'·c",fuse:false}, E4={ones:[1,2,6,7],vars:['a','b','c']}, E5={expr:'a·(b+c)'};
+const SALT='tec4-pl';
+
+const A=store.get('ent-draft',null)||{};
+A.mc=A.mc||[];A.t2=A.t2||{};A.t3=A.t3||{};A.f2=A.f2||'';A.f3=A.f3||'';A.f4=A.f4||'';
+const save=()=>store.set('ent-draft',A);
+
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s)))}
+
+/* Pregunta 1 */
+$('#mc').innerHTML=MC.map((m,i)=>`<fieldset><legend><b>${String.fromCharCode(97+i)})</b> ${m.q}</legend>${m.o.map((o,j)=>`<label><input type="radio" name="mc${i}" id="mc${i}-${j}" value="${j}"${A.mc[i]===j?' checked':''}>${o}</label>`).join('')}</fieldset>`).join('');
+$('#mc').addEventListener('change',e=>{const m=e.target.name.match(/^mc(\d)$/);if(m){A.mc[+m[1]]=+e.target.value;save()}});
+
+/* Taules */
+function cellTable(el,vars,key){
+  const st=A[key];
+  let h=`<table class="tt"><thead><tr><th class="mcol">m</th>${vars.map(v=>`<th>${v}</th>`).join('')}<th class="o">S</th></tr></thead><tbody>`;
+  for(let m=0;m<(1<<vars.length);m++){const v=st[m];h+=`<tr><td class="mcol">${m}</td>${bitsOf(m,vars.length).map(b=>`<td>${b}</td>`).join('')}<td class="cbt"><button type="button" class="cellbtn${v===1?' v1':''}" data-c="${m}" aria-label="S a la fila ${m}">${v==null?'?':v}</button></td></tr>`}
+  el.innerHTML=h+'</tbody></table><p class="hint">Toca cada casella de S: ? → 0 → 1.</p>';
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const m=+b.dataset.c;
+    st[m]=st[m]==null?0:st[m]===0?1:null;if(st[m]==null)delete st[m];
+    b.textContent=st[m]==null?'?':st[m];b.className='cellbtn'+(st[m]===1?' v1':'');save()});
+}
+function fnInput(el,key){
+  const id='in-'+key;
+  el.innerHTML=`<div class="fx"><label class="h3" for="${id}">Funció canònica</label><input id="${id}" type="text" autocomplete="off" spellcheck="false" placeholder="S = …"><div class="kp"></div><div class="preview"></div></div>`;
+  const inp=$('input',el),kp=$('.kp',el),pv=$('.preview',el);inp.value=A[key];
+  const prev=()=>{A[key]=inp.value;save();const v=inp.value;if(!v.trim()){pv.innerHTML='';return}
+    try{pv.innerHTML=`<div class="expr">S = ${html(parse(v))}</div>`}catch(e){pv.innerHTML=`<span class="err">${e.message}</span>`}};
+  kp.innerHTML=['a','b','c',"'",'·','+','(',')'].map(k=>`<button type="button" data-k="${k}" aria-label="${k==="'"?'negació':k}">${k==="'"?'x̄':k}</button>`).join('')+'<button type="button" data-k="del" aria-label="Esborra un caràcter">⌫</button>';
+  kp.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+    const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;
+    if(k==='del'){if(s===en&&s>0)inp.setRangeText('',s-1,s,'end');else inp.setRangeText('',s,en,'end')}
+    else inp.setRangeText(k==='+'?' + ':k,s,en,'end');inp.focus();prev()});
+  inp.addEventListener('input',prev);prev();
+}
+const ast2=parse(E2.expr),ast3=parse(E3.expr),ast5=parse(E5.expr);
+const b2=new Board($('#b2'),{toggle:false,values:false,minW:620,minH:220});b2.load(buildCircuit([{name:'S',ast:ast2}],E2.fuse));
+const b3=new Board($('#b3'),{toggle:false,values:false,minW:620,minH:260});b3.load(buildCircuit([{name:'S',ast:ast3}],E3.fuse));
+cellTable($('#t2'),varsOf(ast2),'t2');fnInput($('#f2'),'f2');
+cellTable($('#t3'),varsOf(ast3),'t3');fnInput($('#f3'),'f3');
+(function(){const v=E4.vars;let h=`<table class="tt"><thead><tr><th class="mcol">m</th>${v.map(x=>`<th>${x}</th>`).join('')}<th class="o">S</th></tr></thead><tbody>`;
+  for(let m=0;m<8;m++){const o=E4.ones.includes(m)?1:0;h+=`<tr><td class="mcol">${m}</td>${bitsOf(m,3).map(b=>`<td>${b}</td>`).join('')}<td class="o${o?' one':''}">${o}</td></tr>`}
+  $('#t4').innerHTML=h+'</tbody></table>'})();
+fnInput($('#f4'),'f4');
+
+/* Pregunta 5 */
+const start5=()=>({nodes:[{id:'n1',type:'IN',name:'a',v:0,x:30,y:30},{id:'n2',type:'IN',name:'b',v:0,x:30,y:130},{id:'n3',type:'IN',name:'c',v:0,x:30,y:230},{id:'n4',type:'OUT',name:'S',x:760,y:130}],wires:[]});
+const b5=new Board($('#b5'),{editable:true,toggle:true,minW:900,minH:330,onChange:b=>{A.c5=b.c;save()},onSelect:s=>{$('#del5').disabled=!s}});
+b5.load(validCirc(A.c5)?A.c5:start5());
+mountPalette($('#pal5'),b5,null,err=>err&&flash($('#msg5'),err,true));
+$('#del5').addEventListener('click',()=>b5.deleteSel());
+$('#reset5').addEventListener('click',e=>{const b=e.currentTarget;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Segur? Torna a prémer';setTimeout(()=>{delete b.dataset.arm;b.textContent='Torna a començar'},3000);return}
+  delete b.dataset.arm;b.textContent='Torna a començar';b5.load(start5());b5.changed()});
+function flash(el,t,bad){el.textContent=t||'';el.style.color=bad?'var(--brand-strong)':'';clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',3500)}
+
+/* Capçalera */
+$('#st-name').value=A.name||'';$('#st-name').addEventListener('input',e=>{A.name=e.target.value;save()});
+if(A.grp){const r=$(`input[name=grp][value="${A.grp}"]`);if(r)r.checked=true}
+$$('input[name=grp]').forEach(r=>r.addEventListener('change',()=>{A.grp=r.value;save()}));
+
+/* Entrega */
+function missingList(){const m=[];
+  if(!(A.name||'').trim())m.push('Escriu el teu nom i llinatges a dalt.');
+  if(!A.grp)m.push('Marca el teu grup.');
+  const mc=MC.filter((_,i)=>A.mc[i]==null).length;if(mc)m.push(`Pregunta 1: et falten ${mc} respostes.`);
+  const t2=4-Object.keys(A.t2).length,t3=8-Object.keys(A.t3).length;
+  if(t2)m.push(`Pregunta 2: et falten ${t2} caselles de la taula.`);if(!A.f2.trim())m.push('Pregunta 2: falta la funció.');
+  if(t3)m.push(`Pregunta 3: et falten ${t3} caselles de la taula.`);if(!A.f3.trim())m.push('Pregunta 3: falta la funció.');
+  if(!A.f4.trim())m.push('Pregunta 4: falta la funció.');
+  if(!b5.c.nodes.some(n=>GATES[n.type]))m.push('Pregunta 5: encara no has posat cap porta.');
+  return m}
+$('#gen').addEventListener('click',e=>{
+  const btn=e.currentTarget,miss=missingList(),hard=miss.filter(x=>x.startsWith('Escriu')||x.startsWith('Marca'));
+  if(hard.length){$('#gen-msg').innerHTML=`<div class="missing"><b>Abans d'entregar:</b><ul>${hard.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;$('#gen-out').hidden=true;return}
+  if(miss.length&&!btn.dataset.arm){btn.dataset.arm='1';btn.textContent='Genera el codi igualment';
+    $('#gen-msg').innerHTML=`<div class="missing"><b>Encara tens preguntes per acabar:</b><ul>${miss.map(x=>`<li>${x}</li>`).join('')}</ul>Si vols entregar així, torna a prémer el botó.</div>`;$('#gen-out').hidden=true;return}
+  delete btn.dataset.arm;btn.textContent='Genera el codi d\'entrega';
+  const p={v:1,n:A.name.trim().slice(0,80),g:A.grp,t:Date.now(),mc:A.mc,t2:A.t2,t3:A.t3,f2:A.f2,f3:A.f3,f4:A.f4,c5:{nodes:b5.c.nodes,wires:b5.c.wires}};
+  const j=JSON.stringify(p),code='ENT1:'+b64e(j)+'.'+hash(SALT+j);
+  $('#out-code').value=code;$('#gen-out').hidden=false;
+  $('#gen-msg').innerHTML='<div class="ok-box">Codi generat. Copia\'l i enganxa\'l a la tasca.</div>';
+});
+$('#copy-out').addEventListener('click',()=>{const ta=$('#out-code'),code=ta.value;
+  const fb=()=>{ta.focus();ta.select();flash($('#copy-msg'),'Codi seleccionat: copia\'l amb Ctrl+C.')};
+  try{navigator.clipboard.writeText(code).then(()=>flash($('#copy-msg'),'Codi copiat.'),fb)}catch(e){fb()}});
+
+/* ================= CORRECCIÓ ================= */
+const round=x=>Math.round(x*100)/100;
+function tableOf(ast,vars){return Array.from({length:1<<vars.length},(_,m)=>{const env={};bitsOf(m,vars.length).forEach((b,i)=>env[vars[i]]=b);return ev(ast,env)})}
+function gradeFn(src,vars,truth,max){
+  if(!src||!src.trim())return{pts:0,msg:'Sense resposta.'};
+  let u;try{u=parse(src)}catch(e){return{pts:0,msg:'No es pot llegir: '+e.message}}
+  const extra=varsOf(u).filter(v=>!vars.includes(v));if(extra.length)return{pts:0,msg:'Fa servir variables que no hi són: '+extra.join(', '),u};
+  const eq=tableOf(u,vars).every((x,m)=>x===truth[m]);if(!eq)return{pts:0,msg:'No és equivalent a la funció correcta.',u};
+  const form=canonForm(u,vars);
+  if(form==='sop')return{pts:max,msg:'Correcta i canònica (mintermes).',ok:true,u};
+  if(form==='pos')return{pts:max,msg:'Correcta i canònica (maxtermes).',ok:true,u};
+  return{pts:max/2,msg:'Equivalent però no canònica (meitat de la puntuació).',u};
+}
+function gradeTable(cells,truth,max){let ok=0;truth.forEach((t,m)=>{if(cells&&cells[m]===t)ok++});return{pts:round(max*ok/truth.length),msg:`${ok} de ${truth.length} caselles correctes.`,ok:ok===truth.length}}
+function grade(p){
+  const r={};
+  const mcOk=MC.map((m,i)=>p.mc&&p.mc[i]===m.c);r.e1={pts:round(mcOk.filter(Boolean).length*0.2),max:1,mcOk};
+  const v2=varsOf(ast2),tr2=tableOf(ast2,v2),v3=varsOf(ast3),tr3=tableOf(ast3,v3);
+  r.t2=gradeTable(p.t2,tr2,1);r.f2=gradeFn(p.f2,v2,tr2,1);r.e2={pts:round(r.t2.pts+r.f2.pts),max:2};
+  r.t3=gradeTable(p.t3,tr3,1.5);r.f3=gradeFn(p.f3,v3,tr3,1.5);r.e3={pts:round(r.t3.pts+r.f3.pts),max:3};
+  const tr4=Array.from({length:8},(_,m)=>E4.ones.includes(m)?1:0);r.f4=gradeFn(p.f4,E4.vars,tr4,2);r.e4={pts:r.f4.pts,max:2};
+  const c=p.c5&&validCirc(p.c5)?p.c5:{nodes:[],wires:[]},vars5=varsOf(ast5);
+  const names=c.nodes.filter(n=>n.type==='IN').map(n=>n.name).sort(),outs=c.nodes.filter(n=>n.type==='OUT');
+  let pts5=0,msg5;
+  if(!outs.length)msg5='No té sortida.';
+  else if(names.join()!==vars5.join())msg5='Les entrades no són a, b, c.';
+  else{const AN=analyze(c),oi=Math.max(0,AN.outs.findIndex(o=>o.name==='S'));const tr=tableOf(ast5,vars5);
+    const okRows=AN.rows.filter((row,m)=>row.outs[oi]===tr[m]).length;
+    if(!c.nodes.some(n=>GATES[n.type])||!c.wires.some(w=>outs.some(o=>o.id===w.t)))msg5='No hi ha cap porta connectada a la sortida.';
+    else{pts5=okRows===8?2:okRows>=6?1:0;msg5=`Funciona bé en ${okRows} de 8 files${okRows===8?'':' (8 files: 2 p; 6 o 7: 1 p)'}.`+(evalCircuit(c).iss.open?' Té punts sense connectar.':'')}}
+  r.e5={pts:pts5,max:2,msg:msg5,c};
+  r.total=round(r.e1.pts+r.e2.pts+r.e3.pts+r.e4.pts+r.e5.pts);
+  return r;
+}
+function decodeEnt(code){
+  const m=code.match(/^ENT1:([A-Za-z0-9+/=]+)\.([a-z0-9]+)$/);if(!m)return null;
+  let j;try{j=b64d(m[1])}catch(e){return null}
+  let p;try{p=JSON.parse(j)}catch(e){return null}
+  if(!p||typeof p!=='object')return null;
+  p.n=String(p.n||'Sense nom').slice(0,80);p.g=String(p.g||'?').slice(0,1);
+  p.f2=String(p.f2||'');p.f3=String(p.f3||'');p.f4=String(p.f4||'');
+  p._tamper=hash(SALT+j)!==m[2];p._code=code;return p;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let T=store.get('ent-teacher',[]),detIdx=-1,detBoard=null;
+const tSave=()=>store.set('ent-teacher',T.map(p=>p._code));
+T=T.map(decodeEnt).filter(Boolean);
+function fmt(x){return String(x).replace('.',',')}
+function renderList(){
+  if(!T.length){$('#t-list').innerHTML='<p class="note">Encara no hi ha cap entrega. Enganxa els codis a dalt i prem «Afegeix i corregeix».</p>';$('#t-det').innerHTML='';return}
+  const rows=T.map((p,i)=>({p,i,r:grade(p)})).sort((a,b)=>(a.p.g+a.p.n).localeCompare(b.p.g+b.p.n));
+  let h='<div class="ttwrap"><table class="gtable"><thead><tr><th>Alumne</th><th>Grup</th><th>Entregat</th><th>1<br><small>/1</small></th><th>2<br><small>/2</small></th><th>3<br><small>/3</small></th><th>4<br><small>/2</small></th><th>5<br><small>/2</small></th><th>Nota<br><small>/10</small></th><th></th></tr></thead><tbody>';
+  rows.forEach(({p,i,r})=>{h+=`<tr${p._tamper?' class="bad"':''}><td class="name">${esc(p.n)}${p._tamper?'<span class="tag" title="El codi no coincideix amb la seva signatura">codi modificat</span>':''}</td><td>${esc(p.g)}</td><td>${new Date(p.t).toLocaleString('ca-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>`+
+    ['e1','e2','e3','e4','e5'].map(k=>`<td>${fmt(r[k].pts)}</td>`).join('')+`<td class="tot">${fmt(r.total)}</td><td><button class="btn" type="button" data-det="${i}">Detall</button> <button class="btn" type="button" data-rm="${i}" aria-label="Elimina">✕</button></td></tr>`});
+  $('#t-list').innerHTML=h+'</tbody></table></div>';
+  if(detIdx>=0&&T[detIdx])renderDet(detIdx);else $('#t-det').innerHTML='';
+}
+function renderDet(i){
+  detIdx=i;const p=T[i],r=grade(p);
+  const fnRow=(lab,src,g)=>`<p class="answ"><b>${lab}:</b> ${src.trim()?(g.u?'S = '+html(g.u):esc(src)):'<i>sense resposta</i>'} · <span class="${g.ok?'r-ok':'r-bad'}">${g.msg}</span> (${fmt(g.pts)} p)</p>`;
+  let h=`<div class="det"><div class="det-h"><span>${esc(p.n)} - Grup ${esc(p.g)}</span><span>Nota: ${fmt(r.total)} / 10</span></div><div class="det-b">`;
+  if(p._tamper)h+='<div class="missing">Aquest codi s\'ha modificat després de generar-lo. Les respostes poden no ser les originals.</div>';
+  h+=`<div><h4>1. Test (${fmt(r.e1.pts)} / 1)</h4>${MC.map((m,k)=>{const a=p.mc&&p.mc[k];return `<p class="answ">${String.fromCharCode(97+k)}) ${a==null?'<i>sense resposta</i>':m.o[a]} <span class="${r.e1.mcOk[k]?'r-ok':'r-bad'}">${r.e1.mcOk[k]?'✓':'✗ (correcta: '+m.o[m.c]+')'}</span></p>`}).join('')}</div>`;
+  h+=`<div><h4>2. Circuit de 2 entrades (${fmt(r.e2.pts)} / 2)</h4><p class="answ"><b>Taula:</b> <span class="${r.t2.ok?'r-ok':'r-bad'}">${r.t2.msg}</span> (${fmt(r.t2.pts)} p)</p>${fnRow('Funció',p.f2,r.f2)}</div>`;
+  h+=`<div><h4>3. Circuit de 3 entrades (${fmt(r.e3.pts)} / 3)</h4><p class="answ"><b>Taula:</b> <span class="${r.t3.ok?'r-ok':'r-bad'}">${r.t3.msg}</span> (${fmt(r.t3.pts)} p)</p>${fnRow('Funció',p.f3,r.f3)}</div>`;
+  h+=`<div><h4>4. De la taula a la funció (${fmt(r.e4.pts)} / 2)</h4>${fnRow('Funció',p.f4,r.f4)}</div>`;
+  h+=`<div><h4>5. Disseny del muntacàrregues (${fmt(r.e5.pts)} / 2)</h4><p class="answ"><span class="${r.e5.pts===2?'r-ok':'r-bad'}">${r.e5.msg}</span></p><div id="det-board"></div><p class="hint">Pots tocar les entrades per provar el circuit de l'alumne.</p></div>`;
+  $('#t-det').innerHTML=h+'</div></div>';
+  const host=$('#det-board');detBoard=new Board(host,{toggle:true,minW:900,minH:300});boards.splice(boards.indexOf(detBoard),1);
+  detBoard.load(r.e5.c);
+}
+$('#t-list').addEventListener('click',e=>{const d=e.target.closest('[data-det]'),x=e.target.closest('[data-rm]');
+  if(d){renderDet(+d.dataset.det);$('#t-det').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(x){const i=+x.dataset.rm;T.splice(i,1);if(detIdx===i)detIdx=-1;else if(detIdx>i)detIdx--;tSave();renderList()}});
+$('#t-add').addEventListener('click',()=>{
+  const codes=($('#t-in').value.match(/ENT1:[A-Za-z0-9+/=]+\.[a-z0-9]+/g)||[]);let added=0,bad=0,upd=0;
+  codes.forEach(c=>{const p=decodeEnt(c);if(!p){bad++;return}
+    const k=T.findIndex(q=>q.n.toLowerCase()===p.n.toLowerCase()&&q.g===p.g);
+    if(k>=0){if(p.t>=T[k].t){T[k]=p;upd++}}else{T.push(p);added++}});
+  tSave();renderList();$('#t-in').value='';
+  flash($('#t-msg'),codes.length?`${added} afegides${upd?', '+upd+' actualitzades (entrega més nova)':''}${bad?', '+bad+' codis no vàlids':''}.`:'No he trobat cap codi ENT1: al text.',!codes.length||bad>0)});
+$('#t-copy').addEventListener('click',()=>{
+  const lines=[['Alumne','Grup','P1','P2','P3','P4','P5','Nota'].join('\t')];
+  T.map(p=>({p,r:grade(p)})).sort((a,b)=>(a.p.g+a.p.n).localeCompare(b.p.g+b.p.n)).forEach(({p,r})=>lines.push([p.n,p.g,...['e1','e2','e3','e4','e5'].map(k=>fmt(r[k].pts)),fmt(r.total)].join('\t')));
+  const txt=lines.join('\n'),ta=$('#t-in');
+  const fb=()=>{ta.value=txt;ta.focus();ta.select();flash($('#t-msg'),'Notes al quadre de text: copia-les amb Ctrl+C.')};
+  try{navigator.clipboard.writeText(txt).then(()=>flash($('#t-msg'),'Notes copiades. Enganxa-les al full de càlcul.'),fb)}catch(e){fb()}});
+$('#t-clear').addEventListener('click',e=>{const b=e.currentTarget;
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Segur? Torna a prémer';setTimeout(()=>{delete b.dataset.arm;b.textContent='Buida la llista'},3000);return}
+  delete b.dataset.arm;b.textContent='Buida la llista';T=[];detIdx=-1;tSave();renderList()});
+
+/* ================= Pestanyes, símbols, propietari ================= */
+function go(t){if(t!=='correccio'||$('#tabs').hidden)t='alumne';
+  ['alumne','correccio'].forEach(x=>$('#tab-'+x).hidden=x!==t);
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+  if(t==='correccio')renderList()}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function setSym(s){SYM=s;store.set('pl-sym',s);$('#sym-ansi').setAttribute('aria-pressed',String(s==='ansi'));$('#sym-iec').setAttribute('aria-pressed',String(s==='iec'));
+  boards.forEach(b=>b.render());if(detBoard)detBoard.render();palettes.forEach(p=>p.el.innerHTML=paletteHTML(p.allowed))}
+$('#sym-ansi').addEventListener('click',()=>setSym('ansi'));$('#sym-iec').addEventListener('click',()=>setSym('iec'));
+setSym(SYM);go('alumne');
+(async()=>{try{if(!window.claude||!window.claude.use)return;const user=await window.claude.use('user');
+  if(user&&await user.isOwner()){const t=$('#tabs');t.hidden=false;t.style.gridTemplateColumns='1fr 1fr';go(location.hash==='#correccio'?'correccio':'alumne')}}catch(e){}})();
+</script>
+
+</body></html>

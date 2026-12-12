@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funcions de la resistència: limitador de corrent i divisor de tensió (S4)</title>
+<meta name="claude:search" content="Simulador de les dues funcions de la resistència: limitador de corrent per a un LED i divisor de tensió amb resistències fixes, LDR o NTC. Voltímetre, amperímetre i barra de repartiment de la tensió.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+@keyframes xoc{50%{transform:translateX(4px)}}
+.flux{animation:flux .6s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.dades th{background:var(--red-tint);color:var(--red-ink);width:50%}
+.dades td{font-weight:700}
+.formula{margin:0;font-size:15px;padding:6px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.fum{animation:fum 1.6s ease-out infinite}
+@keyframes fum{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.lliscador{min-width:300px}
+.esc{--ar:640/400}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Funcions de la resistència: limitador de corrent i divisor de tensió</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <p class="intro">Als circuits electrònics les resistències tenen dues funcions: <b>limitar el corrent</b> que passa per un component i <b>dividir la tensió</b> de la pila. Tria la funció amb el primer botó.</p>
+  <ol class="pas">
+    <li><b>Limitador de corrent</b>: tria el color del LED i la pila, calcula <b>R = (V<sub>pila</sub> − V<sub>LED</sub>) / I<sub>LED</sub></b> amb I = 20 mA i tria-la. Amb massa corrent el LED es crema; amb massa resistència no s'encén.</li>
+    <li><b>Divisor de tensió</b>: dues resistències en sèrie es reparteixen la tensió de la pila. Canvia R₁ i R₂, o posa una LDR o una NTC, i mira el voltímetre de la sortida.</li>
+    <li>La <b>barra de la dreta</b> mostra com es reparteix la tensió de la pila entre els components: sempre suma el total.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="LED amb resistència limitadora">
+    <div class="esc" id="esc"><svg id="svg" viewBox="0 0 640 400" role="img" aria-label="Circuit amb resistències, LED, amperímetre o voltímetre"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="formula" id="form"></p>
+      <table class="dades"><tbody id="dades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div style="flex:1 1 100%"><p class="s2-sub">Funció de la resistència</p><div class="seg" id="fns" role="group" aria-label="Funció de la resistència">
+        <button type="button" data-f="lim">Limitador de corrent (LED)</button><button type="button" data-f="div">Divisor de tensió</button></div></div>
+      <div class="nom-lim"><p class="s2-sub">Color del LED</p><div class="seg" id="leds" role="group" aria-label="Color del LED"></div></div>
+      <div><p class="s2-sub">Pila</p><div class="seg" id="piles" role="group" aria-label="Pila">
+        <button type="button" data-v="3">3 V</button><button type="button" data-v="4.5">4,5 V</button><button type="button" data-v="9">9 V</button></div></div>
+      <label class="lliscador nom-lim"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Resistència</span><input type="range" id="rs" min="0" max="33" step="1" value="0"><output id="rsv"></output></label>
+      <div class="nom-lim"><p class="s2-sub">Comprova el teu càlcul</p><div class="navega"><input type="text" inputmode="decimal" id="rcalc" placeholder="R en Ω" style="width:110px;min-height:42px;border:2px solid #000;font:700 16px var(--font-sans);padding:0 8px"><button type="button" class="boto" id="comp">Comprova</button></div><p class="nota" id="compMsg" style="margin-top:6px;max-width:420px">Calcula R per a 20 mA amb el LED i la pila triats.</p></div>
+      <label class="lliscador nom-div"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">R₁</span><input type="range" id="r1" min="1" max="33" step="1"><output id="r1v"></output></label>
+      <div class="nom-div"><p class="s2-sub">Tipus de R₂</p><div class="seg" id="r2t" role="group" aria-label="Tipus de R₂"><button type="button" data-t="fix">Fixa</button><button type="button" data-t="ldr">LDR (llum)</button><button type="button" data-t="ntc">NTC (temperatura)</button></div></div>
+      <label class="lliscador" id="g-r2"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">R₂</span><input type="range" id="r2" min="1" max="33" step="1"><output id="r2v"></output></label>
+      <label class="lliscador" id="g-llum"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Llum sobre la LDR</span><input type="range" id="llum" min="0" max="100" step="5"><output id="llumv"></output></label>
+      <label class="lliscador" id="g-temp"><span class="s2-sub" style="grid-column:1/-1;justify-self:start">Temperatura de la NTC</span><input type="range" id="temp" min="0" max="60" step="1"><output id="tempv"></output></label>
+      <div class="nom-lim"><p class="s2-sub">LED</p><div class="navega"><button type="button" class="boto" id="gira">Gira el LED</button><button type="button" class="boto" id="nou">Posa un LED nou</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Fes el càlcul i comprova'l. Recorda: 20 mA = 0,02 A.</p>
+  <ol class="reptes">
+    <li class="repte"><div><p class="enun"><span class="n">1</span>LED <b>vermell</b> (1,8 V) amb una pila de <b>4,5 V</b>. Quina resistència cal per tenir 20 mA? Quina tries de les comercials?</p><p class="resp" hidden>R = (4,5 − 1,8) / 0,02 = <b>135 Ω</b>. Es tria la comercial immediatament superior, <b>150 Ω</b>, i el corrent queda en 18 mA.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="vermell,4.5,0">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">2</span>Què passa si connectes el LED directament a la pila, <b>sense resistència</b>?</p><p class="resp" hidden>No hi ha res que limiti el corrent: passa molt més de 20 mA i el LED <b>es crema</b>. Per això sempre va en sèrie amb una resistència limitadora.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="verd,4.5,0">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">3</span>LED <b>verd</b> (2,2 V) amb una pila de <b>9 V</b>. Calcula R i tria la comercial adequada.</p><p class="resp" hidden>R = (9 − 2,2) / 0,02 = <b>340 Ω</b> → comercial <b>390 Ω</b> (I ≈ 17 mA). Amb 330 Ω passaria una mica més de 20 mA.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="verd,9,10">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">4</span>LED <b>blau</b> (3 V) amb una pila de <b>3 V</b> i una resistència de 100 Ω. S'encén? Per què?</p><p class="resp" hidden><b>No</b>: tota la tensió de la pila la necessita el LED i no en queda per a la resistència, (3 − 3) / 100 = 0 A. Cal una pila de més tensió.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="blau,3,12">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">5</span>Amb el circuit del repte 1 ben calculat, <b>gira el LED</b>. Què passa? Com es diu aquesta connexió?</p><p class="resp" hidden>El LED <b>no s'encén</b>: el díode està en <b>polarització inversa</b> (el corrent aniria de càtode a ànode) i no deixa passar el corrent. La pota llarga (ànode) ha d'anar cap al positiu.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="vermell,4.5,15">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">6</span><b>Divisor:</b> pila de 9 V amb R₁ = R₂ = 1 kΩ. Quina tensió hi ha a la sortida? I si R₂ = 2,2 kΩ?</p><p class="resp" hidden>Iguals: la tensió es reparteix a parts iguals, <b>4,5 V</b>. Amb R₂ = 2,2 kΩ: V₂ = 9 · 2.200 / 3.200 ≈ <b>6,19 V</b>. La resistència més gran es queda més tensió.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="div,9,25,fix,25">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">7</span>Vols alimentar un component a uns <b>3 V</b> amb una pila de <b>9 V</b> i R₂ = 1 kΩ. Quina R₁ necessites?</p><p class="resp" hidden>V₂ ha de ser 1/3 de 9 V, així que R₁ ha de ser el doble de R₂: <b>R₁ = 2 kΩ</b>. La comercial més propera és 2,2 kΩ (V₂ ≈ 2,8 V).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="div,9,25,fix,25">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">8</span>Posa una <b>LDR</b> com a R₂ i baixa la llum. Què passa amb la tensió de sortida? Per a què podria servir?</p><p class="resp" hidden>Amb menys llum la LDR té <b>més resistència</b> i es queda <b>més tensió</b>: la sortida puja. Aquesta tensió pot activar un transistor que encengui un llum quan es fa fosc (llum nocturn).</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="div,9,25,ldr,80">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+    <li class="repte"><div><p class="enun"><span class="n">9</span>Ara posa una <b>NTC</b> i escalfa-la. La tensió de sortida puja o baixa? Per què?</p><p class="resp" hidden>Baixa: en una NTC, quan la temperatura <b>puja</b>, la resistència <b>baixa</b> (coeficient negatiu), i R₂ es queda menys tensió.</p></div>
+      <div class="accions"><button type="button" class="boto prova" data-p="div,9,25,ntc,10">Prova-ho</button><button type="button" class="boto sol" aria-expanded="false">Solució</button></div></li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Què</b> has d'observar?</h2>
+  <div class="notes">
+    <div><p class="s2-sub">Resistència en sèrie</p><p>La resistència es queda la tensió que sobra (V<sub>pila</sub> − V<sub>LED</sub>) i així <b>limita el corrent</b> que passa pel LED.</p></div>
+    <div><p class="s2-sub">Valor comercial</p><p>Les resistències només es fabriquen amb uns valors concrets. Es tria la <b>immediatament superior</b> al valor calculat, per no passar de 20 mA.</p></div>
+    <div><p class="s2-sub">Divisor de tensió</p><p>Dues resistències en sèrie es reparteixen la tensió de la pila <b>en proporció al seu valor</b>: V₂ = V · R₂ / (R₁ + R₂). Amb una LDR o una NTC, la sortida canvia amb la llum o la temperatura.</p></div>
+  </div>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg'), f = (n, d = 2) => n.toLocaleString('ca', { maximumFractionDigits: d });
+const LEDS = { vermell: { n: 'Vermell', vf: 1.8, c: '#ff2a1a' }, groc: { n: 'Groc', vf: 2.0, c: '#ffd000' }, verd: { n: 'Verd', vf: 2.2, c: '#22dd44' }, blau: { n: 'Blau', vf: 3.0, c: '#2f7bff' }, blanc: { n: 'Blanc', vf: 3.2, c: '#ffffff' } };
+const RS = [0, 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 3900, 4700];
+const S = { fn: 'lim', led: 'vermell', v: 4.5, ri: 15, gir: false, cremat: false, r1: 25, r2t: 'fix', r2: 25, llum: 50, temp: 25 };
+const ohm = r => r >= 1000 ? f(r / 1000) + ' kΩ' : r + ' Ω';
+function calc() {
+  const L = LEDS[S.led], R = RS[S.ri];
+  if (S.cremat) return { I: 0, R, L, est: 'cremat' };
+  if (S.gir) return { I: 0, R, L, est: 'invers' };
+  if (S.v <= L.vf) return { I: 0, R, L, est: 'poca' };
+  const I = R === 0 ? Infinity : (S.v - L.vf) / R;
+  return { I, R, L, est: I > 0.03 ? 'crema' : I < 0.003 ? 'feble' : I > 0.0215 ? 'alt' : 'be' };
+}
+function pintaLim() {
+  const c = calc(), on = c.I > 0 && isFinite(c.I), br = on ? Math.min(1, c.I / 0.02) : 0, L = c.L, crem = S.cremat;
+  const w = on ? '#cc0000' : '#000';
+  let s = `<polyline points="60,200 60,60 220,60" fill="none" stroke="${w}" stroke-width="2.5"/><polyline points="300,60 440,60 440,150" fill="none" stroke="${w}" stroke-width="2.5"/>
+    <polyline points="440,230 440,330 330,330" fill="none" stroke="${w}" stroke-width="2.5"/><polyline points="250,330 60,330 60,236" fill="none" stroke="${w}" stroke-width="2.5"/>`;
+  if (on && !QUIET) ['60,200 60,60 220,60', '300,60 440,60 440,150', '440,230 440,330 330,330', '250,330 60,330 60,236'].forEach(p => s += `<polyline class="flux" points="${p}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13" style="animation-duration:${(0.9 / Math.max(0.15, br)).toFixed(2)}s"/>`);
+  // pila
+  s += `<line x1="36" y1="200" x2="84" y2="200" stroke="#000" stroke-width="2.5"/><line x1="48" y1="214" x2="72" y2="214" stroke="#000" stroke-width="6"/><line x1="60" y1="214" x2="60" y2="236" stroke="${w}" stroke-width="2.5"/>
+    <text x="92" y="198" font-size="16" font-weight="700">+</text><text x="92" y="226" font-size="15" font-weight="700">${f(S.v)} V</text>`;
+  // resistència
+  s += (c.R ? `<rect x="220" y="46" width="80" height="28" fill="#fff" stroke="#000" stroke-width="2.5"/>` : '') + `<text x="260" y="36" text-anchor="middle" font-size="15" font-weight="700">R = ${c.R ? ohm(c.R) : '0 Ω (cap)'}</text>`;
+  if (!c.R) s += `<line x1="220" y1="60" x2="300" y2="60" stroke="${w}" stroke-width="2.5"/>`;
+  // LED (símbol vertical, ànode a dalt si no està girat)
+  const up = !S.gir;
+  s += `<rect x="410" y="150" width="60" height="80" fill="#fff"/><line x1="440" y1="150" x2="440" y2="230" stroke="${w}" stroke-width="2.5"/>
+    <path d="${up ? 'M420 170 H460 L440 205 Z' : 'M420 210 H460 L440 175 Z'}" fill="${crem ? '#555' : '#fff'}" stroke="#000" stroke-width="2.5"/><line x1="420" y1="${up ? 205 : 175}" x2="460" y2="${up ? 205 : 175}" stroke="#000" stroke-width="3"/>
+    <path d="M466 180 l14 -10 M474 172 l6 -2 l-2 6 M468 194 l14 -10 M476 186 l6 -2 l-2 6" stroke="#000" stroke-width="1.8" fill="none"/>
+    <text x="400" y="${up ? 168 : 218}" text-anchor="end" font-size="12">ànode</text><text x="400" y="${up ? 218 : 168}" text-anchor="end" font-size="12">càtode</text>`;
+  // tensions mesurades
+  const VL = c.I > 0 ? L.vf : (S.gir || S.v <= L.vf) && !crem ? S.v : 0, VR = c.I > 0 && isFinite(c.I) ? S.v - L.vf : 0;
+  const tag = (x, y, t) => `<rect x="${x - 38}" y="${y - 14}" width="76" height="20" fill="#fff" stroke="#1155cc" stroke-width="1.5"/><text x="${x}" y="${y + 1}" text-anchor="middle" font-size="13" font-weight="700" fill="#1155cc">${t}</text>`;
+  if (c.R) s += tag(260, 100, 'V = ' + f(VR) + ' V');
+  s += tag(360, 120, 'V = ' + f(VL) + ' V');
+  // amperímetre
+  const lect = !isFinite(c.I) ? '----' : f(c.I * 1000, 1);
+  s += `<circle cx="290" cy="330" r="40" fill="#fff" stroke="#000" stroke-width="2.5"/><text x="290" y="313" text-anchor="middle" font-size="18" font-weight="700">A</text>
+    <rect x="258" y="322" width="64" height="26" fill="#222"/><text x="316" y="341" text-anchor="end" font-size="16" font-weight="700" fill="#7CFC00" font-family="monospace">${lect}</text><text x="290" y="362" text-anchor="middle" font-size="11">mA</text>`;
+  // LED real gran
+  const cx = 500, cy = 160;
+  if (br > 0 && !crem) s += `<circle cx="${cx}" cy="${cy}" r="${(40 + 60 * br).toFixed(0)}" fill="${L.c}" opacity="${(0.15 + 0.35 * br).toFixed(2)}" filter="url(#blur)"/>`;
+  s += `<defs><filter id="blur"><feGaussianBlur stdDeviation="12"/></filter></defs>
+    <path d="M${cx - 26} ${cy + 40} V${cy - 10} A26 26 0 0 1 ${cx + 26} ${cy - 10} V${cy + 40} Z" fill="${crem ? '#3a3a3a' : L.c}" fill-opacity="${crem ? 1 : (0.35 + 0.65 * br).toFixed(2)}" stroke="#000" stroke-width="2.5"/>
+    <rect x="${cx - 32}" y="${cy + 40}" width="64" height="9" fill="${crem ? '#3a3a3a' : L.c}" stroke="#000" stroke-width="2"/>
+    <line x1="${cx - 10}" y1="${cy + 49}" x2="${cx - 10}" y2="${cy + 150}" stroke="#888" stroke-width="4"/><line x1="${cx + 10}" y1="${cy + 49}" x2="${cx + 10}" y2="${cy + 125}" stroke="#888" stroke-width="4"/>
+`;
+  if (br > 0.05 && !crem) s += `<circle cx="${cx}" cy="${cy - 5}" r="${(8 + 14 * br).toFixed(0)}" fill="#fff" opacity="${(0.4 + 0.6 * br).toFixed(2)}"/>`;
+  if (crem) s += `<path d="M${cx - 8} ${cy - 30} l10 14 l-8 8 l12 16" stroke="#fff" stroke-width="2" fill="none"/>` + (QUIET ? '' : [0, 0.5, 1].map(d => `<circle class="fum" style="animation-delay:${d}s" cx="${cx + (d - 0.5) * 20}" cy="${cy - 45}" r="12" fill="#888"/>`).join('')) +
+    `<text x="${cx}" y="${cy - 62}" text-anchor="middle" font-size="16" font-weight="700" fill="#cc0000">CREMAT</text>`;
+  s += barra([{ v: VL, c: L.c === '#ffffff' ? '#eee' : L.c, t: 'LED' }, { v: VR, c: '#f4cccc', t: 'R' }]);
+  svg.innerHTML = s;
+}
+function panellLim() {
+  const c = calc(), L = c.L, b = $('badge');
+  const M = { be: ['Funciona bé', 'b-ok'], alt: ['Una mica alt', 'b-neu'], feble: ['Fa poca llum', 'b-neu'], poca: ['No s\'encén', 'b-neu'], invers: ['No s\'encén', 'b-neu'], cremat: ['LED cremat', 'b-mal'], crema: ['LED cremat', 'b-mal'] }[c.est];
+  b.textContent = M[0]; b.className = 'badge ' + M[1];
+  const ex = { be: `El corrent és a prop dels <b>20 mA</b>: el LED fa bona llum i durarà molt.`, alt: `Passa una mica més de 20 mA. Aguanta, però s'escalfa i durarà menys: tria una resistència una mica més gran.`,
+    feble: `La resistència és massa gran: passa molt poc corrent i el LED <b>fa poca llum</b>.`, poca: `La pila (${f(S.v)} V) no arriba a la tensió que necessita el LED (${f(L.vf)} V): no passa corrent.`,
+    invers: `El LED està en <b>polarització inversa</b> (càtode cap al positiu): el díode no deixa passar el corrent.`,
+    cremat: `Ha passat massa corrent i el LED <b>s'ha cremat</b>. Canvia la resistència i posa un LED nou.` }[c.est] || '';
+  $('expl').innerHTML = ex;
+  const Rid = (S.v - L.vf) / 0.02, Rcom = RS.find(r => r >= Rid - 1e-9);
+  $('form').innerHTML = S.v > L.vf ? `R = (${f(S.v)} − ${f(L.vf)}) / 0,02 = <b>${f(Rid, 0)} Ω</b> → comercial: <b>${Rcom ? ohm(Rcom) : '—'}</b>` : `V<sub>pila</sub> ≤ V<sub>LED</sub>: cap resistència el farà encendre.`;
+  const I = c.I, R = c.R, VR = isFinite(I) ? I * R : S.v - L.vf;
+  $('dades').innerHTML = `<tr><th>Tensió del LED</th><td>${f(L.vf)} V</td></tr><tr><th>Corrent I</th><td>${isFinite(I) ? f(I * 1000, 1) + ' mA' : 'molt gran!'}</td></tr>
+    <tr><th>Tensió a la resistència</th><td>${f(c.I > 0 ? VR : 0)} V</td></tr><tr><th>Potència a la resistència</th><td>${isFinite(I) ? f(VR * I * 1000, 0) + ' mW' : '—'}</td></tr>`;
+}
+// ── barra de repartiment de la tensió ──
+function barra(seg) {
+  const x = 590, yb = 340, k = 250 / 9; let y = yb, s = `<text x="${x + 15}" y="${yb - S.v * k - 12}" text-anchor="middle" font-size="12" font-weight="700">${f(S.v)} V</text><rect x="${x}" y="${(yb - S.v * k).toFixed(1)}" width="30" height="${(S.v * k).toFixed(1)}" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  seg.forEach(g => { if (g.v <= 0.0001) return; const h = g.v * k; y -= h;
+    s += `<rect x="${x}" y="${y.toFixed(1)}" width="30" height="${h.toFixed(1)}" fill="${g.c}" stroke="#000" stroke-width="1.5"/>`;
+    if (h > 14) s += `<text x="${x - 6}" y="${(y + h / 2 + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700">${g.t}: ${f(g.v)} V</text>`; });
+  return s + `<text x="${x + 15}" y="${yb + 18}" text-anchor="middle" font-size="11">tensió</text>`;
+}
+// ── divisor de tensió ──
+const R2v = () => S.r2t === 'fix' ? RS[S.r2] : S.r2t === 'ldr' ? 1000 * Math.pow(100, 1 - S.llum / 100) : 10000 * Math.exp(3950 * (1 / (S.temp + 273.15) - 1 / 298.15));
+function calcDiv() { const R1 = RS[S.r1], R2 = R2v(), I = S.v / (R1 + R2); return { R1, R2, I, V1: I * R1, V2: I * R2 }; }
+function resV(x, y1, y2, t, nom, val) {
+  let s = `<rect x="${x - 14}" y="${y1}" width="28" height="${y2 - y1}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+  if (t === 'ldr') s += `<circle cx="${x}" cy="${(y1 + y2) / 2}" r="${(y2 - y1) / 2 + 8}" fill="none" stroke="#000" stroke-width="1.5"/><path d="M${x - 46} ${y1 + 6} l22 14 m-6 -1 l6 1 l-2 -6 M${x - 46} ${y1 + 26} l22 14 m-6 -1 l6 1 l-2 -6" stroke="#000" stroke-width="1.8" fill="none"/>`;
+  if (t === 'ntc') s += `<path d="M${x - 24} ${y2 + 4} L${x + 24} ${y1 - 4} H${x + 34}" stroke="#000" stroke-width="1.8" fill="none"/><text x="${x + 22}" y="${y1 - 10}" font-size="12" font-weight="700">−t°</text>`;
+  return s + `<text x="${x - 22 - (t === 'ldr' ? 24 : 0)}" y="${(y1 + y2) / 2 - 2}" text-anchor="end" font-size="14" font-weight="700">${nom}</text><text x="${x - 22 - (t === 'ldr' ? 24 : 0)}" y="${(y1 + y2) / 2 + 15}" text-anchor="end" font-size="13">${val}</text>`;
+}
+function pintaDiv() {
+  const c = calcDiv(), w = '#cc0000';
+  let s = `<polyline points="60,200 60,60 300,60 300,90" fill="none" stroke="${w}" stroke-width="2.5"/><polyline points="300,160 300,230" fill="none" stroke="${w}" stroke-width="2.5"/><polyline points="300,300 300,330 60,330 60,236" fill="none" stroke="${w}" stroke-width="2.5"/>`;
+  if (!QUIET) ['60,200 60,60 300,60 300,90', '300,160 300,230', '300,300 300,330 60,330 60,236'].forEach(p => s += `<polyline class="flux" points="${p}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 13" style="animation-duration:${(0.9 / Math.max(0.15, Math.min(1, c.I / 0.005))).toFixed(2)}s"/>`);
+  s += `<line x1="36" y1="200" x2="84" y2="200" stroke="#000" stroke-width="2.5"/><line x1="48" y1="214" x2="72" y2="214" stroke="#000" stroke-width="6"/><line x1="60" y1="214" x2="60" y2="236" stroke="${w}" stroke-width="2.5"/>
+    <text x="92" y="198" font-size="16" font-weight="700">+</text><text x="92" y="226" font-size="15" font-weight="700">${f(S.v)} V</text>`;
+  s += resV(300, 90, 160, 'fix', 'R₁', ohm(c.R1)) + resV(300, 230, 300, S.r2t, 'R₂', ohm(Math.round(c.R2)));
+  // sortida i voltímetre
+  s += `<circle cx="300" cy="195" r="4.5" fill="#000"/><circle cx="300" cy="330" r="4.5" fill="#000"/><polyline points="300,195 440,195 440,230" fill="none" stroke="#1155cc" stroke-width="2" stroke-dasharray="6 4"/><polyline points="300,330 440,330 440,300" fill="none" stroke="#1155cc" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="440" cy="265" r="36" fill="#fff" stroke="#1155cc" stroke-width="2.5"/><text x="440" y="250" text-anchor="middle" font-size="17" font-weight="700" fill="#1155cc">V</text>
+    <rect x="410" y="258" width="60" height="24" fill="#222"/><text x="465" y="276" text-anchor="end" font-size="15" font-weight="700" fill="#7CFC00" font-family="monospace">${c.V2.toFixed(2)}</text>
+    <text x="440" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1155cc">V sortida = V₂</text>`;
+  if (S.r2t === 'ldr') { const b = S.llum / 100; s += `<g transform="translate(170 265)"><circle r="${10 + 8 * b}" fill="#ffd400" opacity="${0.3 + 0.7 * b}" stroke="#7f6000"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * Math.PI / 4; return `<line x1="${(22 * Math.cos(a)).toFixed(1)}" y1="${(22 * Math.sin(a)).toFixed(1)}" x2="${((22 + 10 * b) * Math.cos(a)).toFixed(1)}" y2="${((22 + 10 * b) * Math.sin(a)).toFixed(1)}" stroke="#7f6000" stroke-width="2" opacity="${b}"/>`; }).join('')}</g><text x="170" y="310" text-anchor="middle" font-size="12" font-weight="700">llum ${S.llum} %</text>`; }
+  if (S.r2t === 'ntc') { const h = 10 + S.temp; s += `<rect x="194" y="215" width="12" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="197" y="${(290 - h).toFixed(0)}" width="6" height="${h.toFixed(0)}" fill="#cc0000"/><circle cx="200" cy="298" r="10" fill="#cc0000" stroke="#000" stroke-width="1.5"/><text x="200" y="326" text-anchor="middle" font-size="12" font-weight="700">${S.temp} °C</text>`; }
+  s += barra([{ v: c.V2, c: '#c9daf8', t: 'R₂' }, { v: c.V1, c: '#f4cccc', t: 'R₁' }]);
+  svg.innerHTML = s;
+}
+function panellDiv() {
+  const c = calcDiv(), b = $('badge'); b.textContent = 'Divisor de tensió'; b.className = 'badge b-neu';
+  const ex = { fix: `La tensió de la pila es <b>reparteix</b> entre les dues resistències en sèrie: la més gran es queda més tensió. A la sortida tenim una tensió <b>menor</b> que la de la pila.`,
+    ldr: `R₂ és una <b>LDR</b>: amb molta llum la seva resistència baixa i també la tensió de sortida. A les fosques puja: així un circuit pot «saber» si és de nit.`,
+    ntc: `R₂ és una <b>NTC</b>: quan la temperatura puja, la seva resistència baixa i també la tensió de sortida. És un sensor de temperatura.` }[S.r2t];
+  $('expl').innerHTML = ex;
+  $('form').innerHTML = `I = V / (R₁ + R₂) = ${f(S.v)} / ${f(c.R1 + c.R2, 0)} = <b>${f(c.I * 1000, 3)} mA</b><br>V₂ = V · R₂ / (R₁ + R₂) = <b>${f(c.V2)} V</b>`;
+  $('dades').innerHTML = `<tr><th>R₁</th><td>${ohm(c.R1)}</td></tr><tr><th>R₂${S.r2t === 'fix' ? '' : S.r2t === 'ldr' ? ' (LDR)' : ' (NTC)'}</th><td>${ohm(Math.round(c.R2))}</td></tr>
+    <tr><th>Tensió a R₁ (V₁)</th><td>${f(c.V1)} V</td></tr><tr><th>Tensió a R₂ (V₂ = sortida)</th><td>${f(c.V2)} V</td></tr><tr><th>V₁ + V₂</th><td>${f(c.V1 + c.V2)} V = V<sub>pila</sub></td></tr>`;
+}
+function pinta() { if (S.fn === 'lim') pintaLim(); else pintaDiv(); }
+function panell() { if (S.fn === 'lim') panellLim(); else panellDiv(); }
+function tot() {
+  $('fns').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === S.fn)));
+  document.querySelectorAll('.nom-lim').forEach(e => e.hidden = S.fn !== 'lim'); document.querySelectorAll('.nom-div').forEach(e => e.hidden = S.fn !== 'div');
+  $('r1').value = S.r1; $('r1v').textContent = ohm(RS[S.r1]); $('r2').value = S.r2; $('r2v').textContent = ohm(RS[S.r2]); $('llum').value = S.llum; $('llumv').textContent = S.llum + ' %'; $('temp').value = S.temp; $('tempv').textContent = S.temp + ' °C';
+  $('r2t').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === S.r2t)));
+  $('g-r2').hidden = S.fn !== 'div' || S.r2t !== 'fix'; $('g-llum').hidden = S.fn !== 'div' || S.r2t !== 'ldr'; $('g-temp').hidden = S.fn !== 'div' || S.r2t !== 'ntc';
+
+  $('leds').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === S.led)));
+  $('piles').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.v)));
+  $('rs').value = S.ri; $('rsv').textContent = RS[S.ri] ? ohm(RS[S.ri]) : 'Sense R';
+  $('gira').setAttribute('aria-pressed', String(S.gir)); $('nou').disabled = !S.cremat;
+  const c = calc(); if (c.est === 'crema') S.cremat = true;
+  panell(); pinta();
+}
+$('fns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.fn = b.dataset.f; tot(); } });
+$('r2t').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.r2t = b.dataset.t; tot(); } });
+['r1', 'r2', 'llum', 'temp'].forEach(k => $(k).addEventListener('input', () => { S[k] = +$(k).value; tot(); }));
+$('leds').innerHTML = Object.entries(LEDS).map(([k, l]) => `<button type="button" data-l="${k}">${l.n} (${f(l.vf)} V)</button>`).join('');
+$('leds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.led = b.dataset.l; S.cremat = false; tot(); } });
+$('piles').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.v = +b.dataset.v; tot(); } });
+$('rs').addEventListener('input', () => { S.ri = +$('rs').value; tot(); });
+$('comp').addEventListener('click', () => { const x = parseFloat($('rcalc').value.replace(',', '.')), L = LEDS[S.led], Rid = (S.v - L.vf) / 0.02;
+  if (!(x > 0)) { $('compMsg').textContent = 'Escriu el valor que has calculat, en ohms.'; return; }
+  if (S.v <= L.vf) { $('compMsg').innerHTML = 'Amb aquesta pila el LED <b>no es pot encendre</b>: cal una pila de més tensió.'; return; }
+  if (Math.abs(x - Rid) <= Math.max(2, Rid * 0.02)) { const Rc = RS.find(r => r >= Rid - 1e-9); $('compMsg').innerHTML = `<b>Correcte!</b> Ara tria la comercial immediatament superior: <b>${ohm(Rc)}</b>.`; S.ri = RS.indexOf(Rc); S.cremat = false; tot(); }
+  else if (Math.abs(x - S.v / 0.02) < 2) $('compMsg').innerHTML = 'Has fet V<sub>pila</sub> / I. Recorda que a la tensió de la pila li has de <b>restar la del LED</b>.';
+  else if (Math.abs(x - (S.v - L.vf) / 20) < 0.2) $('compMsg').innerHTML = 'Compte amb les unitats: 20 mA = <b>0,02 A</b>.';
+  else $('compMsg').innerHTML = `No és correcte. Revisa: R = (${f(S.v)} − ${f(L.vf)}) / 0,02.`; });
+$('gira').addEventListener('click', () => { S.gir = !S.gir; tot(); });
+$('nou').addEventListener('click', () => { S.cremat = false; tot(); });
+document.querySelectorAll('.repte').forEach(r => {
+  const q = r.querySelector('.sol'), res = r.querySelector('.resp'), p = r.querySelector('.prova');
+  q.addEventListener('click', () => { const o = res.hidden; res.hidden = !o; q.setAttribute('aria-expanded', String(o)); });
+  if (p) p.addEventListener('click', () => { const a = p.dataset.p.split(',');
+    if (a[0] === 'div') { S.fn = 'div'; S.v = +a[1]; S.r1 = +a[2]; S.r2t = a[3]; if (a[3] === 'fix') S.r2 = +a[4]; if (a[3] === 'ldr') S.llum = +a[4]; if (a[3] === 'ntc') S.temp = +a[4]; }
+    else { const [l, v, ri] = a; S.fn = 'lim'; S.led = l; S.v = +v; S.ri = +ri; S.gir = false; S.cremat = false; } tot(); $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' }); });
+});
+tot();
+
+}
+</script>
+</body>
+</html>
