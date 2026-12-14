@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAU - Tecnologia i Enginyeria II</title>
+<meta name="description" content="Consells, novetats i tots els exàmens oficials de la PAU de Tecnologia i Enginyeria II de la UIB.">
+<style>
+  :root{
+    --c:#5b2a91; --c2:#7d3cb5; --clar:#efe6f8; --or:#f0b400;
+    --bg:#f6f4ef; --card:#fff; --txt:#1f2328; --muted:#5d6670; --line:#e2ded5;
+    --elec:#1f5fbf; --mec:#a85a14; --mat:#2e7d4f; --auto:#b02a1f; --dig:#7d3cb5; --sost:#0f7c86;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:var(--c)}
+  a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--or);outline-offset:2px}
+
+  /* Capçalera model */
+  .logo{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;letter-spacing:.02em;margin:22px 0 12px}
+  .logo span{background:#fff;color:var(--c);border-radius:6px;padding:1px 8px;font-size:.85rem}
+  .capcalera{display:flex;border:2px solid #111;border-radius:12px;overflow:hidden;background:#fff}
+  .capcalera .esq{background:var(--clar);padding:14px 18px;font-weight:700;color:var(--c);display:flex;align-items:center;white-space:nowrap}
+  .capcalera .dre{background:var(--c2);color:#fff;padding:14px 20px;flex:1}
+  .capcalera h1{margin:0;font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.15}
+  .capcalera p{margin:4px 0 0;color:#efe6f8;font-size:.98rem}
+  @media (max-width:620px){.capcalera{flex-direction:column}}
+
+  /* Xifres */
+  .xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+  .xifra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+  .xifra::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c2)}
+  .xifra .ico{font-size:1.5rem;line-height:1}
+  .xifra b{display:block;font-size:1.6rem;line-height:1.1;margin-top:6px;color:var(--c)}
+  .xifra small{color:var(--muted);font-size:.85rem}
+
+  nav.index{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:14px}
+  nav.index .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+  nav.index a{flex:none;text-decoration:none;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+  nav.index a:hover{border-color:var(--c2);color:var(--c)}
+
+  section{margin-top:44px;scroll-margin-top:64px}
+  h2{font-size:1.5rem;margin:0 0 4px;color:var(--c)}
+  .sub{margin:0 0 18px;color:var(--muted)}
+
+  /* Pesos per blocs */
+  .blocs{display:grid;gap:10px}
+  .bloc{display:grid;grid-template-columns:minmax(170px,240px) 1fr 64px;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .bloc .nom{font-weight:700}
+  .bloc .nom small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+  .pista{position:relative;height:18px;background:#f0eee8;border-radius:999px}
+  .pista .rang{position:absolute;top:0;bottom:0;border-radius:999px;opacity:.9}
+  .pista .tic{position:absolute;top:22px;font-size:.7rem;color:var(--muted);transform:translateX(-50%)}
+  .bloc .pts{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  @media (max-width:620px){.bloc{grid-template-columns:1fr 60px}.bloc .pista{grid-column:1/-1;grid-row:2}}
+
+  /* Mapa de calor */
+  .taula-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+  table.calor{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+  .calor th,.calor td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+  .calor th:first-child,.calor td:first-child{text-align:left}
+  .calor thead th{background:#faf8f4;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .calor td.si{font-size:1.05rem}
+  .calor td.si span{display:inline-block;width:26px;height:26px;border-radius:8px;line-height:26px;color:#fff;font-weight:700;font-size:.8rem}
+  .calor td.si span.o{background:var(--c2)}
+  .calor td.si span.op{background:#c9a8e6}
+  .calor .barra{display:inline-block;height:8px;border-radius:99px;background:var(--c2);vertical-align:middle}
+  .llegenda{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:8px}
+  .llegenda i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+  /* Targetes de consells */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .consell{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;border-top:5px solid var(--k,var(--c2));transition:transform .15s,box-shadow .15s}
+  .consell:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .consell .ico{font-size:1.9rem;line-height:1}
+  .consell h3{margin:8px 0 6px;font-size:1.08rem}
+  .consell p,.consell li{color:#3c434b;font-size:.94rem;margin:0}
+  .consell ul{margin:6px 0 0;padding-left:18px}
+  .consell li{margin-bottom:3px}
+
+  /* Cronòmetre de l'examen */
+  .temps{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .temps div{padding:12px 10px;text-align:center;color:#fff;font-size:.85rem;line-height:1.25}
+  .temps div b{display:block;font-size:1.1rem}
+  .temps-nota{color:var(--muted);font-size:.88rem;margin-top:8px}
+
+  /* Errors */
+  .errors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .error{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .error .x{flex:none;width:34px;height:34px;border-radius:50%;background:#fde8e6;color:#b02a1f;font-weight:900;display:grid;place-items:center}
+  .error b{display:block}
+  .error span{color:var(--muted);font-size:.92rem}
+
+  /* Penalitzacions */
+  .penal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .penal div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .penal b{display:block;font-size:1.7rem;color:#b02a1f}
+  .penal b.bo{color:var(--mat)}
+  .penal span{font-size:.9rem;color:var(--muted)}
+
+  /* Llista de repàs */
+  .repas{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .progres{height:14px;background:#f0eee8;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+  .progres div{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--or));transition:width .3s}
+  .repas-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 22px;margin-top:12px}
+  .repas h3{grid-column:1/-1;margin:12px 0 2px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+  .repas label{display:flex;gap:9px;align-items:flex-start;padding:5px 4px;border-radius:8px;cursor:pointer;font-size:.94rem}
+  .repas label:hover{background:#faf8f4}
+  .repas input{accent-color:var(--c2);width:18px;height:18px;margin-top:2px;flex:none}
+  .repas input:checked+span{color:var(--muted);text-decoration:line-through}
+  .reinicia{border:1px solid var(--line);background:#faf9f6;border-radius:8px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--muted)}
+
+  /* Exàmens */
+  .anys{display:grid;gap:16px}
+  .any{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .any-cap{display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,var(--c),var(--c2));color:#fff}
+  .any-cap b{font-size:1.6rem}
+  .any-cap span{opacity:.9;font-size:.92rem}
+  .convs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .conv{padding:16px 18px;border-top:1px solid var(--line)}
+  .conv+.conv{border-left:1px solid var(--line)}
+  @media (max-width:620px){.conv+.conv{border-left:0}}
+  .conv h3{margin:0 0 4px;font-size:1.05rem}
+  .conv p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+  .botons{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem}
+  .btn.e{background:var(--c2);color:#fff}
+  .btn.s{background:var(--clar);color:var(--c);border:1px solid #d7c3ee}
+  .btn:hover{filter:brightness(1.08)}
+  .etiqs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  .etiq{font-size:.74rem;padding:2px 8px;border-radius:99px;background:#f3f1ec;color:#444}
+  .model{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+  .model a{display:flex;gap:12px;align-items:center;background:#fff;border:1px dashed #c9a8e6;border-radius:12px;padding:14px;text-decoration:none;color:var(--txt)}
+  .model a b{display:block;color:var(--c)}
+  .model a span{color:var(--muted);font-size:.88rem}
+  .model .ico{font-size:1.7rem}
+
+  /* Novetats */
+  .novetats{background:linear-gradient(135deg,#2a1446,#5b2a91);color:#fff;border-radius:18px;padding:22px 24px}
+  .novetats h2{color:#fff}
+  .novetats .sub{color:#d9c8ee}
+  .novetats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+  .novetats li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:.94rem}
+  .novetats li b{color:var(--or)}
+
+  /* Altres comunitats */
+  .altres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .altra{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .altra h3{margin:0 0 2px;font-size:1rem}
+  .altra p{margin:0 0 8px;color:var(--muted);font-size:.85rem}
+  .altra a{display:block;font-size:.9rem;margin-top:3px}
+
+  /* Simuladors */
+  .sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+  .sims a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid #990000;border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--txt);font-weight:600;font-size:.93rem}
+  .sims a:hover{border-color:#990000}
+
+  footer{color:var(--muted);font-size:.84rem;padding:36px 0 40px;margin-top:44px;border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="logo">Tecnologia i Enginyeria II <span>2n Batxillerat</span></div>
+  <div class="capcalera">
+    <div class="esq">PAU - Illes Balears</div>
+    <div class="dre">
+      <h1>Prepara la PAU de Tecnologia i Enginyeria II</h1>
+      <p>Consells, errors que costen punts i tots els exàmens oficials de la UIB amb les solucions.</p>
+    </div>
+  </div>
+
+  <div class="xifres">
+    <div class="xifra"><div class="ico">⏱️</div><b>90 min</b><small>de durada</small></div>
+    <div class="xifra"><div class="ico">🧩</div><b>4 × 2,5</b><small>apartats, alguns amb opcions</small></div>
+    <div class="xifra"><div class="ico">📝</div><b>50</b><small>fórmules al teu formulari</small></div>
+    <div class="xifra"><div class="ico">🧮</div><b>No programable</b><small>calculadora científica</small></div>
+    <div class="xifra"><div class="ico">📚</div><b>6</b><small>exàmens oficials (2024-2026)</small></div>
+  </div>
+</div>
+
+<nav class="index" aria-label="Seccions">
+  <div class="wrap">
+    <a href="#examen">Com és l'examen</a>
+    <a href="#surt">Què surt sempre</a>
+    <a href="#consells">Consells</a>
+    <a href="#errors">Errors que resten</a>
+    <a href="#repas">Llista de repàs</a>
+    <a href="#examens">Exàmens UIB</a>
+    <a href="#novetats">Novetats 2027</a>
+    <a href="#altres">Altres comunitats</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- COM ÉS L'EXAMEN -->
+  <section id="examen">
+    <h2>Com és l'examen</h2>
+    <p class="sub">Punts que pot tenir cada bloc de continguts sobre els 10 de l'examen (mínim i màxim segons la UIB).</p>
+    <div class="blocs" id="blocs"></div>
+  </section>
+
+  <!-- QUÈ SURT SEMPRE -->
+  <section id="surt">
+    <h2>Què surt sempre</h2>
+    <p class="sub">Temes que han sortit a cada convocatòria de la UIB des que existeix la matèria. Si un tema surt cada any, no el pots deixar.</p>
+    <div class="taula-wrap">
+      <table class="calor" id="calor"></table>
+    </div>
+    <div class="llegenda">
+      <span><i style="background:var(--c2)"></i>Obligatori o dins una activitat obligatòria</span>
+      <span><i style="background:#c9a8e6"></i>En una opció a triar</span>
+      <span>L'examen de juliol de 2024 és escanejat i no s'ha inclòs a la taula.</span>
+    </div>
+  </section>
+
+  <!-- CONSELLS -->
+  <section id="consells">
+    <h2>Consells i recomanacions</h2>
+    <p class="sub">Del primer dia de repàs fins a l'últim minut de l'examen.</p>
+    <div class="grid">
+      <div class="consell" style="--k:var(--c2)">
+        <div class="ico">📝</div>
+        <h3>Fes-te un bon formulari</h3>
+        <ul>
+          <li>Pots dur 50 fórmules, sense dibuixos, text ni unitats. L'has d'entregar amb l'examen.</li>
+          <li>Comença-lo ara i fes servir sempre el mateix quan facis exàmens de pràctica.</li>
+          <li>Prioritza les que no et saps de memòria: corrent altern, moments, motors, rendiments.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--elec)">
+        <div class="ico">🧮</div>
+        <h3>Domina la calculadora</h3>
+        <ul>
+          <li>Practica el mode de nombres complexos per als circuits d'altern (si el teu model ho permet).</li>
+          <li>Comprova sempre si estàs en graus o en radians abans de calcular un angle.</li>
+          <li>Du piles noves o una calculadora de reserva.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--mec)">
+        <div class="ico">🏋️</div>
+        <h3>Entrena amb exàmens reals</h3>
+        <ul>
+          <li>Fes cada examen de la UIB en 90 minuts, amb el teu formulari i res més.</li>
+          <li>Corregeix-lo tu mateix amb els criteris oficials: veuràs on es guanyen i es perden punts.</li>
+          <li>Repeteix els que t'han sortit malament una setmana després.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--mat)">
+        <div class="ico">👀</div>
+        <h3>Els primers 5 minuts</h3>
+        <ul>
+          <li>Llegeix tot l'examen abans d'escriure res.</li>
+          <li>A cada apartat amb opcions, tria la que dominis més i no canviïs d'opinió a la meitat.</li>
+          <li>Comença pel que et surt segur per agafar confiança.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--auto)">
+        <div class="ico">🪜</div>
+        <h3>Escriu tots els passos</h3>
+        <ul>
+          <li>Un resultat sol no basta: la UIB demana els passos intermedis.</li>
+          <li>Si t'equivoques en un càlcul però el plantejament és bo, et donen la meitat dels punts.</li>
+          <li>Si no saps un resultat, suposa'n un de raonable i continua: els errors arrossegats no resten.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--sost)">
+        <div class="ico">✏️</div>
+        <h3>Dibuixa abans de calcular</h3>
+        <ul>
+          <li>Bigues: dibuixa el diagrama de cos lliure amb les càrregues i les reaccions. Ja val punts.</li>
+          <li>Diagrames de tallants i moments: posa els valors importants als eixos.</li>
+          <li>Circuits: marca els corrents i les tensions amb fletxes i signes.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:var(--dig)">
+        <div class="ico">🔲</div>
+        <h3>Lògica digital, punts segurs</h3>
+        <ul>
+          <li>Taula de veritat, funció, Karnaugh i circuit: surt a tots els exàmens.</li>
+          <li>Ordena la taula en binari i compta bé els casos (4 variables = 16 files).</li>
+          <li>A Karnaugh, recorda que les vores es toquen i fes grups tan grans com puguis.</li>
+        </ul>
+      </div>
+      <div class="consell" style="--k:#555">
+        <div class="ico">✅</div>
+        <h3>Els últims 5 minuts</h3>
+        <ul>
+          <li>Revisa que tots els resultats tenguin unitats.</li>
+          <li>Mira si els resultats tenen sentit: un rendiment no pot passar del 100 %.</li>
+          <li>Repassa l'ortografia: a partir de la tercera falta, cada una resta.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 8px;font-size:1.05rem">Reparteix bé els 90 minuts</h3>
+    <div class="temps" aria-label="Repartiment orientatiu del temps">
+      <div style="flex:5;background:#2e7d4f"><b>5'</b>Llegir</div>
+      <div style="flex:20;background:#5b2a91"><b>20'</b>Apartat 1</div>
+      <div style="flex:20;background:#6a33a3"><b>20'</b>Apartat 2</div>
+      <div style="flex:20;background:#7d3cb5"><b>20'</b>Apartat 3</div>
+      <div style="flex:17;background:#9558c9"><b>17'</b>Apartat 4</div>
+      <div style="flex:8;background:#b02a1f"><b>8'</b>Revisar</div>
+    </div>
+    <p class="temps-nota">Si un apartat se t'encalla, deixa espai al quadernet, passa al següent i torna-hi al final.</p>
+  </section>
+
+  <!-- ERRORS -->
+  <section id="errors">
+    <h2>Errors que resten punts</h2>
+    <p class="sub">El que diuen els criteris oficials de correcció de la UIB.</p>
+    <div class="penal">
+      <div><b>-0,25</b><span>per cada unitat incorrecta o que falta (màxim -1 per activitat)</span></div>
+      <div><b>0</b><span>si hi ha un error conceptual, encara que una part sigui correcta</span></div>
+      <div><b class="bo">50 %</b><span>si el plantejament és correcte però t'equivoques en el càlcul</span></div>
+      <div><b>-1</b><span>com a màxim per ortografia, redacció i presentació</span></div>
+    </div>
+    <h3 style="margin:24px 0 10px;font-size:1.05rem">Les relliscades més habituals</h3>
+    <div class="errors">
+      <div class="error"><div class="x">!</div><div><b>Oblidar passar rpm a rad/s</b><span>P = M · ω demana ω en rad/s: multiplica les rpm per 2π/60.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Confondre valors eficaços i màxims</b><span>Els 230 V de la xarxa són eficaços. El valor màxim és 230 · √2.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Sumar impedàncies com si fossin resistències</b><span>R, XL i XC no se sumen directament: fes-ho amb complexos o amb el triangle d'impedàncies.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Signe dels moments</b><span>Tria un criteri de signes al principi i mantén-lo a tota la biga.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Càrregues repartides</b><span>Substitueix-les per la resultant (q · longitud) aplicada al centre del tram.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Unitats de pressió i volum</b><span>Passa bars a Pa, cm³ i dm³ a m³ i litres/min a m³/s abans d'operar.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Temperatures en °C</b><span>A termodinàmica i a Carnot, sempre en kelvin.</span></div></div>
+      <div class="error"><div class="x">!</div><div><b>Signe de la realimentació</b><span>Mira bé si el comparador suma o resta abans d'aplicar G / (1 ± G·H).</span></div></div>
+    </div>
+  </section>
+
+  <!-- LLISTA DE REPÀS -->
+  <section id="repas">
+    <h2>Llista de repàs</h2>
+    <p class="sub">Marca el que ja domines. Es guarda en aquest navegador.</p>
+    <div class="repas">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <b id="pct">0 % fet</b>
+        <button class="reinicia" id="reinicia" type="button">Reinicia</button>
+      </div>
+      <div class="progres"><div id="barra"></div></div>
+      <div class="repas-cols" id="repasLlista"></div>
+    </div>
+  </section>
+
+  <!-- EXÀMENS -->
+  <section id="examens">
+    <h2>Exàmens oficials de la UIB</h2>
+    <p class="sub">Enunciats i criteris de correcció (solucions) de totes les convocatòries de Tecnologia i Enginyeria II. Els documents es baixen directament del web de la UIB.</p>
+    <div class="anys" id="anys"></div>
+    <div class="model">
+      <a href="https://estudis.uib.cat/documents/d/estudis-de-la-uib/767543_model_exam_tecnologia-pdf" target="_blank" rel="noopener"><div class="ico">📄</div><div><b>Model d'examen</b><span>Model oficial publicat per la UIB</span></div></a>
+      <a href="https://estudis.uib.cat/documents/d/estudis-de-la-uib/767544_tecnologia_imatriu-pdf" target="_blank" rel="noopener"><div class="ico">🗂️</div><div><b>Matriu d'especificacions</b><span>Què s'avalua i amb quin pes</span></div></a>
+      <a href="https://estudis.uib.cat/estudis-de-grau/com-hi-pots-accedir/acces/batxiller/materies/tecnologia_eng" target="_blank" rel="noopener"><div class="ico">🏛️</div><div><b>Pàgina de la matèria a la UIB</b><span>Criteris, normes i informació oficial</span></div></a>
+    </div>
+  </section>
+
+  <!-- NOVETATS -->
+  <section id="novetats">
+    <div class="novetats">
+      <h2>Novetats per a la PAU 2027</h2>
+      <p class="sub">Aclariments de la UIB per a la propera convocatòria.</p>
+      <ul>
+        <li><b>Estructures:</b> només tipus de bigues i situacions de càrrega. Els exercicis mixtos són nous i pesen menys.</li>
+        <li><b>Diagrames de fases:</b> no entren.</li>
+        <li><b>Màquines frigorífiques:</b> només des del cicle termodinàmic, no pels components.</li>
+        <li><b>Hidràulica:</b> cal saber l'equació de Bernoulli i la de continuïtat.</li>
+        <li><b>Karnaugh:</b> es pot demanar amb minterms o maxterms. Es recomana practicar la simplificació pels zeros.</li>
+        <li><b>Corrent altern:</b> cal treballar amb nombres complexos o, almenys, saber calcular desfasaments.</li>
+        <li><b>Circuits seqüencials:</b> no s'avaluen amb problemes.</li>
+        <li><b>Problema competencial:</b> un dels quatre apartats és un problema contextualitzat obligatori.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ALTRES COMUNITATS -->
+  <section id="altres">
+    <h2>Per practicar més: altres comunitats</h2>
+    <p class="sub">Uns quants exàmens d'altres universitats. Els continguts són molt semblants, però el format no és el mateix que a la UIB.</p>
+    <div class="altres">
+      <div class="altra">
+        <h3>Catalunya</h3>
+        <p>En català. Exàmens i pautes de correcció.</p>
+        <a href="https://universitats.gencat.cat/web/.content/06_pau/models-examen-anys-anteriors/examens-2025/tecnologia-enginyeria/ord/pau_tecn25jl.pdf" target="_blank" rel="noopener">Ordinària 2025 - enunciat</a>
+        <a href="https://universitats.gencat.cat/web/.content/06_pau/models-examen-anys-anteriors/examens-2024/tecnologia-enginyeria/ord/pau_tecn24jl.pdf" target="_blank" rel="noopener">Ordinària 2024 - enunciat</a>
+        <a href="https://universitats.gencat.cat/web/.content/06_pau/models-examen-anys-anteriors/examens-2024/tecnologia-enginyeria/ext/pau_tecn24sp.pdf" target="_blank" rel="noopener">Extraordinària 2024 - correcció</a>
+      </div>
+      <div class="altra">
+        <h3>Comunitat Valenciana</h3>
+        <p>En valencià i castellà. Models oficials.</p>
+        <a href="https://universitats.gva.es/documents/389338055/389339991/TEIN+Modelo+de+Examen+PAU+2026.pdf/e9f1e04e-0c94-f494-b835-efe797956480" target="_blank" rel="noopener">Model d'examen 2026</a>
+        <a href="https://universitats.gva.es/documents/389338055/389339991/TEIN+Modelo+de+Examen+PAU+2025.pdf/ff343300-e88c-3d03-a196-e97f450e10fd?t=1733924050646" target="_blank" rel="noopener">Model d'examen 2025</a>
+      </div>
+      <div class="altra">
+        <h3>País Basc</h3>
+        <p>En castellà. Solucionaris.</p>
+        <a href="https://www.ehu.eus/documents/d/unibertsitaterako-sarbidea/tecnologia-ingenieria-ii-solucionario-ord-2026" target="_blank" rel="noopener">Ordinària 2026 - solucionari</a>
+        <a href="https://www.ehu.eus/documents/d/unibertsitaterako-sarbidea/tecnologia-ingenieria-ii-solucionario-extraord-2026" target="_blank" rel="noopener">Extraordinària 2026 - solucionari</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULADORS -->
+  <section id="simuladors">
+    <h2>Simuladors per repassar</h2>
+    <p class="sub">De la web de simuladors del departament.</p>
+    <div class="sims">
+      <a href="../simuladors/s4/mapes-karnaugh.html" target="_blank" rel="noopener">🔲 Mapes de Karnaugh</a>
+      <a href="../simuladors/s4/laboratori-portes-logiques.html" target="_blank" rel="noopener">🔌 Portes lògiques</a>
+      <a href="../simuladors/s4/sistemes-numeracio.html" target="_blank" rel="noopener">🔢 Sistemes de numeració</a>
+      <a href="../simuladors/s4/premsa-hidraulica.html" target="_blank" rel="noopener">💧 Premsa hidràulica</a>
+      <a href="../simuladors/s4/mecanismes-transmissio.html" target="_blank" rel="noopener">⚙️ Mecanismes de transmissió</a>
+      <a href="../simuladors/s4/condensador.html" target="_blank" rel="noopener">⚡ El condensador</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Fonts.</b> Els exàmens, els criteris de correcció, el model, la matriu i les novetats 2027 són de la Universitat de les Illes Balears:
+      <a href="https://estudis.uib.cat/estudis-de-grau/com-hi-pots-accedir/acces/batxiller/modelsexamenpbau" target="_blank" rel="noopener">Models d'exàmens PAU</a> i
+      <a href="https://estudis.uib.cat/estudis-de-grau/com-hi-pots-accedir/acces/batxiller/materies/tecnologia_eng" target="_blank" rel="noopener">Tecnologia i Enginyeria II</a>.
+      Els exàmens d'altres comunitats són de les seves universitats o governs (Generalitat de Catalunya, Generalitat Valenciana i UPV/EHU). Els consells són del departament de Tecnologia.</p>
+    <p>Consulta sempre la informació oficial de la UIB: pot canviar d'un curs a l'altre.</p>
+  </div>
+</footer>
+
+<script>
+// Pesos dels blocs (punts mínims i màxims sobre 10, segons la UIB)
+const blocs = [
+  { nom: "C - Sistemes mecànics", det: "bigues, motors, termodinàmica, hidràulica", min: 2.5, max: 5, c: "var(--mec)" },
+  { nom: "D - Electricitat i electrònica", det: "corrent altern, lògica digital", min: 2.5, max: 5, c: "var(--elec)" },
+  { nom: "B - Materials i fabricació", det: "assaigs de materials", min: 1, max: 2.5, c: "var(--mat)" },
+  { nom: "F - Sistemes automàtics", det: "control i funció de transferència", min: 1, max: 2.5, c: "var(--auto)" },
+  { nom: "A + E + G - Projectes, digital i sostenibilitat", det: "ciberseguretat, energia", min: 0, max: 1, c: "var(--sost)" }
+];
+const fmt = n => String(n).replace(".", ",");
+document.getElementById("blocs").innerHTML = blocs.map(b => `
+  <div class="bloc">
+    <div class="nom">${b.nom}<small>${b.det}</small></div>
+    <div class="pista" role="img" aria-label="Entre ${fmt(b.min)} i ${fmt(b.max)} punts">
+      <div class="rang" style="left:${b.min*10}%;width:${Math.max((b.max-b.min)*10,1.5)}%;background:${b.c}"></div>
+    </div>
+    <div class="pts">${fmt(b.min)}-${fmt(b.max)}</div>
+  </div>`).join("");
+
+// Temes per convocatòria: 1 = obligatori, 2 = opció a triar, 0 = no surt
+const convs = ["Juny 2024", "Juny 2025", "Juliol 2025", "Juny 2026", "Juliol 2026"];
+const temes = [
+  ["🔲 Lògica digital i Karnaugh",          [1,1,1,2,1]],
+  ["⚡ Circuits de corrent altern",          [1,1,1,2,2]],
+  ["🏗️ Bigues: reaccions i diagrames",      [1,1,1,1,2]],
+  ["🎛️ Control: funció de transferència",   [1,1,1,2,2]],
+  ["🔬 Assaigs de materials",                [1,1,1,2,2]],
+  ["🔥 Termodinàmica i màquines tèrmiques", [0,1,0,0,2]],
+  ["🚗 Motors tèrmics",                      [0,0,1,2,0]],
+  ["💧 Hidràulica: Pascal i continuïtat",    [1,0,0,0,2]],
+  ["🔢 Sistemes de numeració",               [0,1,1,0,0]],
+  ["🌱 Ciberseguretat i sostenibilitat",     [0,1,1,0,0]]
+];
+document.getElementById("calor").innerHTML =
+  `<thead><tr><th>Tema</th>${convs.map(c=>`<th>${c}</th>`).join("")}<th>Freqüència</th></tr></thead><tbody>` +
+  temes.map(([t, v]) => {
+    const n = v.filter(x => x).length;
+    return `<tr><td>${t}</td>${v.map(x => x ? `<td class="si"><span class="${x===1?'o':'op'}" aria-label="${x===1?'Obligatori':'Opció'}">✓</span></td>` : `<td style="color:#c8c3b8">-</td>`).join("")}
+      <td><span class="barra" style="width:${n*14}px"></span> ${n}/5</td></tr>`;
+  }).join("") + "</tbody>";
+
+// Llista de repàs
+const repas = [
+  { g: "Electricitat i electrònica", k: "var(--elec)", t: [
+    "Impedància de circuits RL, RC i RLC (sèrie i paral·lel)",
+    "Intensitat, tensions i factor de potència",
+    "Potències activa, reactiva i aparent",
+    "Taula de veritat i funció lògica a partir d'un enunciat",
+    "Simplificar per Karnaugh (uns i zeros)",
+    "Implementar amb portes AND, OR i NOT",
+    "Passar entre binari, decimal i hexadecimal" ]},
+  { g: "Sistemes mecànics", k: "var(--mec)", t: [
+    "Reaccions en bigues recolzades i encastades",
+    "Diagrames d'esforços tallants i moments flectors",
+    "Càrregues puntuals i repartides",
+    "Motors: cilindrada, relació de compressió, parell i potència",
+    "Rendiment d'un motor i d'una màquina tèrmica",
+    "Transformacions termodinàmiques i treball d'un gas",
+    "Cicle de Carnot, màquina frigorífica i bomba de calor (COP)",
+    "Pascal, continuïtat i Bernoulli" ]},
+  { g: "Materials i sistemes automàtics", k: "var(--mat)", t: [
+    "Assaig de tracció: tensió, deformació i mòdul elàstic",
+    "Assaig de duresa Brinell",
+    "Assaig de Charpy: energia i resiliència",
+    "Funció de transferència de diagrames de blocs" ]},
+  { g: "Digitalització i sostenibilitat", k: "var(--sost)", t: [
+    "Ciberseguretat: phishing, pharming, malware i mesures de protecció",
+    "Consum energètic, eficiència i mesures sostenibles" ]}
+];
+const CLAU = "pau-tein2-repas";
+let fet = {};
+try { fet = JSON.parse(localStorage.getItem(CLAU)) || {}; } catch (e) {}
+const llista = document.getElementById("repasLlista");
+let total = 0;
+llista.innerHTML = repas.map(g => `<h3 style="--k:${g.k}">${g.g}</h3>` + g.t.map(t => {
+  const id = "r" + (total++);
+  return `<label><input type="checkbox" data-id="${id}" ${fet[id] ? "checked" : ""}><span>${t}</span></label>`;
+}).join("")).join("");
+function actualitza() {
+  const n = Object.values(fet).filter(Boolean).length;
+  const p = Math.round(n / total * 100);
+  document.getElementById("barra").style.width = p + "%";
+  document.getElementById("pct").textContent = `${p} % fet (${n} de ${total})` + (p === 100 ? " 🎉" : "");
+}
+llista.addEventListener("change", e => {
+  if (!e.target.dataset.id) return;
+  fet[e.target.dataset.id] = e.target.checked;
+  try { localStorage.setItem(CLAU, JSON.stringify(fet)); } catch (err) {}
+  actualitza();
+});
+document.getElementById("reinicia").addEventListener("click", () => {
+  fet = {};
+  try { localStorage.removeItem(CLAU); } catch (err) {}
+  llista.querySelectorAll("input").forEach(i => i.checked = false);
+  actualitza();
+});
+actualitza();
+
+// Exàmens oficials de la UIB
+const UIB = "https://estudis.uib.cat/models-examen/examen/pbau/";
+const url = (any, conv, doc) => `${UIB}${any}:${conv}:TECNOLOGIA-${doc}/${doc}-TECNOLOGIA-${conv}-${any}.pdf`;
+const examens = [
+  { any: 2026, nota: "Format amb apartats i opcions", convs: [
+    { c: "JUNY", nom: "Juny - ordinària", temes: ["Bigues", "Altern o motor", "Karnaugh", "Brinell o control"] },
+    { c: "JUL",  nom: "Juliol - extraordinària", temes: ["Karnaugh", "Bigues o altern", "Carnot o hidràulica", "Charpy o control"] } ]},
+  { any: 2025, nota: "Primer any amb pregunta de digitalització i sostenibilitat", convs: [
+    { c: "JUNY", nom: "Juny - ordinària", temes: ["Karnaugh", "Hexadecimal", "Altern", "Termodinàmica", "Bigues", "Control", "Charpy", "Phishing"] },
+    { c: "JUL",  nom: "Juliol - extraordinària", temes: ["Karnaugh", "Hexadecimal", "Altern", "Bigues", "Motor", "Control", "Tracció", "Pharming"] } ]},
+  { any: 2024, nota: "Primer any de la matèria: 4 de 6 activitats a triar", convs: [
+    { c: "JUNY", nom: "Juny - ordinària", temes: ["Karnaugh", "Control", "Altern", "Bigues", "Assaigs", "Hidràulica"] },
+    { c: "JUL",  nom: "Juliol - extraordinària", temes: [] } ]}
+];
+document.getElementById("anys").innerHTML = examens.map(e => `
+  <div class="any">
+    <div class="any-cap"><b>${e.any}</b><span>${e.nota}</span></div>
+    <div class="convs">${e.convs.map(c => `
+      <div class="conv">
+        <h3>${c.nom}</h3>
+        <div class="etiqs">${c.temes.map(t => `<span class="etiq">${t}</span>`).join("") || '<span class="etiq">Document escanejat</span>'}</div>
+        <div class="botons">
+          <a class="btn e" href="${url(e.any, c.c, "Enunciat")}" target="_blank" rel="noopener">📄 Enunciat</a>
+          <a class="btn s" href="${url(e.any, c.c, "Criteris")}" target="_blank" rel="noopener">✅ Solucions i criteris</a>
+        </div>
+      </div>`).join("")}
+    </div>
+  </div>`).join("");
+</script>
+</body>
+</html>
