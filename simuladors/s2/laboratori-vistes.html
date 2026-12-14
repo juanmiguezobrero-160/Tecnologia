@@ -146,9 +146,9 @@ body.profe #sourceCard{font-size:16px}body.profe main{padding-bottom:90px}body.p
 <footer>Laboratori de vistes - Tecnologia i digitalització I (2n d’ESO) <span>El progrés es desa només en aquest navegador.</span><button id="reset" class="textbtn">Reinicia el progrés</button></footer>
 </main>
 <dialog id="help"><button id="closeHelp" aria-label="Tanca la guia">✕</button><p class="eyebrow">ABANS DE COMENÇAR</p><h2>Com representam un objecte?</h2><p>Una vista és la projecció de la peça mirant-la de cara, sense perspectiva.</p><h3>Alçat - davant</h3><p>Segueix la fletxa del model. Representa l’amplada i l’altura.</p><h3>Planta - dalt</h3><p>Representa l’amplada i la profunditat. El davant de la peça queda a la part inferior de la quadrícula.</p><h3>Perfil - costat</h3><p>El perfil esquerre mira des de l’esquerra i es dibuixa a la dreta de l’alçat. El perfil dret mira des de la dreta i es dibuixa a l’esquerra de l’alçat. Cada peça fa servir el mateix perfil que la seva fitxa.</p><h3>Arestes visibles i ocultes</h3><p>Un forat visible té un contorn continu. Si les seves arestes queden tapades per material, es representen amb línia discontínua. Les arestes visibles tenen prioritat quan coincideixen amb una d’oculta. Les unions entre cubs d’una mateixa superfície plana no són arestes.</p><h3>Forats</h3><p>Si en una vista es veu a través de la peça, aquella zona queda en blanc, envoltada d’arestes visibles.</p><h3>Nivells i plans inclinats</h3><p>Inicial i bàsic: peces sense forats ni arestes ocultes. Intermedi: buits, forats i formes amb entrants. Avançat: rampes, plans inclinats i teulades. Usa les mitges caselles per pintar els pendents i l’eina de línia per a qualsevol diagonal.</p><h3>Gira el model</h3><p>Arrossega amb el ratolí o amb un dit per observar qualsevol costat. Les fletxes del teclat també el fan girar. El botó «Isomètrica» recupera la posició inicial. Girar el model no canvia l’alçat de referència ni les solucions.</p><h3>Figures de les fitxes</h3><p>Tria una col·lecció per trobar les peces de les fitxes 1, 2, 3, 4, E i de repàs. La pàgina, la fila i la columna identifiquen la figura original, comptant des de dalt i des de l’esquerra. Pots desplegar el dibuix original per comparar-lo amb el model.</p><p>«Pista» proposa preguntes per raonar, sense assenyalar caselles ni segments. «Mostra la solució» permet estudiar-la, però la peça no comptarà com a resolta fins que la tornis a fer sense la solució.</p><button id="start" class="primary">Ho he entès</button></dialog>
-<script src="vistes/geometria.js?v=20261214f"></script>
-<script src="vistes/visor3d.js?v=20261214f"></script>
-<script src="vistes/peces.js?v=20261214f"></script>
+<script src="vistes/geometria.js?v=20261214g"></script>
+<script src="vistes/visor3d.js?v=20261214g"></script>
+<script src="vistes/peces.js?v=20261214g"></script>
 <script>
 const P=window.PECES_VISTES,G=VistesGeometry;
 const TIT={lab:'Peces per començar',f1:'Identificació de vistes ortogonals',f2:'Obtenció de vistes ortogonals (I)',f3:'Obtenció de vistes ortogonals (II)',f4:'Modelatge de figures a partir de les seves vistes',fe:'Obtenció de vistes ortogonals (III)',rep:'Repàs sobre vistes'};
@@ -257,7 +257,7 @@ $('solution').onclick=()=>{shown=true;pending=null;const g=geo(),N=piece().N;for
 $('check').onclick=check;
 function setReveal(){document.querySelectorAll('[data-reveal]').forEach(b=>{const k=b.dataset.reveal,on=k==='all'?revealed.size===3:k==='none'?false:revealed.has(k);b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});render()}
 document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const k=b.dataset.reveal;if(k==='all')VIEWS.forEach(n=>revealed.add(n));else if(k==='none')revealed.clear();else revealed.has(k)?revealed.delete(k):revealed.add(k);pending=null;setReveal()});
-function setProfe(on){document.body.classList.toggle('profe',on);$('profeBtn').setAttribute('aria-pressed',on);$('profeBtn').textContent=on?'Surt del mode professor':'Mode professor';try{localStorage.setItem(STORE+'-profe',on?'1':'')}catch{}}
+function setProfe(on){document.body.classList.toggle('profe',on);$('profeBtn').setAttribute('aria-pressed',on);$('profeBtn').textContent=on?'Surt del mode professor':'Mode professor'}
 $('profeBtn').onclick=()=>setProfe(!document.body.classList.contains('profe'));
 $('guide').onclick=()=>$('help').showModal();$('closeHelp').onclick=$('start').onclick=()=>$('help').close();
 $('howto').onclick=()=>$('com-funciona').scrollIntoView({behavior:'smooth'});
@@ -265,7 +265,7 @@ $('reset').onclick=()=>{if(confirm('Vols esborrar el progrés de totes les peces
 window.model3d=new Vistes3D($('scene'));
 const start=new URLSearchParams(location.search).get('peca');if(start){const i=P.findIndex(p=>p.id===start);if(i>=0)current=i}
 progress();list();init();
-setProfe(new URLSearchParams(location.search).has('profe')||(()=>{try{return localStorage.getItem(STORE+'-profe')==='1'}catch{return false}})());
+try{localStorage.removeItem(STORE+'-profe')}catch{}
 </script>
 <script src="../pantalla-completa.js"></script>
 </body>
