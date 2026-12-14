@@ -72,13 +72,35 @@ dialog{border:2px solid #000;border-radius:0;color:#000}dialog h3{color:var(--or
 footer{color:#595959}
 .orientation{color:#990000;border-radius:0}
 .diagram{color:var(--orange-800)}aside small{color:#595959}
+
+/* Mode professor (pissarra digital) */
+#profeBar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0}#profeBar span{font-weight:700;margin-right:4px}#profeBar .active,#profeBtn[aria-pressed=true]{background:var(--orange-500)}
+body.profe .intro,body.profe .collection-filter span,body.profe .instruction,body.profe #com-funciona,body.profe footer,body.profe .note,body.profe aside,body.profe #hint,body.profe #solution,body.profe #howto,body.profe .badge,body.profe .s2-top .logo{display:none!important}
+body.profe #profeBar{display:flex}
+body.profe main,body.profe .s2-top{max-width:none}
+body.profe button,body.profe select{font-size:20px;min-height:60px;padding:10px 18px}
+body.profe nav button{padding:10px 22px}
+body.profe .drawing-tools button{font-size:18px;min-height:60px;padding:8px 14px}
+body.profe .cameras button{font-size:18px}
+body.profe .cardhead h2{font-size:28px}
+body.profe .workspace{grid-template-columns:1fr 1fr}
+body.profe #scene{height:560px}
+body.profe .views{max-width:none;grid-template-columns:1fr 1fr}
+body.profe .view h3{font-size:22px}body.profe .view p{font-size:15px}
+body.profe #feedback{font-size:20px}
+body.profe .options{font-size:17px}body.profe .options input{width:24px;height:24px}
+body.profe #levelLabel{font-size:16px}
+body.profe .collection-filter{font-size:20px}
+body.profe .selectwrap select{max-width:none}
+body.profe #sourceCard{font-size:16px}body.profe main{padding-bottom:90px}body.profe #profeBar span{font-size:20px}
+@media(max-width:950px){body.profe .workspace{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="s2-top">
   <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
   <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Laboratori de vistes</td></tr></table>
-  <div class="topbar"><span class="badge">2n d’ESO</span><button id="howto">Com funciona</button><button id="guide">? Guia de vistes</button></div>
+  <div class="topbar"><span class="badge">2n d’ESO</span><button id="profeBtn" aria-pressed="false">Mode professor</button><button id="howto">Com funciona</button><button id="guide">? Guia de vistes</button></div>
 </div>
 <main>
 <section class="intro"><div><p class="eyebrow">OBSERVA - IMAGINA - REPRESENTA</p><h1>Una peça. Tres punts de vista.</h1><p id="introText">Observa el volum i dibuixa’n l’alçat, la planta i el perfil.</p></div><div class="progress"><strong id="total">0 <small>/ 0</small></strong><span>peces resoltes sense solució</span><progress id="progress" max="1" value="0"></progress></div></section>
@@ -94,9 +116,10 @@ footer{color:#595959}
 <p class="note" id="modelNote"></p>
 </section>
 <section class="card drawing"><div class="cardhead"><div><p class="eyebrow">02 / REPRESENTA</p><h2>Dibuixa les vistes</h2></div><button id="clear" class="textbtn">Esborra</button></div>
-<p class="instruction">Pinta la silueta amb quadrats o mitges caselles per als pendents i marca els forats amb «Forat». Després tria un tipus de línia, clica un punt de la quadrícula i després un altre per traçar l’aresta (també en diagonal). El contorn de la silueta es traça automàticament.</p>
-<div class="drawing-tools" aria-label="Eines de dibuix"><button data-tool="fill" class="active">▧ Silueta</button><button data-tool="h2" data-half title="Meitat inferior esquerra">◣ Meitat</button><button data-tool="h3" data-half title="Meitat inferior dreta">◢ Meitat</button><button data-tool="h4" data-half title="Meitat superior esquerra">◤ Meitat</button><button data-tool="h5" data-half title="Meitat superior dreta">◥ Meitat</button><button data-tool="empty">Buida</button><button data-tool="hole" title="Zona per on es veu a través de la peça">▨ Forat</button><span class="sepx"></span><button data-tool="solid">━ Visible</button><button data-tool="dash">┄ Oculta</button><button data-tool="erase">Esborra línia</button></div>
+<p class="instruction">Pinta la silueta amb quadrats o mitges caselles per als pendents. Després tria un tipus de línia, clica un punt de la quadrícula i després un altre per traçar l’aresta (també en diagonal). El contorn de la silueta es traça automàticament.</p>
+<div class="drawing-tools" aria-label="Eines de dibuix"><button data-tool="fill" class="active">▧ Silueta</button><button data-tool="h2" data-half title="Meitat inferior esquerra">◣ Meitat</button><button data-tool="h3" data-half title="Meitat inferior dreta">◢ Meitat</button><button data-tool="h4" data-half title="Meitat superior esquerra">◤ Meitat</button><button data-tool="h5" data-half title="Meitat superior dreta">◥ Meitat</button><button data-tool="empty">Buida</button><span class="sepx"></span><button data-tool="solid">━ Visible</button><button data-tool="dash">┄ Oculta</button><button data-tool="erase">Esborra línia</button></div>
 <div class="views" id="views"></div>
+<div id="profeBar" aria-label="Mostra les vistes una a una"><span>Mostra a la classe:</span><button data-reveal="front">Alçat</button><button data-reveal="side" id="revSide">Perfil</button><button data-reveal="top">Planta</button><button data-reveal="all">Totes</button><button data-reveal="none">Amaga-les</button></div>
 <div id="feedback" role="status">Dibuixa les tres vistes i comprova la resposta.</div>
 <div class="actions"><button id="hint">◉ Pista</button><button id="solution" class="textbtn">Mostra la solució</button><button id="check" class="primary">Comprova les vistes →</button></div>
 </section>
@@ -110,9 +133,8 @@ footer{color:#595959}
 <li><b>Tria la peça</b>Escull una col·lecció (Laboratori, Fitxa 1, 2, 3, 4, E o de repàs) i passa de peça amb les fletxes <span class="kbd">←</span> <span class="kbd">→</span>. A les figures de les fitxes, «Veure la figura de la fitxa» mostra el dibuix original.</li>
 <li><b>Observa el model</b>Arrossega’l per girar-lo. La fletxa vermella indica la direcció de l’alçat. «Isomètrica» torna a la posició de la fitxa. Els botons Alçat, Planta i Perfil mostren cada vista ja feta: fes-los servir per comprovar, no per copiar.</li>
 <li><b>Pinta la silueta</b>Amb <span class="kbd">▧ Silueta</span> pinta les caselles que ocupa la peça en cada vista. Per als pendents usa les mitges caselles <span class="kbd">◣</span> <span class="kbd">◢</span> <span class="kbd">◤</span> <span class="kbd">◥</span>. El contorn es dibuixa sol. Pots arrossegar per pintar diverses caselles.</li>
-<li><b>Pinta els forats</b>Amb <span class="kbd">▨ Forat</span> marca les zones per on es veu a través de la peça (un buit que la travessa de banda a banda). Queden ratllades. Un buit que no travessa no és un forat: es dibuixa amb línies ocultes.</li>
 <li><b>Dibuixa les arestes</b>Tria <span class="kbd">━ Visible</span> o <span class="kbd">┄ Oculta</span>, clica un punt de la quadrícula i després un altre: es traça la línia, també en diagonal. Pots seguir des del darrer punt; clica’l una altra vegada per acabar. <span class="kbd">Esborra línia</span> elimina el segment que cliques.</li>
-<li><b>Comprova</b>«Comprova les vistes» revisa la silueta, els forats i les arestes visibles i ocultes de cada vista. «Pista» proposa preguntes per pensar. «Mostra la solució» ensenya les vistes, però la peça no comptarà com a resolta fins que la facis sense ajuda.</li>
+<li><b>Comprova</b>«Comprova les vistes» revisa la silueta i les arestes visibles i ocultes de cada vista. «Pista» proposa preguntes per pensar. «Mostra la solució» ensenya les vistes, però la peça no comptarà com a resolta fins que la facis sense ajuda.</li>
 </ol>
 <div class="sistemes">
 <div class="sistema"><div class="mini"><span class="fa">ALÇAT</span><span class="pe">PERFIL ESQ.</span><span class="pl">PLANTA</span><span class="em"></span></div><p><b>Fletxa a la dreta del dibuix.</b> L’alçat va a l’esquerra i el perfil esquerre, a la seva dreta. La planta, sota l’alçat.</p></div>
@@ -122,10 +144,10 @@ footer{color:#595959}
 
 <footer>Laboratori de vistes - Tecnologia i digitalització I (2n d’ESO) <span>El progrés es desa només en aquest navegador.</span><button id="reset" class="textbtn">Reinicia el progrés</button></footer>
 </main>
-<dialog id="help"><button id="closeHelp" aria-label="Tanca la guia">✕</button><p class="eyebrow">ABANS DE COMENÇAR</p><h2>Com representam un objecte?</h2><p>Una vista és la projecció de la peça mirant-la de cara, sense perspectiva.</p><h3>Alçat - davant</h3><p>Segueix la fletxa del model. Representa l’amplada i l’altura.</p><h3>Planta - dalt</h3><p>Representa l’amplada i la profunditat. El davant de la peça queda a la part inferior de la quadrícula.</p><h3>Perfil - costat</h3><p>El perfil esquerre mira des de l’esquerra i es dibuixa a la dreta de l’alçat. El perfil dret mira des de la dreta i es dibuixa a l’esquerra de l’alçat. Cada peça fa servir el mateix perfil que la seva fitxa.</p><h3>Arestes visibles i ocultes</h3><p>Un forat visible té un contorn continu. Si les seves arestes queden tapades per material, es representen amb línia discontínua. Les arestes visibles tenen prioritat quan coincideixen amb una d’oculta. Les unions entre cubs d’una mateixa superfície plana no són arestes.</p><h3>Forats</h3><p>Si en una vista es veu a través de la peça, aquella zona és un forat: pinta-la amb l’eina «Forat».</p><h3>Nivells i plans inclinats</h3><p>Inicial i bàsic: peces sense forats ni arestes ocultes. Intermedi: buits, forats i formes amb entrants. Avançat: rampes, plans inclinats i teulades. Usa les mitges caselles per pintar els pendents i l’eina de línia per a qualsevol diagonal.</p><h3>Gira el model</h3><p>Arrossega amb el ratolí o amb un dit per observar qualsevol costat. Les fletxes del teclat també el fan girar. El botó «Isomètrica» recupera la posició inicial. Girar el model no canvia l’alçat de referència ni les solucions.</p><h3>Figures de les fitxes</h3><p>Tria una col·lecció per trobar les peces de les fitxes 1, 2, 3, 4, E i de repàs. La pàgina, la fila i la columna identifiquen la figura original, comptant des de dalt i des de l’esquerra. Pots desplegar el dibuix original per comparar-lo amb el model.</p><p>«Pista» proposa preguntes per raonar, sense assenyalar caselles ni segments. «Mostra la solució» permet estudiar-la, però la peça no comptarà com a resolta fins que la tornis a fer sense la solució.</p><button id="start" class="primary">Ho he entès</button></dialog>
-<script src="vistes/geometria.js?v=20261214d"></script>
-<script src="vistes/visor3d.js?v=20261214d"></script>
-<script src="vistes/peces.js?v=20261214d"></script>
+<dialog id="help"><button id="closeHelp" aria-label="Tanca la guia">✕</button><p class="eyebrow">ABANS DE COMENÇAR</p><h2>Com representam un objecte?</h2><p>Una vista és la projecció de la peça mirant-la de cara, sense perspectiva.</p><h3>Alçat - davant</h3><p>Segueix la fletxa del model. Representa l’amplada i l’altura.</p><h3>Planta - dalt</h3><p>Representa l’amplada i la profunditat. El davant de la peça queda a la part inferior de la quadrícula.</p><h3>Perfil - costat</h3><p>El perfil esquerre mira des de l’esquerra i es dibuixa a la dreta de l’alçat. El perfil dret mira des de la dreta i es dibuixa a l’esquerra de l’alçat. Cada peça fa servir el mateix perfil que la seva fitxa.</p><h3>Arestes visibles i ocultes</h3><p>Un forat visible té un contorn continu. Si les seves arestes queden tapades per material, es representen amb línia discontínua. Les arestes visibles tenen prioritat quan coincideixen amb una d’oculta. Les unions entre cubs d’una mateixa superfície plana no són arestes.</p><h3>Forats</h3><p>Si en una vista es veu a través de la peça, aquella zona queda en blanc, envoltada d’arestes visibles.</p><h3>Nivells i plans inclinats</h3><p>Inicial i bàsic: peces sense forats ni arestes ocultes. Intermedi: buits, forats i formes amb entrants. Avançat: rampes, plans inclinats i teulades. Usa les mitges caselles per pintar els pendents i l’eina de línia per a qualsevol diagonal.</p><h3>Gira el model</h3><p>Arrossega amb el ratolí o amb un dit per observar qualsevol costat. Les fletxes del teclat també el fan girar. El botó «Isomètrica» recupera la posició inicial. Girar el model no canvia l’alçat de referència ni les solucions.</p><h3>Figures de les fitxes</h3><p>Tria una col·lecció per trobar les peces de les fitxes 1, 2, 3, 4, E i de repàs. La pàgina, la fila i la columna identifiquen la figura original, comptant des de dalt i des de l’esquerra. Pots desplegar el dibuix original per comparar-lo amb el model.</p><p>«Pista» proposa preguntes per raonar, sense assenyalar caselles ni segments. «Mostra la solució» permet estudiar-la, però la peça no comptarà com a resolta fins que la tornis a fer sense la solució.</p><button id="start" class="primary">Ho he entès</button></dialog>
+<script src="vistes/geometria.js?v=20261214e"></script>
+<script src="vistes/visor3d.js?v=20261214e"></script>
+<script src="vistes/peces.js?v=20261214e"></script>
 <script>
 const P=window.PECES_VISTES,G=VistesGeometry;
 const TIT={lab:'Peces per començar',f1:'Identificació de vistes ortogonals',f2:'Obtenció de vistes ortogonals (I)',f3:'Obtenció de vistes ortogonals (II)',f4:'Modelatge de figures a partir de les seves vistes',fe:'Obtenció de vistes ortogonals (III)',rep:'Repàs sobre vistes'};
@@ -135,13 +157,13 @@ const PAINT={front:'#f9cb9c',side:'#a4c2f4',top:'#b6d7a8'};
 const $=id=>document.getElementById(id);
 const VIEWS=['front','side','top'];
 const STORE='vistes-s2-v1';
-let current=0,level=0,collection='all',camera='iso',tool='fill',answers={},lines={},shown=false,hintIndex=0,pending=null,done=[];
+let revealed=new Set(),current=0,level=0,collection='all',camera='iso',tool='fill',answers={},lines={},shown=false,hintIndex=0,pending=null,done=[];
 try{done=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(done))done=[]}catch{done=[]}
 const piece=()=>P[current];
 const sideName=p=>p.fletxa==='L'?'right':'left';
 function geo(p=piece()){const g=G.geometry(p.shape,p.N);return {front:g.front,side:g[sideName(p)],top:g.top}}
 /* Valors de casella: 0 buida, 1 plena, 2 ◣, 3 ◢, 4 ◤, 5 ◥, 6 forat. */
-const target=(g)=>g.mask.map((v,i)=>g.holeMask[i]?6:v);
+const target=(g)=>g.mask.map((v,i)=>g.holeMask[i]?0:v);
 const paintOutline=(arr,N)=>G.outline(arr.map(v=>v===6?0:v),N);
 function exact(g,N){const o=G.outline(g.mask,N);return Object.keys(o).every(k=>g.edges[k]==='solid')}
 function drawnLines(n){const p=piece(),out=paintOutline(answers[n],p.N);for(const [k,s] of Object.entries(lines[n])){if(s==='none')delete out[k];else out[k]=s}return out}
@@ -153,20 +175,20 @@ function list(){const L=ids();$('piece').innerHTML=L.map(i=>{const p=P[i],pre=p.
 function buildViews(){const p=piece(),dret=p.fletxa==='L';const side=`<div class="view side"><h3><i></i>${dret?'Perfil dret':'Perfil esquerre'} <span id="s-side"></span></h3><p id="p-side">${dret?'Mirant des de la dreta':'Mirant des de l’esquerra'}</p><div class="grid" id="g-side"></div></div>`;
 const front=`<div class="view front"><h3><i></i>Alçat <span id="s-front"></span></h3><p id="p-front">Mirant des del davant</p><div class="grid" id="g-front"></div></div>`;
 const top=`<div class="view top"><h3><i></i>Planta <span id="s-top"></span></h3><p id="p-top">Mirant des de dalt</p><div class="grid" id="g-top"></div></div>`;
-const aside=`<aside><span class="diagram">${dret?'↘':'↙'}</span><strong>Sistema europeu</strong><p>${dret?'La planta va sota l’alçat i el perfil dret, a la seva esquerra.':'La planta va sota l’alçat i el perfil esquerre, a la seva dreta.'}</p><small>Aresta visible: línia contínua. Aresta oculta: línia discontínua. Forat: zona ratllada.</small></aside>`;
+const aside=`<aside><span class="diagram">${dret?'↘':'↙'}</span><strong>Sistema europeu</strong><p>${dret?'La planta va sota l’alçat i el perfil dret, a la seva esquerra.':'La planta va sota l’alçat i el perfil esquerre, a la seva dreta.'}</p><small>Aresta visible: línia contínua. Aresta oculta: línia discontínua.</small></aside>`;
 $('views').innerHTML=dret?side+front+aside+top:front+side+top+aside;
 const g=geo();for(const n of VIEWS){if(!exact(g[n],p.N))$('p-'+n).insertAdjacentHTML('beforeend','<br><span class="warn">Té pendents que no segueixen les caselles: traça’n el contorn amb línies.</span>');const grid=$('g-'+n);grid.innerHTML=`<svg viewBox="-3 -3 106 106" tabindex="0" aria-label="${{front:'Alçat',side:dret?'Perfil dret':'Perfil esquerre',top:'Planta'}[n]}: quadrícula de dibuix" data-view="${n}"></svg>`;attach(grid.firstChild,n)}}
 
-function init(){const p=piece();const N=p.N;answers=Object.fromEntries(VIEWS.map(n=>[n,Array(N*N).fill(0)]));lines=Object.fromEntries(VIEWS.map(n=>[n,{}]));shown=false;hintIndex=0;tool='fill';pending=null;camera='iso';
+function init(){const p=piece();const N=p.N;answers=Object.fromEntries(VIEWS.map(n=>[n,Array(N*N).fill(0)]));lines=Object.fromEntries(VIEWS.map(n=>[n,{}]));shown=false;revealed=new Set();hintIndex=0;tool='fill';pending=null;camera='iso';
 model3d.setPiece(p.shape,N,p.fletxa);
 const g=geo();const needsHalf=VIEWS.some(n=>g[n].mask.some(v=>v>1));document.querySelectorAll('[data-half]').forEach(b=>b.hidden=!needsHalf);
 $('title').textContent=p.col==='lab'?p.nom:COLS[p.col]+' - '+p.nom;$('sizePill').textContent=`${N} × ${N} × ${N}`;
 $('sourceCard').hidden=!p.font;if(p.font){$('sourceText').textContent=`${COLS[p.col]}, pàgina ${p.font.pag}, fila ${p.font.fila}, columna ${p.font.columna}`;$('sourceImage').src=p.img;$('sourceImage').alt='Figura original: '+$('sourceText').textContent;$('sourceDetails').open=false}
-$('camSide').textContent=p.fletxa==='L'?'Perfil dret':'Perfil esq.';
+$('camSide').textContent=p.fletxa==='L'?'Perfil dret':'Perfil esq.';$('revSide').textContent=p.fletxa==='L'?'Perfil dret':'Perfil esquerre';
 $('introText').textContent=p.fletxa==='L'?'Observa el volum i dibuixa’n l’alçat, la planta i el perfil dret.':'Observa el volum i dibuixa’n l’alçat, la planta i el perfil esquerre.';
 $('modelNote').textContent=`Arrossega el model per girar-lo en qualsevol direcció, també per davall. Amb el teclat, usa les fletxes. «Isomètrica» recupera la posició de la fitxa. La fletxa vermella sempre indica l’alçat. El cub de referència està dividit en ${N} × ${N} × ${N} cubs d’una unitat; les marques de 0 a ${N} ajuden a situar la peça.`;
 $('levelLabel').textContent=`NIVELL ${p.nivell} / ${LEVELS[p.nivell-1]}`;$('feedback').className='';$('feedback').textContent='Dibuixa les tres vistes i comprova la resposta.';
-buildViews();draw();render()}
+buildViews();draw();render();document.querySelectorAll('[data-reveal]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed',false)})}
 
 /* Dibuix de cada quadrícula */
 const HALF={1:[[0,0],[1,0],[1,1],[0,1]],2:[[0,0],[0,1],[1,1]],3:[[1,0],[0,1],[1,1]],4:[[0,0],[1,0],[0,1]],5:[[0,0],[1,0],[1,1]]};
@@ -174,47 +196,47 @@ const hatch=id=>`<pattern id="${id}" width="3" height="3" patternUnits="userSpac
 function lineSVG(edges,s,sw=1.1,color='#253e38'){return Object.entries(edges).map(([k,st])=>{const [a,b,c,d]=k.split(',').map(Number);return `<line x1="${a*s}" y1="${b*s}" x2="${c*s}" y2="${d*s}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" ${st==='dash'?`stroke-dasharray="${s*.13} ${s*.10}"`:''}/>`}).join('')}
 function viewSVG(n){const p=piece(),N=p.N,s=100/N,g=geo()[n];let out=`<defs>${hatch('h-'+n)}</defs>`;
 for(let i=0;i<=N;i++)out+=`<line x1="0" y1="${i*s}" x2="100" y2="${i*s}" stroke="#dce4df" stroke-width=".5"/><line x1="${i*s}" y1="0" x2="${i*s}" y2="100" stroke="#dce4df" stroke-width=".5"/>`;
-if(shown){out+=g.fill.map(([u,v,w,h])=>`<rect x="${u*s}" y="${v*s}" width="${w*s+.05}" height="${h*s+.05}" fill="${PAINT[n]}" stroke="${PAINT[n]}" stroke-width=".35"/>`).join('')+g.holes.map(([u,v,w,h])=>`<rect x="${u*s}" y="${v*s}" width="${w*s+.05}" height="${h*s+.05}" fill="url(#h-${n})"/>`).join('')}
+if(shown||revealed.has(n)){out+=g.fill.map(([u,v,w,h])=>`<rect x="${u*s}" y="${v*s}" width="${w*s+.05}" height="${h*s+.05}" fill="${PAINT[n]}" stroke="${PAINT[n]}" stroke-width=".35"/>`).join('')}
 else answers[n].forEach((v,i)=>{if(!v)return;const x=i%N,y=Math.floor(i/N);if(v===6)out+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" fill="url(#h-${n})"/>`;else out+=`<polygon points="${HALF[v].map(([a,b])=>[(x+a)*s,(y+b)*s].join(',')).join(' ')}" fill="${PAINT[n]}"/>`});
 out+=`<rect x="0" y="0" width="100" height="100" fill="none" stroke="#afbeb8" stroke-width=".6"/>`;
-out+=lineSVG(shown?g.edges:drawnLines(n),s);
+out+=lineSVG(shown||revealed.has(n)?g.edges:drawnLines(n),s);
 if(['solid','dash'].includes(tool)){for(let x=0;x<=N;x++)for(let y=0;y<=N;y++)out+=`<circle cx="${x*s}" cy="${y*s}" r="1.1" fill="#9fb3ab"/>`;if(pending&&pending.view===n)out+=`<circle cx="${pending.x*s}" cy="${pending.y*s}" r="2.6" fill="#efb34d" stroke="#8a5a00" stroke-width=".5"/>`}
 return out}
 function render(){for(const n of VIEWS){const svg=document.querySelector('#g-'+n+' svg');if(svg)svg.innerHTML=viewSVG(n)}document.querySelectorAll('[data-tool]').forEach(b=>{b.classList.toggle('active',b.dataset.tool===tool);b.setAttribute('aria-pressed',b.dataset.tool===tool)});document.querySelectorAll('[data-camera]').forEach(b=>b.classList.toggle('active',b.dataset.camera===camera))}
 
 function changed(msg){VIEWS.forEach(n=>{$('s-'+n).textContent='';$('s-'+n).className=''});$('feedback').className='';$('feedback').textContent=shown?'Estàs estudiant la solució. Prem «Esborra» per tornar-ho a intentar.':msg}
-function cellValue(old){const v=tool==='fill'?1:tool==='hole'?6:tool==='empty'?0:+tool.slice(1);return old===v?0:v}
+function cellValue(old){const v=tool==='fill'?1:tool==='empty'?0:+tool.slice(1);return old===v?0:v}
 function local(svg,e){const r=svg.getBoundingClientRect(),N=piece().N;const u=((e.clientX-r.left)/r.width*106-3)/100*N,v=((e.clientY-r.top)/r.height*106-3)/100*N;return [u,v]}
 let painting=null;
 function attach(svg,n){
-svg.addEventListener('pointerdown',e=>{if(shown)return;e.preventDefault();const N=piece().N,[u,v]=local(svg,e);
- if(['fill','h2','h3','h4','h5','empty','hole'].includes(tool)){const x=Math.floor(u),y=Math.floor(v);if(x<0||y<0||x>=N||y>=N)return;const i=y*N+x;painting={n,val:cellValue(answers[n][i]),last:i};answers[n][i]=painting.val;svg.setPointerCapture(e.pointerId);changed('Quan ho tenguis, comprova les tres vistes.');render();return}
+svg.addEventListener('pointerdown',e=>{if(shown||revealed.has(n))return;e.preventDefault();const N=piece().N,[u,v]=local(svg,e);
+ if(['fill','h2','h3','h4','h5','empty'].includes(tool)){const x=Math.floor(u),y=Math.floor(v);if(x<0||y<0||x>=N||y>=N)return;const i=y*N+x;painting={n,val:cellValue(answers[n][i]),last:i};answers[n][i]=painting.val;svg.setPointerCapture(e.pointerId);changed('Quan ho tenguis, comprova les tres vistes.');render();return}
  if(tool==='erase'){eraseAt(n,u,v);return}
  const x=Math.round(u),y=Math.round(v);if(Math.hypot(u-x,v-y)>.42||x<0||y<0||x>N||y>N)return;
  if(!pending||pending.view!==n){pending={view:n,x,y};render();return}
  if(pending.x===x&&pending.y===y){pending=null;render();return}
  for(const k of G.split(pending.x,pending.y,x,y))lines[n][k]=tool;
- pending={view:n,x,y};changed('Quan ho tenguis, comprova les siluetes, els forats i les línies.');render()});
+ pending={view:n,x,y};changed('Quan ho tenguis, comprova les siluetes i les línies.');render()});
 svg.addEventListener('pointermove',e=>{if(!painting||painting.n!==n)return;const N=piece().N,[u,v]=local(svg,e);const x=Math.floor(u),y=Math.floor(v);if(x<0||y<0||x>=N||y>=N)return;const i=y*N+x;if(i!==painting.last){painting.last=i;answers[n][i]=painting.val;render()}});
 svg.addEventListener('pointerup',()=>painting=null);svg.addEventListener('pointercancel',()=>painting=null);
 svg.addEventListener('keydown',e=>{if(e.key==='Escape'&&pending){pending=null;render()}});
 }
 function eraseAt(n,u,v){let best=null,bd=.3;for(const k of Object.keys(drawnLines(n))){const [a,b,c,d]=k.split(',').map(Number);const dx=c-a,dy=d-b,t=Math.max(0,Math.min(1,((u-a)*dx+(v-b)*dy)/(dx*dx+dy*dy)));const dist=Math.hypot(u-a-dx*t,v-b-dy*t);if(dist<bd){bd=dist;best=k}}
- if(!best)return;if(paintOutline(answers[n],piece().N)[best])lines[n][best]='none';else delete lines[n][best];changed('Quan ho tenguis, comprova les siluetes, els forats i les línies.');render()}
+ if(!best)return;if(paintOutline(answers[n],piece().N)[best])lines[n][best]='none';else delete lines[n][best];changed('Quan ho tenguis, comprova les siluetes i les línies.');render()}
 
 /* Vista ortogonal al requadre del model */
 function draw(){const p=piece();if(camera==='iso'){model3d.show($('colors').checked);$('volume').textContent=G.volume(p.shape)+' unitats³'}else{model3d.hide();const g=geo()[camera],N=p.N,S=250/N,ox=125,oy=60;const label={front:'ALÇAT',top:'PLANTA',side:p.fletxa==='L'?'PERFIL DRET':'PERFIL ESQUERRE'}[camera];
 let svg=`<svg viewBox="0 0 500 400" role="img" aria-label="Vista ortogonal"><defs>${hatch('hs')}</defs><text x="250" y="30" text-anchor="middle" font-size="13" fill="#61766c">${label}</text>`;for(let i=0;i<N*N;i++){svg+=`<rect x="${ox+i%N*S}" y="${oy+Math.floor(i/N)*S}" width="${S}" height="${S}" fill="#fafcfb" stroke="#cbd6d0"/>`}
-const col={front:'#e8a18b',side:'#9cb6d6',top:'#8ec6b4'}[camera];svg+=g.fill.map(([u,v,w,h])=>`<rect x="${ox+u*S}" y="${oy+v*S}" width="${w*S+.3}" height="${h*S+.3}" fill="${col}" stroke="${col}" stroke-width=".8"/>`).join('')+g.holes.map(([u,v,w,h])=>`<rect x="${ox+u*S}" y="${oy+v*S}" width="${w*S+.3}" height="${h*S+.3}" fill="url(#hs)"/>`).join('');
+const col={front:'#e8a18b',side:'#9cb6d6',top:'#8ec6b4'}[camera];svg+=g.fill.map(([u,v,w,h])=>`<rect x="${ox+u*S}" y="${oy+v*S}" width="${w*S+.3}" height="${h*S+.3}" fill="${col}" stroke="${col}" stroke-width=".8"/>`).join('');
 svg+=`<g transform="translate(${ox},${oy})">${lineSVG(g.edges,S,2)}</g></svg>`;$('scene').innerHTML=svg}render()}
 
 /* Comprovació */
 function check(){const p=piece(),g=geo();let wrong=0,onlyHoles=true;
 for(const n of VIEWS){const exp=g[n].edges,act=drawnLines(n);let lineErr=0;for(const k of new Set([...Object.keys(exp),...Object.keys(act)]))if(exp[k]!==act[k])lineErr++;
- let cellErr=0,holeErr=0;if(exact(g[n],p.N)){const t=target(g[n]);answers[n].forEach((v,i)=>{if(v!==t[i]){if(v===6||t[i]===6)holeErr++;else cellErr++}})}else{const t=g[n].holeMask;answers[n].forEach((v,i)=>{if((v===6)!==!!t[i])holeErr++})}
+ let cellErr=0,holeErr=0;if(exact(g[n],p.N)){const t=target(g[n]);answers[n].forEach((v,i)=>{if(v!==t[i])cellErr++})}
  const err=lineErr+cellErr+holeErr;if(lineErr||cellErr)onlyHoles=false;wrong+=err;$('s-'+n).textContent=err?'Revisa':'✓ Bé';$('s-'+n).className=err?'bad':''}
 if(!wrong){$('feedback').className='good';$('feedback').textContent=shown?'Les vistes coincideixen amb la solució. Prem «Esborra» i resol la peça sense mostrar-la.':'Molt bé! Les tres vistes són correctes. Ja pots passar a la peça següent.';if(!shown&&!done.includes(p.id)){done.push(p.id);progress();list()}}
-else{$('feedback').className='';$('feedback').textContent=onlyHoles?'Les línies són correctes. Revisa els forats: pinta amb «Forat» les zones per on es veu a través de la peça.':'Revisa les vistes indicades: la silueta, els forats, les arestes visibles i les ocultes. Pots consultar una pista de raonament.'}}
+else{$('feedback').className='';$('feedback').textContent='Revisa les vistes indicades: la silueta, les arestes visibles i les ocultes. Pots consultar una pista de raonament.'}}
 
 /* Esdeveniments */
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;pending=null;render()});
@@ -229,15 +251,20 @@ function move(d){const L=list();current=L[(L.indexOf(current)+d+L.length)%L.leng
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{camera=b.dataset.camera;if(camera==='iso')model3d.reset();draw()});
 $('colors').onchange=draw;$('referenceCube').onchange=()=>model3d.render();$('clear').onclick=init;
-$('hint').onclick=()=>{const prompts=['Quines dues dimensions conserva cada vista? Quina dimensió desapareix?','Si mires en la direcció de la fletxa, quines parts queden davant d’altres?','Un espai buit es veu directament o queda darrere una paret de la peça? Si es veu a través, és un forat.','Quines arestes pots veure des d’aquesta posició? Quines existeixen però queden tapades?','Comprova l’amplada compartida entre planta i alçat, i l’altura compartida entre alçat i perfil.','On va el perfil? Si la fletxa és a la dreta, el perfil esquerre va a la dreta de l’alçat; si és a l’esquerra, el perfil dret va a l’esquerra.'];$('feedback').className='';$('feedback').textContent=prompts[hintIndex++%prompts.length]};
+$('hint').onclick=()=>{const prompts=['Quines dues dimensions conserva cada vista? Quina dimensió desapareix?','Si mires en la direcció de la fletxa, quines parts queden davant d’altres?','Un espai buit es veu directament o queda darrere una paret de la peça? Si es veu a través, queda en blanc.','Quines arestes pots veure des d’aquesta posició? Quines existeixen però queden tapades?','Comprova l’amplada compartida entre planta i alçat, i l’altura compartida entre alçat i perfil.','On va el perfil? Si la fletxa és a la dreta, el perfil esquerre va a la dreta de l’alçat; si és a l’esquerra, el perfil dret va a l’esquerra.'];$('feedback').className='';$('feedback').textContent=prompts[hintIndex++%prompts.length]};
 $('solution').onclick=()=>{shown=true;pending=null;const g=geo(),N=piece().N;for(const n of VIEWS){answers[n]=target(g[n]);const o=paintOutline(answers[n],N);lines[n]={};for(const [k,s] of Object.entries(g[n].edges))if(o[k]!==s)lines[n][k]=s;for(const k of Object.keys(o))if(!g[n].edges[k])lines[n][k]='none'}render();$('feedback').className='';$('feedback').textContent='Aquesta és la solució. Observa-la i prem «Esborra» per practicar sense ajuda.';VIEWS.forEach(n=>{$('s-'+n).textContent='Solució';$('s-'+n).className=''})};
 $('check').onclick=check;
+function setReveal(){document.querySelectorAll('[data-reveal]').forEach(b=>{const k=b.dataset.reveal,on=k==='all'?revealed.size===3:k==='none'?false:revealed.has(k);b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});render()}
+document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const k=b.dataset.reveal;if(k==='all')VIEWS.forEach(n=>revealed.add(n));else if(k==='none')revealed.clear();else revealed.has(k)?revealed.delete(k):revealed.add(k);pending=null;setReveal()});
+function setProfe(on){document.body.classList.toggle('profe',on);$('profeBtn').setAttribute('aria-pressed',on);$('profeBtn').textContent=on?'Surt del mode professor':'Mode professor';try{localStorage.setItem(STORE+'-profe',on?'1':'')}catch{}}
+$('profeBtn').onclick=()=>setProfe(!document.body.classList.contains('profe'));
 $('guide').onclick=()=>$('help').showModal();$('closeHelp').onclick=$('start').onclick=()=>$('help').close();
 $('howto').onclick=()=>$('com-funciona').scrollIntoView({behavior:'smooth'});
 $('reset').onclick=()=>{if(confirm('Vols esborrar el progrés de totes les peces en aquest navegador?')){done=[];progress();list();init()}};
 window.model3d=new Vistes3D($('scene'));
 const start=new URLSearchParams(location.search).get('peca');if(start){const i=P.findIndex(p=>p.id===start);if(i>=0)current=i}
 progress();list();init();
+setProfe(new URLSearchParams(location.search).has('profe')||(()=>{try{return localStorage.getItem(STORE+'-profe')==='1'}catch{return false}})());
 </script>
 <script src="../pantalla-completa.js"></script>
 </body>
