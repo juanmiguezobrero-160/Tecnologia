@@ -3,97 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tecnologia i docència - Simuladors i recursos de classe</title>
-<meta name="description" content="Simuladors i activitats interactives per a les classes de Tecnologia i Digitalització d'ESO i Batxillerat.">
+<title>Taller de simuladors - Tecnologia i Digitalització</title>
+<meta name="description" content="Simuladors interactius per a les classes de Tecnologia i Digitalització d'ESO i Batxillerat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6f4ef;--card:#fff;--txt:#1f2328;--muted:#5d6670;--line:#e2ded5}
+  :root{--paper:#f3efe6;--ink:#1d1d1b;--muted:#5b5a55;--grid:rgba(29,29,27,.055);--grid2:rgba(29,29,27,.09);
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{background:var(--txt);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;
-    background:linear-gradient(90deg,#a85a14 0 25%,#1f5fbf 25% 50%,#b02a1f 50% 75%,#7d3cb5 75%)}
-  .eyebrow{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#aeb7c2}
-  header h1{margin:0 0 10px;font-size:clamp(1.9rem,4.8vw,2.9rem);letter-spacing:-.015em;line-height:1.1}
-  header p.lema{margin:0;color:#d4dae2;font-size:1.06rem;max-width:640px}
-  .xifres{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:#d4dae2;font-size:.92rem}
-  .xifres b{display:block;font-size:1.6rem;color:#fff;line-height:1.1}
+  html{background:var(--paper)}
+  body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.5;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
-  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 6px}
-  .filtres{display:flex;flex-wrap:wrap;gap:8px;flex:1}
-  .filtres button{border:1px solid var(--line);background:#fff;color:var(--txt);padding:7px 15px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
-  .filtres button.actiu{background:var(--txt);color:#fff;border-color:var(--txt)}
-  .cerca{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:.95rem;min-width:230px}
-  .cerca:focus,.filtres button:focus-visible,a:focus-visible,.copia:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+  /* ---------- Capçalera: com una làmina de dibuix tècnic ---------- */
+  .lamina{margin:28px 0 0;border:2px solid var(--ink);background:rgba(255,255,255,.72);position:relative}
+  .lamina::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);pointer-events:none}
+  .lamina-cos{display:grid;grid-template-columns:1fr auto;gap:28px;padding:38px 40px 34px;align-items:end}
+  .marca{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .marca::before{content:"";width:28px;height:2px;background:var(--ink)}
+  h1{margin:0;font-size:clamp(2.2rem,6vw,3.9rem);line-height:.98;letter-spacing:-.025em;font-weight:700}
+  h1 em{font-style:normal;display:block;font-weight:400;color:var(--muted)}
+  .lema{margin:18px 0 0;font-size:1.08rem;max-width:560px;color:#33322e}
+  .franges{display:flex;height:8px;margin-top:26px;max-width:340px}
+  .franges span{flex:1}
+  .cajeti{border-collapse:collapse;font-family:var(--mono);font-size:.74rem;min-width:270px;background:#fff}
+  .cajeti td{border:1px solid var(--ink);padding:5px 9px;vertical-align:top}
+  .cajeti td.k{color:var(--muted);text-transform:uppercase;letter-spacing:.05em;width:1%;white-space:nowrap}
+  .cajeti td.v{font-weight:600}
 
-  section.curs{margin-top:34px}
-  .curs-cap{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--c);padding-bottom:8px;margin-bottom:6px}
-  .curs-cap h2{margin:0;font-size:1.35rem;color:var(--c)}
-  .curs-cap span{color:var(--muted);font-size:.92rem}
-  h3.tipus{margin:18px 0 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-  .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px 18px 14px;transition:transform .15s,box-shadow .15s}
-  .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
-  .card .tema{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-  .card h4{margin:4px 0 6px;font-size:1.06rem;line-height:1.3}
-  .card h4 a{color:inherit;text-decoration:none}
-  .card h4 a::after{content:"";position:absolute;inset:0}
-  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem;flex:1}
+  /* ---------- Barra de cursos i cerca ---------- */
+  .barra{position:sticky;top:0;z-index:5;margin-top:26px;padding:12px 0;background:var(--paper);border-bottom:2px solid var(--ink);
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .filtres{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+  .filtres button{font:600 .9rem var(--sans);padding:7px 14px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;
+    box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .filtres button .pastilla{display:inline-block;width:10px;height:10px;margin-right:7px;border:1px solid var(--ink);background:var(--c,#fff);vertical-align:0}
+  .filtres button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .filtres button.actiu{background:var(--c,var(--ink));color:#fff;border-color:var(--ink)}
+  .filtres button.actiu .pastilla{background:#fff}
+  .cerca{font:400 .95rem var(--sans);border:1.5px solid var(--ink);border-radius:3px;padding:8px 12px 8px 34px;min-width:250px;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231d1d1b' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 11px center}
+  :focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+
+  /* ---------- Seccions per curs ---------- */
+  section.curs{margin-top:46px}
+  .curs-cap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px solid var(--c)}
+  .curs-cap img{height:42px;width:auto;display:block}
+  .curs-cap h2{margin:0;font-size:1.05rem;font-family:var(--mono);font-weight:600;color:var(--c);letter-spacing:.02em}
+  .curs-cap .n{margin-left:auto;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+  .grid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+
+  .fitxa{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--ink);border-radius:4px;
+    transition:transform .14s,box-shadow .14s}
+  .fitxa:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--c)}
+  .fitxa-cap{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 14px;background:var(--t);border-bottom:1.5px solid var(--ink);border-radius:3px 3px 0 0}
+  .codi{font:600 .78rem var(--mono);color:var(--c);letter-spacing:.04em;display:flex;flex-direction:column;line-height:1.35}
+  .codi .tema{font-weight:400;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
+  .icona{width:38px;height:38px;color:var(--c)}
+  .fitxa-cos{padding:13px 16px 14px;display:flex;flex-direction:column;flex:1}
+  .fitxa h4{margin:0 0 6px;font-size:1.08rem;line-height:1.28;font-weight:600}
+  .fitxa h4 a{color:inherit;text-decoration:none}
+  .fitxa h4 a::after{content:"";position:absolute;inset:0}
+  .fitxa p{margin:0 0 14px;color:var(--muted);font-size:.92rem;flex:1}
   .accions{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
-  .obre{font-weight:600;font-size:.9rem;color:var(--c);text-decoration:none}
-  .copia{border:1px solid var(--line);background:#faf9f6;color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
-  .copia:hover{color:var(--txt);border-color:#c9c3b6}
-  .buit{color:var(--muted);font-style:italic;margin:30px 0}
+  .obre{font:600 .86rem var(--sans);color:var(--c);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+  .copia{font:400 .78rem var(--mono);border:1px solid rgba(29,29,27,.35);background:#fff;color:var(--muted);border-radius:3px;padding:4px 9px;cursor:pointer}
+  .copia:hover{border-color:var(--ink);color:var(--ink)}
+  .buit{font-family:var(--mono);color:var(--muted);margin:40px 0}
 
-  .info{margin:48px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
-  .info h2{margin:0 0 6px;font-size:1.05rem}
-  .info ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:.93rem}
-  footer{color:var(--muted);font-size:.85rem;padding:30px 0 36px}
-  #avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--txt);color:#fff;padding:9px 18px;border-radius:999px;font-size:.9rem;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none}
+  /* ---------- Nota i peu ---------- */
+  .nota{margin:56px 0 0;display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--ink);background:#fffbea}
+  .nota .et{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px 8px;border-left:1.5px solid var(--ink);background:#f6e7a8}
+  .nota div{padding:16px 22px}
+  .nota h2{margin:0 0 6px;font-size:1.02rem}
+  .nota ol{margin:4px 0 0;padding-left:20px;color:#3d3c37;font-size:.92rem}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:400 .8rem var(--mono);color:var(--muted);padding:26px 0 36px;margin-top:30px;border-top:2px solid var(--ink)}
+  #avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:3px;font:400 .86rem var(--mono);transition:transform .25s,opacity .25s;opacity:0;pointer-events:none}
   #avis.mostra{transform:translateX(-50%) translateY(0);opacity:1}
+
+  @media (max-width:760px){
+    .lamina-cos{grid-template-columns:1fr;padding:30px 24px 26px}
+    .cajeti{min-width:0;width:100%}
+    .cerca{min-width:0;width:100%}
+    .barra{position:static}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Tecnologia i docència</p>
-    <h1>Tecnologia i Digitalització</h1>
-    <p class="lema">Simuladors, animacions i activitats interactives per aprendre tecnologia provant, observant i equivocant-se.</p>
-    <div class="xifres" id="xifres"></div>
-  </div>
-</header>
+<div class="wrap">
+  <header class="lamina">
+    <div class="lamina-cos">
+      <div>
+        <p class="marca">Departament de Tecnologia</p>
+        <h1>Taller de simuladors<em>per aprendre tecnologia</em></h1>
+        <p class="lema">Mecanismes, estructures, electricitat, electrònica i dibuix tècnic: prova, mesura i equivoca't sense por de cremar res.</p>
+        <div class="franges" id="franges" aria-hidden="true"></div>
+      </div>
+      <table class="cajeti" aria-label="Dades de la làmina">
+        <tr><td class="k">Matèria</td><td class="v">Tecnologia i Digitalització</td></tr>
+        <tr><td class="k">Cursos</td><td class="v" id="cursos-cajeti"></td></tr>
+        <tr><td class="k">Lloc</td><td class="v">Illes Balears</td></tr>
+        <tr><td class="k">Làmina</td><td class="v">Índex de simuladors</td></tr>
+      </table>
+    </div>
+  </header>
 
-<main class="wrap">
   <div class="barra">
     <div class="filtres" id="filtres" role="group" aria-label="Filtra per curs"></div>
-    <input class="cerca" id="cerca" type="search" placeholder="Cerca (engranatges, resistència…)" aria-label="Cerca un recurs">
+    <input class="cerca" id="cerca" type="search" placeholder="Cerca: engranatges, resistència…" aria-label="Cerca un simulador">
   </div>
 
-  <div id="llista"></div>
+  <main id="llista"></main>
 
-  <div class="info">
-    <h2>Com incrustar un simulador a Google Sites</h2>
-    <ol>
-      <li>Prem <b>Copia l'enllaç</b> al simulador que vulguis.</li>
-      <li>A Google Sites: <b>Insereix → Insereix (incrusta) → Per URL</b> i enganxa l'enllaç.</li>
-      <li>Fes el quadre gran (amplada completa i força alçada) perquè el simulador es vegi bé.</li>
-    </ol>
-  </div>
+  <aside class="nota">
+    <span class="et">Nota</span>
+    <div>
+      <h2>Com incrustar un simulador a Google Sites</h2>
+      <ol>
+        <li>Prem <b>Copia l'enllaç</b> al simulador que vulguis.</li>
+        <li>A Google Sites: <b>Insereix - Insereix (incrusta) - Per URL</b> i enganxa l'enllaç.</li>
+        <li>Fes el quadre gran (amplada completa i força alçada) perquè el simulador es vegi bé.</li>
+      </ol>
+    </div>
+  </aside>
 
-  <footer>Recursos creats per a les classes de Tecnologia i Digitalització · Illes Balears.</footer>
-</main>
+  <footer><span>Simuladors per a les classes de Tecnologia i Digitalització - Illes Balears</span><span>Escala 1:1</span></footer>
+</div>
 <div id="avis" role="status" aria-live="polite"></div>
 
 <script>
 /* =================================================================
-   AFEGEIX AQUÍ EL TEU CONTINGUT — una línia per recurs
+   AFEGEIX AQUÍ ELS SIMULADORS - una línia per simulador
    -----------------------------------------------------------------
-   tipus:  "simuladors" | "activitats" | "apunts" | "altres"
-   curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx" | "General"
-   tema:   paraula curta (Mecanismes, Estructures, Electricitat…)
+   tipus:  "simuladors"
+   curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx"
+   tema:   Mecanismes, Estructures, Expressió gràfica, Electricitat,
+           Electrònica, Electrònica digital, Pneumàtica i hidràulica…
    enllac: ruta del fitxer dins la web (p. ex. "simuladors/s2/arc.html")
-           o una adreça completa (https://...)
    Recorda posar una coma al final de cada línia.
    ================================================================= */
 const recursos = [
@@ -113,7 +166,6 @@ const recursos = [
   { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Instal·lació elèctrica d'una habitació", descripcio: "Esquema i plànol d'una habitació: interruptors, commutadors i endolls, amb la intensitat de cada aparell.", enllac: "simuladors/s3/installacio-habitacio.html" },
   { tipus: "simuladors", curs: "3r ESO", tema: "Electricitat", titol: "Consum i factura elèctrica", descripcio: "Tria aparells i hores d'ús, calcula els kWh (E = P · t) i mira quant costa la factura i quant pots estalviar.", enllac: "simuladors/s3/consum-factura.html" },
   { tipus: "simuladors", curs: "3r ESO", tema: "Expressió gràfica", titol: "Escala del plànol", descripcio: "Mesura parets i mobles d'un plànol amb el regle i calcula la mida real amb escales de reducció i d'ampliació.", enllac: "simuladors/s3/escala-planol.html" },
-  { tipus: "activitats", curs: "3r ESO", tema: "Electricitat", titol: "UdP 2 - Electricitat: activitat multinivell", descripcio: "Activitat per nivells amb correcció automàtica i informe final en PDF.", enllac: "simuladors/s3/udp2-electricitat.html" },
 
   // ---------- 4t ESO ----------
   { tipus: "simuladors", curs: "4t ESO", tema: "Electricitat", titol: "Circuit d'inversió de gir", descripcio: "Ascensor, cinta transportadora i pont llevadís: un motor que canvia de sentit amb finals de carrera.", enllac: "simuladors/s4/inversio-gir.html" },
@@ -128,57 +180,79 @@ const recursos = [
   { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica digital", titol: "Laboratori de portes lògiques", descripcio: "Portes lògiques, taules de veritat, funció canònica, simulador de circuits i exercicis.", enllac: "simuladors/s4/laboratori-portes-logiques.html" },
   { tipus: "simuladors", curs: "4t ESO", tema: "Electrònica digital", titol: "Mapes de Karnaugh", descripcio: "Simplifica funcions lògiques agrupant uns al mapa de Karnaugh.", enllac: "simuladors/s4/mapes-karnaugh.html" },
   { tipus: "simuladors", curs: "4t ESO", tema: "Electricitat", titol: "Llei d'Ohm", descripcio: "Canvia la tensió i la resistència i observa com varia el corrent.", enllac: "simuladors/llei-ohm.html" },
-  { tipus: "activitats", curs: "4t ESO", tema: "Electrònica digital", titol: "Activitat entregable de portes lògiques", descripcio: "L'alumnat la respon i obté un codi per entregar al professor.", enllac: "simuladors/s4/activitat-portes-logiques.html" },
-  { tipus: "activitats", curs: "4t ESO", tema: "Electrònica", titol: "UdP 3 - Electrònica analògica: activitat multinivell", descripcio: "Activitat per nivells amb correcció automàtica i informe final en PDF.", enllac: "simuladors/s4/udp3-electronica-analogica.html" },
 ];
 
-/* Colors de cada curs (pots canviar-los) */
-const colors = { "2n ESO": "#a85a14", "3r ESO": "#1f5fbf", "4t ESO": "#b02a1f", "1r Batx": "#7d3cb5", "General": "#5d6670" };
-const noms = { simuladors: "Simuladors", activitats: "Activitats", apunts: "Apunts", altres: "Altres recursos" };
+/* Cada curs: color principal, color clar, codi curt i logo */
+const cursos = {
+  "2n ESO":  { c: "#a85a14", t: "#fbe6d2", codi: "S2", logo: "simuladors/s2/s2-tecno-capcalera.png" },
+  "3r ESO":  { c: "#0b5394", t: "#c9daf8", codi: "S3", logo: "simuladors/s3/s3-tecno-capcalera.png" },
+  "4t ESO":  { c: "#990000", t: "#f4cccc", codi: "S4", logo: "simuladors/s4/s4-tecno-capcalera.png" },
+  "1r Batx": { c: "#6a3d9a", t: "#e6d9f2", codi: "B1", logo: "" },
+};
+
+/* Icones de cada tema (dibuix de línia) */
+const icones = {
+  "Mecanismes": '<circle cx="15" cy="22" r="8"/><circle cx="15" cy="22" r="2.5"/><path d="M15 10v4M15 30v4M3 22h4M23 22h4M6.5 13.5l3 3M20.5 27.5l3 3M6.5 30.5l3-3M20.5 16.5l3-3"/><circle cx="30" cy="10" r="5"/><circle cx="30" cy="10" r="1.6"/><path d="M30 2v3M30 15v3M22 10h3M35 10h3"/>',
+  "Estructures": '<path d="M3 32h34M6 32L13 12l7 20 7-20 7 20M13 12h14"/><circle cx="13" cy="12" r="1.6"/><circle cx="27" cy="12" r="1.6"/>',
+  "Expressió gràfica": '<path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/>',
+  "Electricitat": '<circle cx="20" cy="15" r="9"/><path d="M16 24v5h8v-5M17 32h6M17 15l3 3 3-3"/>',
+  "Electrònica": '<path d="M2 20h7l2-5 4 10 4-10 4 10 4-10 2 5h9"/>',
+  "Electrònica digital": '<path d="M4 13h8M4 27h8M12 8h10a12 12 0 010 24H12z"/><path d="M34 20h4"/>',
+  "Pneumàtica i hidràulica": '<rect x="3" y="12" width="22" height="16"/><path d="M14 12v16M14 20h24M8 28v5M8 33h-4M8 33h4"/>',
+};
+const iconaDefecte = '<rect x="5" y="8" width="30" height="22" rx="2"/><path d="M5 26h30M15 34h10"/>';
 
 /* ---------- A partir d'aquí no cal tocar res ---------- */
+const sims = recursos.filter(r => r.tipus === "simuladors");
 let filtre = "Tots", text = "";
 const net = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const presents = Object.keys(cursos).filter(c => sims.some(r => r.curs === c));
 
-function pintaXifres() {
-  const n = t => recursos.filter(r => r.tipus === t).length;
-  document.getElementById("xifres").innerHTML =
-    `<div><b>${n("simuladors")}</b>simuladors</div><div><b>${n("activitats")}</b>activitats</div>` +
-    `<div><b>${new Set(recursos.map(r => r.curs)).size}</b>cursos</div>`;
-}
+/* Codi de fitxa: S2-01, S2-02… segons l'ordre de la llista */
+const comptador = {};
+sims.forEach(r => { const k = (cursos[r.curs] || {}).codi || "G"; comptador[k] = (comptador[k] || 0) + 1; r.codi = k + "-" + String(comptador[k]).padStart(2, "0"); });
+
+document.getElementById("franges").innerHTML = presents.map(c => `<span style="background:${cursos[c].c}"></span>`).join("");
+document.getElementById("cursos-cajeti").textContent = presents.join(" - ");
 
 function pintaFiltres() {
-  const cursos = ["Tots", ...Object.keys(colors).filter(c => recursos.some(r => r.curs === c))];
-  document.getElementById("filtres").innerHTML = cursos.map(c =>
-    `<button type="button" class="${c === filtre ? "actiu" : ""}" aria-pressed="${c === filtre}" data-curs="${esc(c)}">${esc(c)}</button>`).join("");
+  document.getElementById("filtres").innerHTML = ["Tots", ...presents].map(c => {
+    const col = cursos[c] ? `style="--c:${cursos[c].c}"` : "";
+    const past = cursos[c] ? `<span class="pastilla"></span>` : "";
+    return `<button type="button" ${col} class="${c === filtre ? "actiu" : ""}" aria-pressed="${c === filtre}" data-curs="${esc(c)}">${past}${esc(c)}</button>`;
+  }).join("");
+}
+
+function fitxa(r) {
+  return `<article class="fitxa">
+    <div class="fitxa-cap"><span class="codi">${esc(r.codi)}<span class="tema">${esc(r.tema)}</span></span>
+      <svg class="icona" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[r.tema] || iconaDefecte}</svg></div>
+    <div class="fitxa-cos">
+      <h4><a href="${esc(r.enllac)}">${esc(r.titol)}</a></h4>
+      <p>${esc(r.descripcio)}</p>
+      <div class="accions">
+        <a class="obre" href="${esc(r.enllac)}" tabindex="-1" aria-hidden="true">Obre el simulador →</a>
+        <button type="button" class="copia" data-enllac="${esc(r.enllac)}">Copia l'enllaç</button>
+      </div>
+    </div>
+  </article>`;
 }
 
 function pinta() {
   pintaFiltres();
   const q = net(text);
-  const visibles = recursos.filter(r => (filtre === "Tots" || r.curs === filtre) &&
+  const visibles = sims.filter(r => (filtre === "Tots" || r.curs === filtre) &&
     (!q || net(r.titol + " " + r.descripcio + " " + r.tema).includes(q)));
-  const cursos = Object.keys(colors).filter(c => visibles.some(r => r.curs === c));
-  document.getElementById("llista").innerHTML = cursos.length ? cursos.map(c => {
-    const delCurs = visibles.filter(r => r.curs === c);
-    const blocs = Object.keys(noms).map(t => {
-      const llista = delCurs.filter(r => r.tipus === t);
-      if (!llista.length) return "";
-      return `<h3 class="tipus">${noms[t]}</h3><div class="grid">` + llista.map(r => `
-        <article class="card">
-          <span class="tema">${esc(r.tema)}</span>
-          <h4><a href="${esc(r.enllac)}">${esc(r.titol)}</a></h4>
-          <p>${esc(r.descripcio)}</p>
-          <div class="accions">
-            <a class="obre" href="${esc(r.enllac)}" tabindex="-1" aria-hidden="true">Obre →</a>
-            <button type="button" class="copia" data-enllac="${esc(r.enllac)}">Copia l'enllaç</button>
-          </div>
-        </article>`).join("") + `</div>`;
-    }).join("");
-    return `<section class="curs" style="--c:${colors[c]}">
-      <div class="curs-cap"><h2>${esc(c)}</h2><span>${delCurs.length} ${delCurs.length === 1 ? "recurs" : "recursos"}</span></div>${blocs}</section>`;
-  }).join("") : `<p class="buit">No hi ha cap recurs que coincideixi amb la cerca.</p>`;
+  const llista = presents.filter(c => visibles.some(r => r.curs === c));
+  document.getElementById("llista").innerHTML = llista.length ? llista.map(c => {
+    const k = cursos[c], delCurs = visibles.filter(r => r.curs === c);
+    const logo = k.logo ? `<img src="${k.logo}" alt="">` : "";
+    return `<section class="curs" style="--c:${k.c};--t:${k.t}">
+      <div class="curs-cap">${logo}<h2>${esc(c)}</h2><span class="n">${delCurs.length} ${delCurs.length === 1 ? "simulador" : "simuladors"}</span></div>
+      <div class="grid">${delCurs.map(fitxa).join("")}</div>
+    </section>`;
+  }).join("") : `<p class="buit">Cap simulador coincideix amb la cerca.</p>`;
 }
 
 document.getElementById("filtres").addEventListener("click", e => {
@@ -196,7 +270,6 @@ function avisa(m) {
   const a = document.getElementById("avis"); a.textContent = m; a.classList.add("mostra");
   clearTimeout(avisa.t); avisa.t = setTimeout(() => a.classList.remove("mostra"), 1800);
 }
-pintaXifres();
 pinta();
 </script>
 </body>
