@@ -83,6 +83,7 @@ aside{background:#f5f8f6;border:1px dashed #d5dfd9;border-radius:10px;padding:17
 <script src="vistes/peces.js?v=20261214b"></script>
 <script>
 const P=window.PECES_VISTES,G=VistesGeometry;
+const TIT={lab:'Peces per començar',f1:'Identificació de vistes ortogonals',f2:'Obtenció de vistes ortogonals (I)',f3:'Obtenció de vistes ortogonals (II)',f4:'Modelatge de figures a partir de les seves vistes',fe:'Obtenció de vistes ortogonals (III)',rep:'Repàs sobre vistes'};
 const COLS={lab:'Laboratori',f1:'Fitxa 1',f2:'Fitxa 2',f3:'Fitxa 3',f4:'Fitxa 4',fe:'Fitxa E',rep:'Fitxa de repàs'};
 const LEVELS=['INICIAL','BÀSIC','INTERMEDI','AVANÇAT'];
 const PAINT={front:'#e8a18b',side:'#9cb6d6',top:'#8ec6b4'};
@@ -173,7 +174,7 @@ else{$('feedback').className='';$('feedback').textContent=onlyHoles?'Les línies
 /* Esdeveniments */
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;pending=null;render()});
 const colCounts=k=>P.filter(p=>k==='all'||p.col===k).length;
-$('collection').innerHTML=['all','lab','f1','f2','f3','f4','fe','rep'].map(k=>`<option value="${k}">${k==='all'?'Totes':COLS[k]} - ${colCounts(k)} peces</option>`).join('');
+$('collection').innerHTML=['all','lab','f1','f2','f3','f4','fe','rep'].map(k=>`<option value="${k}">${k==='all'?'Totes les col·leccions':COLS[k]+': '+TIT[k]} (${colCounts(k)} peces)</option>`).join('');
 $('collectionInfo').textContent=`${P.filter(p=>p.col!=='lab').length} figures de les fitxes de classe, amb l’alçat i el perfil com a la fitxa.`;
 $('levels').innerHTML=['Totes les peces','1 - Inicial','2 - Bàsic','3 - Intermedi','4 - Avançat'].map((n,i)=>`<button data-level="${i}" class="${i===0?'active':''}">${n}</button>`).join('');
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=+b.dataset.level;document.querySelectorAll('[data-level]').forEach(el=>el.classList.toggle('active',el===b));if(!list().length){collection='all';$('collection').value='all';list()}init()});
