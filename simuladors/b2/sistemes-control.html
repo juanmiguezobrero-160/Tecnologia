@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemes de control: diagrames de blocs i funció de transferència (2n Batx)</title>
+<meta name="description" content="Simulador de sistemes de control: llaç obert i llaç tancat amb una pertorbació, i reducció pas a pas de diagrames de blocs per calcular la funció de transferència.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/520}
+#svgR{aspect-ratio:auto;min-height:300px}
+.vista[hidden]{display:none}
+.camp.curt input{width:6.5em}
+.expr{font-size:17px;line-height:1.6;word-break:break-word;font-variant-numeric:tabular-nums}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.guanys{display:flex;flex-wrap:wrap;gap:8px 12px}
+.amaga .res{filter:blur(7px);user-select:none}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Sistemes de control - Diagrames de blocs</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>A <b>Llaç obert i tancat</b> controles la temperatura d'un forn. Prem <b>Obre la porta</b> per afegir una pertorbació i compara com reacciona cada sistema.</li>
+    <li>A <b>Reducció de blocs</b> tria un diagrama i prem <b>Pas següent</b>: a cada pas es redueix una part (blocs en sèrie, en paral·lel o un llaç de realimentació) fins que queda un sol bloc, G = Y/X.</li>
+    <li>Dona valors als blocs per calcular la sortida Y a partir de l'entrada X, o al revés.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <div class="pestanyes" role="tablist" id="tabs">
+    <button type="button" role="tab" data-k="r" aria-selected="true">Reducció de blocs</button><button type="button" role="tab" data-k="l" aria-selected="false">Llaç obert i tancat</button>
+  </div>
+
+  <!-- ============ REDUCCIÓ ============ -->
+  <section class="maq vista" id="v-r" aria-label="Reducció de diagrames de blocs">
+    <div class="esc" style="display:flex;flex-direction:column;justify-content:center"><svg id="svgR" role="img" aria-label="Diagrama de blocs"></svg></div>
+    <div class="pan" id="pan">
+      <div><span class="badge" id="rBadge"></span></div>
+      <p class="def" id="rRegla"></p>
+      <p class="sub">Funció de transferència</p>
+      <div class="expr res" id="rG"></div>
+      <p class="sub">Amb valors numèrics</p>
+      <div class="guanys" id="rVals"></div>
+      <p class="calc res" id="rNum"></p>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Diagrama</span><select id="rSel" style="width:19em"></select></label>
+      <div class="files"><button type="button" class="boto" id="rAnt">Pas anterior</button><button type="button" class="boto" id="rSeg">Pas següent</button><button type="button" class="boto" id="rIni">Torna a començar</button><button type="button" class="boto" id="rEx" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <!-- ============ LLAÇ ============ -->
+  <section class="maq vista" id="v-l" aria-label="Llaç obert i llaç tancat" hidden>
+    <div class="esc"><svg id="svgL" viewBox="0 0 760 520" role="img" aria-label="Forn controlat en llaç obert o tancat i gràfica de la temperatura"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="lBadge"></span></div>
+      <p class="def" id="lDesc"></p>
+      <table class="dades"><tbody id="lDades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Sistema</p><div class="seg" id="lTipus"><button type="button" data-k="o" aria-pressed="false">Llaç obert</button><button type="button" data-k="t" aria-pressed="true">Llaç tancat</button></div></div>
+      <label class="lliscador"><span class="sub">Consigna (temperatura desitjada)</span><input type="range" id="lRef" min="50" max="250" step="5" value="180"><output id="lRefv"></output></label>
+      <label class="lliscador"><span class="sub">Guany del controlador K<sub>p</sub></span><input type="range" id="lKp" min="0.5" max="30" step="0.5" value="8"><output id="lKpv"></output></label>
+      <div class="files"><button type="button" class="boto" id="lPorta" aria-pressed="false">Obre la porta</button><button type="button" class="boto" id="lReset">Reinicia</button></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
+  <p class="intro">Calcula G = Y/X a la llibreta. Amb <b>Carrega-ho</b> el simulador mostra el diagrama en mode exercici.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Sèrie</b><p>Blocs un darrere l'altre: G = G₁ · G₂</p></div>
+    <div><b>Paral·lel</b><p>Blocs que surten d'un mateix punt i es tornen a sumar: G = G₁ ± G₂</p></div>
+    <div><b>Realimentació</b><p>Negativa (−): G = G<sub>d</sub> / (1 + G<sub>d</sub> · H)<br>Positiva (+): G = G<sub>d</sub> / (1 − G<sub>d</sub> · H)</p></div>
+    <div><b>Llaç tancat</b><p>Mesura la sortida i la compara amb la consigna: corregeix les pertorbacions. En llaç obert no hi ha realimentació.</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let actiu = "r";
+pestanyes($("#tabs"), k => { actiu = k; $("#v-r").hidden = k !== "r"; $("#v-l").hidden = k !== "l"; });
+const num = v => parseFloat(String(v).replace(",", "."));
+
+/* ---------- Polinomis de diverses variables ---------- */
+/* Un polinomi és un Map: clau del monomi ("A1*A1*A3", "" = constant) → coeficient */
+const P = {
+  c: k => new Map([["", k]]),
+  v: n => new Map([[n, 1]]),
+  add(a, b, s = 1) { const r = new Map(a); b.forEach((c, k) => { const v = (r.get(k) || 0) + s * c; if (Math.abs(v) < 1e-12) r.delete(k); else r.set(k, v); }); return r; },
+  mul(a, b) { let r = new Map(); a.forEach((ca, ka) => b.forEach((cb, kb) => { const k = [...(ka ? ka.split("*") : []), ...(kb ? kb.split("*") : [])].sort(ordre).join("*"); r = P.add(r, new Map([[k, ca * cb]])); })); return r; },
+  ev(a, vals) { let s = 0; a.forEach((c, k) => { s += c * (k ? k.split("*").reduce((p, n) => p * (vals[n] ?? 1), 1) : 1); }); return s; },
+  esU(a) { return a.size === 1 && a.get("") === 1; },
+  esMono(a) { return a.size === 1; },
+  txt(a) {
+    if (!a.size) return "0";
+    const ks = [...a.keys()].sort((x, y) => grau(x) - grau(y) || x.localeCompare(y, "ca", { numeric: true }));
+    return ks.map((k, i) => { const c = a.get(k), s = c < 0 ? "−" : "+", ac = Math.abs(c), m = k ? k.split("*").join("·") : "";
+      const cs = !k ? fm(ac) : ac === 1 ? "" : fm(ac) + "·"; return (i ? ` ${s} ` : c < 0 ? "−" : "") + cs + m; }).join("");
+  },
+};
+const ordre = (x, y) => x.localeCompare(y, "ca", { numeric: true });
+const grau = k => k ? k.split("*").length : 0;
+/* Funció racional {n, d} */
+const R = {
+  bl: n => ({ n: P.v(n), d: P.c(1) }),
+  serie: (a, b) => ({ n: P.mul(a.n, b.n), d: P.mul(a.d, b.d) }),
+  par: (a, b, s) => ({ n: P.add(P.mul(a.n, b.d), P.mul(b.n, a.d), s), d: P.mul(a.d, b.d) }),
+  /* realimentació: s = −1 (negativa) o +1 (positiva). G = Gd / (1 − s·Gd·H) */
+  fb: (g, h, s) => ({ n: P.mul(g.n, h.d), d: P.add(P.mul(g.d, h.d), P.mul(g.n, h.n), -s) }),
+};
+function fracHTML(f) { if (P.esU(f.d)) return P.txt(f.n); return `<span class="frac"><span>${P.txt(f.n)}</span><span>${P.txt(f.d)}</span></span>`; }
+function fracTxt(f) { if (P.esU(f.d)) return P.txt(f.n); const n = P.txt(f.n), d = P.txt(f.d); return (P.esMono(f.n) ? n : `(${n})`) + "/(" + d + ")"; }
+
+/* ---------- Arbre del diagrama ---------- */
+/* {t:"b", n:"A1"} | {t:"s", c:[...]} | {t:"p", c:[...], s:[+1,-1]} | {t:"f", g, h (o null = unitària), s:-1|+1} | {t:"r", f:{n,d}, txt} (reduït) */
+const b = n => ({ t: "b", n }), S = (...c) => ({ t: "s", c }), Pl = (c, s) => ({ t: "p", c, s }), F = (g, h, s) => ({ t: "f", g, h, s });
+/* Paral·lel amb signes: el primer amb el seu signe */
+function racPar(t) { let a = racional(t.c[0]); if (t.s[0] < 0) a = { n: P.add(new Map(), a.n, -1), d: a.d }; for (let i = 1; i < t.c.length; i++) a = R.par(a, racional(t.c[i]), t.s[i]); return a; }
+const fulla = t => t.t === "b" || t.t === "r";
+/* Un pas de reducció: troba el primer node reduïble (tots els fills fulles) en postordre */
+function pas(t) {
+  const fills = t.t === "s" || t.t === "p" ? t.c : t.t === "f" ? [t.g, t.h].filter(Boolean) : [];
+  for (let i = 0; i < fills.length; i++) { const r = pas(fills[i]); if (r) { const nt = clon(t); if (t.t === "f") { if (fills[i] === t.g) nt.g = r.t; else nt.h = r.t; } else nt.c[i] = r.t; return { t: nt, regla: r.regla }; } }
+  if (fulla(t)) return null;
+  const f = t.t === "p" ? racPar(t) : racional(t);
+  const regla = t.t === "s" ? "Blocs en sèrie: es multipliquen." : t.t === "p" ? "Blocs en paral·lel: se sumen amb el seu signe." : t.s < 0 ? "Llaç de realimentació negativa: G = G<sub>d</sub> / (1 + G<sub>d</sub>·H)." : "Llaç de realimentació positiva: G = G<sub>d</sub> / (1 − G<sub>d</sub>·H).";
+  /* sèrie amb fills reduïbles: si algun fill de la sèrie no és fulla, ja s'ha reduït abans */
+  return { t: { t: "r", f, txt: fracTxt(f) }, regla };
+}
+const clon = t => JSON.parse(JSON.stringify(t, (k, v) => v instanceof Map ? { __m: [...v] } : v), (k, v) => v && v.__m ? new Map(v.__m) : v);
+function racional(t) {
+  if (t.t === "b") return R.bl(t.n);
+  if (t.t === "r") return t.f;
+  if (t.t === "s") return t.c.map(racional).reduce(R.serie);
+  if (t.t === "p") return racPar(t);
+  return R.fb(racional(t.g), t.h ? racional(t.h) : { n: P.c(1), d: P.c(1) }, t.s);
+}
+
+/* ---------- Dibuix del diagrama ---------- */
+const LH = 44;
+function mida(t) {
+  if (fulla(t)) { const s = t.t === "b" ? t.n : t.txt; return { w: Math.max(56, s.length * 8.6 + 22), up: LH / 2, dn: LH / 2 }; }
+  if (t.t === "s") { const m = t.c.map(mida); return { w: m.reduce((a, x) => a + x.w, 0) + 34 * (m.length - 1), up: Math.max(...m.map(x => x.up)), dn: Math.max(...m.map(x => x.dn)) }; }
+  if (t.t === "p") { const m = t.c.map(mida), mw = Math.max(...m.map(x => x.w)); let dn = m[0].dn; for (let i = 1; i < m.length; i++) dn += 22 + m[i].up + m[i].dn; return { w: mw + 30 + 30 + 34, up: m[0].up, dn }; }
+  const g = mida(t.g), h = t.h ? mida(t.h) : { w: 0, up: 0, dn: 0 };
+  return { w: 44 + Math.max(g.w, h.w) + 44, up: Math.max(g.up, 14), dn: g.dn + 26 + (t.h ? h.up + h.dn : 0) };
+}
+function fletxa(g, x1, y1, x2, y2, cap) {
+  el("line", { x1, y1, x2, y2, stroke: "#000", "stroke-width": 1.8 }, g);
+  if (cap) { const a = Math.atan2(y2 - y1, x2 - x1); el("path", { d: `M${x2} ${y2} l${-10 * Math.cos(a) + 5 * Math.sin(a)} ${-10 * Math.sin(a) - 5 * Math.cos(a)} l${-10 * Math.sin(a)} ${10 * Math.cos(a)} z`, fill: "#000" }, g); }
+}
+function suma(g, x, y, sgn) {
+  el("circle", { cx: x, cy: y, r: 11, fill: "#fff", stroke: "#000", "stroke-width": 1.8 }, g);
+  el("path", { d: `M${x - 7.8} ${y - 7.8} L${x + 7.8} ${y + 7.8} M${x - 7.8} ${y + 7.8} L${x + 7.8} ${y - 7.8}`, stroke: "#000", "stroke-width": 1.2 }, g);
+  if (sgn) sgn.forEach(([dx, dy, s]) => tx(g, x + dx, y + dy, s, { "font-size": 15, "font-weight": 700, "text-anchor": "middle" }));
+}
+/* dibuixa t amb l'entrada a (x, y). dir = 1 cap a la dreta, −1 cap a l'esquerra (camí de retorn) */
+function dib(g, t, x, y, nou) {
+  const m = mida(t);
+  if (fulla(t)) {
+    const s = t.t === "b" ? t.n : t.txt, fet = t === nou;
+    el("rect", { x, y: y - LH / 2, width: m.w, height: LH, fill: t.t === "r" ? (fet ? "#fff2cc" : "#d0e0e3") : "#fff", stroke: fet ? "#b45f06" : "#000", "stroke-width": fet ? 3 : 2 }, g);
+    tx(g, x + m.w / 2, y + 6, s, { "font-size": 15.5, "font-weight": 700, "text-anchor": "middle", fill: "#000" });
+    return;
+  }
+  if (t.t === "s") { let xx = x; t.c.forEach((c, i) => { const mc = mida(c); if (i) { fletxa(g, xx - 34, y, xx, y, true); } dib(g, c, xx, y, nou); xx += mc.w + 34; }); return; }
+  if (t.t === "p") {
+    const ms = t.c.map(mida), mw = Math.max(...ms.map(q => q.w)), xs = x + 30 + mw + 30 + 22; let yy = y;
+    el("circle", { cx: x + 10, cy: y, r: 3.5, fill: "#000" }, g);
+    fletxa(g, x, y, x + 10, y);
+    t.c.forEach((c, i) => {
+      if (i) yy += ms[i - 1].dn + 22 + ms[i].up;
+      const cx0 = x + 30 + (mw - ms[i].w) / 2;
+      if (i) fletxa(g, x + 10, y, x + 10, yy);
+      fletxa(g, x + 10, yy, cx0, yy, true); dib(g, c, cx0, yy, nou);
+      fletxa(g, cx0 + ms[i].w, yy, xs - (i ? 0 : 11), yy, !i);
+      if (i) fletxa(g, xs, yy, xs, y + 11, true);
+      tx(g, xs + (i ? 12 : -16), i ? y + 26 : y - 14, t.s[i] > 0 ? "+" : "−", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
+    });
+    suma(g, xs, y);
+    fletxa(g, xs + 11, y, x + m.w, y);
+    return;
+  }
+  /* realimentació */
+  const mg = mida(t.g), mh = t.h ? mida(t.h) : null, inner = Math.max(mg.w, mh ? mh.w : 0);
+  const xs = x + 14, xg = x + 44 + (inner - mg.w) / 2, xt = x + 44 + inner + 22;
+  fletxa(g, x, y, xs - 11, y, true); suma(g, xs, y);
+  tx(g, xs - 18, y - 12, "+", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
+  tx(g, xs + 16, y + 28, t.s < 0 ? "−" : "+", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
+  fletxa(g, xs + 11, y, xg, y, true); dib(g, t.g, xg, y, nou);
+  fletxa(g, xg + mg.w, y, x + m.w, y);
+  el("circle", { cx: xt, cy: y, r: 3.5, fill: "#000" }, g);
+  const yb = y + mg.dn + 26 + (mh ? mh.up : 0);
+  if (mh) {
+    const xh = x + 44 + (inner - mh.w) / 2;
+    fletxa(g, xt, y, xt, yb); fletxa(g, xt, yb, xh + mh.w, yb, true);
+    dib(g, t.h, xh, yb, nou);
+    fletxa(g, xh, yb, xs, yb); fletxa(g, xs, yb, xs, y + 11, true);
+  } else { fletxa(g, xt, y, xt, yb); fletxa(g, xt, yb, xs, yb); fletxa(g, xs, yb, xs, y + 11, true); }
+}
+
+/* ---------- Diagrames ---------- */
+const D = [
+  { n: "PAU 2026 - dos llaços positius i un de negatiu", o: "PAU 2026", t: F(S(F(b("A1"), b("A3"), 1), F(b("A2"), b("A4"), 1)), b("A5"), -1), vals: { A1: 2, A2: 3, A3: 0.1, A4: 0.2, A5: 0.5 } },
+  { n: "Llaç simple amb realimentació negativa", o: "Bàsic", t: F(b("G"), b("H"), -1), vals: { G: 10, H: 0.5 } },
+  { n: "Realimentació unitària amb controlador", o: "Bàsic", t: F(S(b("K"), b("G")), null, -1), vals: { K: 5, G: 4 } },
+  { n: "Sèrie i paral·lel", o: "Repàs", t: S(b("A1"), Pl([b("A2"), b("A3")], [1, -1]), b("A4")), vals: { A1: 2, A2: 5, A3: 1, A4: 0.5 } },
+  { n: "Llaços niats (K1 … K4)", o: "Tipus PAU", t: S(b("K1"), F(F(b("K2"), b("K3"), -1), b("K4"), -1)), vals: { K1: 0.25, K2: 0.5, K3: 1 / 3, K4: 1 } },
+  { n: "Llaç amb un paral·lel al camí directe", o: "Tipus PAU", t: F(S(b("A1"), Pl([b("A2"), b("A3")], [1, 1])), b("A4"), -1), vals: { A1: 1, A2: 2, A3: 3, A4: 0.1 } },
+];
+$("#rSel").innerHTML = D.map((d, i) => `<option value="${i}">${d.n}</option>`).join("");
+const Rs = { i: 0, passos: [], k: 0, ex: false, vals: {}, X: 1 };
+function prepara(i) {
+  Rs.i = i; Rs.vals = Object.assign({}, D[i].vals); Rs.k = 0;
+  const ps = [{ t: D[i].t, regla: "Diagrama inicial. Busca la part més interior que es pugui reduir." }]; let t = D[i].t, n = 0;
+  while (n++ < 20) { const r = pas(t); if (!r) break; ps.push(r); t = r.t; }
+  Rs.passos = ps;
+}
+function nouNode(a, b2) { /* el node reduït en aquest pas */ let res = null; const cerca = t => { if (!t || res) return; if (t.t === "r" && !conte(a, t.txt)) res = t; (t.c || []).forEach(cerca); cerca(t.g); cerca(t.h); }; cerca(b2); return res; }
+function conte(t, txt) { if (!t) return false; if (t.t === "r" && t.txt === txt) return true; return (t.c || []).some(c => conte(c, txt)) || conte(t.g, txt) || conte(t.h, txt); }
+function dibuixaR() {
+  const sv = $("#svgR"); sv.innerHTML = "";
+  const p = Rs.passos[Rs.k], t = p.t, m = mida(t), g = el("g", {}, sv);
+  const nou = Rs.k ? nouNode(Rs.passos[Rs.k - 1].t, t) : null;
+  const W = m.w + 140, H = Math.max(m.up + m.dn + 60, 140), y = 30 + m.up;
+  sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  tx(g, 14, y - 10, "X", { "font-size": 18, "font-weight": 700 });
+  fletxa(g, 12, y, 70, y, !(t.t === "f"));
+  dib(g, t, 70, y, nou);
+  fletxa(g, 70 + m.w, y, W - 30, y, true);
+  tx(g, W - 24, y - 10, "Y", { "font-size": 18, "font-weight": 700 });
+}
+function panellR() {
+  const d = D[Rs.i], p = Rs.passos[Rs.k], fi = Rs.k === Rs.passos.length - 1;
+  $("#rBadge").textContent = `Pas ${Rs.k} de ${Rs.passos.length - 1}`;
+  $("#rRegla").innerHTML = p.regla + (fi ? " <b>Ja només queda un bloc: és la funció de transferència.</b>" : "");
+  const f = racional(d.t);
+  $("#rG").innerHTML = `G = Y/X = ${fracHTML(f)}`;
+  const vars = [...new Set(JSON.stringify(d.t).match(/"n":"([A-Z]\w*)"/g).map(s => s.slice(5, -1)))].sort(ordre);
+  if (!$("#rVals").dataset.i || +$("#rVals").dataset.i !== Rs.i) {
+    $("#rVals").dataset.i = Rs.i;
+    $("#rVals").innerHTML = vars.map(v => `<label class="camp curt"><span class="sub">${v}</span><input type="number" step="any" data-v="${v}" value="${+Rs.vals[v].toFixed(4)}"></label>`).join("") + `<label class="camp curt"><span class="sub">Entrada X</span><input type="number" step="any" id="rX" value="${Rs.X}"></label>`;
+    $$("#rVals input").forEach(inp => inp.addEventListener("input", () => { const v = num(inp.value); if (!isFinite(v)) return; if (inp.id === "rX") Rs.X = v; else Rs.vals[inp.dataset.v] = v; numR(); }));
+  }
+  numR();
+  $("#pan").classList.toggle("amaga", Rs.ex && !fi);
+  $("#rAnt").disabled = Rs.k === 0; $("#rSeg").disabled = fi;
+  $("#rEx").setAttribute("aria-pressed", Rs.ex);
+}
+function numR() {
+  const f = racional(D[Rs.i].t), n = P.ev(f.n, Rs.vals), dd = P.ev(f.d, Rs.vals), G = n / dd;
+  $("#rNum").innerHTML = Math.abs(dd) < 1e-12 ? "El denominador val 0: el sistema és inestable amb aquests valors." :
+    `G = ${fm(n, 4)} / ${fm(dd, 4)} = <span class="r">${fm(G, 4)}</span><br>Y = G · X = ${fm(G, 4)} · ${fm(Rs.X)} = <b>${fm(G * Rs.X, 4)}</b><br>Per obtenir Y = 5 caldria X = 5 / G = <b>${fm(5 / G, 4)}</b>`;
+}
+const totR = () => { dibuixaR(); panellR(); };
+$("#rSel").addEventListener("change", e => { prepara(+e.target.value); totR(); });
+$("#rSeg").addEventListener("click", () => { if (Rs.k < Rs.passos.length - 1) Rs.k++; totR(); });
+$("#rAnt").addEventListener("click", () => { if (Rs.k > 0) Rs.k--; totR(); });
+$("#rIni").addEventListener("click", () => { Rs.k = 0; totR(); });
+$("#rEx").addEventListener("click", () => { Rs.ex = !Rs.ex; totR(); });
+
+/* =================================================================
+   LLAÇ OBERT I TANCAT: forn
+   ================================================================= */
+const L = { tipus: "t", ref: 180, Kp: 8, T: 20, hist: [{ t: 0, T: 20, porta: false }], t: 0, porta: false, pert: 0 };
+const AMB = 20, KF = 0.5, TAU = 25; /* forn: T' = (−(T − Tamb) + KF·u − pert)/τ, u = potència (0…500) */
+function pasL(dt) {
+  const uObert = (L.ref - AMB) / KF;
+  let u = L.tipus === "o" ? uObert : L.Kp * (L.ref - L.T);
+  u = Math.max(0, Math.min(600, u));
+  const pert = L.porta ? 60 : 0;
+  L.T += (-(L.T - AMB) + KF * u - pert) / TAU * dt; L.u = u; L.t += dt;
+  const h = L.hist[L.hist.length - 1]; if (!h || L.t - h.t >= 0.25 || h.porta !== L.porta) L.hist.push({ t: L.t, T: L.T, porta: L.porta }); while (L.hist.length > 2 && L.hist[1].t < L.t - 130) L.hist.shift();
+}
+function dibuixaL() {
+  const sv = $("#svgL"); sv.innerHTML = ""; const g = el("g", {}, sv);
+  /* diagrama de blocs del sistema */
+  const y = 60, tanc = L.tipus === "t";
+  tx(g, 20, y - 8, "Consigna", { "font-size": 12.5, fill: "#595959" });
+  fletxa(g, 20, y, tanc ? 89 : 100, y, true);
+  if (tanc) { suma(g, 100, y); tx(g, 84, y - 12, "+", { "font-size": 14, "font-weight": 700 }); tx(g, 110, y + 30, "−", { "font-size": 16, "font-weight": 700 }); fletxa(g, 111, y, 140, y, true); }
+  const blocs = [[140, tanc ? "Controlador Kp" : "Regulador fix"], [300, "Resistència"], [460, "Forn"]];
+  blocs.forEach(([x, n], i) => { el("rect", { x, y: y - 22, width: 130, height: 44, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g); tx(g, x + 65, y + 5, n, { "font-size": 14, "font-weight": 700, "text-anchor": "middle" }); if (i) fletxa(g, x - 30, y, x, y, true); });
+  fletxa(g, 590, y, 700, y, true); tx(g, 704, y + 5, "T", { "font-size": 15, "font-weight": 700 });
+  /* pertorbació */
+  fletxa(g, 525, y - 60, 525, y - 22, true); tx(g, 532, y - 46, "pertorbació (porta)", { "font-size": 12, fill: L.porta ? "#cc0000" : "#595959", "font-weight": L.porta ? 700 : 300 });
+  if (tanc) { el("circle", { cx: 640, cy: y, r: 3.5, fill: "#000" }, g); el("rect", { x: 300, y: y + 50, width: 130, height: 40, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g); tx(g, 365, y + 75, "Sensor", { "font-size": 14, "font-weight": 700, "text-anchor": "middle" });
+    fletxa(g, 640, y, 640, y + 70); fletxa(g, 640, y + 70, 430, y + 70, true); fletxa(g, 300, y + 70, 100, y + 70); fletxa(g, 100, y + 70, 100, y + 11, true); }
+  /* forn */
+  const fx = 40, fy = 170, fw = 150, fh = 120, c = Math.max(0, Math.min(1, (L.T - AMB) / 230));
+  el("rect", { x: fx, y: fy, width: fw, height: fh, fill: `rgb(${Math.round(255)},${Math.round(240 - 150 * c)},${Math.round(220 - 200 * c)})`, stroke: "#000", "stroke-width": 3 }, g);
+  el("rect", { x: fx + fw - (L.porta ? 0 : 0), y: fy + 10, width: L.porta ? 50 : 8, height: fh - 20, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2, transform: L.porta ? `skewY(-20) translate(0 ${(fx + fw) * Math.tan(20 * Math.PI / 180)})` : "" }, g);
+  tx(g, fx + fw / 2, fy + fh / 2 + 10, `${fm(L.T, 1)} °C`, { "font-size": 24, "font-weight": 700, "text-anchor": "middle" });
+  tx(g, fx + fw / 2, fy + fh + 22, `Potència: ${fm(L.u || 0, 0)} W`, { "font-size": 13, "text-anchor": "middle", fill: "#595959" });
+  /* gràfica */
+  const gx = 270, gy = 470, gw = 460, gh = 250, Tm = 260, tW = 120;
+  el("rect", { x: gx, y: gy - gh, width: gw, height: gh, fill: "rgba(255,255,255,.85)" }, g);
+  el("line", { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: "#000", "stroke-width": 1.5 }, g);
+  el("line", { x1: gx, y1: gy, x2: gx, y2: gy - gh, stroke: "#000", "stroke-width": 1.5 }, g);
+  for (let v = 50; v < Tm; v += 50) { const yy = gy - v / Tm * gh; el("line", { x1: gx - 4, y1: yy, x2: gx + gw, y2: yy, stroke: "#eee" }, g); tx(g, gx - 7, yy + 4, String(v), { "font-size": 11.5, "text-anchor": "end", fill: "#595959" }); }
+  tx(g, gx, gy - gh - 8, "T (°C)", { "font-size": 13, "font-weight": 700 }); tx(g, gx + gw, gy + 18, "temps", { "font-size": 13, "font-weight": 700, "text-anchor": "end" });
+  const t0 = Math.max(0, L.t - tW), X = t => gx + (t - t0) / tW * gw, Y = v => gy - Math.max(0, Math.min(Tm, v)) / Tm * gh;
+  el("line", { x1: gx, y1: Y(L.ref), x2: gx + gw, y2: Y(L.ref), stroke: "#38761d", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, g);
+  tx(g, gx + gw - 4, Y(L.ref) - 6, "consigna", { "font-size": 12, fill: "#38761d", "text-anchor": "end" });
+  let d = "", obre = null;
+  L.hist.forEach((h, i) => { if (h.t < t0) return; d += (d ? "L" : "M") + X(h.t).toFixed(1) + " " + Y(h.T).toFixed(1); if (h.porta && obre === null) obre = h.t; if (!h.porta && obre !== null) { el("rect", { x: X(obre), y: gy - gh, width: X(h.t) - X(obre), height: gh, fill: "rgba(204,0,0,.08)" }, g); obre = null; } });
+  if (obre !== null) el("rect", { x: X(obre), y: gy - gh, width: X(L.t) - X(obre), height: gh, fill: "rgba(204,0,0,.08)" }, g);
+  el("path", { d, fill: "none", stroke: "#990000", "stroke-width": 2.5 }, g);
+}
+function panellL() {
+  const tanc = L.tipus === "t", err = L.ref - L.T;
+  $("#lBadge").textContent = tanc ? "Llaç tancat" : "Llaç obert";
+  $("#lDesc").innerHTML = tanc ? "El sensor mesura la temperatura i el controlador corregeix la potència segons l'error e = consigna − T. Amb un guany més gran, l'error és més petit, però si el guany és massa gran el sistema pot oscil·lar." : "La potència es fixa segons la consigna i no es mesura la sortida. Si hi ha una pertorbació (obrim la porta), la temperatura baixa i el sistema no ho corregeix.";
+  const eEst = tanc ? ((L.ref - AMB) + (L.porta ? 60 : 0)) / (1 + KF * L.Kp) : (L.porta ? 60 : 0);
+  $("#lDades").innerHTML = `<tr><th>Temperatura</th><td class="gran">${fm(L.T, 1)} °C</td></tr><tr><th>Error ara</th><td>${fm(err, 1)} °C</td></tr><tr><th>Error en règim permanent</th><td>${fm(eEst, 1)} °C</td></tr>` + (tanc ? `<tr><th>Guany del llaç K<sub>p</sub>·K<sub>forn</sub></th><td>${fm(L.Kp * KF, 2)}</td></tr>` : "");
+  $("#lRefv").textContent = L.ref + " °C"; $("#lKpv").textContent = fm(L.Kp, 1);
+  $("#lPorta").setAttribute("aria-pressed", L.porta); $("#lPorta").textContent = L.porta ? "Tanca la porta" : "Obre la porta";
+}
+seg($("#lTipus"), k => { L.tipus = k; panellL(); });
+$("#lRef").addEventListener("input", e => { L.ref = +e.target.value; panellL(); });
+$("#lKp").addEventListener("input", e => { L.Kp = +e.target.value; panellL(); });
+$("#lPorta").addEventListener("click", () => { L.porta = !L.porta; panellL(); });
+$("#lReset").addEventListener("click", () => { L.T = AMB; L.hist = [{ t: 0, T: AMB, porta: L.porta }]; L.t = 0; panellL(); });
+let ult = performance.now();
+function bucle(n) { const dt = Math.min(0.1, (n - ult) / 1000); ult = n; if (actiu === "l") { for (let i = 0; i < 6; i++) pasL(dt * 1.2); dibuixaL(); panellL(); } requestAnimationFrame(bucle); }
+requestAnimationFrame(bucle);
+
+/* ---------- Reptes ---------- */
+const RP = [
+  { i: 0, t: "Calcula la funció de transferència G = Y/X del sistema de la PAU 2026: dos llaços interns de realimentació positiva (A1 amb A3, A2 amb A4) en sèrie, i un llaç extern negatiu amb A5.", s: "Llaços interns: A1/(1 − A1·A3) i A2/(1 − A2·A4). En sèrie es multipliquen. Llaç extern: <b>G = A1·A2 / [(1 − A1·A3)(1 − A2·A4) + A1·A2·A5]</b> = A1·A2 / (1 − A1·A3 − A2·A4 + A1·A2·A3·A4 + A1·A2·A5)." },
+  { i: 4, t: "Calcula G = Y/X. Si K1 = 1/4, K2 = 1/2, K3 = 1/3 i K4 = 1, quin valor ha de tenir X perquè la sortida sigui Y = 5?", s: "Llaç intern: K2/(1 + K2·K3). Llaç extern: [K2/(1 + K2K3)] / [1 + K2K4/(1 + K2K3)] = K2/(1 + K2K3 + K2K4). <b>G = K1·K2 / (1 + K2·K3 + K2·K4)</b> = 0,125 / 1,6667 = 0,075 → <b>X = 5 / 0,075 = 66,67</b>." },
+  { i: 5, t: "Redueix el diagrama: el camí directe té A1 seguit de A2 i A3 en paral·lel, i hi ha una realimentació negativa A4.", s: "Paral·lel: A2 + A3. Sèrie: A1(A2 + A3). Llaç: <b>G = (A1·A2 + A1·A3) / (1 + A1·A2·A4 + A1·A3·A4)</b>." },
+  { i: 2, t: "En un sistema amb realimentació unitària negativa, el controlador té guany K = 5 i el procés G = 4. Calcula G<sub>total</sub>. Què passa amb G<sub>total</sub> si K es fa molt gran?", s: "<b>G = K·G / (1 + K·G) = 20/21 = 0,952</b>. Si K creix, G tendeix a 1: la sortida segueix l'entrada, és a dir, l'error es fa petit." },
+];
+$("#reptes").innerHTML = RP.map((r, k) => `<li class="repte"><div><p class="enun"><span class="n">${k + 1}.</span>${r.t}<span class="orig">${D[r.i].o}</span></p><p class="resp" id="s${k}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${k}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${k}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(bt => bt.addEventListener("click", () => { const r = RP[+bt.dataset.r]; $("#tabs [data-k=r]").click(); $("#rSel").value = r.i; prepara(r.i); Rs.ex = true; totR(); $("#sim").scrollIntoView({ behavior: "smooth" }); }));
+reptes();
+prepara(0); totR();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

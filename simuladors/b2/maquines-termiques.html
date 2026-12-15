@@ -306,7 +306,7 @@ function dibuixaG() {
   el("line", { x1: gx, y1: gy, x2: gx, y2: gy - gh - 10, stroke: "#000", "stroke-width": 1.6 }, g);
   tx(g, gx + gw + 8, gy + 20, "V (L)", { "font-size": 14, "font-weight": 700, "text-anchor": "end" });
   tx(g, gx - 6, gy - gh - 16, `p (${Gs.u})`, { "font-size": 14, "font-weight": 700 });
-  const tick = m => [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => m / p <= 8);
+  const tick = m => [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(p => m / p <= 8);
   const tp = tick(pMax), tv = tick(VMax);
   for (let v = tp; v < pMax; v += tp) { el("line", { x1: gx - 4, y1: Y(v * u), x2: gx, y2: Y(v * u), stroke: "#000" }, g); tx(g, gx - 7, Y(v * u) + 4, fm(v), { "font-size": 12, "text-anchor": "end", fill: "#595959" }); }
   for (let v = tv; v < VMax; v += tv) { el("line", { x1: X(v / 1000), y1: gy, x2: X(v / 1000), y2: gy + 4, stroke: "#000" }, g); tx(g, X(v / 1000), gy + 17, fm(v), { "font-size": 12, "text-anchor": "middle", fill: "#595959" }); }

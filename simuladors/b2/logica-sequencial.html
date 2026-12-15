@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lògica seqüencial: biestables i comptadors (2n Batx)</title>
+<meta name="description" content="Simulador de lògica seqüencial: biestables RS, D, JK i T amb taula característica i cronograma, i comptadors binaris asíncrons i síncrons de mòdul variable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/540}
+.vista[hidden]{display:none}
+.tc{border-collapse:collapse;width:100%;font-size:14.5px;text-align:center;font-variant-numeric:tabular-nums}
+.tc th,.tc td{border:1.5px solid #000;padding:3px 5px}
+.tc th{background:var(--t);color:var(--c)}
+.tc tr.ara td{background:#c9daf8;font-weight:700}
+.no{text-decoration:overline}
+.entr{display:flex;gap:8px;flex-wrap:wrap}
+.entr .boto{min-width:70px}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Lògica seqüencial - Biestables i comptadors</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>A <b>Biestables</b> tria el tipus (RS, D, JK o T) i canvia les entrades. Els síncrons només canvien la sortida en el <b>flanc de pujada</b> del rellotge (CLK).</li>
+    <li>El <b>cronograma</b> es va dibuixant sol. Pots donar polsos de rellotge a mà o deixar-lo automàtic.</li>
+    <li>Amb una <b>seqüència d'exercici</b> les entrades canvien soles i la sortida Q queda amagada: dibuixa-la a la llibreta i després prem «Mostra Q».</li>
+    <li>A <b>Comptador</b> mira com quatre biestables T (JK amb J = K = 1) compten en binari, i com una porta posa el comptador a zero per fer-lo de mòdul N.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <div class="pestanyes" role="tablist" id="tabs">
+    <button type="button" role="tab" data-k="b" aria-selected="true">Biestables</button><button type="button" role="tab" data-k="c" aria-selected="false">Comptador</button>
+  </div>
+
+  <section class="maq vista" id="v-b" aria-label="Biestables">
+    <div class="esc"><svg id="svgB" viewBox="0 0 760 540" role="img" aria-label="Símbol del biestable i cronograma"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="bBadge"></span></div>
+      <p class="def" id="bDesc"></p>
+      <p class="sub">Taula característica</p>
+      <table class="tc" id="bTaula"></table>
+      <p class="nota" id="bNota"></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Biestable</p><div class="seg" id="bTipus"><button type="button" data-k="rs" aria-pressed="true">RS asíncron</button><button type="button" data-k="d" aria-pressed="false">D</button><button type="button" data-k="jk" aria-pressed="false">JK</button><button type="button" data-k="t" aria-pressed="false">T</button></div></div>
+      <div><p class="sub">Entrades</p><div class="entr" id="bEnt"></div></div>
+      <div id="bClkC"><p class="sub">Rellotge</p><div class="files"><button type="button" class="boto" id="bPols">Pols de rellotge</button><button type="button" class="boto" id="bAuto" aria-pressed="false">Automàtic</button></div></div>
+      <div><p class="sub">Cronograma</p><div class="files"><button type="button" class="boto" id="bPausa" aria-pressed="false">Pausa</button><button type="button" class="boto" id="bEsb">Esborra</button></div></div>
+      <label class="camp"><span class="sub">Seqüència d'exercici</span><select id="bSeq" style="width:13em"><option value="">Lliure (tu tries)</option><option value="0">Exercici 1</option><option value="1">Exercici 2</option><option value="2">Exercici 3</option></select></label>
+      <button type="button" class="boto" id="bMostra" hidden>Mostra Q</button>
+    </div>
+  </section>
+
+  <section class="maq vista" id="v-c" aria-label="Comptador binari" hidden>
+    <div class="esc"><svg id="svgC" viewBox="0 0 760 540" role="img" aria-label="Comptador amb quatre biestables i cronograma"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="cBadge"></span></div>
+      <p class="def" id="cDesc"></p>
+      <table class="dades"><tbody id="cDades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Tipus</p><div class="seg" id="cTipus"><button type="button" data-k="a" aria-pressed="true">Asíncron</button><button type="button" data-k="s" aria-pressed="false">Síncron</button></div></div>
+      <div><p class="sub">Sentit</p><div class="seg" id="cSent"><button type="button" data-k="1" aria-pressed="true">Ascendent</button><button type="button" data-k="-1" aria-pressed="false">Descendent</button></div></div>
+      <label class="camp"><span class="sub">Mòdul N</span><select id="cMod" style="width:7em"><option>16</option><option>10</option><option>8</option><option>6</option><option>5</option><option>12</option></select></label>
+      <div class="files"><button type="button" class="boto" id="cPols">Pols de rellotge</button><button type="button" class="boto" id="cAuto" aria-pressed="true">Automàtic</button><button type="button" class="boto" id="cReset">Reset</button></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Resol-los a la llibreta i comprova-ho al simulador.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>RS</b><p>S = 1 posa Q a 1 (set). R = 1 posa Q a 0 (reset). S = R = 0 manté. S = R = 1 està prohibit.</p></div>
+    <div><b>D</b><p>En el flanc actiu del rellotge, Q copia D: Q<sub>t+1</sub> = D. Serveix per guardar un bit (memòria, registres).</p></div>
+    <div><b>JK i T</b><p>JK com RS, però J = K = 1 canvia l'estat (bascula). T = 1 bascula a cada flanc; T = 0 manté.</p></div>
+    <div><b>Comptadors</b><p>n biestables compten fins a 2ⁿ − 1. Cada etapa divideix la freqüència per 2. Mòdul N: es reinicia quan arriba a N.</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let actiu = "b";
+pestanyes($("#tabs"), k => { actiu = k; $("#v-b").hidden = k !== "b"; $("#v-c").hidden = k !== "c"; });
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w+|~\w)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); }
+    else if (p[0] === "~") { sp.setAttribute("text-decoration", "overline"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+/* Cronograma genèric: files [{n, v:[0/1...], col, amaga}] */
+function crono(g, x, y, w, files, maxN, h) {
+  h = h || 30; const dx = w / maxN;
+  files.forEach((f, k) => {
+    const yy = y + k * (h + 16);
+    txs(g, x - 10, yy + h / 2 + 5, f.n, { "font-size": 14, "font-weight": 700, "text-anchor": "end", fill: f.col || "#000" });
+    el("line", { x1: x, y1: yy + h, x2: x + w, y2: yy + h, stroke: "#d9d9d9" }, g);
+    if (f.amaga) { el("rect", { x, y: yy - 2, width: w, height: h + 4, fill: "#efefef" }, g); tx(g, x + w / 2, yy + h / 2 + 5, "Dibuixa-la a la llibreta", { "font-size": 13, "text-anchor": "middle", fill: "#595959" }); return; }
+    let d = ""; f.v.forEach((v, i) => { const yv = yy + (v ? 0 : h), x0 = x + i * dx; d += (i ? `L${x0} ${yv}` : `M${x0} ${yv}`) + `L${x0 + dx} ${yv}`; });
+    if (d) el("path", { d, fill: "none", stroke: f.col || "#000", "stroke-width": 2.5 }, g);
+    if (f.err) f.err.forEach((e, i) => { if (e) el("rect", { x: x + i * dx, y: yy, width: dx, height: h, fill: "rgba(204,0,0,.18)" }, g); });
+  });
+}
+
+/* =================================================================
+   BIESTABLES
+   ================================================================= */
+const B = { t: "rs", in: { S: 0, R: 0, D: 0, J: 0, K: 0, T: 0 }, clk: 0, Q: 0, err: false, hist: [], auto: false, pols: 0, tic: 0, pausa: false, seq: null, si: 0, mostra: true, ultFila: -1 };
+const ENT = { rs: ["S", "R"], d: ["D"], jk: ["J", "K"], t: ["T"] };
+const MAXN = 64;
+function avalua(edge) {
+  const i = B.in; B.err = false;
+  if (B.t === "rs") { if (i.S && i.R) { B.err = true; } else if (i.S) B.Q = 1; else if (i.R) B.Q = 0; }
+  else if (edge) {
+    if (B.t === "d") B.Q = i.D;
+    else if (B.t === "jk") { if (i.J && i.K) B.Q = 1 - B.Q; else if (i.J) B.Q = 1; else if (i.K) B.Q = 0; }
+    else if (B.t === "t") { if (i.T) B.Q = 1 - B.Q; }
+  }
+}
+function filaTaula() { const i = B.in; return B.t === "rs" ? (i.S << 1 | i.R) : B.t === "d" ? i.D : B.t === "jk" ? (i.J << 1 | i.K) : i.T; }
+function tic() {
+  if (B.pausa) return;
+  B.tic++;
+  /* seqüència d'exercici */
+  if (B.seq) { const s = SEQ[B.seq.k]; if (B.si >= s.n) { B.seq = null; B.pausa = true; ui(); return; } else { const p = s.f(B.si); Object.assign(B.in, p.in); B.clkSeq = p.clk; B.si++; botonsEnt(); } }
+  const ant = B.clk;
+  if (B.seq || B.clkSeq !== undefined && B.seq) B.clk = B.clkSeq;
+  else if (B.auto) B.clk = Math.floor(B.tic / 4) % 2;
+  else { B.clk = B.pols > 0 ? 1 : 0; if (B.pols > 0) B.pols--; }
+  avalua(ant === 0 && B.clk === 1);
+  B.hist.push({ clk: B.clk, in: Object.assign({}, B.in), Q: B.Q, err: B.err });
+  if (B.hist.length > MAXN) B.hist.shift();
+  dibuixaB(); panellB();
+}
+function dibuixaB() {
+  const S = $("#svgB"); S.innerHTML = ""; const g = el("g", {}, S);
+  /* símbol */
+  const x = 300, y = 30, w = 150, h = 150, ent = ENT[B.t], sinc = B.t !== "rs";
+  el("rect", { x, y, width: w, height: h, fill: "#fff", stroke: "#000", "stroke-width": 2.5 }, g);
+  tx(g, x + w / 2, y + h / 2 + 6, { rs: "RS", d: "D", jk: "JK", t: "T" }[B.t], { "font-size": 22, "font-weight": 700, "text-anchor": "middle", fill: "#134f5c" });
+  const ys = ent.length === 1 ? [y + 40] : [y + 34, y + 116];
+  ent.forEach((n, k) => { const v = B.in[n]; el("line", { x1: x - 60, y1: ys[k], x2: x, y2: ys[k], stroke: v ? "#1155cc" : "#000", "stroke-width": v ? 4 : 2 }, g); tx(g, x + 8, ys[k] + 5, n, { "font-size": 15, "font-weight": 700 }); tx(g, x - 66, ys[k] + 5, String(v), { "font-size": 15, "font-weight": 700, "text-anchor": "end", fill: v ? "#1155cc" : "#000" }); });
+  if (sinc) { const yc = ent.length === 1 ? y + 110 : y + 75, v = B.clk; el("line", { x1: x - 60, y1: yc, x2: x, y2: yc, stroke: v ? "#1155cc" : "#000", "stroke-width": v ? 4 : 2 }, g); el("path", { d: `M${x} ${yc - 8} l12 8 l-12 8`, fill: "none", stroke: "#000", "stroke-width": 1.6 }, g); tx(g, x + 16, yc + 5, "CLK", { "font-size": 13, "font-weight": 700 }); }
+  const mostraQ = B.mostra;
+  [[y + 40, "Q", B.err ? 0 : B.Q], [y + 110, "~Q", B.err ? 0 : 1 - B.Q]].forEach(([yy, n, v]) => {
+    const amag = !mostraQ;
+    el("line", { x1: x + w, y1: yy, x2: x + w + 60, y2: yy, stroke: !amag && v ? "#1155cc" : "#000", "stroke-width": !amag && v ? 4 : 2 }, g);
+    txs(g, x + w - 10, yy + 5, n, { "font-size": 15, "font-weight": 700, "text-anchor": "end" });
+    txs(g, x + w + 66, yy + 5, amag ? "?" : String(v), { "font-size": 16, "font-weight": 700, fill: !amag && v ? "#1155cc" : "#000" });
+  });
+  /* LED */
+  el("circle", { cx: x + w + 110, cy: y + 40, r: 16, fill: mostraQ && B.Q && !B.err ? "#f1c232" : "#efefef", stroke: "#000", "stroke-width": 2 }, g);
+  /* cronograma */
+  const files = [];
+  if (sinc) files.push({ n: "CLK", v: B.hist.map(h => h.clk), col: "#595959" });
+  ent.forEach(n => files.push({ n, v: B.hist.map(h => h.in[n]), col: "#000" }));
+  files.push({ n: "Q", v: B.hist.map(h => h.err ? 0 : h.Q), col: "#1155cc", amaga: !mostraQ, err: B.hist.map(h => h.err) });
+  tx(g, 30, 225, "Cronograma", { "font-size": 14, "font-weight": 700, fill: "#134f5c" });
+  crono(g, 80, 245, 650, files, MAXN, files.length > 3 ? 28 : 32);
+  /* flancs de pujada */
+  if (sinc) B.hist.forEach((h, i) => { if (i && h.clk && !B.hist[i - 1].clk) el("line", { x1: 80 + i * 650 / MAXN, y1: 245, x2: 80 + i * 650 / MAXN, y2: 245 + files.length * 46, stroke: "#45818e", "stroke-width": 1, "stroke-dasharray": "3 3" }, g); });
+}
+function panellB() {
+  const f = filaTaula(), mostraQ = B.mostra;
+  const T = {
+    rs: [["S", "R", "Q<sub>t+1</sub>"], [[0, 0, "Q<sub>t</sub> (manté)"], [0, 1, "0 (reset)"], [1, 0, "1 (set)"], [1, 1, "prohibit"]]],
+    d: [["D", "Q<sub>t+1</sub>"], [[0, "0"], [1, "1"]]],
+    jk: [["J", "K", "Q<sub>t+1</sub>"], [[0, 0, "Q<sub>t</sub> (manté)"], [0, 1, "0"], [1, 0, "1"], [1, 1, "<span class=\"no\">Q<sub>t</sub></span> (bascula)"]]],
+    t: [["T", "Q<sub>t+1</sub>"], [[0, "Q<sub>t</sub> (manté)"], [1, "<span class=\"no\">Q<sub>t</sub></span> (bascula)"]]],
+  }[B.t];
+  $("#bTaula").innerHTML = `<tr>${T[0].map(h => `<th>${h}</th>`).join("")}</tr>` + T[1].map((r, i) => `<tr class="${i === f ? "ara" : ""}">${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+  $("#bBadge").textContent = B.err ? "Combinació prohibida" : `Q = ${mostraQ ? B.Q : "?"}`; $("#bBadge").className = "badge " + (B.err ? "b-mal" : "");
+  $("#bDesc").innerHTML = { rs: "Asíncron: respon a l'instant, sense rellotge. Es fa amb dues portes NOR creuades.", d: "Síncron, per flanc de pujada: en cada flanc Q agafa el valor de D. Entre flancs, encara que D canviï, Q no canvia.", jk: "Síncron, per flanc de pujada. Com el RS, però amb J = K = 1 la sortida bascula en cada flanc.", t: "Síncron: amb T = 1 bascula en cada flanc (divideix la freqüència per 2). És un JK amb J i K units." }[B.t];
+  $("#bNota").textContent = B.t === "rs" ? "Amb S = R = 1 les dues sortides valen 0 (zona vermella al cronograma) i, en tornar a 0 a la vegada, l'estat és imprevisible." : "Les línies discontínues del cronograma marquen els flancs de pujada.";
+}
+function botonsEnt() {
+  $("#bEnt").innerHTML = ENT[B.t].map(n => `<button type="button" class="boto${B.in[n] ? " actiu" : ""}" data-n="${n}" aria-pressed="${!!B.in[n]}"${B.seq ? " disabled" : ""}>${n} = ${B.in[n]}</button>`).join("");
+  $$("#bEnt button").forEach(b => b.addEventListener("click", () => { const n = b.dataset.n; B.in[n] ^= 1; botonsEnt(); if (B.t === "rs") { avalua(false); dibuixaB(); panellB(); } }));
+}
+function ui() { botonsEnt(); $("#bClkC").hidden = B.t === "rs"; $("#bMostra").hidden = B.mostra; if (B.seq) $("#bSeq").value = B.seq.k; $("#bAuto").setAttribute("aria-pressed", B.auto); $("#bPausa").setAttribute("aria-pressed", B.pausa); panellB(); dibuixaB(); }
+const setBT = seg($("#bTipus"), k => { B.t = k; B.hist = []; B.Q = 0; B.seq = null; B.mostra = true; Object.keys(B.in).forEach(n => B.in[n] = 0); ui(); });
+$("#bPols").addEventListener("click", () => { B.auto = false; B.pols = 3; ui(); });
+$("#bAuto").addEventListener("click", () => { B.auto = !B.auto; ui(); });
+$("#bPausa").addEventListener("click", () => { B.pausa = !B.pausa; ui(); });
+$("#bEsb").addEventListener("click", () => { B.hist = []; dibuixaB(); });
+$("#bMostra").addEventListener("click", () => { B.mostra = true; ui(); });
+/* Seqüències: 64 tics, rellotge de període 8 */
+const ck = i => (Math.floor(i / 4) % 2);
+const SEQ = [
+  { t: "d", n: 64, txt: "Biestable D: D canvia entre flancs", f: i => ({ clk: ck(i), in: { D: [0, 1, 1, 0, 1, 0, 0, 1][Math.floor((i + 6) / 8) % 8] ^ (i % 8 === 1 && i > 30 ? 1 : 0) } }) },
+  { t: "jk", n: 64, txt: "Biestable JK amb totes les combinacions", f: i => { const p = Math.floor((i + 6) / 8); const c = [[1, 0], [0, 0], [1, 1], [1, 1], [0, 1], [0, 0], [1, 1], [1, 0]][p % 8]; return { clk: ck(i), in: { J: c[0], K: c[1] } }; } },
+  { t: "rs", n: 64, txt: "Biestable RS asíncron", f: i => { const p = Math.floor(i / 5); const c = [[0, 0], [1, 0], [0, 0], [0, 1], [0, 0], [1, 0], [1, 0], [0, 0], [0, 1], [0, 0], [1, 0], [0, 0], [0, 0]][p % 13]; return { clk: 0, in: { S: c[0], R: c[1] } }; } },
+];
+function iniciaSeq(k) { const s = SEQ[k]; B.t = s.t; setBT(s.t); Object.keys(B.in).forEach(n => B.in[n] = 0); B.seq = { k }; B.si = 0; B.hist = []; B.Q = 0; B.mostra = false; B.pausa = false; ui(); }
+$("#bSeq").addEventListener("change", e => { if (e.target.value === "") { B.seq = null; B.mostra = true; B.pausa = false; ui(); } else iniciaSeq(+e.target.value); });
+
+/* =================================================================
+   COMPTADOR
+   ================================================================= */
+const Cn = { tipus: "a", sent: 1, N: 16, v: 0, clk: 0, hist: [], auto: true, pols: 0, tic: 0, resetFlash: 0 };
+function ticC() {
+  Cn.tic++; const ant = Cn.clk;
+  if (Cn.auto) Cn.clk = Math.floor(Cn.tic / 4) % 2; else { Cn.clk = Cn.pols > 0 ? 1 : 0; if (Cn.pols > 0) Cn.pols--; }
+  if (ant === 0 && Cn.clk === 1) {
+    Cn.v = Cn.v + Cn.sent;
+    if (Cn.sent > 0 && Cn.v >= Cn.N) { Cn.v = 0; Cn.resetFlash = 4; }
+    if (Cn.sent < 0 && Cn.v < 0) Cn.v = Cn.N - 1;
+  }
+  if (Cn.resetFlash > 0) Cn.resetFlash--;
+  Cn.hist.push({ clk: Cn.clk, v: Cn.v }); if (Cn.hist.length > MAXN) Cn.hist.shift();
+  dibuixaC(); panellC();
+}
+const nBits = () => Math.max(1, Math.ceil(Math.log2(Cn.N)));
+function dibuixaC() {
+  const S = $("#svgC"); S.innerHTML = ""; const g = el("g", {}, S), nb = 4;
+  const bx = 70, by = 50, bw = 110, bh = 100, gap = 50;
+  for (let k = 0; k < nb; k++) {
+    const x = bx + k * (bw + gap), q = (Cn.v >> k) & 1, usat = k < nBits();
+    el("rect", { x, y: by, width: bw, height: bh, fill: usat ? "#fff" : "#f3f3f3", stroke: usat ? "#000" : "#bbb", "stroke-width": 2.5 }, g);
+    tx(g, x + bw / 2, by - 10, `Biestable ${k}`, { "font-size": 13, "font-weight": 700, "text-anchor": "middle", fill: usat ? "#134f5c" : "#999" });
+    tx(g, x + 8, by + 30, "J", { "font-size": 13, "font-weight": 700 }); tx(g, x + 8, by + 84, "K", { "font-size": 13, "font-weight": 700 });
+    el("path", { d: `M${x} ${by + 50} l10 7 l-10 7`, fill: "none", stroke: "#000", "stroke-width": 1.5 }, g);
+    txs(g, x + bw - 8, by + 30, `Q_${k}`, { "font-size": 14, "font-weight": 700, "text-anchor": "end" });
+    /* J = K = 1 */
+    el("path", { d: `M${x - 14} ${by + 26} H${x} M${x - 14} ${by + 80} H${x} M${x - 14} ${by + 26} V${by + 80}`, fill: "none", stroke: "#1155cc", "stroke-width": 2 }, g);
+    tx(g, x - 18, by + 56, "1", { "font-size": 12, "font-weight": 700, fill: "#1155cc", "text-anchor": "end" });
+    /* LED de sortida */
+    el("circle", { cx: x + bw / 2, cy: by + bh + 40, r: 16, fill: usat && q ? "#f1c232" : "#efefef", stroke: "#000", "stroke-width": 2 }, g);
+    tx(g, x + bw / 2, by + bh + 46, usat ? String(q) : "–", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
+    txs(g, x + bw / 2, by + bh + 76, `2${"⁰¹²³"[k]} = ${1 << k}`, { "font-size": 12, "text-anchor": "middle", fill: "#595959" });
+    el("line", { x1: x + bw / 2, y1: by + bh, x2: x + bw / 2, y2: by + bh + 24, stroke: q && usat ? "#1155cc" : "#000", "stroke-width": 2 }, g);
+    /* rellotge */
+    if (Cn.tipus === "a") {
+      if (k === 0) { el("path", { d: `M${x - 40} ${by + 57} H${x}`, stroke: Cn.clk ? "#1155cc" : "#000", "stroke-width": Cn.clk ? 3.5 : 2 }, g); tx(g, x - 44, by + 61, "CLK", { "font-size": 12, "font-weight": 700, "text-anchor": "end" }); }
+      if (k < nb - 1) { const xn = x + bw + gap; const qq = Cn.sent > 0 ? 1 - q : q; el("path", { d: `M${x + bw} ${by + 26} H${x + bw + 18} V${by + 57} H${xn}`, fill: "none", stroke: qq ? "#1155cc" : "#000", "stroke-width": qq ? 3.5 : 2 }, g);
+}
+    } else {
+      el("path", { d: `M${x - 40} ${by + 57} H${x}`, stroke: Cn.clk ? "#1155cc" : "#000", "stroke-width": Cn.clk ? 3.5 : 2 }, g);
+      if (k === 0) tx(g, x - 44, by + 61, "CLK", { "font-size": 12, "font-weight": 700, "text-anchor": "end" });
+    }
+  }
+  if (Cn.tipus === "s") { el("line", { x1: bx - 40, y1: by + 57, x2: bx - 40, y2: by + bh + 120, stroke: Cn.clk ? "#1155cc" : "#000", "stroke-width": 2 }, g); tx(g, bx + 2 * (bw + gap) - 25, by + bh + 120, "Síncron: tots els biestables reben el mateix rellotge (les J i K es fan amb portes AND)", { "font-size": 12, "text-anchor": "middle", fill: "#595959" }); }
+  /* número */
+  tx(g, 700, by + 70, String(Cn.v), { "font-size": 54, "font-weight": 700, "text-anchor": "middle", fill: "#134f5c", "font-family": "Barlow Condensed, Arial Narrow, sans-serif" });
+  tx(g, 700, by + 96, "decimal", { "font-size": 12, "text-anchor": "middle", fill: "#595959" });
+  if (Cn.N < 16 && Cn.resetFlash) tx(g, 700, by + 120, "RESET", { "font-size": 14, "font-weight": 700, "text-anchor": "middle", fill: "#cc0000" });
+  /* cronograma */
+  const files = [{ n: "CLK", v: Cn.hist.map(h => h.clk), col: "#595959" }];
+  for (let k = 0; k < nBits(); k++) files.push({ n: `Q_${k}`, v: Cn.hist.map(h => (h.v >> k) & 1), col: "#1155cc" });
+  tx(g, 30, 310, "Cronograma", { "font-size": 14, "font-weight": 700, fill: "#134f5c" });
+  crono(g, 80, 325, 650, files, MAXN, 24);
+}
+function panellC() {
+  const nb = nBits();
+  $("#cBadge").textContent = `Mòdul ${Cn.N} - ${nb} biestables`;
+  $("#cDesc").innerHTML = Cn.tipus === "a" ? "Asíncron: el rellotge només entra al primer biestable; cada un rep com a rellotge la sortida de l'anterior. És senzill, però els retards s'acumulen." : "Síncron: tots els biestables canvien a la vegada amb el mateix rellotge. Més ràpid i sense estats transitoris.";
+  $("#cDades").innerHTML = `<tr><th>Valor (binari)</th><td class="gran">${Cn.v.toString(2).padStart(nb, "0")}</td></tr><tr><th>Valor (decimal)</th><td>${Cn.v}</td></tr><tr><th>Estats</th><td>0 … ${Cn.N - 1}</td></tr><tr><th>Freqüència de Q<sub>${nb - 1}</sub></th><td>f<sub>CLK</sub> / ${1 << nb}${Cn.N < (1 << nb) ? ` (amb mòdul ${Cn.N}: f / ${Cn.N} en conjunt)` : ""}</td></tr>` +
+    (Cn.N < 16 ? `<tr><th>Reset</th><td>Una porta detecta ${Cn.N} = ${Cn.N.toString(2).padStart(nb, "0")} i posa tots els biestables a 0</td></tr>` : "");
+}
+seg($("#cTipus"), k => { Cn.tipus = k; dibuixaC(); panellC(); });
+seg($("#cSent"), k => { Cn.sent = +k; });
+$("#cMod").addEventListener("change", e => { Cn.N = +e.target.value; Cn.v = 0; Cn.hist = []; dibuixaC(); panellC(); });
+$("#cPols").addEventListener("click", () => { Cn.auto = false; Cn.pols = 3; $("#cAuto").setAttribute("aria-pressed", false); });
+$("#cAuto").addEventListener("click", () => { Cn.auto = !Cn.auto; $("#cAuto").setAttribute("aria-pressed", Cn.auto); });
+$("#cReset").addEventListener("click", () => { Cn.v = 0; Cn.hist = []; dibuixaC(); panellC(); });
+
+setInterval(() => { if (actiu === "b") tic(); else ticC(); }, redueix ? 300 : 140);
+
+/* Reptes */
+const R = [
+  { o: "Cronograma", go: () => { $("#tabs [data-k=b]").click(); iniciaSeq(0); }, t: "Carrega la seqüència i dibuixa la sortida Q d'un biestable D actiu per flanc de pujada. Parteix de Q = 0.", s: "En cada flanc de pujada (línies discontínues) Q pren el valor que té D en aquell instant. Si D canvia entre dos flancs, Q no se n'assabenta fins al flanc següent. Prem «Mostra Q» per comparar-ho." },
+  { o: "Cronograma", go: () => { $("#tabs [data-k=b]").click(); iniciaSeq(1); }, t: "Dibuixa Q d'un biestable JK actiu per flanc de pujada amb la seqüència d'entrades J i K. Parteix de Q = 0.", s: "Mira la taula característica a cada flanc: 10 → 1, 01 → 0, 00 → manté, 11 → bascula. Amb dos flancs seguits amb J = K = 1, Q canvia dues vegades." },
+  { o: "Cronograma", go: () => { $("#tabs [data-k=b]").click(); iniciaSeq(2); }, t: "Dibuixa Q d'un biestable RS asíncron. Què passaria si S i R valguessin 1 a la vegada?", s: "Q puja just quan S = 1 i baixa just quan R = 1, sense esperar cap rellotge. S = R = 1 és prohibit: amb portes NOR les dues sortides valen 0 i deixen de ser complementàries." },
+  { o: "Comptador", go: () => { $("#tabs [data-k=c]").click(); $("#cMod").value = 10; $("#cMod").dispatchEvent(new Event("change")); }, t: "Quants biestables calen per fer un comptador de 0 a 9 (comptador de dècades)? Quina combinació ha de detectar la porta de reset?",
+    s: "Calen <b>4 biestables</b> (2³ = 8 &lt; 10 ≤ 16 = 2⁴). Quan arriba a <b>10 = 1010</b> la porta detecta Q<sub>3</sub> = 1 i Q<sub>1</sub> = 1 (NAND de Q<sub>3</sub> i Q<sub>1</sub>) i el posa a 0." },
+  { o: "Comptador", go: () => { $("#tabs [data-k=c]").click(); $("#cMod").value = 16; $("#cMod").dispatchEvent(new Event("change")); }, t: "En un comptador binari de 4 bits, si el rellotge és d'1 kHz, quina és la freqüència de Q<sub>0</sub>, Q<sub>1</sub>, Q<sub>2</sub> i Q<sub>3</sub>?",
+    s: "Cada etapa divideix per 2: <b>Q<sub>0</sub> = 500 Hz, Q<sub>1</sub> = 250 Hz, Q<sub>2</sub> = 125 Hz, Q<sub>3</sub> = 62,5 Hz</b>." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(b => b.addEventListener("click", () => { R[+b.dataset.r].go(); $("#sim").scrollIntoView({ behavior: "smooth" }); }));
+reptes();
+ui(); dibuixaC(); panellC();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

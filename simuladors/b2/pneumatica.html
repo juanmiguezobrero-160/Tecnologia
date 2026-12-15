@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pneumàtica: cilindres i circuits (2n Batx)</title>
+<meta name="description" content="Simulador de pneumàtica: força d'avanç i de retrocés i consum d'aire d'un cilindre, i circuits amb vàlvules 3/2 i 5/2, selectora, simultaneïtat i finals de carrera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/520}
+.vista[hidden]{display:none}
+.camp.curt input{width:6.5em}
+.capsa{transition:transform .25s ease}
+.polsador{cursor:pointer}
+.polsador:hover rect.pb{fill:#d0e0e3}
+.polsador:focus-visible{outline:none}
+.polsador:focus-visible rect.pb{stroke:#0c343d;stroke-width:4}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Pneumàtica - Cilindres i circuits</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>A <b>Càlcul del cilindre</b> tria si és de simple o de doble efecte, les mides i la pressió. Obtindràs la força d'avanç i de retrocés i el consum d'aire.</li>
+    <li>A <b>Circuits</b> tria un circuit i prem els polsadors (S1, S2…) per accionar les vàlvules. Un clic el prem i un altre clic el deixa anar.</li>
+    <li>Les canonades amb aire a pressió es pinten de <b style="color:#1155cc">blau</b>. Mira com es desplacen les caselles de cada vàlvula i com surt i torna el vàstag.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <div class="pestanyes" role="tablist" id="tabs">
+    <button type="button" role="tab" data-k="c" aria-selected="true">Càlcul del cilindre</button><button type="button" role="tab" data-k="x" aria-selected="false">Circuits</button>
+  </div>
+
+  <section class="maq vista" id="v-c" aria-label="Càlcul d'un cilindre pneumàtic">
+    <div class="esc"><svg id="svgC" viewBox="0 0 760 520" role="img" aria-label="Cilindre pneumàtic amb les forces d'avanç i de retrocés"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="cBadge"></span></div>
+      <p class="calc" id="cCalc"></p>
+      <table class="dades"><tbody id="cDades"></tbody></table>
+      <p class="nota">p és la pressió manomètrica (relativa). Per passar el consum a aire lliure (a pressió atmosfèrica) es multiplica per (p + 1,013) / 1,013.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Cilindre</p><div class="seg" id="cTipus"><button type="button" data-k="s" aria-pressed="false">Simple efecte</button><button type="button" data-k="d" aria-pressed="true">Doble efecte</button></div></div>
+      <label class="camp curt"><span class="sub">Èmbol D (mm)</span><input type="number" id="cD" min="5" max="400" step="1" value="50"></label>
+      <label class="camp curt"><span class="sub">Vàstag d (mm)</span><input type="number" id="cd" min="2" max="200" step="1" value="20"></label>
+      <label class="camp curt"><span class="sub">Carrera L (mm)</span><input type="number" id="cL" min="5" max="2000" step="5" value="200"></label>
+      <label class="camp curt"><span class="sub">Pressió p (bar)</span><input type="number" id="cp" min="0.5" max="16" step="0.5" value="6"></label>
+      <label class="camp curt"><span class="sub">Rendiment η (%)</span><input type="number" id="ceta" min="10" max="100" step="1" value="90"></label>
+      <label class="camp curt" id="cFmL"><span class="sub">Molla F<sub>m</sub> (N)</span><input type="number" id="cFm" min="0" step="1" value="60"></label>
+      <label class="camp curt"><span class="sub">Cicles per minut n</span><input type="number" id="cn" min="0" max="200" step="1" value="10"></label>
+    </div>
+  </section>
+
+  <section class="maq vista" id="v-x" aria-label="Circuits pneumàtics" hidden>
+    <div class="esc"><svg id="svgX" viewBox="0 0 760 520" role="img" aria-label="Esquema del circuit pneumàtic"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="xBadge"></span></div>
+      <p class="def" id="xDesc"></p>
+      <p class="sub">Estat</p>
+      <table class="dades"><tbody id="xEstat"></tbody></table>
+      <p class="nota" id="xNota"></p>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Circuit</span><select id="xSel" style="width:20em"></select></label>
+      <div class="files" id="xBotons"></div>
+      <button type="button" class="boto" id="xReset">Reinicia</button>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Resol-los a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara amb les dades del repte.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Forces</b><p>S = π D² / 4 &nbsp; S′ = π (D² − d²) / 4<br>Avanç: F = p · S · η (− F<sub>molla</sub>)<br>Retrocés: F = p · S′ · η<br>1 bar = 10⁵ Pa = 0,1 N/mm²</p></div>
+    <div><b>Consum d'aire</b><p>Doble efecte: V = (S + S′) · L per cicle<br>Simple efecte: V = S · L<br>Q = V · n &nbsp; Aire lliure: Q · (p + 1,013) / 1,013</p></div>
+    <div><b>Vàlvules</b><p>x/y: x vies (orificis) i y posicions (caselles)<br>1 alimentació, 2 i 4 utilització, 3 i 5 escapament, 12 i 14 pilotatge</p></div>
+    <div><b>Funcions lògiques</b><p>Selectora (O): surt aire si arriba per una entrada o per l'altra.<br>Simultaneïtat (I): només surt si arriba per les dues.</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w+)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+const num = v => parseFloat(String(v).replace(",", "."));
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let actiu = "c";
+pestanyes($("#tabs"), k => { actiu = k; $("#v-c").hidden = k !== "c"; $("#v-x").hidden = k !== "x"; });
+const BLAU = "#1155cc", GRIS = "#000";
+
+/* =================================================================
+   CÀLCUL DEL CILINDRE
+   ================================================================= */
+const C = { t: "d", D: 50, d: 20, L: 200, p: 6, eta: 90, Fm: 60, n: 10, pos: 0, dir: 1 };
+function cCalc() {
+  const S = Math.PI * C.D ** 2 / 4, Sp = Math.PI * (C.D ** 2 - C.d ** 2) / 4, k = C.p * 0.1 * C.eta / 100;
+  const Fa = S * k - (C.t === "s" ? C.Fm : 0), Fr = C.t === "d" ? Sp * k : C.Fm;
+  const V = (C.t === "d" ? S + Sp : S) * C.L / 1e6; /* L */
+  const Q = V * C.n, Ql = Q * (C.p + 1.013) / 1.013;
+  return { S, Sp, Fa, Fr, V, Q, Ql };
+}
+function dibuixaC() {
+  const Sv = $("#svgC"); Sv.innerHTML = ""; const c = cCalc(), g = el("g", {}, Sv);
+  const x0 = 110, y0 = 200, Lv = 340, H = Math.min(150, Math.max(50, C.D * 1.6)), hd = Math.max(10, H * C.d / C.D), pos = C.pos;
+  const xp = x0 + 14 + (Lv - 50) * pos;
+  /* cambres */
+  const avanc = C.dir > 0;
+  el("rect", { x: x0, y: y0 - H / 2, width: xp - x0, height: H, fill: avanc ? "#c9daf8" : "#f3f3f3" }, g);
+  el("rect", { x: xp + 22, y: y0 - H / 2, width: x0 + Lv - xp - 22, height: H, fill: !avanc && C.t === "d" ? "#c9daf8" : "#f3f3f3" }, g);
+  el("rect", { x: x0, y: y0 - H / 2, width: Lv, height: H, fill: "none", stroke: "#000", "stroke-width": 3 }, g);
+  /* molla */
+  if (C.t === "s") { let d = `M${xp + 22} ${y0}`; const n = 8, w = (x0 + Lv - xp - 22) / n; for (let i = 0; i < n; i++) d += ` l${w / 2} ${i % 2 ? H * 0.35 : -H * 0.35} l${w / 2} ${i % 2 ? -H * 0.35 : H * 0.35}`; el("path", { d, fill: "none", stroke: "#595959", "stroke-width": 2 }, g); }
+  /* èmbol i vàstag */
+  el("rect", { x: xp, y: y0 - H / 2 + 3, width: 22, height: H - 6, fill: "#999", stroke: "#000", "stroke-width": 2 }, g);
+  el("rect", { x: xp + 22, y: y0 - hd / 2, width: Lv - 10 + (xp - x0) * 0 + 40, height: hd, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  /* orificis */
+  [[x0 + 12, avanc], [x0 + Lv - 12, !avanc && C.t === "d"]].forEach(([x, on], i) => {
+    if (i === 1 && C.t === "s") { el("path", { d: `M${x} ${y0 + H / 2} v12 M${x - 7} ${y0 + H / 2 + 12} h14`, stroke: "#000", "stroke-width": 2 }, g); tx(g, x, y0 + H / 2 + 28, "escapament", { "font-size": 11, "text-anchor": "middle", fill: "#595959" }); return; }
+    el("line", { x1: x, y1: y0 + H / 2, x2: x, y2: y0 + H / 2 + 40, stroke: on ? BLAU : "#000", "stroke-width": on ? 5 : 2 }, g);
+  });
+  /* forces */
+  const fy = y0 - H / 2 - 40;
+  el("line", { x1: x0 + 60, y1: fy, x2: x0 + 200, y2: fy, stroke: "#38761d", "stroke-width": 4 }, g); el("path", { d: `M${x0 + 212} ${fy} l-14 -8 v16 z`, fill: "#38761d" }, g);
+  txs(g, x0 + 60, fy - 12, `Avanç: F = ${fm(c.Fa, 1)} N`, { "font-size": 15, "font-weight": 700, fill: "#38761d", class: "rot" });
+  el("line", { x1: x0 + 200, y1: y0 + H / 2 + 72, x2: x0 + 340, y2: y0 + H / 2 + 72, stroke: "#990000", "stroke-width": 4 }, g); el("path", { d: `M${x0 + 188} ${y0 + H / 2 + 72} l14 -8 v16 z`, fill: "#990000" }, g);
+  txs(g, x0 + 200, y0 + H / 2 + 96, `Retrocés: F = ${fm(c.Fr, 1)} N${C.t === "s" ? " (molla)" : ""}`, { "font-size": 15, "font-weight": 700, fill: "#990000", class: "rot" });
+  /* secció de l'èmbol */
+  const sx = 630, sy = 400, R = 50, r = R * C.d / C.D;
+  tx(g, sx, sy - R - 30, "Secció", { "font-size": 14, "font-weight": 700, "text-anchor": "middle", fill: "#134f5c" });
+  el("circle", { cx: sx, cy: sy, r: R, fill: "#c9daf8", stroke: "#000", "stroke-width": 2 }, g);
+  el("circle", { cx: sx, cy: sy, r, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  txs(g, sx, sy + R + 22, `D = ${fm(C.D)} mm`, { "font-size": 13, "text-anchor": "middle", "font-weight": 700 });
+  txs(g, sx, sy + 5, `d = ${fm(C.d)}`, { "font-size": 12, "text-anchor": "middle", "font-weight": 700 });
+  txs(g, sx, sy + R + 42, "blau: S′ = S − s (retrocés)", { "font-size": 12, "text-anchor": "middle", fill: "#595959" });
+  /* cota de carrera */
+  el("line", { x1: x0 + 14, y1: y0 + H / 2 + 130, x2: x0 + Lv - 36, y2: y0 + H / 2 + 130, stroke: "#134f5c", "stroke-width": 1.5 }, g);
+  txs(g, x0 + Lv / 2, y0 + H / 2 + 124, `carrera L = ${fm(C.L)} mm`, { "font-size": 13, "text-anchor": "middle", fill: "#134f5c", "font-weight": 700 });
+}
+function panellC() {
+  const c = cCalc(), k = `${fm(C.p)} · 0,1 · ${fm(C.eta / 100, 2)}`;
+  $("#cBadge").textContent = C.t === "d" ? "Cilindre de doble efecte" : "Cilindre de simple efecte";
+  $("#cCalc").innerHTML = `S = π · ${fm(C.D)}² / 4 = ${fm(c.S, 1)} mm²<br>` +
+    (C.t === "d" ? `S′ = π (${fm(C.D)}² − ${fm(C.d)}²) / 4 = ${fm(c.Sp, 1)} mm²<br>` : "") +
+    `F<sub>avanç</sub> = ${k} · ${fm(c.S, 1)}${C.t === "s" ? " − " + fm(C.Fm) : ""} = <span class="r">${fm(c.Fa, 1)} N</span><br>` +
+    (C.t === "d" ? `F<sub>retrocés</sub> = ${k} · ${fm(c.Sp, 1)} = <span class="r">${fm(c.Fr, 1)} N</span>` : `Retrocés: el fa la molla`);
+  $("#cDades").innerHTML = `<tr><th>Volum per cicle</th><td>${fm(c.V, 4)} L</td></tr><tr><th>Consum (aire a ${fm(C.p)} bar)</th><td>${fm(c.Q, 3)} L/min</td></tr><tr><th>Consum d'aire lliure</th><td class="gran">${fm(c.Ql, 3)} L/min</td></tr>` + (c.Fa <= 0 ? `<tr><th>Compte!</th><td>La molla és massa forta: no avança.</td></tr>` : "");
+  $("#cFmL").hidden = C.t !== "s";
+}
+const cTot = () => { dibuixaC(); panellC(); };
+const cSetT = seg($("#cTipus"), k => { C.t = k; cTot(); });
+[["cD", "D"], ["cd", "d"], ["cL", "L"], ["cp", "p"], ["ceta", "eta"], ["cFm", "Fm"], ["cn", "n"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { const v = num(e.target.value); if (v >= 0 && isFinite(v)) { C[k] = v; if (C.d >= C.D) C.d = C.D * 0.8; cTot(); } }));
+
+/* =================================================================
+   CIRCUITS
+   ================================================================= */
+/* Vàlvula 3/2 NT: orificis fixos a (x..x+40, y..y+40). act = accionada */
+function v32(g, x, y, act, nom, accio, p1) {
+  const sh = act ? 0 : -40;
+  const cap = el("g", { class: "capsa", transform: `translate(${sh} 0)` }, g);
+  /* casella esquerra = accionada (1→2), dreta = repòs (2→3) */
+  [[x, true], [x + 40, false]].forEach(([bx, ac]) => {
+    el("rect", { x: bx, y, width: 40, height: 40, fill: "#fff", stroke: "#000", "stroke-width": 2 }, cap);
+    const on = ac && act;
+    if (ac) { el("line", { x1: bx + 12, y1: y + 40, x2: bx + 12, y2: y + 8, stroke: on ? BLAU : "#000", "stroke-width": on ? 3 : 1.6 }, cap); el("path", { d: `M${bx + 12} ${y + 3} l-4 8 h8 z`, fill: on ? BLAU : "#000" }, cap);
+      el("path", { d: `M${bx + 23} ${y + 40} v-10 M${bx + 18} ${y + 30} h10`, stroke: "#000", "stroke-width": 1.6 }, cap); }
+    else { el("line", { x1: bx + 12, y1: y, x2: bx + 26, y2: y + 34, stroke: "#000", "stroke-width": 1.6 }, cap); el("path", { d: `M${bx + 28} ${y + 38} l-7 -6 l6 -3 z`, fill: "#000" }, cap);
+      el("path", { d: `M${bx + 12} ${y + 40} v-10 M${bx + 7} ${y + 30} h10`, stroke: "#000", "stroke-width": 1.6 }, cap); }
+  });
+  /* accionament (esquerra) i molla (dreta) */
+  if (accio === "push") { el("path", { d: `M${x} ${y + 20} h-14 M${x - 14} ${y + 10} v20`, stroke: "#000", "stroke-width": 2, fill: "none" }, cap); el("path", { d: `M${x - 14} ${y + 10} a10 10 0 0 0 0 20`, fill: "none", stroke: "#000", "stroke-width": 2 }, cap); }
+  else if (accio === "roller") { el("path", { d: `M${x} ${y + 20} h-14`, stroke: "#000", "stroke-width": 2 }, cap); el("circle", { cx: x - 20, cy: y + 20, r: 6, fill: "#fff", stroke: "#000", "stroke-width": 2 }, cap); }
+  let d = `M${x + 80} ${y + 20}`; for (let i = 0; i < 4; i++) d += ` l4 ${i % 2 ? 7 : -7}`; el("path", { d, fill: "none", stroke: "#000", "stroke-width": 1.6 }, cap);
+  /* orificis fixos */
+  el("line", { x1: x + 12, y1: y + 40, x2: x + 12, y2: y + 56, stroke: p1 === false ? "#000" : BLAU, "stroke-width": p1 === false ? 1.6 : 4 }, g);
+  font(g, x + 12, y + 64);
+  el("path", { d: `M${x + 28} ${y + 40} v10 l-6 8 h12 l-6 -8`, fill: "#fff", stroke: "#000", "stroke-width": 1.4 }, g);
+  txs(g, x - 26, y + 54, nom, { "font-size": 14, "font-weight": 700, "text-anchor": "end" });
+}
+function font(g, x, y) { el("circle", { cx: x, cy: y + 6, r: 8, fill: "#fff", stroke: "#000", "stroke-width": 1.6 }, g); el("path", { d: `M${x} ${y + 1} l-4 7 h8 z`, fill: "#000" }, g); }
+/* Vàlvula 5/2 biestable: orificis fixos a (x..x+60). pos "a" (1→4) o "b" (1→2) */
+function v52(g, x, y, pos, pil14, pil12, nom) {
+  const sh = pos === "a" ? 0 : -60;
+  const cap = el("g", { class: "capsa", transform: `translate(${sh} 0)` }, g);
+  [[x, "a"], [x + 60, "b"]].forEach(([bx, k]) => {
+    el("rect", { x: bx, y, width: 60, height: 44, fill: "#fff", stroke: "#000", "stroke-width": 2 }, cap);
+    const on = k === pos, c = on ? BLAU : "#000", w = on ? 3 : 1.6;
+    const ar = (x1, y1, x2, y2, col, ww) => { el("line", { x1, y1, x2, y2, stroke: col, "stroke-width": ww }, cap); const a = Math.atan2(y2 - y1, x2 - x1); el("path", { d: `M${x2} ${y2} l${-9 * Math.cos(a) + 4 * Math.sin(a)} ${-9 * Math.sin(a) - 4 * Math.cos(a)} l${-8 * Math.sin(a)} ${8 * Math.cos(a)} z`, fill: col }, cap); };
+    if (k === "a") { ar(bx + 30, y + 44, bx + 15, y + 2, c, w); ar(bx + 45, y + 2, bx + 50, y + 42, "#000", 1.6); }
+    else { ar(bx + 30, y + 44, bx + 45, y + 2, c, w); ar(bx + 15, y + 2, bx + 10, y + 42, "#000", 1.6); }
+  });
+  /* pilotatges */
+  el("path", { d: `M${x} ${y + 22} h-10 l-8 -7 v14 l8 -7`, fill: pil14 ? BLAU : "#fff", stroke: "#000", "stroke-width": 1.6 }, cap);
+  el("path", { d: `M${x + 120} ${y + 22} h10 l8 -7 v14 l-8 -7`, fill: pil12 ? BLAU : "#fff", stroke: "#000", "stroke-width": 1.6 }, cap);
+  el("line", { x1: x + 30, y1: y + 44, x2: x + 30, y2: y + 60, stroke: BLAU, "stroke-width": 4 }, g); font(g, x + 30, y + 68);
+  [x + 10, x + 50].forEach(xx => el("path", { d: `M${xx} ${y + 44} v8 l-6 8 h12 l-6 -8`, fill: "#fff", stroke: "#000", "stroke-width": 1.4 }, g));
+  txs(g, x + 30, y - 8, nom, { "font-size": 14, "font-weight": 700, "text-anchor": "middle" });
+}
+/* Vàlvula selectora (O) o de simultaneïtat (I): entrades esquerra/dreta, sortida a dalt al centre */
+function vLog(g, x, y, tipus, a, b, out, nom) {
+  el("rect", { x, y, width: 64, height: 28, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  if (tipus === "O") { el("path", { d: `M${x + 8} ${y + 6} v16 M${x + 56} ${y + 6} v16`, stroke: "#000", "stroke-width": 1.6 }, g); el("circle", { cx: a && !b ? x + 46 : x + 18, cy: y + 14, r: 8, fill: "#fff", stroke: "#000", "stroke-width": 1.6 }, g); }
+  else { el("path", { d: `M${x + 22} ${y + 4} v20 M${x + 42} ${y + 4} v20`, stroke: "#000", "stroke-width": 1.6 }, g); el("circle", { cx: x + 32, cy: y + 14, r: 6, fill: "#000" }, g); }
+  el("line", { x1: x + 32, y1: y, x2: x + 32, y2: y - 4, stroke: out ? BLAU : "#000", "stroke-width": out ? 4 : 1.6 }, g);
+  txs(g, x + 70, y + 20, nom, { "font-size": 13, "font-weight": 700 });
+}
+/* Cilindre: cambra posterior a l'esquerra (orifici A) i anterior a la dreta (B) */
+function cil(g, x, y, pos, simple, pA, pB, nom, finals) {
+  const W = 220, H = 44, xp = x + 8 + (W - 34) * pos;
+  el("rect", { x, y, width: xp - x, height: H, fill: pA ? "#c9daf8" : "#fff" }, g);
+  el("rect", { x: xp + 14, y, width: x + W - xp - 14, height: H, fill: pB ? "#c9daf8" : "#fff" }, g);
+  el("rect", { x, y, width: W, height: H, fill: "none", stroke: "#000", "stroke-width": 2.5 }, g);
+  if (simple) { let d = `M${xp + 14} ${y + H / 2}`; const n = 6, w = (x + W - xp - 14) / n; for (let i = 0; i < n; i++) d += ` l${w / 2} ${i % 2 ? 12 : -12} l${w / 2} ${i % 2 ? -12 : 12}`; el("path", { d, fill: "none", stroke: "#595959", "stroke-width": 1.6 }, g); }
+  el("rect", { x: xp, y: y + 2, width: 14, height: H - 4, fill: "#999", stroke: "#000", "stroke-width": 1.5 }, g);
+  el("rect", { x: xp + 14, y: y + H / 2 - 5, width: W - 20, height: 10, fill: "#d9d9d9", stroke: "#000", "stroke-width": 1.5 }, g);
+  txs(g, x - 10, y + H / 2 + 5, nom, { "font-size": 15, "font-weight": 700, "text-anchor": "end" });
+  if (finals) {
+    [["a_0", x + 30], ["a_1", x + W + 6]].forEach(([n, xx]) => { el("line", { x1: xx + (n === "a_1" ? (W - 34) * 0 : 0), y1: y - 6, x2: xx, y2: y - 18, stroke: "#000", "stroke-width": 1.5 }, g); txs(g, xx, y - 22, n, { "font-size": 13, "font-weight": 700, "text-anchor": "middle", fill: "#134f5c" }); });
+  }
+}
+function linia(g, pts, on) { el("path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(""), fill: "none", stroke: on ? BLAU : "#000", "stroke-width": on ? 4 : 1.6, "stroke-linejoin": "round" }, g); }
+function linPil(g, pts, on) { el("path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(""), fill: "none", stroke: on ? BLAU : "#000", "stroke-width": on ? 3 : 1.4, "stroke-dasharray": "6 4" }, g); }
+
+const X = { pre: 0, b: {}, m: "b", pos: 0 };
+const CIRC = [
+  { n: "Comandament directe (simple efecte)", bt: ["S1"],
+    d: "En prémer S1 la vàlvula 3/2 deixa passar l'aire al cilindre i el vàstag surt. En deixar-lo anar, la vàlvula descarrega l'aire a l'atmosfera i la molla fa tornar el vàstag.",
+    calc: s => { const p = !!s.b.S1; return { A: p, B: false, simple: true, txt: [["S1", p ? "premut" : "repòs"]] }; },
+    draw: (g, s, c) => { cil(g, 270, 90, s.pos, true, c.A, false, "1.0"); linia(g, [[282, 134], [282, 300], [312, 300], [312, 330]], c.A); v32(g, 300, 330, !!s.b.S1, "S1", "push"); } },
+  { n: "Comandament des de dos llocs (selectora O)", bt: ["S1", "S2"],
+    d: "El cilindre surt si es prem S1 o S2. La vàlvula selectora evita que l'aire s'escapi per l'escapament de la vàlvula que no està premuda.",
+    calc: s => { const a = !!s.b.S1, b = !!s.b.S2; return { A: a || b, a, b, simple: true, txt: [["S1", a ? "premut" : "repòs"], ["S2", b ? "premut" : "repòs"], ["Funció", "A = S1 + S2"]] }; },
+    draw: (g, s, c) => { cil(g, 270, 80, s.pos, true, c.A, false, "1.0"); linia(g, [[282, 124], [282, 200], [352, 200], [352, 226]], c.A);
+      vLog(g, 320, 230, "O", c.a, c.b, c.A, "selectora"); linia(g, [[320, 244], [172, 244], [172, 330]], c.a); linia(g, [[384, 244], [532, 244], [532, 330]], c.b);
+      v32(g, 160, 330, c.a, "S1", "push"); v32(g, 520, 330, c.b, "S2", "push"); } },
+  { n: "Seguretat a dues mans (simultaneïtat I)", bt: ["S1", "S2"],
+    d: "Per seguretat, el cilindre només surt si l'operari prem S1 i S2 a la vegada: així té les dues mans fora de la zona perillosa.",
+    calc: s => { const a = !!s.b.S1, b = !!s.b.S2; return { A: a && b, a, b, simple: true, txt: [["S1", a ? "premut" : "repòs"], ["S2", b ? "premut" : "repòs"], ["Funció", "A = S1 · S2"]] }; },
+    draw: (g, s, c) => { cil(g, 270, 80, s.pos, true, c.A, false, "1.0"); linia(g, [[282, 124], [282, 200], [352, 200], [352, 226]], c.A);
+      vLog(g, 320, 230, "I", c.a, c.b, c.A, "simultaneïtat"); linia(g, [[320, 244], [172, 244], [172, 330]], c.a); linia(g, [[384, 244], [532, 244], [532, 330]], c.b);
+      v32(g, 160, 330, c.a, "S1", "push"); v32(g, 520, 330, c.b, "S2", "push"); } },
+  { n: "Doble efecte amb memòria (5/2 biestable)", bt: ["S1", "S2"],
+    d: "S1 pilota la 5/2 cap a la posició d'avanç i S2 cap a la de retrocés. La vàlvula biestable recorda l'última ordre encara que deixis anar el polsador (memòria).",
+    calc: s => { const a = !!s.b.S1, b = !!s.b.S2; if (a && !b) s.m = "a"; if (b && !a) s.m = "b"; return { A: s.m === "a", B: s.m === "b", a, b, simple: false, txt: [["S1 (pilot 14)", a ? "premut" : "repòs"], ["S2 (pilot 12)", b ? "premut" : "repòs"], ["Vàlvula 1.1", s.m === "a" ? "posició a: 1→4 (avanç)" : "posició b: 1→2 (retrocés)"]] }; },
+    draw: (g, s, c) => { cil(g, 270, 60, s.pos, false, c.A, c.B, "1.0");
+      linia(g, [[282, 104], [282, 150], [325, 150], [325, 190]], c.A); linia(g, [[478, 104], [478, 150], [355, 150], [355, 190]], c.B);
+      v52(g, 310, 190, s.m, c.a, c.b, "1.1");
+      linPil(g, [[s.m === "a" ? 292 : 232, 212], [172, 212], [172, 330]], c.a); linPil(g, [[s.m === "a" ? 448 : 388, 212], [532, 212], [532, 330]], c.b);
+      v32(g, 160, 330, c.a, "S1", "push"); v32(g, 520, 330, c.b, "S2", "push"); } },
+  { n: "Cicle automàtic amb final de carrera", bt: ["S1"],
+    d: "En prémer S1 el vàstag surt. Quan arriba al final, toca el final de carrera a1, que pilota la 5/2 cap al retrocés: el vàstag torna sol. És un cicle semiautomàtic.",
+    calc: s => { const a = !!s.b.S1, f1 = s.pos > 0.97; if (a && !f1) s.m = "a"; if (f1 && !a) s.m = "b"; return { A: s.m === "a", B: s.m === "b", a, b: f1, f1, simple: false, txt: [["S1 (marxa)", a ? "premut" : "repòs"], ["Final de carrera a1", f1 ? "accionat" : "repòs"], ["Vàlvula 1.1", s.m === "a" ? "avanç (1→4)" : "retrocés (1→2)"]] }; },
+    draw: (g, s, c) => { cil(g, 270, 60, s.pos, false, c.A, c.B, "1.0", true);
+      linia(g, [[282, 104], [282, 150], [325, 150], [325, 190]], c.A); linia(g, [[478, 104], [478, 150], [355, 150], [355, 190]], c.B);
+      v52(g, 310, 190, s.m, c.a, c.f1, "1.1");
+      linPil(g, [[s.m === "a" ? 292 : 232, 212], [172, 212], [172, 330]], c.a); linPil(g, [[s.m === "a" ? 448 : 388, 212], [612, 212], [612, 330]], c.f1);
+      v32(g, 160, 330, c.a, "S1", "push"); v32(g, 600, 330, c.f1, "a1", "roller");
+      el("line", { x1: 496, y1: 60, x2: 496, y2: 46, stroke: "#000", "stroke-dasharray": "3 3" }, g); } },
+];
+$("#xSel").innerHTML = CIRC.map((c, i) => `<option value="${i}">${c.n}</option>`).join("");
+function xBotons() {
+  const c = CIRC[X.pre];
+  $("#xBotons").innerHTML = c.bt.map(b => `<button type="button" class="boto" data-b="${b}" aria-pressed="${!!X.b[b]}">Prem ${b}</button>`).join("");
+  $$("#xBotons [data-b]").forEach(bt => bt.addEventListener("click", () => { const k = bt.dataset.b; X.b[k] = !X.b[k]; bt.setAttribute("aria-pressed", X.b[k]); bt.textContent = (X.b[k] ? "Deixa anar " : "Prem ") + k; }));
+}
+function dibuixaX() {
+  const Sv = $("#svgX"); Sv.innerHTML = ""; const c = CIRC[X.pre], r = c.calc(X), g = el("g", {}, Sv);
+  c.draw(g, X, r);
+  /* polsadors clicables sobre les vàlvules */
+  $$("#svgX text").forEach(t => { if (c.bt.includes(t.textContent)) { t.setAttribute("class", "polsador"); t.setAttribute("tabindex", 0); t.setAttribute("role", "button"); t.style.cursor = "pointer"; t.setAttribute("fill", X.b[t.textContent] ? "#1155cc" : "#000");
+    const f = () => { const k = t.textContent; $(`#xBotons [data-b="${k}"]`).click(); }; t.addEventListener("click", f); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); } });
+  return r;
+}
+function panellX(r) {
+  const c = CIRC[X.pre];
+  $("#xBadge").textContent = X.pos > 0.97 ? "Vàstag fora" : X.pos < 0.03 ? "Vàstag dins" : X.dir > 0 ? "Vàstag sortint" : "Vàstag entrant";
+  $("#xDesc").textContent = c.d;
+  $("#xEstat").innerHTML = r.txt.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("") + `<tr><th>Cilindre 1.0</th><td>${fm(X.pos * 100, 0)} % de la carrera</td></tr>`;
+  $("#xNota").textContent = "Pots prémer els polsadors amb els botons de sota o tocant-ne el nom a l'esquema.";
+}
+let ultim = performance.now(), ultTxt = "";
+function bucle(n) {
+  const dt = Math.min(0.1, (n - ultim) / 1000); ultim = n;
+  if (actiu === "x") {
+    const r = CIRCtick(dt); const t = JSON.stringify(r.txt) + X.pos.toFixed(2) + X.m;
+    if (t !== ultTxt) { ultTxt = t; dibuixaX(); panellX(r); }
+  } else if (actiu === "c" && !redueix) {
+    C.pos += C.dir * dt * 0.7; if (C.pos >= 1) { C.pos = 1; C.dir = -1; } if (C.pos <= 0) { C.pos = 0; C.dir = 1; } dibuixaC();
+  }
+  requestAnimationFrame(bucle);
+}
+function CIRCtick(dt) {
+  const r = CIRC[X.pre].calc(X), v = redueix ? 100 : 1.1;
+  let dir = 0;
+  if (r.simple) dir = r.A ? 1 : -1; else dir = r.A ? 1 : r.B ? -1 : 0;
+  X.dir = dir || X.dir; X.pos = Math.min(1, Math.max(0, X.pos + dir * v * dt));
+  return CIRC[X.pre].calc(X);
+}
+$("#xSel").addEventListener("change", e => { X.pre = +e.target.value; X.b = {}; X.m = "b"; X.pos = 0; xBotons(); ultTxt = ""; });
+$("#xReset").addEventListener("click", () => { X.b = {}; X.m = "b"; X.pos = 0; xBotons(); ultTxt = ""; });
+xBotons(); requestAnimationFrame(bucle);
+
+/* =================================================================
+   REPTES
+   ================================================================= */
+function setC(o) { Object.assign(C, o); cSetT(C.t); [["cD", "D"], ["cd", "d"], ["cL", "L"], ["cp", "p"], ["ceta", "eta"], ["cFm", "Fm"], ["cn", "n"]].forEach(([id, k]) => $("#" + id).value = C[k]); cTot(); $("#tabs [data-k=c]").click(); $("#sim").scrollIntoView({ behavior: "smooth" }); }
+function setX(i) { $("#tabs [data-k=x]").click(); $("#xSel").value = i; $("#xSel").dispatchEvent(new Event("change")); $("#sim").scrollIntoView({ behavior: "smooth" }); }
+const R = [
+  { o: "Tipus PAU", go: () => setC({ t: "d", D: 80, d: 25, L: 300, p: 6, eta: 90, n: 12 }), t: "Un cilindre de doble efecte té un èmbol de 80 mm, un vàstag de 25 mm i una carrera de 300 mm. Treballa a 6 bar amb un rendiment del 90 % i fa 12 cicles per minut. Calcula la força d'avanç, la de retrocés i el consum d'aire lliure.",
+    s: "S = π · 80²/4 = 5.026,5 mm² → <b>F<sub>avanç</sub> = 0,6 · 0,9 · 5.026,5 = 2.714,3 N</b>. S′ = π (80² − 25²)/4 = 4.535,6 mm² → <b>F<sub>retrocés</sub> = 2.449,2 N</b>. V = (5.026,5 + 4.535,6) · 300 = 2,869 L per cicle. Q = 2,869 · 12 = 34,42 L/min a 6 bar → <b>aire lliure = 34,42 · 7,013/1,013 = 238,3 L/min</b>." },
+  { o: "Tipus PAU", go: () => setC({ t: "s", D: 40, d: 12, L: 100, p: 5, eta: 100, Fm: 40, n: 20 }), t: "Un cilindre de simple efecte d'Ø 40 mm i 100 mm de carrera treballa a 5 bar. La molla fa 40 N. Quina força útil fa en avançar? Quin volum d'aire comprimit gasta en 20 cicles? (Considera rendiment del 100 %.)",
+    s: "S = π · 40²/4 = 1.256,6 mm² → F = 0,5 · 1.256,6 − 40 = <b>588,3 N</b>. V = 1.256,6 · 100 = 0,1257 L per cicle → <b>2,513 L</b> en 20 cicles (a 5 bar)." },
+  { o: "Repàs", go: () => setC({ t: "d", D: 63, d: 20, L: 200, p: 6, eta: 85, n: 10 }), t: "Quina pressió mínima cal perquè un cilindre de doble efecte d'Ø 63 mm (vàstag de 20 mm, η = 85 %) faci una força de retrocés de 1.200 N?",
+    s: "S′ = π (63² − 20²)/4 = 2.803,1 mm². p = F / (S′ · η) = 1.200 / (2.803,1 · 0,85) = 0,504 N/mm² = <b>5,04 bar</b>." },
+  { o: "Circuit", go: () => setX(2), t: "Dibuixa l'esquema d'una premsa que només baixa si l'operari prem dos polsadors a la vegada. Quina vàlvula fa la funció lògica? Escriu-ne la funció.",
+    s: "Dues vàlvules 3/2 NT amb polsador i retorn per molla connectades a una <b>vàlvula de simultaneïtat</b> (funció I): <b>A = S1 · S2</b>. La sortida alimenta el cilindre." },
+  { o: "Circuit", go: () => setX(4), t: "Explica què passa en el circuit amb final de carrera si mantens S1 premut tot el temps.",
+    s: "El vàstag surt; quan toca a1, la 5/2 rep pilotatge per 12, però també el té per 14 (S1). Amb els dos senyals a la vegada, la biestable es queda en la posició que tenia, i per això <b>el vàstag no torna fins que deixes anar S1</b>. És un problema de senyals permanents: es resol, per exemple, amb un polsador que només doni un impuls." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(b => b.addEventListener("click", () => R[+b.dataset.r].go()));
+reptes();
+cTot();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

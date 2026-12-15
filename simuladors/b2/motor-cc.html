@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor de corrent continu (2n Batx)</title>
+<meta name="description" content="Simulador d'un motor de corrent continu amb excitació independent, en derivació o en sèrie: força contraelectromotriu, parell, velocitat, balanç de potències, rendiment i arrencada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/560}
+.camp.curt input{width:6.5em}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Motor de corrent continu</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria com està connectada l'<b>excitació</b> (el bobinat inductor): independent, en derivació o en sèrie amb l'induït.</li>
+    <li>Canvia la <b>tensió</b> i el <b>parell resistent</b> de la càrrega. El motor s'estabilitza quan el parell que fa iguala el que li demanen: mira com canvien la intensitat, la força contraelectromotriu E′ i la velocitat.</li>
+    <li>Prem <b>Arrenca</b> per veure l'arrencada: quan el rotor està aturat E′ = 0 i la intensitat és enorme. Afegeix un <b>reòstat d'arrencada</b> per limitar-la.</li>
+    <li>El balanç de potències mostra on es perd l'energia: al coure de l'induït, a l'excitació i en pèrdues mecàniques.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Motor de corrent continu">
+    <div class="esc"><svg id="svg" viewBox="0 0 760 560" role="img" aria-label="Esquema del motor de corrent continu, balanç de potències i gràfica"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="calc" id="calc"></p>
+      <table class="dades"><tbody id="dades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Excitació</p><div class="seg" id="tipus"><button type="button" data-k="ind" aria-pressed="false">Independent</button><button type="button" data-k="der" aria-pressed="true">Derivació</button><button type="button" data-k="ser" aria-pressed="false">Sèrie</button></div></div>
+      <label class="lliscador"><span class="sub">Tensió V</span><input type="range" id="V" min="20" max="250" step="1" value="230"><output id="Vv"></output></label>
+      <label class="lliscador"><span class="sub">Parell resistent de la càrrega M<sub>r</sub></span><input type="range" id="Mr" min="0" max="60" step="0.1" value="20"><output id="Mrv"></output></label>
+      <label class="camp curt"><span class="sub">R<sub>i</sub> induït (Ω)</span><input type="number" id="Ri" min="0.01" step="0.01" value="0.4"></label>
+      <label class="camp curt"><span class="sub" id="RexL">R<sub>exc</sub> (Ω)</span><input type="number" id="Rex" min="0.01" step="0.1" value="230"></label>
+      <label class="camp curt"><span class="sub" id="KL">k (V·s/rad)</span><input type="number" id="K" min="0.001" step="0.01" value="1.41"></label>
+      <label class="camp curt"><span class="sub">Pèrdues mec. (N·m)</span><input type="number" id="Mf" min="0" step="0.1" value="1.27"></label>
+      <label class="camp curt"><span class="sub">Reòstat R<sub>a</sub> (Ω)</span><input type="number" id="Ra" min="0" step="0.1" value="0"></label>
+      <div><p class="sub">Gràfica</p><div class="seg" id="graf"><button type="button" data-k="c" aria-pressed="true">Característica n-M</button><button type="button" data-k="a" aria-pressed="false">Arrencada</button></div></div>
+      <div class="files"><button type="button" class="boto" id="arr">Arrenca</button><button type="button" class="boto" id="ex" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b></h2>
+  <p class="intro">Resol-los a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara amb les dades del repte.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Induït</b><p>V = E′ + I<sub>i</sub> · R<sub>i</sub><br>E′ = k · ω (amb flux constant)<br>ω = 2π n / 60</p></div>
+    <div><b>Connexions</b><p>Derivació: I = I<sub>i</sub> + I<sub>exc</sub>, I<sub>exc</sub> = V / R<sub>exc</sub><br>Sèrie: I = I<sub>i</sub> = I<sub>exc</sub>, V = E′ + I (R<sub>i</sub> + R<sub>s</sub>)</p></div>
+    <div><b>Potències</b><p>P<sub>abs</sub> = V · I<br>P<sub>mi</sub> = E′ · I<sub>i</sub> = P<sub>abs</sub> − P<sub>Cu</sub><br>P<sub>u</sub> = P<sub>mi</sub> − P<sub>mec</sub> &nbsp; η = P<sub>u</sub> / P<sub>abs</sub></p></div>
+    <div><b>Parell i arrencada</b><p>M<sub>u</sub> = P<sub>u</sub> / ω<br>A l'arrencada E′ = 0: I<sub>arr</sub> = V / (R<sub>i</sub> + R<sub>a</sub>)</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w+)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+const num = v => parseFloat(String(v).replace(",", "."));
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const st = { t: "der", V: 230, Mr: 20, Ri: 0.4, Rex: 230, K: 1.41, Ks: 0.075, Mf: 1.27, Ra: 0, graf: "c", ex: false, J: 0.06, dyn: null, ang: 0 };
+const RPM = w => w * 60 / (2 * Math.PI);
+
+/* Règim permanent */
+function regim(Mr, V, Ra) {
+  V = V === undefined ? st.V : V; Ra = Ra || 0;
+  const M = Mr + st.Mf;
+  let Ii, I, Iex, E, w, Rtot;
+  if (st.t === "ser") {
+    Rtot = st.Ri + st.Rex + Ra; Ii = Math.sqrt(M / st.Ks); E = V - Ii * Rtot; w = E / (st.Ks * Ii); I = Ii; Iex = Ii;
+  } else {
+    Rtot = st.Ri + Ra; Ii = M / st.K; E = V - Ii * Rtot; w = E / st.K; Iex = st.V / st.Rex; I = st.t === "der" ? Ii + Iex : Ii;
+  }
+  const Pabs = V * I, PexcPerd = st.t === "ser" ? Ii * Ii * st.Rex : Iex * Iex * st.Rex, Pcu = Ii * Ii * (st.Ri + Ra);
+  const Pmi = E * Ii, Pmec = st.Mf * w, Pu = Mr * w;
+  return { Ii, I, Iex, E, w, Pabs, Pexc: PexcPerd, Pcu, Pmi, Pmec, Pu, eta: Pu / (st.t === "ind" ? Pabs + PexcPerd : Pabs), atura: E <= 0 || w <= 0 };
+}
+/* Arrencada: integració en el temps */
+function simula() {
+  const dt = 0.0005, T = 4, out = []; let w = 0;
+  for (let t = 0; t <= T; t += dt) {
+    let Ii, Mi;
+    /* el reòstat es treu a poc a poc entre 0,6 s i 1,6 s */
+    const Ra = st.Ra * Math.min(1, Math.max(0, (1.6 - t) / 1));
+    if (st.t === "ser") { const R = st.Ri + st.Rex + Ra; Ii = st.V / (R + st.Ks * w); Mi = st.Ks * Ii * Ii; }
+    else { Ii = (st.V - st.K * w) / (st.Ri + Ra); Mi = st.K * Ii; }
+    const Mres = st.Mr + (w > 0.01 ? st.Mf : Math.min(st.Mf, Mi));
+    w = Math.max(0, w + (Mi - Mres) / st.J * dt);
+    if (out.length === 0 || t - out[out.length - 1].t >= 0.01 - 1e-9) out.push({ t, I: st.t === "der" ? Ii + st.V / st.Rex : Ii, w });
+  }
+  return out;
+}
+
+const S = $("#svg");
+function dibuixa() {
+  S.innerHTML = "";
+  const r = st.dyn ? null : regim(st.Mr, st.V, 0), g = el("g", {}, S);
+  const ara = st.dyn ? st.dyn.ara : { I: r.I, w: r.w };
+  /* ---- Esquema ---- */
+  const tc = "#134f5c";
+  tx(g, 24, 28, "Esquema de connexió", { "font-size": 14, "font-weight": 700, fill: tc });
+  const fil = d => el("path", { d, fill: "none", stroke: "#000", "stroke-width": 2 }, g);
+  const res = (x, y, vert, lab) => { el("rect", vert ? { x: x - 8, y: y - 22, width: 16, height: 44 } : { x: x - 22, y: y - 8, width: 44, height: 16 }, g).setAttribute("style", "fill:#fff;stroke:#000;stroke-width:2"); txs(g, vert ? x + 13 : x, vert ? y + 5 : y - 13, lab, { "font-size": 13, "font-weight": 700, "text-anchor": vert ? "start" : "middle", class: "rot" }); };
+  const bob = (x, y, lab) => { let d = `M${x} ${y - 24}`; for (let i = 0; i < 4; i++) d += ` a6 6 0 0 1 0 12`; el("path", { d, fill: "none", stroke: "#b45f06", "stroke-width": 2.5 }, g); txs(g, x + 12, y + 4, lab, { "font-size": 13, "font-weight": 700, fill: "#b45f06", class: "rot" }); };
+  /* font */
+  const fx = 60, top = 60, bot = 220;
+  el("line", { x1: fx - 14, y1: 132, x2: fx + 14, y2: 132, stroke: "#000", "stroke-width": 3 }, g);
+  el("line", { x1: fx - 8, y1: 144, x2: fx + 8, y2: 144, stroke: "#000", "stroke-width": 3 }, g);
+  fil(`M${fx} 132 V${top} M${fx} 144 V${bot}`);
+  txs(g, fx - 18, 142, `V = ${fm(st.V)} V`, { "font-size": 13, "font-weight": 700, "text-anchor": "end", class: "rot" });
+  txs(g, fx + 8, 124, "+", { "font-size": 14, "font-weight": 700 });
+  /* motor (induït) a x = 300 */
+  const mx = 300, my = 140;
+  if (st.t === "ser") {
+    fil(`M${fx} ${top} H130`); bob(150, top + 0, ""); /* sèrie horitzontal simplificada */
+    g.lastChild.remove(); g.lastChild.remove();
+    let d = `M130 ${top}`; for (let i = 0; i < 4; i++) d += ` a6 6 0 0 1 12 0`; el("path", { d, fill: "none", stroke: "#b45f06", "stroke-width": 2.5 }, g);
+    txs(g, 154, top - 12, "R_s", { "font-size": 13, "font-weight": 700, fill: "#b45f06", "text-anchor": "middle" });
+    fil(`M178 ${top} H200`); if (st.Ra > 0) { res(222, top, false, "R_a"); fil(`M244 ${top} H${mx} V${my - 34}`); } else fil(`M200 ${top} H${mx} V${my - 34}`);
+    fil(`M${mx} ${my + 34} V${bot} H${fx}`);
+  } else {
+    fil(`M${fx} ${top} H200`); if (st.Ra > 0) { res(222, top, false, "R_a"); fil(`M244 ${top} H${mx} V${my - 34}`); } else fil(`M200 ${top} H${mx} V${my - 34}`);
+    fil(`M${mx} ${my + 34} V${bot} H${fx}`);
+    if (st.t === "der") { fil(`M150 ${top} V${my - 24} M150 ${my + 24} V${bot}`); bob(150, my, "R_exc"); }
+    else { /* independent: font pròpia */
+      const ex = 420; fil(`M${ex} ${top + 20} V${my - 24} M${ex} ${my + 24} V${bot - 20} H${ex + 60} V${my + 6} M${ex + 60} ${my - 6} V${top + 20} H${ex}`); bob(ex, my, "R_exc");
+      el("line", { x1: ex + 48, y1: my - 6, x2: ex + 72, y2: my - 6, stroke: "#000", "stroke-width": 3 }, g); el("line", { x1: ex + 54, y1: my + 6, x2: ex + 66, y2: my + 6, stroke: "#000", "stroke-width": 3 }, g);
+      txs(g, ex + 78, my + 4, "V_exc", { "font-size": 12, "font-weight": 700 });
+    }
+  }
+  /* rotor */
+  el("circle", { cx: mx, cy: my, r: 34, fill: "#fff", stroke: "#000", "stroke-width": 2.5 }, g);
+  const ra = el("g", { transform: `rotate(${st.ang * 180 / Math.PI} ${mx} ${my})` }, g);
+  el("path", { d: `M${mx - 22} ${my} H${mx + 22} M${mx} ${my - 22} V${my + 22}`, stroke: "#45818e", "stroke-width": 5 }, ra);
+  el("circle", { cx: mx, cy: my, r: 6, fill: "#134f5c" }, g);
+  txs(g, mx + 40, my - 14, "M", { "font-size": 16, "font-weight": 700 });
+  txs(g, mx + 40, my + 4, `E′ = ${st.ex && !st.dyn ? "?" : fm(st.dyn ? (st.t === "ser" ? st.Ks * st.dyn.ara.Ii : st.K) * ara.w : r.E, 1) + " V"}`, { "font-size": 13, fill: "#990000", "font-weight": 700, class: "rot" });
+  txs(g, mx + 40, my + 22, `n = ${st.ex && !st.dyn ? "?" : fm(RPM(ara.w), 0) + " rpm"}`, { "font-size": 13, fill: tc, "font-weight": 700, class: "rot" });
+  txs(g, mx + 40, my + 40, "R_i", { "font-size": 12, fill: "#595959" });
+  /* amperímetre */
+  el("circle", { cx: 100, cy: bot, r: 13, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  tx(g, 100, bot + 5, "A", { "font-size": 13, "font-weight": 700, "text-anchor": "middle" });
+  txs(g, 100, bot + 32, `I = ${st.ex && !st.dyn ? "?" : fm(ara.I, 1) + " A"}`, { "font-size": 13, "font-weight": 700, "text-anchor": "middle", class: "rot" });
+
+  /* ---- Balanç de potències ---- */
+  const bx = 540, by = 40;
+  tx(g, bx, by - 12, "Balanç de potències", { "font-size": 14, "font-weight": 700, fill: tc });
+  if (!st.dyn && !r.atura) {
+    const tot = st.t === "ind" ? r.Pabs + r.Pexc : r.Pabs, H = 200, k = H / tot;
+    const trams = [[r.Pu, "#45818e", "útil"], [r.Pmec, "#b7b7b7", "mecàniques"], [r.Pcu, "#e06666", "coure induït"], [r.Pexc, "#f6b26b", "excitació"]];
+    let y = by;
+    trams.forEach(([p, c, n]) => { if (p <= 0) return; el("rect", { x: bx, y, width: 50, height: Math.max(1, p * k), fill: c, stroke: "#000", "stroke-width": 1 }, g);
+      if (p * k > 11) txs(g, bx + 58, y + p * k / 2 + 5, `${n}: ${st.ex ? "?" : fm(p) + " W"}`, { "font-size": 12.5, class: "rot" }); y += p * k; });
+    txs(g, bx, by + H + 18, `Absorbida: ${st.ex ? "?" : fm(tot) + " W"}`, { "font-size": 13, "font-weight": 700 });
+  } else if (!st.dyn) txs(g, bx, by + 40, "El motor no pot moure la càrrega", { "font-size": 13, "font-weight": 700, fill: "#990000" });
+
+  /* ---- Gràfica ---- */
+  const gx = 80, gy = 520, gw = 620, gh = 220;
+  el("rect", { x: gx, y: gy - gh, width: gw, height: gh, fill: "rgba(255,255,255,.85)" }, g);
+  el("line", { x1: gx, y1: gy, x2: gx + gw + 8, y2: gy, stroke: "#000", "stroke-width": 1.5 }, g);
+  el("line", { x1: gx, y1: gy, x2: gx, y2: gy - gh - 8, stroke: "#000", "stroke-width": 1.5 }, g);
+  const tick = m => [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(p => m / p <= 6);
+  if (st.graf === "c") {
+    const Mmax = 60, pts = []; let nMax = 0;
+    for (let i = 0; i <= 120; i++) { const M = Mmax * i / 120, q = regim(M); if (q.atura) break; const n = RPM(q.w); pts.push([M, n]); nMax = Math.max(nMax, n); }
+    nMax = Math.min(nMax, st.t === "ser" ? 6000 : 1e9) * 1.1 || 1000;
+    const X = M => gx + M / Mmax * gw, Y = n => gy - Math.min(n, nMax) / nMax * gh;
+    tx(g, gx + gw + 6, gy + 18, "M (N·m)", { "font-size": 13, "font-weight": 700, "text-anchor": "end" });
+    tx(g, gx - 4, gy - gh - 14, "n (rpm)", { "font-size": 13, "font-weight": 700 });
+    const tm = tick(Mmax), tn = tick(nMax);
+    for (let v = tm; v <= Mmax; v += tm) { el("line", { x1: X(v), y1: gy, x2: X(v), y2: gy + 4, stroke: "#000" }, g); tx(g, X(v), gy + 16, fm(v), { "font-size": 11.5, "text-anchor": "middle", fill: "#595959" }); }
+    for (let v = tn; v < nMax; v += tn) { el("line", { x1: gx - 4, y1: Y(v), x2: gx, y2: Y(v), stroke: "#000" }, g); tx(g, gx - 7, Y(v) + 4, fm(v), { "font-size": 11.5, "text-anchor": "end", fill: "#595959" }); }
+    let d = ""; pts.forEach(([M, n], i) => d += (i ? "L" : "M") + X(M).toFixed(1) + " " + Y(n).toFixed(1));
+    el("path", { d, fill: "none", stroke: "#134f5c", "stroke-width": 3 }, g);
+    if (!r.atura && !st.ex) { el("line", { x1: X(st.Mr), y1: gy, x2: X(st.Mr), y2: Y(RPM(r.w)), stroke: "#990000", "stroke-dasharray": "4 3" }, g); el("circle", { cx: X(st.Mr), cy: Y(RPM(r.w)), r: 6, fill: "#45818e", stroke: "#000", "stroke-width": 1.5 }, g); }
+    tx(g, gx + gw - 6, gy - gh + 16, st.t === "ser" ? "Sèrie: en buit s'embala, amb càrrega baixa molt la velocitat" : "Derivació / independent: la velocitat gairebé no canvia", { "font-size": 12.5, "text-anchor": "end", fill: "#595959", class: "rot" });
+  } else {
+    const D = st.dyn ? st.dyn.serie : simula(), upto = st.dyn ? st.dyn.k : D.length;
+    const Imax = Math.max(...D.map(q => q.I)) * 1.1, nMax = Math.max(...D.map(q => RPM(q.w))) * 1.1 || 100, T = D[D.length - 1].t;
+    const X = t => gx + t / T * gw, YI = v => gy - v / Imax * gh, YN = v => gy - v / nMax * gh;
+    tx(g, gx + gw + 6, gy + 18, "t (s)", { "font-size": 13, "font-weight": 700, "text-anchor": "end" });
+    txs(g, gx - 4, gy - gh - 14, "I (A)", { "font-size": 13, "font-weight": 700, fill: "#990000" });
+    txs(g, gx + gw, gy - gh - 14, "n (rpm)", { "font-size": 13, "font-weight": 700, fill: "#134f5c", "text-anchor": "end" });
+    for (let v = 0.5; v <= T; v += 0.5) { el("line", { x1: X(v), y1: gy, x2: X(v), y2: gy + 4, stroke: "#000" }, g); tx(g, X(v), gy + 16, fm(v), { "font-size": 11.5, "text-anchor": "middle", fill: "#595959" }); }
+    const ti = tick(Imax); for (let v = ti; v < Imax; v += ti) tx(g, gx - 7, YI(v) + 4, fm(v), { "font-size": 11.5, "text-anchor": "end", fill: "#990000" });
+    const tn = tick(nMax); for (let v = tn; v < nMax; v += tn) tx(g, gx + gw + 7, YN(v) + 4, fm(v), { "font-size": 11.5, fill: "#134f5c" });
+    let dI = "", dN = ""; D.slice(0, upto).forEach((q, i) => { dI += (i ? "L" : "M") + X(q.t).toFixed(1) + " " + YI(q.I).toFixed(1); dN += (i ? "L" : "M") + X(q.t).toFixed(1) + " " + YN(RPM(q.w)).toFixed(1); });
+    el("path", { d: dI, fill: "none", stroke: "#990000", "stroke-width": 2.5 }, g);
+    el("path", { d: dN, fill: "none", stroke: "#134f5c", "stroke-width": 2.5 }, g);
+    const Iarr = st.V / (st.Ri + st.Ra + (st.t === "ser" ? st.Rex : 0)) + (st.t === "der" ? st.V / st.Rex : 0);
+    if (st.Ra > 0) { el("rect", { x: X(0.6), y: gy - gh, width: X(1.6) - X(0.6), height: gh, fill: "rgba(180,95,6,.08)" }, g); tx(g, (X(0.6) + X(1.6)) / 2, gy - 8, "es treu el reòstat", { "font-size": 12, "text-anchor": "middle", fill: "#b45f06" }); }
+    txs(g, X(0) + 10, YI(D[0].I) + 16, `I_arr = ${st.ex ? "?" : fm(Iarr, 1) + " A"}`, { "font-size": 13, "font-weight": 700, fill: "#990000", class: "rot" });
+  }
+}
+function panell() {
+  const r = regim(st.Mr, st.V, 0), R = v => st.ex ? `<span class="res">${v}</span>` : v;
+  const nom = { ind: "Excitació independent", der: "Excitació en derivació", ser: "Excitació en sèrie" }[st.t];
+  $("#badge").textContent = r.atura ? "Motor bloquejat" : nom; $("#badge").className = "badge " + (r.atura ? "b-mal" : "");
+  $("#expl").innerHTML = { ind: "L'inductor té una font pròpia: el flux és constant i la velocitat gairebé no depèn de la càrrega.", der: "L'inductor està en paral·lel amb l'induït: I = I<sub>i</sub> + I<sub>exc</sub>. Velocitat gairebé constant.", ser: "L'inductor està en sèrie amb l'induït: el flux creix amb la intensitat. Gran parell d'arrencada, però en buit s'embala." }[st.t];
+  if (r.atura) { $("#calc").innerHTML = "El parell resistent és massa gran per a aquesta tensió: el motor no gira i E′ = 0."; $("#dades").innerHTML = ""; return; }
+  const kE = st.t === "ser" ? `k<sub>s</sub> · I · ω` : `k · ω`;
+  $("#calc").innerHTML = (st.t === "der" ? `I<sub>exc</sub> = V / R<sub>exc</sub> = ${R(fm(r.Iex, 3) + " A")}<br>` : "") +
+    `I<sub>i</sub> = ${R(fm(r.Ii, 2) + " A")} &nbsp; I = ${R(fm(r.I, 2) + " A")}<br>` +
+    `E′ = V − I<sub>i</sub>·${st.t === "ser" ? "(R<sub>i</sub> + R<sub>s</sub>)" : "R<sub>i</sub>"} = <span class="r">${R(fm(r.E, 2) + " V")}</span><br>` +
+    `ω = E′ / (${kE.replace(" · ω", "")}) = ${R(fm(r.w, 2) + " rad/s")} → n = <span class="r">${R(fm(RPM(r.w), 0) + " rpm")}</span>`;
+  $("#dades").innerHTML =
+    `<tr><th>P absorbida = V · I</th><td>${R(fm(r.Pabs) + " W")}</td></tr>` +
+    `<tr><th>P mecànica interna = E′ · I<sub>i</sub></th><td>${R(fm(r.Pmi) + " W")}</td></tr>` +
+    `<tr><th>P útil = M<sub>r</sub> · ω</th><td class="gran">${R(fm(r.Pu) + " W")}</td></tr>` +
+    `<tr><th>Rendiment η</th><td class="gran">${R(fm(r.eta * 100, 1) + " %")}</td></tr>` +
+    `<tr><th>Constant E′ / n</th><td>${R(fm(r.E / RPM(r.w), 4) + " V/rpm")}</td></tr>`;
+  $("#ex").setAttribute("aria-pressed", st.ex);
+}
+function tot() {
+  $("#Vv").textContent = fm(st.V) + " V"; $("#Mrv").textContent = fm(st.Mr, 1) + " N·m";
+  $("#RexL").innerHTML = st.t === "ser" ? "R<sub>s</sub> sèrie (Ω)" : "R<sub>exc</sub> (Ω)";
+  $("#KL").innerHTML = st.t === "ser" ? "k<sub>s</sub> (V·s/rad·A)" : "k (V·s/rad)";
+  $("#K").value = st.t === "ser" ? st.Ks : st.K; $("#Rex").value = st.Rex;
+  dibuixa(); panell();
+}
+const setT = seg($("#tipus"), k => {
+  if (k === "ser" && st.t !== "ser") st.Rex = 0.3; if (k !== "ser" && st.t === "ser") st.Rex = 230;
+  st.t = k; if (k === "ser" && st.Mr < 3) { st.Mr = 10; $("#Mr").value = 10; } tot(); });
+const setG = seg($("#graf"), k => { st.graf = k; tot(); });
+$("#V").addEventListener("input", e => { st.V = +e.target.value; tot(); });
+$("#Mr").addEventListener("input", e => { st.Mr = +e.target.value; if (st.t === "ser" && st.Mr < 1) st.Mr = 1; tot(); });
+[["Ri", "Ri"], ["Rex", "Rex"], ["Mf", "Mf"], ["Ra", "Ra"]].forEach(([id, k]) => $("#" + id).addEventListener("change", e => { const v = num(e.target.value); if (v >= 0 && isFinite(v)) { st[k] = k === "Rex" || k === "Ri" ? Math.max(0.01, v) : v; tot(); } }));
+$("#K").addEventListener("change", e => { const v = num(e.target.value); if (v > 0) { if (st.t === "ser") st.Ks = v; else st.K = v; tot(); } });
+$("#ex").addEventListener("click", () => { st.ex = !st.ex; tot(); });
+$("#arr").addEventListener("click", () => {
+  setG("a"); st.graf = "a";
+  const serie = simula();
+  if (redueix) { st.dyn = null; tot(); return; }
+  st.dyn = { serie, k: 1, ara: { I: serie[0].I, w: 0, Ii: serie[0].I } };
+  const t0 = performance.now(), T = serie[serie.length - 1].t;
+  const pas = n => {
+    const t = (n - t0) / 1000; const k = Math.min(serie.length, Math.floor(t / T * serie.length) + 1);
+    const q = serie[k - 1]; st.dyn.k = k; st.dyn.ara = { I: q.I, w: q.w, Ii: st.t === "der" ? q.I - st.V / st.Rex : q.I };
+    dibuixa(); if (k < serie.length) requestAnimationFrame(pas); else { st.dyn = null; tot(); }
+  };
+  requestAnimationFrame(pas);
+});
+/* gir del rotor */
+let last = performance.now();
+function gira(n) { const dt = Math.min(0.1, (n - last) / 1000); last = n;
+  const w = st.dyn ? st.dyn.ara.w : (regim(st.Mr).atura ? 0 : regim(st.Mr).w);
+  if (!redueix && w > 0) { st.ang += dt * w / 25; const rr = S.querySelector("g g"); if (rr) rr.setAttribute("transform", `rotate(${st.ang * 180 / Math.PI} 300 140)`); }
+  requestAnimationFrame(gira); }
+requestAnimationFrame(gira);
+
+/* Reptes */
+function carrega(o) { Object.assign(st, o); setT(st.t); $("#V").value = st.V; $("#Mr").value = st.Mr; $("#Ri").value = st.Ri; $("#Mf").value = st.Mf; $("#Ra").value = st.Ra; tot(); $("#sim").scrollIntoView({ behavior: "smooth" }); }
+const R = [
+  { o: "Tipus PAU", c: { t: "der", V: 230, Ri: 0.4, Rex: 230, K: 1.4107, Mf: 1.273, Mr: 28.35, Ra: 0, graf: "c" },
+    t: "Un motor de CC en derivació s'alimenta a 230 V i absorbeix 22 A girant a 1.500 rpm. R<sub>i</sub> = 0,4 Ω, R<sub>exc</sub> = 230 Ω i les pèrdues mecàniques són de 200 W. Calcula: a) I<sub>exc</sub> i I<sub>i</sub>; b) la fcem E′; c) la potència útil i el rendiment; d) el parell útil.",
+    s: "a) I<sub>exc</sub> = 230/230 = <b>1 A</b>, I<sub>i</sub> = 22 − 1 = <b>21 A</b>. b) E′ = 230 − 21 · 0,4 = <b>221,6 V</b>. c) P<sub>mi</sub> = 221,6 · 21 = 4.653,6 W → P<sub>u</sub> = 4.653,6 − 200 = <b>4.453,6 W</b>. P<sub>abs</sub> = 230 · 22 = 5.060 W → <b>η = 88 %</b>. d) ω = 157,08 rad/s → <b>M<sub>u</sub> = 28,35 N·m</b>." },
+  { o: "Tipus PAU", c: { t: "der", V: 230, Ri: 0.4, Rex: 230, K: 1.4107, Mf: 1.273, Mr: 28.35, Ra: 5.08, graf: "a" },
+    t: "Per al motor anterior, quina intensitat absorbiria l'induït en arrencar directament? Quina resistència d'arrencada cal perquè la intensitat de l'induït no superi el doble de la nominal?",
+    s: "En arrencar E′ = 0: I<sub>arr</sub> = 230 / 0,4 = <b>575 A</b> (més de 27 vegades la nominal). Amb 2 · 21 = 42 A: R<sub>i</sub> + R<sub>a</sub> = 230/42 = 5,48 Ω → <b>R<sub>a</sub> = 5,08 Ω</b>. Prem «Arrenca» per comparar-ho." },
+  { o: "Repàs", c: { t: "ser", V: 120, Ri: 0.35, Rex: 0.25, Ks: 0.04297, Mf: 0.5, Mr: 16.69, Ra: 0, graf: "c" },
+    t: "Un motor sèrie de 120 V té R<sub>i</sub> = 0,35 Ω i R<sub>s</sub> = 0,25 Ω. Absorbeix 20 A a 1.200 rpm. Calcula la fcem, la potència absorbida, les pèrdues al coure i la potència mecànica interna.",
+    s: "E′ = 120 − 20 · (0,35 + 0,25) = <b>108 V</b>. P<sub>abs</sub> = 120 · 20 = <b>2.400 W</b>. P<sub>Cu</sub> = 20² · 0,6 = <b>240 W</b>. P<sub>mi</sub> = 108 · 20 = <b>2.160 W</b> (= 2.400 − 240)." },
+  { o: "Repàs", c: { t: "der", V: 230, Ri: 0.4, Rex: 230, K: 1.4107, Mf: 1.273, Mr: 5, Ra: 0, graf: "c" },
+    t: "Amb el motor del repte 1, què passa amb la velocitat i amb la intensitat si la càrrega baixa de 28,35 a 5 N·m? Raona-ho amb V = E′ + I<sub>i</sub> R<sub>i</sub> i comprova-ho.",
+    s: "El parell que ha de fer és més petit, i per això I<sub>i</sub> = (5 + 1,27)/1,41 baixa a <b>4,44 A</b>. Llavors E′ = 230 − 4,44 · 0,4 = 228,2 V i la velocitat puja una mica, fins a <b>1.545 rpm</b>. En derivació, la velocitat gairebé no canvia." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(b => b.addEventListener("click", () => { const c = R[+b.dataset.r].c; carrega(c); setG(c.graf); }));
+reptes();
+tot();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

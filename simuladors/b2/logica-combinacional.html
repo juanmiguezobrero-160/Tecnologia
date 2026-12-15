@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lògica combinacional: de la taula de veritat al circuit (2n Batx)</title>
+<meta name="description" content="Simulador de lògica combinacional: taula de veritat, funció canònica, mapa de Karnaugh amb els grups, funció simplificada i circuit amb portes AND, OR i NOT o només NAND.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc{padding:16px}
+.esc>svg{aspect-ratio:auto}
+.dalt{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start}
+.tv{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:#fff}
+.tv th,.tv td{border:1.5px solid #000;padding:2px 9px;text-align:center;min-width:30px}
+.tv th{background:var(--t);color:var(--c)}
+.tv td.o{cursor:pointer;font-weight:700}
+.tv td.o:hover{background:var(--t)}
+.tv td.o.u{background:#c9daf8;color:#1155cc}
+.tv td.o.x{color:#b45f06}
+.tv tr.ara td{box-shadow:inset 0 0 0 2px var(--s)}
+.tv td.m{color:#595959;font-size:12px}
+.km{border-collapse:collapse;font-size:17px;background:#fff;position:relative}
+.km th{font-size:14px;color:var(--c);padding:3px 8px;font-weight:700}
+.km td.c{border:1.5px solid #000;width:52px;height:52px;text-align:center;font-weight:700;cursor:pointer;position:relative}
+.km td.c small{position:absolute;left:3px;top:1px;font-size:10px;color:#999;font-weight:400}
+.km td.c.u{color:#1155cc}
+.km td.c.x{color:#b45f06}
+.dalt .sub{display:table}
+.kwrap{position:relative;display:inline-block}
+.kwrap svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.expr{font-size:18px;line-height:1.7;font-variant-numeric:tabular-nums;word-break:break-word}
+.no{text-decoration:overline;text-decoration-thickness:1.5px}
+.circuit{margin-top:14px;border-top:var(--bt) solid #000;padding-top:10px}
+.circuit svg{width:100%;height:auto;display:block}
+.entrades{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.entrades button{min-width:58px}
+.amaga .res{filter:blur(7px);user-select:none}
+.camp select{width:16em}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Lògica combinacional - De la taula de veritat al circuit</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria 3 o 4 variables i omple la columna de la <b>sortida</b> de la taula de veritat: cada clic canvia entre 0, 1 i X (indiferent). També pots carregar un enunciat de la PAU.</li>
+    <li>El simulador escriu la <b>funció canònica</b> (suma de productes), agrupa els uns al <b>mapa de Karnaugh</b> i dona la <b>funció simplificada</b>.</li>
+    <li>A sota hi ha el <b>circuit</b> amb portes AND, OR i NOT o només amb NAND. Canvia les entrades per veure per on passa l'1.</li>
+    <li>Amb <b>Mode exercici</b> s'amaguen la funció, els grups i el circuit: fes-ho a la llibreta i després comprova-ho.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Lògica combinacional">
+    <div class="esc" id="esc">
+      <div class="dalt">
+        <div><p class="sub">Taula de veritat</p><table class="tv" id="tv"></table></div>
+        <div><p class="sub">Mapa de Karnaugh</p><div class="kwrap" id="kwrap"><table class="km" id="km"></table><svg id="kg"></svg></div>
+          <p class="nota" style="margin-top:10px;max-width:300px">També pots fer clic a les caselles del mapa. El número petit és el del minterme.</p></div>
+      </div>
+      <div class="circuit"><p class="sub" id="cTitol">Circuit</p><svg id="circ" role="img" aria-label="Circuit lògic de la funció simplificada"></svg></div>
+    </div>
+    <div class="pan" id="pan">
+      <div><span class="badge" id="badge"></span></div>
+      <p class="sub">Funció canònica (suma de productes)</p>
+      <p class="expr res" id="fCan"></p>
+      <p class="def res" id="fSig"></p>
+      <p class="sub">Funció simplificada</p>
+      <p class="expr res" id="fSim" style="font-size:22px;font-weight:700;color:var(--c)"></p>
+      <p class="def res" id="fGr"></p>
+      <p class="sub">Prova el circuit</p>
+      <div class="entrades" id="ent"></div>
+      <p class="def" id="sortida"></p>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Variables</p><div class="seg" id="nv"><button type="button" data-k="3" aria-pressed="false">3 (a, b, c)</button><button type="button" data-k="4" aria-pressed="true">4 (a, b, c, d)</button></div></div>
+      <label class="camp"><span class="sub">Enunciats</span><select id="ex"><option value="">Tria un enunciat…</option></select></label>
+      <div><p class="sub">Circuit</p><div class="seg" id="tipus"><button type="button" data-k="aon" aria-pressed="true">AND, OR i NOT</button><button type="button" data-k="nand" aria-pressed="false">Només NAND</button></div></div>
+      <div class="files"><button type="button" class="boto" id="nou">Funció a l'atzar</button><button type="button" class="boto" id="buida">Tot a 0</button><button type="button" class="boto" id="exer" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
+  <p class="intro">Fes la taula, la funció, el mapa i el circuit a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara en mode exercici amb l'enunciat.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Funció canònica</b><p>Suma de productes (mintermes): un producte per cada fila on la sortida val 1. La variable va negada si val 0.</p></div>
+    <div><b>Mapa de Karnaugh</b><p>Les files i les columnes segueixen el codi Gray (00, 01, 11, 10). Agrupa uns en grups de 1, 2, 4, 8… tan grans com puguis. Els extrems són veïns.</p></div>
+    <div><b>Simplificació</b><p>En cada grup desapareixen les variables que canvien de valor. Les X es poden fer servir com a 1 si ajuden a fer grups més grans.</p></div>
+    <div><b>Només NAND</b><p>Una suma de productes es fa amb dues capes de NAND: F = ¬(¬(P₁) · ¬(P₂) · …). Un NOT és una NAND amb les entrades unides.</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+const V = ["a", "b", "c", "d"];
+const st = { n: 4, f: Array(16).fill(0), tipus: "aon", ex: false, in: [0, 0, 0, 0] };
+const N = () => 1 << st.n;
+const bit = (m, i) => (m >> (st.n - 1 - i)) & 1; /* i = 0 és la variable a (MSB) */
+
+/* ---------- Quine-McCluskey ---------- */
+function qm(ones, dc) {
+  const n = st.n; if (!ones.length) return [];
+  let grup = [...new Set([...ones, ...dc])].map(m => ({ v: m, mask: 0, ms: [m] }));
+  const primers = []; let k = 0;
+  while (grup.length && k++ < 6) {
+    const usat = new Set(), seg = [], vist = new Set();
+    for (let i = 0; i < grup.length; i++) for (let j = i + 1; j < grup.length; j++) {
+      const A = grup[i], B = grup[j]; if (A.mask !== B.mask) continue;
+      const d = A.v ^ B.v; if (d && !(d & (d - 1))) {
+        usat.add(i); usat.add(j);
+        const v = A.v & ~d, mask = A.mask | d, key = v + ":" + mask;
+        if (!vist.has(key)) { vist.add(key); seg.push({ v, mask, ms: [...new Set([...A.ms, ...B.ms])] }); }
+      }
+    }
+    grup.forEach((g, i) => { if (!usat.has(i)) primers.push(g); });
+    grup = seg;
+  }
+  /* cobertura mínima: provem combinacions de mida creixent */
+  const P = primers.filter(p => p.ms.some(m => ones.includes(m)));
+  const cobreix = sel => ones.every(m => sel.some(p => p.ms.includes(m)));
+  const cost = sel => sel.reduce((s, p) => s + (n - popc(p.mask)), 0);
+  for (let r = 1; r <= P.length; r++) {
+    let millor = null;
+    comb(P.length, r, idx => { const sel = idx.map(i => P[i]); if (cobreix(sel) && (!millor || cost(sel) < cost(millor))) millor = sel; });
+    if (millor) return millor.sort((a, b) => popc(b.mask) - popc(a.mask) || clau(a).localeCompare(clau(b)));
+  }
+  return P;
+}
+function clau(p) { let k = ""; for (let i = 0; i < st.n; i++) { const b = 1 << (st.n - 1 - i); k += p.mask & b ? "z" : p.v & b ? "a" : "b"; } return k; }
+function popc(x) { let c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+function comb(n, r, f, ini = 0, acc = []) { if (acc.length === r) { f(acc); return; } for (let i = ini; i < n; i++) { acc.push(i); comb(n, r, f, i + 1, acc); acc.pop(); } }
+/* Termes: llista de [variable, negada] */
+function termeDe(p) { const t = []; for (let i = 0; i < st.n; i++) { const b = 1 << (st.n - 1 - i); if (!(p.mask & b)) t.push([i, !(p.v & b)]); } return t; }
+const lit = ([i, neg]) => neg ? `<span class="no">${V[i]}</span>` : V[i];
+const prod = t => t.length ? t.map(lit).join("·") : "1";
+
+/* ---------- Mapa de Karnaugh ---------- */
+const GRAY = [0, 1, 3, 2];
+function kGeo() { return st.n === 3 ? { R: [0, 1], C: GRAY, rv: "a", cv: "bc", rb: 1, cb: 2 } : { R: GRAY, C: GRAY, rv: "ab", cv: "cd", rb: 2, cb: 2 }; }
+const cellM = (r, c) => { const g = kGeo(); return (g.R[r] << g.cb) | g.C[c]; };
+const bin = (v, b) => v.toString(2).padStart(b, "0");
+const COLS = ["#1155cc", "#990000", "#38761d", "#b45f06", "#741b47", "#134f5c", "#7f6000", "#0b5394"];
+
+function pinta() {
+  const n = st.n, ones = [], dc = [];
+  for (let m = 0; m < N(); m++) { if (st.f[m] === 1) ones.push(m); if (st.f[m] === 2) dc.push(m); }
+  const sol = qm(ones, dc);
+  const actual = st.in.slice(0, n).reduce((s, b, i) => s | (b << (n - 1 - i)), 0);
+  /* Taula */
+  $("#tv").innerHTML = `<thead><tr><th class="m">m</th>${V.slice(0, n).map(v => `<th>${v}</th>`).join("")}<th>F</th></tr></thead><tbody>` +
+    Array.from({ length: N() }, (_, m) => `<tr class="${m === actual ? "ara" : ""}"><td class="m">${m}</td>${V.slice(0, n).map((_, i) => `<td>${bit(m, i)}</td>`).join("")}<td class="o ${st.f[m] === 1 ? "u" : st.f[m] === 2 ? "x" : ""}" data-m="${m}" tabindex="0" role="button" aria-label="Sortida per al minterme ${m}">${["0", "1", "X"][st.f[m]]}</td></tr>`).join("") + "</tbody>";
+  /* Mapa */
+  const g = kGeo();
+  $("#km").innerHTML = `<tr><th style="text-align:right">${g.rv}\\${g.cv}</th>${g.C.map(c => `<th>${bin(c, g.cb)}</th>`).join("")}</tr>` +
+    g.R.map((r, ri) => `<tr><th>${bin(r, g.rb)}</th>${g.C.map((c, ci) => { const m = cellM(ri, ci); return `<td class="c ${st.f[m] === 1 ? "u" : st.f[m] === 2 ? "x" : ""}" data-m="${m}"><small>${m}</small>${["", "1", "X"][st.f[m]]}</td>`; }).join("")}</tr>`).join("");
+  $$("#tv td.o, #km td.c").forEach(td => { const f = () => { const m = +td.dataset.m; st.f[m] = (st.f[m] + 1) % 3; pinta(); }; td.addEventListener("click", f); td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); });
+  grups(sol);
+  /* Funcions */
+  $("#fCan").innerHTML = ones.length ? ones.map(m => prod(Array.from({ length: n }, (_, i) => [i, !bit(m, i)]))).join(" + ") : "F = 0 (cap fila val 1)";
+  $("#fSig").innerHTML = `F = Σ m(${ones.join(", ")})${dc.length ? ` + Σ X(${dc.join(", ")})` : ""}`;
+  const simp = sol.length ? (sol.length === 1 && !termeDe(sol[0]).length ? "1" : sol.map(p => prod(termeDe(p))).join(" + ")) : "0";
+  $("#fSim").innerHTML = "F = " + simp;
+  $("#fGr").innerHTML = sol.length ? `${sol.length} ${sol.length === 1 ? "grup" : "grups"}: ` + sol.map((p, i) => `<b style="color:${COLS[i % 8]}">${p.ms.length} caselles → ${prod(termeDe(p))}</b>`).join(", ") : "";
+  const nPortes = sol.filter(p => termeDe(p).length > 1).length + (sol.length > 1 ? 1 : 0);
+  $("#badge").textContent = `${ones.length} uns - ${nPortes} portes ${st.tipus === "nand" ? "NAND" : "AND/OR"}`;
+  /* Entrades */
+  $("#ent").innerHTML = V.slice(0, n).map((v, i) => `<button type="button" class="boto${st.in[i] ? " actiu" : ""}" data-i="${i}" aria-pressed="${!!st.in[i]}">${v} = ${st.in[i]}</button>`).join("");
+  $$("#ent button").forEach(b => b.addEventListener("click", () => { st.in[+b.dataset.i] ^= 1; pinta(); }));
+  const out = sol.some(p => termeDe(p).every(([i, neg]) => st.in[i] === (neg ? 0 : 1)));
+  $("#sortida").innerHTML = `Fila ${actual} de la taula → <b>F = ${st.ex ? "?" : out ? 1 : 0}</b>`;
+  circuit(sol, out);
+  $("#pan").classList.toggle("amaga", st.ex); $("#exer").setAttribute("aria-pressed", st.ex);
+  $("#exer").textContent = st.ex ? "Mostra la solució" : "Mode exercici";
+}
+function trams(s, L) { const v = [...s].sort((a, b) => a - b), out = []; v.forEach(x => { const t = out[out.length - 1]; if (t && t[1] === x - 1) t[1] = x; else out.push([x, x]); }); return out; }
+function grups(sol) {
+  const sv = $("#kg"); sv.innerHTML = ""; if (st.ex) return;
+  const km = $("#km"), w = $("#kwrap").getBoundingClientRect(); sv.setAttribute("viewBox", `0 0 ${w.width} ${w.height}`);
+  const cells = [...km.querySelectorAll("td.c")], g = kGeo(), nc = g.C.length;
+  sol.forEach((p, k) => {
+    const rs = new Set(), cs = new Set();
+    p.ms.forEach(m => { const r = g.R.indexOf(m >> g.cb), c = g.C.indexOf(m & ((1 << g.cb) - 1)); rs.add(r); cs.add(c); });
+    const pad = 4 + (k % 4) * 3;
+    trams(rs).forEach(([r0, r1]) => trams(cs).forEach(([c0, c1]) => {
+      const a = cells[r0 * nc + c0].getBoundingClientRect(), b = cells[r1 * nc + c1].getBoundingClientRect();
+      el("rect", { x: a.left - w.left + pad, y: a.top - w.top + pad, width: b.right - a.left - 2 * pad, height: b.bottom - a.top - 2 * pad, rx: 12, fill: COLS[k % 8], "fill-opacity": .1, stroke: COLS[k % 8], "stroke-width": 2.5 }, sv);
+    }));
+  });
+}
+/* ---------- Circuit ---------- */
+function circuit(sol, out) {
+  const S = $("#circ"); S.innerHTML = "";
+  const n = st.n, nand = st.tipus === "nand";
+  $("#cTitol").textContent = nand ? "Circuit només amb portes NAND" : "Circuit amb portes AND, OR i NOT";
+  if (st.ex) { S.setAttribute("viewBox", "0 0 700 60"); tx(S, 350, 36, "Amagat en mode exercici", { "font-size": 15, "text-anchor": "middle", fill: "#595959" }); return; }
+  const termes = sol.map(termeDe);
+  if (!termes.length || (termes.length === 1 && !termes[0].length)) { S.setAttribute("viewBox", "0 0 700 60"); tx(S, 350, 36, termes.length ? "F = 1: la sortida sempre val 1" : "F = 0: la sortida sempre val 0", { "font-size": 15, "text-anchor": "middle" }); return; }
+  /* quines variables calen negades */
+  const negs = new Set(); termes.forEach(t => t.forEach(([i, ng]) => { if (ng) negs.add(i); }));
+  const usades = new Set(); termes.forEach(t => t.forEach(([i]) => usades.add(i)));
+  const buses = []; V.slice(0, n).forEach((v, i) => { if (!usades.has(i)) return; buses.push({ i, neg: false }); if (negs.has(i)) buses.push({ i, neg: true }); });
+  const bx0 = 50, bdx = 34, yTop = 60, gh = Math.max(26, 16 + 9 * Math.max(...termes.map(t => t.length))), gap = 14;
+  const yG = k => yTop + 40 + k * (gh + gap) + gh / 2;
+  const H = yG(termes.length - 1) + gh / 2 + 30;
+  const xAnd = bx0 + buses.length * bdx + 40, xOr = xAnd + 150, W = xOr + 170;
+  S.setAttribute("viewBox", `0 0 ${W} ${Math.max(H, 200)}`);
+  const val = b => b.neg ? 1 - st.in[b.i] : st.in[b.i];
+  const COL = v => v ? "#1155cc" : "#000", SW = v => v ? 3 : 1.6;
+  /* busos */
+  buses.forEach((b, k) => {
+    const x = bx0 + k * bdx, v = val(b);
+    if (!b.neg) { tx(S, x, 20, V[b.i], { "font-size": 16, "font-weight": 700, "text-anchor": "middle" }); el("line", { x1: x, y1: 26, x2: x, y2: H - 10, stroke: COL(v), "stroke-width": SW(v) }, S); }
+    else {
+      const xs = x - bdx; el("line", { x1: xs, y1: 34, x2: x, y2: 34, stroke: COL(1 - v), "stroke-width": SW(1 - v) }, S);
+      porta(S, x, 46, nand ? "nandnot" : "not", 1 - v, v, true);
+      el("line", { x1: x, y1: 62, x2: x, y2: H - 10, stroke: COL(v), "stroke-width": SW(v) }, S);
+      const t = tx(S, x + 6, 72, V[b.i], { "font-size": 13, "font-weight": 700 }); el("line", { x1: x + 6, y1: 60, x2: x + 14, y2: 60, stroke: "#000", "stroke-width": 1.3 }, S);
+    }
+  });
+  /* portes de primer nivell */
+  const sortides = [];
+  termes.forEach((t, k) => {
+    const y = yG(k), vals = t.map(([i, ng]) => ng ? 1 - st.in[i] : st.in[i]), pv = vals.every(Boolean) ? 1 : 0;
+    if (t.length === 1) {
+      const b = buses.findIndex(q => q.i === t[0][0] && q.neg === t[0][1]), x = bx0 + b * bdx;
+      el("circle", { cx: x, cy: y, r: 3.5, fill: COL(pv) }, S);
+      if (nand) { /* cal invertir per a la segona capa NAND */
+        el("line", { x1: x, y1: y, x2: xAnd, y2: y, stroke: COL(pv), "stroke-width": SW(pv) }, S);
+        porta(S, xAnd + 30, y, "nand1", pv, 1 - pv); sortides.push({ y, v: 1 - pv, xo: xAnd + 70 });
+      } else { el("line", { x1: x, y1: y, x2: xAnd + 70, y2: y, stroke: COL(pv), "stroke-width": SW(pv) }, S); sortides.push({ y, v: pv, xo: xAnd + 70 }); }
+      return;
+    }
+    t.forEach(([i, ng], j) => {
+      const b = buses.findIndex(q => q.i === i && q.neg === ng), x = bx0 + b * bdx, yy = y - gh / 2 + 8 + j * ((gh - 16) / Math.max(1, t.length - 1)), v = vals[j];
+      el("circle", { cx: x, cy: yy, r: 3.5, fill: COL(v) }, S);
+      el("line", { x1: x, y1: yy, x2: xAnd, y2: yy, stroke: COL(v), "stroke-width": SW(v) }, S);
+    });
+    porta(S, xAnd, y, nand ? "nand" : "and", null, nand ? 1 - pv : pv, false, gh);
+    sortides.push({ y, v: nand ? 1 - pv : pv, xo: xAnd + 70 });
+  });
+  /* segon nivell */
+  const yc = (yG(0) + yG(termes.length - 1)) / 2, F = out ? 1 : 0;
+  if (termes.length === 1) {
+    const s = sortides[0];
+    if (nand) { el("line", { x1: s.xo, y1: s.y, x2: xOr, y2: s.y, stroke: COL(s.v), "stroke-width": SW(s.v) }, S); porta(S, xOr + 30, s.y, "nand1", s.v, F); }
+    else el("line", { x1: s.xo, y1: s.y, x2: xOr + 70, y2: s.y, stroke: COL(F), "stroke-width": SW(F) }, S);
+    el("line", { x1: xOr + 70, y1: s.y, x2: W - 40, y2: s.y, stroke: COL(F), "stroke-width": SW(F) }, S);
+    tx(S, W - 34, s.y + 6, "F", { "font-size": 18, "font-weight": 700, fill: COL(F) });
+    return;
+  }
+  const gh2 = Math.max(40, termes.length * 14 + 10);
+  sortides.forEach((s, k) => {
+    const yy = yc - gh2 / 2 + 8 + k * ((gh2 - 16) / Math.max(1, termes.length - 1)), xm = s.xo + 20 + k * 6;
+    el("path", { d: `M${s.xo} ${s.y} H${xm} V${yy} H${xOr + (nand ? 0 : 8)}`, fill: "none", stroke: COL(s.v), "stroke-width": SW(s.v) }, S);
+  });
+  porta(S, xOr, yc, nand ? "nand" : "or", null, F, false, gh2);
+  el("line", { x1: xOr + 70, y1: yc, x2: W - 40, y2: yc, stroke: COL(F), "stroke-width": SW(F) }, S);
+  tx(S, W - 34, yc + 6, "F", { "font-size": 18, "font-weight": 700, fill: COL(F) });
+}
+function porta(S, x, y, t, vin, vout, petit, h) {
+  h = h || 30;
+  const g = el("g", {}, S), fill = "#fff", stroke = "#000";
+  if (t === "not" || t === "nandnot") {
+    if (t === "not") el("path", { d: `M${x - 9} ${y - 12} L${x + 9} ${y - 12} L${x} ${y + 4} Z`, fill, stroke, "stroke-width": 1.6 }, g);
+    else el("path", { d: `M${x - 9} ${y - 12} H${x + 9} V${y - 4} A9 9 0 0 1 ${x - 9} ${y - 4} Z`, fill, stroke, "stroke-width": 1.6 }, g);
+    el("circle", { cx: x, cy: y + (t === "not" ? 8 : 9), r: 4, fill, stroke, "stroke-width": 1.6 }, g);
+    el("line", { x1: x - 34, y1: y - 12, x2: x - 34, y2: y - 12, stroke }, g);
+    el("path", { d: `M${x - 34} ${y - 12} H${x - 30} M${x} ${y - 24} V${y - 12}`, stroke: "#000", fill: "none" }, g);
+    el("path", { d: `M${x - 34} ${y - 12} V${y - 22} H${x} V${y - 12}`, fill: "none", stroke: vout ? "#000" : "#1155cc", "stroke-width": vout ? 1.6 : 3 }, g);
+    return;
+  }
+  if (t === "nand1") { /* NAND amb les entrades unides (inversor) */
+    el("path", { d: `M${x - 30} ${y - 15} H${x - 8} A15 15 0 0 1 ${x - 8} ${y + 15} H${x - 30} Z`, fill, stroke, "stroke-width": 1.8 }, g);
+    el("circle", { cx: x + 12, cy: y, r: 4, fill, stroke, "stroke-width": 1.6 }, g);
+    el("path", { d: `M${x - 40} ${y} V${y - 8} H${x - 30} M${x - 40} ${y} V${y + 8} H${x - 30}`, fill: "none", stroke: vin ? "#1155cc" : "#000", "stroke-width": vin ? 3 : 1.6 }, g);
+    el("line", { x1: x + 16, y1: y, x2: x + 40, y2: y, stroke: vout ? "#1155cc" : "#000", "stroke-width": vout ? 3 : 1.6 }, g);
+    return;
+  }
+  const x1 = x + 50;
+  if (t === "and" || t === "nand") el("path", { d: `M${x} ${y - h / 2} H${x1 - h / 2} A${h / 2} ${h / 2} 0 0 1 ${x1 - h / 2} ${y + h / 2} H${x} Z`, fill, stroke, "stroke-width": 1.8 }, g);
+  else el("path", { d: `M${x} ${y - h / 2} Q${x + 30} ${y - h / 2} ${x1} ${y} Q${x + 30} ${y + h / 2} ${x} ${y + h / 2} Q${x + 12} ${y} ${x} ${y - h / 2} Z`, fill, stroke, "stroke-width": 1.8 }, g);
+  const xo = t === "nand" ? x1 + 8 : x1;
+  if (t === "nand") el("circle", { cx: x1 + 4, cy: y, r: 4, fill, stroke, "stroke-width": 1.6 }, g);
+  el("line", { x1: xo, y1: y, x2: x + 70, y2: y, stroke: vout ? "#1155cc" : "#000", "stroke-width": vout ? 3 : 1.6 }, g);
+}
+
+/* ---------- Enunciats ---------- */
+const mk = (n, f) => { const a = Array(16).fill(0); for (let m = 0; m < (1 << n); m++) a[m] = f(m); return a; };
+const bits = (m, n) => Array.from({ length: n }, (_, i) => (m >> (n - 1 - i)) & 1);
+const EX = [
+  { k: "pau24j", n: 4, o: "PAU 2024 juny", t: "Un motor es posa en marxa amb quatre polsadors a, b, c i d (1 = activat). El motor ha d'estar en marxa (out = 1) si dos o més polsadors estan activats.", f: m => bits(m, 4).reduce((s, x) => s + x, 0) >= 2 ? 1 : 0 },
+  { k: "pau24l", n: 4, o: "PAU 2024 juliol", t: "Un circuit detecta si un nombre de 0 a 15, codificat amb 4 bits (a, b, c, d), és primer. Els primers són 2, 3, 5, 7, 11 i 13.", f: m => [2, 3, 5, 7, 11, 13].includes(m) ? 1 : 0 },
+  { k: "pau25j", n: 4, o: "PAU 2025 juny", t: "Un comitè de 4 membres (president A, vocals B i C, secretari D) vota un candidat. S'accepta si hi ha més vots a favor que en contra; en cas d'empat decideix el vot del president.", f: m => { const b = bits(m, 4), s = b.reduce((x, y) => x + y, 0); return s > 2 || (s === 2 && b[0]) ? 1 : 0; } },
+  { k: "pau25l", n: 4, o: "PAU 2025 juliol", t: "En un edifici de 16 plantes (0 a 15), un sistema avisa si l'ascensor és a les plantes 5, 7, 8, 11, 13 o 15.", f: m => [5, 7, 8, 11, 13, 15].includes(m) ? 1 : 0 },
+  { k: "pau26", n: 3, o: "PAU 2026", t: "Accés a un laboratori: a = 1 si és horabaixa, b = 1 si la targeta és correcta, c = 1 si el codi del teclat és correcte. Al matí cal el codi correcte; a l'horabaixa, la targeta correcta.", f: m => { const [a, b, c] = bits(m, 3); return (a ? b : c) ? 1 : 0; } },
+  { k: "bcd", n: 4, o: "Repàs", t: "Un circuit rep un dígit BCD (0 a 9) amb a, b, c, d i dona 1 si el nombre és múltiple de 3 (0 no compta). Les combinacions 10 a 15 no es donen mai: fes-les servir com a indiferents (X).", f: m => m > 9 ? 2 : (m && m % 3 === 0) ? 1 : 0 },
+];
+$("#ex").innerHTML += EX.map((e, i) => `<option value="${i}">${e.o}</option>`).join("");
+function carrega(i, ex) { const e = EX[i]; st.n = e.n; setN(e.n); st.f = mk(e.n, e.f); st.ex = !!ex; st.in = [0, 0, 0, 0]; pinta(); }
+$("#ex").addEventListener("change", e => { if (e.target.value !== "") carrega(+e.target.value, false); e.target.value = ""; });
+const setN = seg($("#nv"), k => { st.n = +k; st.f = Array(16).fill(0); pinta(); });
+seg($("#tipus"), k => { st.tipus = k; pinta(); });
+$("#nou").addEventListener("click", () => { for (let m = 0; m < 16; m++) st.f[m] = m < N() && Math.random() < 0.45 ? 1 : 0; pinta(); });
+$("#buida").addEventListener("click", () => { st.f = Array(16).fill(0); pinta(); });
+$("#exer").addEventListener("click", () => { st.ex = !st.ex; pinta(); });
+window.addEventListener("resize", () => pinta());
+
+/* ---------- Reptes ---------- */
+const SOL = {
+  pau24j: "F = Σm(3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15). Simplificada: <b>F = ab + ac + ad + bc + bd + cd</b> (6 grups de 4).",
+  pau24l: "F = Σm(2, 3, 5, 7, 11, 13). Simplificada: <b>F = <span class=\"no\">a</span><span class=\"no\">b</span>c + <span class=\"no\">a</span>cd + <span class=\"no\">b</span>cd + b<span class=\"no\">c</span>d</b>. El 7 també es pot agrupar amb el 5: <span class=\"no\">a</span>bd en lloc de <span class=\"no\">a</span>cd (mateix cost).",
+  pau25j: "F = Σm(7, 9, 10, 11, 12, 13, 14, 15). Simplificada: <b>F = ab + ac + ad + bcd</b>.",
+  pau25l: "F = Σm(5, 7, 8, 11, 13, 15). Simplificada: <b>F = bd + acd + a<span class=\"no\">b</span><span class=\"no\">c</span><span class=\"no\">d</span></b>.",
+  pau26: "F = Σm(1, 3, 6, 7). Simplificada: <b>F = <span class=\"no\">a</span>c + ab</b>.",
+  bcd: "F = Σm(3, 6, 9) + ΣX(10…15). Simplificada: <b>F = ad + <span class=\"no\">b</span>cd + bc<span class=\"no\">d</span></b> (les X permeten fer grups més grans).",
+};
+$("#reptes").innerHTML = EX.map((e, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${e.t} a) Taula de veritat. b) Funció no simplificada. c) Mapa de Karnaugh i funció simplificada. d) Circuit amb portes AND, OR i NOT.<span class="orig">${e.o}</span></p><p class="resp" id="s${i}" hidden>${SOL[e.k]}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(b => b.addEventListener("click", () => { carrega(+b.dataset.r, true); $("#sim").scrollIntoView({ behavior: "smooth" }); }));
+reptes();
+carrega(4, false);
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>
