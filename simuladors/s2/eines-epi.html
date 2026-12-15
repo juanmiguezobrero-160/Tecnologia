@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eines i EPI al taller (S2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --orange-800:#b45f06;--orange-500:#e69138;--orange-100:#fce5cd;--orange-300:#f9cb9c;--orange-900:#783f04;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--card-neutral:#efefef;
+  --green-tint:#d9ead3;--green-ink:#38761d;--red-tint:#f4cccc;--red-ink:#990000;--info-tint:#c9daf8;--blue-ink:#1155cc;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;width:clamp(220px,30vw,270px);height:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:46px;padding:0 16px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.boto{min-height:44px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.pestanyes{margin:0 0 -2px;position:relative;z-index:1}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.maq[hidden]{display:none}
+.zona{border-right:var(--bt) solid var(--ink);padding:16px;min-height:420px}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan p{margin:0}
+.quadern{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px;background:var(--orange-100);display:flex;gap:12px;align-items:baseline}
+.quadern .etq{font:700 20px/1 var(--font-label);text-transform:uppercase;color:var(--orange-900);white-space:nowrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;align-self:flex-start}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}.b-blau{background:var(--info-tint);color:var(--blue-ink)}
+.nom-gran{font-size:24px;font-weight:700;line-height:1.1;margin:0}
+.fitxa{border-collapse:collapse;width:100%;font-size:15px}
+.fitxa th,.fitxa td{border:1.5px solid #000;padding:6px 8px;text-align:left;vertical-align:top}
+.fitxa th{background:var(--orange-100);color:var(--orange-800);width:34%}
+.compte{margin:0;padding:8px 10px;background:var(--red-tint);color:var(--red-ink);font-size:15px}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gran{font:700 34px/1 var(--font-label);color:var(--orange-800);margin:0}
+
+/* Panell d'eines */
+.panell{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:8px;padding:12px;border:var(--bt) solid var(--ink);
+  background-color:#e8d5b5;background-image:radial-gradient(circle,#8a6a45 2.2px,transparent 2.6px);background-size:22px 22px;background-position:11px 11px}
+.eina{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px 4px;background:rgba(255,255,255,.55);border:var(--bt) solid transparent;border-radius:0;cursor:pointer;font:inherit;color:inherit;min-height:96px}
+.eina:hover{background:rgba(255,255,255,.85);border-color:var(--ink)}
+.eina svg{width:100%;height:auto;max-height:86px;display:block}
+.eina.alta{grid-row:span 2}
+.eina.ample{grid-column:span 2}
+.eina.alta svg{max-height:200px}
+.eina .rot{font-size:13px;font-weight:700;line-height:1.1;text-align:center;min-height:1.1em}
+.eina .rot.amagat{visibility:hidden}
+.eina.sel{background:var(--orange-300);border-color:var(--ink)}
+.eina.be{background:var(--green-tint);border-color:var(--green-ink)}
+.eina.mal{background:var(--red-tint);border-color:var(--red-ink)}
+@keyframes sacseja{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.eina.mal{animation:sacseja .25s 2}
+
+/* Famílies */
+.safata{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;padding:8px;border:var(--bt) dashed var(--ink);min-height:70px;background:var(--card-neutral)}
+.carta{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;background:#fff;border:1.5px solid var(--ink);border-radius:0;cursor:pointer;font:700 12.5px/1.1 var(--font-sans);color:var(--ink);text-align:center}
+.carta svg{width:100%;max-width:84px;height:46px;display:block}
+.carta:hover{background:var(--orange-100)}
+.carta.sel{background:var(--orange-500);outline:3px solid var(--ink);outline-offset:-1px}
+.carta.be{background:var(--green-tint);border-color:var(--green-ink)}
+.carta.mal{background:var(--red-tint);border-color:var(--red-ink)}
+.families{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.familia{border:var(--bt) solid var(--ink);display:flex;flex-direction:column;cursor:pointer;background:#fff;min-height:130px}
+.familia.desti{outline:3px dashed var(--orange-800);outline-offset:2px}
+.familia h4{margin:0;padding:6px 8px;background:var(--orange-500);font-size:15px;line-height:1.15;border-bottom:var(--bt) solid var(--ink)}
+.familia .dins{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px;padding:6px;flex:1}
+.familia .dins .carta{font-size:11.5px}
+.familia .dins .carta svg{height:34px}
+
+/* EPI */
+.epi-zona{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:start}
+.figura{border:var(--bt) solid var(--ink);background:linear-gradient(#fff 0 78%,#efefef 78%);aspect-ratio:240/400;width:100%}
+.figura svg{width:100%;height:100%;display:block}
+.epis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.epis button{min-height:64px;padding:4px 6px;background:#fff;border:var(--bt) solid var(--ink);border-radius:0;font:700 14px/1.15 var(--font-sans);cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.epis button small{font-weight:300;font-size:12px}
+.epis button:hover{background:var(--orange-100)}
+.epis button[aria-pressed=true]{background:var(--orange-500)}
+.epis button.falta{outline:3px solid var(--blue-ink);outline-offset:-5px}
+.epis button.sobra{outline:3px dashed #000;outline-offset:-6px}
+.epis button.perill{background:var(--red-tint);color:var(--red-ink)}
+.sits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:var(--bt) solid var(--ink);margin:0 0 12px}
+.sits button{min-height:46px;background:#fff;border:0;border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);font:700 16px var(--font-sans);cursor:pointer;color:var(--ink);border-radius:0}
+.sits button:nth-child(4n){border-right:0}
+.sits button:nth-last-child(-n+4){border-bottom:0}
+.sits button[aria-pressed=true]{background:var(--orange-500)}
+.sits button.fet::after{content:" ✓";color:var(--green-ink)}
+.situacio{margin:0 0 12px;padding:10px 12px;border:var(--bt) solid var(--ink);font-size:17px}
+.situacio b.t{display:block;font-size:19px;margin-bottom:2px}
+.retro{list-style:none;margin:0;padding:0;font-size:15px}
+.retro li{padding:5px 0;border-bottom:1px solid var(--grey-300)}
+
+/* Resultats */
+.res{border-collapse:collapse;width:100%;max-width:760px;font-size:16px}
+.res th,.res td{border:var(--bt) solid #000;padding:8px 10px;text-align:left}
+.res th{background:var(--orange-100);color:var(--orange-800)}
+.res td.v{font-weight:700;text-align:center;width:22%}
+
+@media(max-width:980px){.maq{grid-template-columns:minmax(0,1fr)}.zona{border-right:0;border-bottom:var(--bt) solid var(--ink)}.panell{grid-template-columns:repeat(4,minmax(0,1fr))}.families{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.panell{grid-template-columns:repeat(3,minmax(0,1fr))}.epi-zona{grid-template-columns:minmax(0,1fr)}.figura{max-width:240px;margin:0 auto}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.sits{grid-template-columns:repeat(2,minmax(0,1fr))}.sits button:nth-child(2n){border-right:0}.quadern{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s2-tecno-capcalera.png" width="1064" height="134" alt="Tecnologia i digitalització I, S2">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Eines i EPI al taller</td></tr></table>
+
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li><b>Panell d'eines.</b> Toca cada eina per saber com es diu, a quina família pertany, per a què serveix i amb què has d'anar alerta. Quan les sapigueu, feis el <b>repte</b>: trobau l'eina que us demanen.</li>
+    <li><b>Famílies.</b> Toca una eina i després la família on va. Quan les tengueu totes, prem <b>Comprova</b>.</li>
+    <li><b>EPI.</b> Tria una situació de feina i vesteix el treballador amb els equips de protecció que necessita. Prem <b>Comprova</b>.</li>
+    <li>Al final, copiau la taula de <b>resultats</b> i les tasques de cada apartat al quadern.</li>
+  </ol>
+
+  <h2 class="s2-section"><span class="num">2.</span> <b>Al taller</b></h2>
+  <div class="seg pestanyes" id="pest" role="group" aria-label="Apartats">
+    <button data-p="panell" aria-pressed="true">A - Panell d'eines</button>
+    <button data-p="fam" aria-pressed="false">B - Famílies</button>
+    <button data-p="epi" aria-pressed="false">C - EPI</button>
+  </div>
+
+  <!-- A. PANELL -->
+  <section class="maq" id="p-panell" aria-label="Panell d'eines">
+    <div class="zona"><div class="panell" id="panell"></div></div>
+    <div class="pan" id="pan-panell">
+      <div class="barra">
+        <button class="boto" id="bNoms" aria-pressed="false">Mostra els noms</button>
+        <button class="boto" id="bRepte">Comença el repte</button>
+      </div>
+      <div id="info"></div>
+    </div>
+    <div class="quadern"><span class="etq">Al quadern</span><span>Tria <b>4 eines</b> de famílies diferents. Dibuixa-les i escriu-ne el <b>nom</b>, <b>per a què serveixen</b> i una <b>norma de seguretat</b>.</span></div>
+  </section>
+
+  <!-- B. FAMÍLIES -->
+  <section class="maq" id="p-fam" aria-label="Famílies d'eines" hidden>
+    <div class="zona">
+      <span class="s2-sub">Eines per classificar</span>
+      <div class="safata" id="safata" style="margin-top:8px"></div>
+      <div class="families" id="families"></div>
+    </div>
+    <div class="pan">
+      <p class="gran" id="famCompte">0 / 21</p>
+      <p id="famTxt">Toca una eina de la safata i després la família on va. Si t'has equivocat, toca-la dins la família i torna a la safata.</p>
+      <div class="barra">
+        <button class="boto" id="bComprova">Comprova</button>
+        <button class="boto" id="bReinicia">Torna a començar</button>
+      </div>
+      <p class="nota">Les famílies agrupen les eines segons la <b>funció</b>: tallar, colpejar, foradar, subjectar, cargolar, mesurar, unir...</p>
+    </div>
+    <div class="quadern"><span class="etq">Al quadern</span><span>Fes una <b>taula de 2 columnes</b>: a l'esquerra les 8 famílies i a la dreta les eines de cada una.</span></div>
+  </section>
+
+  <!-- C. EPI -->
+  <section class="maq" id="p-epi" aria-label="Equips de protecció individual" hidden>
+    <div class="zona">
+      <div class="sits" id="sits" role="group" aria-label="Situacions"></div>
+      <p class="situacio" id="situacio"></p>
+      <div class="epi-zona">
+        <div class="figura"><svg id="fig" viewBox="0 0 240 400" role="img" aria-label="Treballador amb els EPI triats"></svg></div>
+        <div>
+          <div class="epis" id="epis"></div>
+          <div class="barra" style="margin-top:12px">
+            <button class="boto" id="bEpiComp">Comprova</button>
+            <button class="boto" id="bEpiTreu">Treu-ho tot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pan">
+      <p class="nota"><b>EPI</b> vol dir <b>Equip de Protecció Individual</b>: el porta el treballador per protegir-se d'un o més riscos. Hi ha EPI <b>integrals</b> (protegeixen tot el cos) i <b>parcials</b> (protegeixen una part del cos).</p>
+      <div id="epiInfo"></div>
+      <div id="epiRes"></div>
+    </div>
+    <div class="quadern"><span class="etq">Al quadern</span><span>Escriu què vol dir <b>EPI</b> i la diferència entre <b>integrals</b> i <b>parcials</b>. Després, per a cada situació, apunta <b>els EPI que calen i per què</b>.</span></div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Resultats</b> de l'estació</h2>
+  <p style="margin:0 0 10px">Copiau aquesta taula al quadern quan acabeu.</p>
+  <table class="res">
+    <tr><th>Apartat</th><th>Què heu fet</th><th>Resultat</th></tr>
+    <tr><td>A - Panell d'eines</td><td>Eines trobades al repte a la primera</td><td class="v" id="rA">-</td></tr>
+    <tr><td>B - Famílies</td><td>Eines ben classificades en comprovar</td><td class="v" id="rB">-</td></tr>
+    <tr><td>C - EPI</td><td>Situacions resoltes</td><td class="v" id="rC">0 / 8</td></tr>
+  </table>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const M = '#c7ccd1', MF = '#7d858c', MM = '#aab1b8', F = '#d9a66b', T = '#e69138', R = '#cc0000', G = '#f1c232', B = '#3d85c6';
+const dents = (x1, y1, x2, y2, n, h) => { let d = `M${x1} ${y1}`; for (let i = 1; i <= n; i++) { const t = i / n, tm = (i - .5) / n; d += `L${x1 + (x2 - x1) * tm} ${y1 + (y2 - y1) * tm + h}L${x1 + (x2 - x1) * t} ${y1 + (y2 - y1) * t}`; } return d; };
+const ratlles = (x0, x1, y0, y1, pas, dx) => { let s = ''; for (let x = x0; x <= x1; x += pas) s += `M${x} ${y0}L${x + dx} ${y1}`; return s; };
+const marques = (x0, x1, y, pas, curt, llarg, cada) => { let s = '', i = 0; for (let x = x0; x <= x1; x += pas, i++) s += `M${x} ${y}V${y + (i % cada === 0 ? llarg : curt)}`; return s; };
+const gruix = (d, c, w) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w + 4}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+
+const FAM = [
+  { id: 'tall', nom: 'Tall' },
+  { id: 'perc', nom: 'Percussió' },
+  { id: 'abr', nom: 'Abrasió i fricció' },
+  { id: 'perf', nom: 'Perforació' },
+  { id: 'agaf', nom: 'Agafar o retenir' },
+  { id: 'carg', nom: 'Cargolar' },
+  { id: 'mes', nom: 'Mesurar, traçar i marcar' },
+  { id: 'unir', nom: 'Unir' }
+];
+
+const EINES = [
+  { id: 'martell', nom: 'Martell', f: 'perc', us: 'Clavar i desclavar claus.', compte: 'Agafa\'l per l\'extrem del mànec i comprova que el cap no balla.',
+    d: `<rect x="12" y="45" width="116" height="12" rx="5" fill="${F}"/><path d="M122 62 Q120 78 106 88 L112 93 Q132 80 140 62 Z" fill="${MF}"/><rect x="122" y="38" width="18" height="26" fill="${MF}"/><rect x="117" y="12" width="28" height="30" rx="2" fill="${MF}"/>` },
+  { id: 'serra', ample: true, nom: 'Serra', f: 'tall', us: 'Fer talls rectes en llistons i taulons de fusta.', compte: 'Subjecta la peça amb el cargol de banc i comença el tall a poc a poc.',
+    d: `<path d="M46 30 L152 40 L152 62 L46 68 Z" fill="${M}"/><path d="${dents(46, 68, 152, 62, 16, 5)}" fill="${M}"/><path d="M8 30 Q8 20 18 20 H50 V78 H18 Q8 78 8 68 Z" fill="${F}"/><rect x="18" y="34" width="18" height="30" rx="9" fill="#fff"/><circle cx="44" cy="40" r="2.5" fill="${MF}"/><circle cx="44" cy="58" r="2.5" fill="${MF}"/>` },
+  { id: 'peu', nom: 'Peu de rei', f: 'mes', us: 'Mesurar amb precisió (fins a dècimes de mil·límetre) gruixos, diàmetres i profunditats.', compte: 'Tanca\'l amb suavitat: és un instrument de precisió i es desajusta si cau.',
+    d: `<rect x="20" y="30" width="136" height="14" fill="${M}"/><path d="${marques(40, 150, 30, 4, 4, 8, 5)}" stroke-width="1"/><path d="M20 44 H34 V86 L28 92 H20 Z" fill="${M}"/><path d="M22 30 V12 L30 18 V30 Z" fill="${M}"/><rect x="52" y="26" width="36" height="24" fill="${MM}"/><path d="M52 50 H64 V92 L58 86 H52 Z" fill="${MM}"/><path d="M54 26 V10 L60 16 V26 Z" fill="${MM}"/><circle cx="78" cy="56" r="5" fill="${MF}"/>` },
+  { id: 'tisores', nom: 'Tisores', f: 'tall', us: 'Tallar xapa metàl·lica prima, cartró i plàstic.', compte: 'Les vores de la xapa tallada fan tall: empra guants.',
+    d: `${gruix('M70 48 L14 30', R, 9)}${gruix('M70 52 L14 70', R, 9)}<path d="M68 44 L152 47 L70 55 Z" fill="${M}"/><path d="M70 46 L150 53 L68 56 Z" fill="${MM}"/><circle cx="72" cy="50" r="5" fill="${MF}"/>` },
+  { id: 'tornavis', nom: 'Tornavís', f: 'carg', us: 'Cargolar i descargolar cargols amb ranura (pla) o en creu (estrella).', compte: 'La punta ha de coincidir amb el cap del cargol. No aguantis la peça amb la mà davant de la punta.',
+    d: `<path d="M10 38 Q10 32 18 32 H62 Q70 34 72 42 V58 Q70 66 62 68 H18 Q10 68 10 62 Z" fill="${T}"/><path d="M22 40 H60 M22 50 H60 M22 60 H60" stroke-width="1.2"/><rect x="72" y="46" width="66" height="8" fill="${M}"/><path d="M138 46 L154 48 V52 L138 54 Z" fill="${M}"/>` },
+  { id: 'trepant', nom: 'Trepant de columna', f: 'perf', alta: true, vb: '0 0 100 160', us: 'Fer forats precisos i perpendiculars en fusta, metall o plàstic.', compte: 'Peça ben subjecta, ulleres, cabell recollit i MAI guants: es poden enganxar a la broca.',
+    d: `<rect x="62" y="30" width="12" height="112" fill="${M}"/><rect x="8" y="140" width="84" height="12" fill="${B}"/><rect x="58" y="96" width="22" height="16" fill="${MF}"/><rect x="14" y="100" width="50" height="8" fill="${MF}"/><path d="M12 20 H86 V58 H12 Z" fill="${B}"/><rect x="40" y="4" width="40" height="18" fill="${B}"/><rect x="26" y="58" width="12" height="12" fill="${MF}"/><path d="M32 70 V92" stroke-width="3"/><path d="M86 42 L97 54" stroke-width="4"/><circle cx="97" cy="54" r="3" fill="#000"/><circle cx="22" cy="32" r="5" fill="${R}"/><rect x="20" y="40" width="8" height="10" fill="#38761d"/>` },
+  { id: 'llima', nom: 'Llima', f: 'abr', us: 'Rebaixar, polir i ajustar peces de metall o de fusta. Per a la fusta, la llima de dents grosses es diu raspa.', compte: 'Mai sense mànec: la punta de ferro es pot clavar a la mà.',
+    d: `<path d="M8 42 Q8 38 14 38 H44 L50 44 V56 L44 62 H14 Q8 62 8 58 Z" fill="${F}"/><rect x="46" y="42" width="8" height="16" fill="${MF}"/><path d="M54 42 H138 L152 47 V53 L138 58 H54 Z" fill="${MM}"/><path d="${ratlles(58, 134, 42, 58, 5, 5)}${ratlles(63, 139, 42, 58, 5, -5)}" stroke-width=".8"/>` },
+  { id: 'cargol', nom: 'Cargol de banc', f: 'agaf', us: 'Subjectar fort les peces al banc mentre les serres, llimes o foradam.', compte: 'Posa fustes a les mordasses per no marcar les peces delicades.',
+    d: `<rect x="30" y="78" width="112" height="9" fill="${MF}"/><rect x="40" y="56" width="92" height="22" fill="${B}"/><rect x="110" y="24" width="26" height="36" fill="${B}"/><rect x="60" y="24" width="26" height="36" fill="${B}"/><rect x="86" y="24" width="5" height="22" fill="${M}"/><rect x="105" y="24" width="5" height="22" fill="${M}"/><rect x="24" y="40" width="36" height="7" fill="${M}"/><rect x="18" y="16" width="7" height="56" rx="3" fill="${M}"/><circle cx="21.5" cy="16" r="5" fill="${MF}"/><circle cx="21.5" cy="72" r="5" fill="${MF}"/>` },
+  { id: 'flexometre', nom: 'Flexòmetre', f: 'mes', us: 'Mesurar longituds grans, de centímetres a metres. També en diuen "metre".', compte: 'Recull la cinta a poc a poc: el ganxo pot fer mal.',
+    d: `<rect x="70" y="58" width="78" height="12" fill="#fff2cc"/><path d="${marques(74, 146, 58, 4, 3, 7, 5)}" stroke-width="1"/><path d="M146 52 H153 V76 H146 Z" fill="${M}"/><rect x="12" y="22" width="60" height="58" rx="12" fill="${G}"/><circle cx="42" cy="51" r="16" fill="${MF}"/><circle cx="42" cy="51" r="5" fill="${M}"/><rect x="46" y="16" width="16" height="8" fill="${R}"/>` },
+  { id: 'tenalles', nom: 'Tenalles', f: 'tall', us: 'Arrencar claus i tallar filferro.', compte: 'Fes palanca de costat i sense estirar de cop.',
+    d: `${gruix('M110 46 L14 40', R, 7)}${gruix('M110 54 L14 60', R, 7)}<path d="M106 50 C106 28 152 26 152 46 L136 48 C132 38 116 40 116 50 Z" fill="${MF}"/><path d="M106 50 C106 72 152 74 152 54 L136 52 C132 62 116 60 116 50 Z" fill="${MF}"/><circle cx="112" cy="50" r="4" fill="${M}"/>` },
+  { id: 'pistola', nom: 'Pistola de cola termofusible', f: 'unir', us: 'Unir peces amb cola calenta, que es fon a partir d\'unes barres de cola.', compte: 'El broquet i la cola cremen: deixa-la damunt el suport, mai ajaguda.',
+    d: `<rect x="4" y="30" width="28" height="10" fill="#f3f3f3"/><path d="M60 44 H90 L82 92 H56 Z" fill="${B}"/><path d="M95 44 Q100 58 92 64 L88 61 Q93 52 90 44 Z" fill="${G}"/><path d="M30 24 H128 Q140 24 140 36 V44 H30 Q22 44 22 34 Q22 24 30 24 Z" fill="${B}"/><path d="M140 30 H150 L157 34 L150 38 H140 Z" fill="${M}"/>` },
+  { id: 'alicates', nom: 'Alicates universals', f: 'agaf', us: 'Agafar, doblegar i tallar fils i peces petites.', compte: 'No les facis servir de martell ni per cargolar.',
+    d: `${gruix('M100 46 L14 38', R, 8)}${gruix('M100 54 L14 62', B, 8)}<path d="M96 40 Q112 38 120 44 L152 47 V53 L120 56 Q112 62 96 60 Z" fill="${MF}"/><path d="M122 50 H150" stroke-width="1.5"/><path d="M126 46 V48 M132 46 V48 M138 47 V49" stroke-width="1"/><circle cx="106" cy="50" r="4" fill="${M}"/>` },
+  { id: 'cuter', nom: 'Cúter', f: 'tall', us: 'Tallar paper, cartró i plàstic prim.', compte: 'Talla sempre cap enfora, guiant-te amb el regle d\'acer, i amaga la fulla quan acabis.',
+    d: `<path d="M114 42 H140 L154 58 H114 Z" fill="${M}"/><path d="M124 42 L134 58 M132 42 L142 58" stroke-width="1.2"/><rect x="12" y="38" width="104" height="24" rx="6" fill="${G}"/><rect x="50" y="31" width="20" height="9" rx="2" fill="${MF}"/><path d="M22 46 H44 M22 54 H44" stroke-width="1.2"/>` },
+  { id: 'escaire', nom: 'Escaire de fuster', f: 'mes', us: 'Traçar línies perpendiculars i comprovar angles rectes.', compte: 'Recolza bé la fusta de l\'escaire contra la vora de la peça.',
+    d: `<rect x="42" y="28" width="112" height="14" fill="${M}"/><path d="${marques(48, 150, 28, 5, 3, 6, 4)}" stroke-width="1"/><rect x="20" y="20" width="24" height="72" fill="${F}"/><circle cx="32" cy="32" r="2.5" fill="${MF}"/><circle cx="32" cy="80" r="2.5" fill="${MF}"/>` },
+  { id: 'massa', nom: 'Massa', f: 'perc', us: 'Donar cops forts, per exemple damunt un cisell o per encaixar peces.', compte: 'Mantén els dits lluny de la zona del cop i agafa-la amb les dues mans si cal.',
+    d: `<rect x="12" y="45" width="96" height="12" rx="5" fill="${F}"/><rect x="104" y="16" width="40" height="70" rx="4" fill="${MF}"/><path d="M110 22 H138 M110 80 H138" stroke-width="1.2"/>` },
+  { id: 'clau-fixa', nom: 'Clau fixa', f: 'carg', us: 'Estrènyer i afluixar femelles i cargols de cap hexagonal.', compte: 'Tria la mida exacta: si balla, es fa malbé el cap del cargol.',
+    d: `<rect x="48" y="44" width="70" height="12" rx="4" fill="${M}"/><path d="M14 36 Q14 28 22 28 H44 Q56 28 56 40 V60 Q56 72 44 72 H22 Q14 72 14 64 V58 H32 V42 H14 Z" fill="${M}"/><path d="M148 38 Q148 32 142 32 H122 Q112 32 112 42 V58 Q112 68 122 68 H142 Q148 68 148 62 V57 H134 V43 H148 Z" fill="${M}"/>` },
+  { id: 'barrina', nom: 'Barrina', f: 'perf', us: 'Fer forats petits a mà en la fusta, per exemple per començar un cargol.', compte: 'Gira-la sense forçar i mantén-la ben dreta.',
+    d: `<rect x="30" y="46" width="82" height="8" fill="${M}"/><rect x="110" y="45" width="36" height="10" fill="${M}"/><path d="${ratlles(112, 140, 45, 55, 6, 6)}" stroke-width="1.2"/><path d="M146 45 L158 50 L146 55 Z" fill="${M}"/><rect x="10" y="16" width="22" height="68" rx="9" fill="${F}"/>` },
+  { id: 'serjant', nom: 'Serjant', f: 'agaf', us: 'Subjectar peces a la taula o mantenir-les pressionades mentre s\'asseca la cola.', compte: 'Estreny prou, però sense deformar la peça.',
+    d: `<rect x="20" y="14" width="132" height="10" fill="${M}"/><rect x="136" y="14" width="16" height="60" fill="${R}"/><rect x="40" y="14" width="16" height="60" fill="${R}"/><path d="M36 66 H100" stroke-width="4"/><rect x="100" y="58" width="6" height="16" fill="${MF}"/><rect x="130" y="58" width="6" height="16" fill="${MF}"/><rect x="6" y="58" width="32" height="16" rx="6" fill="${F}"/>` },
+  { id: 'regle', ample: true, nom: 'Regle graduat d\'acer', f: 'mes', us: 'Mesurar i traçar línies rectes. També serveix de guia per al cúter.', compte: 'Llegeix la mida mirant-la de cara, no de costat.',
+    d: `<rect x="6" y="38" width="148" height="22" rx="2" fill="${M}"/><path d="${marques(12, 136, 38, 4, 4, 9, 5)}" stroke-width="1"/><circle cx="146" cy="52" r="3.5" fill="#fff"/>` },
+  { id: 'serra-marq', nom: 'Serra de marqueteria', f: 'tall', us: 'Fer talls corbs i retallar figures en fusta prima (contraxapat).', compte: 'La fulla ha d\'anar ben tensada i amb les dents cap al mànec.',
+    d: `${gruix('M46 74 V22 Q46 16 52 16 H134 Q140 16 140 22 V74', MF, 6)}<path d="M46 74 H140" stroke-width="1.4"/><rect x="40" y="68" width="12" height="12" fill="${MF}"/><rect x="134" y="68" width="12" height="12" fill="${MF}"/><rect x="8" y="66" width="34" height="16" rx="7" fill="${F}"/>` },
+  { id: 'allen', nom: 'Clau Allen', f: 'carg', us: 'Cargolar cargols que tenen al cap un forat hexagonal.', compte: 'Fica-la fins al fons del forat abans de fer força.',
+    d: `${gruix('M34 22 V68 Q34 78 44 78 H142', '#434a50', 8)}` }
+];
+
+const ico = (e, cls) => `<svg viewBox="${e.vb || '0 0 160 100'}" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${e.d}</svg>`;
+const famNom = id => FAM.find(f => f.id === id).nom;
+const perId = id => EINES.find(e => e.id === id);
+
+/* ---------- Pestanyes ---------- */
+$('pest').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  $('pest').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  ['panell', 'fam', 'epi'].forEach(p => $('p-' + p).hidden = p !== b.dataset.p);
+});
+
+/* ---------- A. Panell ---------- */
+let noms = false, repte = null, triada = null;
+$('panell').innerHTML = EINES.map(e => `<button class="eina${e.alta ? ' alta' : ''}${e.ample ? ' ample' : ''}" data-id="${e.id}" aria-label="${noms ? e.nom : 'Eina'}">${ico(e)}<span class="rot amagat">${e.nom}</span></button>`).join('');
+const botonsEina = [...$('panell').querySelectorAll('.eina')];
+function pintaNoms() {
+  botonsEina.forEach(b => { const e = perId(b.dataset.id); const veure = (noms && !repte) || (repte && repte.fets.has(e.id)) || (!repte && triada === e.id);
+    b.querySelector('.rot').classList.toggle('amagat', !veure); b.setAttribute('aria-label', veure ? e.nom : 'Eina sense nom'); });
+}
+function fitxa(e) {
+  return `<p class="nom-gran">${e.nom}</p>
+    <table class="fitxa"><tr><th>Família</th><td>${famNom(e.f)}</td></tr><tr><th>Per a què serveix</th><td>${e.us}</td></tr></table>
+    <p class="compte"><b>Compte!</b> ${e.compte}</p>`;
+}
+function infoInicial() {
+  $('info').innerHTML = `<p class="nom-gran">Toca una eina</p><p>Al panell hi ha les <b>21 eines</b> del taller. Toca-les una a una per descobrir com es diuen i per a què serveixen.</p>`;
+}
+$('bNoms').addEventListener('click', () => { noms = !noms; $('bNoms').setAttribute('aria-pressed', String(noms)); pintaNoms(); });
+function barreja(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+$('bRepte').addEventListener('click', () => {
+  if (repte) { atura(); return; }
+  repte = { ordre: barreja(EINES.map(e => e.id)), i: 0, errors: 0, primera: 0, errAra: false, fets: new Set() };
+  $('bRepte').textContent = 'Atura el repte'; $('bRepte').classList.add('actiu'); $('bNoms').disabled = true;
+  botonsEina.forEach(b => b.classList.remove('sel', 'be', 'mal'));
+  pintaNoms(); pintaRepte();
+});
+function atura() {
+  repte = null; $('bRepte').textContent = 'Comença el repte'; $('bRepte').classList.remove('actiu'); $('bNoms').disabled = false;
+  botonsEina.forEach(b => b.classList.remove('be', 'mal')); pintaNoms(); infoInicial();
+}
+function pintaRepte(msg) {
+  const r = repte;
+  if (r.i >= r.ordre.length) {
+    $('rA').textContent = `${r.primera} / ${EINES.length}`;
+    $('info').innerHTML = `<span class="badge b-ok">Repte acabat</span><p class="gran">${r.primera} / ${EINES.length}</p><p>Heu trobat <b>${r.primera}</b> eines a la primera i heu fet <b>${r.errors}</b> errors. Apuntau-ho a la taula de resultats.</p>`;
+    $('bRepte').textContent = 'Torna a començar'; $('bRepte').classList.remove('actiu'); $('bNoms').disabled = false;
+    repte = null; return;
+  }
+  const e = perId(r.ordre[r.i]);
+  $('info').innerHTML = `<span class="badge b-blau">Repte ${r.i + 1} de ${EINES.length}</span><p>Trobau al panell:</p><p class="nom-gran" style="font-size:30px">${e.nom}</p>
+    <p class="nota">Pista: és de la família <b>${famNom(e.f)}</b>.</p>${msg || ''}<p>A la primera: <b>${r.primera}</b> - Errors: <b>${r.errors}</b></p>`;
+}
+$('panell').addEventListener('click', ev => {
+  const b = ev.target.closest('.eina'); if (!b) return;
+  const e = perId(b.dataset.id);
+  if (repte) {
+    const r = repte, obj = r.ordre[r.i];
+    if (r.fets.has(e.id)) return;
+    if (e.id === obj) {
+      if (!r.errAra) r.primera++;
+      r.fets.add(e.id); b.classList.remove('mal'); b.classList.add('be'); r.i++; r.errAra = false; pintaNoms();
+      pintaRepte(`<p class="compte" style="background:var(--green-tint);color:var(--green-ink)"><b>Molt bé!</b> Era ${e.nom.toLowerCase()}.</p>`);
+    } else {
+      r.errors++; r.errAra = true; b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal');
+      setTimeout(() => b.classList.remove('mal'), 700);
+      pintaRepte(`<p class="compte">Aquesta no: és ${e.nom.toLowerCase()}. Tornau-ho a provar.</p>`);
+    }
+    return;
+  }
+  triada = e.id;
+  botonsEina.forEach(x => x.classList.toggle('sel', x === b));
+  $('info').innerHTML = fitxa(e); pintaNoms();
+});
+infoInicial();
+
+/* ---------- B. Famílies ---------- */
+let llocs = {}, selFam = null, comprovat = false;
+$('families').innerHTML = FAM.map(f => `<div class="familia" data-f="${f.id}" role="button" tabindex="0" aria-label="Família ${f.nom}"><h4>${f.nom}</h4><div class="dins"></div></div>`).join('');
+const ordreFam = barreja(EINES.map(e => e.id));
+const carta = e => `<button class="carta${selFam === e.id ? ' sel' : ''}${comprovat && llocs[e.id] ? (llocs[e.id] === e.f ? ' be' : ' mal') : ''}" data-id="${e.id}">${ico(e)}${e.nom}</button>`;
+function pintaFam() {
+  $('safata').innerHTML = ordreFam.filter(id => !llocs[id]).map(id => carta(perId(id))).join('') || '<p style="margin:6px;font-weight:700">Totes classificades! Prem Comprova.</p>';
+  document.querySelectorAll('.familia').forEach(div => {
+    div.classList.toggle('desti', !!selFam);
+    div.querySelector('.dins').innerHTML = ordreFam.filter(id => llocs[id] === div.dataset.f).map(id => carta(perId(id))).join('');
+  });
+  const n = Object.keys(llocs).length;
+  $('famCompte').textContent = `${n} / ${EINES.length}`;
+}
+document.querySelector('#p-fam .zona').addEventListener('click', ev => {
+  const c = ev.target.closest('.carta'), fam = ev.target.closest('.familia');
+  if (c) {
+    ev.stopPropagation();
+    if (llocs[c.dataset.id] && !selFam) { delete llocs[c.dataset.id]; comprovat = false; pintaFam(); return; }
+    if (llocs[c.dataset.id] && selFam && fam) { llocs[selFam] = fam.dataset.f; selFam = null; comprovat = false; pintaFam(); return; }
+    selFam = selFam === c.dataset.id ? null : c.dataset.id; pintaFam(); return;
+  }
+  if (fam && selFam) { llocs[selFam] = fam.dataset.f; selFam = null; comprovat = false; $('famTxt').textContent = 'Toca una altra eina de la safata.'; pintaFam(); }
+});
+document.querySelector('#p-fam .zona').addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('familia')) { ev.preventDefault(); ev.target.click(); } });
+$('bComprova').addEventListener('click', () => {
+  comprovat = true; selFam = null;
+  const be = EINES.filter(e => llocs[e.id] === e.f).length, fetes = Object.keys(llocs).length;
+  $('rB').textContent = `${be} / ${EINES.length}`;
+  $('famTxt').innerHTML = be === EINES.length ? '<b>Perfecte!</b> Totes les eines són a la seva família.'
+    : `<b>${be}</b> ben classificades${fetes < EINES.length ? ` (en falten ${EINES.length - fetes} per col·locar)` : ''}. Les vermelles no hi van: toca-les per tornar-les a la safata.`;
+  pintaFam();
+});
+$('bReinicia').addEventListener('click', () => { llocs = {}; selFam = null; comprovat = false; $('famTxt').textContent = 'Toca una eina de la safata i després la família on va.'; pintaFam(); });
+pintaFam();
+
+/* ---------- C. EPI ---------- */
+const EPI = [
+  { id: 'casc', nom: 'Casc', t: 'parcial', part: 'Cap', quan: 'Quan et pot caure alguna cosa damunt o et pots donar un cop al cap (obres, magatzems).' },
+  { id: 'ulleres', nom: 'Ulleres', t: 'parcial', part: 'Ulls', quan: 'Quan poden saltar estelles, encenalls, pols o espurnes.' },
+  { id: 'pantalla', nom: 'Pantalla facial', t: 'parcial', part: 'Cara', quan: 'Quan poden saltar espurnes o esquitxos a tota la cara (radial, metall fos).' },
+  { id: 'oida', nom: 'Protectors d\'oïda', t: 'parcial', part: 'Orelles', quan: 'Amb molt de soroll: màquines, polidores, radials. Poden ser taps o orelleres.' },
+  { id: 'mascareta', nom: 'Mascareta', t: 'parcial', part: 'Nas i boca', quan: 'Amb pols, fums o partícules tòxiques a l\'aire (polir, pintar amb esprai).' },
+  { id: 'guants', nom: 'Guants', t: 'parcial', part: 'Mans', quan: 'Contra talls, calor o productes químics. MAI amb màquines que giren, com el trepant.' },
+  { id: 'botes', nom: 'Botes de seguretat', t: 'parcial', part: 'Peus', quan: 'Quan et pot caure un objecte pesant als peus o pots trepitjar claus.' },
+  { id: 'arnes', nom: 'Arnès anticaiguda', t: 'integral', part: 'Tot el cos', quan: 'Quan treballes en altura i et pots caure.' },
+  { id: 'roba', nom: 'Roba de protecció', t: 'integral', part: 'Tot el cos', quan: 'Contra calor i foc, productes químics o riscos elèctrics.' }
+];
+const SIT = [
+  { t: 'Foradar una peça amb el trepant de columna', d: 'La broca gira molt de pressa i fa saltar encenalls.', cal: ['ulleres'], no: { guants: 'Els guants es poden enganxar a la broca i estirar-te la mà.' }, extra: 'A més: cabell recollit, mànigues arromangades i sense polseres.' },
+  { t: 'Polir una taula amb la polidora elèctrica', d: 'La polidora fa molt de renou i aixeca molta pols de fusta.', cal: ['ulleres', 'mascareta', 'oida'] },
+  { t: 'Tallar xapa d\'alumini amb les tisores', d: 'Les vores de la xapa tallada són com ganivets.', cal: ['guants'] },
+  { t: 'Tallar un tub de ferro amb la radial', d: 'La radial fa molt de renou i llança espurnes cap a la cara.', cal: ['pantalla', 'oida', 'guants'] },
+  { t: 'Pintar una maqueta amb esprai', d: 'La pintura en esprai deixa gotetes i vapors a l\'aire.', cal: ['mascareta', 'ulleres', 'guants'] },
+  { t: 'Descarregar sacs i blocs en una obra', d: 'A l\'obra hi ha grues que mouen material per damunt dels caps i objectes pesants.', cal: ['casc', 'guants', 'botes'] },
+  { t: 'Muntar una bastida a 6 m d\'altura', d: 'Si caus des de 6 m, et pots fer molt de mal.', cal: ['arnes', 'casc', 'botes'] },
+  { t: 'Abocar metall fos en un motlle', d: 'El metall fos és a més de 600 °C i pot esquitxar.', cal: ['roba', 'pantalla', 'guants', 'botes'] }
+];
+let sit = 0, posat = new Set(), resoltes = new Set(), revisat = false;
+$('sits').innerHTML = SIT.map((s, i) => `<button data-i="${i}" aria-pressed="${i === 0}" title="${s.t}">${i + 1}</button>`).join('');
+$('epis').innerHTML = EPI.map(e => `<button data-id="${e.id}" aria-pressed="false">${e.nom}<small>${e.t === 'integral' ? 'Integral' : 'Parcial'}</small></button>`).join('');
+const PELL = '#f2c9a0';
+function figura() {
+  const p = id => posat.has(id);
+  let s = '';
+  // cos base
+  s += `<path d="M92 228 H148 L152 360 H124 L120 262 L116 360 H88 Z" fill="#1c3f6e"/>`;
+  s += `<path d="M84 362 H118 V374 H78 Q78 364 84 362 Z" fill="#555"/><path d="M122 362 H156 Q162 364 162 374 H122 Z" fill="#555"/>`;
+  s += `<path d="M82 124 L56 212 L72 218 L94 150 Z" fill="#9fc5e8"/><path d="M158 124 L184 212 L168 218 L146 150 Z" fill="#9fc5e8"/>`;
+  s += `<path d="M58 212 L52 240 L66 242 L72 216 Z" fill="${PELL}"/><path d="M182 212 L188 240 L174 242 L168 216 Z" fill="${PELL}"/>`;
+  s += `<circle cx="59" cy="246" r="9" fill="${PELL}"/><circle cx="181" cy="246" r="9" fill="${PELL}"/>`;
+  s += `<path d="M82 128 Q82 116 96 114 H144 Q158 116 158 128 L160 236 H80 Z" fill="#9fc5e8"/>`;
+  s += `<rect x="110" y="98" width="20" height="20" fill="${PELL}"/>`;
+  s += `<ellipse cx="120" cy="72" rx="28" ry="33" fill="${PELL}"/>`;
+  s += `<path d="M92 66 Q90 36 120 36 Q150 36 148 66 Q142 50 120 48 Q100 50 92 66 Z" fill="#5b3a1e"/>`;
+  s += `<circle cx="109" cy="72" r="2.6" fill="#000" stroke="none"/><circle cx="131" cy="72" r="2.6" fill="#000" stroke="none"/><path d="M112 92 Q120 97 128 92" fill="none"/>`;
+  // EPI
+  if (p('roba')) {
+    s += `<path d="M80 128 Q80 114 96 112 H144 Q160 114 160 128 L162 236 L156 360 H124 L120 266 L116 360 H84 L78 236 Z" fill="#b7b7b7"/>`;
+    s += `<path d="M82 124 L54 214 L74 220 L94 150 Z" fill="#b7b7b7"/><path d="M158 124 L186 214 L166 220 L146 150 Z" fill="#b7b7b7"/>`;
+    s += `<path d="M82 190 H158 M86 320 H114 M126 320 H154" stroke="${G}" stroke-width="6"/><path d="M120 114 V230" stroke-width="1.5"/>`;
+  }
+  if (p('arnes')) s += `<path d="M100 116 L104 234 M140 116 L136 234 M102 176 H138 M104 234 Q120 248 136 234 M104 234 L98 266 M136 234 L142 266 M98 266 H116 M124 266 H142" fill="none" stroke="${R}" stroke-width="6"/><circle cx="120" cy="176" r="5" fill="none" stroke="#000" stroke-width="3"/>`;
+  if (p('botes')) s += `<path d="M86 338 H118 V376 H74 Q72 362 86 356 Z" fill="#333"/><path d="M74 376 Q72 364 84 360 L88 376 Z" fill="${G}"/><path d="M122 338 H154 V356 Q168 362 166 376 H122 Z" fill="#333"/><path d="M166 376 Q168 364 156 360 L152 376 Z" fill="${G}"/>`;
+  if (p('guants')) s += `<path d="M50 232 H70 L72 256 Q60 264 48 256 Z" fill="${T}"/><path d="M170 232 H190 L192 256 Q180 264 168 256 Z" fill="${T}"/>`;
+  if (p('mascareta')) s += `<path d="M93 78 L104 84 M147 78 L136 84" stroke-width="1.5"/><path d="M104 84 Q120 78 136 84 L134 100 Q120 108 106 100 Z" fill="#fff"/><path d="M110 90 H130 M110 95 H130" stroke-width="1"/>`;
+  if (p('ulleres')) s += `<path d="M92 70 H148" stroke-width="3"/><rect x="98" y="63" width="44" height="17" rx="7" fill="#9fc5e8" fill-opacity=".55"/><path d="M120 63 V80" stroke-width="1.5"/>`;
+  if (p('oida')) s += `<path d="M90 76 Q88 28 120 26 Q152 28 150 76" fill="none" stroke="#000" stroke-width="5"/><ellipse cx="90" cy="78" rx="8" ry="13" fill="${R}"/><ellipse cx="150" cy="78" rx="8" ry="13" fill="${R}"/>`;
+  if (p('casc')) s += `<path d="M88 58 Q88 28 120 26 Q152 28 152 58 Z" fill="${G}"/><path d="M120 26 V58" stroke-width="1.5"/><rect x="82" y="55" width="76" height="8" rx="4" fill="${G}"/>`;
+  if (p('pantalla')) s += `<path d="M88 50 H152" stroke-width="5"/><path d="M90 52 H150 L146 112 Q120 120 94 112 Z" fill="#c9daf8" fill-opacity=".5"/>`;
+  $('fig').innerHTML = `<g stroke="#000" stroke-width="2" stroke-linejoin="round">${s}</g>`;
+}
+function pintaSit() {
+  const S = SIT[sit];
+  $('situacio').innerHTML = `<b class="t">${sit + 1}. ${S.t}</b>${S.d}`;
+  $('sits').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(+b.dataset.i === sit)); b.classList.toggle('fet', resoltes.has(+b.dataset.i)); });
+  $('epis').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(posat.has(b.dataset.id))); if (!revisat) b.classList.remove('falta', 'sobra', 'perill'); });
+  $('rC').textContent = `${resoltes.size} / ${SIT.length}`;
+  figura();
+}
+$('sits').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; sit = +b.dataset.i; posat = new Set(); revisat = false; $('epiRes').innerHTML = ''; $('epiInfo').innerHTML = ''; pintaSit(); });
+$('epis').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const id = b.dataset.id; posat.has(id) ? posat.delete(id) : posat.add(id); revisat = false; $('epiRes').innerHTML = '';
+  const e = EPI.find(x => x.id === id);
+  $('epiInfo').innerHTML = `<span class="badge ${e.t === 'integral' ? 'b-blau' : 'b-neu'}">EPI ${e.t}</span><p class="nom-gran">${e.nom}</p><table class="fitxa"><tr><th>Protegeix</th><td>${e.part}</td></tr><tr><th>Quan s'empra</th><td>${e.quan}</td></tr></table>`;
+  pintaSit();
+});
+$('bEpiTreu').addEventListener('click', () => { posat = new Set(); revisat = false; $('epiRes').innerHTML = ''; pintaSit(); });
+$('bEpiComp').addEventListener('click', () => {
+  const S = SIT[sit], no = S.no || {};
+  const falten = S.cal.filter(id => !posat.has(id)), perills = [...posat].filter(id => no[id]), sobren = [...posat].filter(id => !S.cal.includes(id) && !no[id]);
+  revisat = true;
+  $('epis').querySelectorAll('button').forEach(b => { const id = b.dataset.id; b.classList.toggle('falta', falten.includes(id)); b.classList.toggle('sobra', sobren.includes(id)); b.classList.toggle('perill', perills.includes(id)); });
+  const nomE = id => EPI.find(e => e.id === id).nom;
+  const ok = !falten.length && !perills.length && !sobren.length;
+  if (ok) resoltes.add(sit);
+  let h = ok ? `<span class="badge b-ok">Ben equipat!</span>` : `<span class="badge b-mal">Encara no</span>`;
+  h += '<ul class="retro">';
+  if (ok) h += `<li>Calen: <b>${S.cal.map(nomE).join(', ')}</b>.</li>`;
+  if (falten.length) h += `<li><b style="color:var(--blue-ink)">Falta${falten.length > 1 ? 'en' : ''}:</b> ${falten.length} EPI (marcat${falten.length > 1 ? 's' : ''} en blau).</li>`;
+  perills.forEach(id => h += `<li><b style="color:var(--red-ink)">Perill! ${nomE(id)}:</b> ${no[id]}</li>`);
+  if (sobren.length) h += `<li><b>No calen aquí</b> (marcats amb línia de punts): ${sobren.map(nomE).join(', ')}.</li>`;
+  if (S.extra && (ok || perills.length)) h += `<li>${S.extra}</li>`;
+  h += '</ul>';
+  $('epiRes').innerHTML = h;
+  pintaSit();
+});
+pintaSit();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>
