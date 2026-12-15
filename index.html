@@ -56,8 +56,9 @@
   .curs-cap h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1;font-weight:700;color:var(--c);letter-spacing:-.02em}
   .curs-cap h2 span{font-weight:300}
 
-  .panells{columns:3 330px;column-gap:20px}
-  .panell{break-inside:avoid;margin:0 0 20px;border:var(--bt) solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--ink)}
+  .panells{display:flex;gap:22px;align-items:flex-start}
+  .columna{flex:1;display:flex;flex-direction:column;gap:22px}
+  .panell{margin:0 6px 0 0;border:var(--bt) solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--ink)}
   .panell h3{margin:0;display:flex;align-items:stretch;font-size:17px;line-height:1.2;font-weight:700;border-bottom:var(--bt) solid var(--ink);background:var(--t);color:var(--c)}
   .panell h3 .num{display:flex;align-items:center;justify-content:center;min-width:40px;background:var(--s);color:#fff;border-right:var(--bt) solid var(--ink)}
   .panell h3 .txt{padding:10px 12px}
@@ -132,7 +133,7 @@ const recursos = [
   { bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Laboratori d'esforços", descripcio: "Tracció, compressió, flexió, torsió i cisallament: aplica forces i mira com es deformen les peces.", enllac: "simuladors/s2/laboratori-esforcos.html" },
   { bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Triangulació i estabilitat", descripcio: "Quadrat, quadrat amb barra o cable, triangle: descobreix per què el triangle no es deforma.", enllac: "simuladors/s2/triangulacio.html" },
   { bloc: "Projecte - La cúpula de Leonardo", curs: "2n ESO", tema: "Estructures", titol: "Muntatge de la cúpula de Leonardo", descripcio: "Pas a pas del muntatge d'una cúpula autoportant amb peces que s'entrecreuen.", enllac: "simuladors/s2/cupula-leonardo.html" },
-  { bloc: "Expressió gràfica", curs: "2n ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces de les fitxes 1, 2, 3, 4, E i de repàs, amb arestes ocultes i forats.", enllac: "simuladors/s2/laboratori-vistes.html" },
+  { bloc: "Dibuix tècnic", curs: "2n ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces de les fitxes 1, 2, 3, 4, E i de repàs, amb arestes ocultes i forats.", enllac: "simuladors/s2/laboratori-vistes.html" },
 
   // ---------- 3r ESO ----------
   { bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Laboratori de circuits sèrie, paral·lel i mixt", descripcio: "Connecta bombetes en sèrie, en paral·lel o mixt, treu-ne una o obre l'interruptor i mira quines s'apaguen.", enllac: "simuladors/s3/laboratori-circuits.html" },
@@ -197,7 +198,7 @@ const T = { "Mecanismes": P["banc-engranatges"], "Estructures": P["triangulacio"
   "Pneumàtica i hidràulica": P["pneumatica"] };
 const DEF = '<rect x="5" y="8" width="30" height="22" rx="2"/><path d="M5 26h30M15 34h10"/>';
 const icona = r => P[(r.enllac.split("/").pop() || "").replace(/\.html$/, "")] || T[r.tema] || DEF;
-const svg = (d, w) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="${w || 1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const svg = (d, w) => `<svg data-c viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="${w || 1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
 /* ---------- A partir d'aquí no cal tocar res ---------- */
 let text = "";
@@ -221,6 +222,16 @@ document.getElementById("cursos").innerHTML = presents.map(c => {
   </a>`;
 }).join("");
 
+/* Reparteix els panells en columnes perquè quedin equilibrades */
+function nCols() { const w = Math.min(window.innerWidth, 1180); return w >= 1060 ? 3 : w >= 700 ? 2 : 1; }
+function reparteix(panells, pesos) {
+  const n = Math.min(nCols(), panells.length), cols = Array.from({ length: n }, () => ({ h: 0, p: [] }));
+  panells.forEach((p, i) => { const c = cols.reduce((a, b) => (b.h < a.h ? b : a)); c.p.push(p); c.h += pesos[i]; });
+  return cols.map(c => `<div class="columna">${c.p.join("")}</div>`).join("");
+}
+let ultimesCols = nCols();
+window.addEventListener("resize", () => { if (nCols() !== ultimesCols) { ultimesCols = nCols(); pinta(); centraIcones(); } });
+
 function pinta() {
   const q = net(text);
   const visibles = recursos.filter(r => !q || net(r.titol + " " + r.descripcio + " " + r.tema + " " + r.bloc).includes(q));
@@ -229,7 +240,7 @@ function pinta() {
     const k = cursos[c], delCurs = visibles.filter(r => r.curs === c);
     return `<section class="curs" id="${idCurs(c)}" style="${vars(k)}"><div class="amp">
       <div class="curs-cap">${k.logo ? `<img src="${k.logo}" alt="">` : ""}<h2><span>Simuladors de</span> ${esc(k.curs)}</h2></div>
-      <div class="panells">${blocsDe(delCurs).map((b, i) => {
+      <div class="panells">${reparteix(blocsDe(delCurs).map((b, i) => {
         const p = esProjecte(b), nom = p ? b.replace(/^projecte\s*-\s*/i, "") : b;
         return `<div class="panell${p ? " projecte" : ""}">
           <h3><span class="num">${i + 1}</span><span class="txt">${p ? "<small>Projecte</small>" : ""}${esc(nom)}</span></h3>
@@ -240,12 +251,24 @@ function pinta() {
             <span class="fletxa" aria-hidden="true">→</span>
           </a>`).join("")}
         </div>`;
-      }).join("")}</div>
+      }), blocsDe(delCurs).map(b => 1.5 + delCurs.filter(r => r.bloc === b).length))}</div>
     </div></section>`;
   }).join("") : `<p class="amp buit">Cap simulador coincideix amb la cerca.</p>`;
 }
-document.getElementById("cerca").addEventListener("input", e => { text = e.target.value; pinta(); });
+/* Centra cada icona dins el seu quadre segons el dibuix real */
+function centraIcones() {
+  document.querySelectorAll("svg[data-c]").forEach(el => {
+    try {
+      const b = el.getBBox(); if (!b.width && !b.height) return;
+      const m = Math.max(b.width, b.height) + 5, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      el.setAttribute("viewBox", `${(cx - m / 2).toFixed(2)} ${(cy - m / 2).toFixed(2)} ${m.toFixed(2)} ${m.toFixed(2)}`);
+      el.removeAttribute("data-c");
+    } catch (e) {}
+  });
+}
+document.getElementById("cerca").addEventListener("input", e => { text = e.target.value; pinta(); centraIcones(); });
 pinta();
+centraIcones();
 </script>
 </body>
 </html>
