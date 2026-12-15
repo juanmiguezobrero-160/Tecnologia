@@ -95,6 +95,42 @@ body.profe .selectwrap select{max-width:none}
 body.profe #sourceCard{font-size:16px}body.profe main{padding-bottom:90px}body.profe #profeBar span{font-size:20px}
 @media(max-width:950px){body.profe .workspace{grid-template-columns:1fr}}
 .ico{width:24px;height:8px;vertical-align:middle;margin-right:4px}body.profe .ico{width:32px;height:10px}
+
+/* Modes addicionals */
+.modes{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.roviews{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:460px;margin:8px auto 0}
+.rov h3{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:7px}.rov h3 i{height:8px;width:8px;background:var(--v)}
+.rov svg{display:block;width:100%;aspect-ratio:1;border:2px solid #000;background:#fff}
+.rov.empty{visibility:hidden}
+.isogrid{border:2px solid #000;background:#fff;touch-action:none}.isogrid svg{display:block;width:100%;max-height:560px;cursor:crosshair}
+.isogrid canvas.isohelp{display:block;width:100%;max-height:560px;object-fit:contain}
+.xfeedback{margin:18px 0 14px;padding:12px 14px;border:2px solid #000;background:var(--neutral);font-size:14px;line-height:1.5}.xfeedback.good{background:#d9ead3;color:#38761d}
+.options4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{position:relative;padding:10px;background:#fff;min-height:0;display:block;width:100%}
+.opt .optimg canvas{display:block;width:100%;height:auto}
+.opt .optl{position:absolute;top:6px;left:8px;font-size:20px;font-weight:700;background:var(--orange-100);color:var(--orange-800);padding:0 8px;border:2px solid #000}
+.opt.ok{background:#d9ead3;outline:4px solid #38761d;outline-offset:-4px}.opt.bad{background:#f4cccc;opacity:.75}
+#printDlg fieldset{border:2px solid #000;margin:14px 0;padding:10px 14px}#printDlg legend{font-weight:700;padding:0 4px}#printDlg label{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:15px}#printDlg .tanca{float:right}
+#printSheet{display:none}
+body.profe .roviews{max-width:none}body.profe .rov h3{font-size:20px}body.profe .xfeedback{font-size:20px}body.profe .modes button{font-size:20px}
+@media(max-width:600px){.options4{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body>*:not(#printSheet){display:none!important}
+ #printSheet{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000}
+ #printSheet .logo{width:62mm;display:block;margin:0 0 4mm}
+ #printSheet .s2-head{margin:0 0 4mm}#printSheet .s2-head td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .p-nom{width:100%;border-collapse:collapse;margin:0 0 4mm}.p-nom td{border:2px solid #000;padding:2.5mm 3mm;font-size:11pt}.p-nom .lbl{background:#fce5cd;color:#b45f06;font-weight:700;width:1%;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.p-nom .g{width:18mm}
+ .p-titol{font-size:12pt;margin:0 0 3mm}.p-titol span{color:#595959;font-size:10pt;margin-left:3mm}
+ .p-q{font-size:11pt;font-weight:700;margin:4mm 0 3mm;color:#b45f06}
+ .p-row{display:flex;gap:6mm;align-items:flex-start;break-inside:avoid}
+ .p-iso{width:62mm;flex:none}.p-iso img{width:100%}
+ .p-views{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+ .p-views .rov h3{font-size:10pt;margin:0 0 1.5mm}.p-views .rov svg{border:1.5px solid #000}
+ .p-sec{break-inside:avoid}.p-sec+.p-sec{break-before:page}
+ .p-sec-iso .p-views{flex:none;width:85mm}
+ .p-isogrid{flex:1}.p-isogrid svg{width:100%;max-height:150mm}
+}
 </style>
 </head>
 <body>
@@ -136,6 +172,8 @@ body.profe #sourceCard{font-size:16px}body.profe main{padding-bottom:90px}body.p
 <li><b>Pinta la silueta</b>Amb <span class="kbd">▧ Silueta</span> pinta les caselles que ocupa la peça en cada vista. Per als pendents usa les mitges caselles <span class="kbd">◣</span> <span class="kbd">◢</span> <span class="kbd">◤</span> <span class="kbd">◥</span>. El contorn es dibuixa sol. Pots arrossegar per pintar diverses caselles.</li>
 <li><b>Dibuixa les arestes</b>Tria <span class="kbd"><svg class="ico" viewBox="0 0 24 8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2.6"/></svg> Visible</span> o <span class="kbd"><svg class="ico" viewBox="0 0 24 8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="currentColor" stroke-width="2.6" stroke-dasharray="5 3.5"/></svg> Oculta</span>, clica un punt de la quadrícula i després un altre: es traça la línia, també en diagonal. Pots seguir des del darrer punt; clica’l una altra vegada per acabar. <span class="kbd">Esborra línia</span> elimina el segment que cliques.</li>
 <li><b>Comprova</b>«Comprova les vistes» revisa la silueta i les arestes visibles i ocultes de cada vista. «Pista» proposa preguntes per pensar. «Mostra la solució» ensenya les vistes, però la peça no comptarà com a resolta fins que la facis sense ajuda.</li>
+<li><b>Altres maneres de practicar</b>A sobre de l’espai de treball hi ha tres modes. <span class="kbd">Dibuixa les vistes</span> és l’exercici normal. <span class="kbd">Dibuixa la peça en isomètrica</span> fa el camí invers: dones les vistes i dibuixes la peça sobre una trama isomètrica, unint punts amb línies (només arestes visibles). <span class="kbd">Quina peça és?</span> mostra les tres vistes i quatre peces en 3D: tria la que hi correspon.</li>
+<li><b>Full per al quadern</b><span class="kbd">Full per al quadern</span> imprimeix la peça actual amb les quadrícules buides per dibuixar-la a mà, la trama isomètrica a partir de les vistes, o tots dos. Si marques «Amb la solució», el full surt resolt.</li>
 </ol>
 <div class="sistemes">
 <div class="sistema"><div class="mini"><span class="fa">ALÇAT</span><span class="pe">PERFIL ESQ.</span><span class="pl">PLANTA</span><span class="em"></span></div><p><b>Fletxa a la dreta del dibuix.</b> L’alçat va a l’esquerra i el perfil esquerre, a la seva dreta. La planta, sota l’alçat.</p></div>
@@ -146,9 +184,10 @@ body.profe #sourceCard{font-size:16px}body.profe main{padding-bottom:90px}body.p
 <footer>Laboratori de vistes - Tecnologia i digitalització I (2n d’ESO) <span>El progrés es desa només en aquest navegador.</span><button id="reset" class="textbtn">Reinicia el progrés</button></footer>
 </main>
 <dialog id="help"><button id="closeHelp" aria-label="Tanca la guia">✕</button><p class="eyebrow">ABANS DE COMENÇAR</p><h2>Com representam un objecte?</h2><p>Una vista és la projecció de la peça mirant-la de cara, sense perspectiva.</p><h3>Alçat - davant</h3><p>Segueix la fletxa del model. Representa l’amplada i l’altura.</p><h3>Planta - dalt</h3><p>Representa l’amplada i la profunditat. El davant de la peça queda a la part inferior de la quadrícula.</p><h3>Perfil - costat</h3><p>El perfil esquerre mira des de l’esquerra i es dibuixa a la dreta de l’alçat. El perfil dret mira des de la dreta i es dibuixa a l’esquerra de l’alçat. Cada peça fa servir el mateix perfil que la seva fitxa.</p><h3>Arestes visibles i ocultes</h3><p>Un forat visible té un contorn continu. Si les seves arestes queden tapades per material, es representen amb línia discontínua. Les arestes visibles tenen prioritat quan coincideixen amb una d’oculta. Les unions entre cubs d’una mateixa superfície plana no són arestes.</p><h3>Forats</h3><p>Si en una vista es veu a través de la peça, aquella zona queda en blanc, envoltada d’arestes visibles.</p><h3>Nivells i plans inclinats</h3><p>Inicial i bàsic: peces sense forats ni arestes ocultes. Intermedi: buits, forats i formes amb entrants. Avançat: rampes, plans inclinats i teulades. Usa les mitges caselles per pintar els pendents i l’eina de línia per a qualsevol diagonal.</p><h3>Gira el model</h3><p>Arrossega amb el ratolí o amb un dit per observar qualsevol costat. Les fletxes del teclat també el fan girar. El botó «Isomètrica» recupera la posició inicial. Girar el model no canvia l’alçat de referència ni les solucions.</p><h3>Figures de les fitxes</h3><p>Tria una col·lecció per trobar les peces de les fitxes 1, 2, 3, 4, E i de repàs. La pàgina, la fila i la columna identifiquen la figura original, comptant des de dalt i des de l’esquerra. Pots desplegar el dibuix original per comparar-lo amb el model.</p><p>«Pista» proposa preguntes per raonar, sense assenyalar caselles ni segments. «Mostra la solució» permet estudiar-la, però la peça no comptarà com a resolta fins que la tornis a fer sense la solució.</p><button id="start" class="primary">Ho he entès</button></dialog>
-<script src="vistes/geometria.js?v=20261214g"></script>
-<script src="vistes/visor3d.js?v=20261214g"></script>
-<script src="vistes/peces.js?v=20261214g"></script>
+<script src="vistes/geometria.js?v=20261215a"></script>
+<script src="vistes/visor3d.js?v=20261215a"></script>
+<script src="vistes/peces.js?v=20261215a"></script>
+<script src="vistes/isometrica.js?v=20261215a"></script>
 <script>
 const P=window.PECES_VISTES,G=VistesGeometry;
 const TIT={lab:'Peces per començar',f1:'Identificació de vistes ortogonals',f2:'Obtenció de vistes ortogonals (I)',f3:'Obtenció de vistes ortogonals (II)',f4:'Modelatge de figures a partir de les seves vistes',fe:'Obtenció de vistes ortogonals (III)',rep:'Repàs sobre vistes'};
@@ -267,6 +306,7 @@ const start=new URLSearchParams(location.search).get('peca');if(start){const i=P
 progress();list();init();
 try{localStorage.removeItem(STORE+'-profe')}catch{}
 </script>
+<script src="vistes/extres.js?v=20261215a"></script>
 <script src="../pantalla-completa.js"></script>
 </body>
 </html>
