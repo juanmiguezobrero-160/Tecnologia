@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Màquines tèrmiques i frigorífiques (2n Batx)</title>
+<meta name="description" content="Simulador de termodinàmica: transformacions d'un gas ideal al diagrama p-V, motor alternatiu de quatre temps i màquines de Carnot (motor, frigorífica i bomba de calor).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/540}
+.vista[hidden]{display:none}
+.camp.curt input,.camp.curt select{width:6.8em}
+.passos{display:flex;flex-direction:column;gap:8px;flex-basis:100%}
+.pas-fila{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:8px 10px;border:1.5px solid #000;background:#fff}
+.pas-fila .n{font:700 20px var(--font-label);color:#fff;background:var(--s);padding:4px 10px;align-self:center}
+.taula-w{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.taula-w th,.taula-w td{border:1.5px solid #000;padding:3px 5px;text-align:right}
+.taula-w th{background:var(--t);color:var(--c);text-align:center}
+.taula-w td:first-child{text-align:left;font-weight:700}
+.taula-w tr.tot td{font-weight:700;background:var(--card-neutral)}
+.pos{color:#1155cc}.neg{color:#990000}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Màquines tèrmiques i frigorífiques</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li><b>Transformacions del gas</b>: posa l'estat inicial del gas i encadena transformacions (isòbara, isocora, isoterma o adiabàtica). Mira el diagrama p-V i el treball, la calor i la variació d'energia interna de cada una.</li>
+    <li><b>Motor alternatiu</b>: tria el nombre de cilindres, el diàmetre i la carrera, el règim de gir i el parell, i calcula la cilindrada, la relació de compressió, la potència i el rendiment. El pistó mostra els quatre temps.</li>
+    <li><b>Màquines de Carnot</b>: canvia la temperatura dels dos focus i compara el rendiment d'un motor amb l'eficiència (COP) d'una màquina frigorífica i d'una bomba de calor.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <div class="pestanyes" role="tablist" id="tabs">
+    <button type="button" role="tab" data-k="g" aria-selected="true">Transformacions del gas</button><button type="button" role="tab" data-k="m" aria-selected="false">Motor alternatiu</button><button type="button" role="tab" data-k="c" aria-selected="false">Màquines de Carnot</button>
+  </div>
+
+  <!-- ================= GAS ================= -->
+  <section class="maq vista" id="v-g" aria-label="Transformacions d'un gas ideal">
+    <div class="esc"><svg id="svgG" viewBox="0 0 760 540" role="img" aria-label="Diagrama p-V de les transformacions i cilindre amb el gas"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="gBadge">Gas ideal</span></div>
+      <p class="def" id="gN"></p>
+      <table class="taula-w"><thead><tr><th>Estat</th><th>p</th><th>V (L)</th><th>T (K)</th></tr></thead><tbody id="gEst"></tbody></table>
+      <table class="taula-w"><thead><tr><th>Pas</th><th>W (J)</th><th>Q (J)</th><th>ΔU (J)</th></tr></thead><tbody id="gW"></tbody></table>
+      <p class="nota">W és el treball que fa el gas: positiu si s'expandeix, negatiu si el comprimeixen. Q és positiva si el gas absorbeix calor. ΔU = Q − W.</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Unitat de pressió</p><div class="seg" id="gU"><button type="button" data-k="atm" aria-pressed="false">atm</button><button type="button" data-k="bar" aria-pressed="true">bar</button></div></div>
+      <label class="camp curt"><span class="sub">p₁</span><input type="number" id="gp" min="0.01" step="0.1" value="8"></label>
+      <label class="camp curt"><span class="sub">V₁ (L = dm³)</span><input type="number" id="gV" min="0.01" step="0.1" value="5"></label>
+      <label class="camp curt"><span class="sub">T₁ (K)</span><input type="number" id="gT" min="1" step="1" value="300"></label>
+      <label class="camp curt"><span class="sub">c<sub>v</sub> (J/mol·K)</span><input type="number" id="gcv" min="1" step="0.1" value="21"></label>
+      <label class="camp"><span class="sub">Exemples</span><select id="gEx" style="width:14em"><option value="">Tria un exemple…</option><option value="pau25">PAU 2025 - isòbara i adiabàtica</option><option value="pau24">PAU 2024 - isocora i isòbara</option><option value="cicle">Cicle rectangular</option></select></label>
+      <div class="passos" id="gPassos"></div>
+      <div class="files"><button type="button" class="boto" id="gAf">+ Afegeix una transformació</button><button type="button" class="boto" id="gPlay">Reprodueix</button></div>
+    </div>
+  </section>
+
+  <!-- ================= MOTOR ================= -->
+  <section class="maq vista" id="v-m" aria-label="Motor alternatiu de quatre temps" hidden>
+    <div class="esc"><svg id="svgM" viewBox="0 0 760 540" role="img" aria-label="Cilindre, pistó, biela i cigonyal d'un motor de quatre temps"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="mBadge"></span></div>
+      <p class="def" id="mExpl"></p>
+      <p class="calc" id="mCalc"></p>
+      <table class="dades"><tbody id="mDades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <label class="camp curt"><span class="sub">Cilindres z</span><input type="number" id="mz" min="1" max="12" step="1" value="4"></label>
+      <label class="camp curt"><span class="sub">Diàmetre D (cm)</span><input type="number" id="mD" min="1" max="30" step="0.1" value="8"></label>
+      <label class="camp curt"><span class="sub">Carrera L (cm)</span><input type="number" id="mL" min="1" max="30" step="0.1" value="9"></label>
+      <label class="camp curt"><span class="sub" id="mVcL">Cambra v<sub>c</sub> (cm³)</span><input type="number" id="mVc" min="0.1" step="1" value="50"></label>
+      <div><p class="sub">La cambra és</p><div class="seg" id="mVcT"><button type="button" data-k="u" aria-pressed="true">D'un cilindre</button><button type="button" data-k="t" aria-pressed="false">Total</button></div></div>
+      <label class="camp curt"><span class="sub">Règim n (rpm)</span><input type="number" id="mn" min="100" max="20000" step="100" value="3000"></label>
+      <div><p class="sub">Dada coneguda</p><div class="seg" id="mDada"><button type="button" data-k="M" aria-pressed="true">Parell M</button><button type="button" data-k="P" aria-pressed="false">Potència P</button></div></div>
+      <label class="camp curt"><span class="sub" id="mMPL">Parell M (N·m)</span><input type="number" id="mMP" min="0" step="1" value="80"></label>
+      <label class="camp curt"><span class="sub">P combustible (kW)</span><input type="number" id="mPq" min="0" step="1" value="90"></label>
+      <label class="lliscador" style="min-width:260px"><span class="sub">Velocitat de l'animació</span><input type="range" id="mVel" min="0" max="100" value="25"><output id="mVelV"></output></label>
+    </div>
+  </section>
+
+  <!-- ================= CARNOT ================= -->
+  <section class="maq vista" id="v-c" aria-label="Màquines de Carnot" hidden>
+    <div class="esc"><svg id="svgC" viewBox="0 0 760 540" role="img" aria-label="Diagrama d'energies entre el focus calent i el focus fred"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="cBadge"></span></div>
+      <p class="def" id="cExpl"></p>
+      <p class="calc" id="cCalc"></p>
+      <table class="dades"><tbody id="cDades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Màquina</p><div class="seg" id="cTipus"><button type="button" data-k="m" aria-pressed="true">Motor tèrmic</button><button type="button" data-k="f" aria-pressed="false">Frigorífica</button><button type="button" data-k="b" aria-pressed="false">Bomba de calor</button></div></div>
+      <label class="lliscador"><span class="sub">Focus calent T₁</span><input type="range" id="cT1" min="-20" max="800" step="1" value="400"><output id="cT1v"></output></label>
+      <label class="lliscador"><span class="sub">Focus fred T₂</span><input type="range" id="cT2" min="-40" max="300" step="1" value="20"><output id="cT2v"></output></label>
+      <label class="camp curt"><span class="sub" id="cQL">Q₁ (kJ)</span><input type="number" id="cQ" min="0" step="1" value="1000"></label>
+      <label class="lliscador"><span class="sub">Màquina real: % del rendiment ideal</span><input type="range" id="cR" min="10" max="100" step="1" value="100"><output id="cRv"></output></label>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
+  <p class="intro">Resol-los a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara amb les dades del repte.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Gas ideal</b><p>p · V = n · R · T &nbsp; R = 8,31 J/(mol·K)<br>c<sub>p</sub> = c<sub>v</sub> + R &nbsp; γ = c<sub>p</sub> / c<sub>v</sub><br>ΔU = n · c<sub>v</sub> · ΔT &nbsp; Q = ΔU + W</p></div>
+    <div><b>Treball</b><p>Isòbara: W = p · ΔV<br>Isocora: W = 0<br>Isoterma: W = n R T · ln(V₂/V₁)<br>Adiabàtica: W = −ΔU, p·V<sup>γ</sup> = ct.</p></div>
+    <div><b>Motor alternatiu</b><p>V<sub>u</sub> = π D² / 4 · L &nbsp; V<sub>T</sub> = z · V<sub>u</sub><br>r<sub>c</sub> = (V<sub>u</sub> + v<sub>c</sub>) / v<sub>c</sub><br>P = M · ω &nbsp; ω = 2π n / 60 &nbsp; η = P<sub>u</sub> / P<sub>q</sub></p></div>
+    <div><b>Carnot (T en K)</b><p>Motor: η = 1 − T₂/T₁ = W/Q₁<br>Frigorífica: COP = Q₂/W = T₂/(T₁ − T₂)<br>Bomba de calor: COP = Q₁/W = T₁/(T₁ − T₂)</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+const RG = 8.31;
+const vistes = { g: "#v-g", m: "#v-m", c: "#v-c" };
+let actiu = "g";
+pestanyes($("#tabs"), k => { actiu = k; Object.entries(vistes).forEach(([a, s]) => $(s).hidden = a !== k); });
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w+)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+const num = v => parseFloat(String(v).replace(",", "."));
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =================================================================
+   TRANSFORMACIONS DEL GAS
+   ================================================================= */
+const TIP = { isobara: { n: "Isòbara", v: ["V", "T"] }, isocora: { n: "Isocora", v: ["p", "T"] }, isoterma: { n: "Isoterma", v: ["V", "p"] }, adiabatica: { n: "Adiabàtica", v: ["V", "p", "T"] } };
+const UNI = { atm: 101325, bar: 1e5 };
+const Gs = { u: "bar", p: 8, V: 5, T: 300, cv: 21, passos: [{ t: "isobara", v: "V", x: 2 }, { t: "adiabatica", v: "T", x: 300 }], anim: null };
+/* Estat: p (Pa), V (m³), T (K) */
+function gCalc() {
+  const n = Gs.p * UNI[Gs.u] * Gs.V / 1000 / (RG * Gs.T), cv = Gs.cv, cp = cv + RG, gam = cp / cv;
+  const est = [{ p: Gs.p * UNI[Gs.u], V: Gs.V / 1000, T: Gs.T }], res = [];
+  Gs.passos.forEach(ps => {
+    const a = est[est.length - 1], x = ps.v === "V" ? ps.x / 1000 : ps.v === "p" ? ps.x * UNI[Gs.u] : ps.x;
+    let b, W, path = [];
+    const N = 60;
+    if (ps.t === "isobara") {
+      const V2 = ps.v === "V" ? x : a.V * x / a.T; b = { p: a.p, V: V2, T: a.p * V2 / (n * RG) }; W = a.p * (V2 - a.V);
+      for (let i = 0; i <= N; i++) { const V = a.V + (V2 - a.V) * i / N; path.push({ p: a.p, V, T: a.p * V / (n * RG) }); }
+    } else if (ps.t === "isocora") {
+      const p2 = ps.v === "p" ? x : a.p * x / a.T; b = { p: p2, V: a.V, T: p2 * a.V / (n * RG) }; W = 0;
+      for (let i = 0; i <= N; i++) { const p = a.p + (p2 - a.p) * i / N; path.push({ p, V: a.V, T: p * a.V / (n * RG) }); }
+    } else if (ps.t === "isoterma") {
+      const V2 = ps.v === "V" ? x : a.V * a.p / x; b = { p: a.p * a.V / V2, V: V2, T: a.T }; W = n * RG * a.T * Math.log(V2 / a.V);
+      for (let i = 0; i <= N; i++) { const V = a.V + (V2 - a.V) * i / N; path.push({ p: a.p * a.V / V, V, T: a.T }); }
+    } else {
+      let V2 = ps.v === "V" ? x : ps.v === "p" ? a.V * (a.p / x) ** (1 / gam) : a.V * (a.T / x) ** (1 / (gam - 1));
+      b = { p: a.p * (a.V / V2) ** gam, V: V2, T: a.T * (a.V / V2) ** (gam - 1) }; W = -n * cv * (b.T - a.T);
+      for (let i = 0; i <= N; i++) { const V = a.V + (V2 - a.V) * i / N; path.push({ p: a.p * (a.V / V) ** gam, V, T: a.T * (a.V / V) ** (gam - 1) }); }
+    }
+    const dU = n * cv * (b.T - a.T), Q = dU + W;
+    est.push(b); res.push({ W, Q, dU, path, t: ps.t });
+  });
+  return { n, gam, est, res };
+}
+const PCOL = ["#1155cc", "#990000", "#38761d", "#b45f06"];
+function dibuixaG() {
+  const S = $("#svgG"); S.innerHTML = "";
+  const c = gCalc(), u = UNI[Gs.u];
+  const pts = c.res.flatMap(r => r.path).concat(c.est);
+  const pMax = Math.max(...pts.map(q => q.p)) / u * 1.15, VMax = Math.max(...pts.map(q => q.V)) * 1000 * 1.15;
+  const gx = 80, gy = 490, gw = 430, gh = 420;
+  const X = V => gx + V * 1000 / VMax * gw, Y = p => gy - p / u / pMax * gh;
+  const g = el("g", {}, S);
+  el("rect", { x: gx, y: gy - gh, width: gw, height: gh, fill: "rgba(255,255,255,.8)" }, g);
+  /* isotermes de referència */
+  [c.est[0].T].forEach(T => { let d = ""; for (let i = 1; i <= 80; i++) { const V = VMax / 1000 * i / 80, p = c.n * RG * T / V; if (p / u > pMax * 1.05) continue; d += (d ? "L" : "M") + X(V).toFixed(1) + " " + Y(p).toFixed(1); } el("path", { d, fill: "none", stroke: "#bbb", "stroke-width": 1.2, "stroke-dasharray": "4 4" }, g); });
+  /* eixos */
+  el("line", { x1: gx, y1: gy, x2: gx + gw + 10, y2: gy, stroke: "#000", "stroke-width": 1.6 }, g);
+  el("line", { x1: gx, y1: gy, x2: gx, y2: gy - gh - 10, stroke: "#000", "stroke-width": 1.6 }, g);
+  tx(g, gx + gw + 8, gy + 20, "V (L)", { "font-size": 14, "font-weight": 700, "text-anchor": "end" });
+  tx(g, gx - 6, gy - gh - 16, `p (${Gs.u})`, { "font-size": 14, "font-weight": 700 });
+  const tick = m => [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => m / p <= 8);
+  const tp = tick(pMax), tv = tick(VMax);
+  for (let v = tp; v < pMax; v += tp) { el("line", { x1: gx - 4, y1: Y(v * u), x2: gx, y2: Y(v * u), stroke: "#000" }, g); tx(g, gx - 7, Y(v * u) + 4, fm(v), { "font-size": 12, "text-anchor": "end", fill: "#595959" }); }
+  for (let v = tv; v < VMax; v += tv) { el("line", { x1: X(v / 1000), y1: gy, x2: X(v / 1000), y2: gy + 4, stroke: "#000" }, g); tx(g, X(v / 1000), gy + 17, fm(v), { "font-size": 12, "text-anchor": "middle", fill: "#595959" }); }
+  /* àrees i camins */
+  c.res.forEach((r, i) => {
+    const col = PCOL[i % 4];
+    if (Math.abs(r.W) > 1e-9) { let d = `M${X(r.path[0].V)} ${gy}`; r.path.forEach(q => d += `L${X(q.V).toFixed(1)} ${Y(q.p).toFixed(1)}`); d += `L${X(r.path[r.path.length - 1].V)} ${gy}Z`; el("path", { d, fill: col, opacity: .12 }, g); }
+    let d = ""; r.path.forEach((q, j) => d += (j ? "L" : "M") + X(q.V).toFixed(1) + " " + Y(q.p).toFixed(1));
+    el("path", { d, fill: "none", stroke: col, "stroke-width": 3 }, g);
+    const m = r.path[30], m2 = r.path[34];
+    const ang = Math.atan2(Y(m2.p) - Y(m.p), X(m2.V) - X(m.V)) * 180 / Math.PI;
+    if (isFinite(ang) && (Math.abs(X(m2.V) - X(m.V)) + Math.abs(Y(m2.p) - Y(m.p))) > 0.5) el("path", { d: "M6 0 L-6 -6 L-6 6 Z", fill: col, transform: `translate(${X(m.V)} ${Y(m.p)}) rotate(${ang})` }, g);
+  });
+  c.est.forEach((q, i) => {
+    el("circle", { cx: X(q.V), cy: Y(q.p), r: 6, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+    tx(g, X(q.V) + 9, Y(q.p) - 8, String(i + 1), { "font-size": 15, "font-weight": 700, class: "rot" });
+  });
+  /* Cilindre */
+  const cg = el("g", {}, S), cx = 640, top = 90, H = 300, W = 120;
+  const ara = Gs.anim || c.est[0];
+  const vMaxAll = Math.max(...pts.map(q => q.V)), alt = 40 + (H - 60) * ara.V / vMaxAll;
+  const yP = top + H - alt;
+  const Tmin = Math.min(...pts.map(q => q.T)), Tmax = Math.max(...pts.map(q => q.T));
+  const f = Tmax > Tmin ? (ara.T - Tmin) / (Tmax - Tmin) : 0.5;
+  const col = `rgb(${Math.round(120 + 135 * f)},${Math.round(170 - 60 * f)},${Math.round(230 - 170 * f)})`;
+  el("rect", { x: cx - W / 2, y: yP, width: W, height: top + H - yP, fill: col, opacity: .55 }, cg);
+  el("path", { d: `M${cx - W / 2} ${top - 20} V${top + H} H${cx + W / 2} V${top - 20}`, fill: "none", stroke: "#000", "stroke-width": 4 }, cg);
+  el("rect", { x: cx - W / 2 + 3, y: yP - 22, width: W - 6, height: 22, fill: "#999", stroke: "#000", "stroke-width": 2 }, cg);
+  el("rect", { x: cx - 6, y: top - 60, width: 12, height: yP - 22 - top + 60, fill: "#bbb", stroke: "#000", "stroke-width": 1.5 }, cg);
+  /* pesos per a isòbara: dibuix senzill */
+  tx(cg, cx, top + H + 26, `p = ${fm(ara.p / u, 3)} ${Gs.u}`, { "font-size": 14, "text-anchor": "middle", "font-weight": 700 });
+  tx(cg, cx, top + H + 44, `V = ${fm(ara.V * 1000, 3)} L`, { "font-size": 14, "text-anchor": "middle", "font-weight": 700 });
+  tx(cg, cx, top + H + 62, `T = ${fm(ara.T, 1)} K`, { "font-size": 14, "text-anchor": "middle", "font-weight": 700 });
+  /* calor */
+  if (Gs.anim && Gs.anim.Q) {
+    const entra = Gs.anim.Q > 0, y = top + H - 30;
+    [-1, 1].forEach(s => { const x0 = cx + s * (W / 2 + 60), x1 = cx + s * (W / 2 + 10);
+      const [a, b] = entra ? [x0, x1] : [x1, x0];
+      el("line", { x1: a, y1: y, x2: b - Math.sign(b - a) * 10, y2: y, stroke: entra ? "#cc0000" : "#1155cc", "stroke-width": 4 }, cg);
+      el("path", { d: `M${b} ${y} l${-Math.sign(b - a) * 12} -8 v16 z`, fill: entra ? "#cc0000" : "#1155cc" }, cg); });
+    tx(cg, cx, y + 30, entra ? "entra calor" : "surt calor", { "font-size": 13, "text-anchor": "middle", fill: entra ? "#cc0000" : "#1155cc", "font-weight": 700, class: "rot" });
+  }
+  if (Gs.anim && Gs.anim.t === "adiabatica") tx(cg, cx, top + H - 10, "aïllat: Q = 0", { "font-size": 13, "text-anchor": "middle", "font-weight": 700, class: "rot" });
+  if (Gs.anim) { el("circle", { cx: X(Gs.anim.V), cy: Y(Gs.anim.p), r: 7, fill: "#45818e", stroke: "#000", "stroke-width": 1.5 }, g); }
+}
+function panellG() {
+  const c = gCalc(), u = UNI[Gs.u];
+  $("#gN").innerHTML = `Quantitat de gas: n = p₁V₁ / (R T₁) = <b>${fm(c.n, 4)} mol</b>. γ = c<sub>p</sub>/c<sub>v</sub> = ${fm(c.gam, 3)}.`;
+  $("#gEst").innerHTML = c.est.map((q, i) => `<tr><td>${i + 1}</td><td>${fm(q.p / u, 3)} ${Gs.u}</td><td>${fm(q.V * 1000, 3)}</td><td>${fm(q.T, 1)}</td></tr>`).join("");
+  const cl = v => Math.abs(v) < 1e-9 ? "" : v > 0 ? "pos" : "neg";
+  let sW = 0, sQ = 0, sU = 0;
+  $("#gW").innerHTML = c.res.map((r, i) => { sW += r.W; sQ += r.Q; sU += r.dU; return `<tr><td><span style="color:${PCOL[i % 4]}">${i + 1}→${i + 2}</span> ${TIP[r.t].n}</td><td class="${cl(r.W)}">${fm(r.W, 1)}</td><td class="${cl(r.Q)}">${fm(r.Q, 1)}</td><td class="${cl(r.dU)}">${fm(r.dU, 1)}</td></tr>`; }).join("") +
+    (c.res.length > 1 ? `<tr class="tot"><td>Total</td><td>${fm(sW, 1)}</td><td>${fm(sQ, 1)}</td><td>${fm(sU, 1)}</td></tr>` : "");
+}
+function passosUI() {
+  const u = Gs.u, ud = { V: "L", p: u, T: "K" }, nom = { V: "V final", p: "p final", T: "T final" };
+  $("#gPassos").innerHTML = Gs.passos.map((ps, i) => `<div class="pas-fila" data-i="${i}"><span class="n">${i + 1} → ${i + 2}</span>
+    <label class="camp"><span class="sub">Transformació</span><select data-k="t" style="width:10em">${Object.entries(TIP).map(([k, t]) => `<option value="${k}"${k === ps.t ? " selected" : ""}>${t.n}</option>`).join("")}</select></label>
+    <label class="camp"><span class="sub">Fins a</span><select data-k="v" style="width:7.5em">${TIP[ps.t].v.map(v => `<option value="${v}"${v === ps.v ? " selected" : ""}>${nom[v]}</option>`).join("")}</select></label>
+    <label class="camp curt"><span class="sub">Valor (${ud[ps.v]})</span><input type="number" data-k="x" min="0.001" step="any" value="${ps.x}"></label>
+    <button type="button" class="boto" data-k="del"${Gs.passos.length < 2 ? " disabled" : ""}>Treu</button></div>`).join("");
+  $$("#gPassos .pas-fila").forEach(f => {
+    const ps = Gs.passos[+f.dataset.i];
+    f.querySelector("[data-k=t]").addEventListener("change", e => { ps.t = e.target.value; if (!TIP[ps.t].v.includes(ps.v)) { ps.v = TIP[ps.t].v[0]; ps.x = valorDe(+f.dataset.i, ps.v) * (ps.v === "T" ? 1.5 : 0.6); } gTot(true); });
+    f.querySelector("[data-k=v]").addEventListener("change", e => { ps.v = e.target.value; ps.x = +(valorDe(+f.dataset.i, ps.v) * (ps.v === "T" ? 1.5 : 1.5)).toPrecision(3); gTot(true); });
+    f.querySelector("[data-k=x]").addEventListener("change", e => { const v = num(e.target.value); if (v > 0) { ps.x = v; gTot(); } });
+    f.querySelector("[data-k=del]").addEventListener("click", () => { Gs.passos.splice(+f.dataset.i, 1); gTot(true); });
+  });
+}
+function valorDe(i, v) { const q = gCalc().est[i]; return v === "V" ? q.V * 1000 : v === "p" ? q.p / UNI[Gs.u] : q.T; }
+function gTot(ui) { if (ui) passosUI(); Gs.anim = null; dibuixaG(); panellG(); }
+const gSetU = seg($("#gU"), k => {
+  const f = UNI[Gs.u] / UNI[k]; Gs.p = +(Gs.p * f).toPrecision(4); Gs.passos.forEach(ps => { if (ps.v === "p") ps.x = +(ps.x * f).toPrecision(4); }); Gs.u = k; $("#gp").value = Gs.p; gTot(true);
+});
+[["gp", "p"], ["gV", "V"], ["gT", "T"], ["gcv", "cv"]].forEach(([id, k]) => $("#" + id).addEventListener("change", e => { const v = num(e.target.value); if (v > 0) { Gs[k] = v; gTot(); } }));
+$("#gAf").addEventListener("click", () => { if (Gs.passos.length >= 4) return; const i = Gs.passos.length; Gs.passos.push({ t: "isoterma", v: "V", x: +(valorDe(i, "V") * 1.5).toPrecision(3) }); gTot(true); });
+let gStop = null;
+$("#gPlay").addEventListener("click", () => {
+  if (gStop) cancelAnimationFrame(gStop);
+  const c = gCalc(), tram = c.res.map(r => r.path.map(q => Object.assign({}, q, { Q: r.Q, t: r.t }))), tot = tram.length;
+  if (!tot) return;
+  const t0 = performance.now(), dur = redueix ? 1 : 2600 * tot;
+  const pas = n => { const t = Math.min(1, (n - t0) / dur), k = Math.min(tot - 1, Math.floor(t * tot)), f = t * tot - k, p = tram[k], j = Math.min(p.length - 1, Math.round(f * (p.length - 1)));
+    Gs.anim = p[j]; dibuixaG(); if (t < 1) gStop = requestAnimationFrame(pas); else { gStop = null; setTimeout(() => { Gs.anim = null; dibuixaG(); }, 1200); } };
+  gStop = requestAnimationFrame(pas);
+});
+const GEX = {
+  pau25: { u: "bar", p: 8, V: 5, T: 300, cv: 21, passos: [{ t: "isobara", v: "V", x: 2 }, { t: "adiabatica", v: "T", x: 300 }] },
+  pau24: { u: "atm", p: 3, V: 10, T: 280, cv: 30, passos: [{ t: "isocora", v: "p", x: 5 }, { t: "isobara", v: "T", x: 700 }] },
+  cicle: { u: "bar", p: 1, V: 2, T: 300, cv: 20.8, passos: [{ t: "isocora", v: "p", x: 3 }, { t: "isobara", v: "V", x: 6 }, { t: "isocora", v: "p", x: 1 }, { t: "isobara", v: "V", x: 2 }] },
+};
+function gCarrega(k) { const e = JSON.parse(JSON.stringify(GEX[k])); Object.assign(Gs, e); $("#gp").value = Gs.p; $("#gV").value = Gs.V; $("#gT").value = Gs.T; $("#gcv").value = Gs.cv; gSetU(Gs.u); gTot(true); }
+$("#gEx").addEventListener("change", e => { if (e.target.value) gCarrega(e.target.value); e.target.value = ""; });
+
+/* =================================================================
+   MOTOR ALTERNATIU
+   ================================================================= */
+const Ms = { z: 4, D: 8, L: 9, vc: 50, vcT: "u", n: 3000, dada: "M", MP: 80, Pq: 90, vel: 25, ang: 0 };
+function mCalc() {
+  const Vu = Math.PI * Ms.D ** 2 / 4 * Ms.L, VT = Ms.z * Vu, vc = Ms.vcT === "u" ? Ms.vc : Ms.vc / Ms.z;
+  const rc = (Vu + vc) / vc, w = 2 * Math.PI * Ms.n / 60;
+  const P = Ms.dada === "M" ? Ms.MP * w : Ms.MP * 1000, M = P / w, eta = Ms.Pq > 0 ? P / (Ms.Pq * 1000) : NaN;
+  return { Vu, VT, vc, rc, w, P, M, eta };
+}
+const FASES = [["Admissió", "Baixa el pistó i entra la barreja (o l'aire) per la vàlvula d'admissió."], ["Compressió", "Puja el pistó amb les vàlvules tancades: el gas es comprimeix fins al volum de la cambra."], ["Explosió (expansió)", "La combustió empeny el pistó cap avall: és l'únic temps que fa treball."], ["Escapament", "Puja el pistó i expulsa els gasos cremats per la vàlvula d'escapament."]];
+function dibuixaM() {
+  const S = $("#svgM"); S.innerHTML = "";
+  const c = mCalc(), g = el("g", {}, S);
+  const a = Ms.ang % (4 * Math.PI), fase = Math.floor(a / Math.PI);
+  /* geometria visual (no a escala real) */
+  const cx = 260, cyC = 430, r = 70, lb = 190, bore = Math.min(200, Math.max(90, 160 * Ms.D / Ms.L));
+  const th = a; /* 0 = PMS */
+  const yPin = cyC - (r * Math.cos(th) + Math.sqrt(lb ** 2 - (r * Math.sin(th)) ** 2));
+  const xCr = cx + r * Math.sin(th), yCr = cyC - r * Math.cos(th);
+  const yPMS = cyC - (r + lb), yPMI = cyC - (lb - r), hPist = 54, yCap = yPMS - hPist / 2 - 34; /* sostre de la cambra */
+  /* gas */
+  const colF = ["#c9daf8", "#a4c2f4", "#f6b26b", "#d9d9d9"][fase];
+  el("rect", { x: cx - bore / 2, y: yCap, width: bore, height: yPin - hPist / 2 - yCap, fill: colF }, g);
+  if (fase === 2 && a - 2 * Math.PI < 0.5) for (let i = 0; i < 9; i++) { const an = i / 9 * Math.PI * 2; el("line", { x1: cx, y1: yCap + 14, x2: cx + Math.cos(an) * 26, y2: yCap + 14 + Math.sin(an) * 18, stroke: "#cc0000", "stroke-width": 2.5 }, g); }
+  /* cilindre */
+  el("path", { d: `M${cx - bore / 2 - 14} ${yPMI + hPist / 2 + 30} V${yCap - 14} H${cx + bore / 2 + 14} V${yPMI + hPist / 2 + 30}`, fill: "none", stroke: "#000", "stroke-width": 3 }, g);
+  el("rect", { x: cx - bore / 2 - 14, y: yCap - 14, width: bore + 28, height: 14, fill: "#999", stroke: "#000", "stroke-width": 2 }, g);
+  el("line", { x1: cx - bore / 2, y1: yCap, x2: cx - bore / 2, y2: yPMI + hPist / 2 + 30, stroke: "#000", "stroke-width": 2 }, g);
+  el("line", { x1: cx + bore / 2, y1: yCap, x2: cx + bore / 2, y2: yPMI + hPist / 2 + 30, stroke: "#000", "stroke-width": 2 }, g);
+  /* vàlvules */
+  const obA = fase === 0 ? 12 : 0, obE = fase === 3 ? 12 : 0;
+  [[cx - bore / 4, obA, "admissió"], [cx + bore / 4, obE, "escapament"]].forEach(([x, o, n]) => {
+    el("line", { x1: x, y1: yCap - 50, x2: x, y2: yCap + o, stroke: "#000", "stroke-width": 4 }, g);
+    el("path", { d: `M${x - 16} ${yCap + o} h32 l-6 -6 h-20 z`, fill: "#595959", stroke: "#000" }, g);
+    tx(g, x, yCap - 56, n, { "font-size": 12.5, "text-anchor": "middle", fill: o ? "#134f5c" : "#595959", "font-weight": o ? 700 : 300 });
+  });
+  /* bugia */
+  el("path", { d: `M${cx - 5} ${yCap - 40} h10 v40 h-10 z`, fill: fase === 2 && a - 2 * Math.PI < 0.4 ? "#cc0000" : "#fff", stroke: "#000" }, g);
+  /* pistó, biela i cigonyal */
+  el("rect", { x: cx - bore / 2 + 3, y: yPin - hPist / 2, width: bore - 6, height: hPist, fill: "#b7c9cc", stroke: "#000", "stroke-width": 2 }, g);
+  [-10, 0, 10].forEach(d => el("line", { x1: cx - bore / 2 + 3, y1: yPin - hPist / 2 + 12 + d * 0.6, x2: cx + bore / 2 - 3, y2: yPin - hPist / 2 + 12 + d * 0.6, stroke: "#595959", "stroke-width": 1 }, g));
+  el("circle", { cx, cy: cyC, r: r + 22, fill: "none", stroke: "#bbb", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, g);
+  el("line", { x1: cx, y1: yPin, x2: xCr, y2: yCr, stroke: "#000", "stroke-width": 12, "stroke-linecap": "round" }, g);
+  el("line", { x1: cx, y1: yPin, x2: xCr, y2: yCr, stroke: "#d9d9d9", "stroke-width": 7, "stroke-linecap": "round" }, g);
+  el("line", { x1: cx, y1: cyC, x2: xCr, y2: yCr, stroke: "#45818e", "stroke-width": 14, "stroke-linecap": "round" }, g);
+  el("circle", { cx, cy: cyC, r: 9, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  el("circle", { cx: xCr, cy: yCr, r: 6, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  el("circle", { cx, cy: yPin, r: 6, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  /* PMS / PMI i cotes */
+  const xr = cx + bore / 2 + 30;
+  [[yPMS - hPist / 2, "PMS"], [yPMI - hPist / 2, "PMI"]].forEach(([y, n]) => { el("line", { x1: cx - bore / 2 - 30, y1: y, x2: xr + 70, y2: y, stroke: "#134f5c", "stroke-width": 1, "stroke-dasharray": "5 4" }, g); tx(g, xr + 74, y + 4, n, { "font-size": 13, "font-weight": 700, fill: "#134f5c" }); });
+  el("line", { x1: xr + 30, y1: yPMS - hPist / 2, x2: xr + 30, y2: yPMI - hPist / 2, stroke: "#990000", "stroke-width": 1.5 }, g);
+  txs(g, xr + 36, (yPMS + yPMI) / 2 - hPist / 2 + 4, `L = ${fm(Ms.L)} cm`, { "font-size": 13, "font-weight": 700, fill: "#990000", class: "rot" });
+  el("line", { x1: cx - bore / 2, y1: yCap - 74, x2: cx + bore / 2, y2: yCap - 74, stroke: "#990000", "stroke-width": 1.5 }, g);
+  txs(g, cx, yCap - 80, `D = ${fm(Ms.D)} cm`, { "font-size": 13, "font-weight": 700, fill: "#990000", "text-anchor": "middle", class: "rot" });
+  txs(g, cx - bore / 2 - 20, yCap + 16, "v_c", { "font-size": 13, "font-weight": 700, fill: "#134f5c", "text-anchor": "end" });
+  /* diagrama dels quatre temps */
+  const dx = 500, dy = 60;
+  tx(g, dx, dy, "Cicle de 4 temps (2 voltes del cigonyal)", { "font-size": 13.5, "font-weight": 700, fill: "#134f5c" });
+  FASES.forEach(([n], i) => {
+    const y = dy + 18 + i * 52;
+    el("rect", { x: dx, y, width: 230, height: 44, fill: i === fase ? ["#c9daf8", "#a4c2f4", "#f6b26b", "#d9d9d9"][i] : "#fff", stroke: "#000", "stroke-width": i === fase ? 2.5 : 1.2 }, g);
+    tx(g, dx + 10, y + 19, `${i + 1}r temps`, { "font-size": 12, fill: "#595959" });
+    tx(g, dx + 10, y + 36, n, { "font-size": 15, "font-weight": 700 });
+    tx(g, dx + 222, y + 28, ["↓", "↑", "↓", "↑"][i], { "font-size": 20, "text-anchor": "end", "font-weight": 700 });
+  });
+  tx(g, dx, dy + 18 + 4 * 52 + 22, `Explosions: ${fm(Ms.n / 2)} per minut i cilindre`, { "font-size": 13, fill: "#595959" });
+  tx(g, dx, dy + 18 + 4 * 52 + 42, `Cilindrada total: ${fm(c.VT, 1)} cm³ (${fm(c.VT / 1000, 3)} L)`, { "font-size": 13, fill: "#595959" });
+}
+function panellM() {
+  const c = mCalc(), a = Ms.ang % (4 * Math.PI), fase = Math.floor(a / Math.PI);
+  $("#mBadge").textContent = FASES[fase][0]; $("#mExpl").textContent = FASES[fase][1];
+  $("#mCalc").innerHTML =
+    `V<sub>u</sub> = π · ${fm(Ms.D)}² / 4 · ${fm(Ms.L)} = <b>${fm(c.Vu, 1)} cm³</b><br>` +
+    `V<sub>T</sub> = ${fm(Ms.z)} · ${fm(c.Vu, 1)} = <span class="r">${fm(c.VT, 1)} cm³</span><br>` +
+    `r<sub>c</sub> = (${fm(c.Vu, 1)} + ${fm(c.vc, 2)}) / ${fm(c.vc, 2)} = <span class="r">${fm(c.rc, 2)}</span><br>` +
+    `ω = 2π · ${fm(Ms.n)} / 60 = ${fm(c.w, 2)} rad/s<br>` +
+    (Ms.dada === "M" ? `P = M · ω = ${fm(Ms.MP)} · ${fm(c.w, 2)} = <span class="r">${fm(c.P / 1000, 2)} kW</span>` : `M = P / ω = ${fm(Ms.MP * 1000)} / ${fm(c.w, 2)} = <span class="r">${fm(c.M, 2)} N·m</span>`) +
+    (isFinite(c.eta) ? `<br>η = P / P<sub>q</sub> = ${fm(c.P / 1000, 2)} / ${fm(Ms.Pq)} = <span class="r">${fm(c.eta * 100, 1)} %</span>` : "");
+  $("#mDades").innerHTML =
+    `<tr><th>Cilindrada unitària V<sub>u</sub></th><td>${fm(c.Vu, 1)} cm³</td></tr>` +
+    `<tr><th>Cilindrada total V<sub>T</sub></th><td class="gran">${fm(c.VT, 1)} cm³</td></tr>` +
+    `<tr><th>Cambra d'un cilindre v<sub>c</sub></th><td>${fm(c.vc, 2)} cm³</td></tr>` +
+    `<tr><th>Relació de compressió</th><td>${fm(c.rc, 2)} : 1</td></tr>` +
+    `<tr><th>Potència útil</th><td class="gran">${fm(c.P / 1000, 2)} kW = ${fm(c.P / 735.5, 1)} CV</td></tr>` +
+    `<tr><th>Parell motor M</th><td>${fm(c.M, 2)} N·m</td></tr>` +
+    (isFinite(c.eta) ? `<tr><th>Rendiment global η</th><td class="gran">${fm(c.eta * 100, 1)} %</td></tr>` : "") +
+    (c.eta > 1 ? `<tr><th>Compte!</th><td>η &gt; 100 %: revisa les dades.</td></tr>` : "");
+}
+const mTot = () => { dibuixaM(); panellM(); };
+[["mz", "z"], ["mD", "D"], ["mL", "L"], ["mVc", "vc"], ["mn", "n"], ["mMP", "MP"], ["mPq", "Pq"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { const v = num(e.target.value); if (v >= 0 && isFinite(v)) { Ms[k] = v; mTot(); } }));
+seg($("#mVcT"), k => { Ms.vcT = k; $("#mVcL").innerHTML = k === "u" ? "Cambra v<sub>c</sub> (cm³)" : "Cambres, total (cm³)"; mTot(); });
+const mSetDada = seg($("#mDada"), k => { Ms.dada = k; $("#mMPL").textContent = k === "M" ? "Parell M (N·m)" : "Potència P (kW)"; mTot(); });
+$("#mVel").addEventListener("input", e => { Ms.vel = +e.target.value; $("#mVelV").textContent = Ms.vel ? fm(Ms.vel / 100 * 3, 2) + " voltes/s" : "aturat"; });
+$("#mVelV").textContent = fm(0.75, 2) + " voltes/s";
+let mLast = performance.now();
+function mBucle(n) {
+  const dt = Math.min(0.1, (n - mLast) / 1000); mLast = n;
+  if (actiu === "m" && Ms.vel && !redueix) { const f0 = Math.floor((Ms.ang % (4 * Math.PI)) / Math.PI); Ms.ang = (Ms.ang + dt * Ms.vel / 100 * 3 * 2 * Math.PI) % (4 * Math.PI); dibuixaM(); if (Math.floor(Ms.ang / Math.PI) !== f0) panellM(); }
+  requestAnimationFrame(mBucle);
+}
+requestAnimationFrame(mBucle);
+
+/* =================================================================
+   CARNOT
+   ================================================================= */
+const Cs = { t: "m", T1: 400, T2: 20, Q: 1000, real: 100 };
+function cCalc() {
+  const T1 = Cs.T1 + 273.15, T2 = Cs.T2 + 273.15, k = Cs.real / 100;
+  if (T1 <= T2) return { err: true, T1, T2 };
+  const eta = (1 - T2 / T1) * k, cf = T2 / (T1 - T2) * k, cb = T1 / (T1 - T2) * k;
+  let Q1, Q2, W;
+  if (Cs.t === "m") { Q1 = Cs.Q; W = eta * Q1; Q2 = Q1 - W; }
+  else if (Cs.t === "f") { Q2 = Cs.Q; W = Q2 / cf; Q1 = Q2 + W; }
+  else { Q1 = Cs.Q; W = Q1 / cb; Q2 = Q1 - W; }
+  return { T1, T2, eta, cf, cb, Q1, Q2, W };
+}
+function dibuixaC() {
+  const S = $("#svgC"); S.innerHTML = "";
+  const c = cCalc(), g = el("g", {}, S);
+  const cx = 300;
+  /* focus */
+  el("rect", { x: 60, y: 30, width: 480, height: 70, fill: "#f4cccc", stroke: "#000", "stroke-width": 2 }, g);
+  txs(g, 80, 60, "Focus calent", { "font-size": 16, "font-weight": 700, fill: "#990000" });
+  txs(g, 80, 84, `T_1 = ${fm(Cs.T1)} °C = ${fm(c.T1, 2)} K`, { "font-size": 14, fill: "#990000" });
+  el("rect", { x: 60, y: 440, width: 480, height: 70, fill: "#c9daf8", stroke: "#000", "stroke-width": 2 }, g);
+  txs(g, 80, 470, "Focus fred", { "font-size": 16, "font-weight": 700, fill: "#1155cc" });
+  txs(g, 80, 494, `T_2 = ${fm(Cs.T2)} °C = ${fm(c.T2, 2)} K`, { "font-size": 14, fill: "#1155cc" });
+  if (c.err) { tx(g, cx, 270, "El focus calent ha d'estar més calent que el fred.", { "font-size": 16, "text-anchor": "middle", "font-weight": 700, fill: "#990000" }); return; }
+  /* màquina */
+  el("circle", { cx, cy: 270, r: 62, fill: "#fff", stroke: "#000", "stroke-width": 2.5 }, g);
+  tx(g, cx, 266, { m: "Motor", f: "Frigorífica", b: "Bomba" }[Cs.t], { "font-size": 16, "font-weight": 700, "text-anchor": "middle" });
+  tx(g, cx, 286, { m: "tèrmic", f: "", b: "de calor" }[Cs.t], { "font-size": 14, "text-anchor": "middle" });
+  const mx = Math.max(c.Q1, c.Q2, c.W), wd = v => 6 + 44 * v / mx;
+  const fl = (x1, y1, x2, y2, v, col, lab, side) => {
+    const w = wd(v), ang = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), hl = Math.min(26, L * 0.4);
+    const gg = el("g", { transform: `translate(${x1} ${y1}) rotate(${ang * 180 / Math.PI})` }, g);
+    el("path", { d: `M0 ${-w / 2} H${L - hl} V${-w / 2 - 9} L${L} 0 L${L - hl} ${w / 2 + 9} V${w / 2} H0 Z`, fill: col, opacity: .85, stroke: "#000", "stroke-width": 1.2 }, gg);
+    txs(g, (x1 + x2) / 2 + side * (w / 2 + 12), (y1 + y2) / 2 + 5, lab, { "font-size": 15, "font-weight": 700, fill: "#000", "text-anchor": side > 0 ? "start" : "end", class: "rot" });
+  };
+  const motor = Cs.t === "m";
+  if (motor) { fl(cx, 100, cx, 208, c.Q1, "#e06666", `Q_1 = ${fm(c.Q1, 1)} kJ`, 1); fl(cx, 332, cx, 440, c.Q2, "#6d9eeb", `Q_2 = ${fm(c.Q2, 1)} kJ`, 1); fl(cx + 62, 270, cx + 220, 270, c.W, "#f1c232", "", 1); }
+  else { fl(cx, 208, cx, 100, c.Q1, "#e06666", `Q_1 = ${fm(c.Q1, 1)} kJ`, 1); fl(cx, 440, cx, 332, c.Q2, "#6d9eeb", `Q_2 = ${fm(c.Q2, 1)} kJ`, 1); fl(cx + 220, 270, cx + 62, 270, c.W, "#f1c232", "", 1); }
+  txs(g, cx + 150, 248 - wd(c.W) / 2, `W = ${fm(c.W, 1)} kJ`, { "font-size": 15, "font-weight": 700, "text-anchor": "middle", class: "rot" });
+  /* explicació a la dreta */
+  const dx = 570;
+  const txt = { m: ["Agafa calor del focus", "calent, en converteix", "una part en treball i", "cedeix la resta al fred."], f: ["Treu calor del focus fred", "(l'interior de la nevera)", "gastant treball, i la", "llança al focus calent."], b: ["Treu calor de l'exterior", "fred i n'aporta més a", "l'habitatge (focus calent)", "gràcies al treball."] }[Cs.t];
+  txt.forEach((l, i) => tx(g, dx, 170 + i * 20, l, { "font-size": 14, fill: "#595959" }));
+  tx(g, dx, 270, "Q₁ = Q₂ + W", { "font-size": 17, "font-weight": 700, fill: "#134f5c" });
+  /* indicador de rendiment */
+  const v = motor ? c.eta : Cs.t === "f" ? c.cf : c.cb;
+  tx(g, dx, 320, motor ? "Rendiment" : "COP", { "font-size": 14, "font-weight": 700 });
+  tx(g, dx, 352, motor ? fm(v * 100, 1) + " %" : fm(v, 2), { "font-size": 30, "font-weight": 700, fill: "#134f5c" });
+  if (motor) { el("rect", { x: dx, y: 366, width: 160, height: 14, fill: "#fff", stroke: "#000" }, g); el("rect", { x: dx, y: 366, width: 160 * Math.min(1, v), height: 14, fill: "#45818e" }, g); }
+}
+function panellC() {
+  const c = cCalc();
+  const nm = { m: "Motor tèrmic", f: "Màquina frigorífica", b: "Bomba de calor" }[Cs.t];
+  $("#cBadge").textContent = Cs.real < 100 ? nm + " real" : nm + " de Carnot";
+  $("#cExpl").innerHTML = Cs.real < 100 ? `Una màquina real arriba al ${Cs.real} % del valor ideal de Carnot: cap màquina no el pot superar.` : "La màquina de Carnot és ideal i reversible: és el màxim que es pot obtenir entre aquests dos focus.";
+  $("#cQL").textContent = Cs.t === "f" ? "Q₂ extreta (kJ)" : Cs.t === "b" ? "Q₁ aportada (kJ)" : "Q₁ absorbida (kJ)";
+  if (c.err) { $("#cCalc").textContent = "T₁ ha de ser més gran que T₂."; $("#cDades").innerHTML = ""; return; }
+  const k = Cs.real < 100 ? ` · ${fm(Cs.real / 100, 2)}` : "";
+  $("#cCalc").innerHTML = Cs.t === "m"
+    ? `η = (1 − T₂/T₁)${k} = (1 − ${fm(c.T2, 2)}/${fm(c.T1, 2)})${k} = <span class="r">${fm(c.eta * 100, 2)} %</span><br>W = η · Q₁ = <b>${fm(c.W, 1)} kJ</b> &nbsp; Q₂ = Q₁ − W = <b>${fm(c.Q2, 1)} kJ</b>`
+    : Cs.t === "f"
+      ? `COP = T₂/(T₁ − T₂)${k} = ${fm(c.T2, 2)}/${fm(c.T1 - c.T2, 2)}${k} = <span class="r">${fm(c.cf, 3)}</span><br>W = Q₂ / COP = <b>${fm(c.W, 1)} kJ</b> &nbsp; Q₁ = Q₂ + W = <b>${fm(c.Q1, 1)} kJ</b>`
+      : `COP = T₁/(T₁ − T₂)${k} = ${fm(c.T1, 2)}/${fm(c.T1 - c.T2, 2)}${k} = <span class="r">${fm(c.cb, 3)}</span><br>W = Q₁ / COP = <b>${fm(c.W, 1)} kJ</b> &nbsp; Q₂ = Q₁ − W = <b>${fm(c.Q2, 1)} kJ</b>`;
+  $("#cDades").innerHTML = `<tr><th>Rendiment com a motor</th><td>${fm(c.eta * 100, 2)} %</td></tr><tr><th>COP com a frigorífica</th><td>${fm(c.cf, 3)}</td></tr><tr><th>COP com a bomba de calor</th><td>${fm(c.cb, 3)}</td></tr>`;
+}
+const cTot = () => { $("#cT1v").textContent = fm(Cs.T1) + " °C"; $("#cT2v").textContent = fm(Cs.T2) + " °C"; $("#cRv").textContent = Cs.real + " %"; dibuixaC(); panellC(); };
+const cSetT = seg($("#cTipus"), k => { Cs.t = k; cTot(); });
+$("#cT1").addEventListener("input", e => { Cs.T1 = +e.target.value; cTot(); });
+$("#cT2").addEventListener("input", e => { Cs.T2 = +e.target.value; cTot(); });
+$("#cR").addEventListener("input", e => { Cs.real = +e.target.value; cTot(); });
+$("#cQ").addEventListener("input", e => { const v = num(e.target.value); if (v >= 0) { Cs.Q = v; cTot(); } });
+
+/* =================================================================
+   REPTES
+   ================================================================= */
+function vesA(k) { $(`#tabs [data-k=${k}]`).click(); $("#sim").scrollIntoView({ behavior: "smooth" }); }
+function setM(o) { Object.assign(Ms, o); [["mz", "z"], ["mD", "D"], ["mL", "L"], ["mVc", "vc"], ["mn", "n"], ["mMP", "MP"], ["mPq", "Pq"]].forEach(([id, k]) => $("#" + id).value = Ms[k]);
+  $$("#mVcT button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === Ms.vcT)); $("#mVcL").innerHTML = Ms.vcT === "u" ? "Cambra v<sub>c</sub> (cm³)" : "Cambres, total (cm³)"; mSetDada(Ms.dada); $("#mMPL").textContent = Ms.dada === "M" ? "Parell M (N·m)" : "Potència P (kW)"; mTot(); }
+function setC(o) { Object.assign(Cs, o); $("#cT1").value = Cs.T1; $("#cT2").value = Cs.T2; $("#cQ").value = Cs.Q; $("#cR").value = Cs.real; cSetT(Cs.t); cTot(); }
+const R = [
+  { o: "PAU 2025", go: () => { gCarrega("pau25"); vesA("g"); }, t: "Un gas ideal es comprimeix a pressió constant de 8 bar des de 5 dm³ fins a 2 dm³. Inicialment és a 300 K. a) Treball fet pel gas. b) Temperatura final. c) Si després es fa una adiabàtica fins a tornar a la temperatura inicial, quin treball s'hi fa? (R = 8,31 J/mol·K, c<sub>v</sub> = 21 J/mol·K)",
+    s: "a) W = p ΔV = 8·10⁵ · (2 − 5)·10⁻³ = <b>−2.400 J</b> (el gas rep treball). b) T₂ = T₁ · V₂/V₁ = 300 · 2/5 = <b>120 K</b>. c) n = pV/RT = 8·10⁵ · 5·10⁻³ / (8,31 · 300) = 1,604 mol. W = −n c<sub>v</sub> ΔT = −1,604 · 21 · (300 − 120) = <b>−6.064 J</b> (compressió adiabàtica)." },
+  { o: "PAU 2024", go: () => { gCarrega("pau24"); vesA("g"); }, t: "10 L de gas ideal a 3 atm i 280 K s'escalfen a volum constant fins a 5 atm i, després, a pressió constant fins a 700 K. Calcula p, V i T després de cada transformació, i la calor i el treball de cada una (c<sub>v</sub> = 30 J/mol·K, 1 atm·L = 101,34 J).",
+    s: "n = 3 · 10 / (0,082 · 280) = 1,307 mol. Isocora: <b>5 atm, 10 L, 466,7 K</b>; W = 0; Q = n c<sub>v</sub> ΔT = 1,307 · 30 · 186,7 = <b>7.319 J</b>. Isòbara: V = 10 · 700/466,7 = <b>15 L</b>, 5 atm, 700 K; W = 5 · 5 = 25 atm·L = <b>2.533 J</b>; Q = n c<sub>p</sub> ΔT = 1,307 · 38,31 · 233,3 = <b>11.683 J</b>." },
+  { o: "PAU 2026", go: () => { setM({ z: 4, D: 8, L: 9, n: 3000, dada: "M", MP: 80, Pq: 90 }); vesA("m"); }, t: "Un motor de 4 temps té 4 cilindres de 8 cm de diàmetre i 9 cm de carrera. Gira a 3.000 rpm amb un parell de 80 N·m i la potència química aportada és de 90 kW. Calcula la cilindrada total, la potència útil i el rendiment global.",
+    s: "V<sub>u</sub> = π · 8²/4 · 9 = 452,4 cm³ → <b>V<sub>T</sub> = 1.810 cm³</b>. ω = 2π · 3000/60 = 314,16 rad/s → <b>P = 80 · 314,16 = 25,1 kW</b>. <b>η = 25,1 / 90 = 27,9 %</b>." },
+  { o: "PAU 2025", go: () => { setM({ z: 3, D: 6.87, L: 9, vc: 120, vcT: "t", n: 6000, dada: "P", MP: 90, Pq: 0 }); vesA("m"); }, t: "Un motor tricilíndric de 4 temps dona 90 kW a 6.000 rpm. La cilindrada total és de 1.000 cm³, la carrera de 9 cm i el volum total de les cambres de combustió, 120 cm³. a) Diàmetre dels cilindres. b) Parell motor. c) Relació de compressió.",
+    s: "a) V<sub>u</sub> = 1000/3 = 333,3 cm³ = π D²/4 · 9 → <b>D = 6,87 cm</b>. b) M = P/ω = 90.000 / 628,3 = <b>143,2 N·m</b>. c) v<sub>c</sub> = 120/3 = 40 cm³ → r<sub>c</sub> = (333,3 + 40)/40 = <b>9,33</b>." },
+  { o: "Repàs", go: () => { setC({ t: "f", T1: 35, T2: -5, Q: 500, real: 100 }); vesA("c"); }, t: "Una nevera ideal treballa entre −5 °C a l'interior i 35 °C a la cuina. Si treu 500 kJ de l'interior, quin treball consumeix i quanta calor llança a la cuina? I si la fem servir com a bomba de calor entre els mateixos focus, quin seria el COP?",
+    s: "T₂ = 268,15 K, T₁ = 308,15 K. COP<sub>f</sub> = 268,15/40 = <b>6,70</b>. W = 500/6,70 = <b>74,6 kJ</b>. Q₁ = 500 + 74,6 = <b>574,6 kJ</b>. COP<sub>bomba</sub> = 308,15/40 = <b>7,70</b>." },
+  { o: "Repàs", go: () => { setC({ t: "m", T1: 527, T2: 27, Q: 2000, real: 100 }); vesA("c"); }, t: "Un motor de Carnot treballa entre 527 °C i 27 °C i absorbeix 2.000 kJ del focus calent. Calcula el rendiment, el treball i la calor cedida. Un motor real entre els mateixos focus pot tenir un rendiment del 70 %?",
+    s: "η = 1 − 300,15/800,15 = <b>62,5 %</b>. W = 0,625 · 2000 = <b>1.250 kJ</b>. Q₂ = <b>750 kJ</b>. Un 70 % és impossible: supera el rendiment de Carnot." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-r]").forEach(b => b.addEventListener("click", () => R[+b.dataset.r].go()));
+reptes();
+
+gTot(true); mTot(); cTot();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

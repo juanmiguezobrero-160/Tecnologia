@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bigues: reaccions, esforços tallants i moments flectors (2n Batx)</title>
+<meta name="description" content="Simulador de bigues recolzades i encastades: posa càrregues puntuals i repartides i mira les reaccions i els diagrames d'esforços tallants i de moments flectors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/700}
+.carr{display:flex;flex-wrap:wrap;gap:6px}
+.carr button{min-width:52px}
+.editor{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:10px 12px;border:1.5px dashed var(--s);background:#fff}
+.editor[hidden]{display:none}
+.camp.curt input{width:6.5em}
+.lectura{font-size:14.5px;font-variant-numeric:tabular-nums;min-height:1.4em;margin:0}
+.carrega{cursor:grab}
+.carrega:active{cursor:grabbing}
+.tapa{fill:#fff;opacity:.92}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Bigues - Reaccions, esforços tallants i moments flectors</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria el tipus de <b>biga</b>: simplement recolzada (recolzament fix A i mòbil B) o encastada en un extrem (en voladís). Canvia la <b>llum</b> L.</li>
+    <li>Afegeix <b>forces puntuals</b> i <b>càrregues repartides</b>. Toca una càrrega per editar-la o arrossega-la sobre la biga. Una força cap amunt fa de tirant.</li>
+    <li>Llegeix les <b>reaccions</b> (ΣF = 0 i ΣM = 0) i els diagrames d'<b>esforços tallants</b> V(x) i de <b>moments flectors</b> M(x). Passa el dit o el ratolí per sobre dels diagrames per llegir-ne els valors.</li>
+    <li>Amb <b>Mode exercici</b> s'amaguen els resultats: calcula-ho a la llibreta i després comprova-ho.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Simulador de bigues">
+    <div class="esc"><svg id="svg" viewBox="0 0 760 700" role="img" aria-label="Esquema de la biga i diagrames d'esforços tallants i de moments flectors"></svg></div>
+    <div class="pan" id="pan">
+      <div><span class="badge" id="badge"></span></div>
+      <p class="def" id="expl"></p>
+      <p class="sub">Equilibri</p>
+      <div class="calc" id="calc"></div>
+      <table class="dades"><tbody id="dades"></tbody></table>
+      <p class="lectura" id="lect">Passa per sobre dels diagrames per llegir V(x) i M(x).</p>
+      <p class="nota">Conveni de signes: V és la suma de les forces verticals que hi ha a l'esquerra de la secció (amunt, positiu). M és positiu quan la biga es corba amb la panxa cap avall (fibres de baix traccionades).</p>
+    </div>
+    <div class="ctrl">
+      <div><p class="sub">Biga</p><div class="seg" id="tipus" role="group" aria-label="Tipus de biga">
+        <button type="button" data-k="rec" aria-pressed="true">Recolzada</button><button type="button" data-k="enc" aria-pressed="false">Encastada</button></div></div>
+      <label class="camp curt"><span class="sub">Llum L (m)</span><input type="number" id="L" min="1" max="40" step="0.5" value="20"></label>
+      <label class="camp curt" id="campB"><span class="sub">Recolzament B a x (m)</span><input type="number" id="xB" min="0.5" max="40" step="0.5" value="20"></label>
+      <label class="camp"><span class="sub">Exemples</span><select id="exemple" style="width:13em">
+        <option value="">Tria un exemple…</option>
+        <option value="pau26">PAU 2026 - passarel·la</option>
+        <option value="pau25">PAU 2025 - cartell en voladís</option>
+        <option value="pau24a">PAU 2024 - dues forces</option>
+        <option value="pau24b">PAU 2024 - tres forces</option>
+        <option value="buida">Biga sense càrregues</option>
+      </select></label>
+      <div><p class="sub">Vista</p><div class="files">
+        <button type="button" class="boto" id="resultant" aria-pressed="false">Resultants</button>
+        <button type="button" class="boto" id="exercici" aria-pressed="false">Mode exercici</button></div></div>
+      <div style="flex-basis:100%"><p class="sub">Càrregues</p>
+        <div class="files" style="align-items:center">
+          <div class="carr" id="llista"></div>
+          <button type="button" class="boto" id="afP">+ Força puntual</button>
+          <button type="button" class="boto" id="afQ">+ Càrrega repartida</button>
+        </div>
+      </div>
+      <div class="editor" id="editor" style="flex-basis:100%"></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
+  <p class="intro">Resol-los a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara amb les dades del repte en mode exercici: comprova-hi el resultat.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Equilibri</b><p>ΣF<sub>y</sub> = 0 → la suma de les reaccions és igual a la suma de les càrregues.<br>ΣM<sub>A</sub> = 0 → els moments respecte d'un punt s'anul·len.</p></div>
+    <div><b>Càrrega repartida</b><p>Equival a una força Q = q · l aplicada al centre del tram on actua.</p></div>
+    <div><b>Esforç tallant</b><p>Fa un salt a cada força puntual. Sota una càrrega repartida baixa en línia recta (pendent −q).</p></div>
+    <div><b>Moment flector</b><p>És l'àrea acumulada del diagrama de tallants. És màxim on V passa per zero. Als recolzaments extrems val 0; a l'encastament no.</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+
+/* ---------------- Estat ---------------- */
+let st = { tipus: "rec", L: 20, xB: 20, c: [], sel: -1, res: false, ex: false, vist: false };
+const SVG = $("#svg");
+const X0 = 78, X1 = 720;                      /* zona horitzontal de la biga */
+const YB = 152;                               /* eix de la biga */
+const YV = 408, YM = 600, HV = 62, HM = 68;   /* eixos dels diagrames i alçada màxima */
+const xp = x => X0 + (X1 - X0) * x / st.L;
+const pas = () => st.L <= 6 ? 0.1 : 0.5;
+const arr = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------------- Càlcul ---------------- */
+function reaccions() {
+  let F = 0, M = 0;   /* F: suma de càrregues (avall +), M: moment respecte de A (x = 0) */
+  st.c.forEach(k => {
+    if (k.t === "p") { F += k.F; M += k.F * k.x; }
+    else { const Q = k.q * (k.x2 - k.x1); F += Q; M += Q * (k.x1 + k.x2) / 2; }
+  });
+  if (st.tipus === "rec") { const RB = M / st.xB; return { F, M, RA: F - RB, RB }; }
+  return { F, M, R: F, MA: M };
+}
+/* Forces a l'esquerra de x (inclòs x si incl): V i M */
+function VM(x, incl) {
+  const R = reaccions(); let V = 0, M = 0;
+  const dins = xi => incl ? xi <= x + 1e-9 : xi < x - 1e-9;
+  if (st.tipus === "rec") {
+    if (dins(0)) { V += R.RA; M += R.RA * x; }
+    if (dins(st.xB)) { V += R.RB; M += R.RB * (x - st.xB); }
+  } else { if (dins(0)) { V += R.R; M += R.R * x - R.MA; } }
+  st.c.forEach(k => {
+    if (k.t === "p") { if (dins(k.x)) { V -= k.F; M -= k.F * (x - k.x); } }
+    else { const b = Math.min(x, k.x2); if (b > k.x1) { const Q = k.q * (b - k.x1); V -= Q; M -= Q * (x - (k.x1 + b) / 2); } }
+  });
+  return { V: arr(V), M: arr(M) };
+}
+function punts() {
+  const s = new Set([0, st.L]);
+  if (st.tipus === "rec") s.add(st.xB);
+  st.c.forEach(k => k.t === "p" ? s.add(k.x) : (s.add(k.x1), s.add(k.x2)));
+  return [...s].filter(x => x >= 0 && x <= st.L).sort((a, b) => a - b);
+}
+function mostres() {
+  const P = punts(), out = [];
+  for (let i = 0; i < P.length; i++) {
+    const x = P[i];
+    if (x > 0) out.push({ x, ...VM(x, false) });
+    if (x < st.L) out.push({ x, ...VM(x, true) });
+    if (i < P.length - 1) for (let j = 1; j < 24; j++) { const xx = x + (P[i + 1] - x) * j / 24; out.push({ x: xx, ...VM(xx, true) }); }
+  }
+  return out;
+}
+/* Punts on V canvia de signe dins un tram de càrrega repartida (moment màxim local) */
+function zerosV() {
+  const P = punts(), z = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const a = VM(P[i], true).V, b = VM(P[i + 1], false).V;
+    if (a * b < 0) z.push(P[i] + (P[i + 1] - P[i]) * a / (a - b));
+  }
+  return z;
+}
+
+/* ---------------- Dibuix ---------------- */
+/* Text amb subíndex: "R_A = 3 kN" */
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+function fletxa(g, x, y1, y2, color, gruix) {
+  el("line", { x1: x, y1, x2: x, y2: y2 + (y2 > y1 ? -8 : 8), stroke: color, "stroke-width": gruix || 2.5 }, g);
+  const d = y2 > y1 ? -1 : 1;
+  el("path", { d: `M${x} ${y2} l-6 ${d * 11} h12 z`, fill: color }, g);
+}
+function ratlles(g, x, y, w, h) {
+  for (let i = 0; i <= w; i += 8) el("line", { x1: x + i, y1: y, x2: x + i - h, y2: y + h, stroke: "#000", "stroke-width": 1.2 }, g);
+}
+function dibuixa() {
+  SVG.innerHTML = "";
+  const R = reaccions();
+  const g = el("g", {}, SVG);
+  /* Biga */
+  el("rect", { x: X0, y: YB - 7, width: X1 - X0, height: 14, fill: "#d0e0e3", stroke: "#000", "stroke-width": 2 }, g);
+  /* Recolzaments */
+  const cR = "#38761d";
+  if (st.tipus === "rec") {
+    [[0, "A", true], [st.xB, "B", false]].forEach(([x, n, fix]) => {
+      const px = xp(x);
+      el("path", { d: `M${px} ${YB + 7} l-15 24 h30 z`, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+      if (fix) { el("line", { x1: px - 24, y1: YB + 31, x2: px + 24, y2: YB + 31, stroke: "#000", "stroke-width": 2 }, g); ratlles(g, px - 20, YB + 31, 40, 7); }
+      else { [-9, 0, 9].forEach(d => el("circle", { cx: px + d, cy: YB + 35, r: 4, fill: "#fff", stroke: "#000", "stroke-width": 1.6 }, g));
+        el("line", { x1: px - 24, y1: YB + 40, x2: px + 24, y2: YB + 40, stroke: "#000", "stroke-width": 2 }, g); ratlles(g, px - 20, YB + 40, 40, 6); }
+      tx(g, px + (fix ? -20 : 20), YB + 22, n, { "font-size": 17, "font-weight": 700, "text-anchor": "middle" });
+      /* Reacció */
+      const v = fix ? R.RA : R.RB, yy = YB + 52;
+      if (Math.abs(v) > 1e-9) {
+        const amunt = v > 0;
+        fletxa(g, px, amunt ? yy + 42 : yy, amunt ? yy : yy + 42, cR, 3);
+      }
+      const t = txs(g, px, YB + 112, `R_${n} = ${st.ex ? "?" : fm(v) + " kN"}`, { "font-size": 15, "text-anchor": x > st.L * 0.85 ? "end" : x < st.L * 0.15 ? "start" : "middle", fill: cR, class: "rot" });
+      if (x > st.L * 0.85) t.setAttribute("x", px + 10);
+      if (x < st.L * 0.15) t.setAttribute("x", px - 10);
+    });
+  } else {
+    const px = X0;
+    el("rect", { x: px - 18, y: YB - 48, width: 18, height: 96, fill: "#fff", stroke: "none" }, g);
+    el("line", { x1: px, y1: YB - 48, x2: px, y2: YB + 48, stroke: "#000", "stroke-width": 3 }, g);
+    for (let i = -48; i < 48; i += 8) el("line", { x1: px, y1: YB + i, x2: px - 12, y2: YB + i + 10, stroke: "#000", "stroke-width": 1.2 }, g);
+    tx(g, px - 22, YB - 54, "A", { "font-size": 17, "font-weight": 700 });
+    if (Math.abs(R.R) > 1e-9) fletxa(g, px + 16, R.R > 0 ? YB + 60 : YB + 18, R.R > 0 ? YB + 18 : YB + 60, cR, 3);
+    if (Math.abs(R.MA) > 1e-9) {
+      /* MA antihorari si positiu (equilibra càrregues cap avall) */
+      const ccw = R.MA > 0, ax = px + 22, yt = YB - 30, yb = YB + 30;
+      el("path", { d: `M${ax} ${yt} A30 30 0 0 1 ${ax} ${yb}`, fill: "none", stroke: cR, "stroke-width": 2.5 }, g);
+      const yy = ccw ? yt : yb;
+      el("path", { d: `M${ax - 2} ${yy} l12 -7 v14 z`, fill: cR }, g);
+      txs(g, ax + 14, YB - 38, "M_A", { "font-size": 15, "font-weight": 700, fill: cR, class: "rot" });
+    }
+    tx(g, px + 4, YB + 92, `R = ${st.ex ? "?" : fm(R.R) + " kN"}`, { "font-size": 15, fill: cR, class: "rot" });
+    txs(g, px + 4, YB + 112, `M_A = ${st.ex ? "?" : fm(R.MA) + " kN·m"}`, { "font-size": 15, fill: cR, class: "rot" });
+  }
+  /* Càrregues */
+  st.c.forEach((k, i) => {
+    const col = i === st.sel ? "#45818e" : "#000";
+    const gk = el("g", { class: "carrega", "data-i": i, tabindex: 0, role: "button", "aria-label": nomC(k, i) }, g);
+    if (k.t === "p") {
+      const px = xp(k.x);
+      el("rect", { x: px - 16, y: YB - 92, width: 32, height: 86, fill: "transparent" }, gk);
+      if (k.F >= 0) fletxa(gk, px, YB - 80, YB - 8, col, 3);
+      else fletxa(gk, px, YB - 8, YB - 80, col, 3);
+      txs(gk, px > X1 - 50 ? px + 8 : px < X0 + 50 ? px - 8 : px, YB - 88, `${etq(k, i).replace(/(\d+)/, "_$1")} = ${fm(Math.abs(k.F))} kN`, { "font-size": 14.5, "text-anchor": px > X1 - 50 ? "end" : px < X0 + 50 ? "start" : "middle", fill: col, class: "rot" });
+    } else {
+      const a = xp(k.x1), b = xp(k.x2), n = Math.max(2, Math.round((b - a) / 22));
+      el("rect", { x: a, y: YB - 52, width: b - a, height: 44, fill: i === st.sel ? "rgba(69,129,142,.15)" : "rgba(0,0,0,.05)" }, gk);
+      el("line", { x1: a, y1: YB - 52, x2: b, y2: YB - 52, stroke: col, "stroke-width": 2.5 }, gk);
+      for (let j = 0; j <= n; j++) { const x = a + (b - a) * j / n; el("line", { x1: x, y1: YB - 52, x2: x, y2: YB - 16, stroke: col, "stroke-width": 1.6 }, gk); el("path", { d: `M${x} ${YB - 8} l-4.5 -9 h9 z`, fill: col }, gk); }
+      txs(gk, (a + b) / 2, YB - 60, `${etq(k, i).replace(/(\d+)/, "_$1")} = ${fm(k.q)} kN/m`, { "font-size": 14.5, "text-anchor": "middle", fill: col, class: "rot" });
+      if (st.res) {
+        const Q = k.q * (k.x2 - k.x1), xc = xp((k.x1 + k.x2) / 2);
+        el("line", { x1: xc, y1: YB - 128, x2: xc, y2: YB - 64, stroke: "#b45f06", "stroke-width": 2, "stroke-dasharray": "5 4" }, gk);
+        el("path", { d: `M${xc} ${YB - 56} l-6 -11 h12 z`, fill: "#b45f06" }, gk);
+        tx(gk, xc + 8, YB - 118, `Q = ${fm(Q)} kN`, { "font-size": 13.5, fill: "#b45f06", class: "rot" });
+      }
+    }
+  });
+  /* Cotes */
+  const P = punts(), yc = YB + 134;
+  el("line", { x1: X0, y1: yc, x2: X1, y2: yc, stroke: "#595959", "stroke-width": 1 }, g);
+  P.forEach((x, i) => {
+    el("line", { x1: xp(x), y1: yc - 6, x2: xp(x), y2: yc + 6, stroke: "#595959", "stroke-width": 1.4 }, g);
+    if (i < P.length - 1 && xp(P[i + 1]) - xp(x) > 26) tx(g, (xp(x) + xp(P[i + 1])) / 2, yc - 5, fm(P[i + 1] - x) + " m", { "font-size": 13, "text-anchor": "middle", fill: "#595959", class: "rot" });
+  });
+  /* Diagrames */
+  diagrama(YV, HV, "V", "Esforços tallants V (kN)", "#1155cc", "rgba(17,85,204,.16)");
+  diagrama(YM, HM, "M", "Moments flectors M (kN·m)", "#990000", "rgba(153,0,0,.14)");
+  /* Línia de lectura */
+  el("line", { id: "cursor", x1: 0, y1: YB - 10, x2: 0, y2: YM + HM + 14, stroke: "#000", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" }, SVG);
+  el("rect", { id: "zona", x: X0, y: YV - HV - 30, width: X1 - X0, height: YM + HM - YV + HV + 40, fill: "transparent" }, SVG);
+  connectaArrossegament();
+}
+function diagrama(y0, H, q, titol, col, fons) {
+  const g = el("g", {}, SVG);
+  tx(g, 12, y0 - H - 36, titol, { "font-size": 15, "font-weight": 700, fill: col });
+  const S = mostres(), max = Math.max(1e-9, ...S.map(s => Math.abs(s[q])));
+  const yy = v => y0 - v / max * H;
+  const tapat = st.ex && !st.vist;
+  if (!tapat) {
+    let d = `M${X0} ${y0}`; S.forEach(s => d += ` L${xp(s.x).toFixed(2)} ${yy(s[q]).toFixed(2)}`); d += ` L${X1} ${y0} Z`;
+    el("path", { d, fill: fons, stroke: "none" }, g);
+    let l = ""; S.forEach((s, i) => l += (i ? " L" : "M") + xp(s.x).toFixed(2) + " " + yy(s[q]).toFixed(2));
+    el("path", { d: l, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, g);
+  }
+  el("line", { x1: X0 - 10, y1: y0, x2: X1 + 14, y2: y0, stroke: "#000", "stroke-width": 1.5 }, g);
+  tx(g, X1 + 16, y0 + 5, "x", { "font-size": 14, "font-style": "italic" });
+  tx(g, X0 - 14, y0 - H + 4, "+", { "font-size": 16, "font-weight": 700, "text-anchor": "end", fill: "#595959" });
+  tx(g, X0 - 14, y0 + H + 4, "−", { "font-size": 16, "font-weight": 700, "text-anchor": "end", fill: "#595959" });
+  if (tapat) {
+    tx(g, (X0 + X1) / 2, y0 - 12, "Calcula'l a la llibreta i prem «Mostra els diagrames»", { "font-size": 15, "text-anchor": "middle", fill: "#595959", class: "rot" });
+    return;
+  }
+  /* Valors representatius */
+  const vals = [];
+  punts().forEach(x => {
+    const a = x > 0 ? VM(x, false)[q] : null, b = x < st.L ? VM(x, true)[q] : null;
+    [a, b].forEach((v, j) => { if (v !== null && Math.abs(v) > 1e-9 && !vals.some(o => Math.abs(o.x - x) < 1e-9 && Math.abs(o.v - v) < 1e-6)) vals.push({ x, v, j }); });
+  });
+  if (q === "M") zerosV().forEach(x => vals.push({ x, v: VM(x, true).M, j: 1, max: true }));
+  const fets = [];
+  vals.forEach(o => {
+    const px = xp(o.x), py = yy(o.v);
+    el("circle", { cx: px, cy: py, r: 3.2, fill: col }, g);
+    let ty = o.v >= 0 ? py - 8 : py + 17;
+    let tx0 = px + (o.j === 0 ? -5 : 5), anc = o.j === 0 ? "end" : "start";
+    if (o.max) { anc = "middle"; tx0 = px; }
+    while (fets.some(f => Math.abs(f.x - tx0) < 46 && Math.abs(f.y - ty) < 15)) ty += o.v >= 0 ? -15 : 15;
+    fets.push({ x: tx0, y: ty });
+    tx(g, tx0, ty, fm(o.v), { "font-size": 13.5, "text-anchor": anc, fill: col, class: "rot" });
+    if (o.max) { el("line", { x1: px, y1: y0, x2: px, y2: py, stroke: col, "stroke-width": 1, "stroke-dasharray": "3 3" }, g);
+      tx(g, px, y0 + (o.v >= 0 ? 15 : -6), "x = " + fm(o.x) + " m", { "font-size": 12.5, "text-anchor": "middle", fill: "#595959", class: "rot" }); }
+  });
+}
+const etq = (k, i) => { const n = st.c.slice(0, i + 1).filter(c => c.t === k.t).length; return (k.t === "p" ? "F" : "q") + n; };
+const nomC = (k, i) => k.t === "p" ? `Força ${etq(k, i)}` : `Càrrega repartida ${etq(k, i)}`;
+
+/* ---------------- Panell ---------------- */
+function panell() {
+  const R = reaccions(), ocult = st.ex;
+  const r = v => ocult ? `<span class="res">${v}</span>` : v;
+  $("#badge").textContent = st.tipus === "rec" ? "Biga recolzada" : "Biga encastada";
+  $("#expl").innerHTML = st.tipus === "rec"
+    ? "Recolzament <b>fix</b> a A i <b>mòbil</b> (rodolament) a B: cada un fa una reacció vertical."
+    : "L'<b>encastament</b> fa una reacció vertical R i un <b>moment</b> M<sub>A</sub> que impedeix el gir.";
+  const termes = st.c.map((k, i) => k.t === "p" ? { n: etq(k, i), F: k.F, x: k.x } : { n: "Q" + etq(k, i).slice(1), F: k.q * (k.x2 - k.x1), x: (k.x1 + k.x2) / 2 });
+  const sF = termes.length ? termes.map(t => fm(t.F)).join(" + ").replace(/\+ −/g, "− ") : "0";
+  const sM = termes.length ? termes.map(t => `${fm(t.F)} · ${fm(t.x)}`).join(" + ").replace(/\+ −/g, "− ") : "0";
+  if (st.tipus === "rec") {
+    $("#calc").innerHTML =
+      `<span class="l">ΣF<sub>y</sub> = 0: R<sub>A</sub> + R<sub>B</sub> = ${sF} = ${r(fm(R.F))} kN</span>` +
+      `<span class="l">ΣM<sub>A</sub> = 0: R<sub>B</sub> · ${fm(st.xB)} = ${sM}</span>` +
+      `<span class="l">R<sub>B</sub> = <span class="r">${r(fm(R.RB) + " kN")}</span> R<sub>A</sub> = <span class="r">${r(fm(R.RA) + " kN")}</span></span>`;
+  } else {
+    $("#calc").innerHTML =
+      `<span class="l">ΣF<sub>y</sub> = 0: R = ${sF} = <span class="r">${r(fm(R.R) + " kN")}</span></span>` +
+      `<span class="l">ΣM<sub>A</sub> = 0: M<sub>A</sub> = ${sM} = <span class="r">${r(fm(R.MA) + " kN·m")}</span></span>`;
+  }
+  const S = mostres();
+  const vM = S.reduce((a, s) => Math.abs(s.V) > Math.abs(a.V) ? s : a, { V: 0, x: 0 });
+  const mM = S.concat(zerosV().map(x => ({ x, ...VM(x, true) }))).reduce((a, s) => Math.abs(s.M) > Math.abs(a.M) + 1e-9 ? s : a, { M: 0, x: 0 });
+  $("#dades").innerHTML =
+    `<tr><th>Càrrega total</th><td>${fm(R.F)} kN</td></tr>` +
+    `<tr><th>Tallant màxim |V|</th><td>${r(fm(Math.abs(vM.V)) + " kN")}</td></tr>` +
+    `<tr><th>Moment flector màxim |M|</th><td class="gran">${r(fm(Math.abs(mM.M)) + " kN·m")}</td></tr>` +
+    `<tr><th>On és</th><td>${r("x = " + fm(mM.x) + " m")}</td></tr>`;
+  $("#exercici").setAttribute("aria-pressed", st.ex);
+  $("#exercici").textContent = st.ex ? (st.vist ? "Surt del mode exercici" : "Mostra els diagrames") : "Mode exercici";
+  $("#resultant").setAttribute("aria-pressed", st.res);
+  $("#campB").hidden = st.tipus !== "rec";
+  $("#L").value = st.L; $("#xB").value = st.xB; $("#xB").max = st.L;
+  setTipus(st.tipus);
+}
+function llista() {
+  $("#llista").innerHTML = st.c.map((k, i) => `<button type="button" class="boto${i === st.sel ? " actiu" : ""}" data-i="${i}">${etq(k, i)}</button>`).join("");
+  $$("#llista button").forEach(b => b.addEventListener("click", () => { st.sel = +b.dataset.i; tot(); }));
+  const ed = $("#editor"), k = st.c[st.sel];
+  if (!k) { ed.hidden = true; return; }
+  ed.hidden = false;
+  const P = pas();
+  ed.innerHTML = k.t === "p"
+    ? `<b style="align-self:center;color:var(--c)">${nomC(k, st.sel)}</b>
+       <label class="camp curt"><span class="sub">Valor (kN)</span><input type="number" data-p="Fa" min="0" step="0.1" value="${Math.abs(k.F)}"></label>
+       <label class="camp curt"><span class="sub">Posició x (m)</span><input type="number" data-p="x" min="0" max="${st.L}" step="${P}" value="${k.x}"></label>
+       <div><p class="sub">Sentit</p><div class="seg" id="sentit"><button type="button" data-k="1" aria-pressed="${k.F >= 0}">↓ Avall</button><button type="button" data-k="-1" aria-pressed="${k.F < 0}">↑ Amunt</button></div></div>
+       <button type="button" class="boto" id="esborra">Esborra</button>`
+    : `<b style="align-self:center;color:var(--c)">${nomC(k, st.sel)}</b>
+       <label class="camp curt"><span class="sub">q (kN/m)</span><input type="number" data-p="q" min="0" step="0.1" value="${k.q}"></label>
+       <label class="camp curt"><span class="sub">Des de x (m)</span><input type="number" data-p="x1" min="0" max="${st.L}" step="${P}" value="${k.x1}"></label>
+       <label class="camp curt"><span class="sub">Fins a x (m)</span><input type="number" data-p="x2" min="0" max="${st.L}" step="${P}" value="${k.x2}"></label>
+       <button type="button" class="boto" id="esborra">Esborra</button>`;
+  ed.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+    let v = parseFloat(String(inp.value).replace(",", ".")); if (!isFinite(v)) return;
+    const p = inp.dataset.p;
+    if (p === "Fa") k.F = Math.sign(k.F || 1) * Math.abs(v);
+    else if (p === "q") k.q = Math.max(0, v);
+    else k[p] = Math.min(st.L, Math.max(0, v));
+    if (k.t === "q" && k.x2 < k.x1) [k.x1, k.x2] = [k.x2, k.x1];
+    if (k.t === "q" && k.x2 - k.x1 < 0.1) k.x2 = Math.min(st.L, k.x1 + 0.5);
+    tot();
+  }));
+  const sb = ed.querySelector("#sentit");
+  if (sb) seg(sb, s => { k.F = Math.abs(k.F) * +s; tot(); });
+  ed.querySelector("#esborra").addEventListener("click", () => { st.c.splice(st.sel, 1); st.sel = Math.min(st.sel, st.c.length - 1); tot(); });
+}
+function tot() { dibuixa(); panell(); llista(); }
+
+/* ---------------- Interacció ---------------- */
+function svgX(ev) { const p = SVG.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(SVG.getScreenCTM().inverse()).x; }
+const aM = x => Math.round(x / pas()) * pas();
+function connectaArrossegament() {
+  $$(".carrega").forEach(gk => {
+    const i = +gk.dataset.i;
+    gk.addEventListener("keydown", e => {
+      const k = st.c[i], d = e.key === "ArrowRight" ? pas() : e.key === "ArrowLeft" ? -pas() : 0;
+      if (e.key === "Enter" || e.key === " ") { st.sel = i; tot(); e.preventDefault(); return; }
+      if (!d) return; e.preventDefault(); st.sel = i;
+      mou(k, d); tot(); const n = SVG.querySelector(`.carrega[data-i="${i}"]`); if (n) n.focus();
+    });
+    gk.addEventListener("pointerdown", e => {
+      e.preventDefault(); st.sel = i; const k = st.c[i]; const x0 = svgX(e);
+      const ini = k.t === "p" ? [k.x] : [k.x1, k.x2];
+      const mov = ev => {
+        const dx = (svgX(ev) - x0) / (X1 - X0) * st.L;
+        if (k.t === "p") k.x = Math.min(st.L, Math.max(0, arr(aM(ini[0] + dx))));
+        else { const w = ini[1] - ini[0]; let a = arr(aM(ini[0] + dx)); a = Math.min(st.L - w, Math.max(0, a)); k.x1 = a; k.x2 = arr(a + w); }
+        dibuixa(); panell();
+      };
+      const fi = () => { window.removeEventListener("pointermove", mov); window.removeEventListener("pointerup", fi); tot(); };
+      window.addEventListener("pointermove", mov); window.addEventListener("pointerup", fi);
+      dibuixa(); panell(); llista();
+    });
+  });
+  const z = $("#zona"), cur = $("#cursor");
+  const llegeix = e => {
+    const x = (svgX(e) - X0) / (X1 - X0) * st.L;
+    if (x < 0 || x > st.L) { cur.setAttribute("visibility", "hidden"); return; }
+    cur.setAttribute("x1", xp(x)); cur.setAttribute("x2", xp(x)); cur.setAttribute("visibility", "visible");
+    if (st.ex && !st.vist) { $("#lect").textContent = `x = ${fm(x, 2)} m`; return; }
+    const v = VM(x, true);
+    $("#lect").innerHTML = `x = <b>${fm(x, 2)} m</b> → V = <b style="color:#1155cc">${fm(v.V)} kN</b>, M = <b style="color:#990000">${fm(v.M)} kN·m</b>`;
+  };
+  z.addEventListener("pointermove", llegeix); z.addEventListener("pointerdown", llegeix);
+  z.addEventListener("pointerleave", () => cur.setAttribute("visibility", "hidden"));
+}
+function mou(k, d) {
+  if (k.t === "p") k.x = Math.min(st.L, Math.max(0, arr(k.x + d)));
+  else { const w = k.x2 - k.x1; k.x1 = Math.min(st.L - w, Math.max(0, arr(k.x1 + d))); k.x2 = arr(k.x1 + w); }
+}
+const setTipus = seg($("#tipus"), t => { st.tipus = t; if (t === "rec" && !(st.xB > 0)) st.xB = st.L; tot(); });
+$("#L").addEventListener("change", e => {
+  let L = parseFloat(String(e.target.value).replace(",", ".")); if (!(L >= 1)) return; L = Math.min(40, L);
+  const f = L / st.L; const ajust = v => arr(Math.round(v * f / (L <= 6 ? 0.1 : 0.5)) * (L <= 6 ? 0.1 : 0.5));
+  if (Math.abs(st.xB - st.L) < 1e-9) st.xB = L; else st.xB = Math.min(L, ajust(st.xB));
+  st.c.forEach(k => { if (k.t === "p") k.x = Math.min(L, ajust(k.x)); else { k.x1 = Math.min(L, ajust(k.x1)); k.x2 = Math.min(L, ajust(k.x2)); if (k.x2 <= k.x1) k.x2 = Math.min(L, k.x1 + 0.5); } });
+  st.L = L; tot();
+});
+$("#xB").addEventListener("change", e => { const v = parseFloat(String(e.target.value).replace(",", ".")); if (v > 0) st.xB = Math.min(st.L, v); tot(); });
+$("#afP").addEventListener("click", () => { st.c.push({ t: "p", x: aM(st.L / 2), F: 10 }); st.sel = st.c.length - 1; tot(); });
+$("#afQ").addEventListener("click", () => { st.c.push({ t: "q", x1: 0, x2: aM(st.L / 4) || pas(), q: 2 }); st.sel = st.c.length - 1; tot(); });
+$("#resultant").addEventListener("click", () => { st.res = !st.res; tot(); });
+$("#exercici").addEventListener("click", () => {
+  if (!st.ex) { st.ex = true; st.vist = false; }
+  else if (!st.vist) { st.vist = true; st.ex = false; st.vist = false; }
+  else { st.ex = false; }
+  tot();
+});
+
+/* ---------------- Exemples ---------------- */
+const EX = {
+  pau26: { tipus: "rec", L: 20, xB: 20, c: [{ t: "q", x1: 0, x2: 5, q: 1 }, { t: "p", x: 10, F: -1 }] },
+  pau25: { tipus: "enc", L: 3, xB: 3, c: [{ t: "q", x1: 1, x2: 2, q: 0.5 }, { t: "p", x: 3, F: 0.98 }] },
+  pau24a: { tipus: "rec", L: 20, xB: 20, c: [{ t: "p", x: 10, F: 20 }, { t: "p", x: 15, F: 40 }] },
+  pau24b: { tipus: "rec", L: 20, xB: 20, c: [{ t: "p", x: 5, F: 100 }, { t: "p", x: 10, F: 200 }, { t: "p", x: 15, F: 300 }] },
+  buida: { tipus: "rec", L: 10, xB: 10, c: [] },
+  r5: { tipus: "rec", L: 8, xB: 6, c: [{ t: "q", x1: 0, x2: 6, q: 4 }, { t: "p", x: 8, F: 6 }] },
+};
+function carrega(k, ex) {
+  const e = JSON.parse(JSON.stringify(EX[k]));
+  Object.assign(st, e, { sel: e.c.length ? 0 : -1, ex: !!ex, vist: false });
+  tot();
+}
+$("#exemple").addEventListener("change", e => { if (e.target.value) carrega(e.target.value, false); e.target.value = ""; });
+
+/* ---------------- Reptes ---------------- */
+const R = [
+  { o: "PAU 2026", ex: "pau26", t: "Una passarel·la té una biga de 20 m simplement recolzada (A fix, B mòbil). Els primers 5 m suporten una càrrega total de 5 kN uniformement repartida i a la meitat hi ha un tirant que estira cap amunt amb 1 kN. Calcula les reaccions i dibuixa el diagrama de tallants.",
+    s: "q = 5 / 5 = 1 kN/m. ΣF: R<sub>A</sub> + R<sub>B</sub> = 5 − 1 = 4 kN. ΣM<sub>A</sub>: R<sub>B</sub> · 20 = 5 · 2,5 − 1 · 10 = 2,5 → <b>R<sub>B</sub> = 0,125 kN</b> i <b>R<sub>A</sub> = 3,875 kN</b>. Tallants: 3,875 a A, baixa fins a −1,125 a x = 5 m, es manté, salta a −0,125 a x = 10 m (tirant) i torna a 0 a B." },
+  { o: "PAU 2025", ex: "pau25", t: "Una biga de 3 m està encastada per un extrem. Entre 1 m i 2 m de l'encastament hi ha una càrrega repartida de 500 N/m i a l'extrem lliure una esfera de 100 kg. Calcula la reacció vertical i el moment a l'encastament (g = 9,8 m/s²).",
+    s: "P = 100 · 9,8 = 980 N = 0,98 kN. Q = 0,5 · 1 = 0,5 kN, aplicada a 1,5 m. <b>R = 0,5 + 0,98 = 1,48 kN</b>. <b>M<sub>A</sub> = 0,5 · 1,5 + 0,98 · 3 = 3,69 kN·m</b>. Al diagrama, M(0) = −3,69 kN·m: la biga es corba cap amunt (fibres de dalt traccionades)." },
+  { o: "PAU 2024", ex: "pau24a", t: "Una biga recolzada als extrems té 20 m. F<sub>1</sub> = 20 kN està a 10 m de A i F<sub>2</sub> = 40 kN a 15 m. Calcula les reaccions i el moment flector màxim. Si B aguanta com a màxim 50 kN, quina F<sub>2</sub> màxima s'hi pot posar?",
+    s: "R<sub>B</sub> · 20 = 20 · 10 + 40 · 15 = 800 → <b>R<sub>B</sub> = 40 kN</b>, <b>R<sub>A</sub> = 20 kN</b>. M(10) = 20 · 10 = 200 kN·m, M(15) = 40 · 5 = <b>200 kN·m</b> (màxim de 200 kN·m entre 10 i 15 m, perquè V = 0 en aquest tram). Màxim: 50 · 20 = 200 + 15 F<sub>2</sub> → <b>F<sub>2</sub> = 53,3 kN</b>, i R<sub>A</sub> = 20 + 53,3 − 50 = 23,3 kN." },
+  { o: "PAU 2024", ex: "pau24b", t: "Una biga de 20 m recolzada als extrems suporta F<sub>1</sub> = 100 kN, F<sub>2</sub> = 200 kN i F<sub>3</sub> = 300 kN, a 5, 10 i 15 m de A. Calcula les reaccions i dibuixa els diagrames de tallants i flectors.",
+    s: "R<sub>B</sub> · 20 = 100 · 5 + 200 · 10 + 300 · 15 = 7.000 → <b>R<sub>B</sub> = 350 kN</b>, <b>R<sub>A</sub> = 250 kN</b>. V: 250 → 150 → −50 → −350. M: 1.250 kN·m a 5 m, <b>1.750 kN·m a 10 m</b> (màxim, on V canvia de signe) i 1.750 kN·m a 15 m." },
+  { o: "Repàs", ex: "r5", t: "Una biga de 8 m està recolzada a A (x = 0) i a B (x = 6 m), i té un voladís de 2 m. Entre A i B hi ha 4 kN/m i a l'extrem del voladís, una força de 6 kN. Calcula les reaccions. On és el moment flector màxim?",
+    s: "Q = 4 · 6 = 24 kN a 3 m. R<sub>B</sub> · 6 = 24 · 3 + 6 · 8 = 120 → <b>R<sub>B</sub> = 20 kN</b>, <b>R<sub>A</sub> = 10 kN</b>. V = 10 − 4x s'anul·la a x = 2,5 m: <b>M = 12,5 kN·m</b>. Sobre B, M = −12 kN·m (el voladís fa que la biga es corbi cap amunt)." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto" data-ex="${r.ex}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+$$("[data-ex]").forEach(b => b.addEventListener("click", () => { carrega(b.dataset.ex, true); $("#sim").scrollIntoView({ behavior: "smooth" }); }));
+reptes();
+
+carrega("pau24a", false);
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>

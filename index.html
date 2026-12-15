@@ -121,7 +121,7 @@
    bloc:   saber o projecte on va (p. ex. "Electrònica digital"
            o "Projecte mecanoelèctric - Cinta transportadora, pont llevadís i ascensor"). Els projectes
            surten primer; la resta, en l'ordre d'aquesta llista.
-   curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx"
+   curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx" | "2n Batx"
    tema:   dona la icona si el simulador no en té una de pròpia
    enllac: ruta del fitxer dins la web (p. ex. "simuladors/s2/arc.html")
    Recorda posar una coma al final de cada línia.
@@ -158,6 +158,10 @@ const recursos = [
   { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Convertidor de sistemes de numeració", descripcio: "Binari, octal, decimal i hexadecimal: encén bits i mira com canvia el nombre a cada base.", enllac: "simuladors/s4/sistemes-numeracio.html" },
   { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Laboratori de portes lògiques", descripcio: "Portes lògiques, taules de veritat, funció canònica, simulador de circuits i exercicis.", enllac: "simuladors/s4/laboratori-portes-logiques.html" },
   { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Mapes de Karnaugh", descripcio: "Simplifica funcions lògiques agrupant uns al mapa de Karnaugh.", enllac: "simuladors/s4/mapes-karnaugh.html" },
+  // ---------- 2n Batxillerat (Tecnologia i Enginyeria II) ----------
+  { bloc: "Sistemes mecànics", curs: "2n Batx", tema: "Estructures", titol: "Bigues: reaccions, tallants i flectors", descripcio: "Biga recolzada o encastada amb forces puntuals i càrregues repartides: reaccions i diagrames d'esforços tallants i de moments flectors.", enllac: "simuladors/b2/bigues.html" },
+  { bloc: "Materials", curs: "2n Batx", tema: "Materials", titol: "Assaigs de materials", descripcio: "Assaig de tracció amb el diagrama tensió-deformació, duresa Brinell i Vickers i resiliència amb el pèndol de Charpy.", enllac: "simuladors/b2/assaigs.html" },
+  { bloc: "Sistemes mecànics", curs: "2n Batx", tema: "Màquines tèrmiques", titol: "Màquines tèrmiques i frigorífiques", descripcio: "Transformacions d'un gas ideal al diagrama p-V, motor alternatiu de quatre temps i màquines de Carnot.", enllac: "simuladors/b2/maquines-termiques.html" },
 ];
 
 /* Cada curs: color de text, color clar, color fort, fons de la secció i etiqueta */
@@ -166,6 +170,7 @@ const cursos = {
   "3r ESO":  { c: "#0b5394", t: "#c9daf8", s: "#3c78d8", curs: "3r d'ESO", nom: "Tecnologia i digitalització II - 3r ESO", fons: "#eef4fd", logo: "simuladors/s3/s3-tecno-capcalera.png" },
   "4t ESO":  { c: "#990000", t: "#f4cccc", s: "#cc0000", curs: "4t d'ESO", nom: "Tecnologia - 4t ESO", fons: "#fdf0f0", logo: "simuladors/s4/s4-tecno-capcalera.png" },
   "1r Batx": { c: "#674ea7", t: "#d9d2e9", s: "#8e7cc3", curs: "1r de Batxillerat", nom: "1r de Batxillerat", fons: "#f5f2fb", logo: "" },
+  "2n Batx": { c: "#134f5c", t: "#d0e0e3", s: "#45818e", curs: "2n de Batxillerat", nom: "Tecnologia i Enginyeria II - 2n Batxillerat", fons: "#eef5f6", logo: "simuladors/b2/b2-tecno-capcalera.png" },
 };
 
 /* Icona pròpia de cada simulador (pel nom del fitxer) i icona per tema */
@@ -195,6 +200,9 @@ const P = {
   "laboratori-portes-logiques": '<path d="M3 13h9M3 27h9M12 8h10a12 12 0 010 24H12z"/><path d="M34 20h4"/>',
   "mapes-karnaugh": '<path d="M6 6h28v28H6zM13 6v28M20 6v28M27 6v28M6 13h28M6 20h28M6 27h28"/><rect x="9" y="15" width="22" height="10" rx="5" stroke-width="2.4"/>',
   "llei-ohm": '<path d="M7 33h8v-4a11 11 0 1110 0v4h8"/>',
+  "bigues": '<path d="M3 17h34v5H3z"/><path d="M8 22l-4 7h8zM32 22l-4 7h8z"/><path d="M15 4v10M12 10.5l3 3.5 3-3.5M25 4v10M22 10.5l3 3.5 3-3.5"/><path d="M3 35h34" stroke-dasharray="3 3"/>',
+  "assaigs": '<path d="M3 13h8v14H3zM29 13h8v14h-8z"/><path d="M11 17h18v6H11z"/><path d="M17 17q3 3 6 0M17 23q3-3 6 0"/><path d="M14 7H4M7 4L4 7l3 3M26 7h10M33 4l3 3-3 3"/>',
+  "maquines-termiques": '<path d="M6 34V6"/><path d="M6 34h30"/><path d="M11 10c4 0 6 6 10 10s10 6 12 6"/><path d="M11 10c8 2 14 8 22 16" stroke-dasharray="3 3"/><circle cx="11" cy="10" r="2"/><circle cx="33" cy="26" r="2"/>',
 };
 const T = { "Mecanismes": P["banc-engranatges"], "Estructures": P["triangulacio"], "Expressió gràfica": P["laboratori-vistes"],
   "Electricitat": P["llei-ohm"], "Electrònica": P["codi-colors"], "Electrònica digital": P["laboratori-portes-logiques"],

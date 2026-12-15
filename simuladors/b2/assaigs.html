@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaigs de materials: tracció, Brinell, Vickers i Charpy (2n Batx)</title>
+<meta name="description" content="Simulador d'assaigs de materials: diagrama tensió-deformació de l'assaig de tracció, duresa Brinell i Vickers i resiliència amb el pèndol de Charpy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --c:#134f5c;--t:#d0e0e3;--s:#45818e;--s2:#76a5af;--fosc:#0c343d;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--violet-tint:#ead1dc;--violet-ink:#741b47;--orange-tint:#fce5cd;--orange-ink:#b45f06;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 72px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.sec{font-size:26.67px;line-height:1.15;color:var(--c);font-weight:300;margin:30px 0 12px}
+.sec .num{background:var(--t);font-weight:700;padding:0 4px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:15px;line-height:1.2;padding:1px 4px;margin:0 0 6px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:86ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--c);font-weight:700}
+.pestanyes{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);border-bottom:0;width:max-content;max-width:100%}
+.pestanyes button{min-height:46px;padding:0 18px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font-sans);cursor:pointer}
+.pestanyes button:last-child{border-right:0}
+.pestanyes button:hover{background:var(--t)}
+.pestanyes button[aria-selected=true]{background:var(--s);color:#fff}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.pestanyes button:focus-visible,.seg button:focus-visible,.boto:focus-visible,input:focus-visible,select:focus-visible,svg :focus-visible{outline:3px solid var(--fosc);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:220px;flex:1}
+.lliscador .sub{grid-column:1/-1;justify-self:start}
+.lliscador input{width:100%;height:40px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.8em;text-align:right;white-space:nowrap}
+.camp{display:flex;flex-direction:column;gap:2px}
+.camp input,.camp select{height:40px;border:var(--bt) solid var(--ink);border-radius:0;padding:0 8px;font:700 16px var(--font-sans);background:#fff;width:8.5em}
+.boto{min-height:40px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--t)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--s);color:#fff}
+.boto:disabled{opacity:.4;cursor:default}
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px;background:var(--t);color:var(--c)}
+.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-av{background:var(--yellow-tint);color:var(--yellow-ink)}
+.def{margin:0;font-size:15.5px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.dades{border-collapse:collapse;width:100%;font-size:14.5px}
+.dades th,.dades td{border:1.5px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.dades th{background:var(--t);color:var(--c);width:48%;font-weight:700}
+.dades td{font-weight:700;font-variant-numeric:tabular-nums}
+.dades .gran{font-size:17px}
+.calc{margin:0;font-size:14.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+.calc .l{display:block}
+.calc .r{font-weight:700;color:var(--c)}
+.amagat .res{filter:blur(6px);user-select:none}
+.intro{margin:0 0 12px;max-width:86ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang));max-width:90ch}
+.enun .n{color:var(--c);font-weight:700;margin-right:4px}
+.enun .orig{display:inline-block;text-indent:0;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--t);color:var(--c);padding:2px 6px;margin-left:6px;vertical-align:1px}
+.resp{font-size:15px;margin:8px 0 0 var(--space-hang);padding:8px 12px;background:var(--t);line-height:1.55}
+.accions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.boto.sol[aria-expanded=true]{background:var(--s);color:#fff}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:var(--bt) solid var(--ink);border-right:0;border-bottom:0}
+.formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
+.formules b{display:block;color:var(--c);margin-bottom:4px}
+.formules p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.esc>svg{aspect-ratio:760/560}
+.vista[hidden]{display:none}
+.amagat .res{filter:blur(6px)}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="b2-tecno-capcalera.png" width="1143" height="134" alt="Tecnologia i Enginyeria II, 2n de Batxillerat">
+  <table class="cap"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Assaigs de materials - Tracció, duresa i resiliència</td></tr></table>
+
+  <h2 class="sec"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria l'assaig a les pestanyes: <b>tracció</b>, duresa <b>Brinell</b>, duresa <b>Vickers</b> o resiliència amb el pèndol de <b>Charpy</b>.</li>
+    <li>Tria el <b>material</b> i les dades de la proveta o del penetrador, i prem el botó per fer l'assaig.</li>
+    <li>A la tracció, mou el lliscador per estirar la proveta a poc a poc i mira en quina zona del diagrama tensió-deformació ets. La zona elàstica es veu ampliada al requadre.</li>
+    <li>Amb <b>Mode exercici</b> s'amaguen els resultats: calcula'ls amb les mesures i després comprova-ho.</li>
+  </ol>
+
+  <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <div class="pestanyes" role="tablist" id="tabs">
+    <button type="button" role="tab" data-k="t" aria-selected="true">Tracció</button><button type="button" role="tab" data-k="b" aria-selected="false">Brinell</button><button type="button" role="tab" data-k="v" aria-selected="false">Vickers</button><button type="button" role="tab" data-k="c" aria-selected="false">Charpy</button>
+  </div>
+
+  <!-- ================= TRACCIÓ ================= -->
+  <section class="maq vista" id="v-t" aria-label="Assaig de tracció">
+    <div class="esc"><svg id="svgT" viewBox="0 0 760 560" role="img" aria-label="Proveta a la màquina de tracció i diagrama tensió-deformació"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="tBadge"></span></div>
+      <p class="def" id="tExpl"></p>
+      <table class="dades"><tbody id="tAra"></tbody></table>
+      <p class="sub">Valors de la proveta</p>
+      <table class="dades"><tbody id="tVal"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Material</span><select id="tMat" style="width:14em"></select></label>
+      <div><p class="sub">Secció</p><div class="seg" id="tSec"><button type="button" data-k="c" aria-pressed="true">Circular</button><button type="button" data-k="q" aria-pressed="false">Quadrada</button></div></div>
+      <label class="camp"><span class="sub" id="tDimL">Diàmetre d (mm)</span><input type="number" id="tDim" min="1" max="200" step="0.5" value="10"></label>
+      <label class="camp"><span class="sub">Longitud L₀ (mm)</span><input type="number" id="tL0" min="10" max="1000" step="1" value="50"></label>
+      <label class="lliscador" style="flex-basis:100%"><span class="sub">Estira la proveta</span><input type="range" id="tP" min="0" max="1000" step="1" value="0" aria-label="Allargament de la proveta"><output id="tPv"></output></label>
+      <div class="files"><button type="button" class="boto" id="tPlay">Fes l'assaig</button><button type="button" class="boto" id="tReset">Proveta nova</button><button type="button" class="boto" id="tEx" aria-pressed="false">Mode exercici</button></div>
+      <label class="camp"><span class="sub">Calculadora: F (kN)</span><input type="number" id="tF" min="0" step="0.1" value="10"></label>
+      <p class="calc" id="tCalc" style="flex:1;min-width:260px"></p>
+    </div>
+  </section>
+
+  <!-- ================= BRINELL ================= -->
+  <section class="maq vista" id="v-b" aria-label="Assaig de duresa Brinell" hidden>
+    <div class="esc"><svg id="svgB" viewBox="0 0 760 560" role="img" aria-label="Bola del penetrador Brinell i empremta"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="bBadge"></span></div>
+      <p class="def">La bola d'acer de diàmetre D es clava amb una força F. La duresa és la força dividida per la superfície del casquet esfèric de l'empremta.</p>
+      <p class="calc" id="bCalc"></p>
+      <table class="dades"><tbody id="bDades"></tbody></table>
+      <p class="nota">F en kp (quilopond): 1 kp = 9,8 N. A la PAU sovint s'arrodoneix a 1 kp ≈ 10 N.</p>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Material</span><select id="bMat" style="width:14em"></select></label>
+      <div><p class="sub">Bola D (mm)</p><div class="seg" id="bD"><button type="button" data-k="10" aria-pressed="true">10</button><button type="button" data-k="5" aria-pressed="false">5</button><button type="button" data-k="2.5" aria-pressed="false">2,5</button></div></div>
+      <label class="camp"><span class="sub">Força F (kp)</span><input type="number" id="bF" min="1" max="5000" step="1" value="3000"></label>
+      <div class="files"><button type="button" class="boto" id="bPlay">Aplica la càrrega</button><button type="button" class="boto" id="bEx" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <!-- ================= VICKERS ================= -->
+  <section class="maq vista" id="v-v" aria-label="Assaig de duresa Vickers" hidden>
+    <div class="esc"><svg id="svgV" viewBox="0 0 760 560" role="img" aria-label="Piràmide del penetrador Vickers i empremta quadrada"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="vBadge"></span></div>
+      <p class="def">Una piràmide de diamant de base quadrada (136° entre cares) es clava amb una força F. Es mesuren les dues diagonals de l'empremta i se'n fa la mitjana.</p>
+      <p class="calc" id="vCalc"></p>
+      <table class="dades"><tbody id="vDades"></tbody></table>
+      <p class="nota">Serveix per a materials molt durs i per a peces primes, perquè l'empremta és molt petita.</p>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Material</span><select id="vMat" style="width:14em"></select></label>
+      <div><p class="sub">Força F (kp)</p><div class="seg" id="vF"><button type="button" data-k="5" aria-pressed="false">5</button><button type="button" data-k="10" aria-pressed="false">10</button><button type="button" data-k="30" aria-pressed="true">30</button><button type="button" data-k="50" aria-pressed="false">50</button><button type="button" data-k="100" aria-pressed="false">100</button></div></div>
+      <div class="files"><button type="button" class="boto" id="vPlay">Aplica la càrrega</button><button type="button" class="boto" id="vEx" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <!-- ================= CHARPY ================= -->
+  <section class="maq vista" id="v-c" aria-label="Assaig de resiliència de Charpy" hidden>
+    <div class="esc"><svg id="svgC" viewBox="0 0 760 560" role="img" aria-label="Pèndol de Charpy i proveta entallada"></svg></div>
+    <div class="pan">
+      <div><span class="badge" id="cBadge"></span></div>
+      <p class="def">El pèndol de massa m cau des d'una altura h, trenca la proveta per l'entalla i puja fins a h′. L'energia que falta és la que ha absorbit la proveta.</p>
+      <p class="calc" id="cCalc"></p>
+      <table class="dades"><tbody id="cDades"></tbody></table>
+    </div>
+    <div class="ctrl">
+      <label class="camp"><span class="sub">Material</span><select id="cMat" style="width:14em"></select></label>
+      <label class="camp"><span class="sub">Massa m (kg)</span><input type="number" id="cM" min="1" max="100" step="1" value="20"></label>
+      <label class="camp"><span class="sub">Altura h (m)</span><input type="number" id="cH" min="0.2" max="1.5" step="0.05" value="1"></label>
+      <label class="camp"><span class="sub">Costat a (mm)</span><input type="number" id="cA" min="3" max="20" step="0.5" value="10"></label>
+      <label class="camp"><span class="sub">Entalla e (mm)</span><input type="number" id="cE" min="0" max="10" step="0.5" value="2"></label>
+      <div class="files"><button type="button" class="boto" id="cPlay">Deixa anar el pèndol</button><button type="button" class="boto" id="cEx" aria-pressed="false">Mode exercici</button></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
+  <p class="intro">Resol-los a la llibreta i comprova el resultat amb el simulador.</p>
+  <ol class="reptes" id="reptes"></ol>
+
+  <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
+  <div class="formules">
+    <div><b>Tracció</b><p>σ = F / S₀ &nbsp; ε = ΔL / L₀<br>Llei de Hooke: σ = E · ε<br>ΔL = F · L₀ / (S₀ · E)</p></div>
+    <div><b>Brinell</b><p>HB = F / S = 2F / [π D (D − √(D² − d²))]<br>f = (D − √(D² − d²)) / 2 &nbsp; S = π D f<br>Vàlid si 0,25 D ≤ d ≤ 0,6 D</p></div>
+    <div><b>Vickers</b><p>HV = 1,854 · F / d²<br>d = (d₁ + d₂) / 2 (mm), F en kp</p></div>
+    <div><b>Charpy</b><p>E = m · g · (h − h′)<br>Resiliència ρ = E / S (J/mm² o J/cm²)<br>S = secció a l'entalla</p></div>
+  </div>
+</main>
+
+<script>
+/* Utilitats compartides */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, pare) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pare) pare.appendChild(e); return e; }
+function tx(pare, x, y, s, at) { const t = el("text", Object.assign({ x, y }, at || {}), pare); t.textContent = s; return t; }
+/* Nombres a la catalana: coma decimal i punt de milers */
+function fm(v, d) {
+  if (!isFinite(v)) return "–";
+  if (d === undefined) { const a = Math.abs(v); d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 0.01 ? 3 : 4; }
+  let s = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  let [e, f] = s.split(".");
+  const neg = e[0] === "-"; if (neg) e = e.slice(1);
+  if (e.length > 4) e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + e + (f ? "," + f : "");
+}
+/* Notació científica curta: 2·10⁷ */
+function fc(v, d) {
+  if (v === 0) return "0";
+  const ex = Math.floor(Math.log10(Math.abs(v))); if (ex >= -2 && ex <= 4) return fm(v, d);
+  const m = v / 10 ** ex, sup = String(ex).replace(/-/g, "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+  return (Math.abs(m - 1) < 1e-9 ? "" : fm(m, d === undefined ? 2 : d) + "·") + "10" + sup;
+}
+function pestanyes(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-selected", x === b)); cb(b.dataset.k); }));
+}
+function seg(grup, cb) {
+  const bs = [...grup.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b)); cb(b.dataset.k); }));
+  return k => bs.forEach(x => x.setAttribute("aria-pressed", x.dataset.k === String(k)));
+}
+/* Botons «Solució» dels reptes */
+function reptes() {
+  $$(".boto.sol").forEach(b => b.addEventListener("click", () => {
+    const r = document.getElementById(b.getAttribute("aria-controls")), obert = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !obert); r.hidden = obert; b.textContent = obert ? "Solució" : "Amaga";
+  }));
+}
+
+const G = 9.8;
+const vistes = { t: "#v-t", b: "#v-b", v: "#v-v", c: "#v-c" };
+pestanyes($("#tabs"), k => { Object.entries(vistes).forEach(([a, s]) => $(s).hidden = a !== k); });
+function txs(pare, x, y, s, at) {
+  const t = el("text", Object.assign({ x, y }, at || {}), pare);
+  s.split(/(_\w+)/).forEach(p => { if (!p) return; const sp = el("tspan", {}, t);
+    if (p[0] === "_") { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "75%"); sp.textContent = p.slice(1); } else sp.textContent = p; });
+  return t;
+}
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function anima(ms, f, fi) { const t0 = performance.now(); let id; const pas = n => { const t = Math.min(1, (n - t0) / ms); f(t); if (t < 1) id = requestAnimationFrame(pas); else if (fi) fi(); }; id = requestAnimationFrame(pas); return () => cancelAnimationFrame(id); }
+const redueix = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =================================================================
+   TRACCIÓ
+   ================================================================= */
+const MT = [
+  { n: "Acer S275", E: 210000, se: 275, sr: 430, flu: 0.018, eu: 0.16, ef: 0.24 },
+  { n: "Acer (dades PAU 2024)", E: 200000, se: 200, sr: 400, flu: 0.015, eu: 0.18, ef: 0.26 },
+  { n: "Alumini 6061-T6", E: 69000, se: 275, sr: 310, flu: 0, eu: 0.08, ef: 0.12 },
+  { n: "Coure recuit", E: 117000, se: 70, sr: 220, flu: 0, eu: 0.32, ef: 0.42 },
+  { n: "Llautó", E: 100000, se: 180, sr: 340, flu: 0, eu: 0.22, ef: 0.3 },
+  { n: "Fosa grisa (fràgil)", E: 100000, se: 180, sr: 200, flu: 0, eu: 0.006, ef: 0.006 },
+];
+$("#tMat").innerHTML = MT.map((m, i) => `<option value="${i}">${m.n}</option>`).join("");
+const T = { m: MT[0], sec: "c", dim: 10, L0: 50, p: 0, ex: false };
+const tEe = () => T.m.se / T.m.E;
+function tEps(p) { const ee = tEe(); return p <= 0.2 ? ee * p / 0.2 : ee + (T.m.ef - ee) * (p - 0.2) / 0.8; }
+function tSig(e) {
+  const m = T.m, ee = tEe();
+  if (e <= ee) return m.E * e;
+  if (m.ef <= ee * 1.5 || m.eu < 0.01) { /* fràgil: gairebé sense zona plàstica */ const t = Math.min(1, (e - ee) / Math.max(1e-6, m.ef - ee)); return m.se + (m.sr - m.se) * Math.sqrt(t); }
+  const e1 = ee + m.flu;
+  if (e <= e1) return m.se;
+  if (e <= m.eu) { const t = (e - e1) / (m.eu - e1); return m.se + (m.sr - m.se) * (1 - (1 - t) ** 2); }
+  const t = (e - m.eu) / (m.ef - m.eu); return m.sr - 0.2 * m.sr * t ** 1.7;
+}
+const tS0 = () => T.sec === "c" ? Math.PI * T.dim ** 2 / 4 : T.dim ** 2;
+function tZona(e) {
+  const m = T.m, ee = tEe();
+  if (e >= m.ef - 1e-9 && T.p >= 1000) return ["Ruptura", "b-mal", "La proveta s'ha trencat. L'allargament a la ruptura és A = ΔL / L₀."];
+  if (e <= ee + 1e-12) return ["Zona elàstica", "b-ok", "Si deixes de tirar, la proveta torna a la longitud inicial. Es compleix la llei de Hooke: σ = E · ε."];
+  if (m.eu < 0.01) return ["Material fràgil", "b-mal", "Gairebé no es deforma plàsticament: es trenca de cop poc després del límit elàstic."];
+  if (e <= ee + m.flu) return ["Fluència", "b-av", "La proveta s'allarga sense que augmenti la força: comença la deformació permanent."];
+  if (e <= m.eu) return ["Zona plàstica", "b-av", "Deformació permanent. El material s'enduriex i cal més força per seguir estirant."];
+  return ["Estricció", "b-mal", "La secció s'estreny en un punt (coll). La força baixa fins que la proveta es trenca."];
+}
+function dibuixaT() {
+  const S = $("#svgT"); S.innerHTML = "";
+  const m = T.m, e = tEps(T.p / 1000), s = tSig(e), trencat = T.p >= 1000;
+  /* ---- Proveta ---- */
+  const g = el("g", {}, S), cy = 72, Lv0 = 300, Lv = Lv0 * (1 + e * 1.5), x0 = 380 - Lv / 2, x1 = 380 + Lv / 2, h0 = 34;
+  const coll = e > m.eu && m.eu > 0.01 ? Math.min(1, (e - m.eu) / (m.ef - m.eu)) : 0;
+  const hNar = h0 * (1 - 0.06 * Math.min(1, e / Math.max(m.eu, 1e-6)));
+  /* mordasses */
+  [[x0 - 70, x0], [x1, x1 + 70]].forEach(([a, b]) => {
+    el("rect", { x: a, y: cy - 34, width: b - a, height: 68, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+    for (let i = a + 6; i < b; i += 10) el("line", { x1: i, y1: cy - 34, x2: i - 8, y2: cy + 34, stroke: "#999", "stroke-width": 1 }, g);
+  });
+  const fet = (xa, xb, tall) => {
+    const yMid = h0 / 2 * (1 - 0.06 * Math.min(1, e / Math.max(m.eu, 1e-6))), xm = 380;
+    let d = `M${xa} ${cy - h0 / 2}`;
+    const top = [], N = 40;
+    for (let i = 0; i <= N; i++) { const x = xa + (xb - xa) * i / N; const k = Math.exp(-(((x - xm) / 26) ** 2)); top.push([x, yMid * (1 - 0.55 * coll * k)]); }
+    return top;
+  };
+  const prof = fet(x0, x1);
+  const forma = pts => { let d = ""; pts.forEach(([x, y], i) => d += (i ? "L" : "M") + x.toFixed(1) + " " + (cy - y).toFixed(1)); for (let i = pts.length - 1; i >= 0; i--) d += "L" + pts[i][0].toFixed(1) + " " + (cy + pts[i][1]).toFixed(1); return d + "Z"; };
+  if (!trencat) el("path", { d: forma(prof), fill: "#b7c9cc", stroke: "#000", "stroke-width": 2 }, g);
+  else {
+    const esq = prof.filter(p => p[0] <= 377), dre = prof.filter(p => p[0] >= 383);
+    el("path", { d: forma(esq.map(([x, y]) => [x - 8, y])), fill: "#b7c9cc", stroke: "#000", "stroke-width": 2 }, g);
+    el("path", { d: forma(dre.map(([x, y]) => [x + 8, y])), fill: "#b7c9cc", stroke: "#000", "stroke-width": 2 }, g);
+  }
+  /* marques de L0 */
+  const ma = x0 + 30, mb = x1 - 30;
+  [ma, mb].forEach(x => el("line", { x1: x, y1: cy - 22, x2: x, y2: cy + 22, stroke: "#45818e", "stroke-width": 2 }, g));
+  el("line", { x1: ma, y1: cy + 44, x2: mb, y2: cy + 44, stroke: "#45818e", "stroke-width": 1.5 }, g);
+  el("path", { d: `M${ma} ${cy + 44} l8 -4 v8 z M${mb} ${cy + 44} l-8 -4 v8 z`, fill: "#45818e" }, g);
+  const L = T.L0 * (1 + e);
+  txs(g, 380, cy + 60, `L = ${fm(L, 2)} mm (ΔL = ${fm(L - T.L0, 3)} mm)`, { "font-size": 14, "text-anchor": "middle", fill: "#134f5c", class: "rot" });
+  /* fletxes de força */
+  if (!trencat) [[x0 - 78, -1], [x1 + 78, 1]].forEach(([x, d]) => { el("line", { x1: x, y1: cy, x2: x + d * 38, y2: cy, stroke: "#990000", "stroke-width": 3 }, g); el("path", { d: `M${x + d * 48} ${cy} l${-d * 12} -7 v14 z`, fill: "#990000" }, g); });
+  txs(g, 380, 22, `F = ${T.ex ? "?" : fm(s * tS0() / 1000, 2) + " kN"}`, { "font-size": 16, "font-weight": 700, "text-anchor": "middle", fill: "#990000", class: "rot" });
+
+  /* ---- Diagrama σ-ε ---- */
+  const gx = 90, gy = 520, gw = 640, gh = 330, eMax = m.ef * 1.08, sMax = m.sr * 1.15;
+  const X = v => gx + v / eMax * gw, Y = v => gy - v / sMax * gh;
+  const d = el("g", {}, S);
+  el("rect", { x: gx, y: gy - gh, width: gw, height: gh, fill: "rgba(255,255,255,.75)" }, d);
+  el("line", { x1: gx, y1: gy, x2: gx + gw + 10, y2: gy, stroke: "#000", "stroke-width": 1.6 }, d);
+  el("line", { x1: gx, y1: gy, x2: gx, y2: gy - gh - 10, stroke: "#000", "stroke-width": 1.6 }, d);
+  txs(d, gx + gw + 8, gy + 18, "ε", { "font-size": 17, "font-style": "italic", "text-anchor": "end" });
+  txs(d, gx - 8, gy - gh - 14, "σ (MPa)", { "font-size": 14, "font-weight": 700 });
+  /* graduacions */
+  const pasS = [10, 20, 50, 100, 200].find(p => sMax / p <= 8);
+  for (let v = pasS; v < sMax; v += pasS) { el("line", { x1: gx - 4, y1: Y(v), x2: gx, y2: Y(v), stroke: "#000" }, d); tx(d, gx - 7, Y(v) + 4, fm(v), { "font-size": 12, "text-anchor": "end", fill: "#595959" }); }
+  const pasE = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1].find(p => eMax / p <= 7);
+  for (let v = pasE; v < eMax; v += pasE) { el("line", { x1: X(v), y1: gy, x2: X(v), y2: gy + 4, stroke: "#000" }, d); tx(d, X(v), gy + 17, fm(v, 3), { "font-size": 12, "text-anchor": "middle", fill: "#595959" }); }
+  /* corba */
+  const N = 400; let full = "", fet2 = "";
+  const pts = []; for (let i = 0; i <= N; i++) { const p = i / N; pts.push([tEps(p), tSig(tEps(p)), p]); }
+  pts.forEach(([a, b], i) => full += (i ? "L" : "M") + X(a).toFixed(1) + " " + Y(b).toFixed(1));
+  pts.filter(q => q[2] <= T.p / 1000 + 1e-9).forEach(([a, b], i) => fet2 += (i ? "L" : "M") + X(a).toFixed(1) + " " + Y(b).toFixed(1));
+  el("path", { d: full, fill: "none", stroke: "#c8c8c8", "stroke-width": 2, "stroke-dasharray": T.ex ? "4 4" : "none", visibility: T.ex ? "hidden" : "visible" }, d);
+  if (fet2) el("path", { d: fet2, fill: "none", stroke: "#134f5c", "stroke-width": 3 }, d);
+  /* límits */
+  if (!T.ex) {
+    [[m.se, "σ_e límit elàstic", "#38761d"], [m.sr, "σ_R tensió de ruptura", "#990000"]].forEach(([v, n, c], i) => {
+      el("line", { x1: gx, y1: Y(v), x2: gx + gw, y2: Y(v), stroke: c, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, d);
+      txs(d, i ? gx + gw - 4 : gx + 50, Y(v) + (i ? -6 : -6), `${n} = ${fm(v)} MPa`, { "font-size": 13, "text-anchor": i ? "end" : "start", fill: c, class: "rot" });
+    });
+    if (m.eu > 0.01) {
+      const zs = [[0, tEe() + m.flu, "elàstica"], [tEe() + m.flu, m.eu, "plàstica"], [m.eu, m.ef, "estricció"]];
+      zs.forEach(([a, b, n], i) => { if (i === 0) return; const xa = X(a), xb = X(b); el("line", { x1: xa, y1: gy - 4, x2: xa, y2: gy - gh, stroke: "#999", "stroke-width": 1, "stroke-dasharray": "2 4" }, d); tx(d, (xa + xb) / 2, gy - 8, "zona " + n, { "font-size": 12.5, "text-anchor": "middle", fill: "#595959", class: "rot" }); });
+    }
+  }
+  /* punt actual */
+  el("circle", { cx: X(e), cy: Y(s), r: 6, fill: "#45818e", stroke: "#000", "stroke-width": 1.5 }, d);
+  if (trencat) txs(d, X(e) + 4, Y(s) - 12, "ruptura", { "font-size": 13, "font-weight": 700, fill: "#990000", "text-anchor": "end", class: "rot" });
+  /* requadre de la zona elàstica ampliada */
+  const zw = 190, zh = 140, zx = gx + gw - zw - 6, zy = gy - zh - 30, eZ = tEe() * 2.2, sZ = m.sr * 1.1;
+  const ZX = v => zx + Math.min(v, eZ) / eZ * zw, ZY = v => zy + zh - v / sZ * zh;
+  const z = el("g", {}, S);
+  el("rect", { x: zx, y: zy, width: zw, height: zh, fill: "#fff", stroke: "#000", "stroke-width": 1.5 }, z);
+  tx(z, zx + 6, zy + 16, "Zona elàstica ampliada", { "font-size": 12, "font-weight": 700, fill: "#134f5c" });
+  let zl = ""; for (let i = 0; i <= 120; i++) { const ee = eZ * i / 120; zl += (i ? "L" : "M") + ZX(ee).toFixed(1) + " " + ZY(tSig(ee)).toFixed(1); }
+  if (!T.ex) el("path", { d: zl, fill: "none", stroke: "#c8c8c8", "stroke-width": 2 }, z);
+  if (e <= eZ) { let zf = ""; for (let i = 0; i <= 120; i++) { const ee = Math.min(e, eZ) * i / 120; zf += (i ? "L" : "M") + ZX(ee).toFixed(1) + " " + ZY(tSig(ee)).toFixed(1); } el("path", { d: zf, fill: "none", stroke: "#134f5c", "stroke-width": 3 }, z); el("circle", { cx: ZX(e), cy: ZY(s), r: 4.5, fill: "#45818e", stroke: "#000" }, z); }
+  if (!T.ex) {
+    /* triangle del pendent E */
+    const ea = tEe() * 0.35, eb = tEe() * 0.8;
+    el("path", { d: `M${ZX(ea)} ${ZY(tSig(ea))} H${ZX(eb)} V${ZY(tSig(eb))}`, fill: "none", stroke: "#b45f06", "stroke-width": 1.5 }, z);
+    txs(z, ZX(eb) + 5, (ZY(tSig(ea)) + ZY(tSig(eb))) / 2 + 4, "E = σ/ε", { "font-size": 12, fill: "#b45f06", "font-weight": 700 });
+  }
+  txs(z, zx + zw - 4, zy + zh - 6, "ε_e = " + fm(tEe(), 5), { "font-size": 11.5, "text-anchor": "end", fill: "#595959" });
+}
+function panellT() {
+  const m = T.m, e = tEps(T.p / 1000), s = tSig(e), S0 = tS0(), [zn, cl, ex] = tZona(e);
+  const r = v => T.ex ? `<span class="res">${v}</span>` : v;
+  $("#tBadge").textContent = zn; $("#tBadge").className = "badge " + cl; $("#tExpl").textContent = ex;
+  $("#tAra").innerHTML =
+    `<tr><th>Força F</th><td class="gran">${r(fm(s * S0 / 1000, 2) + " kN")}</td></tr>` +
+    `<tr><th>Tensió σ = F / S₀</th><td>${r(fm(s, 1) + " MPa = " + fm(s * 100) + " N/cm²")}</td></tr>` +
+    `<tr><th>Deformació ε = ΔL / L₀</th><td>${fm(e, 5)} (${fm(e * 100, 3)} %)</td></tr>` +
+    `<tr><th>Allargament ΔL</th><td>${fm(e * T.L0, 4)} mm</td></tr>`;
+  const Fe = m.se * S0, Fr = m.sr * S0;
+  $("#tVal").innerHTML =
+    `<tr><th>Secció S₀</th><td>${fm(S0, 2)} mm² = ${fm(S0 / 100, 3)} cm²</td></tr>` +
+    `<tr><th>Mòdul de Young E</th><td>${r(fc(m.E * 1e6 / 1e9 * 1e3, 3) + " MPa = " + fc(m.E * 100, 2) + " N/cm²")}</td></tr>` +
+    `<tr><th>Força al límit elàstic F<sub>e</sub></th><td>${r(fm(Fe / 1000, 2) + " kN")}</td></tr>` +
+    `<tr><th>Força màxima F<sub>màx</sub></th><td>${r(fm(Fr / 1000, 2) + " kN")}</td></tr>` +
+    `<tr><th>ΔL màxim elàstic</th><td>${r(fm(m.se * T.L0 / m.E, 4) + " mm")}</td></tr>` +
+    (m.eu > 0.01 ? `<tr><th>Allargament a la ruptura A</th><td>${r(fm(m.ef * 100, 1) + " %")}</td></tr>` : "");
+  const F = parseFloat(String($("#tF").value).replace(",", ".")) * 1000 || 0, sig = F / S0;
+  const dmin = Math.sqrt(4 * F / (Math.PI * m.se)), cmin = Math.sqrt(F / m.se);
+  $("#tCalc").innerHTML = `Amb F = ${fm(F / 1000, 2)} kN: σ = ${fm(sig, 1)} MPa. ` +
+    (sig <= m.se ? `És elàstica: ΔL = F · L₀ / (S₀ · E) = <b>${r(fm(F * T.L0 / (S0 * m.E), 4) + " mm")}</b>.` : sig < m.sr ? `<b>Supera el límit elàstic</b>: hi haurà deformació permanent.` : `<b>Supera la tensió de ruptura</b>: la proveta es trenca.`) +
+    `<br>Perquè no quedi deformada cal S ≥ F / σ<sub>e</sub> = ${fm(F / m.se, 1)} mm² → ${T.sec === "c" ? "d" : "costat"} mínim = <b>${r(fm(T.sec === "c" ? dmin : cmin, 2) + " mm")}</b>.`;
+  $("#tPv").textContent = fm(e * 100, 3) + " %";
+  $("#tEx").setAttribute("aria-pressed", T.ex);
+}
+function tot_T() { dibuixaT(); panellT(); }
+let tStop = null;
+$("#tMat").addEventListener("change", e => { T.m = MT[+e.target.value]; if (+e.target.value === 1) { T.sec = "c"; T.dim = 60; T.L0 = 400; tSetSec("c"); $("#tDim").value = 60; $("#tL0").value = 400; } T.p = 0; $("#tP").value = 0; tot_T(); });
+const tSetSec = seg($("#tSec"), k => { T.sec = k; $("#tDimL").textContent = k === "c" ? "Diàmetre d (mm)" : "Costat (mm)"; tot_T(); });
+$("#tDim").addEventListener("input", e => { const v = parseFloat(e.target.value); if (v > 0) { T.dim = v; tot_T(); } });
+$("#tL0").addEventListener("input", e => { const v = parseFloat(e.target.value); if (v > 0) { T.L0 = v; tot_T(); } });
+$("#tP").addEventListener("input", e => { if (tStop) tStop(); T.p = +e.target.value; tot_T(); });
+$("#tF").addEventListener("input", panellT);
+$("#tPlay").addEventListener("click", () => {
+  if (tStop) tStop(); const p0 = T.p >= 1000 ? 0 : T.p;
+  tStop = anima(redueix ? 1 : 7000 * (1 - p0 / 1000), t => { T.p = Math.round(p0 + (1000 - p0) * t); $("#tP").value = T.p; tot_T(); }, () => tStop = null);
+});
+$("#tReset").addEventListener("click", () => { if (tStop) tStop(); T.p = 0; $("#tP").value = 0; tot_T(); });
+$("#tEx").addEventListener("click", () => { T.ex = !T.ex; tot_T(); });
+
+/* =================================================================
+   BRINELL
+   ================================================================= */
+const MB = [
+  { n: "Acer recuit", hb: 180, K: 30 }, { n: "Acer tractat", hb: 400, K: 30 }, { n: "Llautó", hb: 120, K: 10 },
+  { n: "Alumini", hb: 95, K: 10 }, { n: "Coure", hb: 50, K: 10 }, { n: "Plom", hb: 5, K: 1 },
+];
+$("#bMat").innerHTML = MB.map((m, i) => `<option value="${i}">${m.n}</option>`).join("");
+const B = { m: MB[0], D: 10, F: 3000, t: 0, fet: false, ex: false };
+function bCalc() { const f = B.F / (Math.PI * B.D * B.m.hb); if (2 * f >= B.D) return { f: B.D / 2, d: B.D }; return { f, d: Math.sqrt(B.D ** 2 - (B.D - 2 * f) ** 2) }; }
+function dibuixaB() {
+  const S = $("#svgB"); S.innerHTML = "";
+  const { f, d } = bCalc(), k = B.fet ? 1 : B.t;
+  /* Secció (esquerra): escala gran */
+  const cx = 230, sy = 330, R = 120, sc = R / (B.D / 2), pen = f * sc * k;
+  const g = el("g", {}, S);
+  tx(g, 40, 40, "Secció", { "font-size": 15, "font-weight": 700, fill: "#134f5c" });
+  /* bloc de material amb l'empremta */
+  const hw = d / 2 * sc * Math.sqrt(k);
+  const cyB = sy - R + pen; /* centre de la bola */
+  let pathM = `M40 ${sy} H${cx - hw}`;
+  if (pen > 0.3) pathM += ` A${R} ${R} 0 0 0 ${cx + hw} ${sy}`;
+  pathM += ` H420 V520 H40 Z`;
+  el("path", { d: pathM, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  for (let x = 50; x < 390; x += 14) el("line", { x1: x, y1: 520, x2: x + 30, y2: 380, stroke: "#bbb", "stroke-width": 1 }, g);
+  /* bola */
+  const by = B.fet ? cyB - 70 * (B.t2 || 0) : cyB;
+  el("line", { x1: cx, y1: 40, x2: cx, y2: by - R + 4, stroke: "#000", "stroke-width": 12 }, g);
+  el("circle", { cx, cy: by, r: R, fill: "#e8eef0", stroke: "#000", "stroke-width": 2 }, g);
+  el("circle", { cx: cx - 38, cy: by - 38, r: 22, fill: "#fff", opacity: .7 }, g);
+  /* força */
+  el("line", { x1: cx + 40, y1: 60, x2: cx + 40, y2: 110, stroke: "#990000", "stroke-width": 3 }, g);
+  el("path", { d: `M${cx + 40} 122 l-7 -13 h14 z`, fill: "#990000" }, g);
+  tx(g, cx + 52, 90, `F = ${fm(B.F)} kp`, { "font-size": 15, "font-weight": 700, fill: "#990000", class: "rot" });
+  /* cotes D */
+  el("line", { x1: cx - R, y1: by, x2: cx + R, y2: by, stroke: "#134f5c", "stroke-width": 1.2, "stroke-dasharray": "4 3" }, g);
+  tx(g, cx, by - 6, `D = ${fm(B.D)} mm`, { "font-size": 14, "text-anchor": "middle", fill: "#134f5c", class: "rot" });
+  if (B.fet || k > 0.99) {
+    el("line", { x1: cx - hw, y1: sy + 26, x2: cx + hw, y2: sy + 26, stroke: "#990000", "stroke-width": 1.5 }, g);
+    [cx - hw, cx + hw].forEach(x => el("line", { x1: x, y1: sy + 4, x2: x, y2: sy + 32, stroke: "#990000", "stroke-width": 1 }, g));
+    tx(g, cx, sy + 46, `d = ${B.ex ? "?" : fm(d, 3) + " mm"}`, { "font-size": 14, "text-anchor": "middle", fill: "#990000", "font-weight": 700, class: "rot" });
+    if (!B.ex && pen > 4) { el("line", { x1: cx + hw + 14, y1: sy, x2: cx + hw + 14, y2: sy + pen * (B.fet && B.t2 ? 1 : 1), stroke: "#b45f06", "stroke-width": 1.5 }, g);
+      tx(g, cx + hw + 20, sy + 14, `f = ${fm(f, 3)} mm`, { "font-size": 13, fill: "#b45f06", "font-weight": 700, class: "rot" }); }
+  }
+  /* Vista de dalt: empremta circular amb regle */
+  const vx = 600, vy = 250, VR = 110;
+  tx(g, 470, 40, "Empremta vista des de dalt (lupa)", { "font-size": 15, "font-weight": 700, fill: "#134f5c" });
+  el("circle", { cx: vx, cy: vy, r: VR + 14, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  const vr = d / B.D * VR * Math.sqrt(k);
+  if (vr > 0.5) { el("circle", { cx: vx, cy: vy, r: vr, fill: "#c9d4d6", stroke: "#000", "stroke-width": 1.5 }, g); el("circle", { cx: vx - vr * 0.3, cy: vy - vr * 0.3, r: vr * 0.35, fill: "#fff", opacity: .5 }, g); }
+  /* regle */
+  const pxmm = VR * 2 / B.D;
+  el("line", { x1: vx - VR, y1: vy + 64, x2: vx + VR, y2: vy + 64, stroke: "#000", "stroke-width": 1.5 }, g);
+  const pasR = B.D >= 10 ? 0.5 : B.D >= 5 ? 0.25 : 0.1;
+  for (let i = 0; i <= B.D / pasR + 1e-9; i++) { const x = vx - VR + i * pasR * pxmm, gran = Math.abs((i * pasR) % 1) < 1e-9; el("line", { x1: x, y1: vy + 64, x2: x, y2: vy + 64 - (gran ? 12 : 6), stroke: "#000", "stroke-width": 1 }, g); if (gran) tx(g, x, vy + 80, fm(i * pasR), { "font-size": 11, "text-anchor": "middle" }); }
+  tx(g, vx + VR + 4, vy + 80, "mm", { "font-size": 11 });
+  if (B.ex) txs(g, vx, vy + 150, "Mesura d amb el regle (centra'l amb l'empremta)", { "font-size": 13, "text-anchor": "middle", fill: "#595959" });
+}
+function panellB() {
+  const { f, d } = bCalc(), S = Math.PI * B.D * f, r = v => B.ex ? `<span class="res">${v}</span>` : v;
+  const val = d >= 0.25 * B.D && d <= 0.6 * B.D;
+  $("#bBadge").textContent = !B.fet ? "Prem «Aplica la càrrega»" : val ? "Assaig vàlid" : d < 0.25 * B.D ? "Empremta massa petita" : "Empremta massa gran";
+  $("#bBadge").className = "badge " + (!B.fet ? "" : val ? "b-ok" : "b-mal");
+  $("#bCalc").innerHTML = B.fet
+    ? `HB = 2F / [π D (D − √(D² − d²))]<br>HB = 2 · ${fm(B.F)} / [π · ${fm(B.D)} · (${fm(B.D)} − √(${fm(B.D ** 2)} − ${fm(d, 3)}²))]<br>HB = <span class="r">${r(fm(B.m.hb) + " kp/mm²")}</span> → <b>${r(fm(B.m.hb) + " HB " + fm(B.D) + "/" + fm(B.F))}</b>`
+    : "Aplica la càrrega per obtenir l'empremta.";
+  $("#bDades").innerHTML = !B.fet ? "" :
+    `<tr><th>Diàmetre de l'empremta d</th><td>${B.ex ? "mesura-ho" : fm(d, 3) + " mm"}</td></tr>` +
+    `<tr><th>Profunditat f</th><td>${r(fm(f, 4) + " mm")}</td></tr>` +
+    `<tr><th>Superfície S = π D f</th><td>${r(fm(S, 3) + " mm²")}</td></tr>` +
+    `<tr><th>F en newtons</th><td>${fm(B.F * G)} N</td></tr>` +
+    `<tr><th>K = F / D² recomanat</th><td>${B.m.K} (ara ${fm(B.F / B.D ** 2, 1)})</td></tr>` +
+    (val ? "" : `<tr><th>Què cal fer?</th><td>${d < 0.25 * B.D ? "Augmenta la força o fes servir una bola més petita." : "Redueix la força o fes servir una bola més gran."}</td></tr>`);
+  $("#bEx").setAttribute("aria-pressed", B.ex);
+}
+let bStop = null;
+const tot_B = () => { dibuixaB(); panellB(); };
+const bReset = () => { if (bStop) bStop(); B.fet = false; B.t = 0; B.t2 = 0; tot_B(); };
+$("#bMat").addEventListener("change", e => { B.m = MB[+e.target.value]; B.F = Math.round(B.m.K * B.D ** 2 * 10) / 10; $("#bF").value = B.F; bReset(); });
+seg($("#bD"), k => { B.D = +k; B.F = Math.round(B.m.K * B.D ** 2 * 10) / 10; $("#bF").value = B.F; bReset(); });
+$("#bF").addEventListener("change", e => { const v = parseFloat(String(e.target.value).replace(",", ".")); if (v > 0) { B.F = v; bReset(); } });
+$("#bPlay").addEventListener("click", () => {
+  if (bStop) bStop(); B.fet = false; B.t2 = 0;
+  bStop = anima(redueix ? 1 : 1600, t => { B.t = ease(t); dibuixaB(); }, () => { B.fet = true; bStop = anima(redueix ? 1 : 700, t => { B.t2 = ease(t); dibuixaB(); }, () => bStop = null); panellB(); });
+});
+$("#bEx").addEventListener("click", () => { B.ex = !B.ex; tot_B(); });
+
+/* =================================================================
+   VICKERS
+   ================================================================= */
+const MV = [{ n: "Acer recuit", hv: 190 }, { n: "Acer temperat", hv: 700 }, { n: "Metall dur (widia)", hv: 1500 }, { n: "Llautó", hv: 130 }, { n: "Alumini", hv: 100 }, { n: "Coure", hv: 60 }];
+$("#vMat").innerHTML = MV.map((m, i) => `<option value="${i}">${m.n}</option>`).join("");
+const V = { m: MV[0], F: 30, t: 0, fet: false, ex: false };
+const vD = () => Math.sqrt(1.8544 * V.F / V.m.hv);
+function dibuixaV() {
+  const S = $("#svgV"); S.innerHTML = "";
+  const d = vD(), k = V.fet ? 1 : V.t, g = el("g", {}, S);
+  /* Secció */
+  tx(g, 40, 40, "Secció", { "font-size": 15, "font-weight": 700, fill: "#134f5c" });
+  const cx = 230, sy = 330, sc = 140 / 1.2; /* 1,2 mm de diagonal = 140 px */
+  const half = d / Math.SQRT2 / 2 * sc * k; /* meitat del costat del quadrat, a la secció per l'eix */
+  const prof = half / Math.tan(68 * Math.PI / 180);
+  const ty = sy + prof - (V.fet ? 60 * (V.t2 || 0) : 0);
+  el("path", { d: `M40 ${sy} H${cx - half} L${cx} ${sy + prof} L${cx + half} ${sy} H420 V520 H40 Z`, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  for (let x = 50; x < 390; x += 14) el("line", { x1: x, y1: 520, x2: x + 30, y2: 380, stroke: "#bbb", "stroke-width": 1 }, g);
+  const ph = 64, pw = ph * Math.tan(68 * Math.PI / 180);
+  el("path", { d: `M${cx} ${ty} L${cx - pw} ${ty - ph} H${cx + pw} Z`, fill: "#e8eef0", stroke: "#000", "stroke-width": 2 }, g);
+  el("rect", { x: cx - 60, y: ty - ph - 110, width: 120, height: 110, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  el("path", { d: `M${cx - 37} ${ty - 15} A40 40 0 0 1 ${cx + 37} ${ty - 15}`, fill: "none", stroke: "#b45f06", "stroke-width": 1.5 }, g);
+  tx(g, cx, ty - 30, "136°", { "font-size": 14, "text-anchor": "middle", fill: "#b45f06", "font-weight": 700, class: "rot" });
+  el("line", { x1: cx + 100, y1: 60, x2: cx + 100, y2: 100, stroke: "#990000", "stroke-width": 3 }, g);
+  el("path", { d: `M${cx + 100} 112 l-7 -13 h14 z`, fill: "#990000" }, g);
+  tx(g, cx + 112, 88, `F = ${fm(V.F)} kp`, { "font-size": 15, "font-weight": 700, fill: "#990000", class: "rot" });
+  /* Vista de dalt */
+  const vx = 600, vy = 250, vs = 150 / 1.2;
+  tx(g, 470, 40, "Empremta al microscopi", { "font-size": 15, "font-weight": 700, fill: "#134f5c" });
+  el("circle", { cx: vx, cy: vy, r: 124, fill: "#fff", stroke: "#000", "stroke-width": 2 }, g);
+  const hd = d / 2 * vs * k;
+  if (hd > 0.5) {
+    el("path", { d: `M${vx} ${vy - hd} L${vx + hd} ${vy} L${vx} ${vy + hd} L${vx - hd} ${vy} Z`, fill: "#c9d4d6", stroke: "#000", "stroke-width": 1.5 }, g);
+    el("path", { d: `M${vx} ${vy - hd} V${vy + hd} M${vx - hd} ${vy} H${vx + hd}`, stroke: "#595959", "stroke-width": 1 }, g);
+  }
+  if (V.fet) {
+    el("line", { x1: vx - hd, y1: vy + hd + 22, x2: vx + hd, y2: vy + hd + 22, stroke: "#990000", "stroke-width": 1.5 }, g);
+    txs(g, vx, vy + hd + 40, `d_1 = d_2 = ${V.ex ? "?" : fm(d * 1000, 0) + " µm"}`, { "font-size": 14, "text-anchor": "middle", fill: "#990000", "font-weight": 700, class: "rot" });
+  }
+  /* micròmetre */
+  el("line", { x1: vx - 100, y1: vy - 78, x2: vx + 100, y2: vy - 78, stroke: "#000", "stroke-width": 1.2 }, g);
+  for (let i = 0; i <= 16; i++) { const x = vx - 100 + i * 12.5; el("line", { x1: x, y1: vy - 78, x2: x, y2: vy - 78 + (i % 4 ? 5 : 10), stroke: "#000" }, g); }
+  tx(g, vx, vy - 86, `escala: ${fm(0.1 * 1000 / (vs / 125), 0)} µm cada divisió`, { "font-size": 11, "text-anchor": "middle", fill: "#595959" });
+}
+function panellV() {
+  const d = vD(), r = v => V.ex ? `<span class="res">${v}</span>` : v;
+  $("#vBadge").textContent = V.fet ? "Assaig fet" : "Prem «Aplica la càrrega»"; $("#vBadge").className = "badge " + (V.fet ? "b-ok" : "");
+  $("#vCalc").innerHTML = V.fet ? `HV = 1,854 · F / d²<br>HV = 1,854 · ${fm(V.F)} / ${fm(d, 4)}²<br>HV = <span class="r">${r(fm(V.m.hv))}</span> → <b>${r(fm(V.m.hv) + " HV " + fm(V.F))}</b>` : "Aplica la càrrega per obtenir l'empremta.";
+  $("#vDades").innerHTML = V.fet ? `<tr><th>Diagonal mitjana d</th><td>${V.ex ? "mesura-ho" : fm(d, 4) + " mm"}</td></tr><tr><th>Superfície lateral S = d² / 1,854</th><td>${r(fm(d * d / 1.8544, 5) + " mm²")}</td></tr><tr><th>F en newtons</th><td>${fm(V.F * G, 1)} N</td></tr>` : "";
+  $("#vEx").setAttribute("aria-pressed", V.ex);
+}
+let vStop = null;
+const tot_V = () => { dibuixaV(); panellV(); };
+const vReset = () => { if (vStop) vStop(); V.fet = false; V.t = 0; V.t2 = 0; tot_V(); };
+$("#vMat").addEventListener("change", e => { V.m = MV[+e.target.value]; vReset(); });
+seg($("#vF"), k => { V.F = +k; vReset(); });
+$("#vPlay").addEventListener("click", () => {
+  if (vStop) vStop(); V.fet = false; V.t2 = 0;
+  vStop = anima(redueix ? 1 : 1600, t => { V.t = ease(t); dibuixaV(); }, () => { V.fet = true; vStop = anima(redueix ? 1 : 700, t => { V.t2 = ease(t); dibuixaV(); }, () => vStop = null); panellV(); });
+});
+$("#vEx").addEventListener("click", () => { V.ex = !V.ex; tot_V(); });
+
+/* =================================================================
+   CHARPY
+   ================================================================= */
+const MC = [
+  { n: "Acer dúctil", rho: 1.2 }, { n: "Acer a −40 °C (fràgil)", rho: 0.12 }, { n: "Alumini", rho: 0.35 },
+  { n: "Fosa grisa", rho: 0.05 }, { n: "Polietilè", rho: 0.6 }, { n: "Proveta de la PAU 2025", pau: true },
+];
+$("#cMat").innerHTML = MC.map((m, i) => `<option value="${i}">${m.n}</option>`).join("");
+const C = { m: MC[0], M: 20, h: 1, a: 10, e: 2, ang: null, trenca: false, fet: false, ex: false };
+const LB = 0.85; /* braç del pèndol (m) */
+function cCalc() {
+  const E0 = C.M * G * C.h, S = C.a * (C.a - C.e);
+  let E = C.m.pau ? C.M * G * (C.h - 0.4) : C.m.rho * S;
+  const trenca = E < E0;
+  if (!trenca) E = E0;
+  return { E0, S, E, trenca, h2: trenca ? C.h - E / (C.M * G) : 0 };
+}
+const angH = h => Math.acos(Math.max(-1, 1 - h / LB));
+function dibuixaC() {
+  const S = $("#svgC"); S.innerHTML = "";
+  const r = cCalc(), g = el("g", {}, S);
+  const px = 300, py = 70, Lp = 280, sc = Lp / LB, yb = py + Lp;
+  /* estructura */
+  el("path", { d: `M${px - 150} 530 L${px - 10} ${py} M${px + 150} 530 L${px + 10} ${py}`, stroke: "#999", "stroke-width": 10, fill: "none" }, g);
+  el("rect", { x: px - 200, y: 530, width: 400, height: 14, fill: "#d9d9d9", stroke: "#000", "stroke-width": 2 }, g);
+  /* altures */
+  const a0 = angH(C.h), yh = yb - C.h * sc;
+  el("line", { x1: 40, y1: yb + 22, x2: 720, y2: yb + 22, stroke: "#595959", "stroke-width": 1, "stroke-dasharray": "3 3" }, g);
+  el("line", { x1: 40, y1: yh + 22, x2: 560, y2: yh + 22, stroke: "#134f5c", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, g);
+  el("line", { x1: 60, y1: yh + 22, x2: 60, y2: yb + 22, stroke: "#134f5c", "stroke-width": 1.5 }, g);
+  tx(g, 66, (yh + yb) / 2 + 26, `h = ${fm(C.h)} m`, { "font-size": 14, "font-weight": 700, fill: "#134f5c", class: "rot" });
+  if (C.fet) {
+    const y2 = yb - r.h2 * sc;
+    el("line", { x1: 300, y1: y2 + 22, x2: 720, y2: y2 + 22, stroke: "#990000", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, g);
+    el("line", { x1: 700, y1: y2 + 22, x2: 700, y2: yb + 22, stroke: "#990000", "stroke-width": 1.5 }, g);
+    tx(g, 694, (y2 + yb) / 2 + 26, `h′ = ${C.ex ? "?" : fm(r.h2, 3) + " m"}`, { "font-size": 14, "font-weight": 700, fill: "#990000", "text-anchor": "end", class: "rot" });
+  }
+  /* proveta sobre els suports */
+  const sx = px, syP = yb + 26;
+  el("rect", { x: sx - 60, y: syP + 10, width: 18, height: 26, fill: "#595959" }, g);
+  el("rect", { x: sx + 42, y: syP + 10, width: 18, height: 26, fill: "#595959" }, g);
+  if (!C.trenca) el("path", { d: `M${sx - 62} ${syP - 6} H${sx - 4} l4 8 l4 -8 H${sx + 62} V${syP + 10} H${sx - 62} Z`, fill: "#b7c9cc", stroke: "#000", "stroke-width": 1.5 }, g);
+  else { const o = C.vol || 0;
+    el("path", { d: `M${sx - 62 - o * 60} ${syP - 6 + o * 40} H${sx - 4 - o * 60} l2 16 H${sx - 62 - o * 60} Z`, fill: "#b7c9cc", stroke: "#000", "stroke-width": 1.5, transform: `rotate(${-o * 30} ${sx - 30} ${syP})` }, g);
+    el("path", { d: `M${sx + 4 + o * 70} ${syP - 6 + o * 30} H${sx + 62 + o * 70} V${syP + 10 + o * 30} H${sx + 2 + o * 70} Z`, fill: "#b7c9cc", stroke: "#000", "stroke-width": 1.5, transform: `rotate(${o * 40} ${sx + 30} ${syP})` }, g); }
+  /* pèndol */
+  const ang = C.ang === null ? -a0 : C.ang;
+  const mx = px + Math.sin(ang) * Lp, my = py + Math.cos(ang) * Lp;
+  el("line", { x1: px, y1: py, x2: mx, y2: my, stroke: "#000", "stroke-width": 6 }, g);
+  el("circle", { cx: px, cy: py, r: 9, fill: "#fff", stroke: "#000", "stroke-width": 3 }, g);
+  const gm = el("g", { transform: `translate(${mx} ${my}) rotate(${-ang * 180 / Math.PI})` }, g);
+  el("path", { d: "M-34 -20 H34 V14 L0 30 L-34 14 Z", fill: "#45818e", stroke: "#000", "stroke-width": 2 }, gm);
+  tx(gm, 0, 2, `${fm(C.M)} kg`, { "font-size": 13, "font-weight": 700, "text-anchor": "middle", fill: "#fff" });
+  /* angle inicial (fantasma) */
+  if (C.ang !== null && !C.fet) { const gx = px - Math.sin(a0) * Lp, gy = py + Math.cos(a0) * Lp; el("line", { x1: px, y1: py, x2: gx, y2: gy, stroke: "#999", "stroke-width": 2, "stroke-dasharray": "4 4" }, g); }
+  /* detall de la proveta */
+  const dx = 560, dy = 400, k = 7;
+  tx(g, dx, dy - C.a * k / 2 - 10, "Secció a l'entalla", { "font-size": 13, "font-weight": 700, fill: "#134f5c", "text-anchor": "middle" });
+  el("rect", { x: dx - C.a * k / 2, y: dy - C.a * k / 2, width: C.a * k, height: C.a * k, fill: "#fff", stroke: "#000", "stroke-width": 1.5, "stroke-dasharray": "4 3" }, g);
+  el("rect", { x: dx - C.a * k / 2, y: dy - C.a * k / 2 + C.e * k, width: C.a * k, height: (C.a - C.e) * k, fill: "#b7c9cc", stroke: "#000", "stroke-width": 1.5 }, g);
+  tx(g, dx, dy + C.a * k / 2 + 16, `S = ${fm(C.a)} · ${fm(C.a - C.e)} = ${fm(r.S)} mm²`, { "font-size": 12.5, "text-anchor": "middle", "font-weight": 700 });
+}
+function panellC() {
+  const r = cCalc(), rr = v => C.ex ? `<span class="res">${v}</span>` : v;
+  $("#cBadge").textContent = !C.fet ? "Pèndol a punt" : r.trenca ? "Proveta trencada" : "No s'ha trencat";
+  $("#cBadge").className = "badge " + (!C.fet ? "" : r.trenca ? "b-ok" : "b-mal");
+  $("#cCalc").innerHTML = C.fet && r.trenca
+    ? `E = m · g · (h − h′) = ${fm(C.M)} · 9,8 · (${fm(C.h)} − ${C.ex ? "h′" : fm(r.h2, 3)})<br>E = <span class="r">${rr(fm(r.E, 1) + " J")}</span><br>ρ = E / S = <span class="r">${rr(fm(r.E / r.S, 3) + " J/mm² = " + fm(r.E / r.S * 100, 1) + " J/cm²")}</span>`
+    : C.fet ? "L'energia del pèndol no és suficient per trencar la proveta: augmenta la massa o l'altura." : `Energia inicial E₀ = m · g · h = ${fm(C.M)} · 9,8 · ${fm(C.h)} = ${fm(r.E0, 1)} J`;
+  $("#cDades").innerHTML = `<tr><th>Energia inicial E₀</th><td>${fm(r.E0, 1)} J</td></tr>` +
+    (C.fet ? `<tr><th>Energia final m · g · h′</th><td>${rr(fm(r.E0 - r.E, 1) + " J")}</td></tr><tr><th>Energia absorbida</th><td class="gran">${rr(fm(r.E, 1) + " J")}</td></tr>` : "") +
+    `<tr><th>Secció a l'entalla S</th><td>${fm(r.S)} mm² = ${fm(r.S / 100, 2)} cm²</td></tr>`;
+  $("#cEx").setAttribute("aria-pressed", C.ex);
+}
+let cStop = null;
+const tot_C = () => { dibuixaC(); panellC(); };
+function cReset() { if (cStop) cStop(); C.ang = null; C.fet = false; C.trenca = false; C.vol = 0; tot_C(); }
+$("#cMat").addEventListener("change", e => { C.m = MC[+e.target.value]; if (C.m.pau) { C.M = 50; C.h = 1; C.a = 7; C.e = 3; ["cM", "cH", "cA", "cE"].forEach((id, i) => $("#" + id).value = [50, 1, 7, 3][i]); } cReset(); });
+[["cM", "M"], ["cH", "h"], ["cA", "a"], ["cE", "e"]].forEach(([id, k]) => $("#" + id).addEventListener("change", e => {
+  let v = parseFloat(String(e.target.value).replace(",", ".")); if (!(v >= 0)) return;
+  if (k === "h") v = Math.min(1.5, Math.max(0.2, v)); if (k === "e") v = Math.min(C.a - 1, v); C[k] = v; e.target.value = v; cReset(); }));
+$("#cPlay").addEventListener("click", () => {
+  cReset(); const r = cCalc(), a0 = angH(C.h), a1 = r.trenca ? angH(r.h2) : 0;
+  if (redueix) { C.ang = a1; C.fet = true; C.trenca = r.trenca; C.vol = 1; tot_C(); return; }
+  cStop = anima(900, t => { C.ang = -a0 * Math.cos(t * Math.PI / 2); dibuixaC(); }, () => {
+    if (!r.trenca) { C.fet = true; C.ang = 0; tot_C(); cStop = null; return; }
+    C.trenca = true;
+    cStop = anima(1000, t => { C.ang = a1 * Math.sin(t * Math.PI / 2); C.vol = Math.min(1, t * 1.6); dibuixaC(); }, () => { C.fet = true; tot_C(); cStop = null; });
+  });
+});
+$("#cEx").addEventListener("click", () => { C.ex = !C.ex; tot_C(); });
+
+/* =================================================================
+   REPTES
+   ================================================================= */
+const R = [
+  { o: "PAU 2024", t: "Una proveta d'acer de secció circular de 3 cm de radi i 40 cm de llargària té E = 2·10⁷ N/cm², σ<sub>e</sub> = 2·10⁴ N/cm² i σ<sub>R</sub> = 4·10⁴ N/cm². Calcula: a) la força al límit elàstic; b) la força màxima; c) l'allargament amb 10 kN; d) l'allargament màxim elàstic; e) el diàmetre mínim perquè 80 kN no la deformin permanentment.",
+    s: "S₀ = π · 3² = 28,27 cm². a) F<sub>e</sub> = 2·10⁴ · 28,27 = <b>565.487 N</b>. b) F<sub>màx</sub> = 4·10⁴ · 28,27 = <b>1.130.973 N</b>. c) ΔL = 10.000 · 40 / (28,27 · 2·10⁷) = <b>7,07·10⁻⁴ cm</b>. d) ΔL = σ<sub>e</sub> · L₀ / E = 2·10⁴ · 40 / 2·10⁷ = <b>0,04 cm</b>. e) S = 80.000 / 2·10⁴ = 4 cm² → <b>d = 2,26 cm</b>. Al simulador: material «Acer (dades PAU 2024)», d = 60 mm, L₀ = 400 mm." },
+  { o: "PAU 2025", t: "Una barra de secció quadrada de 3 cm de costat i 30 cm de llargària es deforma elàsticament fins a una força de 20 kN. El mòdul elàstic és de 10⁶ N/cm². a) Determina la tensió límit elàstica. b) Calcula l'allargament amb una força de 14 kN.",
+    s: "S = 9 cm². a) σ<sub>e</sub> = 20.000 / 9 = <b>2.222 N/cm²</b>. b) ΔL = F · L₀ / (S · E) = 14.000 · 30 / (9 · 10⁶) = <b>0,0467 cm</b> (0,467 mm)." },
+  { o: "PAU 2026", t: "En un assaig Brinell amb una bola de D = 10 mm sobre un material de 180 HB s'obté una empremta de d = 4,0 mm. a) Calcula la força aplicada. b) Si la màquina només pot aplicar 3.000 N, quin diàmetre tindrà l'empremta?",
+    s: "a) D − √(D² − d²) = 10 − √84 = 0,835 mm. F = HB · π D · 0,835 / 2 = 180 · π · 10 · 0,835 / 2 = <b>2.360 kp ≈ 23.600 N</b>. b) F = 300 kp: 10 − √(100 − d²) = 2 · 300 / (180 · π · 10) = 0,106 → √(100 − d²) = 9,894 → <b>d = 1,45 mm</b>. Compte: d &lt; 0,25 D, no seria un assaig vàlid." },
+  { o: "PAU 2024", t: "En un assaig Brinell s'obté una duresa de 400 HB amb una càrrega de 500 kp i un penetrador de 3 mm de radi. Calcula el diàmetre d i la profunditat f de l'empremta.",
+    s: "D = 6 mm. f = F / (π D · HB) = 500 / (π · 6 · 400) = <b>0,0663 mm</b>. √(D² − d²) = D − 2f = 5,867 → d² = 36 − 34,42 = 1,58 → <b>d = 1,26 mm</b>." },
+  { o: "PAU 2025", t: "En un assaig de Charpy, una massa de 50 kg cau des d'1 m. Després de trencar la proveta, de secció quadrada de 7 mm de costat i una entalla de 3 mm, puja 40 cm. a) Calcula l'energia de ruptura. b) Determina la resiliència.",
+    s: "a) E = 50 · 9,8 · (1 − 0,4) = <b>294 J</b>. b) S = 7 · (7 − 3) = 28 mm² → ρ = 294 / 28 = <b>10,5 J/mm²</b> = 1.050 J/cm². Al simulador: material «Proveta de la PAU 2025»." },
+  { o: "Repàs", t: "En un assaig Vickers amb F = 30 kp les diagonals de l'empremta mesuren 0,52 mm i 0,54 mm. Quina és la duresa? Escriu-la amb la notació normalitzada.",
+    s: "d = (0,52 + 0,54) / 2 = 0,53 mm. HV = 1,854 · 30 / 0,53² = <b>198</b> → <b>198 HV 30</b>." },
+];
+$("#reptes").innerHTML = R.map((r, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${r.t}<span class="orig">${r.o}</span></p><p class="resp" id="s${i}" hidden>${r.s}</p></div>
+  <div class="accions"><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
+reptes();
+
+tot_T(); tot_B(); tot_V(); tot_C();
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>
