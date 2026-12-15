@@ -76,6 +76,11 @@ ol.passos li.ara::before{background:var(--orange-500);color:var(--ink)}
 .guia{stroke:var(--ink);stroke-width:1}
 .cota{stroke:var(--ink-soft);stroke-width:1.2;fill:none}
 .forca{fill:none;stroke:var(--blue-ink);stroke-width:5;stroke-linecap:round}
+.fblau{fill:var(--blue-ink)}
+.prem{transform-box:fill-box;transform-origin:center;animation:prem 1.1s ease-in-out infinite}
+@keyframes prem{50%{transform:scale(.72)}}
+.mida{font:700 16px var(--font-sans);fill:#fff}
+.arrenc{stroke:var(--ink-soft);stroke-width:1.4;stroke-dasharray:8 5}
 .carrega{stroke:var(--orange-800);stroke-width:6}
 .constr{fill:none;stroke:var(--ink-soft);stroke-width:1.2;stroke-dasharray:6 5}
 .traç{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
@@ -109,7 +114,7 @@ ol.passos li.ara::before{background:var(--orange-500);color:var(--ink)}
 @media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--border-table) solid var(--ink)}.ctrl{grid-row:2;border-top:0;border-bottom:var(--border-table) solid var(--ink)}}
 @media(max-width:600px){.tipus{grid-template-columns:repeat(3,minmax(0,1fr))}.tipus button:nth-child(3){border-right:0}.tipus button:nth-child(-n+3){border-bottom:var(--border-table) solid var(--ink)}
   .s2-head .lbl{width:40%}.repte{grid-template-columns:minmax(0,1fr)}.repte .boto{margin-left:var(--space-hang);justify-self:start}.avis{font-size:13px}.boto.prim{min-width:0}}
-@media(prefers-reduced-motion:reduce){ol.passos li,.boto,.tipus button{transition:none}}
+.prem{} @media(prefers-reduced-motion:reduce){.prem{animation:none}ol.passos li,.boto,.tipus button{transition:none}}
 </style>
 </head>
 <body>
@@ -140,7 +145,7 @@ ol.passos li.ara::before{background:var(--orange-500);color:var(--ink)}
       <button type="button" class="boto prim" id="play1">▶ Reprodueix</button>
       <button type="button" class="boto" id="ant1">◀ Pas anterior</button>
       <button type="button" class="boto" id="seg1">Pas següent ▶</button>
-      <input type="range" class="temps" id="t1" min="0" max="14" step="0.05" value="0" aria-label="Moment de l'animació">
+      <input type="range" class="temps" id="t1" min="0" max="15" step="0.05" value="0" aria-label="Moment de l'animació">
     </div>
   </section>
 
@@ -196,11 +201,23 @@ function fletxa(x1, y1, x2, y2, cls, mida = 14) {          // punta de fletxa al
   const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a);
   return `<polygon class="${cls}" points="${f1(x2)},${f1(y2)} ${f1(x2 - mida * c + mida * .55 * s)},${f1(y2 - mida * s - mida * .55 * c)} ${f1(x2 - mida * c - mida * .55 * s)},${f1(y2 - mida * s + mida * .55 * c)}"/>`;
 }
-function cotaH(x1, x2, y, txt) {
-  return `<path class="cota" d="M${f1(x1)} ${y}H${f1(x2)}M${f1(x1)} ${y - 7}v14M${f1(x2)} ${y - 7}v14"/><text class="et fi" x="${f1((x1 + x2) / 2)}" y="${y + 20}" text-anchor="middle">${txt}</text>`;
+function caixa(x, y, txt, col, anc = 'middle') {     // etiqueta blanca sobre un rectangle de color
+  const w = txt.length * 9.6 + 18, x0 = anc === 'middle' ? x - w / 2 : x;
+  return `<rect x="${f1(x0)}" y="${f1(y - 14)}" width="${f1(w)}" height="28" fill="${col}"/><text class="mida" x="${f1(x0 + w / 2)}" y="${f1(y + 6)}" text-anchor="middle">${txt}</text>`;
 }
-function cotaV(x, y1, y2, txt) {
-  return `<path class="cota" d="M${x} ${f1(y1)}V${f1(y2)}M${x - 7} ${f1(y1)}h14M${x - 7} ${f1(y2)}h14"/><text class="et fi" x="${x + 10}" y="${f1((y1 + y2) / 2 + 5)}">${txt}</text>`;
+function cotaH(x1, x2, y, txt, p = 1, col = '#134f5c') {   // la llum: creix des del centre cap als costats
+  if (p <= 0) return '';
+  const m = (x1 + x2) / 2, a = m - (m - x1) * p, b = m + (x2 - m) * p;
+  let h = `<path d="M${f1(x1)} ${y - 16}v32M${f1(x2)} ${y - 16}v32" stroke="${col}" stroke-width="1.5" opacity="${p.toFixed(2)}"/>` +
+    `<line x1="${f1(a + 6)}" y1="${y}" x2="${f1(b - 6)}" y2="${y}" stroke="${col}" stroke-width="3.5"/>` + fletxa(m, y, a, y, '', 15).replace('class=""', `fill="${col}"`) + fletxa(m, y, b, y, '', 15).replace('class=""', `fill="${col}"`);
+  return h + (p > .6 ? caixa(m, y, txt, col) : '');
+}
+function cotaV(x, y1, y2, txt, p = 1, col = '#741b47') {   // la fletxa: puja des de la línia d'arrencada
+  if (p <= 0) return '';
+  const b = y1 + (y2 - y1) * p;
+  let h = `<line x1="${x}" y1="${f1(y1 - 3)}" x2="${x}" y2="${f1(b + 6)}" stroke="${col}" stroke-width="3.5"/>` + fletxa(x, y1, x, b, '', 15).replace('class=""', `fill="${col}"`) +
+    `<circle cx="${x}" cy="${f1(y1)}" r="4.5" fill="${col}"/>`;
+  return h + (p > .6 ? caixa(x + 12, (y1 + y2) / 2, txt, col, 'start') : '');
 }
 
 // motor comú: temps, passos, reproducció pas a pas
@@ -242,7 +259,7 @@ function reproductor(o) {
 
 // ───────────── 1. Construcció d'un arc amb cintra ─────────────
 const CX = 410, CY = 300, RI = 140, RO = 190, TERRA = 420, ND = 9, DA = 180 / ND;
-const B1 = [0, 1.5, 3.0, 6.6, 8.0, 10.5, 14.0];
+const B1 = [0, 1.5, 3.0, 6.6, 8.0, 10.5, 15.0];
 const COL = [[0, 8, 1.5], [1, 7, 3.0], [2, 6, 4.2], [3, 5, 5.4], [4, null, 6.6]];   // dovelles i moment en què arriben
 function dovella(k) {
   const a0 = 180 - k * DA, a1 = a0 - DA;
@@ -263,7 +280,7 @@ function cintra() {
   for (let a = 22.5; a < 180; a += 22.5) { const p = pt(CX, CY, r * .62, a), q = pt(CX, CY, r, a); h += `<line class="fusta-l" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`; }
   return h + `<line class="biga" x1="${CX - r}" y1="${CY + 4}" x2="${CX + r}" y2="${CY + 4}"/><text class="et" x="${CX}" y="${CY - 40}" text-anchor="middle">Cintra</text>`;
 }
-const AVIS1 = ['Es preparen els brancals i la cintra', 'Primer, els salmers', 'Dovelles de dues en dues', 'Entra la clau: l\'arc es tanca', 'Fora la cintra… l\'arc s\'aguanta tot sol!', 'Les dovelles treballen a compressió'];
+const AVIS1 = ['Es preparen els brancals i la cintra', 'Primer, els salmers', 'Dovelles de dues en dues', 'Entra la clau: l\'arc es tanca', 'Fora la cintra… l\'arc s\'aguanta tot sol!', 'Compressió: cada dovella empeny les del costat'];
 function dibuixa1(t) {
   let h = terra(60, 760, TERRA);
   const hp = (TERRA - CY) * ease(t / 1.1);
@@ -275,7 +292,7 @@ function dibuixa1(t) {
     h += `<g opacity="${op.toFixed(2)}" transform="translate(0 ${f1(dy)})">${cintra()}</g>`;
   }
   // dovelles
-  const premsa = t > 11;
+  const tint = k => t > 11.1 + 0.4 * Math.abs(k - 4);
   COL.forEach(([a, b, t0]) => {
     if (t < t0) return;
     const dur = b === null ? 1.2 : 1.0, p = ease((t - t0) / dur), dy = -(1 - p) * 170, op = cl((t - t0) / 0.3);
@@ -283,7 +300,7 @@ function dibuixa1(t) {
       if (k === null) return;
       let c = k === 4 ? 'clau' : (k === 0 || k === 8) ? 'salmer' : 'pedra';
       if (k !== 4 && t - t0 < dur + 0.5) c += ' nova';
-      if (premsa && k !== 4) c = (k === 0 || k === 8 ? 'salmer' : 'pedra') + ' premsa';
+      if (tint(k) && k !== 4) c = (k === 0 || k === 8 ? 'salmer' : 'pedra') + ' premsa';
       h += `<path class="${c}" d="${dovella(k)}" transform="translate(0 ${f1(dy)})" opacity="${op.toFixed(2)}"/>`;
     });
   });
@@ -292,25 +309,41 @@ function dibuixa1(t) {
   if (t >= 2.6) h += etiqueta(120, 250, ...pt(CX, CY, RO - 6, 172), 'Salmer', '', 'end');
   if (t >= 4.6) h += etiqueta(660, 150, ...pt(CX, CY, RO - 8, 50), 'Dovella', '', 'start');
   if (t >= 7.7) h += etiqueta(560, 70, ...pt(CX, CY, RO - 8, 84), 'Clau', 'tar', 'start');
-  if (t >= 10.2) {
-    h += cotaH(CX - RI, CX + RI, 372, 'llum') + cotaV(CX, CY, CY - RI, 'fletxa');
-    h += etiqueta(300, 255, ...pt(CX, CY, RI, 140), 'Intradós', 'fi', 'middle');
-    h += etiqueta(130, 140, ...pt(CX, CY, RO, 145), 'Extradós', 'fi', 'end');
+  if (t >= 9.8) {                                     // llum i fletxa, quan ja no hi ha la cintra
+    const pa = cl((t - 9.8) / 0.5);
+    h += `<line class="arrenc" opacity="${pa.toFixed(2)}" x1="${CX - RO - 20}" y1="${CY}" x2="${CX + RO + 20}" y2="${CY}"/>`;
+    if (pa > .9) h += `<text class="et fi" x="${CX + RO + 26}" y="${CY + 5}">línia d'arrencada</text>`;
+    h += cotaH(CX - RI, CX + RI, 372, 'llum', ease((t - 10.0) / 0.8)) + cotaV(CX, CY, CY - RI, 'fletxa', ease((t - 10.4) / 0.8));
   }
   // forces
   if (t > 10.5) {
-    const p = ease((t - 10.9) / 2.2), pc = ease((t - 10.5) / 0.6), Rm = (RI + RO) / 2, top = CY - RO;
+    const pc = ease((t - 10.5) / 0.6), Rm = (RI + RO) / 2, top = CY - RO;
     h += `<line class="carrega" x1="${CX}" y1="${f1(top - 80)}" x2="${CX}" y2="${f1(top - 80 + 62 * pc)}"/>` + (pc > .9 ? fletxa(CX, top - 40, CX, top - 4, 'clau', 18) : '') +
       `<text class="et tar" x="${CX - 14}" y="${top - 60}" text-anchor="end">Càrrega</text>`;
-    [[180, 0], [0, 1]].forEach(([fa, sw]) => {
-      const e = pt(CX, CY, Rm, fa);
-      h += `<path class="forca" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${f1(100 - 100 * p)}" d="M${P(pt(CX, CY, Rm, 90))}A${Rm} ${Rm} 0 0 ${sw} ${P(e)}L${f1(e[0])} ${TERRA - 18}"/>`;
-      if (p > .97) h += fletxa(e[0], TERRA - 40, e[0], TERRA - 4, 'premsa', 20);
+    // a cada junt, dues fletxes que s'empenyen: compressió, des de la clau fins als salmers
+    for (let j = 0; j <= ND; j++) {
+      const phi = 180 - j * DA, d = Math.min(Math.abs(j - 4), Math.abs(j - 5)), t0 = 11.1 + 0.4 * d;
+      if (t < t0) continue;
+      const c = pt(CX, CY, Rm, phi), tx = Math.sin(phi * RAD), ty = Math.cos(phi * RAD), op = cl((t - t0) / 0.3);
+      const a = (s, l) => [c[0] + tx * s * l, c[1] + ty * s * l];
+      let g = '';
+      [1, -1].forEach(s => { const q = a(s, 26), r = a(s, 5); if ((j === 0 || j === ND) && s < 0) return;
+        g += `<line x1="${f1(q[0])}" y1="${f1(q[1])}" x2="${f1(a(s, 12)[0])}" y2="${f1(a(s, 12)[1])}" stroke="#1155cc" stroke-width="4"/>` + fletxa(q[0], q[1], r[0], r[1], 'fblau', 12); });
+      h += `<g opacity="${op.toFixed(2)}"><g class="prem">${g}</g></g>`;
+    }
+    // la força baixa pels brancals fins al terra
+    const pb = ease((t - 12.9) / 0.9);
+    if (pb > 0) [CX - Rm, CX + Rm].forEach(x => {
+      h += `<line x1="${x}" y1="${CY + 14}" x2="${x}" y2="${f1(CY + 14 + (TERRA - 30 - CY) * pb)}" stroke="#1155cc" stroke-width="5"/>` + fletxa(x, CY + 14, x, CY + 30 + (TERRA - 30 - CY) * pb, 'fblau', 16);
     });
-    if (p > .5) h += `<text class="et blau" x="${CX + RO + 22}" y="${CY + 40}">Compressió</text>`;
+    if (t > 11.3) {
+      const op = cl((t - 11.3) / 0.4).toFixed(2), lx = CX + RO + 26, ly = CY + 48;
+      h += `<g opacity="${op}"><path d="M${lx} ${ly}h12M${lx + 40} ${ly}h-12" stroke="#1155cc" stroke-width="4"/>${fletxa(lx, ly, lx + 18, ly, 'fblau', 11)}${fletxa(lx + 40, ly, lx + 22, ly, 'fblau', 11)}` +
+        `<text class="et blau" x="${lx + 50}" y="${ly + 5}">Compressió</text><text class="et fi" x="${lx}" y="${ly + 26}">les dovelles</text><text class="et fi" x="${lx}" y="${ly + 44}">es premen</text></g>`;
+    }
   }
   $('e1').innerHTML = h;
-  const k = t >= 14 - 1e-3 ? 5 : B1.findIndex((b, i) => t >= b && t < B1[i + 1]);
+  const k = t >= B1[6] - 1e-3 ? 5 : B1.findIndex((b, i) => t >= b && t < B1[i + 1]);
   $('avis1').textContent = t < 0.01 ? '' : AVIS1[Math.max(0, k)];
 }
 const R1 = reproductor({ B: () => B1, dibuixa: dibuixa1, rang: $('t1'), llista: $('p1'), play: $('play1'), seg: $('seg1'), ant: $('ant1') });
@@ -361,6 +394,7 @@ function geometria(id) {                              // mitja corba esquerra (d
   if (id === 'fer') {
     const h = 0.4 * a, r = Math.hypot(a, h), gm = Math.atan2(h, a) / RAD;
     g.mitja = arcPts([X0, Y0 - h], r, 180 + gm, 90); g.arcs = [{ c: [X0, Y0 - h], r, t0: 180 + gm, t1: -gm }]; g.centres = [[X0, Y0 - h, 'O']];
+    const go = Math.asin(h / (r + D)) / RAD; g.extra = arcPts([X0, Y0 - h], r + D, 180 + go, 90);
     g.constr = `<path class="constr" d="M${X0} ${Y0 + 20}V${f1(Y0 - h - r - 20)}M${X0 - a} ${Y0}L${X0} ${f1(Y0 - h)}L${X0 + a} ${Y0}"/>`;
   }
   if (id === 'car') {
@@ -430,7 +464,7 @@ function dibuixa2(t) {
   h += `<line class="constr" x1="${f1(X0 - (A + 90) * p0)}" y1="${Y0}" x2="${f1(X0 + (A + 90) * p0)}" y2="${Y0}"/>`;
   if (t >= B[3]) h += `<g opacity="${cl((t - B[3]) / 0.8).toFixed(2)}">${terra(170, 650, BASE)}${anell(g)}</g>`;
   if (t > 0.3) h += `<circle class="punt" cx="${X0 - A}" cy="${Y0}" r="4"/><circle class="punt" cx="${X0 + A}" cy="${Y0}" r="4"/><text class="et" x="${X0 - A - 8}" y="${Y0 + 22}" text-anchor="end">A</text><text class="et" x="${X0 + A + 8}" y="${Y0 + 22}">B</text>`;
-  if (t > 0.6) h += `<g opacity="${cl((t - 0.6) / 0.4).toFixed(2)}">${cotaH(X0 - A, X0 + A, Y0 + 32, 'llum')}</g>`;
+  if (t > 0.6) h += `<g opacity="${cl((t - 0.6) / 0.4).toFixed(2)}">${cotaH(X0 - A, X0 + A, Y0 + 34, 'llum', ease((t - 0.6) / 0.7))}</g>`;
   // centres i línies auxiliars
   if (t >= B[1] && !g.cat) {
     const op = cl((t - B[1]) / 0.8) * (t > B[3] + 0.6 ? 0.45 : 1);
@@ -455,7 +489,7 @@ function dibuixa2(t) {
       if (u - i < 1 && t < B[3]) h += compas(a.c, pt(a.c[0], a.c[1], a.r, fins));
     });
   }
-  if (t >= B[3] + 0.6) h += `<g opacity="${cl((t - B[3] - 0.6) / 0.5).toFixed(2)}">${cotaV(X0, Y0, Y0 - g.f, 'fletxa')}</g>`;
+  if (t >= B[3] + 0.6) h += `<g opacity="${cl((t - B[3] - 0.6) / 0.5).toFixed(2)}">${cotaV(X0, Y0, Y0 - g.f, 'fletxa', ease((t - B[3] - 0.6) / 0.8))}</g>`;
   $('e2').innerHTML = h;
   const k = t >= B[4] - 1e-3 ? 3 : B.findIndex((b, i) => t >= b && t < B[i + 1]);
   const T = TIPUS.find(x => x.id === tria);
