@@ -119,7 +119,7 @@
    AFEGEIX AQUÍ ELS SIMULADORS - una línia per simulador
    -----------------------------------------------------------------
    bloc:   saber o projecte on va (p. ex. "Electrònica digital"
-           o "Projecte - Circuit d'inversió de gir"). Els projectes
+           o "Projecte mecanoelèctric - Cinta transportadora, pont llevadís i ascensor"). Els projectes
            surten primer; la resta, en l'ordre d'aquesta llista.
    curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx"
    tema:   dona la icona si el simulador no en té una de pròpia
@@ -145,8 +145,8 @@ const recursos = [
   { bloc: "Projecte - Instal·lació elèctrica d'una habitació", curs: "3r ESO", tema: "Expressió gràfica", titol: "Escala del plànol", descripcio: "Mesura parets i mobles d'un plànol amb el regle i calcula la mida real amb escales de reducció i d'ampliació.", enllac: "simuladors/s3/escala-planol.html" },
 
   // ---------- 4t ESO ----------
-  { bloc: "Projecte - Circuit d'inversió de gir", curs: "4t ESO", tema: "Electricitat", titol: "Circuit d'inversió de gir", descripcio: "Ascensor, cinta transportadora i pont llevadís: un motor que canvia de sentit amb finals de carrera.", enllac: "simuladors/s4/inversio-gir.html" },
-  { bloc: "Projecte - Circuit d'inversió de gir", curs: "4t ESO", tema: "Mecanismes",  titol: "Mecanismes de transmissió", descripcio: "Tambor, politges, engranatges, cargol sense fi i pinyó-cremallera aixecant càrregues amb un motor.", enllac: "simuladors/s4/mecanismes-transmissio.html" },
+  { bloc: "Projecte mecanoelèctric - Cinta transportadora, pont llevadís i ascensor", curs: "4t ESO", tema: "Electricitat", titol: "Circuit d'inversió de gir", descripcio: "Ascensor, cinta transportadora i pont llevadís: un motor que canvia de sentit amb finals de carrera.", enllac: "simuladors/s4/inversio-gir.html" },
+  { bloc: "Projecte mecanoelèctric - Cinta transportadora, pont llevadís i ascensor", curs: "4t ESO", tema: "Mecanismes",  titol: "Mecanismes de transmissió", descripcio: "Tambor, politges, engranatges, cargol sense fi i pinyó-cremallera aixecant càrregues amb un motor.", enllac: "simuladors/s4/mecanismes-transmissio.html" },
   { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electricitat", titol: "Llei d'Ohm", descripcio: "Canvia la tensió i la resistència i observa com varia el corrent.", enllac: "simuladors/llei-ohm.html" },
   { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Codi de colors de resistències", descripcio: "Llegeix i forma el valor d'una resistència a partir de les bandes de colors.", enllac: "simuladors/s4/codi-colors.html" },
   { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Funcions de la resistència", descripcio: "La resistència com a limitadora de corrent d'un LED i com a divisor de tensió.", enllac: "simuladors/s4/funcions-resistencia.html" },
@@ -243,9 +243,9 @@ function pinta() {
     return `<section class="curs" id="${idCurs(c)}" style="${vars(k)}"><div class="amp">
       <div class="curs-cap">${k.logo ? `<img src="${k.logo}" alt="">` : ""}<h2><span>Simuladors de</span> ${esc(k.curs)}</h2></div>
       <div class="panells">${reparteix(blocsDe(delCurs).map((b, i) => {
-        const p = esProjecte(b), nom = p ? b.replace(/^projecte\s*-\s*/i, "") : b;
+        const p = esProjecte(b), k2 = b.indexOf(" - "), etq = p ? (k2 > 0 ? b.slice(0, k2) : "Projecte") : "", nom = p && k2 > 0 ? b.slice(k2 + 3) : b;
         return `<div class="panell${p ? " projecte" : ""}">
-          <h3><span class="num">${i + 1}</span><span class="txt">${p ? "<small>Projecte</small>" : ""}${esc(nom)}</span></h3>
+          <h3><span class="num">${i + 1}</span><span class="txt">${p ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
           ${delCurs.filter(r => r.bloc === b).map(r => `
           <a class="sim" href="${esc(r.enllac)}">
             <span class="ic">${svg(icona(r))}</span>
