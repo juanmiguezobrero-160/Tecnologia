@@ -1,7 +1,9 @@
-/* Botó «Pantalla completa» per projectar els simuladors a la pissarra digital,
-   i botó «Inici» per tornar al portal de simuladors (a baix a l'esquerra).
-   Funciona dins d'un iframe (Google Sites): si el navegador no deixa posar
-   l'iframe a pantalla completa, obre el simulador en una pestanya nova. */
+/* Barra de botons «Inici» i «Pantalla completa» dins de cada simulador.
+   Es col·loca a la fila del logo del curs (a la dreta), amb els colors del curs.
+   «Inici» torna al portal de simuladors. «Pantalla completa» serveix per
+   projectar a la pissarra digital: dins d'un iframe (Google Sites), si el
+   navegador no deixa posar-lo a pantalla completa, obre el simulador en una
+   pestanya nova. */
 (function () {
   if (window.__pantallaCompleta) return;
   window.__pantallaCompleta = true;
@@ -12,16 +14,21 @@
   var portal = scriptSrc ? new URL('../', scriptSrc).href : '../../';
   var dinsIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 
-  function esPantallaCompleta() {
-    return !!(doc.fullscreenElement || doc.webkitFullscreenElement);
-  }
+  /* Colors per defecte de cada curs (fosc, clar); si la pàgina té la capçalera
+     «Simulador interactiu», s'agafen els colors d'aquesta capçalera. */
+  var PALETA = {
+    s2: ['#b45f06', '#fce5cd'], s3: ['#0b5394', '#c9daf8'],
+    s4: ['#990000', '#f4cccc'], b2: ['#134f5c', '#d0e0e3']
+  };
+  var curs = (location.pathname.match(/\/(s2|s3|s4|b2)\//) || [])[1] || 's4';
+
+  function esPantallaCompleta() { return !!(doc.fullscreenElement || doc.webkitFullscreenElement); }
   function potPantallaCompleta() {
     return !!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled) &&
       !!(el.requestFullscreen || el.webkitRequestFullscreen);
   }
   function obrePestanya() {
-    var url = location.href.split('#')[0] + (location.hash || '');
-    var w = window.open(url, '_blank');
+    var w = window.open(location.href, '_blank');
     if (w) { try { w.opener = null; } catch (e) {} }
   }
   function entra() {
@@ -37,46 +44,83 @@
 
   var css = doc.createElement('style');
   css.textContent =
-    '#pc-boto{position:fixed;right:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:8px;' +
-    'padding:9px 14px;border:2px solid #000;border-radius:999px;background:rgba(255,255,255,.94);color:#000;' +
-    'font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;' +
-    'box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:.85;transition:opacity .2s,transform .2s}' +
-    '#pc-boto:hover,#pc-boto:focus-visible{opacity:1;transform:translateY(-1px)}' +
-    '#pc-boto svg{width:18px;height:18px;flex:none}' +
-    '#pc-inici{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:8px;' +
-    'padding:9px 14px;border:2px solid #000;border-radius:999px;background:rgba(255,255,255,.94);color:#000;text-decoration:none;' +
-    'font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
-    'box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:.85;transition:opacity .2s,transform .2s}' +
-    '#pc-inici:hover,#pc-inici:focus-visible{opacity:1;transform:translateY(-1px)}' +
-    '#pc-inici svg{width:18px;height:18px;flex:none}' +
-    '@media print{#pc-inici{display:none}}' +
-    ':fullscreen{background:#fff;overflow:auto}' +
-    '@media print{#pc-boto{display:none}}';
+    '.pc-fila{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}' +
+    '.pc-fila>img.logo,.pc-fila>.rotol{margin-top:0!important;margin-bottom:0!important}' +
+    '.pc-barra{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}' +
+    '.pc-sola{display:flex;justify-content:flex-end;margin:0 0 14px}' +
+    '.pc-btn{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;min-height:38px;' +
+    'padding:6px 14px 6px 8px;border:2px solid #000;border-radius:0;background:var(--pc-t);color:var(--pc-c);' +
+    'font:700 15px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-decoration:none;' +
+    'cursor:pointer;box-shadow:3px 3px 0 #000;transition:transform .12s,box-shadow .12s,background .12s,color .12s;white-space:nowrap}' +
+    '.pc-btn .pc-emo{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #000;background:#fff;' +
+    'font-size:15px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}' +
+    '.pc-btn:hover{background:var(--pc-c);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}' +
+    '.pc-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}' +
+    '.pc-btn:focus-visible{outline:3px solid var(--pc-c);outline-offset:3px}' +
+    '@media (max-width:560px){.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
+    '@media print{.pc-barra,.pc-sola{display:none!important}}' +
+    ':fullscreen{background:#fff;overflow:auto}';
   doc.head.appendChild(css);
 
-  var ICO_ENTRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-  var ICO_SURT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
-
-  var b = doc.createElement('button');
-  b.id = 'pc-boto';
-  b.type = 'button';
-  function actualitza() {
-    var dins = esPantallaCompleta();
-    b.innerHTML = (dins ? ICO_SURT : ICO_ENTRA) + '<span>' + (dins ? 'Surt de pantalla completa' : 'Pantalla completa') + '</span>';
-    b.title = dins ? 'Surt de pantalla completa (Esc)' : 'Projecta el simulador a pantalla completa';
+  function boto(tag, emo, text) {
+    var b = doc.createElement(tag);
+    b.className = 'pc-btn';
+    b.innerHTML = '<span class="pc-emo" aria-hidden="true">' + emo + '</span><span class="pc-txt">' + text + '</span>';
+    return b;
   }
-  b.addEventListener('click', function () { esPantallaCompleta() ? surt() : entra(); });
-  doc.addEventListener('fullscreenchange', actualitza);
-  doc.addEventListener('webkitfullscreenchange', actualitza);
-  actualitza();
 
-  var inici = doc.createElement('a');
-  inici.id = 'pc-inici';
-  inici.href = portal;
-  inici.title = 'Torna a la pàgina inicial dels simuladors';
-  inici.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inici</span>';
-  inici.addEventListener('click', function () { if (esPantallaCompleta()) surt(); });
+  function posa() {
+    /* Colors del curs */
+    var c = PALETA[curs][0], t = PALETA[curs][1];
+    var lbl = doc.querySelector('td.lbl');
+    var bg = function (n) { var v = n && getComputedStyle(n).backgroundColor; return v && v !== 'rgba(0, 0, 0, 0)' && v !== 'transparent' ? v : null; };
+    if (lbl && bg(lbl)) { c = getComputedStyle(lbl).color; t = bg(lbl); }
 
-  function posa() { doc.body.appendChild(inici); doc.body.appendChild(b); }
+    var barra = doc.createElement('div');
+    barra.className = 'pc-barra';
+    barra.style.setProperty('--pc-c', c);
+    barra.style.setProperty('--pc-t', t);
+
+    var inici = boto('a', '🏠', 'Inici');
+    inici.href = portal;
+    inici.title = 'Torna a la pàgina inicial dels simuladors';
+    inici.addEventListener('click', function () { if (esPantallaCompleta()) surt(); });
+
+    var pc = boto('button', '🖥️', 'Pantalla completa');
+    pc.type = 'button';
+    function actualitza() {
+      var dins = esPantallaCompleta();
+      pc.querySelector('.pc-emo').textContent = dins ? '↩️' : '🖥️';
+      pc.querySelector('.pc-txt').textContent = dins ? 'Surt de pantalla completa' : 'Pantalla completa';
+      pc.title = dins ? 'Surt de pantalla completa (Esc)' : 'Projecta el simulador a pantalla completa';
+    }
+    pc.addEventListener('click', function () { esPantallaCompleta() ? surt() : entra(); });
+    doc.addEventListener('fullscreenchange', actualitza);
+    doc.addEventListener('webkitfullscreenchange', actualitza);
+    actualitza();
+    barra.appendChild(inici);
+    barra.appendChild(pc);
+
+    /* 1) A la dreta del logo del curs (o del ròtol de les activitats) */
+    var logo = doc.querySelector('img.logo') || doc.querySelector('.rotol');
+    if (logo && logo.parentNode) {
+      var cs = getComputedStyle(logo);
+      var fila = doc.createElement('div');
+      fila.className = 'pc-fila';
+      fila.style.marginTop = cs.marginTop;
+      fila.style.marginBottom = cs.marginBottom;
+      logo.parentNode.insertBefore(fila, logo);
+      fila.appendChild(logo);
+      fila.appendChild(barra);
+      return;
+    }
+    /* 2) Si no n'hi ha, una fila pròpia just damunt de la capçalera */
+    var cap = doc.querySelector('.head .doc, header.cap, table.pt-head');
+    var sola = doc.createElement('div');
+    sola.className = 'pc-sola';
+    sola.appendChild(barra);
+    if (cap && cap.parentNode) cap.parentNode.insertBefore(sola, cap);
+    else doc.body.insertBefore(sola, doc.body.firstChild);
+  }
   if (doc.body) posa(); else doc.addEventListener('DOMContentLoaded', posa);
 })();
