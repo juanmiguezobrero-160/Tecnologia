@@ -77,6 +77,10 @@
   .salts a{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 8px;font-weight:700;text-decoration:none;color:var(--c);background:var(--t);border:var(--bt) solid var(--ink);transition:transform .1s,box-shadow .1s}
   .salts a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   .salts a.aqui{background:var(--s);color:#fff}
+  .tots{font:700 15px var(--font);background:#f1c232;color:var(--ink);border:var(--bt) solid var(--ink);padding:9px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .tots:active{transform:translate(3px,3px);box-shadow:none}
+  .tots[hidden]{display:none}
+  .proves button.triat{background:var(--ink);color:#fff}
   .cerca{flex:1;max-width:460px;font:300 17px var(--font);border:var(--bt) solid var(--ink);padding:10px 12px;border-radius:0;background:#fff}
 
   /* ---------- Seccions de curs ---------- */
@@ -161,6 +165,7 @@
 <div class="barra"><div class="amp cercador">
   <label for="cerca">Cerca</label>
   <input class="cerca" id="cerca" type="search" placeholder="engranatges, resistència, plànol…">
+  <button class="tots" id="tots" type="button" hidden>Mostra'ls tots</button>
   <nav class="salts" id="salts" aria-label="Anar al curs"></nav>
 </div></div>
 <div class="ullada" id="ullada" aria-hidden="true"><img alt=""><b></b></div>
@@ -345,8 +350,15 @@ function centraIcones() {
     } catch (e) {}
   });
 }
-const cerca = document.getElementById("cerca");
-cerca.addEventListener("input", e => { text = e.target.value; pinta(); centraIcones(); });
+const cerca = document.getElementById("cerca"), tots = document.getElementById("tots");
+const busca = t => {
+  cerca.value = text = t; pinta(); centraIcones();
+  tots.hidden = !t.trim();
+  document.querySelectorAll("#proves button").forEach(b => b.classList.toggle("triat", !!t && b.textContent === t));
+};
+cerca.addEventListener("input", e => busca(e.target.value));
+cerca.addEventListener("keydown", e => { if (e.key === "Escape") busca(""); });
+tots.addEventListener("click", () => { busca(""); document.querySelector(".barra").scrollIntoView(); });
 pinta();
 centraIcones();
 
@@ -354,7 +366,7 @@ centraIcones();
 document.getElementById("salts").innerHTML = presents.map(c => `<a href="#${idCurs(c)}" style="${vars(cursos[c])}" title="${esc(cursos[c].curs)}">${esc(cursos[c].codi)}</a>`).join("");
 document.getElementById("proves").insertAdjacentHTML("beforeend", proves.map(p => `<button type="button">${esc(p)}</button>`).join(""));
 document.querySelectorAll("#proves button").forEach(b => b.addEventListener("click", () => {
-  cerca.value = text = b.textContent; pinta(); centraIcones();
+  busca(b.classList.contains("triat") ? "" : b.textContent);
   document.querySelector(".barra").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }));
 /* Marca el curs que es veu a la barra fixa */
