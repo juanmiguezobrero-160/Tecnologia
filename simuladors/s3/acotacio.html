@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acotació interactiva (S3)</title>
+<meta name="claude:search" content="Exercici interactiu d'acotació de figures sobre quadrícula: posa cotes lineals i de radi, escriu-ne el valor i comprova si compleixes les normes d'acotació en sèrie. Les figures són les de l'exercici 12 d'Escales i acotació.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#1155cc;--orange-800:#0b5394;--orange-500:#6d9eeb;--orange-100:#c9daf8;--orange-300:#a4c2f4;--orange-900:#1c4587;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#3c78d8}
+
+.esc{--ar:760/430}
+[hidden]{display:none!important}
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.navega{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.esc svg .clic{cursor:pointer}
+.esc svg .clic:hover rect,.esc svg .clic:hover path{stroke:#3c78d8}
+.formula{margin:0;font-size:15.5px;padding:8px 10px;border:1.5px solid #000;background:#fff;line-height:1.5}
+.dades{border-collapse:collapse;width:100%;font-size:14px}
+.dades th,.dades td{border:1.5px solid #000;padding:3px 6px;text-align:left}
+.dades th{background:var(--orange-100);color:var(--orange-800)}
+.dades td.v{text-align:right;white-space:nowrap}
+.dades tr{cursor:pointer}
+.dades tr.ara td{background:#fff2cc;font-weight:700}
+.entrada{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.entrada input{width:110px;min-height:42px;border:2px solid #000;font:700 16px var(--font-sans);padding:0 8px}
+.nota.ok{color:var(--green-ink);font-weight:700}.nota.mal{color:var(--red-ink);font-weight:700}
+.enunciat{font-size:16px;margin:0}
+
+
+.esc{--ar:1/1;background:none}
+.esc>svg{position:static;width:100%;height:auto;max-height:78vh}
+.esc{display:flex;align-items:center;justify-content:center;min-height:0;padding:8px}
+.eines{display:flex;flex-wrap:wrap;gap:8px}
+.ajuda{margin:0;font-size:15px;padding:8px 10px;background:#fff2cc;border:1.5px solid #000}
+.valor label{display:block;font-weight:700;margin:0 0 4px}
+.valor .entrada input{width:140px}
+.checks{list-style:none;margin:0;padding:0;border-top:1.5px solid #000}
+.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:7px 0;border-bottom:1px solid var(--grey-300);font-size:14.5px;line-height:1.3}
+.checks li b.m{font-size:17px;line-height:1}
+.checks li.ok b.m{color:var(--green-ink)}.checks li.mal b.m{color:var(--red-ink)}
+.checks li small{display:block;color:var(--ink-soft)}
+.normes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:0;padding:0;list-style:none;counter-reset:n}
+.normes li{counter-increment:n;padding-left:34px;position:relative;max-width:62ch}
+.normes li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:14px}
+@media(max-width:700px){.normes{grid-template-columns:minmax(0,1fr)}}
+svg .cota{cursor:pointer}
+svg .cota.sel line,svg .cota.sel path.l{stroke:#3c78d8}
+svg .cota.sel text{fill:#1155cc}
+svg .cota.mal line,svg .cota.mal path.l{stroke:#cc0000}
+svg .cota.mal text{fill:#cc0000}
+svg .cota.mal path.f{fill:#cc0000}
+svg .cota.sel path.f{fill:#3c78d8}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s3-tecno-capcalera.png" width="1060" height="134" alt="Tecnologia i digitalització II, S3">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Acotació de figures</td></tr></table>
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria una <b>figura</b>. Són les de l'exercici 12 d'Escales i acotació: <b>cada quadrat són 2 mm</b>.</li>
+    <li>Amb <b>Cota lineal</b>, clica dos punts de la figura (vèrtexs o centres) i després mou el ratolí per col·locar la línia de cota. Clica per deixar-la.</li>
+    <li>Escriu el <b>valor</b> de la cota en mil·límetres. Per als arcs i els forats fes servir <b>Cota de radi</b>, i recorda la lletra <b>R</b>.</li>
+    <li>Per canviar el valor d'una cota, clica-la. Per treure-la, selecciona-la i prem <b>Esborra la cota</b> (o la tecla Supr).</li>
+    <li>Quan creguis que ja està, prem <b>Comprova</b>: veuràs quines normes compleixes i les cotes que estan malament sortiran en vermell.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
+  <section class="maq" aria-label="Acotació">
+    <div class="esc" id="esc"><svg id="svg" role="img" aria-label="Figura sobre quadrícula per acotar"></svg></div>
+    <div class="pan">
+      <div class="estat"><span class="badge b-neu" id="badge">Figura 1</span></div>
+      <p class="ajuda" id="ajuda"></p>
+      <div class="valor" id="valor" hidden>
+        <label for="val">Valor de la cota seleccionada</label>
+        <div class="entrada"><input id="val" type="text" inputmode="text" autocomplete="off" placeholder="p. ex. 16"><button type="button" class="boto" id="esborra">Esborra la cota</button></div>
+      </div>
+      <ul class="checks" id="checks" hidden></ul>
+    </div>
+    <div class="ctrl">
+      <div><p class="s2-sub">Figura</p><div class="seg" id="figs" role="group" aria-label="Figura"></div></div>
+      <div><p class="s2-sub">Eina</p><div class="seg" id="eina" role="group" aria-label="Eina">
+        <button type="button" data-e="lin" aria-pressed="true">Cota lineal</button><button type="button" data-e="rad" aria-pressed="false">Cota de radi</button></div></div>
+      <div><p class="s2-sub">Accions</p><div class="eines">
+        <button type="button" class="boto" id="desfes">Desfés</button>
+        <button type="button" class="boto" id="buida">Comença de nou</button>
+        <button type="button" class="boto" id="comprova" style="background:#3c78d8;color:#fff">Comprova</button>
+        <button type="button" class="boto" id="solucio">Solució</button></div></div>
+    </div>
+  </section>
+
+  <h2 class="s2-section"><span class="num">3.</span> <b>Recorda</b> les normes d'acotació</h2>
+  <ol class="normes">
+    <li><b>Tipus:</b> en sèrie (una cota darrere l'altra, sobre la mateixa línia), en paral·lel o mixta. En aquest exercici, <b>en sèrie</b>.</li>
+    <li>La xifra va <b>paral·lela</b> a la línia de cota, <b>damunt</b> i, sempre que es pugui, <b>al centre</b>.</li>
+    <li>Les cotes <b>no es poden repetir</b>: si una mesura ja es pot saber amb altres cotes, sobra.</li>
+    <li>Les cotes no han de ser mai <b>travessades</b> ni separades per cap línia del dibuix.</li>
+    <li>La línia de cota va a <b>8 mm</b> de l'objecte, i la línia auxiliar la supera en <b>2 mm</b>.</li>
+    <li>La <b>fletxa</b> ha de ser proporcionada a l'objecte.</li>
+    <li>Les <b>línies de cota</b> no es poden creuar.</li>
+    <li>Les <b>línies auxiliars</b> sí que es poden creuar.</li>
+    <li>Si no hi ha prou espai, les fletxes i la xifra es posen <b>fora</b>.</li>
+    <li>Les cotes de radis van precedides d'una <b>R</b>.</li>
+    <li>Per acotar la situació d'un <b>centre</b> cal dibuixar els <b>eixos</b>.</li>
+    <li>La cota indica la <b>mida real</b>, encara que el dibuix estigui a escala. S'escriu <b>sense unitats</b>: s'entén que són mil·límetres.</li>
+  </ol>
+</main>
+<script>
+{
+const S = 20, MARGE = 8, MM = 2; /* px per quadrat al dibuix, quadrats de marge, mm per quadrat */
+const NS = "http://www.w3.org/2000/svg";
+/* Figures de l'exercici 12 (coordenades en quadrats, y cap avall).
+   poly: contorn (els arcs s'indiquen amb {arc:[cx,cy,r]}); cercles: forats; sol: solució en sèrie */
+const FIG = [
+  { poly: [[0,0],[8,0],[8,10],[0,10]],
+    sol: [["h",[0,0],[8,0],-4],["v",[0,0],[0,10],-4]] },
+  { poly: [[0,0],[12,0],[12,20],[0,20],[0,15],[5,15],[5,5],[0,5]],
+    sol: [["h",[0,0],[12,0],-4],["h",[0,5],[5,5],10],["v",[0,0],[0,5],-4],["v",[0,5],[0,15],-4],["v",[0,15],[0,20],-4]] },
+  { poly: [[10,5],[10,20],[0,20],[0,5],{arc:[5,5,5]}], cercles: [[5,5,2]],
+    sol: [["h",[0,20],[5,5],24],["h",[5,5],[10,20],24],["v",[10,5],[10,20],14],["r",0,-0.6],["r",1,-2.2]] },
+  { poly: [[0,9],[16,9],[16,5],[11,5],[11,0],[7,0],[7,6],[0,6]],
+    sol: [["h",[0,6],[7,0],-4],["h",[7,0],[11,0],-4],["h",[11,0],[16,5],-4],["v",[7,0],[0,6],-4],["v",[0,6],[0,9],-4],["v",[16,5],[16,9],20]] },
+  { poly: [[0,0],[4,0],[4,3],[7,3],[7,0],[10,0],[10,3],[13,3],[13,0],[18,0],[18,9],[0,9]],
+    sol: [["h",[0,0],[4,0],-4],["h",[4,0],[7,0],-4],["h",[7,0],[10,0],-4],["h",[10,0],[13,0],-4],["h",[13,0],[18,0],-4],["v",[0,0],[0,9],-4],["v",[4,0],[4,3],5]] },
+  { poly: [[0,14],[11,14],[11,0],[8,0],[8,5],[4,5],[4,10],[0,10]],
+    sol: [["h",[0,10],[4,5],-4],["h",[4,5],[8,0],-4],["h",[8,0],[11,0],-4],["v",[8,0],[4,5],-4],["v",[4,5],[0,10],-4],["v",[0,10],[0,14],-4]] },
+  { poly: [[4,0],[8,0],[8,7],[12,7],[12,12],[0,12],[0,7],[4,7]],
+    sol: [["h",[0,7],[4,0],-4],["h",[4,0],[8,0],-4],["h",[8,0],[12,7],-4],["v",[4,0],[0,7],-4],["v",[0,7],[0,12],-4]] },
+  { poly: [[12,6],[12,15],[0,15],[0,6],{arc:[6,6,6]}],
+    sol: [["h",[0,15],[6,6],19],["h",[6,6],[12,15],19],["v",[12,6],[12,15],16],["r",0,-0.8]] },
+];
+
+/* ---------- Geometria de la figura ---------- */
+let F, contorn, arcs, punts, bb, cotes = [], hist = [], sel = null, eina = "lin", pas = 0, p1 = null, p2 = null, ratoli = null, marcats = [], comprovat = false;
+const svg = document.getElementById("svg");
+const $ = id => document.getElementById(id);
+const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
+
+function prepara(i) {
+  F = FIG[i]; contorn = []; arcs = []; const pts = [];
+  F.poly.forEach((p, k) => {
+    if (p.arc) {
+      const [cx, cy, r] = p.arc, a = F.poly[k - 1], b = F.poly[(k + 1) % F.poly.length];
+      const a0 = Math.atan2(a[1] - cy, a[0] - cx), a1 = Math.atan2(b[1] - cy, b[0] - cx);
+      let d = a1 - a0; while (d <= 0) d += 2 * Math.PI;
+      if (Math.sin(a0 + d / 2) > 0) d -= 2 * Math.PI; /* l'arc va per la part de fora (amunt) */
+      for (let t = 1; t < 24; t++) { const u = a0 + d * t / 24; contorn.push([cx + r * Math.cos(u), cy + r * Math.sin(u)]); }
+      arcs.push({ cx, cy, r, a0, d }); pts.push({ x: cx, y: cy, c: true });
+    } else { contorn.push(p); pts.push({ x: p[0], y: p[1] }); }
+  });
+  (F.cercles || []).forEach(([cx, cy, r]) => { arcs.push({ cx, cy, r, a0: 0, d: -2 * Math.PI, cercle: true }); if (!pts.some(q => q.x === cx && q.y === cy)) pts.push({ x: cx, y: cy, c: true }); });
+  punts = pts.filter((q, k) => pts.findIndex(o => o.x === q.x && o.y === q.y) === k);
+  const xs = contorn.map(p => p[0]), ys = contorn.map(p => p[1]);
+  bb = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  const vx = (bb.x0 - MARGE) * S, vy = (bb.y0 - MARGE) * S, w = (bb.x1 - bb.x0 + 2 * MARGE) * S, h = (bb.y1 - bb.y0 + 2 * MARGE) * S;
+  svg.setAttribute("viewBox", `${vx} ${vy} ${w} ${h}`);
+}
+const dins = (x, y) => { /* punt dins el material (contorn sense forats) */
+  let c = false;
+  for (let i = 0, j = contorn.length - 1; i < contorn.length; j = i++) {
+    const [xi, yi] = contorn[i], [xj, yj] = contorn[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  if (c) for (const a of arcs) if (a.cercle && Math.hypot(x - a.cx, y - a.cy) < a.r) return false;
+  return c;
+};
+
+/* ---------- Dibuix ---------- */
+const el = (t, at, pare) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); (pare || svg).appendChild(e); return e; };
+function fletxa(x, y, ang, g) { /* punta a (x,y) mirant cap a ang */
+  const L = 9, W = 3.2, c = Math.cos(ang), s = Math.sin(ang);
+  el("path", { class: "f", d: `M${x} ${y}L${x - L * c - W * s} ${y - L * s + W * c}L${x - L * c + W * s} ${y - L * s - W * c}Z`, fill: "#000" }, g);
+}
+function dibuixaCota(c, g) {
+  const ln = { stroke: "#000", "stroke-width": 1.2 };
+  if (c.t === "r") {
+    const a = arcs[c.arc], ang = c.ang, px = (a.cx + a.r * Math.cos(ang)) * S, py = (a.cy + a.r * Math.sin(ang)) * S;
+    const Lr = a.cercle ? a.r + 5.5 : a.r + 2.4, ox = (a.cx + Lr * Math.cos(ang)) * S, oy = (a.cy + Lr * Math.sin(ang)) * S;
+    el("line", { x1: a.cx * S, y1: a.cy * S, x2: ox, y2: oy, ...ln }, g); fletxa(px, py, ang, g);
+    const dreta = Math.cos(ang) >= 0;
+    el("line", { x1: ox, y1: oy, x2: ox + (dreta ? 34 : -34), y2: oy, ...ln }, g);
+    el("text", { x: ox + (dreta ? 3 : -3), y: oy - 4, "text-anchor": dreta ? "start" : "end", "font-size": 14, "font-weight": 600 }, g).textContent = c.val ?? "?";
+    return;
+  }
+  const h = c.t === "h", [a, b] = h ? [c.p1[0], c.p2[0]] : [c.p1[1], c.p2[1]], lo = Math.min(a, b), hi = Math.max(a, b), P = c.pos * S;
+  /* línies auxiliars */
+  [c.p1, c.p2].forEach(p => {
+    let f = h ? p[1] : p[0]; const dir = Math.sign(c.pos - f) || 1;
+    /* des d'un centre, la línia auxiliar surt de la vora de la figura (dins hi ha l'eix) */
+    if (punts.some(q => q.c && q.x === p[0] && q.y === p[1])) { const v = h ? (dir > 0 ? bb.y1 : bb.y0) : (dir > 0 ? bb.x1 : bb.x0); if ((v - f) * dir > 0 && (c.pos - v) * dir > 0) f = v; }
+    if (Math.abs(c.pos - f) < .01) return;
+    const i0 = (f + dir * .2) * S, i1 = (c.pos + dir * 1) * S;
+    if (h) el("line", { x1: p[0] * S, y1: i0, x2: p[0] * S, y2: i1, stroke: "#000", "stroke-width": .8 }, g);
+    else el("line", { x1: i0, y1: p[1] * S, x2: i1, y2: p[1] * S, stroke: "#000", "stroke-width": .8 }, g);
+  });
+  const L = (hi - lo) * S, poc = L < 34, mid = (lo + hi) / 2 * S;
+  if (h) {
+    el("line", { x1: lo * S - (poc ? 16 : 0), y1: P, x2: hi * S + (poc ? 16 : 0), y2: P, ...ln }, g);
+    fletxa(lo * S, P, poc ? 0 : Math.PI, g); fletxa(hi * S, P, poc ? Math.PI : 0, g);
+    el("text", { x: poc ? hi * S + 20 : mid, y: P - 5, "text-anchor": poc ? "start" : "middle", "font-size": 14, "font-weight": 600 }, g).textContent = c.val ?? "?";
+  } else {
+    el("line", { x1: P, y1: lo * S - (poc ? 16 : 0), x2: P, y2: hi * S + (poc ? 16 : 0), ...ln }, g);
+    fletxa(P, lo * S, poc ? Math.PI / 2 : -Math.PI / 2, g); fletxa(P, hi * S, poc ? -Math.PI / 2 : Math.PI / 2, g);
+    const ty = poc ? lo * S - 20 : mid;
+    el("text", { x: P - 5, y: ty, transform: `rotate(-90 ${P - 5} ${ty})`, "text-anchor": poc ? "start" : "middle", "font-size": 14, "font-weight": 600 }, g).textContent = c.val ?? "?";
+  }
+  /* zona per clicar-la */
+  if (h) el("rect", { x: lo * S - 6, y: P - 20, width: L + 12, height: 26, fill: "transparent" }, g);
+  else el("rect", { x: P - 20, y: lo * S - 6, width: 26, height: L + 12, fill: "transparent" }, g);
+}
+function dibuixa() {
+  svg.innerHTML = "";
+  const vb = svg.viewBox.baseVal;
+  /* quadrícula */
+  let d = "";
+  for (let x = Math.ceil(vb.x / S) * S; x <= vb.x + vb.width; x += S) d += `M${x} ${vb.y}V${vb.y + vb.height}`;
+  for (let y = Math.ceil(vb.y / S) * S; y <= vb.y + vb.height; y += S) d += `M${vb.x} ${y}H${vb.x + vb.width}`;
+  el("path", { d, stroke: "#c9daf8", "stroke-width": 1, fill: "none" });
+  /* figura */
+  el("path", { d: "M" + contorn.map(p => `${p[0] * S} ${p[1] * S}`).join("L") + "Z", fill: "rgba(255,255,255,.75)", stroke: "#000", "stroke-width": 3.2, "stroke-linejoin": "miter" });
+  arcs.filter(a => a.cercle).forEach(a => el("circle", { cx: a.cx * S, cy: a.cy * S, r: a.r * S, fill: "#fff", stroke: "#000", "stroke-width": 3.2 }));
+  /* eixos dels centres */
+  arcs.forEach(a => { const L = (a.r + 1.2) * S;
+    el("path", { d: `M${a.cx * S - L} ${a.cy * S}h${2 * L}M${a.cx * S} ${a.cy * S - L}v${2 * L}`, stroke: "#1155cc", "stroke-width": 1.4, "stroke-dasharray": "12 3 2 3", fill: "none" }); });
+  /* cotes */
+  cotes.forEach((c, i) => { const g = el("g", { class: "cota" + (sel === i ? " sel" : "") + (c.mal ? " mal" : "") }); g.dataset.i = i; dibuixaCota(c, g); });
+  /* punts marcats per la comprovació (falten cotes) */
+  marcats.forEach(p => el("circle", { cx: p.x * S, cy: p.y * S, r: 7, fill: "none", stroke: "#cc0000", "stroke-width": 2.5 }));
+  /* previsualització */
+  if (eina === "lin") {
+    if (pas === 2 && ratoli) { const c = cotaProvisional(); if (c) { const g = el("g", { opacity: .55 }); dibuixaCota({ ...c, val: fmt(mesura(c)) }, g); } }
+    if (p1) el("circle", { cx: p1.x * S, cy: p1.y * S, r: 6, fill: "#3c78d8" });
+    if (p2) el("circle", { cx: p2.x * S, cy: p2.y * S, r: 6, fill: "#3c78d8" });
+    if (pas < 2 && ratoli) { const q = proper(ratoli); if (q) el("circle", { cx: q.x * S, cy: q.y * S, r: 8, fill: "none", stroke: "#3c78d8", "stroke-width": 2 }); }
+  } else if (ratoli) {
+    const a = arcProper(ratoli); if (a) el(a.a.cercle ? "circle" : "path", a.a.cercle ? { cx: a.a.cx * S, cy: a.a.cy * S, r: a.a.r * S, fill: "none", stroke: "#3c78d8", "stroke-width": 4 } : { d: arcPath(a.a), fill: "none", stroke: "#3c78d8", "stroke-width": 4 });
+  }
+}
+const arcPath = a => { const x0 = a.cx + a.r * Math.cos(a.a0), y0 = a.cy + a.r * Math.sin(a.a0), x1 = a.cx + a.r * Math.cos(a.a0 + a.d), y1 = a.cy + a.r * Math.sin(a.a0 + a.d);
+  return `M${x0 * S} ${y0 * S}A${a.r * S} ${a.r * S} 0 ${Math.abs(a.d) > Math.PI ? 1 : 0} ${a.d > 0 ? 1 : 0} ${x1 * S} ${y1 * S}`; };
+
+/* ---------- Interacció ---------- */
+const enGraella = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return { x: q.x / S, y: q.y / S }; };
+const proper = m => { let b = null, d = .8; punts.forEach(p => { const k = Math.hypot(p.x - m.x, p.y - m.y); if (k < d) { d = k; b = p; } }); return b; };
+const arcProper = m => { for (let i = 0; i < arcs.length; i++) { const a = arcs[i], r = Math.hypot(m.x - a.cx, m.y - a.cy); if (Math.abs(r - a.r) < .7) {
+  const ang = Math.atan2(m.y - a.cy, m.x - a.cx); if (a.cercle) return { i, a, ang };
+  let u = (ang - a.a0) * Math.sign(a.d); while (u < 0) u += 2 * Math.PI; while (u > 2 * Math.PI) u -= 2 * Math.PI; if (u <= Math.abs(a.d) + .05) return { i, a, ang }; } } return null; };
+function cotaProvisional() {
+  if (!p1 || !p2 || !ratoli) return null;
+  let t;
+  if (p1.x === p2.x) t = "v"; else if (p1.y === p2.y) t = "h";
+  else { const fora = ratoli.y < Math.min(p1.y, p2.y) - .3 || ratoli.y > Math.max(p1.y, p2.y) + .3; t = fora ? "h" : "v"; }
+  const pos = Math.round(t === "h" ? ratoli.y : ratoli.x);
+  return { t, p1: [p1.x, p1.y], p2: [p2.x, p2.y], pos };
+}
+const mesura = c => c.t === "r" ? arcs[c.arc].r * MM : Math.abs(c.t === "h" ? c.p1[0] - c.p2[0] : c.p1[1] - c.p2[1]) * MM;
+function ajuda() {
+  const t = eina === "rad" ? "Clica un arc o un forat per posar-hi la cota de radi."
+    : pas === 0 ? "Clica el primer punt de la mesura (un vèrtex o un centre)." : pas === 1 ? "Ara clica el segon punt." : "Mou el ratolí per col·locar la línia de cota i clica per deixar-la. Esc per cancel·lar.";
+  $("ajuda").textContent = t;
+}
+function guarda() { hist.push(JSON.stringify(cotes)); if (hist.length > 60) hist.shift(); }
+function selecciona(i) {
+  sel = i; $("valor").hidden = i === null;
+  if (i !== null) { $("val").value = cotes[i].val ?? ""; $("val").placeholder = cotes[i].t === "r" ? "p. ex. R8" : "p. ex. 16"; $("val").focus(); }
+  dibuixa();
+}
+function netejaComprovacio() { if (!comprovat) return; comprovat = false; cotes.forEach(c => delete c.mal); marcats = []; $("checks").hidden = true; $("badge").className = "badge b-neu"; $("badge").textContent = "Figura " + (fig + 1); }
+
+svg.addEventListener("pointermove", e => { ratoli = enGraella(e); dibuixa(); });
+svg.addEventListener("pointerleave", () => { ratoli = null; dibuixa(); });
+svg.addEventListener("click", e => {
+  const m = enGraella(e), gc = e.target.closest(".cota");
+  if (eina === "lin") {
+    if (pas === 0) {
+      const q = proper(m);
+      if (q) { p1 = q; pas = 1; selecciona(null); }
+      else if (gc) selecciona(+gc.dataset.i);
+      else selecciona(null);
+    } else if (pas === 1) {
+      const q = proper(m); if (q && (q.x !== p1.x || q.y !== p1.y)) { p2 = q; pas = 2; }
+    } else {
+      const c = cotaProvisional(); if (!c || mesura(c) === 0) return;
+      netejaComprovacio(); guarda(); cotes.push({ ...c, val: null }); p1 = p2 = null; pas = 0; selecciona(cotes.length - 1);
+    }
+  } else {
+    const a = arcProper(m);
+    if (a) { netejaComprovacio(); guarda(); cotes.push({ t: "r", arc: a.i, ang: a.ang, val: null }); selecciona(cotes.length - 1); }
+    else if (gc) selecciona(+gc.dataset.i); else selecciona(null);
+  }
+  ajuda(); dibuixa();
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { p1 = p2 = null; pas = 0; ajuda(); dibuixa(); }
+  if ((e.key === "Delete" || e.key === "Backspace") && sel !== null && document.activeElement !== $("val")) esborraSel();
+});
+$("val").addEventListener("input", () => { if (sel === null) return; netejaComprovacio(); cotes[sel].val = $("val").value.trim() || null; dibuixa(); });
+$("val").addEventListener("keydown", e => { if (e.key === "Enter") { selecciona(null); } });
+function esborraSel() { if (sel === null) return; netejaComprovacio(); guarda(); cotes.splice(sel, 1); selecciona(null); }
+$("esborra").addEventListener("click", esborraSel);
+$("desfes").addEventListener("click", () => { if (!hist.length) return; netejaComprovacio(); cotes = JSON.parse(hist.pop()); selecciona(null); });
+$("buida").addEventListener("click", () => { if (!cotes.length) return; netejaComprovacio(); guarda(); cotes = []; selecciona(null); });
+document.querySelectorAll("#eina button").forEach(b => b.addEventListener("click", () => {
+  eina = b.dataset.e; document.querySelectorAll("#eina button").forEach(x => x.setAttribute("aria-pressed", x === b)); p1 = p2 = null; pas = 0; ajuda(); dibuixa();
+}));
+
+/* ---------- Solució ---------- */
+$("solucio").addEventListener("click", () => {
+  netejaComprovacio(); guarda();
+  cotes = F.sol.map(s => {
+    if (s[0] === "r") { const a = arcs[s[1]]; return { t: "r", arc: s[1], ang: s[2], val: "R" + fmt(a.r * MM) }; }
+    const c = { t: s[0], p1: s[1], p2: s[2], pos: s[3] }; c.val = fmt(mesura(c)); return c;
+  });
+  selecciona(null); comprova();
+});
+
+/* ---------- Comprovació de les normes ---------- */
+function comprova() {
+  comprovat = true; marcats = []; cotes.forEach(c => delete c.mal);
+  const res = [], mal = (c) => c.mal = true;
+  const lin = cotes.filter(c => c.t !== "r"), rad = cotes.filter(c => c.t === "r");
+  /* 1. Valors */
+  const buides = cotes.filter(c => !c.val), errs = [], unitats = [], senseR = [], ambR = [];
+  cotes.forEach(c => {
+    if (!c.val) return;
+    const v = c.val.replace(/\s/g, "");
+    if (/mm|cm|m$/i.test(v)) unitats.push(c);
+    const r = /^r/i.test(v); if (c.t === "r" && !r) senseR.push(c); if (c.t !== "r" && r) ambR.push(c);
+    const n = parseFloat(v.replace(/^r/i, "").replace(/[a-z]+$/i, "").replace(",", "."));
+    if (!(Math.abs(n - mesura(c)) < .01)) errs.push(c);
+  });
+  [...buides, ...errs].forEach(mal);
+  res.push({ ok: !buides.length && !errs.length && cotes.length > 0, t: "Els valors són correctes",
+    m: !cotes.length ? "Encara no hi ha cap cota." : buides.length ? `Falta escriure el valor de ${buides.length > 1 ? buides.length + " cotes" : "1 cota"}.` : errs.length ? "Revisa les cotes en vermell. Compta els quadrats i recorda que cada quadrat són 2 mm." : "" });
+  senseR.forEach(mal); ambR.forEach(mal);
+  if (arcs.length || ambR.length) res.push({ ok: !senseR.length && !ambR.length, t: "Els radis porten la lletra R (i només els radis)", m: senseR.length ? "Escriu R davant del valor del radi, per exemple R8." : ambR.length ? "La R només va a les cotes de radi." : "" });
+  unitats.forEach(mal);
+  res.push({ ok: !unitats.length, t: "Les xifres van sense unitats", m: unitats.length ? "No posis «mm»: a les cotes s'entén que són mil·límetres." : "" });
+  /* 2. Totes les mesures necessàries */
+  const falten = [];
+  ["h", "v"].forEach(t => {
+    const k = t === "h" ? 0 : 1, req = [...new Set(punts.map(p => k ? p.y : p.x))];
+    const cs = lin.filter(c => c.t === t), uf = {}, arrel = a => uf[a] === undefined || uf[a] === a ? (uf[a] = a) : (uf[a] = arrel(uf[a]));
+    cs.forEach(c => { uf[arrel(c.p1[k])] = arrel(c.p2[k]); });
+    /* el grup més gran de posicions ja lligades es dona per bo; la resta falten */
+    const n = {}; req.forEach(v => n[arrel(v)] = (n[arrel(v)] || 0) + 1);
+    const r0 = cs.length ? Object.keys(n).reduce((x, y) => n[y] > n[x] ? y : x) : null;
+    req.forEach(v => { if (r0 === null || String(arrel(v)) !== String(r0)) punts.filter(p => (k ? p.y : p.x) === v).forEach(p => falten.push(p)); });
+  });
+  const radisFalten = arcs.map((a, i) => i).filter(i => !rad.some(c => c.arc === i));
+  marcats = falten.filter((p, i) => falten.indexOf(p) === i);
+  radisFalten.forEach(i => marcats.push({ x: arcs[i].cx + arcs[i].r * Math.cos(-Math.PI / 4), y: arcs[i].cy + arcs[i].r * Math.sin(-Math.PI / 4) }));
+  res.unshift({ ok: !marcats.length, t: "Hi ha totes les cotes necessàries", m: marcats.length ? "Falten mesures: els cercles vermells marquen punts que encara no queden situats" + (radisFalten.length ? " o arcs sense radi." : ".") : "" });
+  /* 3. Cotes repetides o sobrants */
+  const sobra = [];
+  ["h", "v"].forEach(t => {
+    const k = t === "h" ? 0 : 1, uf = {}, arrel = a => uf[a] === undefined || uf[a] === a ? (uf[a] = a) : (uf[a] = arrel(uf[a]));
+    lin.filter(c => c.t === t).forEach(c => { const a = arrel(c.p1[k]), b = arrel(c.p2[k]); if (a === b) sobra.push(c); else uf[a] = b; });
+  });
+  arcs.forEach((a, i) => rad.filter(c => c.arc === i).slice(1).forEach(c => sobra.push(c)));
+  sobra.forEach(mal);
+  res.push({ ok: !sobra.length, t: "Cap cota repetida ni sobrant", m: sobra.length ? "Les cotes en vermell donen una mesura que ja es pot saber amb les altres." : "" });
+  /* 4. Distància de 8 mm i cotes damunt el dibuix */
+  const lluny = [], damunt = [];
+  lin.forEach(c => {
+    const h = c.t === "h", lo = h ? bb.y0 : bb.x0, hi = h ? bb.y1 : bb.x1;
+    if (c.pos < lo) { if (lo - c.pos !== 8 / MM) lluny.push(c); }
+    else if (c.pos > hi) { if (c.pos - hi !== 8 / MM) lluny.push(c); }
+    else {
+      const a = Math.min(h ? c.p1[0] : c.p1[1], h ? c.p2[0] : c.p2[1]), b = Math.max(h ? c.p1[0] : c.p1[1], h ? c.p2[0] : c.p2[1]);
+      for (let u = a + .1; u < b; u += .2) { if (h ? dins(u, c.pos) : dins(c.pos, u)) { damunt.push(c); break; } }
+    }
+  });
+  lluny.forEach(mal); damunt.forEach(mal);
+  res.push({ ok: !damunt.length, t: "Cap cota travessa el dibuix", m: damunt.length ? "Treu les cotes de damunt la peça: posa-les fora, o dins un buit de la figura." : "" });
+  res.push({ ok: !lluny.length, t: "Les línies de cota són a 8 mm de la figura", m: lluny.length ? "8 mm són 4 quadrats. Compta des del punt més exterior de la figura." : "" });
+  /* 5. En sèrie */
+  const serie = [];
+  ["h", "v"].forEach(t => { const h = t === "h", lo = h ? bb.y0 : bb.x0, hi = h ? bb.y1 : bb.x1;
+    [lin.filter(c => c.t === t && c.pos < lo), lin.filter(c => c.t === t && c.pos > hi)].forEach(g => {
+      const ps = new Set(g.map(c => c.pos)); if (ps.size > 1) g.forEach(c => serie.push(c)); }); });
+  serie.forEach(mal);
+  res.push({ ok: !serie.length, t: "Acotació en sèrie: una sola línia a cada costat", m: serie.length ? "Les cotes d'un mateix costat han d'anar una darrere l'altra, sobre la mateixa línia." : "" });
+  /* 6. Línies de cota que es creuen */
+  const creu = [];
+  lin.filter(c => c.t === "h").forEach(a => lin.filter(c => c.t === "v").forEach(b => {
+    const ax0 = Math.min(a.p1[0], a.p2[0]), ax1 = Math.max(a.p1[0], a.p2[0]), by0 = Math.min(b.p1[1], b.p2[1]), by1 = Math.max(b.p1[1], b.p2[1]);
+    if (b.pos > ax0 && b.pos < ax1 && a.pos > by0 && a.pos < by1) { creu.push(a, b); }
+  }));
+  creu.forEach(mal);
+  res.push({ ok: !creu.length, t: "Les línies de cota no es creuen", m: creu.length ? "Mou alguna de les cotes en vermell perquè no se'n creuin les línies." : "" });
+
+  const tot = res.every(r => r.ok);
+  $("checks").innerHTML = res.map(r => `<li class="${r.ok ? "ok" : "mal"}"><b class="m">${r.ok ? "✓" : "✗"}</b><span><b>${r.t}</b>${r.m ? `<small>${r.m}</small>` : ""}</span></li>`).join("");
+  $("checks").hidden = false;
+  $("badge").className = "badge " + (tot ? "b-ok" : "b-mal"); $("badge").textContent = tot ? "Ben acotada!" : "Revisa-la";
+  dibuixa();
+}
+$("comprova").addEventListener("click", () => { selecciona(null); comprova(); });
+
+/* ---------- Figures ---------- */
+let fig = 0;
+$("figs").innerHTML = FIG.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join("");
+document.querySelectorAll("#figs button").forEach(b => b.addEventListener("click", () => {
+  fig = +b.dataset.f; document.querySelectorAll("#figs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  cotes = []; hist = []; p1 = p2 = null; pas = 0; comprovat = true; netejaComprovacio(); prepara(fig); selecciona(null); ajuda();
+}));
+prepara(0); ajuda(); dibuixa();
+}
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>
