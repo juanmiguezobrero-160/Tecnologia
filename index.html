@@ -39,6 +39,9 @@
   .tren{position:relative;margin:clamp(8px,2vw,24px) 0}
   .tren svg{display:block;width:100%;height:auto;overflow:visible}
   .tren .roda{touch-action:none}
+  .tren .cos{transform-box:fill-box;transform-origin:center;animation:entra .7s cubic-bezier(.2,1.5,.45,1) both}
+  @keyframes entra{from{transform:scale(.2) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+  .tren .eixos path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:14 3 2 3;pointer-events:none;opacity:.55}
   .tren .roda{cursor:grab}
   .tren .roda:active{cursor:grabbing}
   .tren .dents{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:fill .2s}
@@ -51,17 +54,19 @@
   .titol h1 span{font-weight:300}
   .titol p{margin:18px 0 0;font-size:clamp(17px,2vw,22px);max-width:640px}
 
-  .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;padding-bottom:clamp(32px,5vw,52px)}
+  .cursos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:clamp(32px,5vw,52px)}
   .curs-fitxa{display:flex;flex-direction:column;text-decoration:none;border:var(--bt) solid var(--ink);background:var(--paper);transition:transform .14s,box-shadow .14s}
   .curs-fitxa:hover,.curs-fitxa.viva{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--s)}
   .curs-fitxa:active{transform:translate(0,0);box-shadow:0 0 0 var(--s)}
   .curs-fitxa .etq{padding:16px 18px 14px;background:var(--paper)}
   .curs-fitxa .etq img{display:block;width:auto;height:auto;max-height:40px;max-width:100%;object-fit:contain}
-  .curs-fitxa .franja{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--t);border-top:var(--bt) solid var(--ink);flex:1}
+  .curs-fitxa .franja{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px;background:var(--t);border-top:var(--bt) solid var(--ink);flex:1}
   .curs-fitxa .franja .ics{display:flex;gap:6px;flex-shrink:0}
   .curs-fitxa .franja .ics svg{flex-shrink:0;width:38px;height:38px;color:var(--c);background:#fff;border:1.5px solid var(--ink);padding:3px}
   .curs-fitxa .franja b{display:block;color:var(--c);font-size:20px;line-height:1.1}
   .curs-fitxa .franja small{display:block;color:var(--c);font-size:13px;margin-top:2px}
+  @media (min-width:1100px){.cursos{grid-template-columns:repeat(4,minmax(0,1fr))}.curs-fitxa .etq{padding:14px 12px 12px}.curs-fitxa .etq img{max-height:32px}}
+  @media (max-width:640px){.cursos{grid-template-columns:1fr}}
   .curs-fitxa .anar{display:flex;justify-content:space-between;align-items:center;background:var(--s);color:#fff;font-weight:700;padding:9px 14px;border-top:var(--bt) solid var(--ink)}
 
   /* ---------- Barra de cerca ---------- */
@@ -92,16 +97,18 @@
     background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 10px,transparent 10px 20px)}
   .panell.projecte h3 .num{background:var(--ink)}
 
-  .sim{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px;text-decoration:none;border-top:1px solid #d9d9d9;transition:background .12s}
+  .sim{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:12px;text-decoration:none;border-top:1px solid #d9d9d9;transition:background .12s}
   .sim:first-of-type{border-top:0}
   .sim:hover{background:var(--fons)}
   .sim:active{background:var(--t)}
-  .sim .ic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:var(--t);border:1.5px solid var(--ink)}
-  .sim .ic svg{width:40px;height:40px;color:var(--c)}
+  .sim .mini{position:relative;align-self:start;margin-bottom:10px}
+  .sim .mini img{display:block;width:112px;height:73px;object-fit:cover;object-position:left top;border:1.5px solid var(--ink);background:var(--t);transition:transform .14s,box-shadow .14s}
+  .sim:hover .mini img{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+  .sim .ic{position:absolute;left:-6px;bottom:-10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--t);border:1.5px solid var(--ink)}
+  .sim .ic svg{width:27px;height:27px;color:var(--c)}
   .sim h4{margin:0 0 3px;font-size:16.5px;line-height:1.2;font-weight:700}
   .sim p{margin:0;font-size:14px;color:var(--soft);line-height:1.35}
-  .sim .fletxa{font-size:22px;font-weight:700;color:var(--c);transition:transform .12s}
-  .sim:hover .fletxa{transform:translateX(4px)}
+
   .buit{color:var(--soft);padding:30px 0}
 
   footer{border-top:var(--bt) solid var(--ink);padding:18px 0 30px;color:var(--soft);font-size:15px}
@@ -120,12 +127,11 @@
   }
   @media (max-width:640px){
     .salts{margin-left:0}
-    .sim{grid-template-columns:48px 1fr}
-    .sim .ic{width:48px;height:48px}.sim .ic svg{width:34px;height:34px}
-    .sim .fletxa{display:none}
+    .sim{grid-template-columns:92px 1fr}
+    .sim .mini img{width:92px;height:60px}
     .curs-cap img{height:auto;max-height:38px}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
   @media (hover:none){.ullada{display:none}}
 </style>
 </head>
@@ -320,9 +326,8 @@ function pinta() {
           <h3><span class="num">${i + 1}</span><span class="txt">${p ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
           ${delCurs.filter(r => r.bloc === b).map(r => `
           <a class="sim" href="${esc(r.enllac)}" data-mini="${esc(mini(r))}">
-            <span class="ic">${svg(icona(r))}</span>
+            <span class="mini"><img src="${esc(mini(r))}" alt="" loading="lazy"><span class="ic">${svg(icona(r))}</span></span>
             <span><h4>${esc(r.titol)}</h4><p>${esc(r.descripcio)}</p></span>
-            <span class="fletxa" aria-hidden="true">→</span>
           </a>`).join("")}
         </div>`;
       }), blocsDe(delCurs).map(b => 1.5 + delCurs.filter(r => r.bloc === b).length))}</div>
@@ -408,13 +413,13 @@ addEventListener("scroll", marcaCurs, { passive: true });
     return d + "Z";
   };
   const forats = (z) => {
-    const rp = M * z / 2, n = z >= 20 ? 5 : z >= 16 ? 4 : 0, ri = rp * .42, ro = rp - 2.2 * M;
-    if (!n || ro - ri < 6) return "";
+    const rp = M * z / 2, n = z >= 20 ? 6 : z >= 16 ? 5 : 0, ri = 28, ro = rp - 1.25 * M - 8;
+    if (!n || ro - ri < 12) return "";
+    const rm = (ri + ro) / 2, hr = Math.min((ro - ri) / 2 - 2, rm * Math.sin(Math.PI / n) - 5);
     let d = "";
     for (let i = 0; i < n; i++) {
-      const a0 = i * 2 * Math.PI / n + .22, a1 = (i + 1) * 2 * Math.PI / n - .22;
-      const P = (r, t) => (r * Math.cos(t)).toFixed(2) + " " + (r * Math.sin(t)).toFixed(2);
-      d += `M${P(ri, a0)}L${P(ro, a0)}A${ro} ${ro} 0 0 1 ${P(ro, a1)}L${P(ri, a1)}A${ri} ${ri} 0 0 0 ${P(ri, a0)}Z`;
+      const t = i * 2 * Math.PI / n, x = rm * Math.cos(t), y = rm * Math.sin(t);
+      d += `M${(x - hr).toFixed(2)} ${y.toFixed(2)}a${hr.toFixed(2)} ${hr.toFixed(2)} 0 1 0 ${(2 * hr).toFixed(2)} 0a${hr.toFixed(2)} ${hr.toFixed(2)} 0 1 0 ${(-2 * hr).toFixed(2)} 0Z`;
     }
     return d;
   };
@@ -423,12 +428,17 @@ addEventListener("scroll", marcaCurs, { passive: true });
     const gr = document.createElementNS(NS, "g");
     gr.setAttribute("class", "roda"); gr.setAttribute("style", vars(k)); gr.setAttribute("tabindex", "0");
     gr.setAttribute("role", "link"); gr.setAttribute("aria-label", "Simuladors de " + k.curs);
-    gr.innerHTML = `<g class="gira"><path class="dents" fill="${k.t}" fill-rule="evenodd" d="${perfil(g.z)} ${forats(g.z)}"/>
+    gr.innerHTML = `<g class="cos" style="animation-delay:${(i * .12).toFixed(2)}s"><g class="gira"><path class="dents" fill="${k.t}" fill-rule="evenodd" d="${perfil(g.z)} ${forats(g.z)}"/>
       <circle r="${(M * g.z / 2 - 1.25 * M - 4).toFixed(1)}" fill="none" stroke="${k.s}" stroke-width="1.5" stroke-dasharray="3 5"/></g>
-      <g class="eix"><circle r="${g.z >= 12 ? 19 : 16}"/><text fill="${k.c}">${esc(k.codi)}</text></g>`;
+      <g class="eix"><circle r="${g.z >= 12 ? 19 : 16}"/><text fill="${k.c}">${esc(k.codi)}</text></g></g>`;
     gr.setAttribute("transform", `translate(${g.x.toFixed(2)} ${g.y.toFixed(2)})`);
     svgT.appendChild(gr); g.el = gr; g.gira = gr.querySelector(".gira");
   });
+  /* Eixos de simetria, com en un plànol */
+  const eixos = document.createElementNS(NS, "g"); eixos.setAttribute("class", "eixos");
+  eixos.innerHTML = rodes.map(g => { const L = M * g.z / 2 + M + 12;
+    return `<path d="M${(g.x - L).toFixed(1)} ${g.y.toFixed(1)}h${2 * L}M${g.x.toFixed(1)} ${(g.y - L).toFixed(1)}v${2 * L}"/>`; }).join("");
+  svgT.insertBefore(eixos, svgT.firstChild);
   /* Angle de cada roda a partir de l'angle de la primera (engrenament correcte) */
   const angles = f => {
     const out = [f];
