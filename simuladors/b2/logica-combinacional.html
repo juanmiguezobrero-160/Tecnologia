@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lògica combinacional: de la taula de veritat al circuit (2n Batx)</title>
-<meta name="description" content="Simulador de lògica combinacional: taula de veritat, funció canònica, mapa de Karnaugh amb els grups, funció simplificada i circuit amb portes AND, OR i NOT o només NAND.">
+<meta name="description" content="Simulador de lògica combinacional: taula de veritat, funció canònica, mapa de Karnaugh amb els grups, funció simplificada i circuit amb portes AND, OR i NOT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
@@ -90,6 +90,22 @@ ol.pas li::marker{color:var(--c);font-weight:700}
 .formules div{border-right:var(--bt) solid var(--ink);border-bottom:var(--bt) solid var(--ink);padding:10px 12px}
 .formules b{display:block;color:var(--c);margin-bottom:4px}
 .formules p{margin:0;font-size:15px;line-height:1.5}
+.enbox{grid-column:1/-1;border-bottom:var(--bt) solid var(--ink);padding:14px 16px 12px;background:#fff}
+.enbox[hidden]{display:none}
+.enhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.enhead p{margin:0}
+.enhead .sub{margin:0}
+.etiq{display:inline-block;font:700 14px/1.2 var(--font-label);text-transform:uppercase;background:var(--s);color:#fff;padding:3px 8px;margin-left:8px}
+.entxt{max-width:96ch;font-size:16px;line-height:1.45}
+.entxt p{margin:0 0 6px}
+.entxt ul,.entxt ol{margin:0 0 6px;padding-left:28px}
+.entxt ol.apts{list-style:lower-alpha;margin-top:4px}
+.entxt ol.apts li::marker{font-weight:700;color:var(--c)}
+.entxt .nv{font-size:14.5px;background:var(--t);color:var(--fosc);padding:4px 8px;display:inline-block;margin:2px 0 0}
+.repte .entxt{padding-left:var(--space-hang)}
+.repte .cap-r{margin:0 0 4px}
+.repte .cap-r .n{color:var(--c);font-weight:700;margin-right:4px}
+.camp select#ex{width:auto;max-width:100%}
 @media(max-width:940px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
 @media(max-width:600px){.cap .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{justify-content:flex-start;padding-left:var(--space-hang)}.pestanyes button{padding:0 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -134,12 +150,16 @@ ol.pas li::marker{color:var(--c);font-weight:700}
   <ol class="pas">
     <li>Tria 3 o 4 variables i omple la columna de la <b>sortida</b> de la taula de veritat: cada clic canvia entre 0, 1 i X (indiferent). També pots carregar un enunciat de la PAU.</li>
     <li>El simulador escriu la <b>funció canònica</b> (suma de productes), agrupa els uns al <b>mapa de Karnaugh</b> i dona la <b>funció simplificada</b>.</li>
-    <li>A sota hi ha el <b>circuit</b> amb portes AND, OR i NOT o només amb NAND. Canvia les entrades per veure per on passa l'1.</li>
+    <li>A sota hi ha el <b>circuit</b> amb portes AND, OR i NOT. Canvia les entrades per veure per on passa l'1.</li>
     <li>Amb <b>Mode exercici</b> s'amaguen la funció, els grups i el circuit: fes-ho a la llibreta i després comprova-ho.</li>
   </ol>
 
   <h2 class="sec" id="sim"><span class="num">2.</span> <b>Simulador</b></h2>
   <section class="maq" aria-label="Lògica combinacional">
+    <div class="enbox" id="enBox" hidden aria-live="polite">
+      <div class="enhead"><p><span class="sub">Enunciat</span><span class="etiq" id="enOrig"></span></p><button type="button" class="boto" id="enTanca">Amaga l'enunciat</button></div>
+      <div class="entxt" id="enText"></div>
+    </div>
     <div class="esc" id="esc">
       <div class="dalt">
         <div><p class="sub">Taula de veritat</p><table class="tv" id="tv"></table></div>
@@ -163,13 +183,12 @@ ol.pas li::marker{color:var(--c);font-weight:700}
     <div class="ctrl">
       <div><p class="sub">Variables</p><div class="seg" id="nv"><button type="button" data-k="3" aria-pressed="false">3 (a, b, c)</button><button type="button" data-k="4" aria-pressed="true">4 (a, b, c, d)</button></div></div>
       <label class="camp"><span class="sub">Enunciats</span><select id="ex"><option value="">Tria un enunciat…</option></select></label>
-      <div><p class="sub">Circuit</p><div class="seg" id="tipus"><button type="button" data-k="aon" aria-pressed="true">AND, OR i NOT</button><button type="button" data-k="nand" aria-pressed="false">Només NAND</button></div></div>
       <div class="files"><button type="button" class="boto" id="nou">Funció a l'atzar</button><button type="button" class="boto" id="buida">Tot a 0</button><button type="button" class="boto" id="exer" aria-pressed="false">Mode exercici</button></div>
     </div>
   </section>
 
   <h2 class="sec"><span class="num">3.</span> <b>Reptes</b> tipus PAU</h2>
-  <p class="intro">Fes la taula, la funció, el mapa i el circuit a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara en mode exercici amb l'enunciat.</p>
+  <p class="intro">Enunciats de les PAU de les Illes Balears (UIB). Fes la taula, la funció, el mapa i el circuit a la llibreta. Amb <b>Carrega-ho</b> el simulador es prepara en mode exercici i mostra l'enunciat a dalt de tot. Al simulador, el circuit sempre es dibuixa amb portes AND, OR i NOT.</p>
   <ol class="reptes" id="reptes"></ol>
 
   <h2 class="sec"><span class="num">4.</span> <b>Recorda</b></h2>
@@ -177,7 +196,7 @@ ol.pas li::marker{color:var(--c);font-weight:700}
     <div><b>Funció canònica</b><p>Suma de productes (mintermes): un producte per cada fila on la sortida val 1. La variable va negada si val 0.</p></div>
     <div><b>Mapa de Karnaugh</b><p>Les files i les columnes segueixen el codi Gray (00, 01, 11, 10). Agrupa uns en grups de 1, 2, 4, 8… tan grans com puguis. Els extrems són veïns.</p></div>
     <div><b>Simplificació</b><p>En cada grup desapareixen les variables que canvien de valor. Les X es poden fer servir com a 1 si ajuden a fer grups més grans.</p></div>
-    <div><b>Només NAND</b><p>Una suma de productes es fa amb dues capes de NAND: F = ¬(¬(P₁) · ¬(P₂) · …). Un NOT és una NAND amb les entrades unides.</p></div>
+    <div><b>Circuit AND, OR i NOT</b><p>Cada variable negada surt d'una porta NOT. Cada producte és una porta AND, i la porta OR suma tots els productes per donar F.</p></div>
   </div>
 </main>
 
@@ -293,7 +312,7 @@ function pinta() {
   $("#fSim").innerHTML = "F = " + simp;
   $("#fGr").innerHTML = sol.length ? `${sol.length} ${sol.length === 1 ? "grup" : "grups"}: ` + sol.map((p, i) => `<b style="color:${COLS[i % 8]}">${p.ms.length} caselles → ${prod(termeDe(p))}</b>`).join(", ") : "";
   const nPortes = sol.filter(p => termeDe(p).length > 1).length + (sol.length > 1 ? 1 : 0);
-  $("#badge").textContent = `${ones.length} uns - ${nPortes} portes ${st.tipus === "nand" ? "NAND" : "AND/OR"}`;
+  $("#badge").textContent = `${ones.length} uns - ${nPortes} portes AND/OR`;
   /* Entrades */
   $("#ent").innerHTML = V.slice(0, n).map((v, i) => `<button type="button" class="boto${st.in[i] ? " actiu" : ""}" data-i="${i}" aria-pressed="${!!st.in[i]}">${v} = ${st.in[i]}</button>`).join("");
   $$("#ent button").forEach(b => b.addEventListener("click", () => { st.in[+b.dataset.i] ^= 1; pinta(); }));
@@ -321,118 +340,125 @@ function grups(sol) {
 /* ---------- Circuit ---------- */
 function circuit(sol, out) {
   const S = $("#circ"); S.innerHTML = "";
-  const n = st.n, nand = st.tipus === "nand";
-  $("#cTitol").textContent = nand ? "Circuit només amb portes NAND" : "Circuit amb portes AND, OR i NOT";
+  const n = st.n;
+  $("#cTitol").textContent = "Circuit amb portes AND, OR i NOT";
   if (st.ex) { S.setAttribute("viewBox", "0 0 700 60"); tx(S, 350, 36, "Amagat en mode exercici", { "font-size": 15, "text-anchor": "middle", fill: "#595959" }); return; }
   const termes = sol.map(termeDe);
   if (!termes.length || (termes.length === 1 && !termes[0].length)) { S.setAttribute("viewBox", "0 0 700 60"); tx(S, 350, 36, termes.length ? "F = 1: la sortida sempre val 1" : "F = 0: la sortida sempre val 0", { "font-size": 15, "text-anchor": "middle" }); return; }
-  /* quines variables calen negades */
-  const negs = new Set(); termes.forEach(t => t.forEach(([i, ng]) => { if (ng) negs.add(i); }));
-  const usades = new Set(); termes.forEach(t => t.forEach(([i]) => usades.add(i)));
-  const buses = []; V.slice(0, n).forEach((v, i) => { if (!usades.has(i)) return; buses.push({ i, neg: false }); if (negs.has(i)) buses.push({ i, neg: true }); });
-  const bx0 = 50, bdx = 34, yTop = 60, gh = Math.max(26, 16 + 9 * Math.max(...termes.map(t => t.length))), gap = 14;
-  const yG = k => yTop + 40 + k * (gh + gap) + gh / 2;
-  const H = yG(termes.length - 1) + gh / 2 + 30;
-  const xAnd = bx0 + buses.length * bdx + 40, xOr = xAnd + 150, W = xOr + 170;
-  S.setAttribute("viewBox", `0 0 ${W} ${Math.max(H, 200)}`);
-  const val = b => b.neg ? 1 - st.in[b.i] : st.in[b.i];
-  const COL = v => v ? "#1155cc" : "#000", SW = v => v ? 3 : 1.6;
-  /* busos */
-  buses.forEach((b, k) => {
-    const x = bx0 + k * bdx, v = val(b);
-    if (!b.neg) { tx(S, x, 20, V[b.i], { "font-size": 16, "font-weight": 700, "text-anchor": "middle" }); el("line", { x1: x, y1: 26, x2: x, y2: H - 10, stroke: COL(v), "stroke-width": SW(v) }, S); }
-    else {
-      const xs = x - bdx; el("line", { x1: xs, y1: 34, x2: x, y2: 34, stroke: COL(1 - v), "stroke-width": SW(1 - v) }, S);
-      porta(S, x, 46, nand ? "nandnot" : "not", 1 - v, v, true);
-      el("line", { x1: x, y1: 62, x2: x, y2: H - 10, stroke: COL(v), "stroke-width": SW(v) }, S);
-      const t = tx(S, x + 6, 72, V[b.i], { "font-size": 13, "font-weight": 700 }); el("line", { x1: x + 6, y1: 60, x2: x + 14, y2: 60, stroke: "#000", "stroke-width": 1.3 }, S);
+  const COL = v => v ? "#1155cc" : "#000", SW = v => v ? 3 : 1.8;
+  const fil = (d, v) => el("path", { d, fill: "none", stroke: COL(v), "stroke-width": SW(v), "stroke-linejoin": "round" }, S);
+  const punt = (x, y, v) => el("circle", { cx: x, cy: y, r: 4, fill: COL(v) }, S);
+  /* Busos: una línia per variable i, si cal, una altra per a la variable negada (sortida d'una NOT) */
+  const negs = new Set(), usades = new Set();
+  termes.forEach(t => t.forEach(([i, ng]) => { usades.add(i); if (ng) negs.add(i); }));
+  const buses = [];
+  V.slice(0, n).forEach((v, i) => { if (!usades.has(i)) return; buses.push({ i, neg: false }); if (negs.has(i)) buses.push({ i, neg: true }); });
+  const bdx = 46, bx0 = 40, yBus = 118, gap = 22;
+  const bx = (i, ng) => bx0 + buses.findIndex(q => q.i === i && q.neg === ng) * bdx;
+  const gh = t => Math.max(34, 14 * t.length + 10);
+  const ys = []; let y = yBus + 26;
+  termes.forEach(t => { const h = t.length > 1 ? gh(t) : 20; ys.push(y + h / 2); y += h + gap; });
+  const H = y + 6, xAnd = bx0 + (buses.length - 1) * bdx + 70, xAo = xAnd + 52;
+  const nT = termes.length, xOr = xAo + 26 + nT * 10, gOr = Math.max(44, nT * 16 + 12), W = xOr + 150;
+  S.setAttribute("viewBox", `0 0 ${W} ${Math.max(H, 220)}`);
+  /* Entrades i inversors */
+  buses.forEach(b => {
+    const x = bx(b.i, b.neg), v = b.neg ? 1 - st.in[b.i] : st.in[b.i];
+    if (!b.neg) {
+      tx(S, x, 20, V[b.i], { "font-size": 18, "font-weight": 700, "text-anchor": "middle", fill: COL(v) });
+      fil(`M${x} 28 V${H - 6}`, v);
+    } else {
+      const xa = bx(b.i, false), va = st.in[b.i], yb = 44;
+      punt(xa, yb, va);
+      fil(`M${xa} ${yb} H${x} V58`, va);
+      /* NOT apuntant cap avall: una sola entrada a dalt i la sortida a baix */
+      el("path", { d: `M${x - 13} 58 H${x + 13} L${x} 84 Z`, fill: "#fff", stroke: "#000", "stroke-width": 1.8, "stroke-linejoin": "round" }, S);
+      el("circle", { cx: x, cy: 89, r: 5, fill: "#fff", stroke: "#000", "stroke-width": 1.8 }, S);
+      tx(S, x + 17, 76, "NOT", { "font-size": 10.5, "font-weight": 700, fill: "#595959" });
+      fil(`M${x} 94 V${H - 6}`, v);
+      tx(S, x + 7, 112, V[b.i], { "font-size": 15, "font-weight": 700, fill: COL(v) });
+      el("line", { x1: x + 6, y1: 99, x2: x + 16, y2: 99, stroke: COL(v), "stroke-width": 1.6 }, S);
     }
   });
-  /* portes de primer nivell */
-  const sortides = [];
+  /* Primer nivell: portes AND */
+  const sort = [];
   termes.forEach((t, k) => {
-    const y = yG(k), vals = t.map(([i, ng]) => ng ? 1 - st.in[i] : st.in[i]), pv = vals.every(Boolean) ? 1 : 0;
+    const yc = ys[k], vals = t.map(([i, ng]) => ng ? 1 - st.in[i] : st.in[i]), pv = vals.every(Boolean) ? 1 : 0;
     if (t.length === 1) {
-      const b = buses.findIndex(q => q.i === t[0][0] && q.neg === t[0][1]), x = bx0 + b * bdx;
-      el("circle", { cx: x, cy: y, r: 3.5, fill: COL(pv) }, S);
-      if (nand) { /* cal invertir per a la segona capa NAND */
-        el("line", { x1: x, y1: y, x2: xAnd, y2: y, stroke: COL(pv), "stroke-width": SW(pv) }, S);
-        porta(S, xAnd + 30, y, "nand1", pv, 1 - pv); sortides.push({ y, v: 1 - pv, xo: xAnd + 70 });
-      } else { el("line", { x1: x, y1: y, x2: xAnd + 70, y2: y, stroke: COL(pv), "stroke-width": SW(pv) }, S); sortides.push({ y, v: pv, xo: xAnd + 70 }); }
-      return;
+      const x = bx(t[0][0], t[0][1]); punt(x, yc, pv); fil(`M${x} ${yc} H${xAo}`, pv); sort.push({ y: yc, v: pv }); return;
     }
-    t.forEach(([i, ng], j) => {
-      const b = buses.findIndex(q => q.i === i && q.neg === ng), x = bx0 + b * bdx, yy = y - gh / 2 + 8 + j * ((gh - 16) / Math.max(1, t.length - 1)), v = vals[j];
-      el("circle", { cx: x, cy: yy, r: 3.5, fill: COL(v) }, S);
-      el("line", { x1: x, y1: yy, x2: xAnd, y2: yy, stroke: COL(v), "stroke-width": SW(v) }, S);
-    });
-    porta(S, xAnd, y, nand ? "nand" : "and", null, nand ? 1 - pv : pv, false, gh);
-    sortides.push({ y, v: nand ? 1 - pv : pv, xo: xAnd + 70 });
+    const h = gh(t), pas = (h - 14) / (t.length - 1);
+    t.forEach(([i, ng], j) => { const x = bx(i, ng), yy = yc - h / 2 + 7 + j * pas; punt(x, yy, vals[j]); fil(`M${x} ${yy} H${xAnd}`, vals[j]); });
+    el("path", { d: `M${xAnd} ${yc - h / 2} H${xAo - h / 2} A${h / 2} ${h / 2} 0 0 1 ${xAo - h / 2} ${yc + h / 2} H${xAnd} Z`, fill: "#fff", stroke: "#000", "stroke-width": 1.8 }, S);
+    tx(S, xAnd + 6, yc + 4, "AND", { "font-size": 10.5, "font-weight": 700, fill: "#595959" });
+    sort.push({ y: yc, v: pv });
   });
-  /* segon nivell */
-  const yc = (yG(0) + yG(termes.length - 1)) / 2, F = out ? 1 : 0;
-  if (termes.length === 1) {
-    const s = sortides[0];
-    if (nand) { el("line", { x1: s.xo, y1: s.y, x2: xOr, y2: s.y, stroke: COL(s.v), "stroke-width": SW(s.v) }, S); porta(S, xOr + 30, s.y, "nand1", s.v, F); }
-    else el("line", { x1: s.xo, y1: s.y, x2: xOr + 70, y2: s.y, stroke: COL(F), "stroke-width": SW(F) }, S);
-    el("line", { x1: xOr + 70, y1: s.y, x2: W - 40, y2: s.y, stroke: COL(F), "stroke-width": SW(F) }, S);
-    tx(S, W - 34, s.y + 6, "F", { "font-size": 18, "font-weight": 700, fill: COL(F) });
-    return;
-  }
-  const gh2 = Math.max(40, termes.length * 14 + 10);
-  sortides.forEach((s, k) => {
-    const yy = yc - gh2 / 2 + 8 + k * ((gh2 - 16) / Math.max(1, termes.length - 1)), xm = s.xo + 20 + k * 6;
-    el("path", { d: `M${s.xo} ${s.y} H${xm} V${yy} H${xOr + (nand ? 0 : 8)}`, fill: "none", stroke: COL(s.v), "stroke-width": SW(s.v) }, S);
+  /* Segon nivell: porta OR */
+  const F = out ? 1 : 0;
+  if (nT === 1) { fil(`M${xAo} ${sort[0].y} H${W - 40}`, F); tx(S, W - 32, sort[0].y + 6, "F", { "font-size": 20, "font-weight": 700, fill: COL(F) }); return; }
+  const yo = (ys[0] + ys[nT - 1]) / 2, pas = (gOr - 16) / (nT - 1), kc = (nT - 1) / 2;
+  sort.forEach((s, k) => {
+    const yi = yo - gOr / 2 + 8 + k * pas;
+    const xm = xAo + 12 + 10 * Math.abs(k - kc);
+    fil(`M${xAo} ${s.y} H${xm} V${yi} H${xOr + 10}`, s.v);
   });
-  porta(S, xOr, yc, nand ? "nand" : "or", null, F, false, gh2);
-  el("line", { x1: xOr + 70, y1: yc, x2: W - 40, y2: yc, stroke: COL(F), "stroke-width": SW(F) }, S);
-  tx(S, W - 34, yc + 6, "F", { "font-size": 18, "font-weight": 700, fill: COL(F) });
-}
-function porta(S, x, y, t, vin, vout, petit, h) {
-  h = h || 30;
-  const g = el("g", {}, S), fill = "#fff", stroke = "#000";
-  if (t === "not" || t === "nandnot") {
-    if (t === "not") el("path", { d: `M${x - 9} ${y - 12} L${x + 9} ${y - 12} L${x} ${y + 4} Z`, fill, stroke, "stroke-width": 1.6 }, g);
-    else el("path", { d: `M${x - 9} ${y - 12} H${x + 9} V${y - 4} A9 9 0 0 1 ${x - 9} ${y - 4} Z`, fill, stroke, "stroke-width": 1.6 }, g);
-    el("circle", { cx: x, cy: y + (t === "not" ? 8 : 9), r: 4, fill, stroke, "stroke-width": 1.6 }, g);
-    el("line", { x1: x - 34, y1: y - 12, x2: x - 34, y2: y - 12, stroke }, g);
-    el("path", { d: `M${x - 34} ${y - 12} H${x - 30} M${x} ${y - 24} V${y - 12}`, stroke: "#000", fill: "none" }, g);
-    el("path", { d: `M${x - 34} ${y - 12} V${y - 22} H${x} V${y - 12}`, fill: "none", stroke: vout ? "#000" : "#1155cc", "stroke-width": vout ? 1.6 : 3 }, g);
-    return;
-  }
-  if (t === "nand1") { /* NAND amb les entrades unides (inversor) */
-    el("path", { d: `M${x - 30} ${y - 15} H${x - 8} A15 15 0 0 1 ${x - 8} ${y + 15} H${x - 30} Z`, fill, stroke, "stroke-width": 1.8 }, g);
-    el("circle", { cx: x + 12, cy: y, r: 4, fill, stroke, "stroke-width": 1.6 }, g);
-    el("path", { d: `M${x - 40} ${y} V${y - 8} H${x - 30} M${x - 40} ${y} V${y + 8} H${x - 30}`, fill: "none", stroke: vin ? "#1155cc" : "#000", "stroke-width": vin ? 3 : 1.6 }, g);
-    el("line", { x1: x + 16, y1: y, x2: x + 40, y2: y, stroke: vout ? "#1155cc" : "#000", "stroke-width": vout ? 3 : 1.6 }, g);
-    return;
-  }
-  const x1 = x + 50;
-  if (t === "and" || t === "nand") el("path", { d: `M${x} ${y - h / 2} H${x1 - h / 2} A${h / 2} ${h / 2} 0 0 1 ${x1 - h / 2} ${y + h / 2} H${x} Z`, fill, stroke, "stroke-width": 1.8 }, g);
-  else el("path", { d: `M${x} ${y - h / 2} Q${x + 30} ${y - h / 2} ${x1} ${y} Q${x + 30} ${y + h / 2} ${x} ${y + h / 2} Q${x + 12} ${y} ${x} ${y - h / 2} Z`, fill, stroke, "stroke-width": 1.8 }, g);
-  const xo = t === "nand" ? x1 + 8 : x1;
-  if (t === "nand") el("circle", { cx: x1 + 4, cy: y, r: 4, fill, stroke, "stroke-width": 1.6 }, g);
-  el("line", { x1: xo, y1: y, x2: x + 70, y2: y, stroke: vout ? "#1155cc" : "#000", "stroke-width": vout ? 3 : 1.6 }, g);
+  const x1 = xOr + 56, h2 = gOr / 2;
+  el("path", { d: `M${xOr} ${yo - h2} Q${xOr + 34} ${yo - h2} ${x1} ${yo} Q${xOr + 34} ${yo + h2} ${xOr} ${yo + h2} Q${xOr + 14} ${yo} ${xOr} ${yo - h2} Z`, fill: "#fff", stroke: "#000", "stroke-width": 1.8 }, S);
+  tx(S, xOr + 16, yo + 4, "OR", { "font-size": 10.5, "font-weight": 700, fill: "#595959" });
+  fil(`M${x1} ${yo} H${W - 40}`, F);
+  tx(S, W - 32, yo + 6, "F", { "font-size": 20, "font-weight": 700, fill: COL(F) });
 }
 
 /* ---------- Enunciats ---------- */
 const mk = (n, f) => { const a = Array(16).fill(0); for (let m = 0; m < (1 << n); m++) a[m] = f(m); return a; };
 const bits = (m, n) => Array.from({ length: n }, (_, i) => (m >> (n - 1 - i)) & 1);
+const uns = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
+const QA = ["Representa la taula de veritat.", "Escriu la funció lògica no simplificada.", "Representa el mapa de Karnaugh i simplifica la funció lògica.", "Implementa el circuit amb portes AND, OR i NOT."];
+const QA2 = QA.slice(0, 2).concat(["Representa el mapa de Karnaugh i escriu la funció lògica simplificada.", "Implementa el circuit amb portes AND, OR i NOT."]);
+const QV = ["Escriu la taula de veritat.", "Escriu la funció lògica no simplificada.", "Escriu la funció lògica simplificada.", "Implementa la funció amb portes AND, OR i NOT."];
+const QT = tec => ["Escriure la taula de veritat corresponent.", "Simplificar l'expressió booleana corresponent.", "Escriure l'equació booleana simplificada que descriu aquesta funció.", "Realitzar la funció amb tecnologia " + tec + "."];
 const EX = [
-  { k: "pau24j", n: 4, o: "PAU 2024 juny", t: "Un motor es posa en marxa amb quatre polsadors a, b, c i d (1 = activat). El motor ha d'estar en marxa (out = 1) si dos o més polsadors estan activats.", f: m => bits(m, 4).reduce((s, x) => s + x, 0) >= 2 ? 1 : 0 },
-  { k: "pau24l", n: 4, o: "PAU 2024 juliol", t: "Un circuit detecta si un nombre de 0 a 15, codificat amb 4 bits (a, b, c, d), és primer. Els primers són 2, 3, 5, 7, 11 i 13.", f: m => [2, 3, 5, 7, 11, 13].includes(m) ? 1 : 0 },
-  { k: "pau25j", n: 4, o: "PAU 2025 juny", t: "Un comitè de 4 membres (president A, vocals B i C, secretari D) vota un candidat. S'accepta si hi ha més vots a favor que en contra; en cas d'empat decideix el vot del president.", f: m => { const b = bits(m, 4), s = b.reduce((x, y) => x + y, 0); return s > 2 || (s === 2 && b[0]) ? 1 : 0; } },
-  { k: "pau25l", n: 4, o: "PAU 2025 juliol", t: "En un edifici de 16 plantes (0 a 15), un sistema avisa si l'ascensor és a les plantes 5, 7, 8, 11, 13 o 15.", f: m => [5, 7, 8, 11, 13, 15].includes(m) ? 1 : 0 },
-  { k: "pau26", n: 3, o: "PAU 2026", t: "Accés a un laboratori: a = 1 si és horabaixa, b = 1 si la targeta és correcta, c = 1 si el codi del teclat és correcte. Al matí cal el codi correcte; a l'horabaixa, la targeta correcta.", f: m => { const [a, b, c] = bits(m, 3); return (a ? b : c) ? 1 : 0; } },
-  { k: "bcd", n: 4, o: "Repàs", t: "Un circuit rep un dígit BCD (0 a 9) amb a, b, c, d i dona 1 si el nombre és múltiple de 3 (0 no compta). Les combinacions 10 a 15 no es donen mai: fes-les servir com a indiferents (X).", f: m => m > 9 ? 2 : (m && m % 3 === 0) ? 1 : 0 },
+  { k: "pau24j", n: 4, o: "PAU 2024 juny", t: "Disposam d’un sistema de quatre polsadors que ens serviran per posar en marxa un motor. Aquests polsadors generen un senyal digital cada un (<i>a</i>, <i>b</i>, <i>c</i> i <i>d</i>, respectivament) que val 1 si estan activats i 0 si estan desactivats. Es vol dissenyar un circuit digital que a partir d’aquestes entrades ens proporcioni un senyal de sortida <i>out</i> que ens indiqui si el motor ha d’estar en marxa (<i>out</i> = 1) o aturat (<i>out</i> = 0). El motor ha d’estar en marxa si dos o més interruptors estan activats.", q: QA, f: m => uns(m) >= 2 ? 1 : 0 },
+  { k: "pau24l", n: 4, o: "PAU 2024 juliol", t: "Volem dissenyar un circuit que ens detecti si un nombre entre 0 i 15 és primer. Per això codificarem els nombres amb 4 bits (<i>a</i>, <i>b</i>, <i>c</i> i <i>d</i>), que seran les entrades del circuit implementat. La sortida del circuit serà la variable <i>out</i>, que valdrà 1 si detecta un nombre primer a l’entrada i 0 en cas contrari.", q: QA, nota: "Els nombres primers entre 0 i 15 són 2, 3, 5, 7, 11 i 13.", f: m => [2, 3, 5, 7, 11, 13].includes(m) ? 1 : 0 },
+  { k: "pau25j", n: 4, o: "PAU 2025 juny", t: "En un procés de selecció de personal d’una empresa pública, 4 membres del comitè –el president (A), dos vocals (B i C) i el secretari (D)– s’encarreguen de decidir si el candidat és apte o no apte per ser contractat. Cada membre disposa d’un polsador, i pitjar (1) indica que sí que accepten el candidat i pitjar (0) significa que aquest no és vàlid per ser contractat.</p><p>El candidat serà contractat si el nombre de vots «sí» és superior al nombre de vots «no», i, en cas d’empat, decideix el vot del president (A).</p><p>Amb aquestes condicions, es vol dissenyar un sistema electrònic que, a partir de les entrades dels polsadors (A, B, C i D), generi una sortida que valgui 1 si el candidat ha de ser acceptat i 0 si ha de ser rebutjat.", q: QA, f: m => { const s = uns(m); return s > 2 || (s === 2 && m & 8) ? 1 : 0; } },
+  { k: "pau25l", n: 4, o: "PAU 2025 juliol", t: "En un edifici de 16 plantes (numerades des de la 0 fins a la 15) s’instal·la un ascensor amb un sistema que ens avisa si es troba a les plantes 5, 7, 8, 11, 13 o 15.", q: QA, f: m => [5, 7, 8, 11, 13, 15].includes(m) ? 1 : 0 },
+  { k: "pau26", n: 3, o: "PAU 2026 juny", t: "Es disposa d’un sistema de seguretat per accedir al laboratori farmacèutic on treballam, basat en l’entrada d’un codi per teclat o l’ús d’una targeta magnètica.</p><ul><li>En horari de matí, és imprescindible introduir un codi correcte al teclat, independentment si es fa servir una targeta magnètica o no.</li><li>A l’horabaixa, és obligatori introduir una targeta magnètica correcta, independentment si s’introdueix un codi al teclat.</li></ul><p>Així, disposam de: una variable <i>a</i> que val 1 si és horabaixa i 0 si és matí; una variable <i>b</i> que val 1 si s’ha introduït una targeta magnètica correcta i 0 en cas contrari; i una variable <i>c</i> que val 1 si s’ha introduït un codi correcte a través del teclat i 0 en cas contrari.</p><p>A partir d’aquestes entrades, implementam un circuit amb una sortida <i>out</i>, que val 1 si permet l’entrada al laboratori o 0 si no la permet.", q: QA, f: m => { const [a, b, c] = bits(m, 3); return (a ? b : c) ? 1 : 0; } },
+  { k: "pau26l", n: 4, o: "PAU 2026 juliol", t: "En un sistema de control d’un parc natural es disposa de 4 drons per fer el control de gent al parc. La condició que s’ha de complir durant el procés de control és que només poden volar simultàniament un màxim de 2 drons. Un dron que vola emet un senyal digital de valor 1, mentre que, si es troba aturat, emet un senyal digital de valor 0.</p><p>Hem de dissenyar un circuit digital que, a partir dels senyals dels drons com a entrades, proporcioni una sortida de valor 1 si la situació és permesa i de valor 0 en cas contrari.", q: ["Confeccioneu la taula de veritat que respon a les especificacions demanades.", "Representeu el mapa de Karnaugh.", "Obtengueu la funció lògica simplificada (es pot fer com a suma de productes o com a producte de sumes, indistintament).", "Representeu l’esquema del circuit."], vars: "Anomena els drons a, b, c i d.", f: m => uns(m) <= 2 ? 1 : 0 },
+  { k: "pau16jb", n: 4, o: "PAU 2016 juny - B", t: "En un encreuament de carrers es vol posar un semàfor al carrer preferent. Els carrers són d’un únic sentit i de dos carrils. Se situa un sensor en cada carril (A i B al carrer preferent i C i D al carrer amb menor preferència). Els sensors donen «1» si detecten presència de vehicle, i donen «0» en absència de vehicle.</p><p>Es vol implementar un circuit digital amb entrades A, B, C i D que controli el semàfor de la via preferent. El semàfor estarà vermell quan hi hagi més cotxes a la via NO preferent. La sortida del circuit ha de valer «1» en aquesta situació.", q: QA2, f: m => { const [a, b, c, d] = bits(m, 4); return c + d > a + b ? 1 : 0; } },
+  { k: "pau16ja", n: 4, o: "PAU 2016 juny - A", t: "Es vol dissenyar un controlador digital per a un dispositiu de manera que:</p><ul><li>A la franja horària de 0 a 6 hores el dispositiu s’activi si els senyals A i B es troben els dos al valor lògic 1.</li><li>A la franja horària de 6 a 12 hores el dispositiu s’activi si el senyal A o el B, o ambdós, es troben al valor lògic 1.</li><li>A la franja horària de 12 a 18 hores el dispositiu s’activi si el senyal A o el B, o ambdós, es troben al valor lògic 0.</li><li>A la franja horària de 18 a 24 hores el dispositiu ha d’estar sempre activat.</li></ul><p>Emprant dos senyals (bits), C i D, per codificar les 4 zones horàries, es demana:", q: QA2, vars: "Al simulador, a = A, b = B, c = C i d = D. Codifica les franges amb CD = 00 (0-6 h), 01 (6-12 h), 10 (12-18 h) i 11 (18-24 h).", f: m => { const [a, b, c, d] = bits(m, 4), z = c * 2 + d; return [a && b, a || b, !a || !b, 1][z] ? 1 : 0; } },
+  { k: "pau15j", n: 4, o: "PAU 2015 juny - B", t: "Es vol dissenyar un circuit que tingui com a entrada un nombre (de 0 a 15) codificat amb 4 bits (ABCD) (A és el bit més significatiu) i que proporcioni a la sortida un 1 si el nombre és primer i major que 4, i un 0 en cas contrari.", q: QA2, f: m => [5, 7, 11, 13].includes(m) ? 1 : 0 },
+  { k: "pau14s", n: 4, o: "PAU 2014 setembre - B", t: "Es vol dissenyar un circuit per comparar dos nombres de dos bits, (A0-A1) i (B0-B1), de manera que doni un 1 a la sortida quan el primer nombre (A) sigui menor que el segon (B).", q: QA2, vars: "Al simulador, a b és el nombre A i c d el nombre B (a i c són els bits de més pes).", f: m => (m >> 2) < (m & 3) ? 1 : 0 },
+  { k: "pau14j", n: 4, o: "PAU 2014 juny - A", t: "Es vol dissenyar un circuit que té com a entrada dos nombres binaris de dos bits (A0-A1) i (B0-B1) tal que la sortida sigui 1 quan el valor absolut de la diferència entre ells sigui igual o superior a 2.", q: QA2, vars: "Al simulador, a b és el nombre A i c d el nombre B (a i c són els bits de més pes).", f: m => Math.abs((m >> 2) - (m & 3)) >= 2 ? 1 : 0 },
+  { k: "pau13s", n: 4, o: "PAU 2013 setembre - A", t: "Es vol dissenyar un circuit per comparar dos nombres de dos bits, (A0-A1) i (B0-B1), de manera que doni un 1 a la sortida quan el primer nombre (A) sigui més gran que el segon (B).", q: ["Representa la taula de veritat.", "Escriu la funció lògica no simplificada.", "Simplifica la funció lògica.", "Implementa el circuit amb portes AND, OR i NOT."], vars: "Al simulador, a b és el nombre A i c d el nombre B (a i c són els bits de més pes).", f: m => (m >> 2) > (m & 3) ? 1 : 0 },
+  { k: "pau13j", n: 4, o: "PAU 2013 juny - A", t: "Es vol implementar una alarma que es dispari en funció de l’estat de 4 sensors digitals. Per això es vol dissenyar un circuit lògic que realitzi aquesta tasca. L’alarma s’ha de disparar (1 a la sortida del circuit lògic), quan:</p><ol><li>el primer sensor (a) i el tercer sensor (c) estan activats (1)</li><li>el quart sensor (d) està activat (1) i tots els altres desactivats (0)</li><li>el segon sensor (b) està activat (1) i tots els altres desactivats (0)</li><li>el segon (b) i el quart sensor (d) estan activats (1) i el primer (a) i el tercer (c) desactivats (0).</li></ol><p>", q: QA2, f: m => { const [a, b, c, d] = bits(m, 4); return (a && c) || m === 1 || m === 4 || m === 5 ? 1 : 0; } },
+  { k: "pau12s", n: 4, o: "PAU 2012 setembre - A", t: "Es vol dissenyar un circuit per indicar en un vehicle si el conductor i l’ocupant de l’altre seient davanter porten el cinturó de seguretat. Per això es disposa de dos sensors de pes (a i b) que indiquen mitjançant un «1» que hi ha qualcú al seient del conductor i de l’acompanyant respectivament, i dos sensors més (c i d) que indiquen si el cinturó està enganxat al passador corresponent, «1», o no, «0». La sortida ha d’estar a «1» (alarma que sona) quan algun dels dos no porta el cinturó.", q: ["Representa la taula de veritat.", "Escriu la funció lògica no simplificada.", "Simplifica la funció lògica.", "Implementa el circuit amb portes AND, OR i NOT."], f: m => { const [a, b, c, d] = bits(m, 4); return (a && !c) || (b && !d) ? 1 : 0; } },
+  { k: "pau12j", n: 4, o: "PAU 2012 juny - A", t: "Es vol implementar un circuit lògic tal que detecti si els dos primers bits d’un nombre binari de 4 bits són un nombre binari (de 2 bits) menor que els dos darrers bits, i en tal cas donar un «1» a la sortida.", q: ["Escriu la taula de veritat.", "Escriu la funció lògica no simplificada.", "Representa el mapa de Karnaugh i escriu la funció lògica simplificada.", "Implementa la funció amb portes AND, OR i NOT."], f: m => (m >> 2) < (m & 3) ? 1 : 0 },
+  { k: "pau10sb", n: 4, o: "PAU 2010 setembre - B", t: "Es vol dissenyar un sistema per controlar una alarma contra incendis. El sistema té 4 entrades i 1 sortida que activa (<i>out</i> = 1) o no activa (<i>out</i> = 0) l’alarma. Entrada 1: connecta (a = 1) o desconnecta (a = 0) el sistema d’alarma. Entrada 2: indica si s’ha sobrepassat un llindar de temperatura (b = 1) o no (b = 0). Entrada 3: indica si hi ha fum (c = 1) o si no n’hi ha (c = 0). Entrada 4: indica si s’ha augmentat la temperatura de forma brusca (d = 1) o no (d = 0). L’alarma s’ha d’activar quan el sistema estigui connectat i es donin dues o més de les tres condicions abans esmentades.", q: QV, f: m => (m & 8) && uns(m & 7) >= 2 ? 1 : 0 },
+  { k: "pau10sa", n: 4, o: "PAU 2010 setembre - A", t: "Es desitja realitzar un circuit lògic que indiqui si un nombre binari de 4 bits té almenys 3 bits 0 consecutius.", q: QV, f: m => (m >> 1) === 0 || (m & 7) === 0 ? 1 : 0 },
+  { k: "pau09s", n: 4, o: "PAU 2009 setembre - B", t: "El sistema de monitorització de malalts d’un hospital controla quatre variables que s’han de mantenir totes per sota d’un llindar. Si una o dues sobrepassen aquest llindar, el temps de reacció per atendre el malalt pot ser per apreciació humana. Ara bé, si tres sobrepassen el llindar, volem que s’engegui una alarma. Cal construir un sistema que ho faci.", q: QT("NAND"), vars: "Anomena les variables a, b, c i d (1 = sobrepassa el llindar). Si en sobrepassen tres o més, sona l’alarma.", f: m => uns(m) >= 3 ? 1 : 0 },
+  { k: "pau09j", n: 4, o: "PAU 2009 juny - A", t: "Es desitja realitzar un circuit lògic que indiqui si un nombre binari de quatre bits té almenys dos bits 1 consecutius.", q: QT("NOR"), f: m => (m & (m >> 1)) ? 1 : 0 },
+  { k: "pau08s", n: 4, o: "PAU 2008 setembre - A", t: "L’ascensor d’un edifici de quinze pisos i planta baixa té un sistema de seguretat que indica quan l’ascensor és als pisos 0, 2, 9, 11, 13 i 15. Dissenya un sistema combinacional que ho indiqui.", q: QT("NAND"), f: m => [0, 2, 9, 11, 13, 15].includes(m) ? 1 : 0 },
+  { k: "pau08j", n: 4, o: "PAU 2008 juny - A", t: "Es desitja realitzar un circuit lògic que indiqui si en un nombre binari de quatre bits hi ha almenys dos bits 0 consecutius.", q: QT("AND-OR-NOT"), f: m => { const z = ~m & 15; return (z & (z >> 1)) ? 1 : 0; } },
+  { k: "pau07sa", n: 4, o: "PAU 2007 setembre - A", t: "Es desitja realitzar un circuit lògic que controli l’encesa d’una bombeta mitjançant quatre interruptors numerats de l’1 al 4. La bombeta s’haurà d’encendre sempre que hi hagi almenys tres interruptors connectats.", q: QT("AND-OR-NOT"), vars: "Al simulador, els interruptors 1, 2, 3 i 4 són a, b, c i d.", f: m => uns(m) >= 3 ? 1 : 0 },
+  { k: "pau07sb", n: 4, o: "PAU 2007 setembre - B", t: "Tenim una bombeta controlada per quatre interruptors que volem que s’encengui sempre que hi hagi un nombre d’interruptors connectats parell o nul.", q: QT("(AND-OR-NOT, NAND, NOR) que es consideri més apropiada a la funció booleana que s’obtingui"), f: m => uns(m) % 2 === 0 ? 1 : 0 },
+  { k: "pau06j", n: 4, o: "PAU 2006 juny - B", t: "Es desitja realitzar una funció lògica que detecti si els dos primers bits d’un nombre binari de quatre bits són un nombre binari més petit que els dos darrers.", q: QT("AND-OR-NOT"), f: m => (m >> 2) < (m & 3) ? 1 : 0 },
+  { k: "pau05s", n: 4, o: "PAU 2005 setembre - B", t: "Es desitja realitzar un circuit lògic que indiqui si un nombre binari de quatre bits té més bits 1 que bits 0.", q: QT("NOR"), f: m => uns(m) > 2 ? 1 : 0 },
+  { k: "pau05j", n: 4, o: "PAU 2005 juny - A", t: "Es desitja realitzar un circuit lògic que indiqui si en un nombre binari de quatre bits no hi ha mai un bit 0 que segueixi a un bit 1 quan el miram d’esquerra a dreta.", q: QT("NAND"), f: m => [0, 1, 3, 7, 15].includes(m) ? 1 : 0 },
+  { k: "bcd", n: 4, o: "Repàs", rep: true, t: "Un circuit rep un dígit BCD (0 a 9) amb <i>a</i>, <i>b</i>, <i>c</i> i <i>d</i> i dona 1 si el nombre és múltiple de 3 (el 0 no compta). Les combinacions 10 a 15 no es donen mai: fes-les servir com a indiferents (X).", q: QA, f: m => m > 9 ? 2 : (m && m % 3 === 0) ? 1 : 0 },
 ];
-$("#ex").innerHTML += EX.map((e, i) => `<option value="${i}">${e.o}</option>`).join("");
-function carrega(i, ex) { const e = EX[i]; st.n = e.n; setN(e.n); st.f = mk(e.n, e.f); st.ex = !!ex; st.in = [0, 0, 0, 0]; pinta(); }
+const grupEx = [["PAU 2024-2026 (Tecnologia i Enginyeria II)", e => /^PAU 202/.test(e.o)], ["PAU 2005-2016 (Tecnologia Industrial II)", e => /^PAU 20[01][0-9] /.test(e.o)], ["Repàs", e => e.rep]];
+$("#ex").innerHTML += grupEx.map(([g, f]) => `<optgroup label="${g}">` + EX.map((e, i) => f(e) ? `<option value="${i}">${e.o}</option>` : "").join("") + "</optgroup>").join("");
+function enunciatHTML(e) {
+  return `<p>${e.t}</p>` + (e.nota ? `<p><b>Nota:</b> ${e.nota}</p>` : "") + `<ol class="apts">${e.q.map(x => `<li>${x}</li>`).join("")}</ol>` + (e.vars ? `<p class="nv"><b>Variables al simulador:</b> ${e.vars}</p>` : "");
+}
+function mostraEnunciat(i) { const e = EX[i]; $("#enOrig").textContent = e.o; $("#enText").innerHTML = enunciatHTML(e); $("#enBox").hidden = false; }
+function amagaEnunciat() { $("#enBox").hidden = true; }
+$("#enTanca").addEventListener("click", amagaEnunciat);
+function carrega(i, ex) { const e = EX[i]; st.n = e.n; setN(e.n); st.f = mk(e.n, e.f); st.ex = !!ex; st.in = [0, 0, 0, 0]; mostraEnunciat(i); pinta(); }
 $("#ex").addEventListener("change", e => { if (e.target.value !== "") carrega(+e.target.value, false); e.target.value = ""; });
-const setN = seg($("#nv"), k => { st.n = +k; st.f = Array(16).fill(0); pinta(); });
-seg($("#tipus"), k => { st.tipus = k; pinta(); });
-$("#nou").addEventListener("click", () => { for (let m = 0; m < 16; m++) st.f[m] = m < N() && Math.random() < 0.45 ? 1 : 0; pinta(); });
-$("#buida").addEventListener("click", () => { st.f = Array(16).fill(0); pinta(); });
+const setN = seg($("#nv"), k => { st.n = +k; st.f = Array(16).fill(0); amagaEnunciat(); pinta(); });
+$("#nou").addEventListener("click", () => { amagaEnunciat(); for (let m = 0; m < 16; m++) st.f[m] = m < N() && Math.random() < 0.45 ? 1 : 0; pinta(); });
+$("#buida").addEventListener("click", () => { amagaEnunciat(); st.f = Array(16).fill(0); pinta(); });
 $("#exer").addEventListener("click", () => { st.ex = !st.ex; pinta(); });
 window.addEventListener("resize", () => pinta());
 
@@ -443,9 +469,19 @@ const SOL = {
   pau25j: "F = Σm(7, 9, 10, 11, 12, 13, 14, 15). Simplificada: <b>F = ab + ac + ad + bcd</b>.",
   pau25l: "F = Σm(5, 7, 8, 11, 13, 15). Simplificada: <b>F = bd + acd + a<span class=\"no\">b</span><span class=\"no\">c</span><span class=\"no\">d</span></b>.",
   pau26: "F = Σm(1, 3, 6, 7). Simplificada: <b>F = <span class=\"no\">a</span>c + ab</b>.",
+  pau07sb: "F = Σm(0, 3, 5, 6, 9, 10, 12, 15). <b>No es pot simplificar</b>: al mapa de Karnaugh cap 1 té un altre 1 al costat (és una funció de paritat, com un tauler d'escacs), i la funció simplificada té els 8 mintermes.",
   bcd: "F = Σm(3, 6, 9) + ΣX(10…15). Simplificada: <b>F = ad + <span class=\"no\">b</span>cd + bc<span class=\"no\">d</span></b> (les X permeten fer grups més grans).",
 };
-$("#reptes").innerHTML = EX.map((e, i) => `<li class="repte"><div><p class="enun"><span class="n">${i + 1}.</span>${e.t} a) Taula de veritat. b) Funció no simplificada. c) Mapa de Karnaugh i funció simplificada. d) Circuit amb portes AND, OR i NOT.<span class="orig">${e.o}</span></p><p class="resp" id="s${i}" hidden>${SOL[e.k]}</p></div>
+/* Solució automàtica (mateix mètode que el simulador) per als enunciats sense solució escrita a mà */
+function solAuto(e) {
+  const n0 = st.n; st.n = e.n;
+  const f = mk(e.n, e.f), ones = [], dc = [];
+  for (let m = 0; m < (1 << e.n); m++) { if (f[m] === 1) ones.push(m); if (f[m] === 2) dc.push(m); }
+  const sol = qm(ones, dc), simp = sol.length ? sol.map(p => prod(termeDe(p)).replace(/·/g, "")).join(" + ") : "0";
+  st.n = n0;
+  return `F = Σm(${ones.join(", ")})${dc.length ? ` + ΣX(${dc.join(", ")})` : ""}. Simplificada: <b>F = ${simp}</b> (${sol.length} ${sol.length === 1 ? "grup" : "grups"}).`;
+}
+$("#reptes").innerHTML = EX.map((e, i) => `<li class="repte"><div><p class="cap-r"><span class="n">${i + 1}.</span><span class="etiq" style="margin-left:0">${e.o}</span></p><div class="entxt">${enunciatHTML(e)}</div><p class="resp" id="s${i}" hidden>${SOL[e.k] || solAuto(e)}</p></div>
   <div class="accions"><button type="button" class="boto" data-r="${i}">Carrega-ho</button><button type="button" class="boto sol" aria-expanded="false" aria-controls="s${i}">Solució</button></div></li>`).join("");
 $$("[data-r]").forEach(b => b.addEventListener("click", () => { carrega(+b.dataset.r, true); $("#sim").scrollIntoView({ behavior: "smooth" }); }));
 reptes();
