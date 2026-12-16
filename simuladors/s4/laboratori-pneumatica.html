@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratori de pneumàtica i hidràulica (S4)</title>
+<meta name="claude:search" content="Laboratori de pneumàtica i hidràulica: circuits model (control directe i indirecte, funcions O, I i NO, regulació de velocitat, finals de carrera, temporitzador, seqüència A+B+A-B-, hidràulica amb 4/3), editor de circuits i exercicis amb comprovació automàtica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --brand-brown:#cc0000;--orange-800:#990000;--orange-500:#e06666;--orange-100:#f4cccc;--orange-300:#ea9999;--orange-900:#660000;
+  --grey-300:#d9d9d9;--ink:#000;--paper:#fff;--ink-soft:#595959;--card-neutral:#efefef;
+  --info-tint:#c9daf8;--blue-ink:#1155cc;--green-tint:#d9ead3;--green-ink:#38761d;--yellow-tint:#fff2cc;--yellow-ink:#7f6000;--red-tint:#f4cccc;--red-ink:#990000;--teal-tint:#d0e0e3;--teal-ink:#134f5c;--violet-tint:#ead1dc;--violet-ink:#741b47;
+  --bt:2px;--space-cell:6.67px;--space-list:48px;--space-hang:18.9px;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-label:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.35 var(--font-sans);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.s2-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.s2-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.s2-head .lbl{background:var(--orange-100);color:var(--orange-800);font-weight:700;width:34%}
+.s2-head .strong{background:var(--orange-500);color:var(--paper);font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:21.33px;line-height:1.15;color:var(--orange-800);font-weight:300;margin:26px 0 10px}
+.s2-section .num{background:var(--orange-100);font-weight:700;padding:0 4px}
+.s2-sub{display:inline-block;background:var(--orange-100);color:var(--orange-800);font-weight:700;font-size:16px;line-height:1.2;padding:1px 4px;margin:0 0 8px}
+ol.pas{margin:0;padding-left:var(--space-list);max-width:82ch}
+ol.pas li{margin:0 0 4px}
+ol.pas li::marker{color:var(--orange-800);font-weight:700}
+.maq{display:grid;grid-template-columns:minmax(0,1fr) 330px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.esc{position:relative;min-height:400px;border-right:var(--bt) solid var(--ink);overflow:hidden;background-color:var(--paper);
+  background-image:linear-gradient(var(--grey-300) 1px,transparent 1px),linear-gradient(90deg,var(--grey-300) 1px,transparent 1px),linear-gradient(var(--card-neutral) 1px,transparent 1px),linear-gradient(90deg,var(--card-neutral) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.esc>svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.pan{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pan .s2-sub{margin:0;align-self:flex-start}
+.ctrl{grid-column:1/-1;border-top:var(--bt) solid var(--ink);padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);color:var(--ink);border:0;border-right:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--orange-100)}
+.seg button[aria-pressed=true]{background:var(--orange-500)}
+.seg button:focus-visible,.boto:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--orange-800);outline-offset:-3px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:240px;flex:1}
+.lliscador input{width:100%;height:42px;margin:0;accent-color:var(--orange-800);cursor:pointer}
+.lliscador output{font-weight:700;font-size:17px;min-width:4.5em;text-align:right;white-space:nowrap}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);cursor:pointer}
+.boto:hover{background:var(--orange-100)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--orange-500)}
+.boto:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;font:700 18px/1.1 var(--font-label);text-transform:uppercase;padding:4px 9px}
+.b-trac{background:var(--red-tint);color:var(--red-ink)}.b-comp{background:var(--info-tint);color:var(--blue-ink)}.b-ok{background:var(--green-tint);color:var(--green-ink)}.b-mal{background:var(--red-tint);color:var(--red-ink)}.b-neu{background:var(--orange-100);color:var(--orange-900)}
+.def{margin:0;font-size:16px;line-height:1.4}
+.nota{margin:0;font-size:14px;padding:6px 10px;background:var(--card-neutral)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes p{margin:0}
+.intro{margin:0 0 12px;max-width:82ch}
+.reptes{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.repte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grey-300)}
+.enun{margin:0;padding-left:var(--space-hang);text-indent:calc(-1 * var(--space-hang))}
+.enun .n{color:var(--orange-800);font-weight:700;margin-right:4px}
+.resp{font-size:15px;font-style:italic;margin:8px 0 0 var(--space-hang);padding:6px 10px;background:var(--orange-100)}
+.accions{display:flex;gap:8px}
+.boto.sol[aria-expanded=true]{background:var(--orange-500)}
+.rot{font-family:var(--font-sans);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.maq{grid-template-columns:minmax(0,1fr)}.esc{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:340px}.ctrl{border-top:var(--bt) solid var(--ink)}.notes{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.esc{min-height:290px}.s2-head .lbl{width:40%}ol.pas{padding-left:28px}.repte{grid-template-columns:minmax(0,1fr)}.accions{padding-left:var(--space-hang)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pt-head{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 22px}
+.pt-head td{border:var(--bt) solid var(--ink);padding:9px var(--space-cell);text-align:center;vertical-align:middle;line-height:1.15}
+.pt-head .unit{background:var(--red-tint);color:var(--red-ink);font-size:16px}
+.pt-head .doctype{background:#cc0000;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+.s2-section{font-size:26.67px}
+@media(max-width:900px){.esc{min-height:0!important;aspect-ratio:var(--ar,16/10)}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:700;margin:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:22px;height:4px}
+
+.s2-head .strong{background:#cc0000}
+
+.estat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.comps{border-collapse:collapse;width:100%;font-size:14px}
+.comps th,.comps td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.comps th{background:var(--red-tint);color:var(--red-ink);width:46%}
+.comps td.on{background:var(--green-tint);font-weight:700}
+.comps td.off{background:var(--card-neutral)}
+.comps td.alerta{background:var(--red-tint);color:var(--red-ink);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#990000}
+.navega{display:flex;gap:8px;flex-wrap:wrap}
+.esc .xoc{animation:xoc .25s 3}
+
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:var(--bt) solid var(--ink);background:var(--paper)}
+.barra{grid-column:1/-1;border-bottom:var(--bt) solid var(--ink);padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.barra select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font-sans);padding:0 8px;background:#fff;max-width:100%}
+.barra .grup{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tela{position:relative;border-right:var(--bt) solid var(--ink);background:#fff;min-height:420px}
+.tela>svg{display:block;width:100%;height:100%;aspect-ratio:960/560;user-select:none;-webkit-user-select:none;touch-action:none}
+.tela.edita>svg{cursor:default;position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.tela.edita{min-height:560px}
+.tela svg [data-act]{cursor:pointer}
+.tela.edita svg [data-c]{cursor:move}
+.tela.edita svg [data-port]{cursor:crosshair}
+.tela.edita svg [data-tub]{cursor:pointer}
+.costat{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:760px;overflow:auto}
+.costat .s2-sub{margin:0;align-self:flex-start}
+.costat p{margin:0}
+.cmd{display:flex;flex-direction:column;gap:8px}
+.cmd .boto{text-align:left;touch-action:none}
+.cmd .boto.on{background:#1155cc;color:#fff}
+.cmd label{font-weight:700;font-size:14.5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cmd label input{grid-column:1/-1;width:100%;accent-color:#990000}
+.paleta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.paleta button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:64px;border:1.5px solid #000;background:#fff;font:700 11.5px/1.1 var(--font-sans);cursor:pointer;border-radius:0;text-align:center}
+.paleta button:hover{background:var(--orange-100)}
+.paleta button[aria-pressed=true]{background:var(--orange-500);color:#fff}
+.paleta svg{width:56px;height:34px}
+.props{display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.props label{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;font-weight:700}
+.props select,.props input[type=text],.props input[type=number]{min-height:34px;border:1.5px solid #000;border-radius:0;font:400 14.5px var(--font-sans);padding:0 6px;width:100%}
+.props .fila{display:flex;gap:8px;flex-wrap:wrap}
+.estatc{border-collapse:collapse;width:100%;font-size:14px}
+.estatc th,.estatc td{border:1.5px solid #000;padding:4px 6px;text-align:left}
+.estatc th{background:var(--red-tint);color:var(--red-ink);width:40%}
+.ajuda{font-size:14px;background:var(--card-neutral);padding:6px 10px}
+.ajuda kbd{font:700 12px var(--font-sans);border:1px solid #000;padding:0 3px;background:#fff}
+.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:12px 0;border-bottom:1px solid var(--grey-300);display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ex h3{margin:0;font-size:17px;font-weight:700}
+.ex h3 .n{color:var(--orange-800);margin-right:6px}
+.ex .nivell{font:700 12px var(--font-sans);background:var(--orange-100);color:var(--orange-800);padding:1px 6px;margin-left:8px;vertical-align:2px}
+.ex p{margin:0;max-width:90ch}
+.ex .pista{font-size:15px;font-style:italic;padding:6px 10px;background:var(--yellow-tint)}
+.ex .res{font-size:15px;padding:6px 10px}
+.ex .res.ok{background:var(--green-tint);color:var(--green-ink)}
+.ex .res.mal{background:var(--red-tint);color:var(--red-ink)}
+.ex .accions{flex-wrap:wrap}
+.simbols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.simb{border:1.5px solid #000;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13.5px;font-weight:700}
+.simb svg{width:100%;height:70px}
+.simb span{font-weight:400;font-size:12.5px}
+.tv{border-collapse:collapse;font-size:14px}
+.tv th,.tv td{border:1.5px solid #000;padding:2px 10px;text-align:center}
+.tv th{background:var(--red-tint);color:var(--red-ink)}
+.tv tr.ara td{background:#c9daf8;font-weight:700}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}.tela{border-right:0;border-bottom:var(--bt) solid var(--ink);min-height:0}.costat{max-height:none}}
+</style>
+</head>
+<body>
+<main class="full">
+  <img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+  <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Laboratori de pneumàtica i hidràulica</td></tr></table>
+
+  <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
+  <ol class="pas">
+    <li>Tria un <b>circuit model</b> al desplegable. N'hi ha de pneumàtica (aire) i d'hidràulica (oli), des del més senzill fins a una seqüència de dos cilindres.</li>
+    <li>En mode <b>Simula</b>, acciona les vàlvules: clica el polsador, la palanca o el pedal a l'esquema o fes servir els botons de <b>Comandaments</b>. Els conductes amb pressió es pinten de color i les línies de pilotatge són discontínues.</li>
+    <li>En mode <b>Edita</b> pots muntar el teu circuit: tria un component de la paleta i clica a l'esquema per posar-lo. Per fer un tub, clica un orifici (cercle vermell) i després un altre. Clicant a l'espai buit entremig fas colzes.</li>
+    <li>Fes els <b>exercicis proposats</b>: munta el circuit i prem <b>Comprova</b>. El simulador el prova sol i et diu si fa el que demana l'enunciat.</li>
+  </ol>
+
+  <h2 class="s2-section" id="sim"><span class="num">2.</span> <b>Simulador</b> i editor</h2>
+  <section class="lab" aria-label="Laboratori de pneumàtica i hidràulica">
+    <div class="barra">
+      <div class="grup"><select id="model" aria-label="Circuit"></select></div>
+      <div class="seg" id="mode" role="group" aria-label="Mode"><button type="button" data-m="sim" aria-pressed="true">▶ Simula</button><button type="button" data-m="edit" aria-pressed="false">✎ Edita</button></div>
+      <div class="grup">
+        <button type="button" class="boto" id="reinicia">↺ Reinicia</button>
+        <button type="button" class="boto" id="nou">Circuit en blanc</button>
+        <button type="button" class="boto" id="desa">Desa</button>
+        <button type="button" class="boto" id="obre">Obre</button>
+        <button type="button" class="boto" id="imatge">Imatge</button>
+        <input type="file" id="fitxer" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div class="tela" id="tela"><svg id="svg" viewBox="0 0 960 560" role="img" aria-label="Esquema del circuit"></svg></div>
+    <div class="costat" id="costat"></div>
+  </section>
+
+  <h2 class="s2-section" id="exercicis"><span class="num">3.</span> <b>Exercicis</b> proposats</h2>
+  <p class="intro">Prem <b>Comença</b>: es carrega a l'editor el que et donen (normalment el cilindre). Munta-hi el circuit amb els <b>noms</b> que diu l'enunciat (S1, S2, V1, A, B…) i prem <b>Comprova</b>.</p>
+  <ol class="exs" id="exs"></ol>
+
+  <h2 class="s2-section"><span class="num">4.</span> <b>Recorda</b> la simbologia</h2>
+  <p class="s2-sub">Vàlvules distribuïdores</p>
+  <p class="intro">Una vàlvula <b>x/y</b> té <b>x vies</b> (orificis) i <b>y posicions</b> (quadres). Els orificis es numeren segons la norma ISO: <b>1</b> pressió (P), <b>2 i 4</b> utilització (A, B), <b>3 i 5</b> escapament (R, S), <b>12 i 14</b> pilotatge. Els orificis es dibuixen al quadre de <b>repòs</b>, que és el del costat de la molla.</p>
+  <div class="simbols" id="sv"></div>
+  <p class="s2-sub">Accionaments</p>
+  <div class="simbols" id="sa"></div>
+  <p class="s2-sub">Altres components</p>
+  <div class="simbols" id="so"></div>
+  <div class="notes">
+    <div><p class="s2-sub">Control directe i indirecte</p><p>En el <b>directe</b>, la vàlvula que acciona l'operari alimenta el cilindre. En l'<b>indirecte</b>, una vàlvula petita envia un senyal de <b>pilotatge</b> a una vàlvula de potència més gran.</p></div>
+    <div><p class="s2-sub">Monoestable i biestable</p><p>Una vàlvula amb <b>molla</b> torna sola a repòs (monoestable). Una vàlvula pilotada pels dos costats <b>es queda</b> a l'última posició: té memòria (biestable).</p></div>
+    <div><p class="s2-sub">Funcions lògiques</p><p><b>O</b>: vàlvula selectora. <b>I</b>: vàlvula de simultaneïtat (o dues vàlvules en sèrie). <b>NO</b>: vàlvula 3/2 normalment oberta pilotada: si hi ha senyal, talla l'aire.</p></div>
+  </div>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = $('svg');
+/* ---------- Dades bàsiques ---------- */
+const MEDI = {
+  aire: { nom: 'Pneumàtica', on: '#1155cc', off: '#9a9a9a', tint: '#c9daf8', T: 1.2, font: "Font d'aire comprimit", esc: 'Escapament' },
+  oli: { nom: 'Hidràulica', on: '#cc0000', off: '#6fa8dc', tint: '#f4cccc', T: 2, font: 'Grup hidràulic (bomba)', esc: 'Retorn al dipòsit' }
+};
+const ACT = { polsador: 'Polsador', palanca: 'Palanca amb enclavament', pedal: 'Pedal', rodet: 'Rodet (final de carrera)', pilot: 'Pilotatge', electro: 'Electrovàlvula (bobina)', molla: 'Molla' };
+const MANUAL = new Set(['polsador', 'palanca', 'pedal', 'electro']);
+const VD = {
+  v32nc: { nom: 'Vàlvula 3/2 NT', curt: '3/2 NT', n: 2, rest: 1, P: { '1': [10, 40], '2': [20, 0], '3': [30, 40] }, ex: ['3'], pil: ['12', '10'], sq: [{ c: [['1', '2']], b: ['3'] }, { c: [['2', '3']], b: ['1'] }] },
+  v32na: { nom: 'Vàlvula 3/2 NO', curt: '3/2 NO', n: 2, rest: 1, P: { '1': [10, 40], '2': [20, 0], '3': [30, 40] }, ex: ['3'], pil: ['12', '10'], sq: [{ c: [['2', '3']], b: ['1'] }, { c: [['1', '2']], b: ['3'] }] },
+  v42: { nom: 'Vàlvula 4/2', curt: '4/2', n: 2, rest: 1, P: { '4': [10, 0], '2': [30, 0], '1': [10, 40], '3': [30, 40] }, ex: ['3'], pil: ['14', '12'], sq: [{ c: [['1', '4'], ['2', '3']], b: [] }, { c: [['1', '2'], ['4', '3']], b: [] }] },
+  v52: { nom: 'Vàlvula 5/2', curt: '5/2', n: 2, rest: 1, P: { '4': [10, 0], '2': [30, 0], '5': [6, 40], '1': [20, 40], '3': [34, 40] }, ex: ['3', '5'], pil: ['14', '12'], sq: [{ c: [['1', '4'], ['2', '3']], b: ['5'] }, { c: [['1', '2'], ['4', '5']], b: ['3'] }] },
+  v43: { nom: 'Vàlvula 4/3 de centre tancat', curt: '4/3', n: 3, rest: 1, P: { 'A': [10, 0], 'B': [30, 0], 'P': [10, 40], 'T': [30, 40] }, ex: ['T'], pil: ['X', 'Y'], sq: [{ c: [['P', 'A'], ['B', 'T']], b: [] }, { c: [], b: ['A', 'B', 'P', 'T'] }, { c: [['P', 'B'], ['A', 'T']], b: [] }] }
+};
+const OD = {
+  cse: { nom: 'Cilindre de simple efecte', w: 120, h: 40, ports: [['A', 10, 40, 'd']] },
+  cde: { nom: 'Cilindre de doble efecte', w: 120, h: 40, ports: [['A', 10, 40, 'd'], ['B', 110, 40, 'd']] },
+  font: { nom: 'Font de pressió', w: 20, h: 30, ports: [['1', 10, 0, 'u']], rot: 1 },
+  escap: { nom: 'Escapament', w: 20, h: 24, ports: [['1', 10, 0, 'u']], rot: 1 },
+  nus: { nom: 'Unió de tubs', w: 0, h: 0, ports: [['1', 0, 0, 'n']] },
+  anti: { nom: 'Vàlvula antiretorn', w: 40, h: 20, ports: [['1', 0, 10, 'l'], ['2', 40, 10, 'r']], rot: 1 },
+  regul: { nom: 'Reguladora de cabal unidireccional', w: 40, h: 40, ports: [['1', 0, 20, 'l'], ['2', 40, 20, 'r']], rot: 1 },
+  selec: { nom: 'Vàlvula selectora (O)', w: 40, h: 20, ports: [['X', 0, 10, 'l'], ['Y', 40, 10, 'r'], ['A', 20, 0, 'u']], rot: 1 },
+  simult: { nom: 'Vàlvula de simultaneïtat (I)', w: 40, h: 20, ports: [['X', 0, 10, 'l'], ['Y', 40, 10, 'r'], ['A', 20, 0, 'u']], rot: 1 }
+};
+const DIR = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0], n: [0, 0] };
+const DNOM = v => v[0] === 0 && v[1] === 0 ? 'n' : v[0] === 0 ? (v[1] < 0 ? 'u' : 'd') : (v[0] < 0 ? 'l' : 'r');
+const esValv = c => !!VD[c.t], esCil = c => c.t === 'cse' || c.t === 'cde';
+const fmt = x => String(Math.round(x * 10) / 10).replace('.', ',');
+
+/* ---------- Geometria ---------- */
+function vgeo(c) {
+  const d = VD[c.t], L = -40 * d.rest, R = (d.n - d.rest) * 40, offMin = (d.rest - d.n + 1) * 40, offMax = d.rest * 40;
+  return { d, L, R, pl: L + offMin - 30, pr: R + offMax + 30 };
+}
+function rotP(c, x, y) {
+  const o = OD[c.t]; const r = ((c.rot || 0) % 360 + 360) % 360; if (!o || !o.rot || !r) return [x, y];
+  const cx = o.w / 2, cy = o.h / 2, dx = x - cx, dy = y - cy;
+  const q = r === 90 ? [-dy, dx] : r === 180 ? [-dx, -dy] : [dy, -dx];
+  return [q[0] + cx, q[1] + cy];
+}
+function rotD(c, d) { const v = DIR[d]; const a = rotP(c, v[0] + (OD[c.t] ? OD[c.t].w / 2 : 0), v[1] + (OD[c.t] ? OD[c.t].h / 2 : 0)); const o = OD[c.t]; return o ? DNOM([Math.round(a[0] - o.w / 2), Math.round(a[1] - o.h / 2)]) : d; }
+function ports(c) {
+  const out = [];
+  if (esValv(c)) {
+    const g = vgeo(c);
+    for (const id in g.d.P) { const [x, y] = g.d.P[id]; out.push({ id, x: c.x + x, y: c.y + y, d: y === 0 ? 'u' : 'd', k: g.d.ex.includes(id) ? 'ex' : 'v' }); }
+    if (c.L === 'pilot') out.push({ id: 'pL', x: c.x + g.pl, y: c.y + 20, d: 'l', k: 'pil' });
+    if (c.R === 'pilot') out.push({ id: 'pR', x: c.x + g.pr, y: c.y + 20, d: 'r', k: 'pil' });
+  } else {
+    const o = OD[c.t];
+    o.ports.forEach(([id, x, y, d]) => { const p = rotP(c, x, y); out.push({ id, x: c.x + p[0], y: c.y + p[1], d: d === 'n' ? 'n' : rotD(c, d), k: c.t === 'font' ? 'src' : c.t === 'escap' ? 'exc' : esCil(c) ? 'cil' : 'v' }); });
+  }
+  return out;
+}
+function caixa(c) { // caixa en coordenades absolutes
+  if (esValv(c)) { const g = vgeo(c); return [c.x + g.pl - 4, c.y - 14, c.x + g.pr + 4, c.y + 56]; }
+  if (esCil(c)) return [c.x - 26, c.y - 30, c.x + 222, c.y + 46];
+  const o = OD[c.t];
+  if (c.t === 'nus') return [c.x - 6, c.y - 6, c.x + 6, c.y + 6];
+  const a = rotP(c, 0, 0), b = rotP(c, o.w, o.h);
+  return [c.x + Math.min(a[0], b[0]) - 4, c.y + Math.min(a[1], b[1]) - 4, c.x + Math.max(a[0], b[0]) + 4, c.y + Math.max(a[1], b[1]) + 4];
+}
+
+/* ---------- Motor de simulació ---------- */
+class Sim {
+  constructor(circ) { this.c = circ; this.build(); this.reset(); }
+  build() {
+    const par = {}, f = k => { while (par[k] !== k) { par[k] = par[par[k]]; k = par[k]; } return k; };
+    this.byId = {}; this.pt = {};
+    this.c.comps.forEach(c => { this.byId[c.id] = c; ports(c).forEach(p => { const k = c.id + '.' + p.id; par[k] = k; this.pt[k] = p; }); });
+    this.c.tubs.forEach(t => { if (par[t.a] && par[t.b]) par[f(t.a)] = f(t.b); });
+    this.node = {}; for (const k in par) this.node[k] = f(k);
+    this.N = k => this.node[k];
+  }
+  reset() {
+    this.st = {}; this.P = {}; this.S = {}; this.E = {}; this.t = 0; this.ev = [];
+    this.c.comps.forEach(c => {
+      const s = { man: { L: 0, R: 0 }, tacc: 0, pos: 0, at: 0, v: 0 };
+      if (esValv(c)) { s.s = VD[c.t].rest; s.off = 0; }
+      this.st[c.id] = s;
+    });
+    this.solve(0); this.solve(0);
+  }
+  cil(lab) { return this.c.comps.find(c => esCil(c) && (c.lab || '').toUpperCase() === String(lab).toUpperCase()); }
+  sensor(sn) {
+    if (!sn) return false; const m = /^([a-zA-Z])\s*([01])$/.exec(sn.trim()); if (!m) return false;
+    const c = this.cil(m[1]); if (!c) return false; const p = this.st[c.id].pos;
+    return m[2] === '1' ? p >= 0.995 : p <= 0.005;
+  }
+  actiu(c, side, P) {
+    const t = c[side], s = this.st[c.id];
+    if (!t || t === 'molla') return false;
+    if (MANUAL.has(t)) return !!s.man[side];
+    if (t === 'rodet') return this.sensor(c['s' + side]);
+    if (t === 'pilot') { const on = !!P[this.N(c.id + '.p' + side)]; if (side === 'L' && c.delay > 0) return on && s.tacc >= c.delay; return on; }
+    return false;
+  }
+  estatValv(c, P) {
+    const d = VD[c.t], s = this.st[c.id], L = this.actiu(c, 'L', P), R = this.actiu(c, 'R', P);
+    if (d.n === 3) return L && !R ? 0 : R && !L ? 2 : 1;
+    if (L && !R) return 0; if (R && !L) return 1;
+    if (!L && !R) { if (c.R === 'molla') return 1; if (c.L === 'molla') return 0; }
+    return s.s;
+  }
+  arestes(P) {
+    const E = [], ad = (a, b, f) => { if (a && b && a !== b) E.push([a, b, f]); }, bi = (a, b, f) => { ad(a, b, f); ad(b, a, f); };
+    const src = new Set(), exh = new Set(); this.exOwn = {};
+    this.c.comps.forEach(c => {
+      const N = p => this.N(c.id + '.' + p);
+      if (esValv(c)) {
+        const d = VD[c.t]; d.ex.forEach(e => { exh.add(N(e)); this.exOwn[N(e)] = c.lab || c.id; });
+        d.sq[this.st[c.id].s].c.forEach(([a, b]) => bi(N(a), N(b), 1));
+      } else if (c.t === 'font') src.add(N('1'));
+      else if (c.t === 'escap') { exh.add(N('1')); this.exOwn[N('1')] = "l'escapament"; }
+      else if (c.t === 'anti') ad(N('1'), N('2'), 1);
+      else if (c.t === 'regul') { const k = Math.max(0.03, Math.min(1, c.k == null ? 0.3 : c.k)); ad(N('1'), N('2'), 1); ad(N('2'), N('1'), k); }
+      else if (c.t === 'selec') {
+        const x = P[N('X')], y = P[N('Y')];
+        if (x) ad(N('X'), N('A'), 1); if (y) ad(N('Y'), N('A'), 1);
+        if (!x && !y) { ad(N('A'), N('X'), 1); ad(N('A'), N('Y'), 1); }
+      } else if (c.t === 'simult') {
+        const x = P[N('X')], y = P[N('Y')];
+        if (x && y) { ad(N('X'), N('A'), 1); ad(N('Y'), N('A'), 1); }
+        else { if (!x) ad(N('A'), N('X'), 1); if (!y) ad(N('A'), N('Y'), 1); }
+      }
+    });
+    return { E, src, exh };
+  }
+  ample(E, ini, rev) { // camí més ample (màxim del mínim)
+    const W = {}; ini.forEach(n => W[n] = 1);
+    for (let it = 0, canvi = true; canvi && it < 200; it++) {
+      canvi = false;
+      for (const [a, b, f] of E) { const [u, v] = rev ? [b, a] : [a, b]; if (W[u] > 0) { const w = Math.min(W[u], f); if (!(W[v] >= w)) { W[v] = w; canvi = true; } } }
+    }
+    return W;
+  }
+  solve(dt) {
+    const prev = this.P; let P = Object.assign({}, prev), S = {}, Ex = {}, fugues = [];
+    for (let it = 0; it < 25; it++) {
+      const { E, src, exh } = this.arestes(P);
+      S = this.ample(E, src, false); Ex = this.ample(E, exh, true);
+      // fuga: si l'aire de la font arriba directament a un escapament, la pressió cau
+      const fuga = new Set(); fugues = [];
+      exh.forEach(e => { if (S[e] > 0 && !src.has(e)) { fugues.push(this.exOwn[e]); const pila = [e]; fuga.add(e); while (pila.length) { const u = pila.pop(); for (const [a, b] of E) if (b === u && !fuga.has(a) && !src.has(a)) { fuga.add(a); pila.push(a); } } } });
+      const nP = {};
+      for (const k in this.node) { const n = this.node[k]; if (n in nP) continue; nP[n] = fuga.has(n) ? 0 : S[n] > 0 ? 1 : Ex[n] > 0 ? 0 : (prev[n] || 0); }
+      let canvi = false;
+      for (const n in nP) if ((nP[n] || 0) !== (P[n] || 0)) canvi = true;
+      P = nP;
+      this.c.comps.forEach(c => { if (esValv(c)) { const s = this.estatValv(c, P); if (s !== this.st[c.id].s) { this.st[c.id].s = s; canvi = true; } } });
+      if (!canvi) break;
+    }
+    this.P = P; this.S = S; this.E = Ex; this.fugues = [...new Set(fugues)];
+    // temporitzadors i cilindres
+    this.c.comps.forEach(c => {
+      const s = this.st[c.id];
+      if (esValv(c)) {
+        if (c.L === 'pilot' && c.delay > 0) { if (P[this.N(c.id + '.pL')]) s.tacc += dt; else s.tacc = 0; }
+        const obj = (VD[c.t].rest - s.s) * 40; s.off = QUIET || !dt ? obj : obj > s.off ? Math.min(obj, s.off + dt * 400) : Math.max(obj, s.off - dt * 400);
+      }
+      if (esCil(c) && dt) {
+        const A = this.N(c.id + '.A'), B = c.t === 'cde' ? this.N(c.id + '.B') : null;
+        const pa = !!P[A], pb = B ? !!P[B] : false; let v = 0;
+        if (c.t === 'cse') v = pa ? (S[A] || 0) : -(Ex[A] || 0);
+        else if (pa && !pb) v = Math.min(S[A] || 0, Ex[B] || 0);
+        else if (pb && !pa) v = -Math.min(S[B] || 0, Ex[A] || 0);
+        s.v = v;
+        const T = MEDI[this.c.medi || 'aire'].T;
+        s.pos = Math.max(0, Math.min(1, s.pos + v * dt / T));
+        const lab = (c.lab || '?').toUpperCase();
+        if (s.pos >= 0.995 && s.at !== 1) { s.at = 1; this.ev.push(lab + '+'); }
+        else if (s.pos <= 0.005 && s.at === 1) { s.at = 0; this.ev.push(lab + '-'); }
+      }
+    });
+  }
+  step(dt) { this.t += dt; this.solve(dt); }
+  ple(cid, pid) { return !!this.P[this.N(cid + '.' + pid)]; }
+}
+
+/* ---------- Dibuix ---------- */
+const DEFS = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+<pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eee" stroke-width="1"/></pattern>
+<pattern id="gr2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#ddd" stroke-width="1"/></pattern></defs>`;
+const zig = (x1, x2, y, a, n) => { let p = `${x1},${y}`; const d = (x2 - x1) / n; for (let k = 1; k < n; k++) p += ` ${x1 + k * d},${y + (k % 2 ? -a : a)}`; return p + ` ${x2},${y}`; };
+const txt = (x, y, t, a = 'start', sz = 12, w = 700, col = '#000') => `<text x="${x}" y="${y}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="${sz}" font-weight="${w}" text-anchor="${a}" fill="${col}">${t}</text>`;
+const LN = 'stroke="#000" stroke-width="1.8" fill="none"';
+function dibAct(t, e, s, on, medi, extra) { // e = vora del cos, s = -1 esquerra / +1 dreta
+  const X = d => e + s * d, col = on ? '#1155cc' : '#000', f = on ? '#1155cc' : '#fff';
+  let g = '';
+  if (t === 'molla') g = `<polyline points="${zig(e, X(22), 20, 7, 6)}" ${LN}/>`;
+  else if (t === 'polsador') g = `<line x1="${e}" y1="20" x2="${X(12)}" y2="20" stroke="${col}" stroke-width="2"/><path d="M${X(12)},11 A9,9 0 0 ${s < 0 ? 0 : 1} ${X(12)},29 Z" fill="${f}" stroke="${col}" stroke-width="2"/>`;
+  else if (t === 'palanca') g = `<line x1="${e}" y1="20" x2="${X(8)}" y2="20" stroke="${col}" stroke-width="2"/><line x1="${X(8)}" y1="20" x2="${X(20)}" y2="5" stroke="${col}" stroke-width="2"/><circle cx="${X(21)}" cy="4" r="3.5" fill="${col}"/>`;
+  else if (t === 'pedal') g = `<line x1="${e}" y1="20" x2="${X(8)}" y2="20" stroke="${col}" stroke-width="2"/><line x1="${X(8)}" y1="8" x2="${X(8)}" y2="32" stroke="${col}" stroke-width="2"/><line x1="${X(8)}" y1="32" x2="${X(22)}" y2="10" stroke="${col}" stroke-width="3"/>`;
+  else if (t === 'rodet') g = `<line x1="${e}" y1="20" x2="${X(12)}" y2="20" stroke="${col}" stroke-width="2"/><circle cx="${X(17)}" cy="20" r="5" fill="${f}" stroke="${col}" stroke-width="2"/>` + (extra ? txt(X(17), 8, extra, 'middle', 11, 700, '#990000') : '');
+  else if (t === 'pilot') { const fill = medi === 'oli' ? (on ? '#1155cc' : '#000') : f; g = `<path d="M${e},20 L${X(10)},13 L${X(10)},27 Z" fill="${fill}" stroke="${col}" stroke-width="1.8"/>`; }
+  else if (t === 'electro') g = `<line x1="${e}" y1="20" x2="${X(4)}" y2="20" stroke="${col}" stroke-width="2"/><rect x="${Math.min(X(4), X(14))}" y="11" width="10" height="18" fill="${on ? '#c9daf8' : '#fff'}" stroke="${col}" stroke-width="1.8"/><line x1="${X(4)}" y1="27" x2="${X(14)}" y2="13" stroke="${col}" stroke-width="1.5"/>`;
+  return g;
+}
+function dibValv(c, st, medi, ctx = {}) {
+  const g = vgeo(c), d = g.d, off = st ? st.off : 0, sAct = st ? st.s : d.rest;
+  let o = '';
+  // escapaments fixos
+  d.ex.forEach(e => {
+    const x = d.P[e][0];
+    if (medi === 'oli') o += `<line x1="${x}" y1="40" x2="${x}" y2="48" stroke="#000" stroke-width="1.8"/><path d="M${x - 7},46 v8 h14 v-8" ${LN}/>`;
+    else o += `<line x1="${x}" y1="40" x2="${x}" y2="45" stroke="#000" stroke-width="1.8"/><path d="M${x - 5},45 h10 l-5,8 z" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+  });
+  // cos (quadres)
+  let b = '';
+  for (let j = 0; j < d.n; j++) {
+    const x0 = (j - d.rest) * 40 + off;
+    b += `<rect x="${x0}" y="0" width="40" height="40" fill="${j === sAct && st ? '#fff' : '#fff'}" stroke="#000" stroke-width="2"/>`;
+    d.sq[j].c.forEach(([p, q]) => { const A = d.P[p], B = d.P[q]; b += `<line x1="${x0 + A[0]}" y1="${A[1] ? 37 : 3}" x2="${x0 + B[0]}" y2="${B[1] ? 34 : 6}" stroke="#000" stroke-width="1.6" marker-end="url(#ah)"/>`; });
+    (d.sq[j].b || []).forEach(p => { const A = d.P[p], y0 = A[1] ? 40 : 0, y1 = A[1] ? 30 : 10; b += `<line x1="${x0 + A[0]}" y1="${y0}" x2="${x0 + A[0]}" y2="${y1}" stroke="#000" stroke-width="1.6"/><line x1="${x0 + A[0] - 5}" y1="${y1}" x2="${x0 + A[0] + 5}" y2="${y1}" stroke="#000" stroke-width="1.6"/>`; });
+  }
+  const eL = g.L + off, eR = g.R + off;
+  const onL = ctx.onL, onR = ctx.onR;
+  b += dibAct(c.L || 'molla', eL, -1, onL, medi, c.L === 'rodet' && c.sL !== c.lab ? c.sL : '');
+  b += dibAct(c.R || 'molla', eR, 1, onR, medi, c.R === 'rodet' && c.sR !== c.lab ? c.sR : '');
+  if (d.n === 3) { if (c.L !== 'molla') b += `<polyline points="${zig(eL, eL - 16, 36, 3, 5)}" stroke="#000" stroke-width="1.2" fill="none"/>`; if (c.R !== 'molla') b += `<polyline points="${zig(eR, eR + 16, 36, 3, 5)}" stroke="#000" stroke-width="1.2" fill="none"/>`; }
+  // zones per accionar
+  if (MANUAL.has(c.L)) b += `<rect data-act="${c.id}:L" x="${eL - 30}" y="-6" width="${30 + 20}" height="52" fill="transparent"/>`;
+  if (MANUAL.has(c.R)) b += `<rect data-act="${c.id}:R" x="${eR - 20}" y="-6" width="50" height="52" fill="transparent"/>`;
+  o += `<g>${b}</g>`;
+  // línies de pilotatge
+  const pc = ctx.pilL ? ctx.on : '#000';
+  if (c.L === 'pilot') o += `<line x1="${g.pl}" y1="20" x2="${eL - 10}" y2="20" stroke="${ctx.pilL ? ctx.on : '#000'}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+  if (c.R === 'pilot') o += `<line x1="${g.pr}" y1="20" x2="${eR + 10}" y2="20" stroke="${ctx.pilR ? ctx.on : '#000'}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+  // números d'orificis
+  for (const id in d.P) { if (d.ex.includes(id) && medi !== 'oli') continue; const [x, y] = d.P[id]; o += txt(x + 3, y ? 52 : -3, id, 'start', 9, 400, '#555'); }
+  if (c.L === 'pilot') o += txt(g.pl + 2, 14, d.pil[0], 'start', 9, 400, '#555');
+  if (c.R === 'pilot') o += txt(g.pr - 2, 14, d.pil[1], 'end', 9, 400, '#555');
+  // temporitzador
+  if (c.L === 'pilot' && c.delay > 0) {
+    const x1 = g.pl + 8, x2 = g.R + 10;
+    o += `<rect x="${x1}" y="-10" width="${x2 - x1 + 40}" height="60" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+    const fr = ctx.tacc != null && ctx.tacc > 0 ? Math.min(1, ctx.tacc / c.delay) : 0;
+    o += `<rect x="${x1 + 4}" y="27" width="14" height="14" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="${x1 + 4}" y="${41 - 14 * fr}" width="14" height="${14 * fr}" fill="#c9daf8"/>`;
+    o += txt(x2 + 38, -14, '⏱ ' + fmt(c.delay) + ' s', 'end', 11, 700, '#990000');
+  }
+  if (c.lab) o += txt(g.L + off - 4, -6, c.lab, 'end', 13, 700);
+  return o;
+}
+function dibCil(c, st, medi, ctx = {}) {
+  const m = MEDI[medi], pos = st ? st.pos : 0, px = 8 + pos * 80, tip = 130 + pos * 80;
+  let o = `<rect x="0" y="0" width="120" height="40" fill="#fff"/>`;
+  if (ctx.pa) o += `<rect x="0" y="0" width="${px}" height="40" fill="${m.tint}"/>`;
+  if (ctx.pb) o += `<rect x="${px + 8}" y="0" width="${112 - px}" height="40" fill="${m.tint}"/>`;
+  o += `<rect x="0" y="0" width="120" height="40" fill="none" stroke="#000" stroke-width="2.5"/>`;
+  if (c.t === 'cse') o += `<polyline points="${zig(px + 8, 120, 20, 12, 8)}" fill="none" stroke="#555" stroke-width="1.6"/><line x1="110" y1="40" x2="110" y2="45" stroke="#000" stroke-width="1.5"/>`;
+  o += `<rect x="${px + 4}" y="15" width="${tip - px - 4}" height="10" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="${tip}" y="8" width="6" height="24" fill="#555"/><rect x="${px}" y="2" width="8" height="36" fill="#666" stroke="#000" stroke-width="1.5"/>`;
+  (ctx.sens || []).forEach(([nom, on]) => {
+    const x = nom.endsWith('1') ? 213 : 133;
+    o += `<line x1="${x}" y1="-14" x2="${x}" y2="2" stroke="${on ? '#1155cc' : '#990000'}" stroke-width="2"/>` + txt(x, -18, nom, 'middle', 11, 700, on ? '#1155cc' : '#990000');
+  });
+  o += txt(-8, 27, c.lab || '', 'end', 18, 700);
+  return o;
+}
+function dibAltres(c, st, medi, ctx = {}) {
+  const t = c.t; let o = '';
+  if (t === 'font') {
+    if (medi === 'oli') o = `<line x1="10" y1="0" x2="10" y2="6" stroke="#000" stroke-width="1.8"/><circle cx="10" cy="15" r="9" fill="#fff" stroke="#000" stroke-width="1.8"/><path d="M10,6 l-4,6 h8 z" fill="#000"/><line x1="10" y1="24" x2="10" y2="27" stroke="#000" stroke-width="1.8"/><path d="M2,25 v6 h16 v-6" ${LN}/>`;
+    else o = `<line x1="10" y1="0" x2="10" y2="7" stroke="#000" stroke-width="1.8"/><circle cx="10" cy="16" r="9" fill="#fff" stroke="#000" stroke-width="1.8"/><path d="M10,10 l-5,8 h10 z" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+  } else if (t === 'escap') {
+    if (medi === 'oli') o = `<line x1="10" y1="0" x2="10" y2="10" stroke="#000" stroke-width="1.8"/><path d="M2,8 v10 h16 v-10" ${LN}/>`;
+    else o = `<line x1="10" y1="0" x2="10" y2="8" stroke="#000" stroke-width="1.8"/><path d="M4,8 h12 l-6,10 z" fill="#fff" stroke="#000" stroke-width="1.5"/>`;
+  } else if (t === 'nus') o = `<circle cx="0" cy="0" r="4" fill="#000"/>`;
+  else if (t === 'anti') o = `<line x1="0" y1="10" x2="14" y2="10" stroke="#000" stroke-width="1.8"/><path d="M14,10 L26,3 M14,10 L26,17" ${LN}/><circle cx="26" cy="10" r="6" fill="#fff" stroke="#000" stroke-width="1.8"/><line x1="32" y1="10" x2="40" y2="10" stroke="#000" stroke-width="1.8"/>`;
+  else if (t === 'regul') o = `<rect x="2" y="2" width="36" height="36" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="20" x2="40" y2="20" stroke="#000" stroke-width="1.8"/><line x1="8" y1="20" x2="8" y2="34" stroke="#000" stroke-width="1.5"/><line x1="32" y1="20" x2="32" y2="34" stroke="#000" stroke-width="1.5"/><line x1="8" y1="34" x2="32" y2="34" stroke="#000" stroke-width="1.5"/><path d="M15,16 Q20,22 25,16 M15,24 Q20,18 25,24" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="12" y1="30" x2="29" y2="8" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/><path d="M13,34 L22,29 M13,34 L22,39" stroke="#000" stroke-width="1.3" fill="none"/><circle cx="23" cy="34" r="3.5" fill="#fff" stroke="#000" stroke-width="1.3"/>`;
+  else if (t === 'selec' || t === 'simult') {
+    o = `<rect x="0" y="0" width="40" height="20" fill="#fff" stroke="#000" stroke-width="1.8"/><line x1="20" y1="0" x2="20" y2="5" stroke="#000" stroke-width="1.5"/>`;
+    const x = ctx.x, y = ctx.y;
+    if (t === 'selec') { const bx = x && !y ? 32 : y && !x ? 8 : 20; o += `<path d="M3,4 l6,6 l-6,6 M37,4 l-6,6 l6,6" ${LN}/><circle cx="${bx}" cy="10" r="5.5" fill="#333"/>`; }
+    else { const sx = x && !y ? 6 : y && !x ? -6 : 0; o += `<g transform="translate(${sx},0)"><rect x="9" y="4" width="5" height="12" fill="#333"/><rect x="26" y="4" width="5" height="12" fill="#333"/><line x1="14" y1="10" x2="26" y2="10" stroke="#333" stroke-width="2.5"/></g>`; }
+  }
+  return o;
+}
+function dibComp(c, sim, medi) {
+  const st = sim ? sim.st[c.id] : null;
+  if (esValv(c)) {
+    const ctx = {};
+    if (sim) { ctx.onL = sim.actiu(c, 'L', sim.P); ctx.onR = sim.actiu(c, 'R', sim.P); ctx.pilL = c.L === 'pilot' && sim.ple(c.id, 'pL'); ctx.pilR = c.R === 'pilot' && sim.ple(c.id, 'pR'); ctx.on = MEDI[medi].on; ctx.tacc = st.tacc; }
+    return `<g transform="translate(${c.x},${c.y})">${dibValv(c, st, medi, ctx)}</g>`;
+  }
+  if (esCil(c)) {
+    const ctx = { sens: [] };
+    if (sim) { ctx.pa = sim.ple(c.id, 'A'); ctx.pb = c.t === 'cde' && sim.ple(c.id, 'B'); }
+    const l = (c.lab || '').toLowerCase();
+    const usats = new Set(); W.comps.forEach(v => { if (esValv(v)) ['L', 'R'].forEach(sd => { if (v[sd] === 'rodet' && v['s' + sd]) usats.add(v['s' + sd].trim().toLowerCase()); }); });
+    [l + '0', l + '1'].forEach(n => { if (usats.has(n)) ctx.sens.push([n, sim ? sim.sensor(n) : false]); });
+    return `<g transform="translate(${c.x},${c.y})">${dibCil(c, st, medi, ctx)}</g>`;
+  }
+  const o = OD[c.t], ctx = {};
+  if (sim && (c.t === 'selec' || c.t === 'simult')) { ctx.x = sim.ple(c.id, 'X'); ctx.y = sim.ple(c.id, 'Y'); }
+  let r = `<g transform="translate(${c.x},${c.y})${c.rot && o.rot ? ` rotate(${c.rot} ${o.w / 2} ${o.h / 2})` : ''}">${dibAltres(c, st, medi, ctx)}</g>`;
+  if (c.t === 'regul') { const b = caixa(c); r += txt(b[2] + 2, (b[1] + b[3]) / 2 + 4, (c.lab ? c.lab + ' ' : '') + Math.round((c.k == null ? 0.3 : c.k) * 100) + '%', 'start', 11, 700, '#555'); }
+  return r;
+}
+
+/* ---------- Tubs ---------- */
+function portAbs(key) { const [id, p] = key.split('.'); const c = W.comps.find(c => c.id === id); if (!c) return null; return ports(c).find(q => q.id === p) || null; }
+function ruta(t) {
+  const a = portAbs(t.a), b = portAbs(t.b); if (!a || !b) return null;
+  const v = DIR[a.d], w = DIR[b.d], S = 10;
+  const pts = [[a.x, a.y]]; if (a.d !== 'n') pts.push([a.x + v[0] * S, a.y + v[1] * S]);
+  (t.via || []).forEach(p => pts.push(p));
+  if (b.d !== 'n') pts.push([b.x + w[0] * S, b.y + w[1] * S]); pts.push([b.x, b.y]);
+  return orto(pts, a.d === 'u' || a.d === 'd' || a.d === 'n');
+}
+function orto(pts, vert) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const p = out[out.length - 1], q = pts[i];
+    if (p[0] !== q[0] && p[1] !== q[1]) { out.push(vert ? [p[0], q[1]] : [q[0], p[1]]); vert = !vert; }
+    else if (p[0] === q[0] && p[1] !== q[1]) vert = true; else if (p[1] === q[1] && p[0] !== q[0]) vert = false;
+    out.push(q);
+  }
+  const s = [out[0]];
+  for (let i = 1; i < out.length; i++) { const q = out[i], p = s[s.length - 1]; if (p[0] === q[0] && p[1] === q[1]) continue; if (s.length > 1) { const o = s[s.length - 2]; if ((o[0] === p[0] && p[0] === q[0]) || (o[1] === p[1] && p[1] === q[1])) s.pop(); } s.push(q); }
+  return s;
+}
+
+/* ---------- Circuits model ---------- */
+let NID = 1;
+function mk(medi, comps, tubs) {
+  const C = { medi, comps: [], tubs: [] };
+  comps.forEach(([id, t, x, y, p]) => C.comps.push(Object.assign({ id, t, x, y }, p || {})));
+  tubs.forEach(([a, b, via]) => C.tubs.push({ a, b, via: via || [] }));
+  return C;
+}
+const P32 = (lab, L, R, extra) => Object.assign({ lab, L, R: R || 'molla' }, extra || {});
+const MODELS = [
+  { id: 'se', g: 'aire', nom: '1. Control directe - simple efecte', desc: "Una vàlvula <b>3/2 NT</b> de polsador comanda directament un cilindre de <b>simple efecte</b>.", obs: "Mantén premut S1: l'aire va de 1 a 2 i el vàstag surt. Deixa'l anar: la molla torna la vàlvula a repòs, l'aire del cilindre surt per 3 i la molla del cilindre fa tornar el vàstag.",
+    c: () => mk('aire', [['A', 'cse', 390, 80, { lab: 'A' }], ['S1', 'v32nc', 380, 260, P32('S1', 'polsador')], ['F1', 'font', 380, 340]], [['S1.2', 'A.A'], ['S1.1', 'F1.1']]) },
+  { id: 'de', g: 'aire', nom: '2. Control directe - doble efecte', desc: "Una vàlvula <b>5/2</b> de palanca amb enclavament comanda un cilindre de <b>doble efecte</b>.", obs: "Clica la palanca: queda enclavada, l'aire entra per 4 a la cambra del darrere i el vàstag surt. Torna-la a clicar: l'aire entra per 2 a la cambra del davant i el vàstag torna amb força, sense molla.",
+    c: () => mk('aire', [['A', 'cde', 340, 80, { lab: 'A' }], ['V1', 'v52', 380, 260, P32('V1', 'palanca')], ['F1', 'font', 390, 340]], [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1']]) },
+  { id: 'ind', g: 'aire', nom: '3. Control indirecte (pilotatge)', desc: "Control <b>indirecte</b>: la vàlvula petita S1 no mou el cilindre. Envia un senyal d'aire al pilotatge <b>14</b> de la vàlvula de potència V1.", obs: "Mantén premut S1 i mira la línia de pilotatge (discontínua). Així es comanden cilindres grossos amb polsadors petits i lluny de la màquina.",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v52', 380, 240, P32('V1', 'pilot')], ['F1', 'font', 390, 320], ['S1', 'v32nc', 220, 360, P32('S1', 'polsador')], ['F2', 'font', 220, 440]],
+      [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1'], ['S1.2', 'V1.pL'], ['S1.1', 'F2.1']]) },
+  { id: 'o', g: 'aire', nom: '4. Funció O (selectora)', taula: ['O', ['S1', 'S2'], 'A'], desc: "Funció <b>O</b>: el cilindre surt si es prem <b>S1 o S2</b>. La vàlvula selectora tapa l'entrada que no té pressió perquè l'aire no s'escapi per l'altre polsador.", obs: "Prova S1, S2 i tots dos alhora. Mira com es mou la bola de la vàlvula selectora.",
+    c: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }], ['O1', 'selec', 380, 180], ['S1', 'v32nc', 240, 280, P32('S1', 'polsador')], ['S2', 'v32nc', 520, 280, P32('S2', 'polsador')], ['F1', 'font', 240, 360], ['F2', 'font', 520, 360]],
+      [['O1.A', 'A.A'], ['S1.2', 'O1.X'], ['S2.2', 'O1.Y'], ['S1.1', 'F1.1'], ['S2.1', 'F2.1']]) },
+  { id: 'i', g: 'aire', nom: '5. Funció I - premsa a dues mans', taula: ['I', ['S1', 'S2'], 'A'], desc: "Funció <b>I</b>: premsa amb <b>seguretat a dues mans</b>. La vàlvula de simultaneïtat només dona senyal si arriba aire per les dues entrades, i aquest senyal pilota la vàlvula de potència V1.", obs: "Prem només S1 (o només S2): no passa res. Prem-los tots dos: el vàstag surt. Així l'operari no pot tenir les mans sota la premsa.",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v52', 380, 240, P32('V1', 'pilot')], ['F1', 'font', 390, 320], ['I1', 'simult', 180, 300], ['S1', 'v32nc', 80, 400, P32('S1', 'polsador')], ['S2', 'v32nc', 280, 400, P32('S2', 'polsador')], ['F2', 'font', 80, 480], ['F3', 'font', 280, 480]],
+      [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1'], ['I1.A', 'V1.pL'], ['S1.2', 'I1.X'], ['S2.2', 'I1.Y'], ['S1.1', 'F2.1'], ['S2.1', 'F3.1']]) },
+  { id: 'no', g: 'aire', nom: '6. Funció NO (negació)', taula: ['NO', ['S1'], 'A'], desc: "Funció <b>NO</b>: una vàlvula <b>3/2 normalment oberta</b> (V1) pilotada per S1. En repòs deixa passar l'aire i el vàstag és fora; quan arriba el senyal de S1, talla l'aire i el vàstag torna.", obs: "Prem S1 i mira com el vàstag torna. La sortida és la contrària de l'entrada: 1 → 0 i 0 → 1.",
+    c: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }], ['V1', 'v32na', 380, 240, P32('V1', 'pilot')], ['F1', 'font', 380, 320], ['S1', 'v32nc', 220, 360, P32('S1', 'polsador')], ['F2', 'font', 220, 440]],
+      [['V1.2', 'A.A'], ['V1.1', 'F1.1'], ['S1.2', 'V1.pL'], ['S1.1', 'F2.1']]) },
+  { id: 'vel', g: 'aire', nom: '7. Regulació de velocitat', desc: "Dues <b>reguladores de cabal unidireccionals</b> frenen l'aire que <b>surt</b> del cilindre (regulació a l'escapament). L'aire que entra hi passa lliure per l'antiretorn.", obs: "Canvia l'obertura de les reguladores als Comandaments. R2 frena la sortida del vàstag i R1, la tornada.",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['R1', 'regul', 330, 150, { rot: 270, k: 1, lab: 'R1' }], ['R2', 'regul', 430, 150, { rot: 270, k: 0.25, lab: 'R2' }], ['V1', 'v52', 380, 280, P32('V1', 'palanca')], ['F1', 'font', 390, 360]],
+      [['V1.4', 'R1.1'], ['V1.2', 'R2.1'], ['R1.2', 'A.A'], ['R2.2', 'A.B'], ['V1.1', 'F1.1']]) },
+  { id: 'auto', g: 'aire', nom: '8. Retorn automàtic (final de carrera)', desc: "S1 dona l'ordre de sortida i el <b>final de carrera a1</b> (rodet), quan el vàstag arriba a fora, dona l'ordre de tornada. V1 és <b>biestable</b>: pilotada pels dos costats, recorda l'última ordre.", obs: "Dona un toc curt a S1: el vàstag fa un cicle sencer tot sol. Si mantens S1 premut, què passa en arribar a a1?",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v52', 380, 240, { lab: 'V1', L: 'pilot', R: 'pilot' }], ['F1', 'font', 390, 320], ['S1', 'v32nc', 220, 360, P32('S1', 'polsador')], ['F2', 'font', 220, 440], ['a1', 'v32nc', 560, 360, P32('a1', 'rodet', 'molla', { sL: 'a1' })], ['F3', 'font', 560, 440]],
+      [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1'], ['S1.2', 'V1.pL'], ['S1.1', 'F2.1'], ['a1.2', 'V1.pR'], ['a1.1', 'F3.1']]) },
+  { id: 'cicle', g: 'aire', nom: '9. Cicle continu (vaivé)', desc: "Mentre la palanca S1 està enclavada, el vàstag va i ve sense parar. Surt si S1 <b>I</b> a0 (vàstag a dins); torna quan arriba a <b>a1</b>.", obs: "Enclava S1 i deixa'l fer uns quants cicles. Desenclava'l a mitja sortida: el vàstag acaba el cicle i s'atura a dins.",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v52', 380, 240, { lab: 'V1', L: 'pilot', R: 'pilot' }], ['F1', 'font', 390, 320], ['I1', 'simult', 200, 300], ['S1', 'v32nc', 100, 400, P32('S1', 'palanca')], ['F2', 'font', 100, 480], ['a0', 'v32nc', 300, 400, P32('a0', 'rodet', 'molla', { sL: 'a0' })], ['F3', 'font', 300, 480], ['a1', 'v32nc', 560, 360, P32('a1', 'rodet', 'molla', { sL: 'a1' })], ['F4', 'font', 560, 440]],
+      [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1'], ['I1.A', 'V1.pL'], ['S1.2', 'I1.X'], ['a0.2', 'I1.Y'], ['S1.1', 'F2.1'], ['a0.1', 'F3.1'], ['a1.2', 'V1.pR'], ['a1.1', 'F4.1']]) },
+  { id: 'temp', g: 'aire', nom: '10. Retorn temporitzat', desc: "Quan el vàstag arriba a <b>a1</b>, el <b>temporitzador</b> T1 (vàlvula 3/2 amb una reguladora i un petit dipòsit) espera uns segons abans d'enviar l'ordre de tornada.", obs: "Dona un toc a S1 i compta el temps que el vàstag és fora. Canvia el temps del temporitzador als Comandaments.",
+    c: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v52', 380, 240, { lab: 'V1', L: 'pilot', R: 'pilot' }], ['F1', 'font', 390, 320], ['S1', 'v32nc', 220, 360, P32('S1', 'polsador')], ['F2', 'font', 220, 440], ['T1', 'v32nc', 560, 340, P32('T1', 'pilot', 'molla', { delay: 3 })], ['F3', 'font', 560, 420], ['a1', 'v32nc', 660, 440, P32('a1', 'rodet', 'molla', { sL: 'a1' })], ['F4', 'font', 660, 520]],
+      [['V1.4', 'A.A'], ['V1.2', 'A.B'], ['V1.1', 'F1.1'], ['S1.2', 'V1.pL'], ['S1.1', 'F2.1'], ['T1.2', 'V1.pR'], ['T1.1', 'F3.1'], ['a1.2', 'T1.pL', [[480, 410]]], ['a1.1', 'F4.1']]) },
+  { id: 'seq', g: 'aire', nom: '11. Seqüència A+ B+ A- B-', desc: "Dos cilindres i dues vàlvules biestables. Cada <b>final de carrera</b> dona l'ordre del moviment següent: a1 → B+, b1 → A-, a0 → B-. S1 inicia el cicle si B és a dins (b0).", obs: "Dona un toc a S1 i segueix la seqüència. Si mantens S1 premut, el cicle es repeteix.",
+    c: () => mk('aire', [['A', 'cde', 200, 40, { lab: 'A' }], ['B', 'cde', 600, 40, { lab: 'B' }], ['VA', 'v52', 240, 220, { lab: 'VA', L: 'pilot', R: 'pilot' }], ['VB', 'v52', 640, 220, { lab: 'VB', L: 'pilot', R: 'pilot' }], ['F1', 'font', 250, 300], ['F2', 'font', 650, 300], ['I1', 'simult', 110, 320],
+      ['S1', 'v32nc', 60, 440, P32('S1', 'polsador')], ['b0', 'v32nc', 180, 440, P32('b0', 'rodet', 'molla', { sL: 'b0' })], ['b1', 'v32nc', 380, 440, P32('b1', 'rodet', 'molla', { sL: 'b1' })], ['a1', 'v32nc', 520, 440, P32('a1', 'rodet', 'molla', { sL: 'a1' })], ['a0', 'v32nc', 800, 440, P32('a0', 'rodet', 'molla', { sL: 'a0' })],
+      ['F3', 'font', 60, 520], ['F4', 'font', 180, 520], ['F5', 'font', 380, 520], ['F6', 'font', 520, 520], ['F7', 'font', 800, 520]],
+      [['VA.4', 'A.A'], ['VA.2', 'A.B'], ['VB.4', 'B.A'], ['VB.2', 'B.B'], ['VA.1', 'F1.1'], ['VB.1', 'F2.1'], ['I1.A', 'VA.pL'], ['S1.2', 'I1.X'], ['b0.2', 'I1.Y'], ['b1.2', 'VA.pR'], ['a1.2', 'VB.pL'], ['a0.2', 'VB.pR'],
+      ['S1.1', 'F3.1'], ['b0.1', 'F4.1'], ['b1.1', 'F5.1'], ['a1.1', 'F6.1'], ['a0.1', 'F7.1']]) },
+  { id: 'h1', g: 'oli', nom: '12. Gat hidràulic (simple efecte)', desc: "Un <b>grup hidràulic</b> (motor, bomba i dipòsit) envia oli a pressió al cilindre de <b>simple efecte</b> a través d'una vàlvula 3/2.", obs: "Mantén premut S1: l'oli entra i el vàstag surt. Deixa'l anar: l'oli torna al dipòsit. A diferència de l'aire, l'oli no es comprimeix i no s'escapa a l'atmosfera: torna al dipòsit.",
+    c: () => mk('oli', [['A', 'cse', 390, 80, { lab: 'A' }], ['S1', 'v32nc', 380, 260, P32('S1', 'polsador')], ['F1', 'font', 380, 340]], [['S1.2', 'A.A'], ['S1.1', 'F1.1']]) },
+  { id: 'h2', g: 'oli', nom: '13. Elevador amb vàlvula 4/3', desc: "Vàlvula <b>4/3 de centre tancat</b> amb palanca a cada costat. Al centre, tots els orificis estan tancats: l'oli queda atrapat i el cilindre <b>s'atura a qualsevol posició</b>.", obs: "Clica la palanca esquerra: el vàstag surt. Torna-la a clicar a mig camí: la vàlvula va al centre i el vàstag s'atura. La palanca dreta el fa tornar.",
+    c: () => mk('oli', [['A', 'cde', 340, 60, { lab: 'A' }], ['V1', 'v43', 380, 240, { lab: 'V1', L: 'palanca', R: 'palanca' }], ['F1', 'font', 380, 320]], [['V1.A', 'A.A'], ['V1.B', 'A.B'], ['V1.P', 'F1.1']]) },
+  { id: 'h3', g: 'oli', nom: '14. Elevador amb tornada frenada', desc: "Com l'anterior, però una <b>reguladora de cabal</b> frena l'oli que surt de la cambra del darrere. La tornada (baixada) és lenta i segura.", obs: "Compara la velocitat de sortida i de tornada. Canvia l'obertura de R1.",
+    c: () => mk('oli', [['A', 'cde', 340, 60, { lab: 'A' }], ['R1', 'regul', 330, 150, { rot: 270, k: 0.25, lab: 'R1' }], ['V1', 'v43', 380, 280, { lab: 'V1', L: 'palanca', R: 'palanca' }], ['F1', 'font', 380, 360]], [['V1.A', 'R1.1'], ['R1.2', 'A.A'], ['V1.B', 'A.B'], ['V1.P', 'F1.1']]) }
+];
+
+/* ---------- Exercicis ---------- */
+const EXS = [
+  { nom: "Porta d'un armari", niv: 'Bàsic', enun: "La porta d'un armari s'obre amb un cilindre de doble efecte <b>A</b>. Mentre es prem el polsador <b>S1</b> la porta s'obre (vàstag fora) i, en deixar-lo anar, es tanca.", pista: "Una vàlvula 5/2 accionada per polsador i retorn per molla. Una sortida a cada cambra.",
+    ini: () => mk('aire', [['A', 'cde', 340, 80, { lab: 'A' }]], []),
+    sol: () => { const c = MODELS[1].c(); c.comps[1].L = 'polsador'; c.comps[1].lab = 'S1'; return c; },
+    prova: [['set', { S1: 1 }], ['wait', 2], ['is', { A: 1 }, 'Amb S1 premut, el vàstag de A hauria de ser fora.'], ['set', { S1: 0 }], ['wait', 2], ['is', { A: 0 }, 'En deixar anar S1, el vàstag hauria de tornar.']] },
+  { nom: 'Control indirecte', niv: 'Bàsic', enun: "Un cilindre gros de simple efecte <b>A</b> s'ha de comandar a distància. Fes-ho amb un polsador petit <b>S1</b> (3/2) que pilota una vàlvula de potència <b>V1</b>.", pista: "S1 alimenta el pilotatge 12 de V1 (3/2 NT amb pilotatge i molla). V1 alimenta el cilindre.",
+    ini: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }]], []),
+    sol: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }], ['V1', 'v32nc', 380, 240, P32('V1', 'pilot')], ['F1', 'font', 380, 320], ['S1', 'v32nc', 220, 360, P32('S1', 'polsador')], ['F2', 'font', 220, 440]], [['V1.2', 'A.A'], ['V1.1', 'F1.1'], ['S1.2', 'V1.pL'], ['S1.1', 'F2.1']]),
+    cal: [c => c.comps.some(v => esValv(v) && (v.L === 'pilot' || v.R === 'pilot')), "Ha de ser indirecte: cal una vàlvula amb pilotatge."],
+    prova: [['set', { S1: 1 }], ['wait', 2], ['is', { A: 1 }, 'Amb S1 premut, el vàstag de A hauria de sortir.'], ['set', { S1: 0 }], ['wait', 2], ['is', { A: 0 }, 'En deixar anar S1, el vàstag hauria de tornar.']] },
+  { nom: 'Barrera des de dos llocs (O)', niv: 'Bàsic', enun: "La barrera d'un pàrquing (cilindre de simple efecte <b>A</b>) s'ha de poder obrir des de la caseta (<b>S1</b>) <b>o</b> des de l'entrada (<b>S2</b>).", pista: "Necessites una vàlvula selectora. Prova primer què passa si connectes els dos polsadors directament amb una T: per on s'escapa l'aire?",
+    ini: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }]], []), sol: () => MODELS[3].c(),
+    prova: [['is', { A: 0 }, 'Sense prémer res, el vàstag hauria de ser a dins.'], ['set', { S1: 1 }], ['wait', 2], ['is', { A: 1 }, 'Amb S1 premut, el vàstag hauria de sortir.'], ['set', { S1: 0 }], ['wait', 2], ['set', { S2: 1 }], ['wait', 2], ['is', { A: 1 }, 'Amb S2 premut, el vàstag hauria de sortir.'], ['set', { S2: 0 }], ['wait', 2], ['is', { A: 0 }, 'Sense prémer res, el vàstag hauria de tornar.']] },
+  { nom: 'Premsa amb seguretat (I)', niv: 'Bàsic', enun: "Una premsa (cilindre de doble efecte <b>A</b>) només ha de baixar si l'operari prem <b>S1 i S2</b> alhora, un amb cada mà.", pista: "Vàlvula de simultaneïtat, o bé dues vàlvules 3/2 en sèrie. La sortida pot pilotar una 5/2.",
+    ini: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => MODELS[4].c(),
+    prova: [['set', { S1: 1 }], ['wait', 2], ['is', { A: 0 }, 'Només amb S1, la premsa no s\'hauria de moure.'], ['set', { S1: 0, S2: 1 }], ['wait', 2], ['is', { A: 0 }, 'Només amb S2, la premsa no s\'hauria de moure.'], ['set', { S1: 1, S2: 1 }], ['wait', 2], ['is', { A: 1 }, 'Amb S1 i S2 premuts, el vàstag hauria de sortir.'], ['set', { S1: 0, S2: 0 }], ['wait', 2.5], ['is', { A: 0 }, 'En deixar els polsadors, el vàstag hauria de tornar.']] },
+  { nom: 'Bloqueig de seguretat (NO)', niv: 'Bàsic', enun: "Una cinta té un tensor amb un cilindre de simple efecte <b>A</b> que normalment està <b>fora</b>. Quan es prem el polsador de manteniment <b>S1</b>, el vàstag ha de tornar a dins.", pista: "Funció NO: S1 pilota una vàlvula 3/2 normalment oberta.",
+    ini: () => mk('aire', [['A', 'cse', 390, 60, { lab: 'A' }]], []), sol: () => MODELS[5].c(),
+    prova: [['wait', 2], ['is', { A: 1 }, 'Sense prémer S1, el vàstag hauria de ser fora.'], ['set', { S1: 1 }], ['wait', 2], ['is', { A: 0 }, 'Amb S1 premut, el vàstag hauria de ser a dins.'], ['set', { S1: 0 }], ['wait', 2], ['is', { A: 1 }, 'En deixar S1, el vàstag hauria de tornar a sortir.']] },
+  { nom: 'Porta corredissa suau', niv: 'Mitjà', enun: "Una porta corredissa (doble efecte <b>A</b>, palanca <b>S1</b>) s'ha d'obrir <b>a poc a poc</b> (més de 2 s) i tancar-se ràpid (menys d'1,5 s).", pista: "Una reguladora unidireccional a la línia de la cambra del davant: frena l'aire que en surt quan el vàstag surt. Ajusta l'obertura.",
+    ini: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => { const c = MODELS[6].c(); c.comps.find(x => x.id === 'V1').lab = 'S1'; return c; },
+    prova: [['set', { S1: 1 }], ['time', 'A', 1, 2, 30, "La sortida ha de durar més de 2 s (ara: {t} s)."], ['set', { S1: 0 }], ['time', 'A', 0, 0, 1.5, "La tornada ha de durar menys d'1,5 s (ara: {t} s)."]] },
+  { nom: 'Expulsor de peces', niv: 'Mitjà', enun: "Un expulsor (doble efecte <b>A</b>) treu una peça de la cinta. Amb un toc al polsador <b>S1</b>, el vàstag surt i, quan arriba al final (<b>a1</b>), torna sol.", pista: "Vàlvula 5/2 biestable (pilotatge als dos costats). S1 pilota el 14 i el final de carrera a1 (3/2 amb rodet) el 12.",
+    ini: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => MODELS[7].c(),
+    prova: [['set', { S1: 1 }], ['wait', 0.3], ['set', { S1: 0 }], ['wait', 5], ['max', 'A', "Amb un toc a S1, el vàstag hauria d'arribar a fora."], ['is', { A: 0 }, 'Després, el vàstag hauria de tornar sol.']] },
+  { nom: 'Vaivé continu', niv: 'Mitjà', enun: "Una màquina de polir mou una plataforma (doble efecte <b>A</b>) endavant i enrere sense parar mentre la palanca <b>S1</b> està activada. En desactivar-la, ha d'acabar el moviment i quedar-se a dins.", pista: "S1 i a0 (rodet amb el vàstag a dins) entren a una funció I que pilota el 14. a1 pilota el 12.",
+    ini: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => MODELS[8].c(),
+    prova: [['set', { S1: 1 }], ['wait', 8], ['count', 'A+', 2, 'Amb S1 activat, el vàstag hauria de sortir com a mínim dues vegades.'], ['set', { S1: 0 }], ['wait', 4], ['is', { A: 0 }, 'En desactivar S1, el vàstag s\'ha de quedar a dins.'], ['wait', 3], ['is', { A: 0 }, 'El vàstag no s\'hauria de tornar a moure.']] },
+  { nom: 'Assecador temporitzat', niv: 'Avançat', enun: "En un túnel d'assecat, un cilindre <b>A</b> empeny una safata a dins. Amb un toc a <b>S1</b> surt, s'espera <b>3 segons</b> fora i torna sol.", pista: "Com l'expulsor, però el final de carrera a1 no pilota directament el 12: passa per un temporitzador.",
+    ini: () => mk('aire', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => MODELS[9].c(),
+    prova: [['set', { S1: 1 }], ['wait', 0.3], ['set', { S1: 0 }], ['wait', 3.2], ['is', { A: 1 }, 'Als 3,5 s el vàstag encara hauria de ser fora.'], ['wait', 5], ['is', { A: 0 }, 'Després de l\'espera, el vàstag hauria de tornar.']] },
+  { nom: 'Estació de marcatge A+ B+ A- B-', niv: 'Avançat', enun: "El cilindre <b>A</b> porta una peça sota el marcador, el cilindre <b>B</b> la marca, A torna i després B torna. Amb un toc a <b>S1</b> s'ha de fer la seqüència <b>A+ B+ A- B-</b>.", pista: "Dues vàlvules 5/2 biestables. Escriu quin final de carrera dona cada ordre: A+ = S1·b0, B+ = a1, A- = b1, B- = a0.",
+    ini: () => mk('aire', [['A', 'cde', 200, 40, { lab: 'A' }], ['B', 'cde', 600, 40, { lab: 'B' }]], []), sol: () => MODELS[10].c(),
+    prova: [['set', { S1: 1 }], ['wait', 0.3], ['set', { S1: 0 }], ['wait', 8], ['seq', ['A+', 'B+', 'A-', 'B-'], 'La seqüència hauria de ser A+ B+ A- B-.'], ['is', { A: 0, B: 0 }, 'Al final, els dos vàstags haurien de ser a dins.']] },
+  { nom: 'Plataforma hidràulica', niv: 'Mitjà', enun: "Una plataforma (cilindre hidràulic de doble efecte <b>A</b>) s'ha de poder <b>aturar a qualsevol altura</b>. La vàlvula <b>V1</b> té dues palanques: l'esquerra fa sortir el vàstag i la dreta el fa tornar.", pista: "Vàlvula 4/3 de centre tancat. Recorda canviar el medi a Hidràulica.",
+    ini: () => mk('oli', [['A', 'cde', 340, 60, { lab: 'A' }]], []), sol: () => MODELS[12].c(),
+    prova: [['set', { V1: 1 }], ['wait', 0.8], ['set', { V1: 0 }], ['wait', 2], ['is', { A: 'm' }, 'Si deixes la vàlvula al centre a mig camí, el vàstag s\'hauria de quedar aturat a mitja cursa.'], ['set', { 'V1>': 1 }], ['wait', 3], ['set', { 'V1>': 0 }], ['is', { A: 0 }, 'Amb la palanca dreta, el vàstag hauria de tornar a dins.']] }
+];
+
+function provaCircuit(circ, ex) {
+  const C = JSON.parse(JSON.stringify(circ));
+  if (ex.cal && !ex.cal[0](C)) return { ok: false, msg: ex.cal[1] };
+  const sim = new Sim(C), dt = 0.02;
+  const valv = lab => C.comps.find(c => esValv(c) && (c.lab || '').toUpperCase() === lab.toUpperCase());
+  const falta = [];
+  ex.prova.forEach(s => { if (s[0] === 'set') Object.keys(s[1]).forEach(k => { const lab = k.replace('>', ''); if (!valv(lab)) falta.push(lab); }); ['is'].includes(s[0]) && Object.keys(s[1]).forEach(k => { if (!sim.cil(k)) falta.push(k); }); if (s[0] === 'time' || s[0] === 'max') { if (!sim.cil(s[1])) falta.push(s[1]); } });
+  if (!C.comps.some(c => c.t === 'font')) return { ok: false, msg: 'El circuit no té cap font de pressió.' };
+  if (falta.length) return { ok: false, msg: 'No trobo cap component amb el nom ' + [...new Set(falta)].join(', ') + '. Selecciona el component a l\'editor i canvia-li el nom.' };
+  let maxs = {}; const run = s => { for (let t = 0; t < s - 1e-9; t += dt) { sim.step(dt); C.comps.forEach(c => { if (esCil(c)) maxs[c.lab] = Math.max(maxs[c.lab] || 0, sim.st[c.id].pos); }); } };
+  for (const s of ex.prova) {
+    if (s[0] === 'set') { for (const k in s[1]) { const R = k.endsWith('>'), v = valv(k.replace('>', '')), sd = R ? 'R' : (MANUAL.has(v.L) ? 'L' : 'R'); sim.st[v.id].man[sd] = s[1][k]; } maxs = {}; sim.step(dt); }
+    else if (s[0] === 'wait') run(s[1]);
+    else if (s[0] === 'is') { for (const k in s[1]) { const p = sim.st[sim.cil(k).id].pos, w = s[1][k]; const ok = w === 1 ? p >= 0.95 : w === 0 ? p <= 0.05 : p > 0.08 && p < 0.92; if (!ok) return { ok: false, msg: s[2] }; } }
+    else if (s[0] === 'max') { const c = sim.cil(s[1]); if ((maxs[c.lab] || 0) < 0.95) return { ok: false, msg: s[2] }; }
+    else if (s[0] === 'time') { const c = sim.cil(s[1]), st = sim.st[c.id]; let t = 0; while (t < s[4] + 1 && !(s[2] ? st.pos >= 0.999 : st.pos <= 0.001)) { sim.step(dt); t += dt; } if (t < s[3] || t > s[4]) return { ok: false, msg: s[5].replace('{t}', t > s[4] ? 'no hi arriba' : fmt(t)) }; }
+    else if (s[0] === 'count') { if (sim.ev.filter(e => e === s[1]).length < s[2]) return { ok: false, msg: s[3] }; }
+    else if (s[0] === 'seq') { const e = sim.ev.slice(0, s[1].length).join(' '); if (e !== s[1].join(' ')) return { ok: false, msg: s[2] + ' Ara fa: ' + (sim.ev.slice(0, 6).join(' ') || 'res') + '.' }; }
+  }
+  return { ok: true, msg: 'Molt bé! El circuit fa el que demana l\'enunciat.' };
+}
+
+/* ---------- Estat de la interfície ---------- */
+const LS = 'tecno-s4-laboratori-pneumatica';
+let EDITW = 720;
+function ampleEdit() { let x = 0; W.comps.forEach(c => { x = Math.max(x, caixa(c)[2]); }); EDITW = Math.min(1100, Math.max(720, Math.ceil((x + 50) / 20) * 20)); }
+let W = MODELS[0].c(), SIM = null, MODE = 'sim', SEL = null, PLACE = null, TUB = null, DRAG = null, MOUSE = [0, 0], modelId = 'se';
+function nouId(t) { let n = 1; const pre = esValv({ t }) ? 'V' : t; while (W.comps.some(c => c.id === pre + n)) n++; return pre + n; }
+function nouLab(t) {
+  if (t === 'cse' || t === 'cde') { for (const l of 'ABCDEFGH') if (!W.comps.some(c => esCil(c) && c.lab === l)) return l; return 'Z'; }
+  const pre = t === 'v32nc' || t === 'v32na' ? 'S' : t === 'regul' ? 'R' : 'V';
+  let n = 1; while (W.comps.some(c => c.lab === pre + n)) n++; return pre + n;
+}
+function desa() { try { localStorage.setItem(LS, JSON.stringify(W)); } catch (e) {} }
+function carregaDesat() { try { const s = localStorage.getItem(LS); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function reinicia() { SIM = new Sim(W); pinta(); panell(); }
+
+/* ---------- Pintar l'esquema ---------- */
+function limits() {
+  if (MODE === 'edit') { const t = $('tela'), r = t.clientHeight / Math.max(1, t.clientWidth); return [0, 0, EDITW, Math.max(420, Math.round(EDITW * r))]; }
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  W.comps.forEach(c => { const b = caixa(c); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); });
+  if (x0 > x1) return [0, 0, 960, 560];
+  x0 -= 30; y0 -= 20; x1 += 30; y1 += 20;
+  let w = x1 - x0, h = y1 - y0; const r = 960 / 560;
+  if (w / h < r) { const nw = h * r; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / r; y0 -= (nh - h) / 2; h = nh; }
+  return [x0, y0, w, h];
+}
+function pinta() {
+  const m = MEDI[W.medi || 'aire'], vb = limits();
+  svg.setAttribute('viewBox', vb.join(' '));
+  let s = DEFS;
+  if (MODE === 'edit') s += `<rect x="0" y="0" width="${vb[2]}" height="${vb[3]}" fill="url(#gr)"/><rect x="0" y="0" width="${vb[2]}" height="${vb[3]}" fill="url(#gr2)" stroke="#bbb"/>`;
+  // tubs
+  const usos = {};
+  W.tubs.forEach((t, i) => {
+    const r = ruta(t); if (!r) return; usos[t.a] = (usos[t.a] || 0) + 1; usos[t.b] = (usos[t.b] || 0) + 1;
+    const pa = portAbs(t.a), pb = portAbs(t.b), pil = pa.k === 'pil' || pb.k === 'pil';
+    const on = SIM && MODE === 'sim' && SIM.P[SIM.N(t.a)];
+    const pts = r.map(p => p.join(',')).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${on ? m.on : (MODE === 'edit' ? '#000' : m.off)}" stroke-width="${on ? 3.2 : 2}" stroke-linejoin="round" ${pil ? 'stroke-dasharray="7 4"' : ''}/>`;
+    if (MODE === 'edit') s += `<polyline data-tub="${i}" points="${pts}" fill="none" stroke="${SEL && SEL.tub === i ? 'rgba(204,0,0,.45)' : 'transparent'}" stroke-width="10"/>`;
+  });
+  for (const k in usos) if (usos[k] > 1) { const p = portAbs(k); if (p && p.k !== 'pil') s += `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#000"/>`; }
+  // components
+  W.comps.forEach(c => {
+    s += `<g data-c="${c.id}">` + dibComp(c, MODE === 'sim' ? SIM : null, W.medi || 'aire');
+    if (MODE === 'edit') { const b = caixa(c); s += `<rect x="${b[0]}" y="${b[1]}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="transparent" ${SEL && SEL.c === c.id ? 'stroke="#cc0000" stroke-width="1.5" stroke-dasharray="5 3"' : ''}/>`; }
+    s += '</g>';
+  });
+  if (MODE === 'edit') {
+    W.comps.forEach(c => ports(c).forEach(p => { if (p.k === 'ex') return; const k = c.id + '.' + p.id; s += `<circle data-port="${k}" cx="${p.x}" cy="${p.y}" r="${TUB && TUB.a === k ? 6 : 4.5}" fill="${usos[k] ? '#cc0000' : '#fff'}" stroke="#cc0000" stroke-width="1.8"/>`; }));
+    if (TUB) { const a = portAbs(TUB.a); const pts = orto([[a.x, a.y], ...TUB.via, MOUSE], true); s += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#cc0000" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"/>`; }
+    if (PLACE) s += `<g opacity=".55" pointer-events="none">${dibComp(Object.assign(nouComp(PLACE, MOUSE[0], MOUSE[1]), { id: '_' }), null, W.medi || 'aire')}</g>`;
+  }
+  svg.innerHTML = s;
+}
+
+/* ---------- Panell lateral ---------- */
+let ultimEstat = '';
+function panell() {
+  const cos = $('costat');
+  if (MODE === 'edit') { cos.innerHTML = panellEdita(); lligaEdita(); return; }
+  const M = MODELS.find(x => x.id === modelId);
+  let h = '';
+  if (M) h += `<p class="s2-sub">${M.nom.replace(/^\d+\. /, '')}</p><p class="def">${M.desc}</p><p class="ajuda"><b>Prova-ho:</b> ${M.obs}</p>`;
+  else h += `<p class="s2-sub">El meu circuit</p><p class="ajuda">Acciona els comandaments per provar-lo. Per canviar-lo, passa al mode <b>Edita</b>.</p>`;
+  const cmd = [];
+  W.comps.forEach(c => {
+    if (!esValv(c)) return;
+    ['L', 'R'].forEach(sd => { if (MANUAL.has(c[sd])) { const dos = MANUAL.has(c.L) && MANUAL.has(c.R); cmd.push(`<button type="button" class="boto" data-man="${c.id}:${sd}">${c.lab || c.id} - ${ACT[c[sd]].toLowerCase()}${dos ? (sd === 'L' ? ' (esquerra)' : ' (dreta)') : ''}</button>`); } });
+  });
+  W.comps.forEach(c => {
+    if (c.t === 'regul') cmd.push(`<label>Obertura ${c.lab || 'reguladora'} <output>${Math.round((c.k == null ? .3 : c.k) * 100)} %</output><input type="range" min="5" max="100" step="5" value="${Math.round((c.k == null ? .3 : c.k) * 100)}" data-k="${c.id}"></label>`);
+    if (esValv(c) && c.L === 'pilot' && c.delay > 0) cmd.push(`<label>Temps ${c.lab || 'temporitzador'} <output>${fmt(c.delay)} s</output><input type="range" min="0.5" max="8" step="0.5" value="${c.delay}" data-t="${c.id}"></label>`);
+  });
+  h += `<p class="s2-sub">Comandaments</p><div class="cmd" id="cmd">${cmd.join('') || '<p class="ajuda">Aquest circuit no té cap accionament manual.</p>'}</div>`;
+  h += `<div id="estat"></div>`;
+  h += `<p class="leg"><span><i style="background:${MEDI[W.medi || 'aire'].on};height:5px"></i>${W.medi === 'oli' ? 'Oli a pressió' : 'Aire a pressió'}</span><span><i style="background:${MEDI[W.medi || 'aire'].off}"></i>${W.medi === 'oli' ? 'Retorn' : 'Sense pressió'}</span></p>`;
+  cos.innerHTML = h; ultimEstat = ''; estat();
+  cos.querySelectorAll('[data-man]').forEach(b => {
+    const [id, sd] = b.dataset.man.split(':'), c = W.comps.find(x => x.id === id);
+    if (c[sd] === 'palanca') b.addEventListener('click', () => accio(id, sd, 'toggle'));
+    else {
+      b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture && b.setPointerCapture(e.pointerId); accio(id, sd, 1); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, () => accio(id, sd, 0)));
+      b.addEventListener('resize', () => { if (MODE === 'edit') pinta(); });
+addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); accio(id, sd, 1); } });
+      b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') accio(id, sd, 0); });
+    }
+  });
+  cos.querySelectorAll('[data-k]').forEach(r => r.addEventListener('input', () => { const c = W.comps.find(x => x.id === r.dataset.k); c.k = r.value / 100; r.previousElementSibling.textContent = r.value + ' %'; pinta(); }));
+  cos.querySelectorAll('[data-t]').forEach(r => r.addEventListener('input', () => { const c = W.comps.find(x => x.id === r.dataset.t); c.delay = +r.value; r.previousElementSibling.textContent = fmt(c.delay) + ' s'; pinta(); }));
+}
+function estat() {
+  if (MODE !== 'sim' || !SIM) return;
+  const e = $('estat'); if (!e) return;
+  let h = '<table class="estatc">';
+  W.comps.forEach(c => {
+    if (!esCil(c)) return; const s = SIM.st[c.id];
+    const t = s.pos >= 0.999 ? 'fora' : s.pos <= 0.001 ? 'a dins' : s.v > 0 ? 'surt ▶' : s.v < 0 ? '◀ torna' : 'aturat a ' + Math.round(s.pos * 100) + ' %';
+    h += `<tr><th>Cilindre ${c.lab || ''}</th><td>${t}</td></tr>`;
+  });
+  h += '</table>';
+  if (SIM.fugues && SIM.fugues.length) h += `<p class="ajuda" style="background:var(--red-tint);color:var(--red-ink);margin-top:8px"><b>⚠ Fuga!</b> ${W.medi === 'oli' ? "L'oli" : "L'aire"} de la font se'n va directament per l'escapament de ${SIM.fugues.join(', ')} i la pressió cau.</p>`;
+  const M = MODELS.find(x => x.id === modelId);
+  if (M && M.taula) {
+    const [nom, ins, out] = M.taula, cil = SIM.cil(out), val = ins.map(l => { const v = W.comps.find(c => c.lab === l); return v ? +!!SIM.st[v.id].man.L : 0; });
+    const f = v => nom === 'O' ? v.some(Boolean) : nom === 'I' ? v.every(Boolean) : !v[0];
+    const rows = ins.length === 1 ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+    h += `<p class="s2-sub" style="margin-top:10px">Taula de veritat - funció ${nom}</p><table class="tv"><tr>${ins.map(l => `<th>${l}</th>`).join('')}<th>${out}</th></tr>`;
+    rows.forEach(r => { h += `<tr${r.every((v, i) => v === val[i]) ? ' class="ara"' : ''}>${r.map(v => `<td>${v}</td>`).join('')}<td>${+f(r)}</td></tr>`; });
+    h += '</table>';
+  }
+  if (h !== ultimEstat) { e.innerHTML = h; ultimEstat = h; }
+  document.querySelectorAll('#cmd [data-man]').forEach(b => { const [id, sd] = b.dataset.man.split(':'); const on = !!SIM.st[id] && !!SIM.st[id].man[sd]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+}
+function accio(id, sd, v) {
+  if (!SIM || !SIM.st[id]) return; const c = W.comps.find(x => x.id === id), s = SIM.st[id];
+  if (v === 'toggle') { s.man[sd] = s.man[sd] ? 0 : 1; if (s.man[sd] && VD[c.t].n === 3) s.man[sd === 'L' ? 'R' : 'L'] = 0; }
+  else s.man[sd] = v;
+  estat();
+}
+
+/* ---------- Editor ---------- */
+const PALETA = [['cse', 'Cilindre simple efecte'], ['cde', 'Cilindre doble efecte'], ['v32nc', 'Vàlvula 3/2 NT'], ['v32na', 'Vàlvula 3/2 NO'], ['v42', 'Vàlvula 4/2'], ['v52', 'Vàlvula 5/2'], ['v43', 'Vàlvula 4/3'], ['temp', 'Temporitzador'], ['font', 'Font de pressió'], ['escap', 'Escapament / dipòsit'], ['selec', 'Selectora (O)'], ['simult', 'Simultaneïtat (I)'], ['anti', 'Antiretorn'], ['regul', 'Reguladora de cabal'], ['nus', 'Unió de tubs']];
+function nouComp(t, x, y) {
+  const snap = v => Math.round(v / 10) * 10;
+  let c;
+  if (t === 'temp') c = { t: 'v32nc', L: 'pilot', R: 'molla', delay: 3 };
+  else if (VD[t]) c = { t, L: t === 'v32nc' || t === 'v32na' ? 'polsador' : 'palanca', R: t === 'v43' ? 'palanca' : 'molla' };
+  else c = { t };
+  if (esCil(c)) { x -= 60; y -= 20; } else if (esValv(c)) { x -= 20; y -= 20; } else if (OD[c.t]) { x -= OD[c.t].w / 2; y -= OD[c.t].h / 2; }
+  c.x = snap(x); c.y = snap(y);
+  if (c.t === 'regul') c.k = 0.3;
+  return c;
+}
+function icona(t) {
+  let c = nouComp(t, 0, 0), vb;
+  c.x = 0; c.y = 0;
+  if (esCil(c)) vb = '-6 -6 150 52'; else if (esValv(c)) { const g = vgeo(c); vb = c.delay ? `${g.pl} -16 ${g.pr - g.pl} 74` : `${g.L - 26} -8 ${g.R - g.L + 52} 66`; c.lab = ''; } else if (t === 'nus') vb = '-10 -10 20 20'; else vb = `-8 -8 ${OD[t].w + 16} ${OD[t].h + 16}`;
+  if (c.t === 'regul') c.lab = '';
+  const W0 = W; W = { comps: [], tubs: [] };
+  const s = `<svg viewBox="${vb}" aria-hidden="true">${DEFS}${esValv(c) ? `<g>${dibValv(c, null, 'aire')}</g>` : esCil(c) ? dibCil(c, null, 'aire') : dibAltres(c, null, 'aire')}</svg>`;
+  W = W0; return s;
+}
+function panellEdita() {
+  let h = `<p class="s2-sub">Medi</p><div class="seg" id="medi" role="group" aria-label="Medi"><button type="button" data-v="aire" aria-pressed="${W.medi !== 'oli'}">Pneumàtica</button><button type="button" data-v="oli" aria-pressed="${W.medi === 'oli'}">Hidràulica</button></div>`;
+  h += `<p class="s2-sub">Components</p><div class="paleta" id="paleta">${PALETA.map(([t, n]) => `<button type="button" data-t="${t}" aria-pressed="${PLACE === t}" title="${n}">${icona(t)}${n}</button>`).join('')}</div>`;
+  h += `<div id="props">${props()}</div>`;
+  h += `<p class="ajuda"><b>Posar:</b> tria un component i clica a l'esquema. <b>Moure:</b> arrossega'l. <b>Tub:</b> clica un orifici, clica l'espai buit per fer colzes i acaba en un altre orifici. <b>Esborrar:</b> selecciona i prem <kbd>Supr</kbd>. <kbd>Esc</kbd> cancel·la. <kbd>R</kbd> gira.</p>`;
+  return h;
+}
+function opts(llista, v) { return llista.map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join(''); }
+function props() {
+  if (SEL && SEL.tub != null) return `<p class="s2-sub">Tub seleccionat</p><div class="fila"><button type="button" class="boto" id="esborra">Esborra el tub</button></div>`;
+  const c = SEL && W.comps.find(x => x.id === SEL.c); if (!c) return `<p class="ajuda">Selecciona un component per canviar-ne el nom, els accionaments o altres propietats.</p>`;
+  let h = `<p class="s2-sub">${esValv(c) ? (c.L === 'pilot' && c.delay > 0 ? 'Temporitzador' : VD[c.t].nom) : OD[c.t].nom}</p><div class="props">`;
+  if (c.t !== 'nus' && c.t !== 'font' && c.t !== 'escap') h += `<label>Nom <input type="text" id="p-lab" value="${(c.lab || '').replace(/"/g, '')}" maxlength="6"></label>`;
+  if (esValv(c)) {
+    const tipus = Object.keys(ACT).filter(k => VD[c.t].n === 3 ? k !== 'rodet' : true).map(k => [k, ACT[k]]);
+    const cils = W.comps.filter(esCil).map(x => (x.lab || '').toLowerCase()).filter(Boolean);
+    const sens = cils.flatMap(l => [[l + '0', l + '0 (' + l.toUpperCase() + ' a dins)'], [l + '1', l + '1 (' + l.toUpperCase() + ' fora)']]);
+    ['L', 'R'].forEach(sd => {
+      h += `<label>${sd === 'L' ? 'Esquerra' : 'Dreta'} <select data-sd="${sd}">${opts(tipus, c[sd] || 'molla')}</select></label>`;
+      if (c[sd] === 'rodet') h += `<label>Final de carrera <select data-sn="${sd}">${opts(sens.length ? sens : [['', 'Posa un cilindre']], c['s' + sd])}</select></label>`;
+    });
+    if (c.t === 'v32nc' && c.L === 'pilot') h += `<label>Retard (s) <input type="number" id="p-del" min="0" max="20" step="0.5" value="${c.delay || 0}"></label>`;
+  }
+  if (c.t === 'regul') h += `<label>Obertura <input type="range" id="p-k" min="5" max="100" step="5" value="${Math.round((c.k == null ? .3 : c.k) * 100)}"></label>`;
+  h += `<div class="fila">${OD[c.t] && OD[c.t].rot ? '<button type="button" class="boto" id="gira">↻ Gira</button>' : ''}<button type="button" class="boto" id="esborra">Esborra</button></div></div>`;
+  return h;
+}
+function lligaEdita() {
+  const cos = $('costat');
+  cos.querySelectorAll('#medi button').forEach(b => b.addEventListener('click', () => { W.medi = b.dataset.v; canvi(); panell(); }));
+  cos.querySelectorAll('#paleta button').forEach(b => b.addEventListener('click', () => { PLACE = PLACE === b.dataset.t ? null : b.dataset.t; TUB = null; panell(); pinta(); }));
+  lligaProps();
+}
+function lligaProps() {
+  const P = $('props'); if (!P) return;
+  const c = SEL && SEL.c && W.comps.find(x => x.id === SEL.c);
+  const q = s => P.querySelector(s);
+  if (q('#esborra')) q('#esborra').addEventListener('click', esborra);
+  if (!c) return;
+  if (q('#p-lab')) q('#p-lab').addEventListener('input', e => { c.lab = e.target.value.trim(); canvi(); });
+  P.querySelectorAll('[data-sd]').forEach(s => s.addEventListener('change', () => {
+    const sd = s.dataset.sd; c[sd] = s.value;
+    if (s.value !== 'pilot') W.tubs = W.tubs.filter(t => t.a !== c.id + '.p' + sd && t.b !== c.id + '.p' + sd);
+    if (s.value === 'rodet' && !c['s' + sd]) { const cl = W.comps.find(esCil); c['s' + sd] = cl ? (cl.lab || 'a').toLowerCase() + '1' : ''; }
+    if (s.value !== 'pilot' && sd === 'L') delete c.delay;
+    canvi(); $('props').innerHTML = props(); lligaProps();
+  }));
+  P.querySelectorAll('[data-sn]').forEach(s => s.addEventListener('change', () => { c['s' + s.dataset.sn] = s.value; canvi(); }));
+  if (q('#p-del')) q('#p-del').addEventListener('input', e => { c.delay = Math.max(0, +e.target.value || 0); canvi(); });
+  if (q('#p-k')) q('#p-k').addEventListener('input', e => { c.k = e.target.value / 100; canvi(); });
+  if (q('#gira')) q('#gira').addEventListener('click', gira);
+}
+function gira() { const c = SEL && SEL.c && W.comps.find(x => x.id === SEL.c); if (c && OD[c.t] && OD[c.t].rot) { c.rot = ((c.rot || 0) + 90) % 360; canvi(); } }
+function esborra() {
+  if (!SEL) return;
+  if (SEL.tub != null) W.tubs.splice(SEL.tub, 1);
+  else { W.comps = W.comps.filter(c => c.id !== SEL.c); W.tubs = W.tubs.filter(t => !t.a.startsWith(SEL.c + '.') && !t.b.startsWith(SEL.c + '.')); }
+  SEL = null; canvi(); panell();
+}
+function canvi() { // després d'editar
+  W.tubs = W.tubs.filter(t => portAbs(t.a) && portAbs(t.b));
+  desa(); if (modelId !== 'meu') { modelId = 'meu'; omplModels(); }
+  pinta();
+}
+function pSvg(e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; }
+svg.addEventListener('pointerdown', e => {
+  if (MODE === 'sim') {
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    const [id, sd] = a.dataset.act.split(':'), c = W.comps.find(x => x.id === id);
+    e.preventDefault();
+    if (c[sd] === 'palanca') accio(id, sd, 'toggle');
+    else { accio(id, sd, 1); PREM = [id, sd]; }
+    return;
+  }
+  const p = pSvg(e); MOUSE = [Math.round(p[0] / 10) * 10, Math.round(p[1] / 10) * 10];
+  const port = e.target.closest('[data-port]'), cg = e.target.closest('[data-c]'), tb = e.target.closest('[data-tub]');
+  if (PLACE) {
+    const c = nouComp(PLACE, p[0], p[1]); c.id = nouId(c.t); if (esValv(c) || esCil(c) || c.t === 'regul') c.lab = nouLab(c.t);
+    if (esCil(c)) { /* sense res */ }
+    W.comps.push(c); SEL = { c: c.id }; PLACE = null; canvi(); panell(); return;
+  }
+  if (port) {
+    const k = port.dataset.port;
+    if (!TUB) { TUB = { a: k, via: [] }; pinta(); return; }
+    if (k !== TUB.a) { W.tubs.push({ a: TUB.a, b: k, via: TUB.via }); }
+    TUB = null; canvi(); return;
+  }
+  if (TUB) { TUB.via.push(MOUSE.slice()); pinta(); return; }
+  if (cg) {
+    const c = W.comps.find(x => x.id === cg.dataset.c); SEL = { c: c.id };
+    DRAG = { c, dx: p[0] - c.x, dy: p[1] - c.y, mogut: false }; svg.setPointerCapture(e.pointerId);
+    $('props').innerHTML = props(); lligaProps(); pinta(); return;
+  }
+  if (tb) { SEL = { tub: +tb.dataset.tub }; $('props').innerHTML = props(); lligaProps(); pinta(); return; }
+  SEL = null; $('props').innerHTML = props(); lligaProps(); pinta();
+});
+let PREM = null;
+addEventListener('pointerup', () => { if (PREM) { accio(PREM[0], PREM[1], 0); PREM = null; } if (DRAG) { if (DRAG.mogut) canvi(); DRAG = null; } });
+svg.addEventListener('pointermove', e => {
+  if (MODE !== 'edit') return;
+  const p = pSvg(e); MOUSE = [Math.round(p[0] / 10) * 10, Math.round(p[1] / 10) * 10];
+  if (DRAG) { const nx = Math.round((p[0] - DRAG.dx) / 10) * 10, ny = Math.round((p[1] - DRAG.dy) / 10) * 10; if (nx !== DRAG.c.x || ny !== DRAG.c.y) { DRAG.c.x = nx; DRAG.c.y = ny; DRAG.mogut = true; pinta(); } return; }
+  if (TUB || PLACE) pinta();
+});
+addEventListener('resize', () => { if (MODE === 'edit') pinta(); });
+addEventListener('keydown', e => {
+  if (MODE !== 'edit' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'Escape') { if (TUB && TUB.via.length) TUB.via.pop(); else TUB = null; PLACE = null; panell(); pinta(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && SEL) { e.preventDefault(); esborra(); }
+  else if ((e.key === 'r' || e.key === 'R') && SEL) gira();
+});
+
+/* ---------- Barra ---------- */
+function omplModels() {
+  const s = $('model');
+  let h = `<optgroup label="Pneumàtica">${MODELS.filter(m => m.g === 'aire').map(m => `<option value="${m.id}">${m.nom}</option>`).join('')}</optgroup>`;
+  h += `<optgroup label="Hidràulica">${MODELS.filter(m => m.g === 'oli').map(m => `<option value="${m.id}">${m.nom}</option>`).join('')}</optgroup>`;
+  h += `<optgroup label="Editor"><option value="meu">El meu circuit</option></optgroup>`;
+  s.innerHTML = h; s.value = modelId;
+}
+function carregaModel(id) {
+  modelId = id;
+  if (id === 'meu') W = carregaDesat() || { medi: 'aire', comps: [], tubs: [] };
+  else W = MODELS.find(m => m.id === id).c();
+  SEL = null; TUB = null; PLACE = null; omplModels(); reinicia();
+}
+function posaMode(m) {
+  MODE = m; ampleEdit(); SEL = null; TUB = null; PLACE = null;
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  $('tela').classList.toggle('edita', m === 'edit');
+  reinicia();
+}
+$('model').addEventListener('change', e => carregaModel(e.target.value));
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) posaMode(b.dataset.m); });
+$('reinicia').addEventListener('click', reinicia);
+$('nou').addEventListener('click', () => { W = { medi: W.medi || 'aire', comps: [], tubs: [] }; modelId = 'meu'; desa(); omplModels(); posaMode('edit'); });
+$('desa').addEventListener('click', () => {
+  const b = new Blob([JSON.stringify(W, null, 1)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = 'circuit-' + (W.medi === 'oli' ? 'hidraulic' : 'pneumatic') + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$('obre').addEventListener('click', () => $('fitxer').click());
+$('fitxer').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const c = JSON.parse(r.result); if (!Array.isArray(c.comps) || !Array.isArray(c.tubs)) throw 0; W = c; modelId = 'meu'; desa(); omplModels(); reinicia(); } catch (err) { alert("Aquest fitxer no és un circuit del laboratori."); } };
+  r.readAsText(f); e.target.value = '';
+});
+$('imatge').addEventListener('click', () => {
+  const m0 = MODE; MODE = 'sim'; const sim0 = SIM; SIM = new Sim(W); pinta();
+  const vb = svg.getAttribute('viewBox').split(' ').map(Number), sc = 2;
+  const xml = new XMLSerializer().serializeToString(svg).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${vb[2] * sc}" height="${vb[3] * sc}" `);
+  SIM = sim0; MODE = m0; pinta();
+  const img = new Image(); img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = vb[2] * sc; cv.height = vb[3] * sc; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0);
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'circuit.png'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+});
+
+/* ---------- Exercicis ---------- */
+$('exs').innerHTML = EXS.map((x, i) => `<li class="ex" data-i="${i}"><h3><span class="n">${i + 1}.</span>${x.nom}<span class="nivell">${x.niv}</span></h3><p>${x.enun}</p>
+  <div class="accions"><button type="button" class="boto" data-a="comenca">Comença</button><button type="button" class="boto" data-a="comprova">✔ Comprova</button><button type="button" class="boto" data-a="pista" aria-expanded="false">Pista</button><button type="button" class="boto" data-a="sol">Solució</button></div>
+  <p class="pista" hidden>${x.pista}</p><p class="res" hidden></p></li>`).join('');
+$('exs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const li = b.closest('.ex'), x = EXS[+li.dataset.i];
+  const va = () => $('sim').scrollIntoView({ behavior: QUIET ? 'auto' : 'smooth' });
+  if (b.dataset.a === 'comenca') { W = x.ini(); modelId = 'meu'; desa(); omplModels(); posaMode('edit'); va(); }
+  else if (b.dataset.a === 'sol') { W = x.sol(); modelId = 'meu'; desa(); omplModels(); posaMode('sim'); va(); }
+  else if (b.dataset.a === 'pista') { const p = li.querySelector('.pista'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); }
+  else if (b.dataset.a === 'comprova') { const r = provaCircuit(W, x), el = li.querySelector('.res'); el.hidden = false; el.className = 'res ' + (r.ok ? 'ok' : 'mal'); el.innerHTML = (r.ok ? '✔ ' : '✘ ') + r.msg; }
+});
+
+/* ---------- Simbologia ---------- */
+function simb(nom, sub, cont, vb) { return `<div class="simb"><svg viewBox="${vb}" aria-hidden="true">${DEFS}${cont}</svg>${nom}${sub ? `<span>${sub}</span>` : ''}</div>`; }
+(function () {
+  const W0 = W; W = { comps: [], tubs: [] };
+  const vs = [['v32nc', 'polsador', 'Vàlvula 3/2 NT', 'normalment tancada'], ['v32na', 'polsador', 'Vàlvula 3/2 NO', 'normalment oberta'], ['v42', 'palanca', 'Vàlvula 4/2', '2 sortides, 1 escapament'], ['v52', 'palanca', 'Vàlvula 5/2', '2 sortides, 2 escapaments'], ['v43', 'palanca', 'Vàlvula 4/3', 'centre tancat (hidràulica)']];
+  $('sv').innerHTML = vs.map(([t, L, n, s]) => { const c = { t, x: 0, y: 0, L, R: t === 'v43' ? L : 'molla' }, g = vgeo(c); return simb(n, s, `<g>${dibValv(c, null, t === 'v43' ? 'oli' : 'aire')}</g>`, `${g.L - 30} -10 ${g.R - g.L + 60} 68`); }).join('');
+  const as = [['polsador', 'Polsador', 'torna quan el deixes'], ['palanca', 'Palanca', 'amb enclavament: es queda'], ['pedal', 'Pedal', 'amb el peu'], ['rodet', 'Rodet', 'final de carrera'], ['pilot', 'Pilotatge', 'senyal de pressió'], ['electro', 'Electrovàlvula', 'bobina elèctrica'], ['molla', 'Molla', 'retorn a repòs']];
+  $('sa').innerHTML = as.map(([t, n, s]) => simb(n, s, `<rect x="0" y="0" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/>${dibAct(t, 0, -1, false, 'aire', t === 'rodet' ? 'a1' : '')}`, '-40 -6 86 52')).join('');
+  const os = [['cse', 'Cilindre de simple efecte', 'torna per molla'], ['cde', 'Cilindre de doble efecte', "força en els dos sentits"], ['font', "Font d'aire", 'compressor'], ['fonto', 'Grup hidràulic', 'bomba i dipòsit'], ['escap', 'Escapament', "a l'atmosfera"], ['escapo', 'Retorn al dipòsit', 'hidràulica'], ['selec', 'Selectora', 'funció O'], ['simult', 'Simultaneïtat', 'funció I'], ['anti', 'Antiretorn', 'passa en un sol sentit'], ['regul', 'Reguladora unidireccional', 'frena en un sentit'], ['temp', 'Temporitzador', 'retard a la connexió']];
+  $('so').innerHTML = os.map(([t, n, s]) => {
+    if (t === 'temp') { const c = { t: 'v32nc', x: 0, y: 0, L: 'pilot', R: 'molla', delay: 3 }, g = vgeo(c); return simb(n, s, `<g>${dibValv(c, null, 'aire', {})}</g>`, `${g.pl - 4} -28 ${g.pr - g.pl + 8} 86`); }
+    const md = t.endsWith('o') && t !== 'escap' ? 'oli' : 'aire', tt = md === 'oli' ? t.slice(0, -1) : t, c = { t: tt, x: 0, y: 0, lab: '' };
+    if (esCil(c)) return simb(n, s, dibCil(c, null, md), '-6 -6 230 52');
+    return simb(n, s, dibAltres(c, null, md, {}), `-12 -8 ${OD[tt].w + 24} ${OD[tt].h + 16}`);
+  }).join('');
+  W = W0;
+})();
+
+/* ---------- Bucle ---------- */
+omplModels(); reinicia();
+let t0 = performance.now();
+function tic(t) {
+  const dt = Math.min(0.05, (t - t0) / 1000); t0 = t;
+  if (MODE === 'sim' && SIM) { SIM.step(dt); pinta(); estat(); }
+  requestAnimationFrame(tic);
+}
+requestAnimationFrame(tic);
+window.__lab = { Sim, MODELS, EXS, provaCircuit };
+}
+</script>
+<script src="../pantalla-completa.js"></script>
+</body>
+</html>
