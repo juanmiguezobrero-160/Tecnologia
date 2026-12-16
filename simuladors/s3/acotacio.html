@@ -131,7 +131,7 @@ svg .cota.sel path.f{fill:#3c78d8}
   <table class="s2-head"><tr><td class="lbl">Simulador interactiu</td><td class="strong">Acotació de figures</td></tr></table>
   <h2 class="s2-section"><span class="num">1.</span> <b>Com</b> funciona?</h2>
   <ol class="pas">
-    <li>Tria una <b>figura</b>. Són les de l'exercici 12 d'Escales i acotació: <b>cada quadrat són 2 mm</b>.</li>
+    <li>Tria una <b>figura</b>. Les 8 primeres són les de l'exercici 12 d'Escales i acotació; de la 9 a la 12 tenen forats i parts corbes. <b>Cada quadrat són 2 mm</b> (ho recorda el requadre groc de dalt a l'esquerra).</li>
     <li>Amb <b>Cota lineal</b>, clica dos punts de la figura (vèrtexs o centres) i després mou el ratolí per col·locar la línia de cota. Clica per deixar-la.</li>
     <li>Escriu el <b>valor</b> de la cota en mil·límetres. Per als arcs i els forats fes servir <b>Cota de radi</b>, i recorda la lletra <b>R</b>.</li>
     <li>Per canviar el valor d'una cota, clica-la. Per treure-la, selecciona-la i prem <b>Esborra la cota</b> (o la tecla Supr).</li>
@@ -201,6 +201,15 @@ const FIG = [
     sol: [["h",[0,7],[4,0],-4],["h",[4,0],[8,0],-4],["h",[8,0],[12,7],-4],["v",[4,0],[0,7],-4],["v",[0,7],[0,12],-4]] },
   { poly: [[12,6],[12,15],[0,15],[0,6],{arc:[6,6,6]}],
     sol: [["h",[0,15],[6,6],19],["h",[6,6],[12,15],19],["v",[12,6],[12,15],16],["r",0,-0.8]] },
+  /* Figures noves, amb forats i parts circulars */
+  { poly: [[0,0],[18,0],[18,10],[0,10]], cercles: [[4,5,2],[14,5,2]],
+    sol: [["h",[0,0],[4,5],-4],["h",[4,5],[14,5],-4],["h",[14,5],[18,0],-4],["v",[0,0],[4,5],-4],["v",[4,5],[0,10],-4],["r",0,2.3],["r",1,0.8]] },
+  { poly: [[0,0],[12,0],{arc:[12,4,4],cap:[1,-1],arrod:true},[16,4],[16,12],[0,12]], cercles: [[6,6,2]],
+    sol: [["h",[0,12],[6,6],16],["h",[6,6],[16,12],16],["v",[0,0],[6,6],-4],["v",[6,6],[0,12],-4],["r",0,-0.8],["r",1,0.75]] },
+  { poly: [[0,0],[5,0],{arc:[8,0,3],cap:[0,1],impl:true},[11,0],[16,0],[16,10],[0,10]],
+    sol: [["h",[0,10],[8,0],14],["h",[8,0],[16,10],14],["v",[16,0],[16,10],20],["r",0,0.9]] },
+  { poly: [[5,0],[17,0],{arc:[17,5,5],cap:[1,0],impl:true},[17,10],[5,10],{arc:[5,5,5],cap:[-1,0],impl:true}], cercles: [[5,5,2],[17,5,2]],
+    sol: [["h",[5,5],[17,5],-4],["r",0,-0.7],["r",1,2.45],["r",2,-2.3],["r",3,0.8]] },
 ];
 
 /* ---------- Geometria de la figura ---------- */
@@ -210,21 +219,28 @@ const $ = id => document.getElementById(id);
 const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
 
 function prepara(i) {
-  F = FIG[i]; contorn = []; arcs = []; const pts = [];
+  F = FIG[i]; contorn = []; arcs = []; const pts = [], optExt = [];
   F.poly.forEach((p, k) => {
     if (p.arc) {
       const [cx, cy, r] = p.arc, a = F.poly[k - 1], b = F.poly[(k + 1) % F.poly.length];
       const a0 = Math.atan2(a[1] - cy, a[0] - cx), a1 = Math.atan2(b[1] - cy, b[0] - cx);
+      /* cap: cap a on apunta el centre de l'arc (per defecte, amunt) */
+      const [vx, vy] = p.cap || [0, -1];
       let d = a1 - a0; while (d <= 0) d += 2 * Math.PI;
-      if (Math.sin(a0 + d / 2) > 0) d -= 2 * Math.PI; /* l'arc va per la part de fora (amunt) */
+      if (Math.cos(a0 + d / 2) * vx + Math.sin(a0 + d / 2) * vy < 0) d -= 2 * Math.PI;
       for (let t = 1; t < 24; t++) { const u = a0 + d * t / 24; contorn.push([cx + r * Math.cos(u), cy + r * Math.sin(u)]); }
-      arcs.push({ cx, cy, r, a0, d }); pts.push({ x: cx, y: cy, c: true });
-    } else { contorn.push(p); pts.push({ x: p[0], y: p[1] }); }
+      arcs.push({ cx, cy, r, a0, d });
+      /* impl: els extrems de l'arc ja queden definits pel radi; arrod: també el centre (arrodoniment d'una cantonada) */
+      pts.push({ x: cx, y: cy, c: true, opt: !!p.arrod });
+      if (p.impl || p.arrod) { [a, b].forEach(v => pts.forEach(q => { if (q.x === v[0] && q.y === v[1]) q.opt = true; })); optExt.push(a, b); }
+    } else { contorn.push(p); pts.push({ x: p[0], y: p[1], opt: optExt.some(v => v[0] === p[0] && v[1] === p[1]) }); }
   });
   (F.cercles || []).forEach(([cx, cy, r]) => { arcs.push({ cx, cy, r, a0: 0, d: -2 * Math.PI, cercle: true }); if (!pts.some(q => q.x === cx && q.y === cy)) pts.push({ x: cx, y: cy, c: true }); });
   punts = pts.filter((q, k) => pts.findIndex(o => o.x === q.x && o.y === q.y) === k);
+  punts.forEach(q => { if (pts.some(o => o.x === q.x && o.y === q.y && !o.opt)) q.opt = false; });
   const xs = contorn.map(p => p[0]), ys = contorn.map(p => p[1]);
-  bb = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  const mig = v => Math.round(v * 2) / 2;
+  bb = { x0: mig(Math.min(...xs)), x1: mig(Math.max(...xs)), y0: mig(Math.min(...ys)), y1: mig(Math.max(...ys)) };
   const vx = (bb.x0 - MARGE) * S, vy = (bb.y0 - MARGE) * S, w = (bb.x1 - bb.x0 + 2 * MARGE) * S, h = (bb.y1 - bb.y0 + 2 * MARGE) * S;
   svg.setAttribute("viewBox", `${vx} ${vy} ${w} ${h}`);
 }
@@ -289,6 +305,12 @@ function dibuixa() {
   for (let x = Math.ceil(vb.x / S) * S; x <= vb.x + vb.width; x += S) d += `M${x} ${vb.y}V${vb.y + vb.height}`;
   for (let y = Math.ceil(vb.y / S) * S; y <= vb.y + vb.height; y += S) d += `M${vb.x} ${y}H${vb.x + vb.width}`;
   el("path", { d, stroke: "#c9daf8", "stroke-width": 1, fill: "none" });
+  /* llegenda: mida d'un quadrat */
+  { const lx = Math.ceil(vb.x / S) * S + S, ly = Math.ceil(vb.y / S) * S + S;
+    el("rect", { x: lx - 8, y: ly - 8, width: 8.4 * S + 16, height: S + 16, rx: 4, fill: "#fff", stroke: "#0b5394", "stroke-width": 1.5 });
+    el("rect", { x: lx, y: ly, width: S, height: S, fill: "#ffd966", stroke: "#0b5394", "stroke-width": 2 });
+    const t = el("text", { x: lx + S + 10, y: ly + S / 2 + 6, "font-size": 17, "font-weight": 700, fill: "#0b5394" });
+    t.textContent = "1 quadrat = 2 mm"; }
   /* figura */
   el("path", { d: "M" + contorn.map(p => `${p[0] * S} ${p[1] * S}`).join("L") + "Z", fill: "rgba(255,255,255,.75)", stroke: "#000", "stroke-width": 3.2, "stroke-linejoin": "miter" });
   arcs.filter(a => a.cercle).forEach(a => el("circle", { cx: a.cx * S, cy: a.cy * S, r: a.r * S, fill: "#fff", stroke: "#000", "stroke-width": 3.2 }));
@@ -412,13 +434,14 @@ function comprova() {
   /* 2. Totes les mesures necessàries */
   const falten = [];
   ["h", "v"].forEach(t => {
-    const k = t === "h" ? 0 : 1, req = [...new Set(punts.map(p => k ? p.y : p.x))];
+    const k = t === "h" ? 0 : 1, req = [...new Set(punts.filter(p => !p.opt).map(p => k ? p.y : p.x))];
+    if (req.length <= 1) return;
     const cs = lin.filter(c => c.t === t), uf = {}, arrel = a => uf[a] === undefined || uf[a] === a ? (uf[a] = a) : (uf[a] = arrel(uf[a]));
     cs.forEach(c => { uf[arrel(c.p1[k])] = arrel(c.p2[k]); });
     /* el grup més gran de posicions ja lligades es dona per bo; la resta falten */
     const n = {}; req.forEach(v => n[arrel(v)] = (n[arrel(v)] || 0) + 1);
     const r0 = cs.length ? Object.keys(n).reduce((x, y) => n[y] > n[x] ? y : x) : null;
-    req.forEach(v => { if (r0 === null || String(arrel(v)) !== String(r0)) punts.filter(p => (k ? p.y : p.x) === v).forEach(p => falten.push(p)); });
+    req.forEach(v => { if (r0 === null || String(arrel(v)) !== String(r0)) punts.filter(p => !p.opt && (k ? p.y : p.x) === v).forEach(p => falten.push(p)); });
   });
   const radisFalten = arcs.map((a, i) => i).filter(i => !rad.some(c => c.arc === i));
   marcats = falten.filter((p, i) => falten.indexOf(p) === i);
