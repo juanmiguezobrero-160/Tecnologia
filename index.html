@@ -26,15 +26,35 @@
   .logos img{display:block;height:auto}
   .logos .tecno{width:clamp(160px,20vw,220px)}
   .logos .ies{width:clamp(56px,6.5vw,78px)}
+  .heroi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center}
   .titol{padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px)}
-  .titol .etiqueta{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin:0 0 16px}
+  .titol .etiqueta{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:5px 10px;margin:0 0 16px}
+  .proves{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+  .proves span{font-weight:700;margin-right:4px}
+  .proves button{font:400 15px var(--font);background:#fff;border:1.5px solid var(--ink);padding:6px 11px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+  .proves button:hover{background:#fff2cc}
+  .proves button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
+  /* Tren d'engranatges */
+  .tren{position:relative;margin:clamp(8px,2vw,24px) 0}
+  .tren svg{display:block;width:100%;height:auto;overflow:visible}
+  .tren .roda{touch-action:none}
+  .tren .roda{cursor:grab}
+  .tren .roda:active{cursor:grabbing}
+  .tren .dents{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+  .tren .roda:hover .dents,.tren .roda.viva .dents{fill:var(--s)}
+  .tren .eix circle{fill:#fff;stroke:var(--ink);stroke-width:2}
+  .tren .eix text{font:700 17px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .tren figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--soft);border-top:1.5px solid var(--ink);padding-top:8px;margin-top:4px}
+  .tren figcaption b{color:var(--ink)}
   .titol h1{margin:0;font-size:clamp(44px,8.4vw,96px);line-height:.92;font-weight:700;letter-spacing:-.035em}
   .titol h1 span{font-weight:300}
   .titol p{margin:18px 0 0;font-size:clamp(17px,2vw,22px);max-width:640px}
 
   .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;padding-bottom:clamp(32px,5vw,52px)}
   .curs-fitxa{display:flex;flex-direction:column;text-decoration:none;border:var(--bt) solid var(--ink);background:var(--paper);transition:transform .14s,box-shadow .14s}
-  .curs-fitxa:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--s)}
+  .curs-fitxa:hover,.curs-fitxa.viva{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--s)}
+  .curs-fitxa:active{transform:translate(0,0);box-shadow:0 0 0 var(--s)}
   .curs-fitxa .etq{padding:16px 18px 14px;background:var(--paper)}
   .curs-fitxa .etq img{display:block;width:auto;height:auto;max-height:40px;max-width:100%;object-fit:contain}
   .curs-fitxa .franja{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--t);border-top:var(--bt) solid var(--ink);flex:1}
@@ -45,12 +65,17 @@
   .curs-fitxa .anar{display:flex;justify-content:space-between;align-items:center;background:var(--s);color:#fff;font-weight:700;padding:9px 14px;border-top:var(--bt) solid var(--ink)}
 
   /* ---------- Barra de cerca ---------- */
-  .cercador{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+  .barra{position:sticky;top:0;z-index:20;background:#fff;border-bottom:var(--bt) solid var(--ink)}
+  .cercador{display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
   .cercador label{font-weight:700}
+  .salts{display:flex;gap:6px;margin-left:auto}
+  .salts a{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 8px;font-weight:700;text-decoration:none;color:var(--c);background:var(--t);border:var(--bt) solid var(--ink);transition:transform .1s,box-shadow .1s}
+  .salts a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .salts a.aqui{background:var(--s);color:#fff}
   .cerca{flex:1;max-width:460px;font:300 17px var(--font);border:var(--bt) solid var(--ink);padding:10px 12px;border-radius:0;background:#fff}
 
   /* ---------- Seccions de curs ---------- */
-  section.curs{background:var(--fons);border-top:var(--bt) solid var(--ink);padding:clamp(28px,4vw,44px) 0 clamp(36px,5vw,56px)}
+  section.curs{scroll-margin-top:66px;background:var(--fons);border-top:var(--bt) solid var(--ink);padding:clamp(28px,4vw,44px) 0 clamp(36px,5vw,56px)}
   .curs-cap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:0 0 26px}
   .curs-cap img{height:46px;width:auto;max-width:100%;object-fit:contain;display:block}
   .curs-cap h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1;font-weight:700;color:var(--c);letter-spacing:-.02em}
@@ -70,6 +95,7 @@
   .sim{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px;text-decoration:none;border-top:1px solid #d9d9d9;transition:background .12s}
   .sim:first-of-type{border-top:0}
   .sim:hover{background:var(--fons)}
+  .sim:active{background:var(--t)}
   .sim .ic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:var(--t);border:1.5px solid var(--ink)}
   .sim .ic svg{width:40px;height:40px;color:var(--c)}
   .sim h4{margin:0 0 3px;font-size:16.5px;line-height:1.2;font-weight:700}
@@ -80,13 +106,27 @@
 
   footer{border-top:var(--bt) solid var(--ink);padding:18px 0 30px;color:var(--soft);font-size:15px}
 
+  /* Previsualització en passar per damunt */
+  .ullada{position:fixed;z-index:30;width:320px;pointer-events:none;background:#fff;border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 var(--s,#000);
+    opacity:0;transform:scale(.96) rotate(-1deg);transform-origin:left center;transition:opacity .12s,transform .16s}
+  .ullada.si{opacity:1;transform:none}
+  .ullada img{display:block;width:100%;height:auto;aspect-ratio:480/314;border-bottom:1.5px solid var(--ink);background:var(--t,#eee)}
+  .ullada b{display:block;padding:7px 10px;font-size:14px;color:var(--c,#000)}
+
+  @media (max-width:900px){
+    .heroi{grid-template-columns:1fr}
+    .titol{padding-bottom:0}
+    .tren{max-width:560px;margin:0 auto 20px}
+  }
   @media (max-width:640px){
+    .salts{margin-left:0}
     .sim{grid-template-columns:48px 1fr}
     .sim .ic{width:48px;height:48px}.sim .ic svg{width:34px;height:34px}
     .sim .fletxa{display:none}
     .curs-cap img{height:auto;max-height:38px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+  @media (hover:none){.ullada{display:none}}
 </style>
 </head>
 <body>
@@ -96,19 +136,28 @@
     <img class="ies" src="img/logo-ies.png" alt="IES Joan Alcover">
   </div></div>
   <div class="amp">
-    <div class="titol">
-      <span class="etiqueta">Departament de Tecnologia</span>
-      <h1>Taller de<br><span>simuladors</span></h1>
-      <p>Simuladors per a les classes de Tecnologia i Digitalització</p>
+    <div class="heroi">
+      <div class="titol">
+        <span class="etiqueta">Departament de Tecnologia</span>
+        <h1>Taller de<br><span>simuladors</span></h1>
+        <p>Simuladors per a les classes de Tecnologia i Digitalització</p>
+        <div class="proves" id="proves"><span>Prova:</span></div>
+      </div>
+      <figure class="tren" id="tren">
+        <svg id="tren-svg" viewBox="40 78 420 300" role="img" aria-label="Tren de quatre engranatges, un per curs"></svg>
+        <figcaption><span><b>Arrossega un engranatge</b> o fes-hi clic per anar al curs</span><span id="relacio"></span></figcaption>
+      </figure>
     </div>
     <nav class="cursos" id="cursos" aria-label="Cursos"></nav>
   </div>
 </header>
 
-<div class="amp cercador">
+<div class="barra"><div class="amp cercador">
   <label for="cerca">Cerca</label>
   <input class="cerca" id="cerca" type="search" placeholder="engranatges, resistència, plànol…">
-</div>
+  <nav class="salts" id="salts" aria-label="Anar al curs"></nav>
+</div></div>
+<div class="ullada" id="ullada" aria-hidden="true"><img alt=""><b></b></div>
 
 <main id="llista"></main>
 
@@ -171,11 +220,11 @@ const recursos = [
 
 /* Cada curs: color de text, color clar, color fort, fons de la secció i etiqueta */
 const cursos = {
-  "2n ESO":  { c: "#b45f06", t: "#fce5cd", s: "#e69138", curs: "2n d'ESO", nom: "Tecnologia i digitalització I - 2n ESO", fons: "#fef6ee", logo: "simuladors/s2/s2-tecno-capcalera.png" },
-  "3r ESO":  { c: "#0b5394", t: "#c9daf8", s: "#3c78d8", curs: "3r d'ESO", nom: "Tecnologia i digitalització II - 3r ESO", fons: "#eef4fd", logo: "simuladors/s3/s3-tecno-capcalera.png" },
-  "4t ESO":  { c: "#990000", t: "#f4cccc", s: "#cc0000", curs: "4t d'ESO", nom: "Tecnologia - 4t ESO", fons: "#fdf0f0", logo: "simuladors/s4/s4-tecno-capcalera.png" },
-  "1r Batx": { c: "#674ea7", t: "#d9d2e9", s: "#8e7cc3", curs: "1r de Batxillerat", nom: "1r de Batxillerat", fons: "#f5f2fb", logo: "" },
-  "2n Batx": { c: "#134f5c", t: "#d0e0e3", s: "#45818e", curs: "2n de Batxillerat", nom: "Tecnologia i Enginyeria II - 2n Batxillerat", fons: "#eef5f6", logo: "simuladors/b2/b2-tecno-capcalera.png" },
+  "2n ESO":  { codi: "S2", c: "#b45f06", t: "#fce5cd", s: "#e69138", curs: "2n d'ESO", nom: "Tecnologia i digitalització I - 2n ESO", fons: "#fef6ee", logo: "simuladors/s2/s2-tecno-capcalera.png" },
+  "3r ESO":  { codi: "S3", c: "#0b5394", t: "#c9daf8", s: "#3c78d8", curs: "3r d'ESO", nom: "Tecnologia i digitalització II - 3r ESO", fons: "#eef4fd", logo: "simuladors/s3/s3-tecno-capcalera.png" },
+  "4t ESO":  { codi: "S4", c: "#990000", t: "#f4cccc", s: "#cc0000", curs: "4t d'ESO", nom: "Tecnologia - 4t ESO", fons: "#fdf0f0", logo: "simuladors/s4/s4-tecno-capcalera.png" },
+  "1r Batx": { codi: "B1", c: "#674ea7", t: "#d9d2e9", s: "#8e7cc3", curs: "1r de Batxillerat", nom: "1r de Batxillerat", fons: "#f5f2fb", logo: "" },
+  "2n Batx": { codi: "B2", c: "#134f5c", t: "#d0e0e3", s: "#45818e", curs: "2n de Batxillerat", nom: "Tecnologia i Enginyeria II - 2n Batxillerat", fons: "#eef5f6", logo: "simuladors/b2/b2-tecno-capcalera.png" },
 };
 
 /* Icona pròpia de cada simulador (pel nom del fitxer) i icona per tema */
@@ -220,7 +269,12 @@ const DEF = '<rect x="5" y="8" width="30" height="22" rx="2"/><path d="M5 26h30M
 const icona = r => P[(r.enllac.split("/").pop() || "").replace(/\.html$/, "")] || T[r.tema] || DEF;
 const svg = (d, w) => `<svg data-c viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="${w || 1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
+/* Paraules de prova sota el títol (omplen el cercador) */
+const proves = ["engranatges", "llei d'Ohm", "vistes", "pneumàtica", "Karnaugh", "condensador"];
+
 /* ---------- A partir d'aquí no cal tocar res ---------- */
+/* Captura de cada simulador: img/miniatures/<carpeta>_<fitxer>.jpg */
+const mini = r => "img/miniatures/" + r.enllac.replace(/^simuladors\//, "").replace("/", "_").replace(/\.html$/, ".jpg");
 let text = "";
 const net = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -265,7 +319,7 @@ function pinta() {
         return `<div class="panell${p ? " projecte" : ""}">
           <h3><span class="num">${i + 1}</span><span class="txt">${p ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
           ${delCurs.filter(r => r.bloc === b).map(r => `
-          <a class="sim" href="${esc(r.enllac)}">
+          <a class="sim" href="${esc(r.enllac)}" data-mini="${esc(mini(r))}">
             <span class="ic">${svg(icona(r))}</span>
             <span><h4>${esc(r.titol)}</h4><p>${esc(r.descripcio)}</p></span>
             <span class="fletxa" aria-hidden="true">→</span>
@@ -286,9 +340,156 @@ function centraIcones() {
     } catch (e) {}
   });
 }
-document.getElementById("cerca").addEventListener("input", e => { text = e.target.value; pinta(); centraIcones(); });
+const cerca = document.getElementById("cerca");
+cerca.addEventListener("input", e => { text = e.target.value; pinta(); centraIcones(); });
 pinta();
 centraIcones();
+
+/* Botons de salt als cursos (barra fixa) i paraules de prova */
+document.getElementById("salts").innerHTML = presents.map(c => `<a href="#${idCurs(c)}" style="${vars(cursos[c])}" title="${esc(cursos[c].curs)}">${esc(cursos[c].codi)}</a>`).join("");
+document.getElementById("proves").insertAdjacentHTML("beforeend", proves.map(p => `<button type="button">${esc(p)}</button>`).join(""));
+document.querySelectorAll("#proves button").forEach(b => b.addEventListener("click", () => {
+  cerca.value = text = b.textContent; pinta(); centraIcones();
+  document.querySelector(".barra").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}));
+/* Marca el curs que es veu a la barra fixa */
+const salts = [...document.querySelectorAll("#salts a")];
+const marcaCurs = () => {
+  let actual = null;
+  document.querySelectorAll("section.curs").forEach(sec => { if (sec.getBoundingClientRect().top < 140) actual = sec.id; });
+  salts.forEach(a => a.classList.toggle("aqui", a.getAttribute("href") === "#" + actual));
+};
+addEventListener("scroll", marcaCurs, { passive: true });
+
+/* ---------- Previsualització del simulador en passar-hi per damunt ---------- */
+(() => {
+  const u = document.getElementById("ullada"), img = u.querySelector("img"), tit = u.querySelector("b");
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  let sobre = null;
+  const posa = a => {
+    const r = a.getBoundingClientRect(), w = 324, h = 250;
+    let x = r.right + 14; if (x + w > innerWidth - 8) x = r.left - w - 14; if (x < 8) x = Math.min(innerWidth - w - 8, r.left + 40);
+    let y = r.top + r.height / 2 - h / 2; y = Math.max(70, Math.min(innerHeight - h - 8, y));
+    u.style.left = x + "px"; u.style.top = y + "px";
+  };
+  document.getElementById("llista").addEventListener("mouseover", e => {
+    const a = e.target.closest(".sim"); if (!a || a === sobre) return; sobre = a;
+    const sec = a.closest("section"); u.setAttribute("style", sec.getAttribute("style"));
+    img.src = a.dataset.mini; tit.textContent = a.querySelector("h4").textContent;
+    posa(a); u.classList.add("si");
+  });
+  document.getElementById("llista").addEventListener("mouseout", e => {
+    if (sobre && !sobre.contains(e.relatedTarget)) { sobre = null; u.classList.remove("si"); }
+  });
+  addEventListener("scroll", () => { sobre = null; u.classList.remove("si"); }, { passive: true });
+})();
+
+/* ---------- Tren d'engranatges de la portada: un engranatge per curs ---------- */
+(() => {
+  const NS = "http://www.w3.org/2000/svg", M = 7, svgT = document.getElementById("tren-svg");
+  /* z: dents; ang: angle (graus) respecte de l'engranatge anterior */
+  const plan = [{ z: 24 }, { z: 12, ang: -32 }, { z: 18, ang: 34 }, { z: 10, ang: 112 }];
+  const cs = presents.filter(c => c !== "1r Batx").slice(0, 4);
+  const rodes = [];
+  plan.forEach((g, i) => {
+    const rp = M * g.z / 2, ant = rodes[i - 1];
+    let x = 150, y = 218, th = 0;
+    if (ant) { th = g.ang * Math.PI / 180; const d = ant.rp + rp; x = ant.x + d * Math.cos(th); y = ant.y + d * Math.sin(th); }
+    rodes.push({ ...g, rp, x, y, th, ant, curs: cs[i] });
+  });
+  const perfil = (z) => {
+    const rp = M * z / 2, ra = rp + M, rf = rp - 1.25 * M, a = Math.PI / z;
+    let d = "";
+    for (let i = 0; i < z; i++) {
+      const c = i * 2 * Math.PI / z;
+      [[rf, c - a * .66], [ra, c - a * .3], [ra, c + a * .3], [rf, c + a * .66]].forEach(([r, t], j) =>
+        d += (i === 0 && j === 0 ? "M" : "L") + (r * Math.cos(t)).toFixed(2) + " " + (r * Math.sin(t)).toFixed(2));
+    }
+    return d + "Z";
+  };
+  const forats = (z) => {
+    const rp = M * z / 2, n = z >= 20 ? 5 : z >= 16 ? 4 : 0, ri = rp * .42, ro = rp - 2.2 * M;
+    if (!n || ro - ri < 6) return "";
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      const a0 = i * 2 * Math.PI / n + .22, a1 = (i + 1) * 2 * Math.PI / n - .22;
+      const P = (r, t) => (r * Math.cos(t)).toFixed(2) + " " + (r * Math.sin(t)).toFixed(2);
+      d += `M${P(ri, a0)}L${P(ro, a0)}A${ro} ${ro} 0 0 1 ${P(ro, a1)}L${P(ri, a1)}A${ri} ${ri} 0 0 0 ${P(ri, a0)}Z`;
+    }
+    return d;
+  };
+  rodes.forEach((g, i) => {
+    const k = cursos[g.curs] || { c: "#000", t: "#eee", s: "#999", codi: "" };
+    const gr = document.createElementNS(NS, "g");
+    gr.setAttribute("class", "roda"); gr.setAttribute("style", vars(k)); gr.setAttribute("tabindex", "0");
+    gr.setAttribute("role", "link"); gr.setAttribute("aria-label", "Simuladors de " + k.curs);
+    gr.innerHTML = `<g class="gira"><path class="dents" fill="${k.t}" fill-rule="evenodd" d="${perfil(g.z)} ${forats(g.z)}"/>
+      <circle r="${(M * g.z / 2 - 1.25 * M - 4).toFixed(1)}" fill="none" stroke="${k.s}" stroke-width="1.5" stroke-dasharray="3 5"/></g>
+      <g class="eix"><circle r="${g.z >= 12 ? 19 : 16}"/><text fill="${k.c}">${esc(k.codi)}</text></g>`;
+    gr.setAttribute("transform", `translate(${g.x.toFixed(2)} ${g.y.toFixed(2)})`);
+    svgT.appendChild(gr); g.el = gr; g.gira = gr.querySelector(".gira");
+  });
+  /* Angle de cada roda a partir de l'angle de la primera (engrenament correcte) */
+  const angles = f => {
+    const out = [f];
+    for (let i = 1; i < rodes.length; i++) {
+      const g = rodes[i], p = rodes[i - 1];
+      out.push(g.th + Math.PI + Math.PI / g.z - (p.z / g.z) * (out[i - 1] - g.th));
+    }
+    return out;
+  };
+  const a0 = angles(0), a1 = angles(1); /* angle_i = a0[i] + (a1[i]-a0[i]) * f */
+  let fi = 0;
+  const dibuixa = () => angles(fi).forEach((a, i) => rodes[i].gira.setAttribute("transform", `rotate(${(a * 180 / Math.PI).toFixed(2)})`));
+  const zs = rodes.map(g => g.z);
+  document.getElementById("relacio").textContent = `Relació de transmissió: i = ${zs[0]}/${zs[zs.length - 1]} = ${String(zs[0] / zs[zs.length - 1]).replace(".", ",")}`;
+  /* Ajusta el marc del dibuix al tren */
+  const bb = svgT.getBBox(); svgT.setAttribute("viewBox", `${(bb.x - 6).toFixed(1)} ${(bb.y - 6).toFixed(1)} ${(bb.width + 12).toFixed(1)} ${(bb.height + 12).toFixed(1)}`);
+
+  /* Moviment: gira sol a poc a poc, i el desplaçament de la pàgina l'empeny */
+  const quiet = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let vel = 0, objectiu = quiet ? 0 : 0.22, arrossega = null, ultim = performance.now(), ultimScroll = scrollY;
+  addEventListener("scroll", () => { if (!arrossega) fi += (scrollY - ultimScroll) * 0.004; ultimScroll = scrollY; if (quiet) dibuixa(); }, { passive: true });
+  const pas = t => {
+    const dt = Math.min(.05, (t - ultim) / 1000); ultim = t;
+    if (!arrossega) { vel += (objectiu - vel) * Math.min(1, dt * 1.2); fi += vel * dt; }
+    dibuixa(); requestAnimationFrame(pas);
+  };
+  if (quiet) dibuixa(); else requestAnimationFrame(pas);
+
+  /* Arrossegar qualsevol roda (tot el tren gira) i clic per anar al curs */
+  const punt = e => { const p = svgT.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svgT.getScreenCTM().inverse()); };
+  rodes.forEach((g, i) => {
+    const r = a1[i] - a0[i];
+    const anar = () => { const sec = document.getElementById(idCurs(g.curs)); if (sec) sec.scrollIntoView({ behavior: quiet ? "auto" : "smooth" }); };
+    g.el.addEventListener("pointerdown", e => {
+      const p = punt(e); g.el.setPointerCapture(e.pointerId);
+      arrossega = { g, r, a: Math.atan2(p.y - g.y, p.x - g.x), fi0: fi, mogut: 0 };
+      g.el.classList.add("viva");
+    });
+    g.el.addEventListener("pointermove", e => {
+      if (!arrossega || arrossega.g !== g) return;
+      const p = punt(e); let d = Math.atan2(p.y - g.y, p.x - g.x) - arrossega.a;
+      d = Math.atan2(Math.sin(d), Math.cos(d)); arrossega.a += d; arrossega.mogut += Math.abs(d);
+      fi += d / r; if (quiet) dibuixa();
+    });
+    const deixa = () => {
+      if (!arrossega || arrossega.g !== g) return;
+      const clic = arrossega.mogut < .06; arrossega = null; g.el.classList.remove("viva"); vel = 0;
+      if (clic) anar();
+    };
+    g.el.addEventListener("pointerup", deixa); g.el.addEventListener("pointercancel", deixa);
+    g.el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anar(); } });
+    /* La fitxa del curs i la roda s'il·luminen juntes */
+    const fitxa = document.querySelector(`.curs-fitxa[href="#${idCurs(g.curs)}"]`);
+    if (fitxa) {
+      fitxa.addEventListener("mouseenter", () => { g.el.classList.add("viva"); objectiu = quiet ? 0 : .9; });
+      fitxa.addEventListener("mouseleave", () => { g.el.classList.remove("viva"); objectiu = quiet ? 0 : .22; });
+      g.el.addEventListener("mouseenter", () => fitxa.classList.add("viva"));
+      g.el.addEventListener("mouseleave", () => fitxa.classList.remove("viva"));
+    }
+  });
+})();
 </script>
 </body>
 </html>
