@@ -1426,9 +1426,9 @@ function layoutCircuit(M){
   const used=[...new Set(slots.flatMap(s=>s.lits.map(l=>l.i)))].sort((a,b)=>a-b);
   const negNeed=new Set(slots.flatMap(s=>s.lits.filter(l=>l.neg).map(l=>l.i)));
   const railX={},railN={};let x=40;
-  used.forEach(i=>{railX[i]=x;x+=32;if(negNeed.has(i)){railN[i]=x;x+=32}x+=10});
+  used.forEach(i=>{railX[i]=x;x+=40;if(negNeed.has(i)){railN[i]=x;x+=40}x+=10});
   const lastRail=x-42,xG=lastRail+60;
-  let y=126;
+  let y=132;
   slots.forEach(sl=>{const p=sl.lits.length;sl.h=sl.pass?30:Math.max(44,p*18+10);sl.y=y;sl.mid=y+sl.h/2;y+=sl.h+20});
   const railBottom=y-10;
   return{only,L1,L2,needL2,slots,used,negNeed,railX,railN,xG,railBottom};
@@ -1462,8 +1462,9 @@ function renderCirc(){
     if(railN[i]!==undefined){
       const N=railN[i],nv=1-val;
       svg+=`<path class="w${on(val)}" d="M${X} 48 H${N} V58"/><circle class="dot${on(val)}" cx="${X}" cy="48" r="3.5"/>`;
-      svg+=`<path class="gate${on(nv)}" d="M${N-10} 58 H${N+10} L${N} 76 Z"/><circle class="gate${on(nv)}" cx="${N}" cy="80.5" r="4.5"/>`;
-      svg+=`<path class="w${on(nv)}" d="M${N} 85 V${G.railBottom}"/>`+varLabel(i,true,N+8,104,'start');
+      svg+=`<path class="gate${on(nv)}" d="M${N-13} 58 H${N+13} L${N} 82 Z"/><circle class="gate${on(nv)}" cx="${N}" cy="87" r="5"/>`;
+      svg+=`<text x="${N+16}" y="74" font-size="10" font-weight="700" fill="currentColor" opacity=".6">NOT</text>`;
+      svg+=`<path class="w${on(nv)}" d="M${N} 92 V${G.railBottom}"/>`+varLabel(i,true,N+8,110,'start');
     }
   });
   // portes de primer nivell

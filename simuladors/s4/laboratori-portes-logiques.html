@@ -175,6 +175,26 @@ textarea{width:100%;box-sizing:border-box;font-size:12px;font-family:ui-monospac
 .exlist button span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
 .exlist button[aria-pressed="true"]{background:var(--brand-tint);color:var(--brand-ink)}
 @media (max-width:820px){.exlist{flex-direction:row;overflow-x:auto}.exlist button{border-bottom:0;border-right:2px solid var(--ink);min-width:150px}}
+.exlist .exhead{margin:0;padding:8px 12px;background:var(--brand-tint);color:var(--brand-ink);font-weight:700;font-size:13px;border-bottom:2px solid var(--ink)}
+@media (max-width:820px){.exlist .exhead{display:none}}
+.busw{border:2px solid var(--ink);background:var(--paper);overflow-x:auto;padding:8px}
+.busw svg{display:block;width:100%;height:auto;min-width:520px;font-family:var(--font-sans,"Helvetica Neue",Helvetica,Arial,sans-serif)}
+.busw .bw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.busw .bw.on{stroke:var(--brand-strong);stroke-width:3}
+.busw .bd{fill:var(--ink)}.busw .bd.on{fill:var(--brand-strong)}
+.busw .bg{fill:var(--paper);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.busw .blbl{font-size:10.5px;font-weight:700;fill:var(--muted)}
+.busw .bvar{font-size:15px;font-weight:700;fill:var(--ink)}.busw .bvar.on{fill:var(--brand-strong)}
+.busw .bov{stroke:var(--ink);stroke-width:1.6}.busw .bov.on{stroke:var(--brand-strong)}
+.busw .bout{font-size:20px;font-weight:700;fill:var(--ink)}.busw .bout.on{fill:var(--brand-strong)}
+.busw .bin{cursor:pointer}.busw .bin rect{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.busw .bin text{font-size:14px;font-weight:700;fill:var(--ink)}
+.busw .bin.on rect{fill:var(--brand-strong);stroke:var(--brand-strong)}.busw .bin.on text{fill:#fff}
+.busw .bin:focus-visible{outline:none}.busw .bin:focus-visible rect{stroke-width:4}
+.exm-q{margin:4px 0 8px;padding-left:26px;list-style:lower-alpha;font-size:15px}
+.exm-q li::marker{font-weight:700;color:var(--brand-ink)}
+.exm-prob{border:2px solid var(--ink);padding:12px 14px;margin:6px 0 4px;background:var(--paper)}
+.exm-prob p{margin:0 0 10px}
 .vars{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 12px;padding:0;list-style:none}
 .vars b{color:var(--brand-ink)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
@@ -279,11 +299,15 @@ textarea{width:100%;box-sizing:border-box;font-size:12px;font-family:ui-monospac
       <div style="min-width:0">
         <h3 id="exm-title" class="stitle" style="margin:0 0 6px"></h3>
         <p id="exm-text" class="qtext"></p>
+        <ol id="exm-q" class="exm-q" hidden></ol>
         <ul id="exm-vars" class="vars"></ul>
-        <div class="two">
+        <div id="exm-prob" class="exm-prob" hidden><p>Resol el problema a la llibreta: taula de veritat, funció, mapa de Karnaugh i circuit. Després comprova-ho aquí.</p><button id="exm-show" class="btn primary" type="button">Mostra la solució</button></div>
+        <div id="exm-simp" class="fnbox" hidden></div>
+        <div class="two" id="exm-sol">
           <div style="min-width:0">
+            <div id="exm-bus" class="busw" hidden></div>
             <div id="exm-board"></div>
-            <p class="help">Toca les entrades (<b>a</b>, <b>b</b>, <b>c</b>) per canviar-les. Els cables en vermell porten un 1.</p>
+            <p class="help" id="exm-help">Toca les entrades (<b>a</b>, <b>b</b>, <b>c</b>) per canviar-les. Els cables en vermell porten un 1.</p>
             <div class="row" style="margin-top:10px"><button id="exm-open" class="btn primary" type="button">Obre'l al simulador per modificar-lo</button></div>
           </div>
           <div id="exm-an" class="panel"></div>
@@ -777,15 +801,94 @@ const EXAMPLES=[
   {title:'Votació per majoria',sub:'3 AND + 2 OR',text:'Tres membres d\'un jurat voten amb un polsador (1 = sí). La proposta s\'aprova si almenys dos voten que sí.',vars:{a:'jutge 1',b:'jutge 2',c:'jutge 3',S:'aprovat'},outs:[['S','a·b+a·c+b·c']]},
   {title:'Semisumador',sub:'Dues sortides',text:'Suma dos bits. S és la xifra del resultat i C és el ròssec (carry) que passa a la xifra següent. És la peça bàsica de les calculadores.',vars:{a:'bit 1',b:'bit 2',S:'suma',C:'ròssec'},outs:[['C','a·b'],['S','a^b']]},
   {title:'Porta OR amb NAND',sub:'Porta universal',text:'Amb tres portes NAND es pot fer una OR. Compara la taula de veritat amb la de la porta OR: és idèntica.',vars:{a:'entrada 1',b:'entrada 2',S:'sortida'},outs:[['S','!(!(a·a)·!(b·b))']],fuse:true},
-  {title:'Reg automàtic',sub:'Funció de 3 variables',text:'El reg s\'activa si la terra està seca i és de nit, o si està seca i el dipòsit està ple. Mai si la terra està humida.',vars:{a:'terra seca',b:'és de nit',c:'dipòsit ple',S:'reg'},outs:[['S','a·b+a·c']]}];
+  {title:'Reg automàtic',sub:'Funció de 3 variables',text:'El reg s\'activa si la terra està seca i és de nit, o si està seca i el dipòsit està ple. Mai si la terra està humida.',vars:{a:'terra seca',b:'és de nit',c:'dipòsit ple',S:'reg'},outs:[['S','a·b+a·c']]},
+  /* Problemes de la fitxa «UdP 4 - Electrònica digital: Exercicis» (exercicis 9 a 17) */
+  {prob:true,title:'Accés al laboratori',sub:'Exercici 9 - 3 entrades',text:'Es disposa d\'un sistema de seguretat per accedir al laboratori farmacèutic on treballam, basat en l\'entrada d\'un codi per teclat o l\'ús d\'una targeta magnètica. En horari de matí, és imprescindible introduir un codi correcte al teclat, independentment si es fa servir una targeta magnètica o no. A l\'horabaixa, és obligatori introduir una targeta magnètica correcta, independentment si s\'introdueix un codi al teclat. Així, disposam de: una variable a que val 1 si és horabaixa i 0 si és matí; una variable b que val 1 si s\'ha introduït una targeta magnètica correcta i 0 en cas contrari; i una variable c que val 1 si s\'ha introduït un codi correcte a través del teclat i 0 en cas contrari. A partir d\'aquestes entrades, implementam un circuit amb una sortida F, que val 1 si permet l\'entrada al laboratori o 0 si no la permet.',q:['Representau la taula de veritat.','Escriviu la funció lògica no simplificada.','Representau el mapa de Karnaugh i simplificau la funció lògica.','Fes la representació del circuit amb portes lògiques.'],vars:{a:'horabaixa (0 = matí)',b:'targeta correcta',c:'codi correcte',F:'permet l\'entrada'},outs:[['F',"a'·c+a·b"]]},
+  {prob:true,title:'Alarma del museu',sub:'Exercici 10 - 3 entrades',text:'En un museu, es col·loca una obra d\'art sobre tres sensors tàctils per detectar la posició de l\'objecte. Si com a mínim dos sensors deixen d\'estar pressionats, s\'activa una alarma, ja que es dedueix que l\'obra ha estat desplaçada o retirada del seu lloc. En quins casos s\'activarà l\'alarma?',q:['Assignar a cada entrada una lletra i estableix els valors 0 i 1.','Confecciona la taula de veritat.','Determina la funció no simplificada.','Simplificació de la funció amb el mètode de Karnaugh.'],vars:{a:'sensor 1 pressionat',b:'sensor 2 pressionat',c:'sensor 3 pressionat',F:'alarma'},outs:[['F',"a'·b'+a'·c'+b'·c'"]]},
+  {prob:true,title:'Llums interiors del cotxe',sub:'Exercici 11 - 3 entrades',text:'A un automòbil de dues portes s\'encenen els llums interiors quan es desactiva qualcun dels polsadors existents a cada porta (polsadors normalment tancats, sense activar), o quan el conductor polsa l\'interruptor manual situat a prop del retrovisor superior (normalment obert). Es demana el circuit electrònic digital equivalent.',q:['La taula de veritat.','Funció de sortida a partir de la taula de veritat.','Simplificació de la funció amb el mètode de Karnaugh.','Fes la representació del circuit amb portes lògiques.'],vars:{a:'polsador porta 1 (0 = desactivat)',b:'polsador porta 2 (0 = desactivat)',c:'interruptor manual polsat',F:'llums'},outs:[['F',"a'+b'+c"]]},
+  {prob:true,title:'Premsa amb tres polsadors',sub:'Exercici 12 - 2 sortides',text:'Una premsa es posa en marxa mitjançant l\'activació simultània de 3 polsadors. Si es premen només dos polsadors, la premsa (M) funcionarà, però s\'activarà un senyal lluminós (L) indicant una manipulació incorrecta. Quan es premi només un dispositiu, s\'encendrà la làmpada però no s\'activarà la premsa.',q:['Obté la taula de veritat per a les funcions M i L.','Determina les funcions lògiques corresponents no simplificades M i L.','Determina les funcions lògiques simplificades de M i L emprant el mètode de Karnaugh.'],vars:{a:'polsador 1',b:'polsador 2',c:'polsador 3',M:'premsa',L:'senyal lluminós'},outs:[['L',"a'·b+b'·c+a·c'"],['M','a·b+a·c+b·c']]},
+  {prob:true,title:'Motor amb finals de carrera',sub:'Exercici 13 - 3 entrades',text:'Un motor està accionat per 3 finals de carrera de forma que funciona si es compleix qualcuna de les següents condicions: A accionat, B i C en repòs; A i B activats, C en repòs; A i B en repòs i C accionat; A en repòs i B i C accionats.',q:['La taula de veritat.','Funció de sortida a partir de la taula de veritat.','Simplificació de la funció amb el mètode de Karnaugh.','Fes la representació del circuit amb portes lògiques.'],vars:{a:'final de carrera A',b:'final de carrera B',c:'final de carrera C',F:'motor'},outs:[['F',"a'·c+a·c'"]]},
+  {prob:true,title:'Cinturons de seguretat',sub:'Exercici 14 - 4 entrades',text:'A un cotxe de dues places es vol instal·lar un sistema que indiqui si els viatgers tenen posat el cinturó de seguretat. Per aconseguir-ho, s\'instal·len dos sensors de pes (A i C) que indiquen si hi ha algú assegut. A més, es posen dos sensors (B i D) que indiquen si els cinturons estan fermats. La sortida del sistema serà 1 en cas que el sistema detecti que el viatger no du el cinturó posat.',q:['Assigna a cada entrada una lletra i estableix els valors 0 i 1.','Fes la taula de veritat.','Escriu la funció de sortida a partir de la taula.','Simplifica la funció amb el mètode de Karnaugh.','Fes la representació del circuit amb portes lògiques.'],vars:{a:'pes seient 1',b:'cinturó 1 fermat',c:'pes seient 2',d:'cinturó 2 fermat',F:'avís'},outs:[['F',"a·b'+c·d'"]]},
+  {prob:true,title:'Apagada del reactor',sub:'Exercici 15 - 4 entrades',text:'El sistema d\'apagat del reactor d\'una central nuclear està controlat per quatre senyals: una d\'apagat manual del reactor (A), i tres més d\'aturada automàtica (B, C, D). El sistema s\'activarà sempre que s\'apagui manualment o quan almenys dos senyals d\'aturada automàtica s\'activin.',q:['Fes la taula de veritat.','Escriu la funció de sortida a partir de la taula.','Simplifica la funció amb el mètode de Karnaugh.','Fes la representació del circuit amb portes lògiques.'],vars:{a:'apagat manual',b:'aturada automàtica 1',c:'aturada automàtica 2',d:'aturada automàtica 3',F:'apagat'},outs:[['F','a+b·c+b·d+c·d']]},
+  {prob:true,title:'Ascensor de 16 plantes',sub:'Exercici 16 - 4 entrades',text:'En un edifici de 16 plantes (numerades des de la 0 fins a la 15) s\'instal·la un ascensor amb un sistema que ens avisa si es troba a les plantes 5, 7, 8, 11, 13 o 15.',q:['Realitza la taula de veritat.','Escriu la funció lògica no simplificada.','Representa el mapa de Karnaugh i simplifica la funció lògica.'],vars:{'a b c d':'planta en binari (a és el bit de més pes)',F:'avís'},outs:[['F',"b·d+a·c·d+a·b'·c'·d'"]]},
+  {prob:true,title:'Drons del parc natural',sub:'Exercici 17 - 4 entrades',text:'En un sistema de control d\'un parc natural es disposa de 4 drons per fer el control de gent al parc. La condició que s\'ha de complir durant el procés de control és que només poden volar simultàniament un màxim de 2 drons. Un dron que vola emet un senyal digital de valor 1, mentre que, si es troba aturat, emet un senyal digital de valor 0. Hem de dissenyar un circuit digital que, a partir dels senyals dels drons com a entrades, proporcioni una sortida de valor 1 si la situació és permesa i de valor 0 en cas contrari.',q:['Confeccioneu la taula de veritat que respon a les especificacions demanades.','Representeu el mapa de Karnaugh.','Obtengueu la funció lògica simplificada.','Representeu l\'esquema del circuit.'],vars:{a:'dron 1 vola',b:'dron 2 vola',c:'dron 3 vola',d:'dron 4 vola',F:'situació permesa'},outs:[['F',"a'·b'+a'·c'+a'·d'+b'·c'+b'·d'+c'·d'"]]}];
 let exmIdx=0;
-const exmBoard=new Board($('#exm-board'),{toggle:true,minW:760,minH:300,onChange:b=>renderAnalysis($('#exm-an'),b.c,b)});
+/* ---------- Circuit en bus (problemes): entrades a dalt, NOT, AND i OR ---------- */
+function termsOf(ast){ /* suma de productes -> [[{v,neg}]] */
+  return flatten(ast,'or').map(t=>flatten(t,'and').map(l=>l.t==='var'?{v:l.n,neg:false}:{v:l.a.n,neg:true}));
+}
+function drawBus(el,outs,vals,onToggle){
+  const NS='http://www.w3.org/2000/svg';let s='';
+  const W0=c=>c?' on':'';
+  const groups=outs.map(([name,e])=>({name,terms:termsOf(parse(e))}));
+  const vars=[...new Set(groups.flatMap(g=>g.terms.flatMap(t=>t.map(l=>l.v))))].sort();
+  const negs=new Set(groups.flatMap(g=>g.terms.flatMap(t=>t.filter(l=>l.neg).map(l=>l.v))));
+  const buses=[];vars.forEach(v=>{buses.push({v,neg:false});if(negs.has(v))buses.push({v,neg:true})});
+  const bdx=46,bx0=40,yBus=negs.size?118:60,gap=18;
+  const bx=(v,neg)=>bx0+buses.findIndex(b=>b.v===v&&b.neg===neg)*bdx;
+  const val=(v,neg)=>neg?1-(vals[v]|0):(vals[v]|0);
+  const gh=n=>Math.max(34,14*n+10);
+  let y=yBus+24;
+  groups.forEach(g=>{g.ys=g.terms.map(t=>{const h=t.length>1?gh(t.length):20,c=y+h/2;y+=h+gap;return c});y+=20});
+  const H=y,xAnd=bx0+(buses.length-1)*bdx+70,xAo=xAnd+52;
+  const nMax=Math.max(...groups.map(g=>g.terms.length)),xOr=xAo+26+nMax*10,W=xOr+150;
+  const fil=(d,v)=>s+=`<path class="bw${W0(v)}" d="${d}"/>`;
+  const punt=(x,y,v)=>s+=`<circle class="bd${W0(v)}" cx="${x}" cy="${y}" r="4"/>`;
+  const txt=(x,y,t,cls,anc)=>s+=`<text class="${cls}" x="${x}" y="${y}"${anc?` text-anchor="${anc}"`:''}>${t}</text>`;
+  buses.forEach(b=>{
+    const x=bx(b.v,b.neg),v=val(b.v,b.neg);
+    if(!b.neg){
+      s+=`<g class="bin${W0(v)}" data-v="${b.v}" tabindex="0" role="button" aria-label="Entrada ${b.v} = ${v}. Prem per canviar-la"><rect x="${x-20}" y="4" width="40" height="26" rx="4"/><text x="${x}" y="22" text-anchor="middle">${b.v} = ${v}</text></g>`;
+      fil(`M${x} 30 V${H-8}`,v);
+    }else{
+      const xa=bx(b.v,false),va=val(b.v,false),yb=44;
+      punt(xa,yb,va);fil(`M${xa} ${yb} H${x} V58`,va);
+      s+=`<path class="bg" d="M${x-13} 58 H${x+13} L${x} 84 Z"/><circle class="bg" cx="${x}" cy="89" r="5"/>`;
+      txt(x+17,76,'NOT','blbl');
+      fil(`M${x} 94 V${H-8}`,v);
+      txt(x+7,112,b.v,'bvar'+W0(v));s+=`<line class="bov${W0(v)}" x1="${x+6}" y1="99" x2="${x+16}" y2="99"/>`;
+    }
+  });
+  const res={};
+  groups.forEach(g=>{
+    const sort=g.terms.map((t,k)=>{
+      const yc=g.ys[k],vs=t.map(l=>val(l.v,l.neg)),pv=vs.every(Boolean)?1:0;
+      if(t.length===1){const x=bx(t[0].v,t[0].neg);punt(x,yc,pv);fil(`M${x} ${yc} H${xAo}`,pv);return{y:yc,v:pv}}
+      const h=gh(t.length),pas=(h-14)/(t.length-1);
+      t.forEach((l,j)=>{const x=bx(l.v,l.neg),yy=yc-h/2+7+j*pas;punt(x,yy,vs[j]);fil(`M${x} ${yy} H${xAnd}`,vs[j])});
+      s+=`<path class="bg" d="M${xAnd} ${yc-h/2} H${xAo-h/2} A${h/2} ${h/2} 0 0 1 ${xAo-h/2} ${yc+h/2} H${xAnd} Z"/>`;
+      txt(xAnd+6,yc+4,'AND','blbl');
+      return{y:yc,v:pv}});
+    const F=sort.some(q=>q.v)?1:0,n=sort.length;res[g.name]=F;
+    if(n===1){fil(`M${xAo} ${sort[0].y} H${W-44}`,F);txt(W-36,sort[0].y+7,g.name,'bout'+W0(F));return}
+    const gOr=Math.max(44,n*16+12),yo=(g.ys[0]+g.ys[n-1])/2,pas=(gOr-16)/(n-1),kc=(n-1)/2;
+    sort.forEach((q,k)=>{const yi=yo-gOr/2+8+k*pas,xm=xAo+12+10*Math.abs(k-kc);fil(`M${xAo} ${q.y} H${xm} V${yi} H${xOr+10}`,q.v)});
+    const x1=xOr+56,h2=gOr/2;
+    s+=`<path class="bg" d="M${xOr} ${yo-h2} Q${xOr+34} ${yo-h2} ${x1} ${yo} Q${xOr+34} ${yo+h2} ${xOr} ${yo+h2} Q${xOr+14} ${yo} ${xOr} ${yo-h2} Z"/>`;
+    txt(xOr+16,yo+4,'OR','blbl');
+    fil(`M${x1} ${yo} H${W-44}`,F);txt(W-36,yo+7,g.name,'bout'+W0(F));
+  });
+  el.innerHTML=`<svg class="bus" viewBox="0 0 ${W} ${H}" role="img" aria-label="Circuit amb portes AND, OR i NOT">${s}</svg>`;
+  el.querySelectorAll('[data-v]').forEach(g=>{const f=()=>onToggle(g.dataset.v);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  return res;
+}
+const exmBoard=new Board($('#exm-board'),{toggle:true,minW:760,minH:300,onChange:b=>{renderAnalysis($('#exm-an'),b.c,b);busExm()}});
+function busExm(){const ex=EXAMPLES[exmIdx];if(!ex||!ex.prob||$('#exm-sol').hidden)return;
+  const vals={};exmBoard.c.nodes.filter(n=>n.type==='IN').forEach(n=>vals[n.name]=n.v|0);
+  drawBus($('#exm-bus'),ex.outs,vals,v=>{const n=exmBoard.c.nodes.find(q=>q.type==='IN'&&q.name===v);if(n){n.v=n.v?0:1;exmBoard.changed()}})}
 function showExample(i){exmIdx=i;const ex=EXAMPLES[i];
-  $$('#exm-list button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
-  $('#exm-title').innerHTML=ex.title;$('#exm-text').textContent=ex.text;
+  $$('#exm-list button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ex===i)));
+  $('#exm-title').innerHTML=(ex.prob?'Problema - ':'')+ex.title;$('#exm-text').textContent=ex.text;
+  const q=$('#exm-q');q.hidden=!ex.q;q.innerHTML=(ex.q||[]).map(x=>`<li>${x}</li>`).join('');
   $('#exm-vars').innerHTML=Object.entries(ex.vars).map(([k,v])=>`<li><b>${k}</b> = ${v}</li>`).join('');
+  $('#exm-prob').hidden=!ex.prob;$('#exm-sol').hidden=!!ex.prob;$('#exm-bus').hidden=!ex.prob;$('#exm-board').hidden=!!ex.prob;
+  $('#exm-help').innerHTML=ex.prob?'Toca les entrades de dalt del circuit per canviar-les. Els cables en vermell porten un 1. A la taula, toca una fila per posar les entrades en aquell estat.':'Toca les entrades (<b>a</b>, <b>b</b>, <b>c</b>) per canviar-les. Els cables en vermell porten un 1.';
+  const sp=$('#exm-simp');sp.hidden=true;
+  sp.innerHTML=ex.prob?'<div class="fn-l">Funció simplificada (mapa de Karnaugh)</div>'+ex.outs.map(([n,e])=>`<div class="expr">${n} = ${html(parse(e))}</div>`).join(''):'';
   exmBoard.load(exprCirc(ex.outs,ex.fuse));renderAnalysis($('#exm-an'),exmBoard.c,exmBoard)}
-$('#exm-list').innerHTML=EXAMPLES.map((e,i)=>`<button type="button" data-ex="${i}">${e.title}<span>${e.sub}</span></button>`).join('');
+$('#exm-show').addEventListener('click',()=>{$('#exm-prob').hidden=true;$('#exm-simp').hidden=false;$('#exm-sol').hidden=false;const ex=EXAMPLES[exmIdx];exmBoard.load(exprCirc(ex.outs,ex.fuse));renderAnalysis($('#exm-an'),exmBoard.c,exmBoard);busExm()});
+const exBtn=(e,i)=>`<button type="button" data-ex="${i}">${e.title}<span>${e.sub}</span></button>`;
+$('#exm-list').innerHTML='<p class="exhead">Exemples</p>'+EXAMPLES.map((e,i)=>e.prob?'':exBtn(e,i)).join('')+'<p class="exhead">Problemes de la fitxa d\'exercicis</p>'+EXAMPLES.map((e,i)=>e.prob?exBtn(e,i):'').join('');
 $('#exm-list').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)showExample(+b.dataset.ex)});
 $('#exm-open').addEventListener('click',()=>{simBoard.load(exmBoard.c);simSaved();go('simulador')});
 
