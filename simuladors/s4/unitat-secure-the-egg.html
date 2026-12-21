@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UdP 1 - Missió Secure The Egg! (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: el procés tecnològic, plànols i acotació, treball en equip, pressupost i memòria tècnica amb el repte Secure The Egg!">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:240px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+.ifig.retall > img{height:190px;width:100%;object-fit:cover}
+#labRC .esc svg{max-height:none}
+#ccM{width:100%;min-width:0}
+.fila{align-items:end}:where(p,li,td,figcaption,div.nota)>a:where(:not([class])){color:#1a4fb5}.grid2+*,.grid3+*{margin-top:22px}.grid2:has(>.targ),.grid3:has(>.targ){align-items:stretch}#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* ---------- UdP 1 ---------- */
+[hidden]{display:none!important}
+.nav .nn{flex:none}
+.nav a{padding:0 7px;gap:5px;font-size:14px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(7,minmax(0,1fr))}.cami::before{left:7.14%;right:7.14%}}
+.lab .esc{background-image:none}
+.lab .esc svg{max-height:none}
+.dosimg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 16px}
+.dosimg.petita{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+.dosimg .ifig > img{max-height:none}
+.dosimg>div>:last-child{margin-bottom:0}
+.dosimg h3.sub{margin-top:16px}
+.ifig.ample > img{max-height:300px;padding:12px}
+.ifig.ample{margin:0 0 14px}
+.targ .fbox{margin-top:auto;border-top:var(--bt) solid var(--ink);background:var(--yel);padding:4px 8px;font-size:18px;overflow-x:auto}
+.exbo{background:var(--ok-t);border-left:5px solid var(--ok);padding:8px 10px}
+.exko{background:var(--ko-t);border-left:5px solid var(--s);padding:8px 10px}
+.full1{border:var(--bt) solid var(--ink);padding:14px;display:grid;gap:12px;margin:6px 0 18px;background:#fff}
+.full1 p{margin:0}
+.desb{overflow-x:auto}
+.mat{margin:0;min-width:620px}.mat td,.mat th{text-align:center}.mat td:first-child,.mat th:first-child{text-align:left}
+.mat select{min-height:34px;font-size:15px}
+.mat tr.tot td{background:var(--yel);font-weight:700;font-size:18px}
+.mat .guany{background:var(--ok-t)!important;color:var(--ok)}.mat .fora{color:var(--ko);text-decoration:line-through}
+.fase{cursor:pointer}.fase:focus-visible,.err:focus-visible{outline:3px solid var(--c)}
+#fasOut h4{margin:0;font-size:20px;color:var(--c)}
+.opv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.opv button{border:var(--bt) solid var(--ink);background:#fff;padding:4px;cursor:pointer;line-height:0}
+.opv button svg{width:100%;height:auto}
+.opv button.ok{background:var(--ok-t);outline:3px solid var(--ok)}.opv button.ko{background:var(--ko-t);opacity:.6}
+.normes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.norma{border:var(--bt) solid var(--ink);display:flex;flex-direction:column;background:#fff}
+.norma h4{margin:0;padding:7px 9px;background:var(--t);color:var(--c);font-size:15px;line-height:1.25;border-bottom:var(--bt) solid var(--ink);flex:1;display:flex;gap:8px;align-items:center}
+.norma h4 i{font-style:normal;background:var(--s);color:#fff;min-width:24px;text-align:center;padding:2px 0;flex:none}
+.norma .par{display:grid;grid-template-columns:1fr 1fr}
+.norma .par>div{padding:4px}.norma .par>div+div{border-left:1.5px solid var(--ink)}
+.norma .par svg{width:100%;height:auto;display:block}
+.norma .par b{display:block;text-align:center;font-size:13px;padding:3px}
+.norma .si b{background:var(--ok-t);color:var(--ok)}.norma .no b{background:var(--ko-t);color:var(--ko)}
+.tcot svg{width:100%;height:auto;display:block;background:#fff}
+.err{cursor:pointer}
+.gantt{border-collapse:collapse;width:100%;min-width:680px;font-size:15px;table-layout:fixed}
+.gantt th,.gantt td{border:1.5px solid var(--ink);padding:5px 6px;text-align:center;height:38px}
+.gantt th{background:var(--t);color:var(--c)}.gantt td.n{text-align:left;font-weight:700}
+.gantt col.a{width:33%}.gantt col.b{width:92px}
+.gantt td.on{background:var(--s)}.gantt tr.mal td.on{background:repeating-linear-gradient(45deg,#f1c232 0 8px,#000 8px 11px)}
+.gantt button{width:36px;height:30px;border:var(--bt) solid var(--ink);background:#fff;cursor:pointer;font-weight:700}
+.gantt button:hover{background:var(--t)}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 10px}
+.kanban>div{border:var(--bt) solid var(--ink);background:var(--card);padding:0 8px 8px;min-height:180px}
+.kanban h4{margin:0 -8px 8px;padding:7px 10px;background:var(--t);color:var(--c);border-bottom:var(--bt) solid var(--ink)}
+.kanban button{display:block;width:100%;text-align:left;border:var(--bt) solid var(--ink);background:#fff2cc;padding:8px;margin:0 0 7px;font:700 14.5px var(--font);cursor:pointer}
+.kanban .fet button{background:var(--ok-t)}
+.proc{min-width:900px;font-size:14px}.proc svg{display:block;width:100%;min-width:150px;height:auto;margin-top:4px}
+.barraf{display:flex;border:var(--bt) solid var(--ink);align-items:stretch}.barraf b{background:var(--card);padding:6px 12px;border-right:var(--bt) solid var(--ink);font-style:italic}.barraf code{padding:6px 10px;font:700 16px Consolas,monospace;color:var(--c);overflow-wrap:anywhere}
+.fullc{border-collapse:collapse;width:100%;min-width:860px;font-size:14.5px}
+.fullc th,.fullc td{border:1px solid #999;padding:3px 6px;text-align:left}
+.fullc tr.lt th{background:var(--card);text-align:center;font-weight:400;padding:1px;font-size:13px}.fullc td.nf{background:var(--card);text-align:center;width:34px;font-size:13px}
+.fullc tr.cp th{background:var(--s);color:#fff}
+.fullc input,.fullc select{width:100%;min-height:32px;border:0;font:400 14.5px var(--font);padding:2px 4px}.fullc input[type=number]{width:84px;text-align:right}
+.fullc td.f{padding:0;text-align:right}.fullc td.f button{width:100%;min-height:34px;border:0;background:var(--t2);font:700 15px var(--font);text-align:right;padding:0 8px;cursor:pointer}.fullc td.f button:focus-visible,.fullc td.f button.sel{outline:3px solid var(--s);outline-offset:-3px}
+.fullc tr.st td{font-weight:700}.fullc tr.st td.e{text-align:right}.fullc tr.tt td{background:var(--yel);font-size:17px}.fullc tr.tt button{background:var(--yel);font-size:17px}
+.mem{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:0 0 18px;background:#fff}
+.meml{border-right:var(--bt) solid var(--ink);display:flex;flex-direction:column}
+.meml button{border:0;border-bottom:1px solid #999;background:#fff;text-align:left;font:400 15px/1.25 var(--font);padding:8px 10px;cursor:pointer;flex:1}
+.meml button b{color:var(--c);margin-right:5px}.meml button:last-child{border-bottom:0}
+.meml button:hover{background:var(--t2)}.meml button[aria-pressed=true]{background:var(--s);color:#fff;font-weight:700}.meml button[aria-pressed=true] b{color:#fff}
+.memc{padding:14px 16px;display:grid;gap:10px;align-content:start}.memc h4{margin:0;font-size:21px;color:var(--c)}.memc p{margin:0}.memc .et{font-weight:700;font-size:14px;color:var(--c);display:block;margin-bottom:2px}
+.expg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.expg>div{display:grid;gap:10px;align-content:start}
+.exbar{display:flex!important;gap:0!important;border:var(--bt) solid var(--ink);height:46px}.exbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;border-right:1.5px solid #000;overflow:hidden}
+.entr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 6px}
+.entr .targ h4{background:var(--s);color:#fff}.entr .quin{font-weight:700;background:var(--yel);padding:2px 8px;display:inline-block;margin:0 0 8px}
+.entr ul{margin:0;padding-left:16px;list-style:'- '}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.docs>div{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fdf0f0;flex-wrap:wrap}.docs .fila{margin:0;flex-wrap:nowrap}
+.prog-b{height:18px;border:var(--bt) solid var(--ink)}.prog-b i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.checks label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--grey);cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
+.gesq.blanc{background-image:none}
+.ex .enun .taula{max-width:760px}
+.targ .fbox{min-height:84px;display:flex;align-items:center;justify-content:center}
+.nota a{color:var(--c)}
+#svgEsc{max-height:520px!important}
+.calc .fila label.camp{flex:1 1 100px}.calc .fila input{width:100%}
+@media(min-width:761px){.dosimg .ifig.omple{align-self:stretch;position:relative}.dosimg .ifig.omple > img{position:absolute;inset:0;width:100%;height:calc(100% - 31px);object-fit:cover}.dosimg .ifig.omple figcaption{min-height:31px}}
+@media(max-width:900px){.normes,.entr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dosimg,.dosimg.petita,.mem,.expg,.checks,.docs{grid-template-columns:minmax(0,1fr)}.meml{border-right:0;border-bottom:var(--bt) solid var(--ink)}.dosimg .ifig > img{max-height:420px}.normes,.entr{grid-template-columns:minmax(0,1fr)}.kanban{gap:6px}.kanban button{font-size:13px;padding:6px;overflow-wrap:anywhere}}
+@media(max-width:600px){.taula{font-size:13px}.taula th,.taula td{padding:5px;hyphens:auto}.fx{overflow-x:auto}.fx .katex{font-size:1em}.quiz .ops button{padding:6px 12px;text-align:left}.ex .enun .taula{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-secure-the-egg/logo-s4.png" width="534" height="138" alt="Tecnologia, S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 1 - Missió Secure The Egg!</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> El repte</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> La caiguda</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Plànols</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Acotació</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Equip</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Pressupost</a></li>
+  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Memòria</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
+</ul></nav>
+
+<!-- INICI -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Missió</b> Secure The Egg!</h2>
+      <p class="callout">Un ou cru, un pis d'altura i un dispositiu fet per l'equip. Arribarà intacte a terra? <span>Amb aquest repte repassaràs tot el que necessites per fer un projecte de tecnologia: investigar, dibuixar i acotar un plànol, treballar en equip, fer un pressupost i escriure la memòria tècnica.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">✏️</span><span>Fes els <b>exercicis</b> i comprova el resultat</span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img src="unitat-secure-the-egg/f-estructura.jpg" alt="Estructura cúbica de fusta que subjecta un ou amb gomes, damunt una taula del taller" width="1024" height="559">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat, de tota la unitat.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Lliurables del projecte</b>Què s'entrega, com es valora i llista de comprovació.</span></a>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>El repte</b> i el procés tecnològic</h2></div>
+  <div class="tind"><a href="#a1-mi"><b>1.1</b>La missió</a><a href="#a1-fa"><b>1.2</b>Les fases</a><a href="#a1-id"><b>1.3</b>Tenir idees</a><a href="#a1-ma"><b>1.4</b>Triar la millor</a><a href="#a1-exs"><b>✏️</b>Exercicis</a></div>
+  <h3 class="sub" id="a1-mi">1.1. La missió</h3>
+  <div class="dosimg">
+    <div>
+      <p class="def">L'equip ha de <b>dissenyar i construir un dispositiu</b> que protegeixi un <b>ou cru</b> durant una caiguda des d'un pis d'altura, aproximadament.</p>
+      <p class="txt">Tot projecte comença entenent bé el problema. Les condicions que s'han de complir sempre són les <b>especificacions</b>, i cada una s'ha de poder <b>comprovar</b>:</p>
+      <table class="taula">
+        <tr><th>Condició</th><th>Com es comprova?</th></tr>
+        <tr><td>Màxim <b>30 × 30 × 30 cm</b></td><td>Amb un regle o una cinta mètrica</td></tr>
+        <tr><td>Màxim <b>500 g</b>, amb l'ou</td><td>Amb una bàscula</td></tr>
+        <tr><td>Ou <b>visible</b> des de dos punts de vista</td><td>Amb dues fotos, sense desmuntar res</td></tr>
+        <tr><td>Ou <b>fàcil d'extreure</b></td><td>Traient-lo després de la prova</td></tr>
+        <tr><td>Es <b>deixa caure</b>, sense impuls</td><td>Observant la prova</td></tr>
+        <tr><td>Disseny <b>original</b></td><td>Citant les fonts i justificant les decisions</td></tr>
+        <tr><td>Materials <b>reciclats</b> sempre que es pugui</td><td>Indicant d'on ve cada material</td></tr>
+      </table>
+    <p class="nota">Per a què serveix? El mateix problema el resolen els <b>cascos</b>, els <b>coixins de seguretat</b> dels cotxes i els <b>embalatges</b> dels paquets: protegir una cosa fràgil d'un cop.</p>
+    </div>
+    <figure class="ifig omple"><img src="unitat-secure-the-egg/f-caiguda.jpg" alt="Dispositiu amb un ou que cau per l'atri d'un institut mentre l'alumnat mira" width="687" height="1024"><figcaption>La prova final: tots els equips, des de la mateixa altura</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a1-fa">1.2. Les fases del procés tecnològic</h3>
+  <p class="txt">El <b>procés tecnològic</b> és el camí ordenat que va del problema a la solució. És <b>iteratiu</b>: si una prova falla, es torna enrere, es canvia el disseny i es torna a provar. Clica cada fase:</p>
+  <div class="lab" id="labFas">
+    <div class="esc"><svg id="svgFas" viewBox="0 0 560 360" role="group" aria-label="Les sis fases del projecte"></svg></div>
+    <div class="pan" id="fasOut" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sub" id="a1-id">1.3. Tècniques per tenir idees</h3>
+  <div class="grid3">
+    <div class="targ"><h4>💡 Pluja d'idees</h4><div class="cos"><p>Tothom diu idees durant 5 minuts i s'apunten totes. <b>No es critica cap idea</b> fins al final.</p><p class="mini">Primer quantitat, després qualitat.</p></div></div>
+    <div class="targ"><h4>👀 Veig, pens, em deman</h4><div class="cos"><p>Es mira un objecte real, com un embalatge d'ous: què <b>veig</b>, què <b>pens</b> que fa cada part i què <b>em deman</b>.</p></div></div>
+    <div class="targ"><h4>🎩 Capells per pensar</h4><div class="cos"><p>Tot l'equip mira la idea des del mateix punt de vista i després en canvia: <b>dades</b>, <b>avantatges</b>, <b>riscos</b>, <b>emocions</b>, <b>creativitat</b> i <b>organització</b>.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a1-ma">1.4. Triar amb criteris: la matriu de decisió</h3>
+  <p class="txt">«Ens agradava més» no és una justificació tècnica. Amb una <b>matriu de decisió</b> es puntua cada idea segons uns <b>criteris</b>, i cada criteri té un <b>pes</b> segons la seva importància.</p>
+  <div class="fx"><div data-tex="\text{Total}=\sum \text{pes}\cdot\text{puntuació}"></div><ul class="llegenda"><li><b>Pes</b>: de 1 (poc important) a 5 (molt important)</li><li><b>Puntuació</b>: de 1 (malament) a 5 (molt bé)</li><li>Si una idea no compleix una condició obligatòria, queda <b>descartada</b></li></ul></div>
+  <div class="full1" id="labMat">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Quin disseny triam?</p>
+    <div class="desb"><table class="taula mat" id="matT"></table></div>
+    <div class="passos" id="matOut" aria-live="polite"></div>
+    <p class="mini">Canvia els pesos i les puntuacions. Què passa si la lleugeresa és el més important? Les puntuacions són un exemple: l'equip ha de posar les seves.</p>
+  </div>
+  <div data-exs="e1:1-3" data-apt="1" id="a1-exs"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- 2 -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Investiga</b> la caiguda</h2></div>
+  <div class="tind"><a href="#a2-fi"><b>2.1</b>Què passa quan cau?</a><a href="#a2-si"><b>2.2</b>Simulador</a><a href="#a2-ma"><b>2.3</b>Materials</a><a href="#a2-fo"><b>2.4</b>Fonts d'informació</a><a href="#a2-g"><b>👣</b>Exemple guiat</a><a href="#a2-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">Abans de dissenyar cal <b>investigar</b>. La pregunta clau és: <b>per què es trenca un ou quan arriba a terra, i com ho podem evitar?</b></p>
+  <h3 class="sub" id="a2-fi">2.1. Què passa quan cau?</h3>
+  <div class="grid3">
+    <div class="targ"><h4>1. Guanya velocitat</h4><div class="cos"><p>Com més altura, més ràpid arriba a terra. Sense comptar l'aire, <b>no depèn de la massa</b>.</p></div><div class="fbox" data-tex="v=\sqrt{2\cdot g\cdot h}"></div></div>
+    <div class="targ"><h4>2. Arriba amb energia</h4><div class="cos"><p>L'energia que tenia a dalt s'ha de «gastar» en el xoc. Més massa o més altura, <b>més energia</b>.</p></div><div class="fbox" data-tex="E=m\cdot g\cdot h"></div></div>
+    <div class="targ"><h4>3. S'atura de cop</h4><div class="cos"><p>Si s'atura en molt poca distància, la <b>força és enorme</b>. Si s'atura a poc a poc, la força és petita.</p></div><div class="fbox" data-tex="F\approx\dfrac{E}{d}"></div></div>
+  </div>
+  <p class="nota"><b>g</b> = 9,8 m/s² ; <b>h</b>: altura (m) ; <b>m</b>: massa (kg) ; <b>d</b>: distància de frenada (m), és a dir, el que es mou l'ou des que comença el xoc fins que s'atura.</p>
+  <p class="callout">La clau del disseny: augmentar la distància de frenada. <span>Gomes que s'estiren, estructures que es deformen, farciments que s'aixafen. Tot serveix per aturar l'ou més a poc a poc i per repartir la força.</span></p>
+
+  <h3 class="sub" id="a2-si">2.2. Prova-ho sense rompre cap ou</h3>
+  <div class="lab" id="labCai">
+    <div class="esc"><svg id="svgCai" viewBox="0 0 520 440" role="img" aria-label="Caiguda del dispositiu des de l'altura triada"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La caiguda de l'ou</p>
+      <label class="lliscador">Altura <input type="range" id="caH" min="1" max="6" step="0.5" value="3"><output id="caHo"></output></label>
+      <label class="lliscador">Massa del conjunt <input type="range" id="caM" min="100" max="500" step="20" value="300"><output id="caMo"></output></label>
+      <label class="lliscador">Diàmetre del paracaigudes <input type="range" id="caP" min="0" max="100" step="5" value="0"><output id="caPo"></output></label>
+      <label class="lliscador">Distància de frenada de l'ou <input type="range" id="caD" min="1" max="100" value="5"><output id="caDo"></output></label>
+      <div class="fila" style="margin:0"><button type="button" class="boto prim" id="caGo">🥚 Deixa'l caure</button></div>
+      <div class="passos" id="caOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="nota">Model simplificat: un ou de 60 g i una resistència orientativa de la closca de 35 N. En la realitat depèn de l'ou i de com rep el cop, per això cal fer <b>proves</b>.</p>
+  <p class="nota av">Si l'equip posa paracaigudes, demanau al professorat si, un cop obert, compta dins el límit de 30 × 30 × 30 cm. Prova al simulador quant frena un de 30 cm.</p>
+
+  <h3 class="sub" id="a2-ma">2.3. Triar els materials</h3>
+  <p class="txt">Es tria un material per les seves <b>propietats</b> i per la <b>funció</b> que ha de fer, no perquè és el que tenim més a prop.</p>
+  <table class="taula">
+    <tr><th>Part del dispositiu</th><th>Què ha de fer?</th><th>Propietat</th><th>Materials possibles</th></tr>
+    <tr><td class="tip">Estructura exterior</td><td>Rebre el cop i no desfer-se</td><td><b>Rigidesa</b> i <b>resistència</b>, amb poc pes</td><td>Llistons de fusta, canyes, cartó doble</td></tr>
+    <tr><td class="tip">Subjecció de l'ou</td><td>Deixar que l'ou es mogui i torni</td><td><b>Elasticitat</b></td><td>Gomes elàstiques, mitges velles</td></tr>
+    <tr><td class="tip">Farciment</td><td>Aixafar-se i absorbir energia</td><td><b>Capacitat de deformar-se</b></td><td>Plàstic de bombolles, esponja, cartó d'ous</td></tr>
+    <tr><td class="tip">Paracaigudes</td><td>Frenar amb l'aire</td><td><b>Lleugeresa</b> i poca <b>permeabilitat</b></td><td>Bossa de plàstic, tela de paraigua</td></tr>
+  </table>
+  <p class="txt">Un cop comprovat que un material serveix, s'hi afegeixen altres criteris: <b>cost</b>, <b>disponibilitat</b> i <b>sostenibilitat</b> (d'on ve i què en farem després de la prova).</p>
+
+  <h3 class="sub" id="a2-fo">2.4. Fonts d'informació</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Aquesta font és fiable?</h4><div class="cos"><ol class="claus"><li><b>Qui</b> ho diu? Hi ha autor o institució?</li><li><b>Quan</b> es va publicar?</li><li>Ho <b>confirma</b> una altra font?</li><li>Ens <b>serveix</b> per al projecte?</li></ol></div></div>
+    <div class="targ"><h4>Com es posa a la memòria?</h4><div class="cos"><p>Cada font ha de tenir l'<b>enllaç</b> i <b>què n'hem aplicat</b> al disseny:</p><p class="exbo">«El vídeo sobre estructures explica que el triangle no es deforma. Per això hem reforçat cada cara del cub amb una diagonal.»</p><p class="mini">Agafar idees és correcte. Copiar un disseny, no: seria plagi.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a2-g">👣 Exemple guiat pas a pas - Quina força rep l'ou?</h3>
+  <div class="guiat" id="guiaCai">
+    <div class="gesq blanc"><svg viewBox="0 0 440 330" role="img" aria-label="Ou que cau de 3 metres i distància de frenada"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+  <div data-exs="e2:1-4" data-apt="2" id="a2-exs"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- 3 -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>Com es dibuixa</b> un plànol?</h2></div>
+  <div class="tind"><a href="#a3-ti"><b>3.1</b>Esbós, croquis i plànol</a><a href="#a3-vi"><b>3.2</b>Vistes</a><a href="#a3-es"><b>3.3</b>Escales</a><a href="#a3-ca"><b>3.4</b>Full i caixetí</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">Un bon plànol permet que <b>una altra persona construeixi la peça</b> sense haver-nos de demanar res.</p>
+  <div class="figs">
+    <figure class="ifig retall"><img src="unitat-secure-the-egg/f-leonardo.jpg" alt="Dibuixos de màquines de Leonardo da Vinci" width="480" height="348"><figcaption>Màquines de Leonardo da Vinci</figcaption></figure>
+    <figure class="ifig retall"><img src="unitat-secure-the-egg/f-estadi.jpg" alt="Secció d'un estadi en un dibuix tècnic" width="1000" height="711"><figcaption>Secció d'un estadi modern</figcaption></figure>
+    <figure class="ifig retall"><img src="unitat-secure-the-egg/f-peuderei.jpg" alt="Peu de rei i cargols damunt un plànol" width="1100" height="623"><figcaption>Peu de rei damunt un plànol</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-ti">3.1. Esbós, croquis i plànol</h3>
+  <figure class="ifig ample"><img src="unitat-secure-the-egg/f-cadires.jpg" alt="La mateixa cadira en esbós, croquis i plànol" width="1400" height="439"></figure>
+  <table class="taula">
+    <tr><th></th><th>Esbós</th><th>Croquis</th><th>Plànol</th></tr>
+    <tr><td class="tip">Com es fa?</td><td>A mà alçada</td><td>A mà alçada</td><td><b>Amb regle</b>, compàs o ordinador</td></tr>
+    <tr><td class="tip">Mesures</td><td>No en té</td><td>Sí, <b>acotades</b></td><td>Sí, <b>acotades</b></td></tr>
+    <tr><td class="tip">Proporcions</td><td>Poc exactes</td><td>Aproximades</td><td><b>Exactes</b>, a escala</td></tr>
+    <tr><td class="tip">Per a què serveix?</td><td>Per comparar idees</td><td>Per definir la peça</td><td>Per fabricar-la</td></tr>
+    <tr><td class="tip">A la memòria</td><td>3.1.1 (inicials)</td><td>3.1.1 i 3.1.3 (definitiu)</td><td>3.1.4</td></tr>
+  </table>
+
+  <h3 class="sub" id="a3-vi">3.2. Les vistes: alçat, planta i perfil</h3>
+  <div class="dosimg petita">
+    <div>
+      <p class="txt">Les <b>vistes</b> són els dibuixos que obtenim mirant l'objecte des de diferents costats. És com si el posàssim davant una paret i en dibuixàssim l'ombra (sistema <b>dièdric</b>).</p>
+      <ul class="txt"><li><b style="color:#cc0000">Alçat</b>: de front. És la vista que dona <b>més informació</b>.</li><li><b style="color:#7f6000">Planta</b>: des de dalt. Va <b>davall</b> de l'alçat.</li><li><b style="color:#0b5394">Perfil</b>: des del costat, normalment l'<b>esquerre</b>. Va a la <b>dreta</b> de l'alçat.</li></ul>
+      <p class="txt">Les vistes han d'estar <b>alineades</b>: l'alçat i la planta tenen la mateixa amplada, i l'alçat i el perfil, la mateixa altura.</p>
+    </div>
+    <figure class="ifig"><img src="unitat-secure-the-egg/f-diedric.jpg" alt="Peça de fusta dins un racó de tres plans amb les vistes dibuixades" width="636" height="560"><figcaption>Una peça i les seves tres vistes</figcaption></figure>
+  </div>
+  <div class="lab" id="labVis">
+    <div class="esc"><svg id="svgVis" viewBox="0 0 600 400" role="img" aria-label="Peça en perspectiva i les seves tres vistes"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - De la peça a les vistes</p>
+      <div class="seg" role="group" aria-label="Peça" id="viP"></div>
+      <div class="fila" style="margin:0" id="viB"><button type="button" class="boto" data-w="a" aria-pressed="false">Alçat</button><button type="button" class="boto" data-w="p" aria-pressed="false">Planta</button><button type="button" class="boto" data-w="l" aria-pressed="false">Perfil</button></div>
+      <p class="mini">Primer dibuixa les tres vistes a la llibreta. Després clica cada botó per comprovar-les.</p>
+      <div class="passos"><b>Prova't:</b> <span id="viQ"></span><div class="opv" id="viO"></div><p id="viR" aria-live="polite"></p></div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-es">3.3. Les escales</h3>
+  <p class="def">L'<b>escala</b> és la relació entre la mida del <b>dibuix</b> i la mida <b>real</b> de l'objecte.</p>
+  <div class="fx"><div data-tex="\text{Escala}=\dfrac{\text{mesura del dibuix}}{\text{mesura real}}=\dfrac{d}{r}"></div><ul class="llegenda"><li><b>Reducció</b> (1:2, 1:5, 1:10...): dibuix més petit que la realitat</li><li><b>Natural</b> (1:1): la mateixa mida</li><li><b>Ampliació</b> (2:1, 5:1...): dibuix més gros que la realitat</li></ul></div>
+  <div class="lab" id="labEsc">
+    <div class="esc"><svg id="svgEsc" viewBox="0 0 420 560" role="img" aria-label="Full A4 amb les vistes del dispositiu a l'escala triada"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Hi cap, en un A4?</p>
+      <label class="lliscador">Amplada real <input type="range" id="esA" min="20" max="300" step="10" value="300"><output id="esAo"></output></label>
+      <label class="lliscador">Fondària real <input type="range" id="esF" min="20" max="300" step="10" value="300"><output id="esFo"></output></label>
+      <label class="lliscador">Altura real <input type="range" id="esH" min="20" max="300" step="10" value="300"><output id="esHo"></output></label>
+      <div><b style="font-size:14px">Escala</b><div class="seg" role="group" aria-label="Escala" id="esE"><button type="button" data-e="2">2:1</button><button type="button" data-e="1" aria-pressed="true">1:1</button><button type="button" data-e="0.5">1:2</button><button type="button" data-e="0.2">1:5</button><button type="button" data-e="0.1">1:10</button></div></div>
+      <div class="passos" id="esOut" aria-live="polite"></div>
+      <p class="mini">Prova la mida màxima del projecte (300 mm) i troba l'escala més gran que hi cap.</p>
+    </div>
+  </div>
+  <p class="nota av">Les cotes sempre porten la mesura <b>real</b>, encara que el dibuix estigui a escala. Si la peça fa 300 mm i el dibuix 60 mm, s'escriu 300.</p>
+
+  <h3 class="sub" id="a3-ca">3.4. El full, el marge i el caixetí</h3>
+  <div class="dosimg petita">
+    <div>
+      <p class="txt">Un plànol es presenta en un full amb <b>marge</b> i amb un <b>caixetí</b> a la part de baix, on s'identifica el dibuix. Al nostre caixetí hi ha d'haver:</p>
+      <ol class="claus"><li>El <b>títol</b> del plànol i el nom del projecte.</li><li>Qui l'ha <b>dibuixat</b>: nom, equip i grup.</li><li>La <b>data</b>.</li><li>L'<b>escala</b>.</li><li>El <b>centre</b> i la matèria.</li></ol>
+      <p class="txt">Per entregar-lo, s'ha d'<b>escanejar</b>. Una foto feta amb el mòbil té ombres i deforma les línies.</p>
+    </div>
+    <figure class="ifig"><svg id="svgCaix" viewBox="0 0 330 466" role="img" aria-label="Full A4 amb marge i caixetí emplenat" style="background:#fff;display:block;width:100%"></svg><figcaption>Exemple de full emplenat</figcaption></figure>
+  </div>
+  <div data-exs="e3:1-5" data-apt="3" id="a3-exs"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- 4 -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Acotar</b>: posar les mesures</h2></div>
+  <div class="tind"><a href="#a4-el"><b>4.1</b>Elements</a><a href="#a4-ti"><b>4.2</b>Sèrie i paral·lel</a><a href="#a4-no"><b>4.3</b>Normes</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-er"><b>4.4</b>Caça els errors</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def"><b>Acotar</b> és indicar les dimensions reals d'un objecte sobre el seu dibuix, seguint unes <b>normes</b> perquè tothom ho entengui igual.</p>
+  <h3 class="sub" id="a4-el">4.1. Els elements d'una cota</h3>
+  <div class="lab" id="labEle">
+    <div class="esc blanc"><svg id="svgEle" viewBox="0 0 560 330" role="group" aria-label="Elements d'una cota"></svg></div>
+    <div class="pan"><div class="chips" id="eleB"></div><div class="passos" id="eleOut" aria-live="polite"></div>
+      <p class="mini">Clica un element per veure'l marcat al dibuix.</p>
+      <p class="nota" style="margin:0">En dibuix tècnic les mesures van en <b>mil·límetres</b>, i per això no s'escriu la unitat al costat de la xifra.</p></div>
+  </div>
+
+  <h3 class="sub" id="a4-ti">4.2. Acotar en sèrie, en paral·lel o mixt</h3>
+  <div class="grid3" id="tipusCota"></div>
+
+  <h3 class="sub" id="a4-no">4.3. Les normes, amb exemples</h3>
+  <div class="normes" id="normes"></div>
+
+  <h3 class="sub" id="a4-g">👣 Exemple guiat pas a pas - Acotam una peça</h3>
+  <div class="guiat" id="guiaAco">
+    <div class="gesq blanc"><svg viewBox="0 0 440 340" role="img" aria-label="Placa lateral que s'acota pas a pas"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+
+  <h3 class="sub" id="a4-er">4.4. Caça els errors</h3>
+  <p class="txt">Aquest plànol de la base del dispositiu té <b>5 errors d'acotació</b>. Clica les cotes que estan malament.</p>
+  <div class="lab" id="labErr">
+    <div class="esc blanc"><svg id="svgErr" viewBox="0 0 560 420" role="group" aria-label="Plànol d'una base amb errors d'acotació"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Joc - Caça els errors</p>
+      <p class="res" id="erN"></p>
+      <ol class="claus" id="erL" style="margin:0"></ol>
+      <p class="passos" id="erOut" aria-live="polite"></p>
+      <div class="fila" style="margin:0"><button type="button" class="boto" id="erC" aria-pressed="false">Mostra el plànol corregit</button><button type="button" class="boto" id="erR">Torna a començar</button></div>
+    </div>
+  </div>
+  <div data-exs="e4:1-3" data-apt="4" id="a4-exs"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<!-- 5 -->
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>Treball en equip</b> i planificació</h2></div>
+  <div class="tind"><a href="#a5-ro"><b>5.1</b>Rols</a><a href="#a5-ac"><b>5.2</b>Acords i conflictes</a><a href="#a5-ga"><b>5.3</b>Diagrama de Gantt</a><a href="#a5-ka"><b>5.4</b>Tauler Kanban</a><a href="#a5-fp"><b>5.5</b>Full de processos</a><a href="#a5-se"><b>5.6</b>Seguretat</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
+  <div class="dosimg petita">
+    <div>
+      <p class="def">Un equip no és un grup que fa cadascú la seva part i l'ajunta el darrer dia. Un <b>equip</b> té un objectiu comú, <b>reparteix la feina</b> i <b>es responsabilitza del resultat</b>.</p>
+      <h3 class="sub" id="a5-ro">5.1. Els rols</h3>
+      <p class="txt">Cada membre s'encarrega que una part funcioni, però <b>tothom construeix</b> i tothom ha de saber explicar el projecte. Els rols poden canviar a mig projecte.</p>
+      <table class="taula">
+        <tr><th>Rol</th><th>De què s'encarrega?</th></tr>
+        <tr><td class="tip">Coordinació</td><td>Reparteix les tasques i vigila el temps i els acords</td></tr>
+        <tr><td class="tip">Material</td><td>Prepara i recull materials i eines, i apunta'n els preus</td></tr>
+        <tr><td class="tip">Qualitat i seguretat</td><td>Mesura, pesa, comprova les condicions i l'ús dels EPI</td></tr>
+        <tr><td class="tip">Documentació</td><td>Fa fotos, omple el diari i actualitza la memòria</td></tr>
+      </table>
+    </div>
+    <figure class="ifig omple"><img src="unitat-secure-the-egg/f-equip.jpg" alt="Dibuix de dos alumnes que munten una estructura amb un ou a la taula del taller" width="900" height="1350"><figcaption>Construir, parlar i anotar</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a5-ac">5.2. Acords i conflictes</h3>
+  <p class="txt">En un equip sempre hi ha desacords. Es resolen amb <b>assertivitat</b>: dir el que penses amb respecte, sense atacar i sense callar.</p>
+  <div class="grid3">
+    <div class="targ"><h4>❌ Passiva</h4><div class="cos"><p>«És igual, feis el que vulgueu.»</p><p class="mini">El problema no es resol i l'equip perd una idea.</p></div></div>
+    <div class="targ"><h4>❌ Agressiva</h4><div class="cos"><p>«Això és un desastre, no en saps.»</p><p class="mini">Ataca la persona, no el problema.</p></div></div>
+    <div class="targ"><h4>✅ Assertiva</h4><div class="cos"><p>«Quan falta el material no podem avançar. Podem repartir qui duu cada cosa?»</p><p class="mini">Fet, conseqüència i proposta.</p></div></div>
+  </div>
+  <p class="nota">Si no hi ha acord entre dues idees, no es vota sense més ni més: es fa una <b>prova petita</b> amb cada una, o es comparen amb la <a href="#a1-ma">matriu de decisió</a>.</p>
+
+  <h3 class="sub" id="a5-ga">5.3. El diagrama de Gantt</h3>
+  <p class="txt">Mostra <b>quan comença i quant dura</b> cada tasca. Hi ha tasques que <b>depenen</b> d'unes altres: no es pot construir abans de tenir el disseny. D'altres es poden fer <b>en paral·lel</b>.</p>
+  <div class="full1" id="labGan">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Planifica les 7 sessions</p>
+    <div class="desb"><table class="gantt" id="gaT"></table></div>
+    <div class="passos" id="gaOut" aria-live="polite"></div>
+    <p class="mini">Mou cada tasca amb ◀ i ▶ fins que tot encaixi dins les 7 sessions.</p>
+  </div>
+
+  <h3 class="sub" id="a5-ka">5.4. El tauler Kanban</h3>
+  <p class="txt">Serveix per veure d'un cop d'ull <b>què falta, què s'està fent i què està acabat</b>. Clica una targeta per passar-la a la columna següent. La norma important: <b>màxim 2 tasques en curs</b>.</p>
+  <div class="kanban" id="kan"></div>
+  <p class="passos" id="kaOut" aria-live="polite"></p>
+
+  <h3 class="sub" id="a5-fp">5.5. El full de processos</h3>
+  <p class="txt">Explica <b>com es fabrica cada peça</b>. S'omple <b>abans</b> de construir i es corregeix si hi ha canvis. Cada peça diferent ocupa una fila. Exemple:</p>
+  <div class="desb"><table class="taula proc">
+    <tr><th>Núm. de peça i croquis</th><th>Núm. de peces</th><th>Materials</th><th>Eines</th><th>Operacions</th><th>Quantitat de material</th><th>Temps</th></tr>
+    <tr><td><b>1</b> - Llistó<svg id="pcA" viewBox="0 0 190 74"></svg></td><td>12</td><td>Llistó de pi de 10 × 10 mm</td><td>Regle, llapis, serra de costelles, paper de vidre</td><td>Mesurar, marcar, serrar i polir</td><td>12 × 0,24 m = <b>2,88 m</b></td><td>50 min</td></tr>
+    <tr><td><b>2</b> - Escaire<svg id="pcB" viewBox="0 0 190 104"></svg></td><td>8</td><td>Cartó reutilitzat</td><td>Regle, tisores, cola blanca</td><td>Mesurar, marcar, retallar i encolar</td><td>8 × 8 cm² = <b>64 cm²</b></td><td>20 min</td></tr>
+  </table></div>
+  <p class="nota">Verbs que ajuden: mesurar, marcar, traçar, serrar, llimar, polir, trepar, acoblar, encolar.</p>
+
+  <h3 class="sub" id="a5-se">5.6. Seguretat al taller</h3>
+  <div class="grid2">
+    <div class="targ"><h4>🥽 EPI: equips de protecció individual</h4><div class="cos"><table class="taula" style="margin:0"><tr><th>Quan...</th><th>Cal...</th></tr><tr><td>Serram, trepam o tallam</td><td><b>Ulleres</b> de protecció</td></tr><tr><td>Feim servir cola termofusible</td><td><b>Guants</b> i no tocar el broquet</td></tr><tr><td>Polim i fem pols</td><td><b>Mascareta</b> i ulleres</td></tr><tr><td>Feim servir una trepadora</td><td>Cabell recollit, <b>sense guants</b> ni roba ampla</td></tr></table></div></div>
+    <div class="targ"><h4>🧹 Cada sessió</h4><div class="cos"><ol class="claus"><li>Comprova que les eines estan bé abans de començar.</li><li><b>Fixa la peça</b> amb un serjant abans de serrar o trepar.</li><li>Talla sempre en direcció contrària al cos.</li><li>Omple el <b>diari</b> abans d'acabar.</li><li>Recull, neteja la taula i torna les eines al tauler.</li></ol></div></div>
+  </div>
+  <div data-exs="e5:1-4" data-apt="5" id="a5-exs"></div>
+  <div data-quiz="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+</section>
+
+<!-- 6 -->
+<section class="vista" id="v-a6" data-vista="a6" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>El pressupost</b></h2></div>
+  <div class="tind"><a href="#a6-co"><b>6.1</b>Què hi ha d'haver</a><a href="#a6-pu"><b>6.2</b>Preu unitari</a><a href="#a6-g"><b>👣</b>Exemple guiat</a><a href="#a6-fu"><b>6.3</b>Full de càlcul</a><a href="#a6-ch"><b>6.4</b>Errors habituals</a><a href="#a6-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">El <b>pressupost</b> és el càlcul de <b>quant costa</b> el projecte. Es fa amb un <b>full de càlcul</b>, i ha d'incloure tots els <b>materials</b> i totes les <b>eines</b>.</p>
+  <h3 class="sub" id="a6-co">6.1. Què hi ha d'haver?</h3>
+  <table class="taula">
+    <tr><th>Columna</th><th>Què s'hi escriu?</th></tr>
+    <tr><td class="tip">Núm.</td><td>Número d'ordre de l'ítem</td></tr>
+    <tr><td class="tip">Ítem</td><td>Nom tècnic i mida: «Llistó de pi 10 × 10 mm», no «pal»</td></tr>
+    <tr><td class="tip">Tipus</td><td>Material, component elèctric o eina</td></tr>
+    <tr><td class="tip">Imatge</td><td>Una foto petita de cada ítem</td></tr>
+    <tr><td class="tip">Quantitat</td><td>Unitats, metres o quilograms que es gasten</td></tr>
+    <tr><td class="tip">Preu unitari</td><td>Preu real d'<b>una</b> unitat, cercat a Internet</td></tr>
+    <tr><td class="tip">Preu de l'ítem</td><td>El calcula una <b>fórmula</b></td></tr>
+    <tr><td class="tip">Observacions</td><td>Enllaç de compra, o «reutilitzat d'una capsa»</td></tr>
+  </table>
+  <div class="fx"><div data-tex="\text{Preu de l'ítem}=\text{quantitat}\cdot\text{preu unitari}"></div><div data-tex="\text{Total}=\sum \text{preus dels ítems}"></div></div>
+
+  <h3 class="sub" id="a6-pu">6.2. I si es ven per paquets?</h3>
+  <p class="txt">Al pressupost es posa el que <b>es gasta</b>. Si una bossa té moltes unitats, primer es calcula quant val <b>una</b>:</p>
+  <div class="grid2">
+    <div class="fx" style="align-content:center"><div data-tex="\text{Preu unitari}=\dfrac{\text{preu del paquet}}{\text{unitats del paquet}}"></div></div>
+    <div class="calc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Calculadora - Preu unitari</p>
+      <div class="fila" style="margin:0"><label class="camp">Preu del paquet (€)<input type="number" id="puP" min="0" step="0.01" value="2.5"></label><label class="camp">Unitats del paquet<input type="number" id="puN" min="1" value="100"></label><label class="camp">Unitats gastades<input type="number" id="puG" min="0" value="8"></label></div>
+      <div class="passos" id="puOut" aria-live="polite"></div></div>
+  </div>
+
+  <h3 class="sub" id="a6-g">👣 Exemple guiat pas a pas - El pressupost d'un cub amb gomes</h3>
+  <div class="guiat" id="guiaPre">
+    <div class="gesq blanc"><svg viewBox="0 0 440 320" role="img" aria-label="Full de càlcul que s'omple pas a pas"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+
+  <h3 class="sub" id="a6-fu">6.3. Prova el full de càlcul</h3>
+  <p class="txt">Té les columnes de la nostra plantilla, sense la imatge. Canvia quantitats i preus, afegeix files i clica una cel·la rosa per veure'n la <b>fórmula</b>.</p>
+  <div class="full1" id="labFull">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Full de càlcul del pressupost</p>
+    <div class="barraf"><b>fx</b><code id="fuF"></code></div>
+    <div class="desb"><table class="fullc" id="fuT"></table></div>
+    <div class="fila" style="margin:0"><button type="button" class="boto" id="fuA">+ Afegeix una fila</button><button type="button" class="boto" id="fuR">Torna a l'exemple</button></div>
+    <p class="mini">Els preus són inventats per practicar. Al vostre pressupost han de ser <b>reals</b>, amb l'enllaç.</p>
+  </div>
+
+  <h3 class="sub" id="a6-ch">6.4. Errors habituals</h3>
+  <div class="grid3">
+    <div class="targ"><h4>Falten els reciclats</h4><div class="cos"><p>El cartó d'una capsa també hi va, amb <b>0 €</b> i d'on ve a les observacions.</p></div></div>
+    <div class="targ"><h4>Total escrit a mà</h4><div class="cos"><p>Si canvia un preu, el total queda malament. Sempre amb <b>fórmules</b>.</p></div></div>
+    <div class="targ"><h4>Enllaç sense permís</h4><div class="cos"><p>Comparteix el full i <b>obre l'enllaç</b> des d'una finestra privada per comprovar que es veu.</p></div></div>
+  </div>
+  <div data-exs="e6:1-4" data-apt="6" id="a6-exs"></div>
+  <div data-quiz="a6"></div>
+  <div class="segapt" data-ant="a5" data-seg="a7"></div>
+</section>
+
+<!-- 7 -->
+<section class="vista" id="v-a7" data-vista="a7" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">7.</span> <b>La memòria tècnica</b> i l'exposició</h2></div>
+  <div class="tind"><a href="#a7-ap"><b>7.1</b>La plantilla, apartat per apartat</a><a href="#a7-es"><b>7.2</b>Com s'escriu</a><a href="#a7-co"><b>7.3</b>Tot ha de quadrar</a><a href="#a7-ex"><b>7.4</b>L'exposició</a><a href="#a7-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">La <b>memòria tècnica</b> explica amb rigor <b>tot el procés</b>: del problema inicial a l'avaluació del resultat. No és un resum del que ha sortit bé.</p>
+  <p class="txt">S'escriu sobre la <b>plantilla</b> que hi ha a Classroom, i es va omplint <b>des del primer dia</b>.</p>
+
+  <h3 class="sub" id="a7-ap">7.1. La plantilla, apartat per apartat</h3>
+  <p class="txt">Clica un apartat per veure què hi va, com es pot començar i la diferència entre un text fluix i un de bo.</p>
+  <div class="mem" id="mem"><div class="meml" id="memL" role="group" aria-label="Apartats de la memòria"></div><div class="memc" id="memC" aria-live="polite"></div></div>
+
+  <h3 class="sub" id="a7-es">7.2. Com s'escriu</h3>
+  <table class="taula">
+    <tr><th>❌ Així no</th><th>✅ Així sí</th><th>Per què?</th></tr>
+    <tr><td>«Vam fer un cub que ens molava.»</td><td>«S'ha construït una estructura cúbica.»</td><td>Forma <b>impersonal</b> i registre formal</td></tr>
+    <tr><td>«Vam tallar els pals amb la serra petita.»</td><td>«S'han serrat els llistons amb la serra de costelles.»</td><td><b>Vocabulari tècnic</b></td></tr>
+    <tr><td>«Fa uns 30x30.»</td><td>«Mesura 24 × 24 × 26 cm.»</td><td><b>Dades reals</b> amb unitats ben escrites</td></tr>
+    <tr><td>«Sessió 1: hem treballat.»</td><td>«15/09: s'han serrat 12 llistons de 24 cm.»</td><td><b>Data real</b> i tasca concreta</td></tr>
+  </table>
+
+  <h3 class="sub" id="a7-co">7.3. Tot ha de quadrar</h3>
+  <div class="grid3">
+    <div class="targ"><h4>Peces i pressupost</h4><div class="cos"><p>Els materials del <b>4.1</b> han de sortir al <b>4.2</b> i al pressupost del <b>4.4</b>.</p></div></div>
+    <div class="targ"><h4>Diari i procés</h4><div class="cos"><p>El que diu el diari (<b>4.3</b>) ha de coincidir amb les operacions i el temps del <b>4.1</b>.</p></div></div>
+    <div class="targ"><h4>Condicions i avaluació</h4><div class="cos"><p>L'anàlisi (<b>6.1</b>) ha de revisar una per una les especificacions de l'<b>1.2</b>.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a7-ex">7.4. L'exposició oral: 5 minuts</h3>
+  <div class="dosimg petita">
+    <div>
+      <p class="txt">La <b>presentació</b> o <b>infografia</b> va en format <b>horitzontal</b>, amb poc text i fotos pròpies. Serveix de suport: <b>no es llegeix</b>. Tots els membres han de parlar un temps semblant.</p>
+      <ul class="txt"><li><b>Veu</b>: volum, vocalització i ritme.</li><li><b>Mirada</b>: al públic, no a la pantalla.</li><li><b>Llenguatge</b>: vocabulari tècnic i inclusiu.</li><li><b>Preguntes</b>: tothom ha de saber respondre sobre tot el projecte.</li></ul>
+    </div>
+    <figure class="ifig"><img src="unitat-secure-the-egg/f-exit.jpg" alt="Dibuix de dos alumnes que celebren que l'ou ha arribat sencer amb el paracaigudes" width="900" height="719"><figcaption>Explicau també què no va sortir bé</figcaption></figure>
+  </div>
+  <div class="full1" id="labExp">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Reparteix els 5 minuts</p>
+    <div class="expg"><div id="exS"></div><div><div id="exB" class="exbar"></div><label class="lliscador">Membres de l'equip <input type="range" id="exM" min="2" max="5" value="4"><output id="exMo"></output></label><div class="passos" id="exOut" aria-live="polite"></div></div></div>
+  </div>
+  <div data-exs="e7:1-4" data-apt="7" id="a7-exs"></div>
+  <div data-quiz="a7"></div>
+  <div class="segapt" data-ant="a6" data-seg="repas"></div>
+</section>
+
+<!-- REPÀS -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Repassa tota la unitat amb aquests 10 exercicis. <span>Fes-los a la llibreta, amb les fórmules, les operacions i les unitats. Si t'equivoques, torna a l'apartat que s'indica.</span></p>
+  <div data-exs="repas:1-10"></div>
+  <div class="segapt" data-ant="a7" data-seg="lliurables"></div>
+</section>
+
+<!-- LLIURABLES -->
+<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Lliurables</b> del projecte</h2>
+  <p class="callout">El projecte s'avalua en 4 parts. <span>Les rúbriques completes i les dates d'entrega són a Classroom.</span></p>
+  <div class="entr" id="entr"></div>
+  <h3 class="sub">Documents per treballar</h3>
+  <div class="docs" id="docs"></div>
+  <p class="mini">S'obren amb el compte del centre. La plantilla de la memòria és a la tasca de Classroom.</p>
+  <h3 class="sub">✅ Llista de comprovació de la memòria</h3>
+  <p class="txt">Marca el que l'equip ja compleix. Es guarda en aquest navegador.</p>
+  <div class="full1"><div class="prog-b"><i id="chB"></i></div><p class="res" id="chN" style="margin:0" aria-live="polite"></p><div class="checks" id="chL"></div>
+    <div class="fila" style="margin:0"><button type="button" class="boto" id="chR">Desmarca-ho tot</button></div></div>
+  <h3 class="sub">Què es treballa i com s'avalua?</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Sabers bàsics (bloc A)</h4><div class="cos"><ul class="txt"><li>Gestió de projectes col·laboratius, rols i tècniques iteratives (Gantt, Kanban).</li><li>Tècniques d'ideació, creativitat i perseverança.</li><li>Selecció de materials segons les propietats i els requisits.</li><li>Representació de peces, fabricació manual i mecànica.</li><li>Presentació i difusió del projecte.</li></ul></div></div>
+    <div class="targ"><h4>Criteris d'avaluació</h4><div class="cos"><ul class="txt"><li><b>1.1</b> Idear i planificar solucions a partir de les necessitats i els requisits.</li><li><b>1.2</b> Aplicar estratègies col·laboratives amb un procés iteratiu.</li><li><b>1.3</b> Gestionar el projecte de manera creativa i amb recerca.</li><li><b>2.2</b> Fabricar la solució amb els materials i les tècniques adients.</li><li><b>3.1</b> Comunicar-se en equip amb vocabulari tècnic i esquemes.</li><li><b>3.2</b> Presentar i difondre la solució de manera efectiva.</li></ul></div></div>
+  </div>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+</section>
+<p class="peu">Tecnologia - 4t ESO - UdP 1 - Missió Secure The Egg!</p>
+</main>
+
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-secure-the-egg/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d});
+const eur = x => (+x).toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+
+/* ---------- Dades: exercicis ---------- */
+const EX = {
+  e1: {nom: 'Exercicis - El repte', l: [
+    {n: 1, e: '<p>Ordena aquestes accions segons el procés tecnològic:</p><ol><li>Deixar caure el dispositiu davant tota la classe.</li><li>Llegir el plantejament i cercar informació.</li><li>Serrar els llistons i muntar l\'estructura.</li><li>Escriure què ha fallat i com es podria millorar.</li><li>Dibuixar tres idees i triar-ne una.</li><li>Fer una prova prèvia i reforçar els punts febles.</li></ol>', r: 'b), e), c), f), a), d)'},
+    {n: 2, e: '<p>Aquestes especificacions no es poden comprovar. Reescriu-les perquè es puguin mesurar:</p><ol><li>El dispositiu ha de ser petit.</li><li>El dispositiu ha de pesar poc.</li><li>S\'ha de veure bé l\'ou.</li></ol>', r: 'a) Ha de cabre dins 30 × 30 × 30 cm ; b) ha de tenir una massa màxima de 500 g, amb l\'ou ; c) l\'ou s\'ha de veure des de dos punts de vista, sense desmuntar res'},
+    {n: 3, e: '<p>Un equip compara tres dissenys amb aquesta matriu de decisió:</p><table class="taula"><tr><th>Criteri</th><th>Pes</th><th>A</th><th>B</th><th>C</th></tr><tr><td>Protecció</td><td>5</td><td>4</td><td>5</td><td>5</td></tr><tr><td>Lleugeresa</td><td>3</td><td>2</td><td>3</td><td>5</td></tr><tr><td>Cost</td><td>2</td><td>5</td><td>3</td><td>3</td></tr></table><ol><li>Calcula el total de cada disseny.</li><li>El disseny C mesura 34 cm d\'altura. Quin disseny han de triar? Per què?</li></ol>', r: 'a) A = 36 ; B = 40 ; C = 46. b) El B: el C té més punts, però supera els 30 cm i queda descartat', nota: '📘 Mira la <a href="#a1-ma">matriu de decisió</a>.'},
+  ]},
+  e2: {nom: 'Exercicis - La caiguda', l: [
+    {n: 1, e: '<p>Un dispositiu cau des de 5 m d\'altura, sense paracaigudes.</p><ol><li>Amb quina velocitat arriba a terra, en m/s?</li><li>I en km/h?</li><li>Canvia el resultat si el dispositiu té el doble de massa?</li></ol>', r: 'a) v = 9,9 m/s ; b) 35,6 km/h ; c) No, si no es té en compte l\'aire'},
+    {n: 2, e: '<p>Un ou de 60 g cau des de 5 m.</p><ol><li>Quina energia té just abans d\'arribar a terra?</li><li>Quina força rep si s\'atura en 2 cm?</li><li>I si s\'atura en 10 cm?</li><li>En quin cas se salvaria, si la closca resisteix 35 N?</li></ol>', r: 'a) E = 2,94 J ; b) F = 147 N ; c) F = 29,4 N ; d) Només en el segon cas', nota: '👣 Mira l\'<a href="#a2-g">exemple guiat</a>.'},
+    {n: 3, e: '<p>El mateix ou de 60 g cau des de 3 m. Quina és la distància mínima de frenada perquè la força no passi de 35 N?</p>', r: 'd = 0,0504 m, és a dir, uns 5 cm'},
+    {n: 4, e: '<p>Quina propietat ha de tenir el material en cada cas? Posa\'n un exemple.</p><ol><li>Les arestes d\'una estructura cúbica.</li><li>Els tirants que subjecten l\'ou al centre.</li><li>El farciment entre l\'ou i la capsa.</li><li>La tela d\'un paracaigudes.</li></ol>', r: 'a) Rigidesa: llistó de fusta ; b) elasticitat: gomes ; c) capacitat de deformar-se: plàstic de bombolles ; d) lleugeresa i poca permeabilitat: bossa de plàstic'},
+  ]},
+  e3: {nom: 'Exercicis - Plànols', l: [
+    {n: 1, e: '<p>Digues si és un esbós, un croquis o un plànol:</p><ol><li>Dibuix a mà alçada, amb totes les cotes.</li><li>Dibuix ràpid per explicar una idea a l\'equip, sense mesures.</li><li>Dibuix amb regle, a escala 1:5, amb caixetí.</li></ol>', r: 'a) Croquis ; b) esbós ; c) plànol'},
+    {n: 2, e: '<p>Una peça fa 60 mm d\'amplada, 40 mm de fondària i 30 mm d\'altura. Quines mides té el rectangle de cada vista, a escala 1:1?</p>', r: 'Alçat: 60 × 30 mm ; planta: 60 × 40 mm ; perfil: 40 × 30 mm'},
+    {n: 3, e: '<p>El plànol del dispositiu està fet a escala 1:5.</p><ol><li>Una aresta fa 240 mm. Quant fa al dibuix?</li><li>Una diagonal fa 70 mm al dibuix. Quant fa en realitat?</li><li>Quina xifra s\'escriu a la cota de l\'aresta?</li></ol>', r: 'a) 48 mm ; b) 350 mm ; c) 240'},
+    {n: 4, e: '<p>Calcula l\'escala:</p><ol><li>Un costat de 300 mm es dibuixa de 60 mm.</li><li>Un cargol de 40 mm es dibuixa de 80 mm.</li><li>Una taula de 1,2 m es dibuixa de 12 cm.</li></ol>', r: 'a) 1:5 ; b) 2:1 ; c) 1:10'},
+    {n: 5, e: '<p>Al full A4 ens queden lliures 190 mm d\'amplada i 247 mm d\'altura. Volem dibuixar l\'alçat i, davall, la planta d\'un cub de 300 mm, amb 20 mm de separació.</p><ol><li>Quina altura ocupen les dues vistes a escala 1:2? Hi caben?</li><li>I a escala 1:5?</li></ol>', r: 'a) 150 + 20 + 150 = 320 mm: no hi caben ; b) 60 + 20 + 60 = 140 mm: sí que hi caben'},
+  ]},
+  e4: {nom: 'Exercicis - Acotació', l: [
+    {n: 1, e: '<p>Vertader o fals? Corregeix les falses.</p><ol><li>Al costat de cada xifra s\'escriu «mm».</li><li>La cota més curta va més a prop de la peça.</li><li>En un plànol a escala 1:2 s\'escriu la meitat de la mesura real.</li><li>Un forat de 8 mm de diàmetre s\'indica amb Ø8.</li></ol>', r: 'a) Fals: les mesures ja són en mil·límetres i no s\'escriu la unitat ; b) vertader ; c) fals: s\'escriu sempre la mesura real ; d) vertader'},
+    {n: 2, e: '<p>Un llistó de 120 mm té dues marques. Les cotes en sèrie són 25, 40 i una tercera que falta.</p><ol><li>Quant val la tercera cota?</li><li>Quines tres xifres s\'escriuen si s\'acota en paral·lel, des de l\'extrem esquerre?</li></ol>', r: 'a) 55 ; b) 25, 65 i 120'},
+    {n: 3, e: '<p>Dibuixa a la llibreta, a escala 1:1, l\'alçat d\'una placa de 120 × 80 mm amb un forat de 20 mm de diàmetre just al centre. Acota-la amb les cotes necessàries i sense repetir-ne cap. Quines cotes hi has posat?</p>', r: '5 cotes: 120, 80, Ø20 i la posició del centre del forat, 60 i 40'},
+  ]},
+  e5: {nom: 'Exercicis - Treball en equip', l: [
+    {n: 1, e: '<p>Reescriu aquestes frases de manera assertiva, amb el fet, la conseqüència i una proposta:</p><ol><li>«Mai no fas res!»</li><li>«És igual, ja ho faré jo tot.»</li></ol>', r: 'Resposta oberta. Exemple: a) «Avui el diari ha quedat buit i demà no recordarem què hem fet. El pots omplir tu mentre recollim?» ; b) «Si ho faig tot jo, no acabarem a temps. Podem repartir les tasques al tauler?»'},
+    {n: 2, e: '<p>Un projecte té aquestes tasques: disseny (1 sessió), construcció (2 sessions, després del disseny), proves (1 sessió, després de la construcció) i infografia (1 sessió, després del disseny).</p><ol><li>Dibuixa\'n el diagrama de Gantt.</li><li>Quantes sessions calen, com a mínim?</li><li>Quines tasques es poden fer en paral·lel?</li></ol>', r: 'b) 4 sessions ; c) La infografia, amb la construcció o amb les proves'},
+    {n: 3, e: '<p>Al tauler Kanban d\'un equip hi ha 5 tasques «en curs» i cap d\'acabada. Quin problema tenen? Què els aconsellaries?</p>', r: 'Han començat massa coses alhora i no n\'acaben cap. Han de limitar les tasques en curs, per exemple a 2, i acabar-les abans de començar-ne de noves'},
+    {n: 4, e: '<p>L\'estructura necessita 12 llistons de 24 cm. La fusta es ven en barres d\'1 m.</p><ol><li>Quants metres de llistó es gasten?</li><li>Quants llistons surten de cada barra?</li><li>Quantes barres s\'han de comprar?</li></ol>', r: 'a) 2,88 m ; b) 4 llistons ; c) 3 barres'},
+  ]},
+  e6: {nom: 'Exercicis - Pressupost', l: [
+    {n: 1, e: '<p>Calcula el preu unitari i el cost del que es gasta:</p><ol><li>Una bossa de 100 gomes val 2,50 €. En gastam 12.</li><li>Un pot de 250 g de cola val 3,50 €. En gastam 20 g.</li></ol>', r: 'a) 0,025 € per goma ; 0,30 €. b) 0,014 € per gram ; 0,28 €'},
+    {n: 2, e: '<p>Completa el pressupost i calcula\'n el total:</p><table class="taula"><tr><th>Ítem</th><th>Quantitat</th><th>Preu unitari</th><th>Preu de l\'ítem</th></tr><tr><td>Llistó de pi 10 × 10 mm</td><td>2,88 m</td><td>0,95 €/m</td><td>?</td></tr><tr><td>Goma elàstica</td><td>12</td><td>0,025 €</td><td>?</td></tr><tr><td>Cola blanca</td><td>20 g</td><td>0,014 €/g</td><td>?</td></tr><tr><td>Cartó reutilitzat</td><td>1</td><td>0 €</td><td>?</td></tr></table>', r: '2,74 € ; 0,30 € ; 0,28 € ; 0 €. Total: 3,32 €'},
+    {n: 3, e: '<p>En un full de càlcul, la quantitat és a la columna D, el preu unitari a la E i el preu de l\'ítem a la F. Hi ha ítems de la fila 2 a la 9.</p><ol><li>Quina fórmula s\'escriu a F4?</li><li>Quina fórmula calcula el total?</li></ol>', r: 'a) =D4*E4 ; b) =SUMA(F2:F9)'},
+    {n: 4, e: '<p>Un equip entrega aquest pressupost: «Pals: 3 €. Gomes: 1 €. Total: 5 €. El cartó no l\'hem posat perquè era d\'una capsa.» Quins errors hi trobes?</p>', r: 'El total no és correcte (3 + 1 = 4 €) ; «pals» no és el nom tècnic i hi falta la mida ; hi falten la quantitat i el preu unitari ; el cartó reutilitzat s\'ha de posar amb 0 € ; no hi ha les eines'},
+  ]},
+  e7: {nom: 'Exercicis - Memòria i exposició', l: [
+    {n: 1, e: '<p>A quin apartat de la memòria va cada text?</p><ol><li>«15/09: s\'han serrat 12 llistons de 24 cm.»</li><li>«El dispositiu ha de tenir una massa màxima de 500 g.»</li><li>«Es tornaria a construir amb gomes més gruixades.»</li><li>«S\'ha triat el disseny B perquè té la puntuació més alta.»</li></ol>', r: 'a) 4.3, diari de construcció ; b) 1.2, especificacions ; c) 6.2, propostes de millora ; d) 3.1.2, elecció del disseny'},
+    {n: 2, e: '<p>Reescriu en forma impersonal i amb vocabulari tècnic:</p><ol><li>«Vam aferrar els pals amb la pistola.»</li><li>«Vam fer els forats amb la màquina.»</li></ol>', r: 'a) S\'han unit els llistons amb cola termofusible ; b) S\'han fet els forats amb la trepadora'},
+    {n: 3, e: '<p>«L\'ou no s\'ha trencat.» Quines dades hi falten perquè sigui un bon registre de la prova? Escriu-ne almenys quatre.</p>', r: 'Exemple: data, altura de la caiguda, massa del conjunt, nombre de proves, com ha caigut, estat de l\'ou i de l\'estructura, i què s\'ha canviat després'},
+    {n: 4, e: '<p>Una exposició de 5 minuts té aquestes parts: presentació (30 s), construcció (75 s), proves (60 s) i conclusions (45 s). La resta és per al disseny.</p><ol><li>Quant de temps queda per al disseny?</li><li>Quant ha de parlar cada membre d\'un equip de 4?</li></ol>', r: 'a) 90 s ; b) 75 s'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, t: 'a1-mi', tt: '1.1. La missió', e: '<p>Un dispositiu fa 28 × 30 × 31 cm i té una massa de 450 g sense l\'ou. L\'ou té una massa de 60 g. Compleix les condicions?</p>', r: 'No: l\'altura és de 31 cm i supera els 30 cm, i la massa amb l\'ou és de 510 g i supera els 500 g'},
+    {n: 2, t: 'a1-ma', tt: '1.4. Matriu de decisió', e: '<p>Els pesos són: protecció 5, facilitat de construcció 3 i sostenibilitat 4. El disseny A té 3, 5 i 4 punts. El B té 5, 2 i 4 punts. Quin guanya?</p>', r: 'Guanya el B: A = 46 ; B = 47'},
+    {n: 3, t: 'a2-fi', tt: '2.1. La caiguda', e: '<p>Un ou de 60 g cau des de 4 m.</p><ol><li>Amb quina velocitat arriba a terra?</li><li>Quina energia té?</li><li>Quina distància de frenada necessita perquè la força sigui de 30 N?</li></ol>', r: 'a) 8,85 m/s ; b) 2,35 J ; c) 0,078 m, uns 7,8 cm'},
+    {n: 4, t: 'a3-vi', tt: '3.2. Les vistes', e: '<p>En quines dues vistes es pot mesurar cada dimensió?</p><ol><li>L\'amplada.</li><li>La fondària.</li><li>L\'altura.</li></ol>', r: 'a) Alçat i planta ; b) planta i perfil ; c) alçat i perfil'},
+    {n: 5, t: 'a3-es', tt: '3.3. Escales', e: '<p>Un llistó fa 24 cm. Quant fa al dibuix a escala 1:2? I a escala 1:5? Quina xifra s\'escriu a la cota?</p>', r: '12 cm ; 4,8 cm ; 240, en els dos casos'},
+    {n: 6, t: 'a4-no', tt: '4.3. Normes', e: '<p>Corregeix aquestes cotes:</p><ol><li>«85 mm» en una longitud.</li><li>«12» en un forat de 12 mm de diàmetre.</li><li>«10» en una cantonada arrodonida de 10 mm de radi.</li><li>«24 cm» en l\'aresta d\'un cub.</li></ol>', r: 'a) 85 ; b) Ø12 ; c) R10 ; d) 240'},
+    {n: 7, t: 'a5-ga', tt: '5.3. Diagrama de Gantt', e: '<p>Tasques: A (1 sessió), B (2 sessions, després d\'A), C (3 sessions, després d\'A) i D (1 sessió, després de B i de C). Quantes sessions calen? Si B s\'allarga una sessió, s\'endarrereix el projecte?</p>', r: '5 sessions ; no, perquè C també dura 3 sessions i D ja l\'havia d\'esperar'},
+    {n: 8, t: 'a6-pu', tt: '6.2. Preu unitari', e: '<p>Un cub necessita 12 llistons de 28 cm, a 0,90 € el metre, i 16 gomes d\'una bossa de 50 que val 1,50 €. El cartó és reutilitzat. Calcula el pressupost dels materials.</p>', r: 'Llistons: 3,36 m, 3,02 € ; gomes: 0,48 € ; cartó: 0 €. Total: 3,50 €'},
+    {n: 9, t: 'a5-se', tt: '5.6. Seguretat', e: '<p>Quina mesura de seguretat falta?</p><ol><li>Un company serra un llistó que aguanta amb la mà.</li><li>Una companya trepa amb els cabells amollats i guants.</li><li>Un equip aplica cola termofusible sense protecció.</li></ol>', r: 'a) Fixar la peça amb un serjant i dur ulleres ; b) recollir-se els cabells, treure\'s els guants i dur ulleres ; c) dur guants i no tocar el broquet'},
+    {n: 10, t: 'a7-es', tt: '7.2. Com s\'escriu', e: '<p>Millora aquest text per a l\'apartat 6 de la memòria: «Ens ha anat bé però l\'hem haguda d\'arreglar perquè una cosa es va rompre. Pesava poc.»</p>', r: 'Exemple: «El dispositiu ha protegit l\'ou des de 3 m. A la primera prova es va desenganxar una aresta i es va reforçar amb escaires de cartó. La massa final, amb l\'ou, és de 280 g i compleix el límit de 500 g.»'},
+  ]},
+};
+
+/* ---------- Dades: preguntes ràpides ---------- */
+const QZ = {
+  a1: [
+    ['Què vol dir que el procés tecnològic és iteratiu?', ['Que es pot tornar enrere per millorar', 'Que es fa una sola vegada', 'Que ho fa un ordinador'], 'Si una prova falla, es canvia el disseny i es torna a provar.'],
+    ['Quina especificació està ben escrita?', ['Massa màxima de 500 g, amb l\'ou', 'Que no pesi gaire', 'Que sigui resistent'], 'Té una xifra i una unitat, i es pot comprovar amb una bàscula.'],
+    ['Durant la pluja d\'idees, què no s\'ha de fer?', ['Criticar les idees dels altres', 'Dir idees estranyes', 'Apuntar totes les idees'], 'Primer s\'apunten totes. Després ja es valoren amb criteris.'],
+  ],
+  a2: [
+    ['Com es redueix la força que rep l\'ou?', ['Augmentant la distància de frenada', 'Augmentant l\'altura', 'Fent el dispositiu més pesant'], 'Si l\'ou s\'atura a poc a poc, la mateixa energia es reparteix en més distància.'],
+    ['Si es dobla la distància de frenada, la força...', ['es redueix a la meitat', 'es dobla', 'no canvia'], 'F ≈ E / d: si d es multiplica per 2, F es divideix per 2.'],
+    ['Per què van bé les gomes per subjectar l\'ou?', ['Perquè són elàstiques', 'Perquè són rígides', 'Perquè són impermeables'], 'S\'estiren durant el xoc i frenen l\'ou a poc a poc.'],
+  ],
+  a3: [
+    ['On es col·loca la planta?', ['Davall de l\'alçat', 'A l\'esquerra de l\'alçat', 'Damunt del perfil'], 'I ha d\'estar alineada amb l\'alçat, perquè tenen la mateixa amplada.'],
+    ['Una escala 1:5 és...', ['de reducció', 'd\'ampliació', 'natural'], 'El dibuix és 5 vegades més petit que l\'objecte real.'],
+    ['Quina vista és l\'alçat?', ['La que es veu de front', 'La que es veu des de dalt', 'La que es veu des del costat'], 'Es tria com a front la cara que dona més informació.'],
+  ],
+  a4: [
+    ['En quina unitat s\'acota en dibuix tècnic?', ['En mil·límetres', 'En centímetres', 'En metres'], 'I per això no s\'escriu la unitat al costat de la xifra.'],
+    ['Què indica R15?', ['Un radi de 15 mm', 'Un diàmetre de 15 mm', 'Una peça repetida 15 vegades'], 'R és per als radis i Ø per als diàmetres.'],
+    ['Si hi ha una cota curta i una de llarga al mateix costat...', ['la curta va més a prop de la peça', 'la llarga va més a prop de la peça', 'només se\'n posa una'], 'Així les línies de cota no es creuen amb les auxiliars.'],
+  ],
+  a5: [
+    ['Què mostra un diagrama de Gantt?', ['Quan comença i quant dura cada tasca', 'El cost de cada tasca', 'La forma de cada peça'], 'També permet veure quines tasques es poden fer en paral·lel.'],
+    ['Quina frase és assertiva?', ['«Falten les gomes i no podem seguir. Qui les pot dur demà?»', '«Sempre fas tard amb tot!»', '«És igual, no passa res.»'], 'Explica un fet, la conseqüència i una proposta, sense atacar ningú.'],
+    ['Quan s\'omple el full de processos?', ['Abans de construir', 'El darrer dia', 'Després de l\'exposició'], 'Serveix per saber què s\'ha de fer, i es corregeix si hi ha canvis.'],
+  ],
+  a6: [
+    ['Un material reciclat, es posa al pressupost?', ['Sí, amb 0 € i d\'on ve', 'No, perquè és gratis', 'Només si pesa molt'], 'Hi han de sortir tots els materials i totes les eines.'],
+    ['Una bossa de 20 brides val 2 €. Quin és el preu unitari?', ['0,10 €', '0,20 €', '10 €'], '2 € / 20 = 0,10 € cada una.'],
+    ['Per què es fa el total amb una fórmula?', ['Perquè es corregeix sol si canvia un preu', 'Perquè queda més elegant', 'Perquè ocupa menys'], 'Si s\'escriu a mà, un canvi de preu deixa el total malament.'],
+  ],
+  a7: [
+    ['Quina frase és adequada per a la memòria?', ['«S\'han serrat 12 llistons de 24 cm.»', '«Vam tallar uns quants pals.»', '«Jo vaig tallar i ells miraven.»'], 'És impersonal, té vocabulari tècnic i dona dades.'],
+    ['Quan s\'omple el diari?', ['Cada sessió', 'El dia abans d\'entregar', 'Només quan hi ha problemes'], 'Si es deixa per al final, s\'obliden dates, mesures i canvis.'],
+    ['Si l\'ou s\'ha trencat, què posam a la memòria?', ['Què ha passat, per què i com es milloraria', 'Res, perquè baixa la nota', 'Que hem tengut mala sort'], 'Analitzar un error amb dades també és un bon resultat del projecte.'],
+  ],
+};
+
+const CAMI = [['a1', 'El repte', 'Condicions, fases, idees i matriu de decisió'], ['a2', 'La caiguda', 'Energia, força, materials i fonts'], ['a3', 'Plànols', 'Croquis, vistes, escales i caixetí'], ['a4', 'Acotació', 'Elements i normes per posar mesures'], ['a5', 'Equip', 'Rols, Gantt, Kanban i seguretat'], ['a6', 'Pressupost', 'Preu unitari i full de càlcul'], ['a7', 'Memòria', 'La plantilla i l\'exposició oral']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. El repte', a2: '2. La caiguda', a3: '3. Plànols', a4: '4. Acotació', a5: '5. Treball en equip', a6: '6. El pressupost', a7: '7. La memòria tècnica', repas: 'Exercicis de repàs', lliurables: 'Lliurables'};
+
+/* ---------- Navegació ---------- */
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
+  }).join('');
+  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt || d.dataset.tit ? B.nom + '' + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+/* ---------- KaTeX als resultats dels simuladors ---------- */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+const tx = s => '\\text{' + s + '}';
+const ohm = r => r >= 1e6 ? num(r / 1e6, 2) + ' MΩ' : r >= 1000 ? num(r / 1000, 2) + ' kΩ' : num(r, 1) + ' Ω';
+const ohmT = r => r >= 1e6 ? nT(r / 1e6, 2) + '\\ \\text{M}\\Omega' : r >= 1000 ? nT(r / 1000, 2) + '\\ \\text{k}\\Omega' : nT(r, 1) + '\\ \\Omega';
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  batV: (x, y, lab, inv) => `<rect x="${x - 16}" y="${y - 14}" width="32" height="28" fill="#fff"/><path d="M${x - 18} ${inv ? y + 6 : y - 6}h36" stroke="#000" stroke-width="3"/><path d="M${x - 10} ${inv ? y - 6 : y + 6}h20" stroke="#000" stroke-width="7"/>` + SV.t(x - 26, inv ? y + 14 : y - 4, '+', {fs: 18}) + (lab ? SV.t(x - 24, y + 24, lab, {a: 'end'}) : ''),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  lamp: (x, y, on) => `${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".75"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x - 12},${y - 12}l24,24M${x + 12},${y - 12}l-24,24" stroke="#000" stroke-width="3"/>`,
+  diode: (x, y, dir, c = '#000', led) => { const s = dir === 'r' ? 1 : -1; return `<path d="M${x - 14 * s} ${y - 13}L${x + 12 * s} ${y}L${x - 14 * s} ${y + 13}Z" fill="${c === '#000' ? '#fff' : c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12 * s} ${y - 14}v28" stroke="#000" stroke-width="3.5"/>` + (led ? SV.w(`M${x} ${y - 18}l10 -14M${x + 8} ${y - 20}l10 -14`, '#cc0000', 2.5) : ''); },
+  fl: (x, y, dir, lab, c = '#cc0000') => {
+    const [dx, dy] = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir];
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(dy ? x + 12 : x, dy ? y + 5 : y + 24, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+  cap: (x, y, lab, hl, lc) => `<rect x="${x - 8}" y="${y - 18}" width="16" height="36" fill="${hl ? '#f4cccc' : '#fff'}" stroke="none"/><path d="M${x - 6} ${y - 18}v36M${x + 6} ${y - 18}v36" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="4.5"/>` + (lab ? SV.t(x, y - 25, lab, {c: lc || (hl ? '#cc0000' : '#000'), fs: 14}) : ''),
+};
+
+
+/* ---------- Ajudes comunes dels simuladors ---------- */
+const V = '#cc0000', GR = '#595959', OK = '#38761d', BL = '#0b5394', GC = '#f1c232', FU = '#e6c896';
+const caixa = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${o.f || '#fff'}" stroke="${o.s || '#000'}" stroke-width="${o.sw || 2.5}"${o.d ? ` stroke-dasharray="${o.d}"` : ''}/>`;
+const linies = (x, y, ls, o = {}) => ls.map((s, i) => SV.t(x, y + i * (o.dy || 18), s, o)).join('');
+const linia = (x1, y1, x2, y2, c = '#000', sw = 2, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const punta = (x, y, a, c = '#000', L = 10, w = 3.2) => { const p = s => `${(x - L * Math.cos(a) - s * w * Math.sin(a)).toFixed(1)} ${(y - L * Math.sin(a) + s * w * Math.cos(a)).toFixed(1)}`; return `<path d="M${x} ${y}L${p(1)}L${p(-1)}Z" fill="${c}"/>`; };
+const fletxa = (x1, y1, x2, y2, c = '#000', d = '') => linia(x1, y1, x2, y2, c, 3, d) + punta(x2, y2, Math.atan2(y2 - y1, x2 - x1), c, 13, 6);
+const tria = (sel, attr, f) => $$(sel).forEach(b => b.addEventListener('click', () => { $$(sel).forEach(x => x.setAttribute('aria-pressed', x === b)); f(b.dataset[attr]); }));
+const teclat = g => g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
+const ou = (x, y, s = 1, o = {}) => o.trencat
+  ? `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-13 3C-13 13-6 17 0 17S13 13 13 3L8 -2 4 4 0 -3 -4 4 -8 -2Z" fill="#e9b98a" stroke="#000" stroke-width="1.6"/><ellipse cx="0" cy="20" rx="20" ry="4.5" fill="#fff" stroke="#999"/><ellipse cx="3" cy="19" rx="8" ry="3.5" fill="#f1c232"/></g>`
+  : `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -18C8 -18 13 -5 13 3C13 12 7 17 0 17S-13 12 -13 3C-13 -5 -8 -18 0 -18Z" fill="#e9b98a" stroke="#000" stroke-width="1.6"/>`;
+
+/* Cotes: horitzontal i vertical. ref = vora de la peça d'on surten les línies auxiliars */
+const cH = (x1, x2, y, ref, t, o = {}) => {
+  const c = o.c || '#000', s = y > ref ? 1 : -1, L = o.L || 10, w = o.w || 3.2, r2 = o.ref2 === undefined ? ref : o.ref2;
+  let h = o.noaux ? '' : linia(x1, ref + 3 * s, x1, y + 6 * s, c, 1.2) + linia(x2, r2 + 3 * s, x2, y + 6 * s, c, 1.2);
+  if (o.fora) h += linia(x1 - 24, y, x2 + 34, y, c, 1.2) + punta(x1, y, 0, c, L, w) + punta(x2, y, Math.PI, c, L, w) + SV.t(x2 + 24, y - 5, t, {fs: o.fs || 16, c});
+  else h += linia(x1, y, x2, y, c, 1.2) + punta(x1, y, Math.PI, c, L, w) + punta(x2, y, 0, c, L, w) + SV.t(o.tx || (x1 + x2) / 2, y - 5, t, {fs: o.fs || 16, c});
+  return h;
+};
+const cV = (y1, y2, x, ref, t, o = {}) => {
+  const c = o.c || '#000', s = x > ref ? 1 : -1, L = o.L || 10, w = o.w || 3.2, r2 = o.ref2 === undefined ? ref : o.ref2, m = o.ty || (y1 + y2) / 2;
+  return (o.noaux ? '' : linia(ref + 3 * s, y1, x + 6 * s, y1, c, 1.2) + linia(r2 + 3 * s, y2, x + 6 * s, y2, c, 1.2)) + linia(x, y1, x, y2, c, 1.2) + punta(x, y1, -Math.PI / 2, c, L, w) + punta(x, y2, Math.PI / 2, c, L, w)
+    + `<g transform="rotate(-90 ${x - 5} ${m})">${SV.t(x - 5, m, t, {fs: o.fs || 16, c})}</g>`;
+};
+const eixos = (x, y, r, c = GR) => linia(x - r, y, x + r, y, c, 1.1, '9 3 2 3') + linia(x, y - r, x, y + r, c, 1.1, '9 3 2 3');
+
+function guiat(root, P, dib) {
+  const R = $(root); let k = 0;
+  const pts = R.querySelector('.gpunts');
+  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, cos] = P[k];
+    R.querySelector('svg').innerHTML = dib(c);
+    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
+    renderTex(R.querySelector('.gcos'));
+    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
+  }
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
+  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+}
+
+
+/* ---------- 1.2 Fases ---------- */
+(() => {
+  const F = [
+    ['Investigació', ['Investigació'], 'Dies 1 i 2', 'Llegir el plantejament, fer la llista de condicions i cercar informació fiable.', 'Apartats 1 i 2'],
+    ['Generació d\'idees i disseny', ['Idees', 'i disseny'], 'Dies 1 i 2', 'Fer esbossos, comparar-los amb una matriu de decisió i dibuixar el plànol del disseny triat.', 'Apartat 3'],
+    ['Planificació i construcció', ['Planificació', 'i construcció'], 'Dies 3 i 4', 'Omplir el full de processos, repartir les tasques, fabricar les peces i muntar-les.', 'Apartat 4'],
+    ['Proves i millores', ['Proves', 'i millores'], 'Dia 5', 'Fer proves prèvies, mesurar, trobar els punts febles i corregir-los. Si cal, es torna al disseny.', 'Apartat 5'],
+    ['Prova final', ['Prova final'], 'Dia 6', 'Deixar caure el dispositiu amb l\'ou des d\'un pis d\'altura i anotar què passa.', 'Apartat 5'],
+    ['Anàlisi, avaluació i comunicació', ['Anàlisi i', 'comunicació'], 'Dia 7', 'Revisar si es compleixen les condicions, proposar millores i exposar el projecte.', 'Apartat 6'],
+  ];
+  const P = [[8, 16], [195, 16], [382, 16], [382, 226], [195, 226], [8, 226]], W = 170, H = 118;
+  const svg = $('#svgFas');
+  function pinta(k, focus) {
+    svg.innerHTML = fletxa(178, 75, 193, 75) + fletxa(365, 75, 380, 75) + fletxa(505, 134, 505, 224) + fletxa(382, 285, 367, 285) + fletxa(195, 285, 180, 285)
+      + linia(430, 226, 430, 180, V, 3, '7 5') + linia(430, 180, 280, 180, V, 3, '7 5') + fletxa(280, 180, 280, 136, V) + SV.t(268, 185, 'Si falla, es torna enrere', {a: 'end', c: V, fs: 16})
+      + F.map((f, i) => { const [x, y] = P[i], a = i === k, c = a ? '#fff' : '#000'; return `<g class="fase" tabindex="0" role="button" aria-pressed="${a}" aria-label="Fase ${i + 1}: ${f[0]}" data-i="${i}">` + caixa(x, y, W, H, {f: a ? V : '#fbe4e4'}) + SV.t(x + 12, y + 30, i + 1, {a: 'start', fs: 24, c: a ? '#fff' : V}) + SV.t(x + W - 12, y + 27, f[2], {a: 'end', fs: 15, fw: 400, c}) + linies(x + W / 2, y + (f[1].length > 1 ? 66 : 78), f[1], {fs: 19, dy: 23, c}) + '</g>'; }).join('');
+    $('#fasOut').innerHTML = `<h4>${k + 1}. ${F[k][0]}</h4><p>${F[k][3]}</p><p class="passos"><b>Quan?</b> ${F[k][2]}<br><b>On es documenta?</b> ${F[k][4]} de la memòria tècnica, i cada dia al diari.</p>`;
+    svg.querySelectorAll('.fase').forEach(g => { g.addEventListener('click', () => pinta(+g.dataset.i, true)); teclat(g); });
+    if (focus) svg.querySelector(`[data-i="${k}"]`).focus({preventScroll: true});
+  }
+  pinta(0);
+})();
+
+/* ---------- 1.4 Matriu de decisió ---------- */
+(() => {
+  const D = ['Paracaigudes', 'Cub amb gomes', 'Ou embolicat'];
+  const C = [['Protecció de l\'ou', 5, [3, 5, 4]], ['Lleugeresa', 3, [5, 3, 2]], ['Facilitat de construcció', 2, [3, 2, 5]], ['Sostenibilitat', 3, [2, 4, 2]]];
+  const ok = [true, true, false];
+  const sel = (v, et, d) => `<select aria-label="${et}" data-${d}>${[1, 2, 3, 4, 5].map(n => `<option${n === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  function pinta(foc) {
+    const T = D.map((_, j) => C.reduce((s, c) => s + c[1] * c[2][j], 0)), val = T.filter((_, j) => ok[j]), mx = val.length ? Math.max(...val) : -1;
+    const g = D.filter((_, j) => ok[j] && T[j] === mx);
+    $('#matT').innerHTML = `<tr><th>Criteri</th><th>Pes</th>${D.map(d => `<th>${d}</th>`).join('')}</tr>` + C.map((c, i) => `<tr><td>${c[0]}</td><td>${sel(c[1], 'Pes de ' + c[0], `p="${i}"`)}</td>${c[2].map((v, j) => `<td>${sel(v, `${c[0]}, ${D[j]}`, `v="${i},${j}"`)}</td>`).join('')}</tr>`).join('')
+      + `<tr><td>Compleix totes les condicions?</td><td></td>${ok.map((o, j) => `<td><select aria-label="${D[j]} compleix les condicions?" data-o="${j}"><option value="1"${o ? ' selected' : ''}>Sí</option><option value="0"${o ? '' : ' selected'}>No</option></select></td>`).join('')}</tr>`
+      + `<tr class="tot"><td>Total</td><td></td>${T.map((t, j) => `<td class="${!ok[j] ? 'fora' : t === mx ? 'guany' : ''}">${t}</td>`).join('')}</tr>`;
+    const j = ok.findIndex((o, i) => o && T[i] === mx), fora = D.filter((_, i) => !ok[i]);
+    $('#matOut').innerHTML = (g.length ? `<b>${D[j]}:</b> ${C.map(c => `${c[1]} × ${c[2][j]}`).join(' + ')} = <b>${T[j]} punts</b><br>` : '') + (g.length === 1 ? `Es tria <b>${g[0]}</b>, perquè té la puntuació més alta.` : g.length ? `Hi ha un empat entre <b>${g.join(' i ')}</b>. Cal afegir un criteri o fer una prova petita.` : 'Cap disseny compleix les condicions: s\'ha de tornar a la fase d\'idees.') + (fora.length ? ` ${fora.length > 1 ? 'Queden descartats' : 'Queda descartat'}: ${fora.join(', ')}.` : '');
+    $$('#matT select').forEach(s => s.addEventListener('change', () => { const d = s.dataset; if (d.p) C[d.p][1] = +s.value; else if (d.v) { const [a, b] = d.v.split(','); C[a][2][b] = +s.value; } else ok[d.o] = s.value === '1'; pinta(['p', 'v', 'o'].map(k => d[k] !== undefined ? `[data-${k}="${d[k]}"]` : '').join('')); }));
+    if (foc) $('#matT ' + foc).focus();
+  }
+  pinta();
+})();
+
+/* ---------- 2.2 La caiguda ---------- */
+(() => {
+  const G = 9.8, RO = 1.2, CD = 1.3, MO = .06, LIM = 35, TERRA = 408, ESC = 47, S = 56;
+  const st = () => ({h: +$('#caH').value, m: +$('#caM').value / 1000, p: +$('#caP').value / 100, d: +$('#caD').value / 1000});
+  let anim = 0;
+  function model({h, m, p, d}) {
+    if (!p) { const v = Math.sqrt(2 * G * h); return {v, E: MO * v * v / 2, F: MO * v * v / 2 / d, t: v / G, y: t => G * t * t / 2}; }
+    const A = Math.PI * p * p / 4, vt = Math.sqrt(2 * m * G / (RO * CD * A)), v = vt * Math.sqrt(1 - Math.exp(-2 * G * h / vt ** 2));
+    return {v, E: MO * v * v / 2, F: MO * v * v / 2 / d, t: vt / G * Math.acosh(Math.exp(G * h / vt ** 2)), y: t => vt * vt / G * Math.log(Math.cosh(G * t / vt))};
+  }
+  function dib(s, y, fi, R) {
+    const cx = 200, b = TERRA - (s.h - y) * ESC, tren = fi && R.F > LIM, def = fi ? Math.min(14, s.d * 200) : 0, t = b - S + def;
+    let h = '<rect width="520" height="440" fill="#fff"/>' + `<rect x="0" y="${TERRA}" width="520" height="32" fill="#d9d9d9"/>` + linia(0, TERRA, 520, TERRA, '#000', 3);
+    h += linia(46, TERRA, 46, TERRA - 6 * ESC, '#000', 2) + [0, 1, 2, 3, 4, 5, 6].map(n => linia(40, TERRA - n * ESC, 52, TERRA - n * ESC, '#000', 2) + SV.t(34, TERRA - n * ESC + (n ? 5 : -3), n, {a: 'end', fs: 15})).join('') + SV.t(46, 104, 'm', {fs: 15});
+    h += linia(56, TERRA - s.h * ESC, 330, TERRA - s.h * ESC, V, 2, '6 5') + SV.t(326, TERRA - s.h * ESC - 7, `h = ${num(s.h)} m`, {a: 'end', c: V, fs: 15});
+    if (s.p) { const w = 22 + s.p * 100, top = t - 34; if (fi) h += `<path d="M${cx + 34} ${TERRA - 2}q${w / 4} -20 ${w / 2} -6t${w / 2} 6Z" fill="#fbe4e4" stroke="#000" stroke-width="2"/>`; else h += SV.w(`M${cx - w / 2} ${top}L${cx - 20} ${t}M${cx + w / 2} ${top}L${cx + 20} ${t}M${cx} ${top}V${t}`, '#000', 1.3) + `<path d="M${cx - w / 2} ${top}Q${cx - w / 2} ${top - 34} ${cx} ${top - 34}T${cx + w / 2} ${top}Z" fill="#fbe4e4" stroke="#000" stroke-width="2"/>`; }
+    const oy = (t + b) / 2 + (fi ? Math.min(6, s.d * 60) : 0);
+    h += SV.w(`M${cx - S / 2} ${t}L${cx} ${oy}L${cx + S / 2} ${t}M${cx - S / 2} ${b}L${cx} ${oy}L${cx + S / 2} ${b}`, '#3d85c6', 2) + `<rect x="${cx - S / 2}" y="${t}" width="${S}" height="${b - t - 2}" fill="none" stroke="#7a5230" stroke-width="5"/>` + ou(cx, oy, .85, {trencat: tren});
+    const max = 150, bh = 300, by = TERRA - 12, H = Math.min(R.F, max) / max * bh;
+    h += SV.t(440, 52, 'Força sobre', {fs: 15}) + SV.t(440, 70, 'l\'ou (N)', {fs: 15}) + caixa(415, by - bh, 50, bh, {sw: 2});
+    if (fi) h += `<rect x="416" y="${by - H}" width="48" height="${H}" fill="${tren ? V : OK}"/>` + (R.F > max ? SV.t(440, by - bh + 24, '▲', {c: '#fff', fs: 18}) : '');
+    h += linia(405, by - LIM / max * bh, 475, by - LIM / max * bh, '#000', 3, '5 3') + SV.t(480, by - LIM / max * bh + 5, '35', {a: 'start', fs: 15}) + SV.t(480, by - bh + 6, '150', {a: 'start', fs: 15, fw: 400}) + SV.t(480, by + 4, '0', {a: 'start', fs: 15, fw: 400});
+    if (fi) h += SV.t(cx, TERRA + 23, tren ? 'L\'ou s\'ha trencat' : 'L\'ou ha arribat sencer', {c: tren ? V : OK, fs: 17});
+    $('#svgCai').innerHTML = h;
+  }
+  function text(s, R, fi) {
+    const k = nT(R.v, 2), dT = nT(s.d, 3);
+    $('#caOut').innerHTML = !fi ? 'Fes una predicció: l\'ou arribarà sencer? Després, deixa\'l caure.'
+      : (s.p ? K(`v=${k}\\ ${tx('m/s (frenat per l\'aire)')}`) : K(`v=\\sqrt{2\\cdot 9{,}8\\cdot ${nT(s.h)}}=${k}\\ ${tx('m/s')}`)) + K(`E=\\tfrac{1}{2}\\cdot 0{,}06\\cdot ${k}^2=${nT(R.E, 2)}\\ ${tx('J')}`, `F\\approx\\dfrac{${nT(R.E, 2)}}{${dT}}=${nT(R.E / s.d, R.F < 100 ? 1 : 0)}\\ ${tx('N')}`)
+      + `<b style="color:${R.F > LIM ? V : OK}">${R.F > LIM ? '✘ Supera els 35 N: la closca es romp.' : '✔ No arriba als 35 N: l\'ou se salva.'}</b>`;
+  }
+  function pinta() {
+    cancelAnimationFrame(anim); const s = st(), R = model(s);
+    $('#caHo').textContent = num(s.h) + ' m'; $('#caMo').textContent = num(s.m * 1000) + ' g'; $('#caPo').textContent = s.p ? num(s.p * 100) + ' cm' : 'sense'; $('#caDo').textContent = num(s.d * 1000) + ' mm';
+    dib(s, 0, false, R); text(s, R, false);
+  }
+  $('#caGo').addEventListener('click', () => {
+    cancelAnimationFrame(anim); const s = st(), R = model(s), fi = () => { dib(s, s.h, true, R); text(s, R, true); };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fi();
+    const t0 = performance.now();
+    (function pas(n) { const t = Math.max(0, n - t0) / 1000 * .8; if (t >= R.t) return fi(); dib(s, Math.min(s.h, R.y(t)), false, R); anim = requestAnimationFrame(pas); })(t0);
+  });
+  ['H', 'M', 'P', 'D'].forEach(k => $('#ca' + k).addEventListener('input', pinta)); pinta();
+})();
+
+guiat('#guiaCai', [
+  ['Dades', 'Què sabem?', {}, '<p>Un ou de <b>60 g</b> cau des de <b>3 m</b> d\'altura. Volem saber quina força rep amb dues subjeccions diferents.</p><ul class="txt"><li>m = 60 g = 0,06 kg</li><li>h = 3 m</li><li>g = 9,8 m/s²</li></ul><p class="mini">Primer es passen totes les dades a kg i m.</p>'],
+  ['Velocitat', 'Com de ràpid arriba a terra?', {v: 1}, '<div data-tex="v=\\sqrt{2\\cdot g\\cdot h}"></div><div data-tex="v=\\sqrt{2\\cdot 9{,}8\\cdot 3}=\\boxed{7{,}67\\ \\text{m/s}}"></div><p>Són uns <b>27,6 km/h</b>, com una bicicleta que va de pressa.</p>'],
+  ['Energia', 'Quina energia s\'ha de «gastar»?', {v: 1, e: 1}, '<div data-tex="E=m\\cdot g\\cdot h"></div><div data-tex="E=0{,}06\\cdot 9{,}8\\cdot 3=\\boxed{1{,}76\\ \\text{J}}"></div><p>Aquesta energia és la mateixa sigui quin sigui el nostre disseny. El que podem canviar és <b>com s\'atura</b>.</p>'],
+  ['Subjecció rígida', 'L\'ou s\'atura en 5 mm', {d: 5}, '<p>L\'ou va aferrat a una estructura dura. d = 5 mm = 0,005 m.</p><div data-tex="F\\approx\\dfrac{E}{d}=\\dfrac{1{,}76\\ \\text{J}}{0{,}005\\ \\text{m}}=\\boxed{352\\ \\text{N}}"></div><p>És <b>10 vegades</b> el que resisteix la closca: es romp.</p>'],
+  ['Subjecció elàstica', 'L\'ou s\'atura en 8 cm', {d: 80}, '<p>L\'ou penja de gomes que s\'estiren. d = 8 cm = 0,08 m.</p><div data-tex="F\\approx\\dfrac{E}{d}=\\dfrac{1{,}76\\ \\text{J}}{0{,}08\\ \\text{m}}=\\boxed{22\\ \\text{N}}"></div><p>És menor que 35 N: <b>l\'ou se salva</b>. A més, cal deixar espai perquè l\'ou no toqui en terra quan les gomes s\'estiren.</p>'],
+], o => {
+  const T = 292; let h = '<rect width="440" height="330" fill="#fff"/>' + `<rect y="${T}" width="440" height="38" fill="#d9d9d9"/>` + linia(0, T, 440, T, '#000', 3);
+  if (!o.d) {
+    h += ou(250, 44, 1.3) + linia(120, 44, 120, T - 2, '#000', 2) + punta(120, 44, -Math.PI / 2, '#000', 12, 5) + punta(120, T - 2, Math.PI / 2, '#000', 12, 5) + linia(110, 44, 226, 44, GR, 1.5, '6 4') + SV.t(108, 172, 'h = 3 m', {a: 'end', fs: 17}) + SV.t(280, 50, 'm = 60 g', {a: 'start', fs: 17});
+    if (o.v) h += ou(250, 218, 1.3) + fletxa(250, 246, 250, 286, V) + SV.t(280, 262, 'v = 7,67 m/s', {a: 'start', c: V, fs: 17});
+    if (o.e) h += SV.t(280, 226, 'E = 1,76 J', {a: 'start', c: OK, fs: 17});
+    return h;
+  }
+  const rig = o.d === 5, y0 = 150, y1 = y0 + (rig ? 7 : 78), cx = 160;
+  h += `<rect x="70" y="72" width="180" height="${T - 74}" fill="none" stroke="#7a5230" stroke-width="8"/>`;
+  h += rig ? SV.w(`M74 ${y1 + 26}H246`, '#7a5230', 8) + ou(cx, y1, 1.3, {trencat: true}) : SV.w(`M76 78L${cx} ${y1}L244 78M76 ${T - 8}L${cx} ${y1}L244 ${T - 8}`, '#3d85c6', 3) + `<g opacity=".3">${ou(cx, y0, 1.3)}</g>` + ou(cx, y1, 1.3);
+  h += linia(cx, y0, 300, y0, GR, 1.5, '6 4') + linia(cx, y1, 300, y1, GR, 1.5, '6 4');
+  h += rig ? SV.t(306, y0 + 9, 'd = 5 mm', {a: 'start', fs: 17}) : linia(286, y0, 286, y1, '#000', 2) + punta(286, y0, -Math.PI / 2, '#000', 11, 4.5) + punta(286, y1, Math.PI / 2, '#000', 11, 4.5) + SV.t(306, (y0 + y1) / 2 + 6, 'd = 8 cm', {a: 'start', fs: 17});
+  return h + SV.t(160, 40, rig ? 'Subjecció rígida' : 'Subjecció elàstica', {fs: 18}) + SV.t(345, 270, rig ? 'F ≈ 352 N' : 'F ≈ 22 N', {fs: 21, c: rig ? V : OK});
+});
+
+/* ---------- 3.2 Vistes ---------- */
+(() => {
+  /* Cada peça és un mapa d'altures h[y][x]: y = 0 davant, x = 0 a l'esquerra */
+  const P = [['Esglaó', [[1, 1, 1], [3, 3, 3]], 'a'], ['Ela', [[1, 1, 3], [1, 1, 3]], 'p'], ['Racó', [[1, 1, 1], [1, 1, 3]], 'l'], ['Escala', [[1, 2, 3], [1, 2, 3]], 'a']];
+  const NOM = {a: 'alçat', p: 'planta', l: 'perfil'}, COL = {a: ['#cc0000', '#f4cccc'], p: ['#7f6000', '#fff2cc'], l: ['#0b5394', '#cfe2f3']};
+  const alt = (h, x, y) => (h[y] || [])[x] || 0;
+  /* Mapa de profunditats de cada vista; -1 = buit */
+  function prof(h, w) {
+    if (w === 'p') return [1, 0].map(y => [0, 1, 2].map(x => 3 - alt(h, x, y)));
+    if (w === 'a') return [2, 1, 0].map(z => [0, 1, 2].map(x => { const y = [0, 1].findIndex(y => alt(h, x, y) > z); return y; }));
+    return [2, 1, 0].map(z => [1, 0].map(y => [0, 1, 2].findIndex(x => alt(h, x, y) > z)));
+  }
+  function vista(h, w, x0, y0, u, sw = 3) {
+    const D = prof(h, w), g = (r, c) => D[r] === undefined || D[r][c] === undefined ? -1 : D[r][c], R = D.length, C = D[0].length, [c, f] = COL[w]; let s = '', l = '';
+    for (let r = 0; r <= R; r++) for (let k = 0; k <= C; k++) {
+      if (r < R && k < C && g(r, k) >= 0) s += `<rect x="${x0 + k * u}" y="${y0 + r * u}" width="${u + .3}" height="${u + .3}" fill="${f}"/>`;
+      if (r < R && g(r, k) !== g(r, k - 1)) l += `M${x0 + k * u} ${y0 + r * u}v${u}`;
+      if (k < C && g(r, k) !== g(r - 1, k)) l += `M${x0 + k * u} ${y0 + r * u}h${u}`;
+    }
+    return s + SV.w(l, c, sw);
+  }
+  function iso(h, ox, oy, s, on) {
+    const p = (x, y, z) => [ox + (x - y) * .866 * s, oy - (x + y) * .5 * s - z * s], cares = [], ar = {};
+    const cara = (w, clau, pts) => { cares.push([w, pts]); pts.forEach((a, i) => { const b = pts[(i + 1) % 4], k = [a.join(), b.join()].sort().join('|'); (ar[k] = ar[k] || {a, b, c: []}).c.push(clau); }); };
+    for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) {
+      const z = alt(h, x, y); cara('p', 'p' + z, [[x, y, z], [x + 1, y, z], [x + 1, y + 1, z], [x, y + 1, z]]);
+      for (let k = y ? alt(h, x, y - 1) : 0; k < z; k++) cara('a', 'a' + y, [[x, y, k], [x + 1, y, k], [x + 1, y, k + 1], [x, y, k + 1]]);
+      for (let k = x ? alt(h, x - 1, y) : 0; k < z; k++) cara('l', 'l' + x, [[x, y, k], [x, y + 1, k], [x, y + 1, k + 1], [x, y, k + 1]]);
+    }
+    const q = v => p(...v).map(n => n.toFixed(1)).join(' '), gris = {p: '#f7f7f7', a: '#e3e3e3', l: '#cfcfcf'};
+    return cares.map(([w, pts]) => { const f = on[w] ? (w === 'p' ? '#ffe28a' : w === 'a' ? '#ea9999' : '#9fc5e8') : gris[w]; return `<path d="M${pts.map(q).join('L')}Z" fill="${f}" stroke="${f}" stroke-width=".8"/>`; }).join('')
+      + SV.w(Object.values(ar).filter(e => !(e.c.length === 2 && e.c[0] === e.c[1])).map(e => `M${q(e.a)}L${q(e.b)}`).join(''), '#000', 2.6);
+  }
+  let k = 0; const on = {a: false, p: false, l: false};
+  function pinta() {
+    const h = P[k][1], U = 40, ax = 306, ay = 58, px = ax + 3 * U + 46, py = ay + 3 * U + 60;
+    const buit = (x, y, w, h2) => caixa(x, y, w, h2, {sw: 1.6, s: '#999', d: '6 5'}) + SV.t(x + w / 2, y + h2 / 2 + 9, '?', {fs: 26, c: '#999'});
+    let s = '<rect width="600" height="400" fill="#fff"/>' + iso(h, 118, 300, 44, on);
+    s += fletxa(208, 352, 180, 316, COL.a[0]) + SV.t(214, 372, 'Alçat (de front)', {c: COL.a[0], fs: 15}) + fletxa(40, 352, 66, 316, COL.l[0]) + SV.t(50, 372, 'Perfil', {c: COL.l[0], fs: 15}) + fletxa(140, 30, 140, 66, COL.p[0]) + SV.t(140, 22, 'Planta (de dalt)', {c: COL.p[0], fs: 15});
+    [[ax, ay + 3 * U, ax, py], [ax + 3 * U, ay + 3 * U, ax + 3 * U, py], [ax + 3 * U, ay, px, ay], [ax + 3 * U, ay + 3 * U, px, ay + 3 * U]].forEach(l => { s += linia(...l, '#999', 1.2, '4 4'); });
+    s += SV.t(ax + 60, ay - 12, 'Alçat', {c: COL.a[0], fs: 17}) + SV.t(px + 40, ay - 12, 'Perfil', {c: COL.l[0], fs: 17}) + SV.t(ax + 60, py + 2 * U + 24, 'Planta', {c: COL.p[0], fs: 17});
+    s += (on.a ? vista(h, 'a', ax, ay, U) : buit(ax, ay, 3 * U, 3 * U)) + (on.l ? vista(h, 'l', px, ay, U) : buit(px, ay, 2 * U, 3 * U)) + (on.p ? vista(h, 'p', ax, py, U) : buit(ax, py, 3 * U, 2 * U));
+    $('#svgVis').innerHTML = s;
+    $$('#viB button').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.w]));
+  }
+  function prova() {
+    const w = P[k][2]; $('#viQ').innerHTML = `quin és ${w === 'p' ? 'la planta' : w === 'a' ? 'l\'alçat' : 'el perfil'} d'aquesta peça?`; $('#viR').textContent = '';
+    const [n, m] = w === 'l' ? [66, 90] : w === 'a' ? [90, 90] : [90, 66];
+    $('#viO').innerHTML = [k, (k + 1) % 4, (k + 2) % 4].sort((a, b) => (a * 7 + k) % 5 - (b * 7 + k) % 5).map((i, j) => `<button type="button" data-i="${i}" aria-label="Opció ${j + 1}"><svg viewBox="0 0 110 110">${vista(P[i][1], w, (110 - (w === 'l' ? 56 : 84)) / 2, (110 - (w === 'p' ? 56 : 84)) / 2, 28)}</svg></button>`).join('');
+    $$('#viO button').forEach(b => b.addEventListener('click', () => { const ok = +b.dataset.i === k; b.className = ok ? 'ok' : 'ko'; $('#viR').innerHTML = ok ? `<b style="color:${OK}">✔ Correcte!</b> Comprova-ho amb el botó ${NOM[w][0].toUpperCase() + NOM[w].slice(1)}.` : `<b style="color:${V}">✘ No.</b> Fixa't on hi ha un canvi d'altura: cada canvi és una línia.`; }));
+  }
+  $('#viP').innerHTML = P.map((p, i) => `<button type="button" data-k="${i}" aria-pressed="${!i}">${p[0]}</button>`).join('');
+  tria('#viP button', 'k', i => { k = +i; on.a = on.p = on.l = false; pinta(); prova(); });
+  $$('#viB button').forEach(b => b.addEventListener('click', () => { on[b.dataset.w] = !on[b.dataset.w]; pinta(); }));
+  pinta(); prova();
+})();
+
+/* ---------- 3.3 Escales ---------- */
+(() => {
+  let e = 1; const NE = {2: '2:1', 1: '1:1', .5: '1:2', .2: '1:5', .1: '1:10'}, u = 1.8, X = 21, Y = 12, GAP = 20;
+  function pinta() {
+    const A = +$('#esA').value, F = +$('#esF').value, H = +$('#esH').value, a = A * e, f = F * e, h = H * e, W = a + GAP + f, T = h + GAP + f, ok = W <= 190 && T <= 247;
+    $('#esAo').textContent = A + ' mm'; $('#esFo').textContent = F + ' mm'; $('#esHo').textContent = H + ' mm';
+    const x0 = X + (10 + (ok ? (190 - W) / 2 : 6)) * u, y0 = Y + (10 + (ok ? (247 - T) / 2 : 6)) * u, c = ok ? null : V;
+    const r = (x, y, w, h2, col, fons, n) => `<rect x="${x}" y="${y}" width="${w * u}" height="${h2 * u}" fill="${fons}" fill-opacity=".75" stroke="${c || col}" stroke-width="2.5"/>` + (w * u > 52 && h2 * u > 22 ? SV.t(x + Math.min(w * u, 300) / 2, y + Math.min(h2 * u, 300) / 2 + 5, n, {c: c || col, fs: 15}) : '');
+    $('#svgEsc').innerHTML = `<rect width="420" height="560" fill="#efefef"/><clipPath id="cpE"><rect x="${X}" y="${Y}" width="${210 * u}" height="${297 * u}"/></clipPath><rect x="${X}" y="${Y}" width="${210 * u}" height="${297 * u}" fill="#fff" stroke="#000" stroke-width="1.5"/>`
+      + `<g clip-path="url(#cpE)">${r(x0, y0, a, h, V, '#f4cccc', 'Alçat')}${r(x0 + (a + GAP) * u, y0, f, h, BL, '#cfe2f3', 'Perfil')}${r(x0, y0 + (h + GAP) * u, a, f, '#7f6000', '#fff2cc', 'Planta')}</g>`
+      + caixa(X + 10 * u, Y + 10 * u, 190 * u, 277 * u, {f: 'none', sw: 2}).replace('fill="none"', 'fill="none" pointer-events="none"') + caixa(X + 10 * u, Y + 257 * u, 190 * u, 30 * u, {f: '#fff', sw: 2}) + SV.t(X + 105 * u, Y + 275 * u, `Caixetí - Escala ${NE[e]}`, {fs: 16});
+    const m = {2: 'el doble', 1: 'la mida real', .5: 'la meitat', .2: '5 vegades menys', .1: '10 vegades menys'}[e];
+    $('#esOut').innerHTML = `Amplada: ${A} mm reals, <b>${num(a, 1)} mm</b> al dibuix (${m}).<br>Les tres vistes ocupen <b>${num(W, 1)} × ${num(T, 1)} mm</b>. Al full queden lliures 190 × 247 mm.<br><b style="color:${ok ? OK : V}">${ok ? '✔ Hi cap.' : '✘ No hi cap: cal una escala més petita.'}</b>`;
+  }
+  tria('#esE button', 'e', v => { e = +v; pinta(); }); ['A', 'F', 'H'].forEach(k => $('#es' + k).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- 3.4 Full i caixetí ---------- */
+(() => {
+  const f = {fs: 11}, a = {a: 'start', fs: 10.5, fw: 400}, b = {a: 'start', fs: 11};
+  let h = '<rect width="330" height="466" fill="#fff"/>' + caixa(16, 16, 298, 434, {f: 'none', sw: 2});
+  const quad = (x, y, w, H, g = 4) => caixa(x, y, w, H, {f: '#fff', sw: 1.6}) + caixa(x + g, y + g, w - 2 * g, H - 2 * g, {f: 'none', sw: 1.2});
+  const cara = (x, y, w, H) => quad(x, y, w, H) + linia(x + 4, y + 4, x + w - 4, y + H - 4, '#3d85c6', 1.2) + linia(x + w - 4, y + 4, x + 4, y + H - 4, '#3d85c6', 1.2) + ou(x + w / 2, y + H / 2, .55);
+  h += cara(62, 74, 84, 91) + cara(192, 74, 84, 91) + cara(62, 226, 84, 84) + SV.t(104, 36, 'Alçat', {fs: 12, c: V}) + SV.t(234, 60, 'Perfil', {fs: 12, c: BL}) + SV.t(104, 326, 'Planta', {fs: 12, c: '#7f6000'});
+  h += cH(62, 146, 58, 74, '240', {fs: 11, L: 7, w: 2.2}) + cV(74, 165, 42, 62, '260', {fs: 11, L: 7, w: 2.2}) + cV(226, 310, 42, 62, '240', {fs: 11, L: 7, w: 2.2});
+  h += linia(16, 376, 314, 376) + linia(16, 413, 226, 413, '#000', 1.5) + linia(126, 376, 126, 450, '#000', 1.5) + linia(226, 376, 226, 450, '#000', 1.5);
+  h += SV.t(21, 389, 'Títol del plànol', a) + SV.t(21, 405, 'Cub amb gomes', b) + SV.t(21, 426, 'Projecte', a) + SV.t(21, 442, 'Secure The Egg!', b) + SV.t(131, 389, 'Dibuixat per', a) + SV.t(131, 405, 'Equip 3, grup B', b) + SV.t(131, 426, 'Data', a) + SV.t(131, 442, '22/09', b) + SV.t(180, 426, 'Escala', a) + SV.t(180, 442, '1:5', b);
+  h += SV.t(270, 408, 'Tecnologia - S4', {fs: 10.5}) + SV.t(270, 425, 'IES Joan Alcover', {fs: 9.5, fw: 400});
+  $('#svgCaix').innerHTML = h;
+})();
+
+/* ---------- 4.1 Elements d'una cota ---------- */
+(() => {
+  const E = {
+    linia: ['Línia de cota', 'Línia fina, <b>paral·lela</b> a l\'aresta que es mesura. Va separada uns 8 mm de la peça.'],
+    aux: ['Línies auxiliars', 'Línies fines, <b>perpendiculars</b> a l\'aresta. Marquen on comença i on acaba la mesura i sobresurten uns 2 mm de la línia de cota.'],
+    fle: ['Fletxes', 'Marquen els <b>extrems</b> de la línia de cota. Són primes, plenes i totes de la mateixa mida.'],
+    xif: ['Xifra de cota', 'És la <b>mesura real</b>, en mil·límetres i sense unitat. Va damunt la línia de cota, centrada. A les cotes verticals es llegeix des de la dreta del full.'],
+  };
+  function pinta(k) {
+    const c = n => n === k ? V : '#000', g = n => n === k ? 4 : 1.6;
+    let h = '<rect width="560" height="330" fill="#fff"/>' + caixa(150, 150, 320, 140, {f: '#f7f0e4', sw: 3.5}) + SV.t(310, 226, 'Peça', {fs: 17, fw: 400, c: GR});
+    const L = g('linia'), A = g('aux'), fl = k === 'fle' ? [22, 8] : [16, 5];
+    h += [[150, 144, 150, 62], [470, 144, 470, 62], [144, 150, 62, 150], [144, 290, 62, 290]].map(l => linia(...l, c('aux'), A)).join('') + linia(150, 76, 470, 76, c('linia'), L) + linia(76, 150, 76, 290, c('linia'), L);
+    h += punta(150, 76, Math.PI, c('fle'), ...fl) + punta(470, 76, 0, c('fle'), ...fl) + punta(76, 150, -Math.PI / 2, c('fle'), ...fl) + punta(76, 290, Math.PI / 2, c('fle'), ...fl);
+    h += SV.t(310, 66, '160', {fs: k === 'xif' ? 32 : 24, c: c('xif')}) + `<g transform="rotate(-90 66 220)">${SV.t(66, 220, '70', {fs: k === 'xif' ? 32 : 24, c: c('xif')})}</g>`;
+    $('#svgEle').innerHTML = h; $('#eleOut').innerHTML = `<b>${E[k][0]}.</b> ${E[k][1]}`;
+  }
+  $('#eleB').innerHTML = Object.keys(E).map((k, i) => `<button type="button" class="boto" data-k="${k}" aria-pressed="${!i}">${E[k][0]}</button>`).join('');
+  tria('#eleB button', 'k', pinta); pinta('linia');
+})();
+
+/* ---------- 4.2 Tipus d'acotació ---------- */
+(() => {
+  const peca = 'M30 150V120H90V96H132V72H198V150Z', X = [30, 90, 132, 198], Y = [120, 96, 72, 72];
+  const b = SV.w(peca, '#000', 3).replace('fill="none"', 'fill="#f7f0e4"'), o = {fs: 14, L: 8, w: 2.6};
+  const D = [
+    ['En sèrie', 'Les cotes van una darrere l\'altra, en la mateixa línia. Els petits errors <b>se sumen</b>.', cH(30, 90, 176, 150, '20', o) + cH(90, 132, 176, 150, '14', o) + cH(132, 198, 176, 150, '22', o)],
+    ['En paral·lel', 'Totes surten de la <b>mateixa vora</b>. És més exacta per marcar la peça.', cH(30, 90, 172, 150, '20', o) + cH(30, 132, 192, 150, '34', o) + cH(30, 198, 212, 150, '56', o)],
+    ['Mixta', 'Combina les dues. Sovint s\'hi posen les parcials i la <b>mesura total</b>.', cH(30, 90, 176, 150, '20', o) + cH(90, 132, 176, 150, '14', o) + cH(30, 198, 204, 150, '56', o)],
+  ];
+  $('#tipusCota').innerHTML = D.map(([t, d, s]) => `<div class="targ tcot"><h4>${t}</h4><svg viewBox="0 54 228 172" role="img" aria-label="Peça amb esglaons acotada ${t.toLowerCase()}">${b}${s}</svg><div class="cos"><p>${d}</p></div></div>`).join('');
+})();
+
+/* ---------- 4.3 Normes ---------- */
+(() => {
+  const o = {fs: 15, L: 9, w: 3}, p = (x, y, w, h) => caixa(x, y, w, h, {f: '#f7f0e4', sw: 2.4}), cer = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.4"/>`, K1 = {...o, c: V};
+  const guio = (x, y, x2, t, c = '#000') => linia(x, y, x2, y - 22, c, 1.2) + linia(x2, y - 22, x2 + 34, y - 22, c, 1.2) + punta(x, y, Math.atan2(22, x - x2), c, 9, 3) + SV.t(x2 + 17, y - 27, t, {fs: 15, c});
+  const N = [
+    ['La xifra va damunt la línia de cota, centrada', p(35, 60, 130, 50) + cH(35, 165, 36, 60, '60', o), p(35, 60, 130, 50) + cH(35, 165, 36, 60, '', o) + SV.t(100, 41, '60', {fs: 15, c: V})],
+    ['Cada mesura es posa una sola vegada', p(35, 55, 130, 36) + cH(35, 165, 32, 55, '60', o), p(35, 47, 130, 36) + cH(35, 165, 26, 47, '60', o) + cH(35, 165, 110, 83, '60', K1)],
+    ['Les cotes van fora de la peça, si és possible', p(55, 50, 120, 66) + cV(50, 116, 32, 55, '30', o), p(55, 34, 120, 82) + cV(34, 116, 110, 110, '30', {...K1, noaux: 1})],
+    ['Deixa uns 8 mm entre la peça i la línia de cota', p(35, 74, 130, 44) + cH(35, 165, 40, 74, '60', o) + linia(182, 74, 182, 40, OK, 2) + punta(182, 74, Math.PI / 2, OK, 7, 3) + punta(182, 40, -Math.PI / 2, OK, 7, 3) + SV.t(184, 30, '8', {fs: 14, c: OK}), p(35, 74, 130, 44) + linia(35, 71, 165, 71, V, 1.2) + punta(35, 68, Math.PI, V, 9, 3) + punta(165, 68, 0, V, 9, 3) + linia(35, 68, 165, 68, V, 1.2) + SV.t(100, 62, '60', {fs: 15, c: V})],
+    ['Fletxes petites, plenes i totes iguals', p(35, 60, 130, 50) + cH(35, 165, 36, 60, '60', o), p(35, 60, 130, 50) + cH(35, 165, 36, 60, '60', {...K1, L: 26, w: 11})],
+    ['La cota curta, més a prop: les línies no es creuen', p(35, 72, 130, 44) + SV.w('M90 72V116', '#000', 2) + cH(35, 90, 52, 72, '25', o) + cH(35, 165, 28, 72, '60', o), p(35, 72, 130, 44) + SV.w('M90 72V116', '#000', 2) + cH(35, 90, 28, 72, '25', K1) + cH(35, 165, 52, 72, '60', {...o, tx: 128})],
+    ['Si no hi cap, fletxes i xifra per fora', p(80, 56, 20, 60) + cH(80, 100, 32, 56, '8', {...o, fora: 1}), p(80, 56, 20, 60) + cH(80, 100, 32, 56, '8', K1)],
+    ['Ø per als diàmetres i R per als radis', p(20, 40, 116, 76) + cer(78, 78, 20) + guio(92, 64, 124, 'Ø18'), p(20, 40, 116, 76) + cer(78, 78, 20) + guio(92, 64, 124, '18', V)],
+    ['Els forats se situen pel centre, amb els eixos', p(30, 22, 120, 66) + cer(84, 55, 16) + eixos(84, 55, 25) + linia(84, 80, 84, 91, GR, 1.1) + cH(30, 84, 114, 88, '25', o), p(30, 22, 120, 66) + cer(84, 55, 16) + linia(68, 55, 68, 88, V, 1.2) + cH(30, 68, 114, 88, '17', K1)],
+  ];
+  $('#normes').innerHTML = N.map(([t, s, n], i) => `<article class="norma"><h4><i>${i + 1}</i>${t}</h4><div class="par"><div class="si"><b>✔ Bé</b><svg viewBox="0 0 200 130" role="img" aria-label="Exemple correcte">${s}</svg></div><div class="no"><b>✘ Malament</b><svg viewBox="0 0 200 130" role="img" aria-label="Exemple incorrecte">${n}</svg></div></div></article>`).join('');
+})();
+
+/* ---------- Exemple guiat: acotar una placa ---------- */
+guiat('#guiaAco', [
+  ['Observam', 'Quines mesures calen?', 0, '<p>És una placa de fusta amb un <b>esglaó</b> i un <b>forat</b>. Abans d\'acotar, pensam: què ha de saber qui la fabrica?</p><ul class="txt"><li>La mida total.</li><li>La mida de l\'esglaó.</li><li>El diàmetre del forat i on és.</li></ul><p>Dibuixam els <b>eixos</b> del forat amb línia de punt i ratlla.</p>'],
+  ['Totals', 'Mides totals: les més allunyades', 1, '<p>Posam l\'<b>amplada total</b> (120) davall i l\'<b>altura total</b> (80) a l\'esquerra. Deixam lloc per a les cotes més curtes.</p>'],
+  ['Parcials', 'La mida de l\'esglaó', 2, '<p>La part alta fa <b>50</b> d\'amplada i la part baixa, <b>40</b> d\'altura.</p><p class="mini">No escrivim 70 (120 - 50) ni l\'altre 40 (80 - 40): ja es poden calcular i seria repetir.</p>'],
+  ['El forat', 'Diàmetre i posició del centre', 3, '<p>El diàmetre s\'indica amb <b>Ø20</b>. La posició es dona sempre fins al <b>centre</b>: <b>85</b> des de l\'esquerra i <b>20</b> des de baix.</p>'],
+  ['Revisió', 'Es pot fabricar sense demanar res?', 4, '<p>Hi ha <b>7 cotes</b>: 120, 80, 50, 40, Ø20, 85 i 20. No en falta ni en sobra cap.</p><ul class="txt"><li>Cap mesura repetida?</li><li>Cap línia de cota creuada?</li><li>Xifres sense unitat?</li></ul><p>Falta només el <b>gruix</b>, que s\'acota a una altra vista.</p>'],
+], k => {
+  const x = v => 96 + v * 2, y = v => 226 - v * 2, c = n => k === n ? {c: V} : {};
+  let h = '<rect width="440" height="340" fill="#fff"/>' + `<path d="M${x(0)} ${y(0)}H${x(120)}V${y(40)}H${x(50)}V${y(80)}H${x(0)}Z" fill="#f7f0e4" stroke="#000" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(85)}" cy="${y(20)}" r="20" fill="#fff" stroke="#000" stroke-width="3"/>` + eixos(x(85), y(20), 28);
+  if (k >= 1) h += cH(x(0), x(120), 304, y(0), '120', c(1)) + cV(y(80), y(0), 58, x(0), '80', c(1));
+  if (k >= 2) h += cH(x(0), x(50), 40, y(80), '50', c(2)) + cV(y(40), y(0), 402, x(120), '40', c(2));
+  if (k >= 3) { const q = k === 3 ? V : '#000'; h += cH(x(0), x(85), 268, y(0), '85', {...c(3)}) + linia(x(85), y(20) + 28, x(85), y(0) + 3, q, 1.2) + cV(y(20), y(0), 368, x(120), '20', {...c(3), fs: 15}) + linia(x(85) + 28, y(20), x(120) + 3, y(20), q, 1.2) + linia(x(85) + 14, y(20) - 14, 302, 118, q, 1.2) + linia(302, 118, 342, 118, q, 1.2) + punta(x(85) + 14, y(20) - 14, Math.atan2(y(20) - 14 - 118, x(85) + 14 - 302), q) + SV.t(322, 112, 'Ø20', {fs: 16, c: q}); }
+  return h;
+});
+
+/* ---------- 4.4 Caça els errors ---------- */
+(() => {
+  const X = 130, Y = 100, u = 2.5, x = v => X + v * u, y = v => Y + (80 - v) * u;
+  const E = {
+    rep: ['La cota 120 és repetida', 'Ja hi és a la part de baix. Cada mesura es posa una sola vegada.'],
+    mm: ['80 mm porta la unitat', 'En dibuix tècnic ja se sap que són mil·límetres: només s\'escriu 80.'],
+    dia: ['Al forat li falta el símbol Ø', 'Amb 16 tot sol no se sap si és el radi o el diàmetre. S\'escriu Ø16.'],
+    rad: ['A la cantonada li falta la R', 'És un radi: s\'escriu R15.'],
+    creu: ['Les línies de cota es creuen', 'La cota curta (40) ha d\'anar més a prop de la peça i la llarga (120), més enfora.'],
+  };
+  const B = {alt: 'La cota 40 de la dreta és correcta: va des de la vora fins al centre del forat.', tot: 'Aquest 120 és correcte: és la mesura total i només hauria de sortir aquí.'};
+  let trob = new Set(), corr = false;
+  function dib() {
+    const c = k => corr ? '#000' : trob.has(k) ? V : '#000';
+    const zona = (k, bx, by, w, h, t) => `<g class="err" tabindex="0" role="button" aria-label="${t}" data-k="${k}"><rect x="${bx}" y="${by}" width="${w}" height="${h}" fill="${!corr && trob.has(k) ? '#f4cccc' : '#fff'}" fill-opacity="${!corr && trob.has(k) ? .6 : 0}"/>`;
+    const y40 = corr ? 334 : 384, y120 = corr ? 384 : 334;
+    let h = '<rect width="560" height="420" fill="#fff"/>' + `<path d="M${x(0)} ${y(0)}H${x(120)}V${y(65)}A${15 * u} ${15 * u} 0 0 0 ${x(105)} ${y(80)}H${x(0)}Z" fill="#f7f0e4" stroke="#000" stroke-width="3"/><circle cx="${x(40)}" cy="${y(40)}" r="${8 * u}" fill="#fff" stroke="#000" stroke-width="3"/>` + eixos(x(40), y(40), 32);
+    if (!corr) h += zona('rep', x(0), 38, 300, 42, 'Cota 120 de dalt') + cH(x(0), x(120), 62, y(80), '120', {c: c('rep'), ref2: y(65)}) + '</g>';
+    h += zona('mm', 60, y(80), 44, 200, 'Cota 80 de l\'esquerra') + cV(y(80), y(0), 88, x(0), corr ? '80' : '80 mm', {c: c('mm')}) + '</g>';
+    h += zona('tot', x(0) + 104, y120 - 22, 196, 34, 'Cota 120 de baix') + cH(x(0), x(120), y120, y(0), '120', corr ? {} : {tx: x(70)}) + '</g>';
+    h += zona('creu', x(0) - 4, y40 - 24, 108, 36, 'Cota 40 de baix') + linia(x(40), y(40) + 32, x(40), y(0) + 3, c('creu'), 1.2) + cH(x(0), x(40), y40, y(0), '40', {c: c('creu')}) + '</g>';
+    const d = c('dia'), r = c('rad');
+    h += zona('dia', 238, 134, 110, 58, 'Cota del forat') + linia(x(40) + 14, y(40) - 14, 288, 158, d, 1.2) + linia(288, 158, 332, 158, d, 1.2) + punta(x(40) + 14, y(40) - 14, Math.atan2(28, x(40) + 14 - 288), d) + SV.t(310, 152, corr ? 'Ø16' : '16', {c: d, fs: 17}) + '</g>';
+    const px = x(105) + 15 * u * .707, py = y(65) - 15 * u * .707;
+    h += zona('rad', 418, 76, 90, 42, 'Cota de la cantonada') + linia(px, py, 446, 100, r, 1.2) + linia(446, 100, 486, 100, r, 1.2) + punta(px, py, Math.atan2(py - 100, px - 446), r) + SV.t(468, 94, corr ? 'R15' : '15', {c: r, fs: 17}) + '</g>';
+    h += zona('alt', 462, y(40), 44, 100, 'Cota 40 de la dreta') + linia(x(40) + 32, y(40), x(120) + 3, y(40), '#000', 1, '9 3 2 3') + cV(y(40), y(0), 486, x(120), '40', {}) + '</g>';
+    $('#svgErr').innerHTML = h;
+    $$('#svgErr .err').forEach(g => { g.addEventListener('click', () => clic(g.dataset.k)); teclat(g); });
+  }
+  function llista() { $('#erN').textContent = `Errors trobats: ${trob.size} de 5`; $('#erL').innerHTML = [...trob].map(k => `<li>${E[k][0]}.</li>`).join(''); }
+  function clic(k) {
+    if (corr) return;
+    if (E[k]) { trob.add(k); $('#erOut').innerHTML = `<b style="color:${OK}">✔ Error trobat.</b> ${E[k][1]}` + (trob.size === 5 ? ' <b>Els has trobat tots!</b>' : ''); } else $('#erOut').innerHTML = `<b>✘ Aquesta està bé.</b> ${B[k]}`;
+    dib(); llista(); const g = $(`#svgErr [data-k="${k}"]`); if (g) g.focus({preventScroll: true});
+  }
+  const ini = () => { trob = new Set(); corr = false; $('#erC').setAttribute('aria-pressed', false); $('#erOut').textContent = 'Clica una cota que et sembli incorrecta.'; dib(); llista(); };
+  $('#erC').addEventListener('click', () => { corr = !corr; $('#erC').setAttribute('aria-pressed', corr); $('#erOut').textContent = corr ? 'Així queda el plànol sense errors: 6 cotes i cap de repetida.' : 'Clica una cota que et sembli incorrecta.'; dib(); });
+  $('#erR').addEventListener('click', ini); ini();
+})();
+
+/* ---------- 5.3 Gantt ---------- */
+(() => {
+  const T = [['Investigació', 1, 0], ['Disseny i plànols', 1, 0, 0], ['Construcció', 2, 2, 1], ['Proves i millores', 1, 3, 2], ['Prova final', 1, 6, 3], ['Anàlisi i exposició', 1, 5, 4], ['Diari i memòria', 7, 0]];
+  function pinta(foc) {
+    const err = [];
+    T.forEach(([n, d, s, dep], i) => { T[i].mal = false; if (dep !== undefined) { const fi = T[dep][2] + T[dep][1]; if (s < fi) { T[i].mal = true; err.push(`«${n}» no pot començar fins que acabi «${T[dep][0]}».`); } } });
+    $('#gaT').innerHTML = '<colgroup><col class="a"><col span="7"><col class="b"></colgroup><tr><th>Tasca</th>' + [1, 2, 3, 4, 5, 6, 7].map(n => `<th>S${n}</th>`).join('') + '<th>Mou</th></tr>' + T.map((t, i) => `<tr class="${t.mal ? 'mal' : ''}"><td class="n">${t[0]}</td>${[0, 1, 2, 3, 4, 5, 6].map(k => `<td class="${k >= t[2] && k < t[2] + t[1] ? 'on' : ''}"></td>`).join('')}<td>${t[1] < 7 ? `<button type="button" data-m="${i},-1" aria-label="${t[0]}: una sessió abans"${t[2] ? '' : ' disabled'}>◀</button> <button type="button" data-m="${i},1" aria-label="${t[0]}: una sessió després"${t[2] + t[1] < 7 ? '' : ' disabled'}>▶</button>` : ''}</td></tr>`).join('');
+    $('#gaOut').innerHTML = err.length ? err.map(e => '✘ ' + e).join('<br>') : `<b style="color:${OK}">✔ Planificació correcta.</b> Cada tasca comença quan ha acabat l'anterior, i el diari i la memòria es fan en paral·lel durant tot el projecte.`;
+    $$('#gaT button').forEach(b => b.addEventListener('click', () => { const [i, d] = b.dataset.m.split(',').map(Number); T[i][2] += d; pinta(b.dataset.m); }));
+    if (foc) { const b = $(`#gaT [data-m="${foc}"]`); if (b && !b.disabled) b.focus(); }
+  }
+  pinta();
+})();
+
+/* ---------- 5.4 Kanban ---------- */
+(() => {
+  const T = [['Serrar els 12 llistons', 1], ['Fer els escaires de cartó', 1], ['Encolar l\'estructura', 0], ['Posar les gomes', 0], ['Cercar els preus', 0], ['Acabar el plànol', 2]];
+  let msg = 'Prova de començar una tercera tasca.';
+  function pinta(foc) {
+    $('#kan').innerHTML = ['Per fer', 'En curs (màx. 2)', 'Fet'].map((n, c) => `<div${c === 2 ? ' class="fet"' : ''}><h4>${n}</h4>${T.map((t, i) => t[1] === c ? `<button type="button" data-i="${i}">${t[0]}</button>` : '').join('')}</div>`).join('');
+    $('#kaOut').innerHTML = msg;
+    $$('#kan button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i, t = T[i], q = T.filter(z => z[1] === 1).length;
+      if (t[1] === 0 && q >= 2) msg = `<b style="color:${V}">✘ Ja hi ha 2 tasques en curs.</b> Primer n'heu d'acabar una: així no queda tot a mitges.`;
+      else { t[1] = (t[1] + 1) % 3; msg = T.every(z => z[1] === 2) ? `<b style="color:${OK}">✔ Tot acabat!</b> Podeu passar a la fase de proves.` : t[1] === 2 ? `«${t[0]}» està acabada. Ja en podeu començar una altra.` : t[1] === 1 ? `«${t[0]}» està en curs.` : `«${t[0]}» torna a la llista de tasques per fer.`; }
+      pinta(i); }));
+    if (foc !== undefined) $(`#kan [data-i="${foc}"]`).focus({preventScroll: true});
+  }
+  pinta();
+})();
+
+/* ---------- 5.5 Croquis del full de processos ---------- */
+$('#pcA').innerHTML = caixa(34, 42, 146, 12, {f: FU, sw: 1.8}) + cH(34, 180, 22, 42, '240', {fs: 13, L: 8, w: 2.6}) + linia(31, 42, 14, 42, '#000', 1) + linia(31, 54, 14, 54, '#000', 1) + linia(20, 32, 20, 64, '#000', 1) + punta(20, 42, Math.PI / 2, '#000', 7, 2.4) + punta(20, 54, -Math.PI / 2, '#000', 7, 2.4) + SV.t(28, 70, '10', {fs: 12, a: 'start'});
+$('#pcB').innerHTML = `<path d="M70 20V74H124Z" fill="${FU}" stroke="#000" stroke-width="1.8"/>` + cV(20, 74, 50, 70, '40', {fs: 13, L: 8, w: 2.6}) + cH(70, 124, 95, 74, '40', {fs: 13, L: 8, w: 2.6});
+
+/* ---------- 6.2 Preu unitari ---------- */
+(() => {
+  function pinta() {
+    const p = +$('#puP').value, n = +$('#puN').value, g = +$('#puG').value;
+    if (!(p >= 0 && n > 0 && g >= 0)) { $('#puOut').textContent = 'Escriu un preu i un nombre d\'unitats més gran que 0.'; return; }
+    $('#puOut').innerHTML = K(`${tx('Preu unitari')}=\\dfrac{${nT(p, 2)}}{${nT(n)}}=${nT(p / n, 4)}\\ ${tx('€')}`, `${tx('Preu de l\'ítem')}=${nT(g)}\\cdot ${nT(p / n, 4)}=\\boxed{${(p / n * g).toFixed(2).replace('.', '{,}')}\\ ${tx('€')}}`);
+  }
+  ['P', 'N', 'G'].forEach(k => $('#pu' + k).addEventListener('input', pinta)); pinta();
+})();
+
+guiat('#guiaPre', [
+  ['Llista', 'Feim la llista d\'ítems', 1, '<p>Repassam el <b>full de processos</b> i apuntam tots els materials i les eines, amb el nom tècnic i la mida. El cartó és reutilitzat, però també hi va.</p>'],
+  ['Quantitats', 'Quant se\'n gasta?', 2, '<p>12 llistons de 24 cm:</p><div data-tex="12\\cdot 0{,}24\\ \\text{m}=2{,}88\\ \\text{m}"></div><p>I també 8 gomes, 20 g de cola, 1 capsa de cartó i 1 serra.</p>'],
+  ['Preus', 'Cercam els preus unitaris', 3, '<p>Han de ser preus <b>reals</b>, amb l\'enllaç. Si es ven per paquets, es divideix:</p><div data-tex="\\dfrac{2{,}50\\ €}{100\\ \\text{gomes}}=0{,}025\\ €"></div><div data-tex="\\dfrac{3{,}50\\ €}{250\\ \\text{g}}=0{,}014\\ €/\\text{g}"></div>'],
+  ['Preu de cada ítem', 'Quantitat per preu unitari', 4, '<p>S\'escriu la fórmula una vegada, <b>=B2*C2</b>, i s\'arrossega cap avall.</p><div data-tex="2{,}88\\cdot 0{,}80=2{,}304\\rightarrow 2{,}30\\ €"></div><div data-tex="8\\cdot 0{,}025=0{,}20\\ €"></div>'],
+  ['Total', 'Sumam amb una fórmula', 5, '<p><b>=SUMA(D2:D6)</b></p><div data-tex="2{,}30+0{,}20+0{,}28+0+9{,}50=\\boxed{12{,}28\\ €}"></div><p>Els materials valen <b>2,78 €</b>. La serra s\'ha de posar, però es pot indicar a les observacions que <b>ja és al taller</b>.</p>'],
+], k => {
+  const C = [10, 196, 262, 346, 430], R = [['Llistó de pi 10 × 10', '2,88', '0,80 €', '2,30 €'], ['Goma elàstica', '8', '0,025 €', '0,20 €'], ['Cola blanca', '20', '0,014 €', '0,28 €'], ['Capsa de cartó', '1', '0 €', '0 €'], ['Serra de costelles', '1', '9,50 €', '9,50 €']];
+  let h = '<rect width="440" height="320" fill="#fff"/>'; const y0 = 44, H = 36, col = n => k === n ? '#fff2cc' : '#fff';
+  ['A', 'B', 'C', 'D'].forEach((l, i) => { h += SV.t((C[i] + C[i + 1]) / 2, 36, l, {fs: 14, fw: 400, c: GR}) + `<rect x="${C[i]}" y="${y0}" width="${C[i + 1] - C[i]}" height="${H}" fill="${V}" stroke="#000"/>` + SV.t((C[i] + C[i + 1]) / 2, y0 + 24, ['Ítem', 'Quant.', 'Preu un.', 'Preu'][i], {fs: 15, c: '#fff'}); });
+  R.forEach((r, j) => r.forEach((t, i) => { const y = y0 + H * (j + 1); h += `<rect x="${C[i]}" y="${y}" width="${C[i + 1] - C[i]}" height="${H}" fill="${col(i + 1)}" stroke="#666"/>`; if (k > i) h += SV.t(i ? C[i + 1] - 8 : C[0] + 8, y + 24, t, {a: i ? 'end' : 'start', fs: 15, fw: i ? 700 : 400}); }));
+  const y = y0 + H * 6; h += `<rect x="${C[0]}" y="${y}" width="${C[3] - C[0]}" height="${H}" fill="#fbe4e4" stroke="#000"/><rect x="${C[3]}" y="${y}" width="${C[4] - C[3]}" height="${H}" fill="${k === 5 ? '#ffd966' : '#fbe4e4'}" stroke="#000"/>` + SV.t(C[3] - 8, y + 24, 'Total', {a: 'end', fs: 16}); if (k === 5) h += SV.t(C[4] - 8, y + 24, '12,28 €', {a: 'end', fs: 16, c: V});
+  return h;
+});
+
+/* ---------- 6.3 Full de càlcul ---------- */
+(() => {
+  const TP = ['Material', 'Component elèctric', 'Eina'], esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const INI = [['Llistó de pi 10 × 10 mm (m)', 0, 2.88, .8, 'Enllaç de la botiga'], ['Goma elàstica', 0, 8, .025, 'Bossa de 100 a 2,50 €'], ['Cola blanca (g)', 0, 20, .014, 'Pot de 250 g a 3,50 €'], ['Cartó', 0, 1, 0, 'Reutilitzat d\'una capsa'], ['Serra de costelles', 2, 1, 9.5, 'Ja és al taller']];
+  let D, sel;
+  const val = r => (+r[2] || 0) * (+r[3] || 0);
+  function calc() {
+    const n = D.length + 1, F = {}; D.forEach((r, i) => { F['r' + i] = [`=D${i + 2}*E${i + 2}`, val(r)]; });
+    TP.forEach((t, j) => { F['s' + j] = [`=SUMAR.SI(C2:C${n};"${t}";F2:F${n})`, D.filter(r => r[1] === j).reduce((s, r) => s + val(r), 0)]; });
+    F.t = [`=SUMA(F2:F${n})`, D.reduce((s, r) => s + val(r), 0)];
+    $$('#fuT [data-f]').forEach(b => { b.textContent = eur(F[b.dataset.f][1]); b.classList.toggle('sel', b.dataset.f === sel); });
+    $('#fuF').textContent = F[sel] ? F[sel][0] : F.t[0];
+  }
+  function pinta() {
+    let n = 1; const nf = () => `<td class="nf">${n++}</td>`;
+    $('#fuT').innerHTML = '<tr class="lt"><th></th>' + 'ABCDEFG'.split('').map(l => `<th>${l}</th>`).join('') + `</tr><tr class="cp">${nf()}<th>Núm.</th><th>Ítem</th><th>Tipus</th><th>Quantitat</th><th>Preu unitari (€)</th><th>Preu de l'ítem</th><th>Observacions</th></tr>`
+      + D.map((r, i) => `<tr>${nf()}<td>${i + 1}</td><td><input type="text" value="${esc(r[0])}" aria-label="Ítem ${i + 1}" data-c="${i},0"></td><td><select aria-label="Tipus de l'ítem ${i + 1}" data-c="${i},1">${TP.map((t, j) => `<option value="${j}"${j === r[1] ? ' selected' : ''}>${t}</option>`).join('')}</select></td><td><input type="number" min="0" step="any" value="${r[2]}" aria-label="Quantitat de l'ítem ${i + 1}" data-c="${i},2"></td><td><input type="number" min="0" step="any" value="${r[3]}" aria-label="Preu unitari de l'ítem ${i + 1}" data-c="${i},3"></td><td class="f"><button type="button" data-f="r${i}"></button></td><td><input type="text" value="${esc(r[4])}" aria-label="Observacions de l'ítem ${i + 1}" data-c="${i},4"></td></tr>`).join('')
+      + ['Materials', 'Components elèctrics', 'Eines'].map((t, j) => `<tr class="st">${nf()}<td class="e" colspan="5">${t}</td><td class="f"><button type="button" data-f="s${j}"></button></td><td></td></tr>`).join('') + `<tr class="st tt">${nf()}<td class="e" colspan="5">Cost total del projecte</td><td class="f"><button type="button" data-f="t"></button></td><td></td></tr>`;
+    $$('#fuT [data-c]').forEach(c => c.addEventListener('input', () => { const [i, k] = c.dataset.c.split(',').map(Number); D[i][k] = k === 0 || k === 4 ? c.value : +c.value; if (k > 0 && k < 4) sel = 'r' + i; calc(); }));
+    $$('#fuT [data-f]').forEach(b => b.addEventListener('click', () => { sel = b.dataset.f; calc(); }));
+    calc();
+  }
+  const ini = () => { D = INI.map(r => [...r]); sel = 'r0'; pinta(); };
+  $('#fuA').addEventListener('click', () => { D.push(['', 0, 1, 0, '']); sel = 'r' + (D.length - 1); pinta(); $(`#fuT [data-c="${D.length - 1},0"]`).focus(); });
+  $('#fuR').addEventListener('click', ini); ini();
+})();
+
+/* ---------- 7.1 La memòria, apartat per apartat ---------- */
+(() => {
+  const M = [
+    ['1.1', 'Descripció del problema', 'Quin problema es vol resoldre, per què és important i on passa a la vida real.', 'L\'objectiu d\'aquest projecte és...', 'Hem de fer una cosa perquè l\'ou no es rompi.', 'S\'ha de dissenyar un dispositiu que protegeixi un ou cru durant una caiguda d\'un pis d\'altura, com fan els embalatges amb els productes fràgils.'],
+    ['1.2', 'Especificacions', 'Totes les condicions del plantejament, amb xifres i unitats, en forma de llista.', 'El dispositiu ha de complir les condicions següents...', 'Ha de ser petit i lleuger.', 'Ha de cabre dins 30 × 30 × 30 cm i tenir una massa màxima de 500 g, amb l\'ou inclòs.'],
+    ['2', 'Investigació', 'Informació útil de fonts fiables, amb l\'enllaç i què s\'ha aplicat al disseny.', 'De la font consultada s\'ha aplicat...', 'Hem mirat vídeos a Internet.', 'El vídeo sobre estructures mostra que el triangle no es deforma. Per això cada cara s\'ha reforçat amb una diagonal.'],
+    ['3.1.1', 'Esbossos i croquis inicials', 'Una idea de cada membre, com a mínim, amb una explicació curta. Escanejades.', 'La primera idea consisteix en...', 'Aquí hi ha els dibuixos.', 'Idea B: un cub de llistons amb l\'ou penjat de 8 gomes. Avantatge: l\'ou es veu bé. Inconvenient: costa muntar-lo.'],
+    ['3.1.2', 'Elecció del disseny', 'La matriu de decisió i la justificació tècnica del disseny triat.', 'S\'ha triat el disseny B perquè...', 'Hem triat el B perquè ens agradava més.', 'S\'ha triat el B amb 46 punts. És el que protegeix millor l\'ou i fa servir materials reciclats.'],
+    ['3.1.3', 'Croquis definitiu', 'El croquis del disseny triat, a mà alçada i amb totes les cotes.', 'El croquis següent mostra...', 'Una foto fosca del dibuix, sense mesures.', 'Croquis escanejat, amb les cotes en mil·límetres i el nom de cada material.'],
+    ['3.1.4', 'Plànols', 'Alçat, planta i perfil a escala, acotats i amb caixetí.', 'Els plànols estan fets a escala 1:5...', 'Les vistes desordenades i sense escala.', 'La planta davall de l\'alçat i el perfil a la dreta, alineats, amb totes les cotes i el caixetí emplenat.'],
+    ['3.2', 'Esquema elèctric (si escau)', 'Només si el dispositiu té components elèctrics. En aquest projecte, normalment no n\'hi ha.', 'Aquest projecte no incorpora circuits...', 'Deixar l\'apartat buit, sense dir res.', 'Aquest projecte no incorpora cap circuit elèctric.'],
+    ['4.1', 'Full de processos', 'Una fila per peça: croquis, nombre de peces, materials, eines, operacions, quantitat i temps.', 'Per fabricar la peça 1...', 'Peça 1: tallar i aferrar.', 'Peça 1, llistó de 240 mm (12 unitats): mesurar, marcar, serrar i polir. Eines: regle, llapis i serra de costelles.'],
+    ['4.2', 'Materials i eines', 'Llista amb nom tècnic, mida i foto. Ha de coincidir amb el 4.1 i el pressupost.', 'S\'han fet servir els materials següents...', 'Pals, gomes i cola.', 'Llistó de pi de 10 × 10 mm, goma elàstica de 80 mm i cola blanca.'],
+    ['4.3', 'Diari de construcció', 'Data, què s\'ha fet, qui, problemes i solucions. Amb fotos de cada sessió.', '15/09: s\'han...', 'Sessió 2: hem continuat.', '17/09: s\'han encolat 8 arestes. Una s\'ha desenganxat i s\'ha reforçat amb un escaire de cartó.'],
+    ['4.4', 'Pressupost', 'El full de càlcul amb tots els materials i les eines, i l\'enllaç compartit.', 'El cost total del projecte és de...', '0 € de despesa.', 'Els materials costen 2,78 €. El cartó val 0 €, perquè s\'ha recuperat d\'una capsa.'],
+    ['5', 'Proves i resultat final', 'Què es mesura, com es fa la prova, què passa i què es canvia. Amb fotos del dispositiu acabat.', 'A la primera prova, des de 3 m...', 'L\'ou no s\'ha trencat.', 'Prova 1, 3 m, 280 g amb l\'ou: l\'ou arriba sencer, però es desenganxa una aresta. Es reforça i es repeteix la prova.'],
+    ['6.1', 'Anàlisi del resultat', 'Revisió de cada condició de l\'1.2, amb dades: es compleix o no?', 'El dispositiu compleix...', 'El projecte ha anat bé.', 'El conjunt mesura 24 × 24 × 26 cm i té una massa de 280 g amb l\'ou inclòs. Compleix els dos límits.'],
+    ['6.2', 'Propostes de millora', 'Canvis concrets i per què funcionarien millor.', 'Per millorar el dispositiu, es podria...', 'Milloraríem la base.', 'En caure, les gomes s\'han estirat més del previst i l\'ou ha quedat a 1 cm de la base. Es posarien gomes més curtes.'],
+  ];
+  $('#memL').innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><b>${m[0]}</b>${m[1]}</button>`).join('');
+  const pinta = i => { const m = M[i]; $('#memC').innerHTML = `<h4>${m[0]}. ${m[1]}</h4><p><span class="et">Què hi ha d'haver?</span>${m[2]}</p><p><span class="et">Com es pot començar?</span><i>«${m[3]}»</i></p><p class="exko"><span class="et">❌ Fluix</span>${m[4]}</p><p class="exbo"><span class="et" style="color:${OK}">✅ Millor</span>${m[5]}</p>`; };
+  tria('#memL button', 'i', pinta); pinta(0);
+})();
+
+/* ---------- 7.4 Exposició ---------- */
+(() => {
+  const P = [['El repte', 30, '#f4cccc'], ['Idees i disseny', 60, '#ea9999'], ['Construcció', 75, '#fff2cc'], ['Proves i resultat', 60, '#ffd966'], ['Pressupost', 30, '#d9ead3'], ['Millores', 45, '#cfe2f3']];
+  const mm = s => `${Math.floor(s / 60)} min ${s % 60} s`;
+  $('#exS').innerHTML = P.map((p, i) => `<label class="lliscador">${p[0]} <input type="range" min="0" max="180" step="15" value="${p[1]}" data-i="${i}"><output></output></label>`).join('');
+  function pinta() {
+    $$('#exS input').forEach((r, i) => { P[i][1] = +r.value; r.nextElementSibling.textContent = r.value + ' s'; });
+    const T = P.reduce((s, p) => s + p[1], 0), m = +$('#exM').value; $('#exMo').textContent = m;
+    $('#exB').innerHTML = P.filter(p => p[1]).map(p => `<i style="flex:${p[1]};background:${p[2]}" title="${p[0]}">${p[1] >= 30 ? p[1] + ' s' : ''}</i>`).join('');
+    $('#exOut').innerHTML = `Total: <b>${mm(T)}</b><br>Cada membre ha de parlar uns <b>${num(T / m, 0)} s</b>.<br>` + (T > 300 ? `<b style="color:${V}">✘ Us passau ${T - 300} s. Retallau alguna part.</b>` : T < 270 ? `<b style="color:${V}">✘ Falten ${300 - T} s. Quina part es pot explicar millor?</b>` : `<b style="color:${OK}">✔ Bé! S'ajusta als 5 minuts.</b>`);
+  }
+  $$('#exS input').forEach(r => r.addEventListener('input', pinta)); $('#exM').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- Lliurables ---------- */
+$('#entr').innerHTML = [
+  ['1. Construcció', 'Equip', ['Coherència entre el disseny i la construcció: 30 %', 'Materials i sostenibilitat: 15 %', 'Originalitat: 10 %', 'Prova prèvia: 15 %', 'Prova final: 30 %']],
+  ['2. Memòria tècnica', 'Equip', ['Sobre la plantilla, amb tots els apartats', 'En PDF, amb el nom «Memòria_tècnica_EquipX»', 'L\'enllaç del pressupost s\'ha de poder obrir']],
+  ['3. Feina al taller', 'Individual', ['Treball en equip', 'Actitud responsable i seguretat', 'Aprofitament del temps']],
+  ['4. Exposició oral', 'Equip', ['5 minuts per equip', 'Presentació o infografia en horitzontal', 'Parlen tots els membres']],
+].map(([t, q, l]) => `<div class="targ"><h4>${t}</h4><div class="cos"><span class="quin">${q}</span><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+$('#docs').innerHTML = [['Plantejament del projecte', '1VWRCJMi_LWjXdT7ABTN53bnBWTbAUj8M4SLoHk0jwks'], ['Guia de redacció de la memòria', '1D3eYb8gXkKFW1eXqmwwq7BToibM5mMm_kDVyqqdiCco'], ['Llista de comprovació', '1qiqMQ89azrsCl2OzymUqH2IjyjK5DcS9ic23ZMSVcrs'], ['Rúbrica de l\'exposició oral', '1DRjFU2Sb9h6hNEjHBnWme5DeEIYjBOhx0-fx9mn9AlM']]
+  .map(([t, i]) => `<div><b>${t}</b><div class="fila"><a class="boto prim" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${i}/view">Obre</a><a class="boto" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${i}/export?format=pdf">PDF</a></div></div>`).join('');
+(() => {
+  const C = ['La portada té títol, equip, grup i data.', 'L\'índex coincideix amb els apartats i les pàgines.', 'S\'explica el problema amb les nostres paraules.', 'Hi ha totes les condicions, amb xifres i unitats.', 'Cada font té l\'enllaç i què n\'hem aplicat.', 'Hi ha un esbós de cada membre, escanejat.', 'L\'elecció del disseny està justificada amb criteris.', 'El croquis definitiu està acotat.', 'Els plànols tenen alçat, planta i perfil alineats.', 'Les cotes segueixen les normes i no es repeteixen.', 'El plànol té escala i caixetí.', 'El full de processos té una fila per a cada peça.', 'Els materials tenen nom tècnic, mida i foto.', 'El diari té dates reals i fotos de cada sessió.', 'El pressupost inclou materials reciclats i eines.', 'Els totals estan calculats amb fórmules.', 'L\'enllaç del pressupost s\'obre des d\'un altre compte.', 'Cada prova té altura, massa, resultat i canvis.', 'L\'anàlisi revisa les condicions una per una.', 'Les millores són concretes.', 'El text és impersonal i sense faltes d\'ortografia.'];
+  const CL = 'secure-egg-llista'; let S = [];
+  try { S = JSON.parse(localStorage.getItem(CL)) || []; } catch (e) { S = []; }
+  $('#chL').innerHTML = C.map((c, i) => `<label><input type="checkbox" data-i="${i}"${S.includes(i) ? ' checked' : ''}><span>${c}</span></label>`).join('');
+  function pinta() { S = $$('#chL input').filter(x => x.checked).map(x => +x.dataset.i); $('#chB').style.width = S.length / C.length * 100 + '%'; $('#chN').textContent = `${S.length} de ${C.length} ${S.length === C.length ? '- La memòria està a punt per entregar!' : ''}`; try { localStorage.setItem(CL, JSON.stringify(S)); } catch (e) { /* sense emmagatzematge */ } }
+  $$('#chL input').forEach(x => x.addEventListener('change', pinta)); $('#chR').addEventListener('click', () => { $$('#chL input').forEach(x => { x.checked = false; }); pinta(); }); pinta();
+})();
+
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+</script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>
