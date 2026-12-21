@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UdP 6 - Sistemes automàtics i programació (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: sistemes automàtics i programació amb micro:bit, amb teoria, simuladors, exercicis per apartat, repàs i activitat lliurable.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:240px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+.ifig.retall > img{height:190px;width:100%;object-fit:cover}
+#labRC .esc svg{max-height:none}
+#ccM{width:100%;min-width:0}
+.fila{align-items:end}:where(p,li,td,figcaption,div.nota)>a:where(:not([class])){color:#1a4fb5}.grid2+*,.grid3+*{margin-top:22px}.grid2:has(>.targ),.grid3:has(>.targ){align-items:stretch}#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* ---------- UdP 6 ---------- */
+.ifig.igual > img{height:170px;object-fit:contain;padding:8px;background:#fff}
+.ifig.f-obj > img{height:210px;width:100%;object-fit:contain;padding:10px;background:#fff}
+.diag{margin:0 0 16px;border:var(--bt) solid var(--ink);background:#fff;padding:10px}
+.diag svg{width:100%;height:auto;display:block}
+.diag figcaption{margin-top:8px;background:var(--t2);border-left:6px solid var(--s);padding:8px 12px;min-height:44px}
+.diag .bl{cursor:pointer}.diag .bl:focus-visible{outline:3px solid var(--c)}
+.cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.cat.tres{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cat figure{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.cat img{width:100%;height:130px;object-fit:contain;padding:8px;display:block}
+.cat figcaption{border-top:var(--bt) solid var(--ink);padding:7px 9px;font-size:14px;line-height:1.35;flex:1;background:#fdf0f0}
+.cat figcaption b{display:block;color:var(--c);font-size:15px}
+@media(max-width:900px){.cat,.cat.tres{grid-template-columns:repeat(2,minmax(0,1fr))}.cat img{height:105px}}
+.expl{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:6px 0 20px;background:#fff}
+.exi{padding:12px;border-right:var(--bt) solid var(--ink);display:grid;gap:12px;align-content:start}
+.exf{position:relative}.exf img{width:100%;height:auto;display:block}
+.punts button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--s);color:#fff;font:700 15px var(--font);cursor:pointer}
+.punts button[aria-pressed=true]{background:#ffd966;color:#000;border-color:#000;width:38px;height:38px}
+.ext{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ext .passos{min-height:92px}
+.exl{display:flex;flex-wrap:wrap;gap:6px}
+.exl button{border:1.5px solid var(--ink);background:#fff;font:700 13.5px var(--font);padding:6px 9px;cursor:pointer;text-align:left}
+.exl button:hover{background:var(--t)}.exl button[aria-pressed=true]{background:var(--s);color:#fff}
+.eines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.eines div{border-left:12px solid var(--k);background:#f7f7f7;padding:5px 8px;font-size:13.5px;line-height:1.3}.eines b{display:block;font-size:14.5px}
+/* Blocs */
+.prog{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px;line-height:1.25;font-weight:700;color:#fff;margin:6px 0 10px;max-width:100%}
+.bk{background:var(--k);border-radius:5px;padding:6px 9px;max-width:100%}
+.bk.h{border-radius:5px;padding:0 0 9px;min-width:150px}
+.bk .bt{padding:6px 9px;display:block}
+.bk .in{margin-left:14px;background:#fff;border-radius:5px 0 0 5px;padding:3px 0 3px 3px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-height:20px}
+.bk.si{padding:0 0 8px}
+.bk .v{display:inline-block;background:#fff;color:#000;border-radius:10px;padding:0 8px;margin:1px 2px}
+.bk .q{display:inline-block;background:rgba(0,0,0,.24);border-radius:8px;padding:1px 8px;margin:1px 0}
+.bk.act{outline:4px solid #ffc000;outline-offset:-1px}
+.simp{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:6px 0 20px;background:#fff}
+.spc{grid-column:1/-1;padding:12px 14px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fdf0f0}
+.spp{padding:14px;border-right:var(--bt) solid var(--ink)}
+.spb{padding:14px;display:flex;flex-direction:column;gap:10px}
+.spb svg{width:100%;max-width:360px;margin:0 auto;height:auto;display:block}
+.fluxw{border:var(--bt) solid var(--ink);padding:12px;display:grid;gap:10px;background:#fff}
+#svgFlux{width:100%;max-width:420px;margin:0 auto;height:auto;display:block}
+.simbf td:first-child{width:110px}.simbf svg{width:84px;height:38px;display:block;margin:0 auto}
+.simbf svg *{fill:#fff;stroke:#000;stroke-width:2.5}
+#labCon .esc svg,#labLlac .esc svg,#labHis .esc svg{max-height:none}
+.lab .esc{background-image:none}
+.itin{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:16px 0 20px;background:#fff}
+.itin>h3{margin:0;background:var(--s);color:#fff;padding:10px 14px;font-size:21px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+.itin ol{list-style:none;margin:0;padding:0 14px}
+.itin ol.exs>li{display:grid;grid-template-columns:34px minmax(0,1fr) 84px;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--grey)}
+.itin .n{font-weight:700;color:var(--c);font-size:20px}
+.itin .pt{font-weight:700;color:var(--c);background:var(--t);align-self:start;text-align:center;padding:4px 2px;font-size:14.5px}
+.itin ol.abc{list-style:lower-alpha;padding-left:24px;margin:6px 0}.itin ol.abc li{margin:0 0 5px}
+.itin p{margin:0 0 6px}
+.itin .tot{display:flex;justify-content:flex-end;padding:10px 14px;font-weight:700;font-size:18px;color:var(--c)}
+@media(max-width:760px){.expl,.simp{grid-template-columns:minmax(0,1fr)}.exi,.spp{border-right:0;border-bottom:var(--bt) solid var(--ink)}.itin ol.exs>li{grid-template-columns:26px minmax(0,1fr)}.itin .pt{grid-column:2;justify-self:start;padding:3px 10px;margin-top:4px}.eines{grid-template-columns:minmax(0,1fr)}.ext .passos{min-height:0}}
+@media print{.nopr,.callout,.seg,.segapt{display:none!important}.itin{box-shadow:none}}
+@media(max-width:760px){.diag{overflow-x:auto}.diag svg{min-width:640px}}
+[hidden]{display:none!important}
+.nav .nn{flex:none}
+.nav a{padding:0 9px;gap:5px;font-size:14px}
+.cat .ifig figcaption{font-weight:400;color:var(--ink)}
+#guiaUl .gesq,#guiaReg .gesq{background-image:none}
+.exl{display:grid;grid-template-columns:minmax(0,1fr)}.exl.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.exl.dos{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-sistemes-automatics/logo-s4.png" width="534" height="138" alt="Tecnologia, S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 6 - Sistemes automàtics i programació</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Automatismes</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Llaç obert i tancat</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Sensors i actuadors</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> micro:bit</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> MakeCode</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Projectes</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
+</ul></nav>
+
+<!-- INICI -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Sistemes automàtics</b> i programació</h2>
+      <p class="callout">Una porta que s'obre quan t'hi acostes, un llum que s'encén quan fa fosca, una calefacció que s'atura sola. <span>En aquesta unitat descobriràs com una màquina mesura el que passa, decideix i actua, i programaràs els teus propis sistemes de control amb la placa micro:bit.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">✏️</span><span>Fes els <b>exercicis</b> i comprova el resultat</span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img src="unitat-sistemes-automatics/dia-01.jpg" alt="Placa micro:bit connectada a un ordinador portàtil i a un portapiles" width="1280" height="720">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>L'aula bioclimàtica: itineraris Bàsic, Intermedi i Avançat.</span></a>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Automatismes</b> i sistemes de control</h2></div>
+  <p class="def">Un <b>sistema de control</b> és un conjunt de components (<b>sensors</b>, <b>controlador</b> i <b>actuadors</b>) que treballen de manera coordinada per fer una funció <b>sense que una persona hi hagi d'intervenir</b>.</p>
+  <div class="figs">
+    <figure class="ifig retall"><img src="unitat-sistemes-automatics/f-porta.jpg" alt="Una persona surt per una porta giratòria automàtica d'un edifici" width="900" height="506"><figcaption>Porta automàtica</figcaption></figure>
+    <figure class="ifig retall"><img src="unitat-sistemes-automatics/f-eixuga.jpg" alt="Eixugaparabrises d'un cotxe" width="300" height="168"><figcaption>Eixugaparabrises amb sensor de pluja</figcaption></figure>
+    <figure class="ifig retall"><img src="unitat-sistemes-automatics/f-tendal.jpg" alt="Persiana exterior motoritzada d'una casa" width="225" height="225"><figcaption>Persiana motoritzada</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a1-ar">1.1. Automatisme o robot?</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Automatisme</h4><div class="cos"><p>Mecanisme o màquina que fa <b>una tasca concreta</b>. El seu funcionament <b>no es pot modificar</b> fàcilment: per canviar-lo hauríem de canviar el circuit o el mecanisme.</p><p class="mini"><b>Exemple:</b> l'interruptor crepuscular d'un fanal o la cisterna del vàter.</p></div></div>
+    <div class="targ"><h4>Robot</h4><div class="cos"><p>Màquina automàtica <b>programable</b>, capaç de <b>captar informació</b> del seu entorn, <b>processar-la</b> i <b>actuar</b> en conseqüència. Per canviar-ne la tasca basta canviar el <b>programa</b>.</p><p class="mini"><b>Exemple:</b> un robot aspirador o un braç robòtic d'una fàbrica.</p></div></div>
+  </div>
+  <p class="nota">Els robots els treballaràs a fons a la <b>UdP 7 - Robòtica</b>. Aquí aprendràs la base que comparteixen tots: mesurar, decidir i actuar.</p>
+
+  <h3 class="sub" id="a1-pa">1.2. Les tres parts d'un sistema de control</h3>
+  <p class="txt">Un sistema de control funciona de manera semblant al cos humà: els <b>sentits</b> capten el que passa, el <b>cervell</b> decideix i els <b>músculs</b> actuen.</p>
+  <div class="grid3">
+    <div class="targ"><h4>1. Sensors - entrada</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-ull.jpg" alt="Un ull humà" width="300" height="168"></figure><div class="cos"><p>Són els <b>sentits</b>. Detecten una <b>magnitud</b> (llum, temperatura, distància...) i la converteixen en un <b>senyal elèctric</b>.</p></div></div>
+    <div class="targ"><h4>2. Controlador - procés</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-cervell.jpg" alt="Un cervell humà" width="241" height="209"></figure><div class="cos"><p>És el <b>cervell</b>. Rep la informació dels sensors, la <b>processa</b> segons un programa i <b>dona ordres</b>.</p></div></div>
+    <div class="targ"><h4>3. Actuadors - sortida</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-brac.jpg" alt="Un braç humà estès" width="581" height="329"></figure><div class="cos"><p>Són els <b>músculs</b>. Transformen l'energia elèctrica en una <b>acció física</b>: llum, moviment, so o calor.</p></div></div>
+  </div>
+  <div class="lab" id="labCad">
+    <div class="esc"><svg id="svgCad" viewBox="0 0 520 330" role="img" aria-label="Cadena sensor, controlador i actuador d'un sistema automàtic"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Mesura, decideix i actua</p>
+      <div class="seg" role="group" aria-label="Sistema"><button type="button" data-k="porta" aria-pressed="true">Porta</button><button type="button" data-k="fanal">Fanal</button><button type="button" data-k="eixuga">Eixugaparabrises</button><button type="button" data-k="tendal">Tendal</button></div>
+      <label class="lliscador"><span id="cdL"></span> <input type="range" id="cdV" min="0" max="100" value="60"><output id="cdO"></output></label>
+      <p class="passos" id="cdOut"></p>
+      <p class="mini">Mou el control fins que canviï l'ordre. A quin valor passa?</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-mi">1.3. El controlador: del cablejat al programa</h3>
+  <p class="txt">Els primers sistemes de control eren <b>cablejats</b>: el funcionament depenia de com estaven connectats els components (relés, transistors, portes lògiques). Per canviar-lo calia tornar a cablejar. Amb els <b>sistemes de control programat</b> només cal canviar les <b>instruccions</b> que té guardades a la memòria.</p>
+  <div class="grid2">
+    <div class="targ"><h4>Microcontrolador</h4><div class="cos"><p>És un <b>circuit integrat programable</b> que reuneix en un sol xip les parts bàsiques d'un ordinador: <b>unitat de procés</b>, <b>memòria</b> i <b>entrades i sortides</b>. N'hi ha dins rentadores, comandaments, despertadors i cotxes.</p></div></div>
+    <div class="targ"><h4>Placa controladora</h4><div class="cos"><p>És la placa on va muntat el microcontrolador. Porta els <b>connectors (pins)</b>, l'alimentació i la connexió amb l'ordinador, i així hi podem connectar sensors i actuadors.</p></div></div>
+  </div>
+  <div class="figs">
+    <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-microbit.jpg" alt="Placa micro:bit vista de davant" loading="lazy"><figcaption>micro:bit, la que farem servir</figcaption></figure>
+    <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-arduino.jpg" alt="Placa Arduino" loading="lazy"><figcaption>Arduino</figcaption></figure>
+    <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-esp32.jpg" alt="Placa ESP32" loading="lazy"><figcaption>ESP32</figcaption></figure>
+  </div>
+  <p class="nota">A la indústria, les màquines es controlen amb un <b>PLC</b> (autòmat programable): fa la mateixa feina que una placa, però està preparat per treballar moltes hores en ambients amb pols, vibracions i calor.</p>
+  <div data-exs="e1:1-3" data-apt="1"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- 2 -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Llaç obert</b> i llaç tancat</h2></div>
+  <div class="tind"><a href="#a2-ob"><b>2.1</b>Llaç obert</a><a href="#a2-ta"><b>2.2</b>Llaç tancat</a><a href="#a2-si"><b>2.3</b>Compara'ls</a><a href="#a2-hi"><b>2.4</b>Tot o res i histèresi</a><a href="#a2-g"><b>👣</b>Exemple guiat</a><a href="#a2-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">La diferència entre els dos tipus de sistemes és una pregunta: <b>el sistema comprova el resultat del que fa?</b> Si no ho comprova, és de <b>llaç obert</b>. Si ho comprova i corregeix, és de <b>llaç tancat</b>.</p>
+
+  <h3 class="sub" id="a2-ob">2.1. Sistemes de llaç obert</h3>
+  <p class="txt">La <b>sortida no influeix sobre l'entrada</b>: el sistema fa el que li han dit, encara que el resultat no sigui bo. Són senzills i barats, però <b>no reaccionen als imprevistos</b>.</p>
+  <figure class="diag"><svg viewBox="0 0 760 130" role="img" aria-label="Diagrama de llaç obert: entrada, controlador, actuador, procés i sortida en línia" id="dgObert"></svg></figure>
+  <p class="txt"><b>Exemple:</b> una torradora. Selecciones 2 minuts (entrada), i al cap de 2 minuts s'atura. No sap si el pa ha quedat cru o cremat (sortida).</p>
+
+  <h3 class="sub" id="a2-ta">2.2. Sistemes de llaç tancat</h3>
+  <p class="txt">Un <b>sensor</b> mesura la sortida i la torna a l'entrada: és la <b>realimentació</b>. El <b>comparador</b> calcula la diferència entre el que volem i el que tenim, i el controlador actua per reduir-la.</p>
+  <figure class="diag"><svg viewBox="0 0 760 236" role="img" aria-label="Diagrama de llaç tancat amb comparador i realimentació" id="dgTancat"></svg><figcaption id="dgTxt" aria-live="polite"></figcaption></figure>
+  <div class="fx"><div data-tex="e=\text{consigna}-\text{valor mesurat}"></div><ul class="llegenda"><li><b>Consigna</b>: el valor que volem (21 °C)</li><li><b>Valor mesurat</b>: el que diu el sensor (18 °C)</li><li><b>e</b>: error. Aquí, 21 - 18 = <b>3 °C</b>: falta calor</li></ul></div>
+  <table class="taula">
+    <tr><th></th><th>Llaç obert</th><th>Llaç tancat</th></tr>
+    <tr><td class="tip">Mesura la sortida?</td><td>No</td><td>Sí, amb un sensor (<b>realimentació</b>)</td></tr>
+    <tr><td class="tip">Davant un imprevist</td><td>No reacciona</td><td>Ho detecta i ho <b>corregeix</b></td></tr>
+    <tr><td class="tip">Cost i complexitat</td><td>Senzill i barat</td><td>Més complex i més car</td></tr>
+    <tr><td class="tip">Exemples</td><td>Torradora, reg amb horari fix, semàfor amb temps fixos</td><td>Termòstat, gelera, cisterna del vàter, forn, control de velocitat d'un cotxe</td></tr>
+  </table>
+
+  <h3 class="sub" id="a2-si">2.3. Compara'ls: la calefacció de l'aula</h3>
+  <div class="lab" id="labLlac">
+    <div class="esc"><svg id="svgLl" viewBox="0 0 560 380" role="img" aria-label="Gràfica de la temperatura de l'aula durant dues hores"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Temporitzador o termòstat?</p>
+      <div class="seg" role="group" aria-label="Tipus de control"><button type="button" data-m="obert" aria-pressed="true">Llaç obert</button><button type="button" data-m="tancat">Llaç tancat</button></div>
+      <label class="lliscador">Temperatura exterior <input type="range" id="llE" min="0" max="14" value="10"><output id="llEo"></output></label>
+      <label class="lliscador" id="llTw">Temporitzador <input type="range" id="llT" min="0" max="120" step="5" value="20"><output id="llTo"></output></label>
+      <label class="lliscador" id="llCw" hidden>Consigna <input type="range" id="llC" min="17" max="24" value="21"><output id="llCo"></output></label>
+      <button type="button" class="boto" id="llF" aria-pressed="false">🪟 Obre la finestra al minut 60</button>
+      <div class="passos" id="llOut"></div>
+    </div>
+  </div>
+  <p class="nota">Prova-ho: amb llaç obert, troba el temps que deixa l'aula a 21 °C al final de les dues hores. Després canvia la temperatura exterior o obre la finestra. Què passa? Repeteix-ho amb llaç tancat.</p>
+
+  <h3 class="sub" id="a2-hi">2.4. Control tot o res i histèresi</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">El control més senzill és <b>tot o res</b>: l'actuador només pot estar <b>engegat</b> o <b>aturat</b>. Si fem servir un sol valor límit, l'actuador s'encén i s'apaga moltes vegades quan la mesura és a prop del límit, i això l'espatlla.</p>
+      <p class="txt">Per evitar-ho deixam un marge, la <b>histèresi</b> (h), amb <b>dos llindars</b>: un per engegar i un altre per aturar. Entre els dos, l'actuador <b>continua com estava</b>.</p>
+    </div>
+    <div class="fx" style="align-content:center"><div data-tex="\begin{aligned}T_{engega}&=\text{consigna}-h\\ T_{atura}&=\text{consigna}+h\end{aligned}"></div><ul class="llegenda"><li>Consigna 21 °C i h = 0,5 °C</li><li>Engega a <b>20,5 °C</b> o menys</li><li>Atura a <b>21,5 °C</b> o més</li></ul></div>
+  </div>
+
+  <h3 class="sub" id="a2-g">👣 Exemple guiat pas a pas - El termòstat de l'aula</h3>
+  <div class="guiat" id="guiaTerm">
+    <div class="gesq"><svg viewBox="0 0 440 300" role="img" aria-label="Termòmetre amb els dos llindars i estat de la calefacció"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+  <div data-exs="e2:1-4" data-apt="2" id="a2-exs"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- 3 -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>Sensors</b> i actuadors</h2></div>
+  <div class="tind"><a href="#a3-se"><b>3.1</b>Sensors</a><a href="#a3-ad"><b>3.2</b>Digital o analògic</a><a href="#a3-ul"><b>3.3</b>Ultrasons</a><a href="#a3-ac"><b>3.4</b>Actuadors</a><a href="#a3-g"><b>👣</b>Exemple guiat</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a3-se">3.1. Els sensors</h3>
+  <p class="def">Un <b>sensor</b> és un dispositiu capaç de detectar <b>magnituds físiques o químiques</b> i transformar-les en <b>senyals elèctrics</b> que el controlador pot llegir.</p>
+  <div class="cat" id="catSens"></div>
+  <p class="txt">Quan en triam un, ens fixam en tres característiques:</p>
+  <ul class="txt">
+    <li><b>Rang:</b> entre quins valors pot mesurar. Per exemple, de 0 °C a 50 °C.</li>
+    <li><b>Precisió:</b> quant es pot desviar la mesura del valor real. Per exemple, ± 2 °C.</li>
+    <li><b>Resolució:</b> el canvi més petit que pot detectar. Per exemple, 1 °C.</li>
+  </ul>
+
+  <h3 class="sub" id="a3-ad">3.2. Sensors digitals i analògics</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Digitals</h4><div class="cos"><p>Només donen <b>dos valors</b>: <b>0</b> (0 V) o <b>1</b> (3,3 V a la micro:bit).</p><p class="mini"><b>Exemples:</b> polsador, final de carrera, sensor de moviment PIR.</p></div></div>
+    <div class="targ"><h4>Analògics</h4><div class="cos"><p>Donen una <b>tensió que varia</b> de manera contínua. La placa la converteix en un <b>nombre enter entre 0 i 1023</b>.</p><p class="mini"><b>Exemples:</b> LDR i NTC (en un divisor de tensió), potenciòmetre.</p></div></div>
+  </div>
+  <div class="fx"><div data-tex="\text{lectura}=\dfrac{V}{3{,}3\ \text{V}}\cdot 1023"></div><ul class="llegenda"><li><b>V</b>: tensió que arriba al pin, en V (de 0 a 3,3 V)</li><li><b>1023</b>: valor màxim, perquè la placa treballa amb 10 bits: 2<sup>10</sup> = 1024 valors</li></ul></div>
+  <div class="lab" id="labADC">
+    <div class="esc"><svg id="svgADC" viewBox="0 0 520 320" role="img" aria-label="Divisor de tensió amb LDR connectat al pin P0 i lectura de la placa"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Què llegeix la placa?</p>
+      <p>L'LDR i una resistència de 10 kΩ formen un divisor de tensió. El punt del mig va al pin P0.</p>
+      <label class="lliscador">Llum <input type="range" id="adL" min="0" max="100" value="55"><output id="adLo"></output></label>
+      <label class="lliscador">Llindar del programa <input type="range" id="adU" min="0" max="1023" value="400"><output id="adUo"></output></label>
+      <div class="passos" id="adOut"></div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-ul">3.3. Mesurar distàncies amb ultrasons</h3>
+  <p class="txt">El sensor d'ultrasons envia un <b>so molt agut</b> que no podem sentir. El so rebota a l'objecte i torna: és l'<b>eco</b>. La placa mesura el temps que tarda. Com que el so fa <b>el camí d'anada i el de tornada</b>, hem de dividir entre 2.</p>
+  <div class="fx"><div data-tex="d=\dfrac{v\cdot t}{2}"></div><ul class="llegenda"><li><b>d</b>: distància fins a l'objecte, en m</li><li><b>v</b>: velocitat del so a l'aire, 340 m/s</li><li><b>t</b>: temps entre el so i l'eco, en s</li></ul></div>
+  <div class="lab" id="labUl">
+    <div class="esc"><svg id="svgUl" viewBox="0 0 520 300" role="img" aria-label="Sensor d'ultrasons i un cotxe que s'acosta"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Sensor d'aparcament</p>
+      <label class="lliscador">Distància del cotxe a la paret <input type="range" id="ulD" min="5" max="250" value="120"><output id="ulDo"></output></label>
+      <div class="passos" id="ulOut"></div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-ac">3.4. Els actuadors</h3>
+  <p class="def">Un <b>actuador</b> és un dispositiu que obeeix les ordres del controlador i transforma l'<b>energia elèctrica en una acció física</b>: llum, moviment, so o calor.</p>
+  <div class="cat tres" id="catAct"></div>
+  <div class="lab" id="labSer">
+    <div class="esc"><svg id="svgSer" viewBox="0 0 520 300" role="img" aria-label="Servomotor que mou una barrera segons l'angle"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Servomotor: la barrera d'un aparcament</p>
+      <p>Un motor gira i gira. Un servomotor, en canvi, va a l'<b>angle exacte</b> que li demanam i s'hi queda.</p>
+      <label class="lliscador">Angle del servomotor <input type="range" id="seA" min="0" max="180" value="0"><output id="seAo"></output></label>
+      <div class="fila"><button type="button" class="boto" data-a="0">0°</button><button type="button" class="boto" data-a="90">90°</button><button type="button" class="boto" data-a="180">180°</button></div>
+      <p class="passos" id="seOut"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - El sensor d'aparcament</h3>
+  <div class="guiat" id="guiaUl">
+    <div class="gesq"><svg viewBox="0 0 440 300" role="img" aria-label="Sensor d'ultrasons i distància fins al cotxe"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+  <div data-exs="e3:1-5" data-apt="3" id="a3-exs"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- 4 -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> La placa <b>micro:bit</b></h2></div>
+  <div class="grid2">
+    <div>
+      <p class="def">La <b>micro:bit</b> és una placa controladora molt petita. No té teclat ni pantalla com un ordinador, però té <b>processador, memòria, sensors i actuadors</b> propis.</p>
+      <p class="txt">Serveix perquè el que programes a l'ordinador <b>surti de la pantalla</b>. Un cop has descarregat el programa, la placa el guarda: la pots desconnectar de l'ordinador, posar-li un portapiles i continuarà funcionant.</p>
+      <p class="txt">Encara que sigui petita, pot controlar una <b>casa domòtica</b> o un <b>robot</b> sencer.</p>
+    </div>
+    <div class="figs dos" style="margin:0">
+      <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/f-casa.jpg" alt="Maqueta de fusta d'una casa domòtica amb sensors i pantalla" loading="lazy"><figcaption>Casa domòtica</figcaption></figure>
+      <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/f-robot.jpg" alt="Robot amb rodes, sensor d'ultrasons i una micro:bit" loading="lazy"><figcaption>Robot amb micro:bit</figcaption></figure>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-pa">4.1. Les parts de la placa</h3>
+  <div class="expl" id="explMb">
+    <div class="exi"><div class="seg" role="group" aria-label="Cara de la placa"><button type="button" data-c="davant" aria-pressed="true">Davant</button><button type="button" data-c="darrere">Darrere</button></div><div class="exf"><img alt=""><div class="punts"></div></div></div>
+    <div class="ext"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora la placa</p><p class="mini">Prem un número de la foto o un nom de la llista.</p><div class="passos" id="exTx" aria-live="polite"></div><div class="exl"></div></div>
+  </div>
+
+  <h3 class="sub" id="a4-co">4.2. Connectar components als pins</h3>
+  <p class="txt">Els cinc <b>pins grossos</b> tenen un forat per posar-hi una pinça de cocodril. Els pins <b>0, 1 i 2</b> poden ser <b>entrades</b> (hi connectam sensors) o <b>sortides</b> (hi connectam actuadors). El pin <b>3V</b> dona tensió i el pin <b>GND</b> és el negatiu: tanca el circuit.</p>
+  <div class="lab" id="labCon">
+    <div class="esc"><svg id="svgCon" viewBox="0 0 560 420" role="img" aria-label="Esquema de connexió d'un component a la micro:bit"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Com es connecta de veritat?</p>
+      <div class="seg" role="group" aria-label="Component"><button type="button" data-k="led" aria-pressed="true">LED</button><button type="button" data-k="pols">Polsador</button><button type="button" data-k="ldr">LDR</button><button type="button" data-k="servo">Servomotor</button></div>
+      <label class="lliscador" id="cnW"><span id="cnL"></span> <input type="range" id="cnV" min="0" max="100" value="50"><output id="cnO"></output></label>
+      <button type="button" class="boto prim" id="cnB"></button>
+      <div class="passos" id="cnOut"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="targ"><h4>⚠️ Abans de connectar</h4><div class="cos"><ol class="claus"><li><b>Desconnecta</b> la placa mentre fas el muntatge.</li><li>No uneixis mai <b>3V amb GND</b> directament: és un curtcircuit.</li><li>Cada pin dona <b>molt poc corrent</b> (pocs mA). Un LED necessita una <b>resistència en sèrie</b>.</li><li>Els <b>motors</b> i els <b>servomotors</b> van amb una <b>font externa</b>, i el GND de la font s'uneix amb el de la placa.</li></ol></div></div>
+    <div class="targ"><h4>Placa d'expansió (shield)</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/p-expansio.jpg" alt="Placa d'expansió Keyestudio per a micro:bit" loading="lazy"></figure><div class="cos"><p>La micro:bit s'hi encaixa per la part dels pins. Dona accés a <b>tots els pins</b>, amb 3 connexions per a cada sensor: <b>senyal, positiu i GND</b>.</p></div></div>
+  </div>
+  <div data-exs="e4:1-4" data-apt="4"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<!-- 5 -->
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">5.</span> Programació amb <b>MakeCode</b></h2></div>
+  <div class="tind"><a href="#a5-in"><b>5.1</b>L'entorn</a><a href="#a5-es"><b>5.2</b>Bucles i esdeveniments</a><a href="#a5-cv"><b>5.3</b>Condicionals i variables</a><a href="#a5-si"><b>5.4</b>Prova els programes</a><a href="#a5-exs"><b>✏️</b>Pràctiques</a></div>
+  <p class="def"><b>MakeCode</b> és una plataforma gratuïta de Microsoft per programar la micro:bit amb <b>blocs</b>. Funciona des del navegador, sense instal·lar res, i té un <b>simulador</b> per provar el programa abans de passar-lo a la placa.</p>
+  <div class="fila"><a class="boto prim" href="https://makecode.microbit.org/" target="_blank" rel="noopener">↗ Obre MakeCode</a></div>
+
+  <h3 class="sub" id="a5-in">5.1. L'entorn de treball</h3>
+  <div class="grid2">
+    <figure class="ifig"><img style="max-height:none" src="unitat-sistemes-automatics/mc-interficie.jpg" alt="Pantalla de MakeCode: simulador a l'esquerra, caixa d'eines al centre i àrea de programació a la dreta" loading="lazy"><figcaption>La pantalla de MakeCode</figcaption></figure>
+    <div>
+      <ol class="claus">
+        <li><b>Simulador</b> (esquerra): mostra com reaccionarà la placa.</li>
+        <li><b>Caixa d'eines</b> (centre): els blocs, agrupats per categories i colors.</li>
+        <li><b>Àrea de programació</b> (dreta): on arrossegam i encaixam els blocs.</li>
+      </ol>
+      <div class="eines" id="eines"></div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a5-es">5.2. Bucles principals i esdeveniments</h3>
+  <div class="grid3">
+    <div class="targ"><h4>en iniciar</h4><div class="cos"><p>S'executa <b>una sola vegada</b>, quan s'engega la placa. Hi posam els <b>valors inicials</b> de les variables.</p></div></div>
+    <div class="targ"><h4>per sempre</h4><div class="cos"><p>Es <b>repeteix contínuament</b> mentre la placa té energia. Hi posam el que cal <b>vigilar sempre</b>: llegir un sensor i decidir.</p></div></div>
+    <div class="targ"><h4>Esdeveniments</h4><div class="cos"><p>S'executen <b>només quan passa alguna cosa</b>: «en prémer el botó A», «en cas de sacsejar», «en rebre per ràdio»...</p></div></div>
+  </div>
+  <figure class="ifig" style="max-width:620px;margin:18px 0"><img src="unitat-sistemes-automatics/mc-blocs.jpg" style="max-height:none" alt="Programa de blocs amb en iniciar, per sempre i dos esdeveniments de botó" loading="lazy"><figcaption>«en iniciar», «per sempre» i dos esdeveniments en un mateix programa</figcaption></figure>
+
+  <h3 class="sub" id="a5-cv">5.3. Condicionals i variables</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Condicional: si... llavors... si no...</h4><div class="cos"><p>Permet que el programa <b>decideixi</b>. Comprova una condició: si és certa, fa una cosa; si no ho és, en fa una altra.</p><div data-prog="cond"></div><p class="mini">Les condicions es fan amb <b>comparadors</b> (&lt;, &gt;, =, ≤, ≥) i es combinen amb <b>i</b>, <b>o</b> i <b>no</b>, com les portes lògiques.</p></div></div>
+    <div class="targ"><h4>Variable</h4><div class="cos"><p>És una <b>capsa amb nom</b> que guarda una dada. El valor pot canviar mentre el programa funciona.</p><div data-prog="vari"></div><p class="mini">Cada vegada que premem A, el programa llegeix el valor que hi ha, hi suma 1 i <b>torna a guardar el resultat</b>.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a5-si">5.4. Prova els programes</h3>
+  <p class="txt">Aquí tens quatre programes de les pràctiques de micro:bit. Mou els sensors, prem els botons i mira quins <b>blocs s'executen</b> (contorn groc).</p>
+  <div class="simp" id="simP">
+    <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - De programa a placa</p><div class="seg" role="group" aria-label="Programa"><button type="button" data-p="p9" aria-pressed="true">Termòmetre</button><button type="button" data-p="p10">Sonòmetre</button><button type="button" data-p="p12">Comptador</button><button type="button" data-p="p13">Temp. màxima</button></div></div>
+    <div class="spp" id="spProg"></div>
+    <div class="spb">
+      <svg id="spMb" viewBox="0 0 400 330" role="img" aria-label="Placa micro:bit simulada"></svg>
+      <div class="fila" style="justify-content:center;margin:0"><button type="button" class="boto prim" id="spA">Botó A</button><button type="button" class="boto prim" id="spB">Botó B</button></div>
+      <label class="lliscador" id="spTw">Temperatura <input type="range" id="spT" min="-5" max="40" value="22"><output id="spTo"></output></label>
+      <label class="lliscador" id="spSw">Nivell de so <input type="range" id="spS" min="0" max="255" value="40"><output id="spSo"></output></label>
+      <p class="passos" id="spOut"></p>
+    </div>
+  </div>
+  <div data-exs="p2:9-15" data-apt="5" id="a5-exs"></div>
+  <div data-exs="e5:1-2" data-tit="Més exercicis de l'apartat 5"></div>
+  <div data-quiz="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+</section>
+
+<!-- 6 -->
+<section class="vista" id="v-a6" data-vista="a6" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>Projectes</b> de control amb micro:bit</h2></div>
+  <div class="tind"><a href="#a6-al"><b>6.1</b>De l'encàrrec al programa</a><a href="#a6-hi"><b>6.2</b>Dos llindars</a><a href="#a6-ra"><b>6.3</b>Ràdio</a><a href="#a6-io"><b>6.4</b>Internet de les coses</a><a href="#a6-g"><b>👣</b>Exemple guiat</a><a href="#a6-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a6-al">6.1. De l'encàrrec al programa</h3>
+  <p class="txt">Un <b>algorisme</b> és una llista ordenada de passos per resoldre un problema. Abans de programar, el representam amb un <b>diagrama de flux</b>. Encàrrec d'exemple: «Volem un llum que s'encengui sol quan sigui fosc».</p>
+  <div class="grid2">
+    <div>
+      <ol class="claus">
+        <li><b>Entrades:</b> què hem de mesurar? La llum, amb un sensor.</li>
+        <li><b>Sortides:</b> què ha de fer? Encendre o apagar un LED.</li>
+        <li><b>Decisió:</b> amb quina condició? Si la llum és inferior a 80.</li>
+        <li><b>Diagrama de flux</b> i <b>programa</b>.</li>
+        <li><b>Prova:</b> comprovam els casos límit i corregim.</li>
+      </ol>
+      <table class="taula simbf"><tr><th>Símbol</th><th>Significat</th></tr>
+        <tr><td><svg viewBox="0 0 90 40"><rect x="5" y="6" width="80" height="28" rx="14"/></svg></td><td><b>Inici o final</b></td></tr>
+        <tr><td><svg viewBox="0 0 90 40"><path d="M20 6h66l-16 28H4z"/></svg></td><td><b>Entrada o sortida</b> de dades: llegir un sensor</td></tr>
+        <tr><td><svg viewBox="0 0 90 40"><rect x="5" y="6" width="80" height="28"/></svg></td><td><b>Acció</b> o procés</td></tr>
+        <tr><td><svg viewBox="0 0 90 40"><path d="M45 3L86 20 45 37 4 20z"/></svg></td><td><b>Decisió</b>: pregunta amb resposta sí o no</td></tr></table>
+      <p class="txt" style="margin-top:14px">El programa que en resulta. El contorn groc marca el bloc que s'executa:</p>
+      <div data-prog="llum" id="fxProg"></div>
+    </div>
+    <div class="fluxw">
+      <svg id="svgFlux" viewBox="0 0 440 440" role="img" aria-label="Diagrama de flux d'un llum automàtic"></svg>
+      <label class="lliscador">Nivell de llum <input type="range" id="fxL" min="0" max="255" value="120"><output id="fxLo"></output></label>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a6-hi">6.2. Dos llindars per evitar el parpelleig</h3>
+  <p class="txt">Quan es fa de nit passen núvols i la llum puja i baixa. Amb un sol llindar, el llum <b>parpelleja</b>. Amb la <b>histèresi</b> que has vist a l'<a href="#a2-hi">apartat 2.4</a> això no passa.</p>
+  <div class="lab" id="labHis">
+    <div class="esc"><svg id="svgHis" viewBox="0 0 560 340" role="img" aria-label="Gràfica de la llum al capvespre amb els llindars i l'estat del LED"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Llum automàtic al capvespre</p>
+      <label class="lliscador">Llindar central <input type="range" id="hiL" min="60" max="180" value="110"><output id="hiLo"></output></label>
+      <label class="lliscador">Histèresi (h) <input type="range" id="hiH" min="0" max="50" value="0"><output id="hiHo"></output></label>
+      <div class="passos" id="hiOut"></div>
+      <p class="mini">Augmenta la histèresi fins que el LED s'encengui una sola vegada.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a6-ra">6.3. Comunicar plaques per ràdio</h3>
+  <p class="txt">La micro:bit té una <b>antena</b> i pot <b>enviar i rebre</b> nombres i textos sense fils. Així, una placa pot mesurar en un lloc i una altra avisar en un altre. Perquè es comuniquin, les dues han de tenir el <b>mateix grup de ràdio</b>, un nombre entre <b>0 i 255</b>. L'abast habitual és d'uns <b>10 metres</b>; en condicions ideals pot arribar a uns 70 metres.</p>
+  <div class="lab" id="labRad">
+    <div class="esc"><svg id="svgRad" viewBox="0 0 560 300" role="img" aria-label="Dues plaques micro:bit que es comuniquen per ràdio"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Emissora i receptora</p>
+      <div class="fila"><label class="camp">Grup emissora<input type="number" id="raG1" min="0" max="255" value="7"></label><label class="camp">Grup receptora<input type="number" id="raG2" min="0" max="255" value="12"></label></div>
+      <label class="lliscador">Distància <input type="range" id="raD" min="1" max="100" value="5"><output id="raDo"></output></label>
+      <div class="fila" style="margin:0"><button type="button" class="boto prim" data-m="SI">Botó A: envia «SI»</button><button type="button" class="boto prim" data-m="NO">Botó B: envia «NO»</button></div>
+      <p class="passos" id="raOut" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a6-io">6.4. Internet de les coses (IoT)</h3>
+  <p class="def">L'<b>internet de les coses</b> és la connexió d'objectes físics a una xarxa perquè puguin <b>enviar dades</b> i <b>rebre ordres</b> a distància.</p>
+  <div class="grid3">
+    <div class="targ"><h4>🏠 Domòtica</h4><div class="cos"><p>Persianes, llums i calefacció que s'ajusten segons l'hora, la llum i si hi ha algú a casa.</p></div></div>
+    <div class="targ"><h4>🌱 Agricultura</h4><div class="cos"><p>Sensors d'humitat que decideixen quan cal regar. En unes illes amb poca aigua, regar només quan fa falta és important.</p></div></div>
+    <div class="targ"><h4>🚌 Ciutat</h4><div class="cos"><p>Parades que diuen quan arriba el bus, contenidors que avisen quan són plens i fanals que regulen la llum.</p></div></div>
+  </div>
+  <p class="nota av">Pensa-hi: aquests aparells recullen dades nostres (a quina hora som a casa, on anam...). Abans d'instal·lar-ne un, demana't quines dades envia, qui les pot veure i si es poden protegir amb una bona contrasenya.</p>
+
+  <h3 class="sub" id="a6-g">👣 Exemple guiat pas a pas - Reg automàtic d'un hort</h3>
+  <div class="guiat" id="guiaReg">
+    <div class="gesq"><svg viewBox="0 0 440 400" role="img" aria-label="Diagrama de flux del reg automàtic"></svg></div>
+    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  </div>
+  <div data-exs="e6:1-3" data-apt="6" id="a6-exs"></div>
+  <div data-exs="p3:1-5" data-tit="Pràctiques de ràdio, per parelles"></div>
+  <div data-quiz="a6"></div>
+  <div class="segapt" data-ant="a5" data-seg="repas"></div>
+</section>
+
+<!-- REPÀS -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
+  <div data-exs="repas:1-10"></div>
+  <div class="segapt" data-ant="a6" data-seg="lliurables"></div>
+</section>
+
+<!-- LLIURABLE -->
+<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Activitat</b> lliurable</h2>
+  <p class="callout">L'aula bioclimàtica. <span>A l'aula fa massa calor al juny, massa fred al gener, i els llums sovint queden encesos. Dissenyaràs un sistema de control amb la micro:bit que mesuri la temperatura i la llum, i que decideixi quan ha d'engegar el ventilador i els llums.</span></p>
+  <p class="txt">Tria <b>un</b> itinerari. Cada un té una nota màxima diferent. Escriu les fórmules, les operacions i les unitats.</p>
+  <div class="seg" role="group" aria-label="Itinerari" id="itiB"><button type="button" data-i="b" aria-pressed="true">Bàsic (fins a 6)</button><button type="button" data-i="i">Intermedi (fins a 8)</button><button type="button" data-i="a">Avançat (fins a 10)</button></div>
+  <div id="iti"></div>
+  <div class="fila"><button type="button" class="boto" id="itiP">🖨️ Imprimeix l'itinerari</button></div>
+  <div class="grid2 nopr">
+    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Escriu la <b>fórmula</b> abans de substituir.</li><li>Passa les dades a les <b>unitats del SI</b> (ms a s, cm a m...).</li><li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li><li>Prova cada programa al <b>simulador</b> de MakeCode amb els valors límit.</li></ol></div></div>
+    <div class="targ"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> pensament computacional, automatització i robòtica. Components dels sistemes de control programat (controladors, sensors i actuadors), telecomunicacions i internet de les coses.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>4.1</b> Dissenyar, construir, controlar i simular sistemes automàtics programables.</li><li><b>4.2</b> Integrar tecnologies digitals emergents, com l'internet de les coses, amb sentit crític i ètic.</li><li><b>5.1</b> Resoldre tasques amb eines digitals, amb autonomia.</li></ul></div></div>
+  </div>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+</section>
+<p class="peu">Tecnologia - 4t ESO - UdP 6 - Sistemes automàtics i programació</p>
+</main>
+
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-sistemes-automatics/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d});
+
+/* ---------- Dades: exercicis ---------- */
+const PR2 = 'Pràctiques micro:bit (II) - Condicionals i variables', PR3 = 'Pràctiques micro:bit (III) - Ràdio';
+const EX = {
+  e1: {nom: 'Exercicis - Automatismes', l: [
+    {n: 1, e: '<p>Escriu el nom que correspon a cada definició: <b>microcontrolador, sensor, actuador, placa controladora</b>.</p><ol><li>Circuit integrat programable que té, en un sol xip, unitat de procés, memòria i entrades i sortides.</li><li>Dispositiu que detecta una magnitud física o química i la transforma en un senyal elèctric.</li><li>Dispositiu que transforma l\'energia elèctrica en una acció física.</li><li>Placa on va muntat el xip, amb els connectors per als components.</li></ol>', r: 'a) microcontrolador ; b) sensor ; c) actuador ; d) placa controladora'},
+    {n: 2, e: '<p>Indica si és un automatisme o un robot i justifica-ho:</p><ol><li>La cisterna del vàter, que tanca l\'aigua quan és plena.</li><li>Un robot aspirador que dibuixa un mapa de casa.</li><li>Un fanal que s\'encén amb un interruptor crepuscular.</li><li>Un braç de fàbrica que pot soldar o pintar segons el programa.</li></ol>', r: 'a) automatisme ; b) robot ; c) automatisme ; d) robot'},
+    {n: 3, e: '<p>Fes una taula amb el <b>sensor</b>, la <b>decisió</b> del controlador i l\'<b>actuador</b> de cada sistema:</p><ol><li>Porta automàtica d\'un supermercat.</li><li>Alarma d\'incendis.</li><li>Tendal que es recull quan fa vent.</li></ol>', r: 'a) sensor de moviment ; si hi ha algú, obre ; motor. b) sensor de fum o de temperatura ; si supera el límit, avisa ; sirena. c) sensor de vent (anemòmetre) ; si el vent supera el límit, recull ; motor'},
+  ]},
+  e2: {nom: 'Exercicis - Llaç obert i llaç tancat', l: [
+    {n: 1, e: '<p>Classifica aquests sistemes en llaç obert o llaç tancat:</p><ol><li>Torradora amb temporitzador.</li><li>Gelera.</li><li>Reg que funciona cada dia de 8:00 h a 8:20 h.</li><li>Forn elèctric amb termòstat.</li><li>Semàfor amb temps fixos.</li><li>Control de velocitat d\'un cotxe.</li></ol>', r: 'Oberts: a), c) i e) ; tancats: b), d) i f)'},
+    {n: 2, e: '<p>La consigna d\'una aula és de 22 °C.</p><ol><li>El sensor mesura 18,5 °C. Quin és l\'error? Què ha de fer la calefacció?</li><li>Més tard, mesura 23 °C. Quin és ara l\'error? Què indica el signe?</li></ol>', r: 'a) e = 3,5 °C: ha d\'engegar-se ; b) e = -1 °C: hi ha més temperatura de la que volem i ha d\'estar aturada'},
+    {n: 3, e: '<p>Un termòstat té una consigna de 20 °C i una histèresi h = 0,5 °C. Al principi, la calefacció està aturada.</p><ol><li>Calcula els dos llindars.</li><li>Les mesures són, en ordre: 18 °C, 19,8 °C, 20,6 °C, 20,1 °C i 19,4 °C. Indica en cada cas si la calefacció està engegada o aturada.</li></ol>', r: 'a) Engega a 19,5 °C i atura a 20,5 °C ; b) engegada, engegada, aturada, aturada, engegada', nota: '👣 Mira l\'<a href="#a2-g">exemple guiat</a> del termòstat.'},
+    {n: 4, e: '<p>Un hort es rega cada dia a les 7:00 h durant 15 minuts, encara que plogui.</p><ol><li>Quin tipus de sistema és? Per què?</li><li>Què hi afegiries per convertir-lo en un sistema de llaç tancat?</li><li>Dibuixa\'n el diagrama de blocs amb la consigna, el comparador, el controlador, l\'actuador, el procés i la realimentació.</li></ol>', r: 'a) Llaç obert: no mesura la humitat de la terra. b) Un sensor d\'humitat de la terra. c) Consigna: humitat que volem ; controlador: placa ; actuador: electrovàlvula o bomba ; procés: la terra de l\'hort ; realimentació: sensor d\'humitat'},
+  ]},
+  e3: {nom: 'Exercicis - Sensors i actuadors', l: [
+    {n: 1, e: '<p>Digues si aquests sensors són digitals o analògics: polsador, LDR, final de carrera, NTC, potenciòmetre i sensor de moviment PIR.</p>', r: 'Digitals: polsador, final de carrera i PIR ; analògics: LDR, NTC i potenciòmetre'},
+    {n: 2, e: '<p>Un sensor d\'ultrasons rep l\'eco al cap de 5 ms. La velocitat del so és de 340 m/s.</p><ol><li>A quina distància és l\'objecte?</li><li>Quant tardaria l\'eco si l\'objecte fos a 1,7 m?</li></ol>', r: 'a) d = 0,85 m ; b) t = 0,01 s = 10 ms', nota: '👣 Mira l\'<a href="#a3-g">exemple guiat</a> del sensor d\'aparcament.'},
+    {n: 3, e: '<p>La micro:bit converteix una tensió de 0 V a 3,3 V en un nombre de 0 a 1023.</p><ol><li>Quina lectura dona si al pin hi arriben 1,2 V?</li><li>Si la lectura és 775, quina tensió hi ha al pin?</li></ol>', r: 'a) 372 ; b) 2,5 V'},
+    {n: 4, e: '<p>Una LDR va de 3V al pin P0, i una resistència de 10 kΩ, del pin P0 a GND. Considera 3,3 V d\'alimentació.</p><ol><li>Calcula la tensió al pin i la lectura si l\'LDR val 4,7 kΩ.</li><li>Fes el mateix si l\'LDR val 100 kΩ, a les fosques.</li><li>La lectura augmenta amb la llum o amb la foscor?</li></ol>', r: 'a) 2,24 V i lectura 696 ; b) 0,3 V i lectura 93 ; c) amb la llum'},
+    {n: 5, e: '<p>Tria un sensor i un actuador per a cada projecte:</p><ol><li>Avisador de fuites de gas a la cuina.</li><li>Barrera d\'aparcament que puja quan arriba un cotxe.</li><li>Ventilador que s\'engega quan fa calor.</li><li>Llum d\'un passadís que s\'encén quan hi passa algú.</li></ol>', r: 'a) detector de gas i brunzidor ; b) ultrasons i servomotor ; c) NTC o DHT11 i motor ; d) PIR i LED'},
+  ]},
+  e4: {nom: 'Exercicis - La placa micro:bit', l: [
+    {n: 1, e: '<p>Quina part de la micro:bit faries servir en cada cas?</p><ol><li>Comptar passes.</li><li>Saber si l\'aula fa molt de renou.</li><li>Enviar un missatge a una altra placa.</li><li>Trobar el nord.</li><li>Alimentar-la sense l\'ordinador.</li></ol>', r: 'a) acceleròmetre ; b) micròfon ; c) antena de ràdio ; d) brúixola ; e) connector de pila'},
+    {n: 2, e: '<p>Volem connectar un LED vermell (V<sub>LED</sub> = 2 V) al pin P0, que dona 3,3 V.</p><ol><li>Dibuixa el circuit amb la resistència de protecció.</li><li>Quin corrent hi passa amb una resistència de 330 Ω?</li><li>Quina resistència mínima cal per no superar els 4 mA?</li></ol>', r: 'b) I = 3,9 mA ; c) R = 325 Ω'},
+    {n: 3, e: '<p>Un company ha connectat un servomotor amb els tres cables a la micro:bit (P0, 3V i GND). Quan l\'engega, la placa es reinicia.</p><ol><li>Quin és el problema?</li><li>Com ho ha de connectar?</li></ol>', r: 'a) El motor demana més corrent del que la placa pot donar i la tensió cau. b) El positiu i el negatiu del servomotor a un portapiles extern, el senyal a P0 i el GND de la placa unit amb el negatiu de les piles'},
+    {n: 4, e: '<p>Indica si el pin ha de ser d\'entrada o de sortida: un polsador, un LED, una LDR, un brunzidor i un servomotor.</p>', r: 'Entrada: polsador i LDR ; sortida: LED, brunzidor i servomotor'},
+  ]},
+  p2: {nom: PR2, l: [
+    {n: 9, e: '<p><b>Sensor de temperatura (versió 1).</b></p><ol><li>En prémer el <b>botó A</b>, mostra el valor de la temperatura i, després, el text «Celsius».</li><li>En prémer el <b>botó B</b>: si la temperatura és major de 25, mostra una cara contenta. Si no, una cara trista.</li></ol>', r: 'Amb 26 °C surt la cara contenta. Amb 25 °C, la trista, perquè 25 no és major que 25.'},
+    {n: 10, e: '<p><b>Sensor de so.</b> Programa un mesurador del renou de l\'aula. El nivell de so va de 0 (silenci) a 255 (màxim). Dins «per sempre»:</p><ol><li>Si és menor o igual a 50: pantalla buida.</li><li>Si no, si és major de 50 i menor o igual a 100: piràmide de tres pisos.</li><li>Si no, si és major de 100 i menor o igual a 255: piràmide de cinc pisos.</li></ol>', r: 'Prova els límits: 50, buida ; 51 i 100, tres pisos ; 101 i 255, cinc pisos.'},
+    {n: 11, e: '<p><b>Brúixola.</b> El magnetòmetre dona la direcció en graus, de 0° a 360° (0° és el nord). Calibra\'l quan s\'engega la placa, inclinant-la fins que s\'encenguin tots els LEDs.</p><ol><li>Guarda la direcció en una variable.</li><li>Mostra la lletra de la direcció: N, NE, E, SE, S, SO, O o NO. Cada una ocupa 45°, centrats en el seu punt.</li></ol>', r: 'N: més de 337,5° o fins a 22,5° ; NE: fins a 67,5° ; E: fins a 112,5° ; SE: fins a 157,5° ; S: fins a 202,5° ; SO: fins a 247,5° ; O: fins a 292,5° ; NO: fins a 337,5°'},
+    {n: 12, e: '<p><b>Comptador de persones.</b> Crea la variable <i>persones</i>.</p><ol><li>En iniciar, val 0.</li><li>El botó A en suma 1 i el botó B en resta 1.</li><li>Per sempre, mostra el valor de la variable.</li></ol>', r: 'Si prems A tres vegades i B una vegada, la pantalla mostra 2.'},
+    {n: 13, e: '<p><b>Sensor de temperatura (versió 2).</b> Fes un termòmetre amb alarma i amb memòria:</p><ol><li>El botó A mostra la temperatura actual.</li><li>Si fa menys de 4 °C o més de 27 °C, activa una alarma amb una icona i un so.</li><li>Crea la variable <i>TempMax</i>. En iniciar, li assignam la temperatura. Per sempre, si la temperatura és més gran que <i>TempMax</i>, l\'actualitzam. El botó B la mostra.</li></ol>', r: 'Si la temperatura passa per 20, 24 i 22 °C, el botó A mostra 22 i el botó B mostra 24.'},
+    {n: 14, e: '<p><b>Pedra, paper o tisores (versió 2).</b> En sacsejar la placa, surt una de les tres opcions a l\'atzar, amb un so diferent per a cada una. Necessites una variable, el bloc «escull aleatòriament entre...» i un condicional.</p>', r: 'La variable pren un valor entre 1 i 3 (o entre 0 i 2). Cal escollir el nombre una sola vegada i guardar-lo abans de comparar-lo.'},
+    {n: 15, e: '<p><b>Cronòmetre i comptador de passes.</b></p><ol><li>Cada sacsejada suma 1 a la variable <i>passos</i> i mostra el total.</li><li>El botó A posa la variable <i>cronometre</i> a 1 i el botó B, a 0. Mentre val 1, la variable <i>temps</i> augmenta 1 cada segon. En prémer B, es mostra <i>temps</i>.</li><li>A+B posa-ho tot a zero.</li><li>Quin ha de ser el valor inicial de <i>cronometre</i>?</li></ol>', r: 'd) 0: el cronòmetre comença aturat fins que premem A'},
+  ]},
+  e5: {nom: 'Exercicis - Programació', l: [
+    {n: 1, e: '<p>Què val la variable <i>n</i> quan acaba el programa? Fes una taula amb el valor de cada repetició.</p><div data-prog="ex51"></div>', r: 'n = 12 (3, 6, 9, 12) i surt la cara contenta, perquè 12 > 10'},
+    {n: 2, e: '<p>Escriu amb blocs o amb paraules la condició de cada cas:</p><ol><li>La temperatura és entre 18 °C i 24 °C, tots dos inclosos.</li><li>Fa menys de 5 °C o més de 35 °C.</li><li>És fosc (llum menor que 60) i hi ha algú (moviment = 1).</li></ol>', r: 'a) temperatura ≥ 18 i temperatura ≤ 24 ; b) temperatura < 5 o temperatura > 35 ; c) llum < 60 i moviment = 1'},
+  ]},
+  e6: {nom: 'Exercicis - Projectes de control', l: [
+    {n: 1, e: '<p>Un ventilador s\'ha d\'engegar a 27 °C o més i s\'ha d\'aturar a 25 °C o menys.</p><ol><li>Quina és la consigna central i quina la histèresi h?</li><li>Dibuixa el diagrama de flux.</li><li>La temperatura és de 26 °C. El ventilador està engegat o aturat?</li></ol>', r: 'a) 26 °C i h = 1 °C ; c) depèn: continua com estava abans'},
+    {n: 2, e: '<p>Una placa surt a mesurar la temperatura d\'un hivernacle i una altra, a 8 m, ha d\'avisar si passa de 35 °C.</p><ol><li>Què ha de fer cada placa? Escriu-ho pas a pas.</li><li>Quina condició ha de complir el grup de ràdio?</li><li>L\'avís és més segur si l\'emissora envia la temperatura cada minut o només quan passa de 35 °C? Raona-ho.</li></ol>', r: 'a) L\'emissora llegeix la temperatura i l\'envia per ràdio. La receptora la rep, la compara amb 35 i, si és més gran, activa l\'alarma. b) El mateix grup, entre 0 i 255. c) Cada minut: si deixen d\'arribar dades, sabem que hi ha una avaria'},
+    {n: 3, e: '<p>Una empresa ofereix un termòstat connectat a internet.</p><ol><li>Indica dos avantatges i dos riscos.</li><li>Proposa dues mesures per protegir les dades de la família.</li></ol>', r: 'a) Avantatges: control a distància i estalvi d\'energia. Riscos: se sap quan no hi ha ningú a casa i depèn de la connexió. b) Una contrasenya segura i actualitzar l\'aparell, i desactivar les dades que no fan falta'},
+  ]},
+  p3: {nom: PR3, l: [
+    {n: 1, e: '<p><b>Connectam micro:bits.</b> En iniciar, posau el mateix grup de ràdio a les dues plaques.</p><ol><li><b>Emissora:</b> en prémer A, envia una cadena de text, per exemple «Hola!».</li><li><b>Receptora:</b> en rebre la cadena, esborra la pantalla, mostra una cara somrient i el text rebut.</li></ol>', r: 'Si canviau el grup d\'una placa, el missatge ja no arriba.'},
+    {n: 2, e: '<p><b>Nombres i vocals a l\'atzar.</b></p><ol><li><b>Emissora:</b> A envia un nombre a l\'atzar entre 0 i 10. B envia una de les cinc vocals a l\'atzar.</li><li><b>Receptora:</b> mostra el nombre o la lletra que rep.</li></ol>', r: 'La receptora necessita dos blocs: «en rebre un nombre» i «en rebre una cadena». Per a les vocals, escull un nombre entre 1 i 5 i tria la lletra amb un condicional.'},
+    {n: 3, e: '<p><b>Missatges secrets.</b> Feu-vos preguntes de sí o no. El botó A envia «SI» i el botó B envia «NO».</p><ol><li>Si es rep «SI», surt una marca de verificació durant mig segon. Si es rep «NO», surt una creu durant mig segon.</li><li>Afegiu almenys dos missatges més amb altres esdeveniments.</li></ol>', r: 'Mig segon són 500 ms. El text s\'ha de comparar exactament igual: «Si» i «SI» són diferents.'},
+    {n: 4, e: '<p><b>Comptador de respostes (I).</b> Feu un sistema de votació anònima amb una pregunta de sí o no. A vota sí i B vota no. En prémer A+B, surt l\'opció guanyadora.</p>', r: 'Calen dues variables, sí i no, que comencen a 0. Recordau preveure l\'empat.'},
+    {n: 5, e: '<p><b>Comptador de respostes (II).</b> Milloreu el programa anterior perquè també mostri el nombre de vots de cada opció.</p>', r: 'Prova amb 4 sí i 3 no: ha de mostrar SI, 4 i 3.'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, t: 'a1-pa', tt: '1.2 Parts', e: '<p>La porta d\'un garatge s\'obre quan rep el senyal del comandament, es tanca sola al cap de 30 s i s\'atura si detecta un obstacle.</p><ol><li>Quins sensors, quin controlador i quin actuador té?</li><li>Per què és un sistema de control programat?</li><li>És un automatisme o un robot? Justifica-ho.</li></ol>', r: 'a) Receptor del comandament i sensor d\'obstacles (infraroig o ultrasons) ; placa amb microcontrolador ; motor. b) Segueix les instruccions d\'un programa, que es pot canviar. c) Automatisme: sempre fa la mateixa tasca concreta'},
+    {n: 2, t: 'a2', tt: '2 Llaç obert i tancat', e: '<p>Classifica cada sistema en llaç obert o tancat i justifica-ho dient si mesura la sortida:</p><ol><li>Microones programat 3 minuts.</li><li>Planxa amb termòstat.</li><li>Fanals que s\'encenen a les 20:00 h.</li><li>Fanals que s\'encenen amb un sensor de llum.</li><li>Cisterna del vàter.</li></ol>', r: 'a) obert ; b) tancat: mesura la temperatura de la planxa ; c) obert ; d) obert: mesura la llum del dia, no la que fa el fanal ; e) tancat: la boia mesura el nivell d\'aigua'},
+    {n: 3, t: 'a2-hi', tt: '2.4 Histèresi', e: '<p>El ventilador d\'un hivernacle té una consigna de 25 °C i h = 2 °C. Ha de refrescar: s\'engega quan fa calor. Al principi està aturat.</p><ol><li>Calcula els dos llindars.</li><li>Indica l\'estat del ventilador per a 22 °C, 26 °C, 27,5 °C, 25 °C i 22,8 °C, en aquest ordre.</li><li>Què passaria amb h = 0?</li></ol>', r: 'a) Engega a 27 °C i atura a 23 °C ; b) aturat, aturat, engegat, engegat, aturat ; c) s\'engegaria i s\'aturaria contínuament a prop de 25 °C'},
+    {n: 4, t: 'a3-ul', tt: '3.3 Ultrasons', e: '<p>Un sensor d\'ultrasons a la part superior d\'una cisterna de 2 m d\'altura mesura el nivell de l\'aigua. L\'eco torna al cap de 7 ms (v = 340 m/s).</p><ol><li>A quina distància del sensor és l\'aigua?</li><li>Quina altura d\'aigua hi ha?</li><li>La bomba s\'ha d\'aturar quan l\'aigua sigui a 20 cm del sensor. A quin temps correspon?</li></ol>', r: 'a) 1,19 m ; b) 0,81 m ; c) 0,00118 s = 1,18 ms'},
+    {n: 5, t: 'a3-ad', tt: '3.2 Analògics', e: '<p>Un sensor de temperatura dona 10 mV per cada °C i va connectat a un pin analògic de la micro:bit (0 - 3,3 V, 0 - 1023).</p><ol><li>Quina tensió i quina lectura dona a 24 °C?</li><li>Quina temperatura hi ha si la lectura és 93?</li><li>Quin és el canvi de tensió més petit que distingeix la placa? A quants graus correspon?</li></ol>', r: 'a) 0,24 V i lectura 74 ; b) 0,3 V: 30 °C ; c) 3,23 mV: uns 0,32 °C'},
+    {n: 6, t: 'a3-ad', tt: '3.2 Analògics', e: '<p>Un detector de foscor té una resistència de 10 kΩ entre 3V i P0, i una LDR entre P0 i GND. L\'alimentació és de 3,3 V. L\'LDR val 1 kΩ amb llum i 90 kΩ a les fosques.</p><ol><li>Calcula la tensió i la lectura en les dues situacions.</li><li>El programa encén el LED si la lectura és major de 512. S\'encén amb llum o a les fosques?</li><li>Per a quin valor de l\'LDR canvia l\'estat, aproximadament?</li></ol>', r: 'a) Llum: 0,3 V i 93 ; fosques: 2,97 V i 921. b) A les fosques. c) 10 kΩ: la tensió es reparteix a parts iguals'},
+    {n: 7, t: 'a4-co', tt: '4.2 Connexions', e: '<p>Connectam un LED d\'1,8 V al pin P1, que dona 3,3 V. No volem superar els 4 mA.</p><ol><li>Calcula la resistència mínima.</li><li>Tria entre 330 Ω, 390 Ω i 1 kΩ la que doni més llum sense superar el límit, i calcula el corrent.</li><li>Per què no podem connectar un motor directament al pin?</li></ol>', r: 'a) 375 Ω ; b) 390 Ω, I = 3,85 mA ; c) El pin dona pocs mA i un motor en necessita molts més: cal una font externa i un transistor o un controlador de motors'},
+    {n: 8, t: 'a5-cv', tt: '5.3 Variables', e: '<p>Un programa compta les persones d\'una sala: A suma 1 i B resta 1. L\'aforament màxim és de 30.</p><ol><li>Comença a 0. Premem A 5 vegades i B 2 vegades. Què mostra?</li><li>Escriu la condició per evitar que el comptador baixi de 0.</li><li>Escriu la condició perquè mostri una creu quan la sala sigui plena.</li></ol>', r: 'a) 3 ; b) en prémer B: si persones > 0, llavors resta 1 ; c) si persones ≥ 30, llavors mostra la creu'},
+    {n: 9, t: 'a5-cv', tt: '5.3 Condicionals', e: '<p>Una alumna ha fet aquest sonòmetre. La piràmide de cinc pisos no surt mai.</p><div data-prog="ex9"></div><ol><li>Què mostra amb els nivells 30, 80 i 200?</li><li>Quin és l\'error?</li><li>Com el corregiries?</li></ol>', r: 'a) Buida, tres pisos i tres pisos. b) Si el nivell és 200, ja compleix la primera condició (> 50) i no arriba a mirar la segona. c) Comprovar primer si és > 100 i després si és > 50'},
+    {n: 10, t: 'a6-ra', tt: '6.3 Ràdio', e: '<p>A classe hi ha quatre plaques amb aquests grups de ràdio: la 1 té el 7, la 2 té el 7, la 3 té el 12 i la 4 té el 7. Totes són a menys de 10 m.</p><ol><li>La placa 1 envia «Hola!». Quines plaques el reben?</li><li>Què hem de canviar perquè la 3 també el rebi?</li><li>Volem enviar la temperatura de l\'aula a internet. Posa un avantatge i un risc.</li></ol>', r: 'a) La 2 i la 4 ; b) posar la 3 al grup 7 ; c) avantatge: controlar l\'aula a distància i estalviar energia ; risc: altres persones poden saber quan l\'aula és buida'},
+  ]},
+};
+
+/* ---------- Dades: preguntes ràpides (la primera opció és la correcta) ---------- */
+const QZ = {
+  a1: [["Quina part d'un sistema de control pren les decisions?", ["El controlador", "El sensor", "L'actuador"], "El controlador rep la informació dels sensors, la processa i dona ordres als actuadors."],
+       ["Què diferencia un robot d'un automatisme?", ["El robot es pot programar per a altres tasques", "El robot sempre té forma de persona", "L'automatisme no té cap sensor"], "Per canviar la tasca d'un robot basta canviar el programa."],
+       ["En una porta automàtica, quin és l'actuador?", ["El motor", "El detector de moviment", "La placa controladora"], "El motor transforma l'energia elèctrica en moviment."],
+       ["Què conté un microcontrolador?", ["Unitat de procés, memòria i entrades i sortides", "Només una memòria per guardar fotos i vídeos", "Un motor, una pila i un conjunt de sensors"], "Reuneix en un sol xip les parts bàsiques d'un ordinador."]],
+  a2: [["Què té un sistema de llaç tancat que no té un de llaç obert?", ["Realimentació", "Actuador", "Entrada"], "Un sensor mesura la sortida i la compara amb la consigna."],
+       ["Una rentadora que centrifuga exactament 8 minuts és de...?", ["Llaç obert", "Llaç tancat", "Cap dels dos"], "Compta el temps, però no comprova si la roba ha quedat seca."],
+       ["La consigna és de 21 °C i el sensor mesura 19 °C. Quin és l'error?", ["2 °C", "-2 °C", "40 °C"], "e = consigna - valor mesurat = 21 - 19 = 2 °C."],
+       ["Per què serveix la histèresi?", ["Evita que l'actuador s'encengui i s'apagui molt sovint", "Fa que el sensor mesuri amb molta més resolució", "Permet que el sistema funcioni sense cap sensor"], "Amb dos llindars, l'actuador no canvia per petites variacions."]],
+  a3: [["Quin sensor detecta la llum?", ["LDR", "NTC", "PIR"], "La resistència de l'LDR canvia amb la llum."],
+       ["Quins valors pot donar un sensor digital?", ["0 o 1", "De 0 a 1023", "Qualsevol tensió"], "Un sensor digital només té dos estats."],
+       ["Per què dividim entre 2 en la fórmula dels ultrasons?", ["El so fa el camí d'anada i el de tornada", "El sensor té dos cilindres iguals", "El so perd la meitat de la velocitat"], "El temps mesurat inclou l'anada i la tornada."],
+       ["Quin actuador va a un angle exacte?", ["El servomotor", "El motor de corrent continu", "El brunzidor"], "El servomotor es pot programar angle a angle, de 0° a 180°."],
+       ["Si al pin hi arriba la meitat de la tensió màxima, què llegeix la placa?", ["Uns 512", "Uns 1023", "Uns 50"], "La meitat de 1023 és 511,5."]],
+  a4: [["Quants LEDs té la pantalla de la micro:bit?", ["25", "10", "50"], "És una quadrícula de 5 × 5 = 25 LEDs."],
+       ["Quin pin tanca el circuit?", ["GND", "3V", "P1"], "GND és el negatiu: el corrent hi torna."],
+       ["Quins pins grossos podem programar com a entrada o sortida?", ["0, 1 i 2", "3V i GND", "Només el 0"], "3V i GND són d'alimentació."],
+       ["Què hem de posar en sèrie amb un LED?", ["Una resistència", "Un servomotor", "Una altra placa"], "La resistència limita el corrent i protegeix el LED i el pin."]],
+  a5: [["On posam el valor inicial d'una variable?", ["Dins «en iniciar»", "Dins «per sempre»", "Dins «en prémer el botó A»"], "«en iniciar» s'executa una sola vegada."],
+       ["Què passa si posam «assigna a persones el valor 0» dins «per sempre»?", ["El comptador torna a 0 contínuament", "El comptador suma d'un en un", "La placa deixa de tenir energia"], "«per sempre» es repeteix: esborraria el valor a cada volta."],
+       ["La variable x val 4 i executam «assigna a x el valor x + 3». Quant val ara?", ["7", "3", "43"], "Es llegeix el valor antic, 4, s'hi suma 3 i es guarda 7."],
+       ["Condició: temperatura > 25. Què passa a 25 °C?", ["No es compleix", "Es compleix", "Es compleix a mitges"], "25 no és més gran que 25. Per incloure'l cal ≥."]],
+  a6: [["Quin símbol representa una decisió en un diagrama de flux?", ["El rombe", "El rectangle", "El rectangle arrodonit"], "Del rombe surten dos camins: sí i no."],
+       ["Dues plaques no es comuniquen. Què comprovam primer?", ["Que tinguin el mateix grup de ràdio", "Que tinguin el mateix color", "Que estiguin unides per un cable"], "Només es comuniquen les plaques del mateix grup."],
+       ["Quin risc té un aparell connectat a internet?", ["Pot revelar dades de la nostra vida", "No es pot controlar a distància", "Necessita sempre un robot"], "Cal saber quines dades envia i protegir-les."],
+       ["Un reg engega amb humitat menor que 310 i atura amb més de 620. Què fa a 450?", ["Continua com estava", "Sempre rega", "Sempre està aturat"], "Entre els dos llindars, l'estat no canvia."]],
+};
+
+/* ---------- Dades: activitat lliurable ---------- */
+const ITI = {
+  b: ['Itinerari Bàsic', 6, [
+    [1, 'Copia la taula i completa-la amb <b>sensor</b>, <b>controlador</b> o <b>actuador</b>: LDR, micro:bit, ventilador, sensor de temperatura, LED i servomotor de la finestra.'],
+    [1, 'Indica si és de llaç obert o de llaç tancat i per què: <ol class="abc"><li>El ventilador funciona cada dia d\'11:00 h a 12:00 h.</li><li>El ventilador s\'engega quan l\'aula passa de 27 °C i s\'atura quan s\'ha refrescat.</li></ol>'],
+    [1.5, 'Dibuixa el diagrama de blocs del sistema de llaç tancat del ventilador amb aquestes etiquetes: consigna, comparador, controlador, actuador, procés, sortida i sensor.'],
+    [1, 'El sensor de llum dona 1,5 V al pin P0. Calcula la lectura de la micro:bit (0 - 3,3 V, 0 - 1023).'],
+    [1.5, 'Programa amb MakeCode: si la temperatura és major de 27, mostra una icona de ventilador. Si no, esborra la pantalla. Entrega\'n una captura i digues què passa a 26, 27 i 28 °C.']]],
+  i: ['Itinerari Intermedi', 8, [
+    [1.5, 'Dibuixa el diagrama de blocs del control de temperatura de l\'aula en llaç tancat. Posa el nom de cada bloc i digues quin component faries servir a cada un.'],
+    [1.5, 'La micro:bit llegeix la llum amb un pin analògic (0 - 3,3 V, 0 - 1023). <ol class="abc"><li>Calcula la lectura per a 0,8 V.</li><li>Quina tensió correspon a una lectura de 600?</li></ol>'],
+    [2, 'El ventilador té una consigna de 26 °C i una histèresi h = 1 °C. Al principi està aturat. <ol class="abc"><li>Calcula els dos llindars.</li><li>Fes una taula amb l\'estat del ventilador per a 24, 26,5, 27,2, 25,8 i 24,9 °C.</li></ol>'],
+    [2, 'Programa amb MakeCode el control del ventilador amb els dos llindars i una <b>variable</b> que en guardi l\'estat (0 o 1). El botó A mostra la temperatura. Entrega l\'enllaç i dues captures.'],
+    [1, 'Connectam un LED de 2 V al pin P1 (3,3 V) amb una resistència de 470 Ω. Dibuixa el circuit i calcula el corrent.']]],
+  a: ['Itinerari Avançat', 10, [
+    [1.5, 'Dibuixa el diagrama de blocs del control de temperatura en llaç tancat i explica què passa, bloc a bloc, quan algú obre la finestra a l\'hivern.'],
+    [2, 'Una LDR va de 3V al pin P0, i una resistència de 10 kΩ, de P0 a GND (3,3 V). <ol class="abc"><li>Calcula la lectura quan l\'LDR val 5 kΩ i quan val 40 kΩ.</li><li>Volem encendre els llums quan l\'LDR passi de 20 kΩ. Quin llindar posam al programa?</li></ol>'],
+    [2, 'Volem mantenir l\'aula entre 20 °C i 26 °C amb calefacció i ventilador. <ol class="abc"><li>Tria una histèresi raonable per a cada aparell i indica\'n els llindars.</li><li>Comprova que mai no funcionen tots dos alhora.</li></ol>'],
+    [2.5, 'Fes el diagrama de flux i el programa amb MakeCode que controla la calefacció, el ventilador i els llums. Entrega l\'enllaç i una taula amb 5 casos de prova, inclosos els límits.'],
+    [1, 'Afegeix una segona placa que rebi la temperatura per ràdio i avisi si passa de 30 °C. Escriu què fa cada placa.'],
+    [1, 'El centre vol pujar les dades de totes les aules a internet. Explica un avantatge per estalviar energia, un risc de privacitat i una mesura per reduir-lo.']]],
+};
+
+const CAMI = [['a1', 'Automatismes', 'Automatisme i robot. Sensor, controlador i actuador'], ['a2', 'Llaç obert i tancat', 'Consigna, error, realimentació i histèresi'], ['a3', 'Sensors i actuadors', 'Digitals i analògics, ultrasons i servomotors'], ['a4', 'La placa micro:bit', 'Parts de la placa i connexió de components'], ['a5', 'MakeCode', 'Blocs, esdeveniments, condicionals i variables'], ['a6', 'Projectes de control', 'Diagrames de flux, ràdio i internet de les coses']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Automatismes', a2: '2. Llaç obert i tancat', a3: '3. Sensors i actuadors', a4: '4. La placa micro:bit', a5: '5. MakeCode', a6: '6. Projectes de control', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+
+/* ---------- Navegació ---------- */
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
+  }).join('');
+  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt || d.dataset.tit ? B.nom + '' + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+/* ---------- KaTeX als resultats dels simuladors ---------- */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+const tx = s => '\\text{' + s + '}';
+const ohm = r => r >= 1e6 ? num(r / 1e6, 2) + ' MΩ' : r >= 1000 ? num(r / 1000, 2) + ' kΩ' : num(r, 1) + ' Ω';
+const ohmT = r => r >= 1e6 ? nT(r / 1e6, 2) + '\\ \\text{M}\\Omega' : r >= 1000 ? nT(r / 1000, 2) + '\\ \\text{k}\\Omega' : nT(r, 1) + '\\ \\Omega';
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  batV: (x, y, lab, inv) => `<rect x="${x - 16}" y="${y - 14}" width="32" height="28" fill="#fff"/><path d="M${x - 18} ${inv ? y + 6 : y - 6}h36" stroke="#000" stroke-width="3"/><path d="M${x - 10} ${inv ? y - 6 : y + 6}h20" stroke="#000" stroke-width="7"/>` + SV.t(x - 26, inv ? y + 14 : y - 4, '+', {fs: 18}) + (lab ? SV.t(x - 24, y + 24, lab, {a: 'end'}) : ''),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  lamp: (x, y, on) => `${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".75"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x - 12},${y - 12}l24,24M${x + 12},${y - 12}l-24,24" stroke="#000" stroke-width="3"/>`,
+  diode: (x, y, dir, c = '#000', led) => { const s = dir === 'r' ? 1 : -1; return `<path d="M${x - 14 * s} ${y - 13}L${x + 12 * s} ${y}L${x - 14 * s} ${y + 13}Z" fill="${c === '#000' ? '#fff' : c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12 * s} ${y - 14}v28" stroke="#000" stroke-width="3.5"/>` + (led ? SV.w(`M${x} ${y - 18}l10 -14M${x + 8} ${y - 20}l10 -14`, '#cc0000', 2.5) : ''); },
+  fl: (x, y, dir, lab, c = '#cc0000') => {
+    const [dx, dy] = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir];
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(dy ? x + 12 : x, dy ? y + 5 : y + 24, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+  cap: (x, y, lab, hl, lc) => `<rect x="${x - 8}" y="${y - 18}" width="16" height="36" fill="${hl ? '#f4cccc' : '#fff'}" stroke="none"/><path d="M${x - 6} ${y - 18}v36M${x + 6} ${y - 18}v36" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="4.5"/>` + (lab ? SV.t(x, y - 25, lab, {c: lc || (hl ? '#cc0000' : '#000'), fs: 14}) : ''),
+};
+
+
+/* ---------- Blocs de MakeCode ---------- */
+const CAT = {basic: '#1e90ff', input: '#d400d4', music: '#e63022', led: '#5c2d91', radio: '#e3008c', loops: '#00aa00', logic: '#00a4a6', vars: '#dc143c', math: '#9400d3', pins: '#b22222'};
+const ICO = {
+  feliç: '.....|.#.#.|.....|#...#|.###.', trista: '.....|.#.#.|.....|.###.|#...#', buida: '.....|.....|.....|.....|.....', plena: '#####|#####|#####|#####|#####',
+  pis3: '.....|.....|..#..|.###.|#####', pis5: '..#..|..#..|.###.|.###.|#####', alarma: '..#..|..#..|..#..|.....|..#..', si: '.....|....#|...#.|#.#..|.#...', no: '#...#|.#.#.|..#..|.#.#.|#...#', cor: '.#.#.|#####|#####|.###.|..#..',
+};
+const patro = s => s.replace(/\|/g, '').split('').map(c => c === '#');
+const ico = n => `<svg viewBox="0 0 30 30" width="24" height="24" style="vertical-align:middle;margin:1px 3px" role="img" aria-label="icona: ${n}"><rect width="30" height="30" fill="#1a1a1a"/>${patro(ICO[n]).map((o, i) => `<rect x="${2 + (i % 5) * 5.4}" y="${2 + (i / 5 | 0) * 5.4}" width="4.2" height="4.2" fill="${o ? '#ff5050' : '#4d4d4d'}"/>`).join('')}</svg>`;
+const bv = s => `<span class="v">${s}</span>`, bq = s => `<span class="q">${s}</span>`;
+const bk = (c, h, id = '') => `<div class="bk" data-b="${id}" style="--k:${CAT[c]}">${h}</div>`;
+const barret = (c, t, fills, id = '') => `<div class="bk h" data-b="${id}" style="--k:${CAT[c]}"><span class="bt">${t}</span><div class="in">${fills.join('')}</div></div>`;
+const bsi = (rams, sino, c = 'logic') => `<div class="bk si" style="--k:${CAT[c]}">${rams.map(([cond, f], i) => `<span class="bt">${i ? 'si no, si' : 'si'} ${bq(cond)} llavors</span><div class="in">${f.join('')}</div>`).join('')}${sino ? `<span class="bt">si no</span><div class="in">${sino.join('')}</div>` : ''}</div>`;
+const TEMP = 'temperatura (°C)', SO = 'nivell de so';
+const mIco = (n, id) => bk('basic', 'mostra la icona ' + ico(n), id), mLed = (n, id) => bk('basic', 'mostra els LEDs ' + ico(n), id), mNum = (q, id) => bk('basic', 'mostra el nombre ' + bq(q), id), esb = id => bk('basic', 'esborra la pantalla', id);
+const assig = (n, x, id) => bk('vars', `assigna a ${bv(n)} el valor ${x}`, id), canvia = (n, x, id) => bk('vars', `canvia ${bv(n)} en ${bv(x)}`, id);
+const boto = (l, f, id) => barret('input', `en prémer el botó ${bv(l)}`, f, id);
+const PROG = {
+  cond: bsi([[`${TEMP} &gt; ${bv(25)}`, [mIco('feliç')]]], [mIco('trista')]),
+  vari: barret('basic', 'en iniciar', [assig('persones', bv(0))]) + boto('A', [canvia('persones', 1)]),
+  llum: barret('basic', 'per sempre', [bsi([[`nivell de llum &lt; ${bv(80)}`, [mLed('plena', 'on')]]], [esb('off')])]),
+  ex51: barret('basic', 'en iniciar', [assig('n', bv(0)), `<div class="bk si" style="--k:${CAT.loops}"><span class="bt">repeteix ${bv(4)} vegades</span><div class="in">${canvia('n', 3)}</div></div>`, bsi([[`n &gt; ${bv(10)}`, [mIco('feliç')]]], [mIco('trista')])]),
+  ex9: barret('basic', 'per sempre', [bsi([[`${SO} &gt; ${bv(50)}`, [mLed('pis3')]], [`${SO} &gt; ${bv(100)}`, [mLed('pis5')]]], [esb()])]),
+  reg: barret('basic', 'per sempre', [assig('humitat', bq('lectura analògica del pin P0')), bsi([[`humitat &lt; ${bv(310)}`, [assig('bomba', bv(1))]], [`humitat &gt; ${bv(620)}`, [assig('bomba', bv(0))]]]), bk('pins', `escriptura digital al pin ${bv('P1')} amb el valor ${bq('bomba')}`)]),
+  p9: boto('A', [mNum(TEMP, 'a1'), bk('basic', `mostra la cadena ${bv('Celsius')}`, 'a2')], 'a') + boto('B', [bsi([[`${TEMP} &gt; ${bv(25)}`, [mIco('feliç', 'b1')]]], [mIco('trista', 'b2')])], 'b'),
+  p10: barret('basic', 'per sempre', [bsi([[`${SO} ≤ ${bv(50)}`, [esb('s1')]], [`${SO} ≤ ${bv(100)}`, [mLed('pis3', 's2')]]], [mLed('pis5', 's3')])], 'f'),
+  p12: barret('basic', 'en iniciar', [assig('persones', bv(0))]) + barret('basic', 'per sempre', [mNum('persones', 'f1')], 'f') + boto('A', [canvia('persones', 1, 'a1')], 'a') + boto('B', [canvia('persones', -1, 'b1')], 'b'),
+  p13: barret('basic', 'en iniciar', [assig('TempMax', bq(TEMP))]) + barret('basic', 'per sempre', [bsi([[`${TEMP} &gt; ${bq('TempMax')}`, [assig('TempMax', bq(TEMP), 'm')]]]), bsi([[`${TEMP} &lt; ${bv(4)} o ${TEMP} &gt; ${bv(27)}`, [mIco('alarma', 'al'), bk('music', 'reprodueix un to d\'alarma', 'al')]]])], 'f') + boto('A', [mNum(TEMP, 'a1')], 'a') + boto('B', [mNum('TempMax', 'b1')], 'b'),
+};
+$$('[data-prog]').forEach(d => { d.classList.add('prog'); d.innerHTML = PROG[d.dataset.prog]; });
+
+/* ---------- Ajudes comunes dels simuladors ---------- */
+const V = '#cc0000', NEG = '#000', GR = '#595959', OK = '#38761d';
+const caixa = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${o.f || '#fff'}" stroke="${o.s || '#000'}" stroke-width="${o.sw || 2.5}"/>`;
+const linies = (x, y, ls, o = {}) => ls.map((s, i) => SV.t(x, y + i * (o.dy || 18), s, o)).join('');
+const fletxa = (x1, y1, x2, y2, c = '#000') => { const a = Math.atan2(y2 - y1, x2 - x1), p = d => `${(x2 - 11 * Math.cos(a + d)).toFixed(1)} ${(y2 - 11 * Math.sin(a + d)).toFixed(1)}`; return SV.w(`M${x1} ${y1}L${x2} ${y2}`, c, 3) + `<path d="M${x2} ${y2}L${p(.45)}L${p(-.45)}Z" fill="${c}"/>`; };
+const tria = (sel, attr, f) => $$(sel).forEach(b => b.addEventListener('click', () => { $$(sel).forEach(x => x.setAttribute('aria-pressed', x === b)); f(b.dataset[attr]); }));
+/* Placa micro:bit dibuixada: 240 x 196, pins a y = 180 */
+const PX = {P0: 26, P1: 76, P2: 122, V3: 172, GND: 214};
+function placa(x, y, s, leds, o = {}) {
+  const L = Array.isArray(leds) ? leds : patro(ICO[leds] || ICO.buida);
+  let h = `<g transform="translate(${x} ${y}) scale(${s})"><rect width="240" height="196" rx="14" fill="#1a1a1a"/><path d="M0 50V14Q0 0 14 0H50Z" fill="#3d85c6"/><rect y="168" width="240" height="28" fill="#bf9000"/>`;
+  L.forEach((on, i) => { const cx = 80 + (i % 5) * 20, cy = 40 + (i / 5 | 0) * 20; h += (on ? `<circle cx="${cx}" cy="${cy}" r="9" fill="#ff3030" opacity=".35"/>` : '') + `<rect x="${cx - 3.5}" y="${cy - 5.5}" width="7" height="11" rx="1.5" fill="${on ? '#ff5050' : '#666'}"/>`; });
+  [['A', 32], ['B', 208]].forEach(([l, bx]) => { const p = o.prem === l; h += `<rect x="${bx - 18}" y="62" width="36" height="36" rx="3" fill="${p ? '#ffc000' : '#b7b7b7'}"/><circle cx="${bx}" cy="80" r="10" fill="#000"/>` + SV.t(bx, 118, l, {c: '#fff', fs: 15}); });
+  [['0', PX.P0], ['1', PX.P1], ['2', PX.P2], ['3V', PX.V3], ['GND', PX.GND]].forEach(([l, px]) => { h += `<path d="M${px - 19} 196V166a19 19 0 0 1 38 0V196Z" fill="#ffd966" stroke="#7f6000" stroke-width="1.5"/><circle cx="${px}" cy="166" r="9.5" fill="#fff" stroke="#7f6000"/>` + SV.t(px, 142, l, {fs: 13, c: '#fff'}); });
+  return h + '</g>';
+}
+
+/* ---------- 1. Mesura, decideix i actua ---------- */
+(() => {
+  const S = {
+    porta: {l: 'Distància de la persona', def: 60, v: x => x / 20, u: x => num(x, 1) + ' m', act: x => x < 1.5, sen: ['Sensor de', 'moviment'], cond: 'distància < 1,5 m?', a: 'Motor de la porta', on: 'Obre la porta', off: 'Porta tancada'},
+    fanal: {l: 'Llum del carrer', def: 60, v: x => x, u: x => x + ' %', act: x => x < 30, sen: ['Sensor de llum', '(LDR)'], cond: 'llum < 30 %?', a: 'Llum del fanal', on: 'Encén el fanal', off: 'Fanal apagat'},
+    eixuga: {l: 'Pluja al vidre', def: 0, v: x => x, u: x => x + ' %', act: x => x > 20, sen: ['Sensor', 'de pluja'], cond: 'pluja > 20 %?', a: 'Motor de l\'eixuga', on: 'Eixuga el vidre', off: 'Motor aturat'},
+    tendal: {l: 'Velocitat del vent', def: 20, v: x => x, u: x => x + ' km/h', act: x => x > 50, sen: ['Sensor de vent', '(anemòmetre)'], cond: 'vent > 50 km/h?', a: 'Motor del tendal', on: 'Recull el tendal', off: 'Tendal obert'},
+  };
+  const esc = {
+    porta: (x, on) => { const o = on ? 52 : 0, px = 275 + x / 5 * 205; return `<rect x="20" y="130" width="480" height="180" fill="#efefef"/><path d="M20 310H500" stroke="#000" stroke-width="3"/>` + caixa(70, 150, 170, 160, {f: '#cfe2f3'}) + caixa(70 - o / 9, 150, 85 - o, 160, {f: '#9fc5e8'}) + caixa(155 + o, 150, 85 - o, 160, {f: '#9fc5e8'}) + `<circle cx="155" cy="140" r="7" fill="${on ? V : '#666'}"/><g transform="translate(${px} 0)"><circle cx="0" cy="222" r="15" fill="#000"/><path d="M-15 243h30v36h-6v31h-8v-28h-2v28h-8v-31h-6Z" fill="#990000"/></g>`; },
+    fanal: (x, on) => { const g = Math.round(40 + x * 1.9); return `<rect x="20" y="130" width="480" height="180" fill="rgb(${g - 25},${g - 5},${Math.min(255, g + 25)})"/><rect x="20" y="285" width="480" height="25" fill="#7f7f7f"/>` + (on ? '<path d="M250 172L170 285H330Z" fill="#ffd966" opacity=".75"/>' : '') + `<rect x="246" y="172" width="8" height="113" fill="#000"/><path d="M226 172L236 146H264L274 172Z" fill="${on ? '#ffd966' : '#fff'}" stroke="#000" stroke-width="3"/>` + (x >= 50 ? '<circle cx="440" cy="168" r="20" fill="#ffd966" stroke="#bf9000" stroke-width="2"/>' : '<path d="M446 148a21 21 0 1 0 14 34a24 24 0 0 1-14-34Z" fill="#fff"/>'); },
+    eixuga: (x, on) => { let g = ''; for (let i = 0; i < x / 2; i++) g += `<circle cx="${120 + (i * 67) % 280}" cy="${160 + (i * 41) % 118}" r="4" fill="#3d85c6"/>`; const br = '<path d="M0 0V-104" stroke="#000" stroke-width="7" stroke-linecap="round"/><path d="M0 -40V-116" stroke="#cc0000" stroke-width="4"/>'; return `<path d="M125 145H395L450 300H70Z" fill="#cfe2f3" stroke="#000" stroke-width="4"/>${g}<g transform="translate(260 296)"><g transform="rotate(-62)">${on ? '<animateTransform attributeName="transform" type="rotate" values="-62;62;-62" dur="1.6s" repeatCount="indefinite"/>' : ''}${br}</g><circle r="9" fill="#000"/></g>`; },
+    tendal: (x, on) => { let g = ''; for (let i = 0; i < x / 14; i++) g += SV.w(`M${330 + (i % 2) * 30} ${150 + i * 18}h${40 + x}`, '#6d9eeb', 3); return `<path d="M20 310H500" stroke="#000" stroke-width="3"/>` + caixa(40, 135, 130, 175, {f: '#fff2cc'}) + caixa(75, 210, 55, 100, {f: '#cfe2f3'}) + (on ? caixa(170, 160, 22, 16, {f: V}) : `<path d="M170 160L310 205V221L170 178Z" fill="${V}" stroke="#000" stroke-width="2.5"/><path d="M170 215L300 208" stroke="#000" stroke-width="3"/>`) + g; },
+  };
+  let k = 'porta';
+  function pinta() {
+    const s = S[k], x = s.v(+$('#cdV').value), on = s.act(x);
+    $('#cdL').textContent = s.l; $('#cdO').textContent = s.u(x);
+    let h = [['1. Sensor', 6, '#fff'], ['2. Controlador', 180, on ? '#fff2cc' : '#fff'], ['3. Actuador', 354, on ? '#f4cccc' : '#fff']].map(([t, bx, f]) => caixa(bx, 8, 160, 98, {f}) + SV.t(bx + 80, 28, t, {c: '#990000', fs: 15})).join('');
+    h += linies(86, 50, s.sen, {fs: 14, fw: 400}) + SV.t(86, 94, s.u(x), {fs: 17});
+    h += SV.t(260, 56, s.cond.replace('<', '&lt;'), {fs: 14, fw: 400}) + SV.t(260, 90, on ? 'SÍ' : 'NO', {fs: 20, c: on ? V : '#000'});
+    h += SV.t(434, 56, s.a, {fs: 14, fw: 400}) + SV.t(434, 90, on ? s.on : s.off, {fs: 15, c: on ? V : '#000'});
+    h += fletxa(167, 57, 179, 57) + fletxa(341, 57, 353, 57) + esc[k](x, on);
+    $('#svgCad').innerHTML = h;
+    $('#cdOut').innerHTML = `<b>Mesura:</b> ${s.l.toLowerCase()}, ${s.u(x)}.<br><b>Decideix:</b> ${s.cond.replace('<', '&lt;')} ${on ? 'Sí' : 'No'}.<br><b>Actua:</b> ${(on ? s.on : s.off).toLowerCase()}.`;
+  }
+  tria('#labCad [data-k]', 'k', x => { k = x; $('#cdV').value = S[k].def; pinta(); });
+  $('#cdV').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- 2. Diagrames de blocs ---------- */
+(() => {
+  const bl = (x, y, w, t, s, k, f = '#fff') => `<g class="bl" ${k ? `data-k="${k}" tabindex="0" role="button" aria-label="${t}"` : ''}>${caixa(x, y, w, 62, {f})}${SV.t(x + w / 2, y + 26, t, {fs: 16, c: '#990000'})}${SV.t(x + w / 2, y + 47, s, {fs: 13.5, fw: 400})}</g>`;
+  $('#dgObert').innerHTML = [['Entrada', '2 minuts'], ['Controlador', 'temporitzador'], ['Actuador', 'resistència'], ['Procés', 'torrar el pa'], ['Sortida', 'pa torrat']].map(([t, s], i) => bl(6 + i * 157, 34, 120, t, s, '', i % 4 ? '#fff' : '#f4cccc') + (i ? fletxa(6 + i * 157 - 36, 65, 6 + i * 157 - 2, 65) : '')).join('').replace(/class="bl"/g, '');
+  const T = {
+    consigna: '<b>Consigna:</b> el valor que volem aconseguir. L\'usuari posa el termòstat a 21 °C.',
+    comparador: '<b>Comparador:</b> resta el valor mesurat a la consigna i dona l\'<b>error</b>. 21 - 18 = 3 °C.',
+    controlador: '<b>Controlador:</b> segons l\'error, decideix què cal fer. Falta calor: ordena engegar.',
+    actuador: '<b>Actuador:</b> compleix l\'ordre. La calefacció s\'engega i dona calor.',
+    proces: '<b>Procés:</b> el que volem controlar. L\'aire de l\'aula s\'escalfa.',
+    sortida: '<b>Sortida:</b> el resultat real, la temperatura de l\'aula.',
+    sensor: '<b>Sensor i realimentació:</b> mesura la sortida i torna la informació al comparador. És el que <b>tanca el llaç</b>.',
+  };
+  const D = $('#dgTancat');
+  function pinta(k) {
+    const c = x => x === k ? '#ffd966' : '#fff';
+    D.innerHTML = bl(4, 34, 104, 'Consigna', '21 °C', 'consigna', c('consigna')) + fletxa(108, 65, 128, 65) +
+      `<g class="bl" data-k="comparador" tabindex="0" role="button" aria-label="Comparador"><circle cx="154" cy="65" r="25" fill="${c('comparador')}" stroke="#000" stroke-width="2.5"/>${SV.t(142, 71, '+', {fs: 19})}${SV.t(155, 85, '-', {fs: 21})}</g>` + SV.t(154, 24, 'Comparador', {fs: 14, c: '#990000'}) +
+      fletxa(179, 65, 233, 65, V) + SV.t(205, 52, 'error', {fs: 14, c: V}) + bl(235, 34, 118, 'Controlador', 'termòstat', 'controlador', c('controlador')) + fletxa(353, 65, 377, 65) + bl(379, 34, 108, 'Actuador', 'calefacció', 'actuador', c('actuador')) + fletxa(487, 65, 511, 65) + bl(513, 34, 104, 'Procés', 'escalfar l\'aula', 'proces', c('proces')) + fletxa(617, 65, 651, 65) + bl(653, 34, 103, 'Sortida', '18 °C', 'sortida', c('sortida')) +
+      SV.nod(633, 65) + SV.w('M633 65V186H499', V) + fletxa(520, 186, 491, 186, V) + bl(359, 155, 130, 'Sensor', 'termòmetre', 'sensor', c('sensor')) + SV.w('M359 186H154V110', V) + fletxa(154, 120, 154, 92, V) + SV.t(256, 176, 'Realimentació', {fs: 15, c: V});
+    $('#dgTxt').innerHTML = k ? T[k] : 'Prem cada bloc del diagrama per veure què fa.';
+  }
+  const act = e => { const g = e.target.closest('.bl'); if (g) { pinta(g.dataset.k); D.querySelector(`[data-k=${g.dataset.k}]`).focus(); } };
+  D.addEventListener('click', act); D.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
+  pinta();
+})();
+
+/* ---------- 2. Temporitzador o termòstat ---------- */
+(() => {
+  let m = 'obert', fin = false;
+  const X = t => 58 + t / 120 * 482, Y = T => 292 - (T - 5) / 35 * 240;
+  function sim() {
+    const E = +$('#llE').value, D = +$('#llT').value, C = +$('#llC').value, P = [], dt = .25;
+    let T = 15, on = false, min = 0;
+    for (let i = 0; i <= 480; i++) {
+      const t = i * dt;
+      if (m === 'obert') on = t < D; else if (T <= C - .5) on = true; else if (T >= C + .5) on = false;
+      P.push([t, T, on]); if (on && i < 480) min += dt;
+      T += dt * ((on ? .3 : 0) - (T - E) / (fin && t >= 60 ? 70 : 120));
+    }
+    return {P, min, E, D, C};
+  }
+  function pinta() {
+    const {P, min, E, D, C} = sim(), tan = m === 'tancat', obj = tan ? C : 21, fi = P[480][1];
+    $('#llEo').textContent = E + ' °C'; $('#llTo').textContent = D + ' min'; $('#llCo').textContent = C + ' °C';
+    $('#llTw').hidden = tan; $('#llCw').hidden = !tan;
+    $('#llF').setAttribute('aria-pressed', fin); $('#llF').textContent = fin ? '🪟 Tanca la finestra' : '🪟 Obre la finestra al minut 60';
+    let h = SV.w('M58 20h26', V, 3.5) + SV.t(90, 25, 'Temperatura de l\'aula', {a: 'start', fs: 14}) + `<path d="M280 20h26" stroke="#000" stroke-width="2.5" stroke-dasharray="6 5"/>` + SV.t(312, 25, `${tan ? 'Consigna' : 'Temperatura que volem'}: ${obj} °C`, {a: 'start', fs: 14});
+    if (fin) h += `<rect x="${X(60)}" y="52" width="${X(120) - X(60)}" height="240" fill="#cfe2f3" opacity=".6"/>` + SV.t(X(90), 283, 'finestra oberta', {fs: 13, fw: 400});
+    [5, 10, 15, 20, 25, 30, 35, 40].forEach(T => h += `<path d="M58 ${Y(T)}H540" stroke="#d9d9d9"/>` + SV.t(50, Y(T) + 5, T, {a: 'end', fs: 13, fw: 400}));
+    [0, 20, 40, 60, 80, 100, 120].forEach(t => h += `<path d="M${X(t)} 292v5" stroke="#000" stroke-width="2"/>` + SV.t(X(t), 311, t, {fs: 13, fw: 400}));
+    h += SV.t(50, 44, '°C', {a: 'end', fs: 13}) + SV.w('M58 48V292H540', '#000', 2.5) + `<path d="M58 ${Y(obj)}H540" stroke="#000" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+    h += SV.w('M' + P.filter((_, i) => i % 2 === 0).map(([t, T]) => X(t).toFixed(1) + ' ' + Y(T).toFixed(1)).join('L'), V, 3.5);
+    h += caixa(58, 326, 482, 20, {sw: 2}); let a = null;
+    P.forEach(([t, , o], i) => { if (o && a === null) a = t; if (a !== null && (!o || i === 480)) { h += `<rect x="${X(a)}" y="327" width="${Math.max(1, X(t) - X(a))}" height="18" fill="${V}"/>`; a = null; } });
+    h += SV.t(58, 368, 'Calefacció engegada (en vermell)', {a: 'start', fs: 13, fw: 400}) + SV.t(540, 368, 'temps (min)', {a: 'end', fs: 13});
+    $('#svgLl').innerHTML = h;
+    const d = fi - obj, be = Math.abs(d) <= .7;
+    $('#llOut').innerHTML = `<b>Temperatura al final:</b> ${num(fi, 1)} °C<br><b>Calefacció engegada:</b> ${num(min, 0)} min<br>` + (tan ? (be ? 'El termòstat mesura i corregeix: l\'aula es manté a prop de la consigna.' : 'El sistema corregeix tant com pot, però es perd més calor de la que dona la calefacció.') : (be ? 'Ara encerta. Però si canvien les condicions, el temporitzador no se n\'adona.' : d < 0 ? 'Fa fred. El temporitzador no mesura la temperatura i no ho corregeix.' : 'Fa massa calor. El temporitzador no mesura la temperatura i no ho corregeix.'));
+  }
+  tria('#labLlac [data-m]', 'm', x => { m = x; pinta(); });
+  $('#llF').addEventListener('click', () => { fin = !fin; pinta(); });
+  ['#llE', '#llT', '#llC'].forEach(s => $(s).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- Exemples guiats (motor) ---------- */
+function guiat(root, P, dib) {
+  const R = $(root); let k = 0;
+  const pts = R.querySelector('.gpunts');
+  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, cos] = P[k];
+    R.querySelector('svg').innerHTML = dib(c);
+    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
+    renderTex(R.querySelector('.gcos'));
+    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
+  }
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
+  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+}
+
+
+
+/* Exemple guiat: termòstat */
+guiat('#guiaTerm', [
+  ['Dades', 'Què sabem?', {T: 19}, '<p>El termòstat de l\'aula té una <b>consigna de 21 °C</b> i una <b>histèresi h = 0,5 °C</b>. Quan arribam, l\'aula és a <b>19 °C</b> i la calefacció està aturada.</p><p>Quan s\'engegarà i quan s\'aturarà?</p>'],
+  ['Llindars', 'Calculam els dos llindars', {T: 19, l: 1}, '<div data-tex="T_{engega}=21-0{,}5=\\boxed{20{,}5\\ ^\\circ\\text{C}}"></div><div data-tex="T_{atura}=21+0{,}5=\\boxed{21{,}5\\ ^\\circ\\text{C}}"></div>'],
+  ['19 °C', 'Comparam la mesura', {T: 19, l: 1, on: 1}, '<div data-tex="e=21-19=2\\ ^\\circ\\text{C}"></div><p>19 °C és menys que 20,5 °C: la calefacció <b>s\'engega</b>.</p>'],
+  ['21 °C, pujant', 'Entre els dos llindars', {T: 21, l: 1, on: 1}, '<p>La temperatura ha arribat a la consigna, però encara no a 21,5 °C.</p><p>Entre els dos llindars, <b>continua com estava</b>: engegada.</p>'],
+  ['21,5 °C', 'Arriba al llindar superior', {T: 21.5, l: 1}, '<p>La mesura arriba a 21,5 °C: la calefacció <b>s\'atura</b>.</p>'],
+  ['21 °C, baixant', 'La mateixa temperatura, un altre estat', {T: 21, l: 1}, '<p>L\'aula es refreda i torna a passar per 21 °C. Ara la calefacció <b>continua aturada</b>, perquè venia d\'estar aturada.</p><p>Es tornarà a engegar quan baixi a 20,5 °C.</p>'],
+], ({T, l, on}) => {
+  const y = t => 250 - (t - 18) / 5 * 200;
+  let h = `<rect x="96" y="30" width="28" height="226" rx="14" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="110" cy="262" r="24" fill="${V}" stroke="#000" stroke-width="3"/><rect x="104" y="${y(T)}" width="12" height="${262 - y(T)}" fill="${V}"/>`;
+  for (let t = 18; t <= 23; t++) h += SV.w(`M82 ${y(t)}h10`, '#000', 2) + SV.t(76, y(t) + 5, t, {a: 'end', fs: 14, fw: 400});
+  h += `<rect x="28" y="4" width="34" height="20" fill="#fff"/>` + SV.t(76, 22, '°C', {a: 'end', fs: 14});
+  if (l) h += `<rect x="130" y="${y(21.5)}" width="60" height="${y(20.5) - y(21.5)}" fill="#fff2cc"/>` + [[21.5, 'Atura: 21,5 °C', -7], [20.5, 'Engega: 20,5 °C', 17]].map(([t, s, d]) => `<path d="M130 ${y(t)}H290" stroke="${V}" stroke-width="3" stroke-dasharray="7 5"/><rect x="196" y="${y(t) + d - 14}" width="118" height="19" fill="#fff"/>` + SV.t(198, y(t) + d, s, {a: 'start', fs: 15, c: V})).join('');
+  h += caixa(196, 212, 224, 66, {f: on ? '#f4cccc' : '#fff'}) + SV.t(308, 239, 'Calefacció', {fs: 15}) + SV.t(308, 263, on ? '🔥 ENGEGADA' : 'ATURADA', {fs: 18, c: on ? V : GR});
+  return h + caixa(300, 16, 122, 44) + SV.t(361, 45, num(T, 1) + ' °C', {fs: 21});
+});
+
+/* ---------- 3. Catàlegs ---------- */
+const fitxa = (f, t, d) => `<figure class="ifig"><img src="${DIR}${f}.jpg" alt="${t}" loading="lazy"><figcaption><b>${t}</b>${d}</figcaption></figure>`;
+$('#catSens').innerHTML = [['s-ldr', 'LDR', 'Llum. Analògic.'], ['s-ntc', 'Termistor NTC', 'Temperatura. Analògic.'], ['s-dht11', 'DHT11', 'Temperatura i humitat de l\'aire. Digital.'], ['s-bmp280', 'BMP280', 'Pressió atmosfèrica i temperatura. Digital.'], ['s-ultrasons', 'Ultrasons', 'Distància fins a un objecte.'], ['s-infraroig', 'Infraroig (IR)', 'Obstacles i línies a prop.'], ['s-pir', 'PIR', 'Moviment de persones. Digital.'], ['s-gas', 'Detector de gas', 'Fum i gasos perillosos.'], ['s-accel', 'Acceleròmetre', 'Moviment i inclinació.'], ['s-gps', 'GPS', 'Posició sobre la Terra.']].map(x => fitxa(...x)).join('');
+$('#catAct').innerHTML = [['a-led', 'LED', 'Llum.'], ['a-tira', 'Tira de LEDs', 'Llum de molts colors programables.'], ['a-motor', 'Motor de corrent continu', 'Gir continu: rodes, ventiladors.'], ['a-servo', 'Servomotor', 'Gir fins a un angle exacte.']].map(x => fitxa(...x)).join('');
+
+/* ---------- 3. Què llegeix la placa ---------- */
+(() => {
+  function pinta() {
+    const L = +$('#adL').value, U = +$('#adU').value, R = +(100000 * Math.pow(.005, L / 100)).toPrecision(2), v = 3.3 * 1e4 / (1e4 + R), n = Math.round(v / 3.3 * 1023), on = n < U;
+    $('#adLo').textContent = L + ' %'; $('#adUo').textContent = U;
+    let h = SV.w('M120 34V268', '#000') + SV.t(120, 24, '3,3 V', {fs: 15}) + `<circle cx="120" cy="34" r="5" fill="${V}"/>` + SV.w('M102 268h36M109 276h22M115 284h10', '#000') + SV.t(120, 304, 'GND', {fs: 14});
+    h += `<circle cx="120" cy="72" r="26" fill="${L > 50 ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="2.5"/>` + SV.res(120, 72, '', false, true).replace(/height="60"/, 'height="40"').replace(/y="42"/, 'y="52"') + SV.w('M70 48l18 10M66 66l18 10', L > 50 ? '#bf9000' : '#999', 3);
+    h += SV.t(154, 66, 'LDR', {a: 'start', fs: 14}) + SV.t(154, 84, ohm(R), {a: 'start', fs: 14, c: V}) + SV.nod(120, 112) + SV.res(120, 190, '', false, true) + SV.t(140, 195, '10 kΩ', {a: 'start', fs: 14}) + SV.t(140, 132, num(v, 2) + ' V', {a: 'start', fs: 16, c: V});
+    h += placa(250, 34, 1.02, on ? 'plena' : 'buida');
+    h += SV.w('M120 112H232V246H277V204', '#e69138', 4) + SV.nod(120, 112) + `<circle cx="277" cy="203" r="7" fill="#e69138" stroke="#000" stroke-width="2"/>`;
+    const x = q => 262 + q / 1023 * 226;
+    h += caixa(262, 262, 226, 18, {sw: 2}) + `<rect x="263" y="263" width="${Math.max(0, x(n) - 263)}" height="16" fill="${V}"/>` + SV.w(`M${x(U)} 256v30`, '#000', 4) + SV.t(262, 300, '0', {fs: 13, fw: 400}) + SV.t(488, 300, '1023', {fs: 13, fw: 400}) + SV.t(375, 316, 'lectura (vermell) i llindar (negre)', {fs: 12.5, fw: 400});
+    $('#svgADC').innerHTML = h;
+    $('#adOut').innerHTML = K(tx('V=') + '3{,}3\\cdot\\dfrac{10\\,000}{10\\,000+' + nT(R, 0) + '}=' + nT(v, 2) + '\\ \\text{V}', '\\text{lectura}=\\dfrac{V}{3{,}3}\\cdot 1023=' + n) + `<b>${n} ${on ? '&lt;' : '≥'} ${U}:</b> ${on ? 'és fosc, encén el llum.' : 'hi ha prou llum, apaga el llum.'}`;
+  }
+  ['#adL', '#adU'].forEach(s => $(s).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- 3. Ultrasons ---------- */
+const cotxe = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 0Q0 -30 14 -34L38 -38L62 -66H112L134 -38Q152 -36 152 -14V0Z" fill="${V}" stroke="#000" stroke-width="3"/><path d="M50 -40L66 -59H86V-40ZM93 -59H108L122 -40H93Z" fill="#cfe2f3" stroke="#000" stroke-width="2"/><circle cx="36" cy="0" r="15" fill="#000"/><circle cx="36" cy="0" r="6" fill="#d9d9d9"/><circle cx="118" cy="0" r="15" fill="#000"/><circle cx="118" cy="0" r="6" fill="#d9d9d9"/></g>`;
+const mur = (y0, y1) => `<rect x="14" y="${y0}" width="30" height="${y1 - y0}" fill="#e6b8af" stroke="#000" stroke-width="2.5"/>` + caixa(44, y1 - 62, 16, 34, {f: '#3d85c6'}) + `<rect x="60" y="${y1 - 58}" width="8" height="11" fill="#d9d9d9" stroke="#000"/><rect x="60" y="${y1 - 43}" width="8" height="11" fill="#d9d9d9" stroke="#000"/>`;
+(() => {
+  function pinta() {
+    const d = +$('#ulD').value, t = 2 * d / 100 / 340 * 1000, x = 72 + d / 250 * 280, y = 220;
+    $('#ulDo').textContent = d + ' cm';
+    const [c, s, o] = d < 30 ? ['#f4cccc', '🔊 So continu: atura\'t!', 'menys de 30 cm'] : d <= 100 ? ['#fff2cc', '🔉 Pip... pip... pip...', 'entre 30 cm i 100 cm'] : ['#d9ead3', '🔇 Sense avís', 'més de 100 cm'];
+    let h = `<path d="M14 236H506" stroke="#000" stroke-width="3"/>` + mur(90, 236);
+    for (let i = 1; i <= 5; i++) { const a = 72 + i * 22; if (a < x - 6) h += SV.w(`M${a} ${y - 46}q9 20 0 40`, '#3d85c6', 3); }
+    h += cotxe(x, y) + SV.w(`M68 256V274M${x} 256V274`, '#000', 2) + SV.w(`M68 265H${x}`, '#000', 2) + SV.t(Math.max(100, (68 + x) / 2), 293, d + ' cm', {fs: 16});
+    h += caixa(110, 14, 300, 46, {f: c}) + SV.t(260, 43, s, {fs: 18});
+    $('#svgUl').innerHTML = h;
+    $('#ulOut').innerHTML = `<b>Temps de l'eco:</b> ${num(t, 2)} ms` + K('d=\\dfrac{v\\cdot t}{2}=\\dfrac{340\\cdot ' + nT(t / 1000, 5) + '}{2}=' + nT(d / 100, 2) + '\\ \\text{m}') + `<b>Decisió:</b> ${o}.`;
+  }
+  $('#ulD').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- 3. Servomotor ---------- */
+(() => {
+  function pinta() {
+    const a = +$('#seA').value, r = a * Math.PI / 180, x = 260 + 190 * Math.cos(r), y = 190 - 170 * Math.sin(r), lliure = a >= 70 && a <= 110;
+    $('#seAo').textContent = a + '°'; $$('#labSer [data-a]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.a === a));
+    let h = `<rect x="0" y="262" width="520" height="38" fill="#999"/>` + SV.w('M70 190A190 170 0 0 1 450 190', '#999', 2).replace('/>', ' stroke-dasharray="6 6"/>') + [[0, 484, 176], [90, 260, 14], [180, 36, 176]].map(([q, u, v]) => SV.t(u, v, q + '°', {fs: 16, c: a === q ? V : '#000'})).join('');
+    h += caixa(238, 176, 44, 88, {f: '#3d85c6'}) + SV.t(260, 238, 'servo', {fs: 13, c: '#fff'});
+    h += `<path d="M260 190L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#000" stroke-width="15" stroke-linecap="round"/><path d="M260 190L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${V}" stroke-width="10" stroke-dasharray="24 18"/><circle cx="260" cy="190" r="13" fill="#fff" stroke="#000" stroke-width="3"/>`;
+    $('#svgSer').innerHTML = h;
+    $('#seOut').innerHTML = `<b>escriu al servo del pin P0: ${a}°</b><br>` + (lliure ? 'Barrera oberta: el cotxe pot passar.' : a < 20 ? 'Barrera tancada a la dreta.' : a > 160 ? 'Barrera tancada a l\'esquerra.' : 'La barrera està a mig camí.');
+  }
+  $('#seA').addEventListener('input', pinta); $$('#labSer [data-a]').forEach(b => b.addEventListener('click', () => { $('#seA').value = b.dataset.a; pinta(); })); pinta();
+})();
+
+/* Exemple guiat: sensor d'aparcament */
+guiat('#guiaUl', [
+  ['Dades', 'Què sabem?', {}, '<p>El sensor d\'un cotxe rep l\'eco <b>6 ms</b> després d\'enviar el so. La velocitat del so és de <b>340 m/s</b>. L\'avís ha de sonar si l\'obstacle és a <b>menys de 0,5 m</b>.</p><p>Ha de sonar?</p>'],
+  ['Unitats', 'Passam el temps a segons', {t: 1}, '<div data-tex="t=6\\ \\text{ms}=\\dfrac{6}{1000}=0{,}006\\ \\text{s}"></div>'],
+  ['Distància', 'Aplicam la fórmula', {t: 1, d: 1}, '<div data-tex="d=\\dfrac{v\\cdot t}{2}"></div><div data-tex="d=\\dfrac{340\\ \\text{m/s}\\cdot 0{,}006\\ \\text{s}}{2}=\\boxed{1{,}02\\ \\text{m}}"></div><p class="mini">Dividim entre 2 perquè el so va i torna.</p>'],
+  ['Decisió', 'Comparam amb el límit', {t: 1, d: 1, n: 1}, '<div data-tex="1{,}02\\ \\text{m}>0{,}5\\ \\text{m}"></div><p>No es compleix la condició «distància &lt; 0,5 m»: l\'avís <b>no sona</b>.</p>'],
+  ['A l\'inrevés', 'A quin temps comença a sonar?', {l: 1}, '<p>Aïllam el temps de la fórmula:</p><div data-tex="t=\\dfrac{2\\cdot d}{v}=\\dfrac{2\\cdot 0{,}5\\ \\text{m}}{340\\ \\text{m/s}}=0{,}00294\\ \\text{s}"></div><p>Si l\'eco torna abans de <b>2,94 ms</b>, l\'obstacle és massa a prop.</p>'],
+], ({t, d, n, l}) => {
+  const x = l ? 172 : 268;
+  return `<rect x="0" y="0" width="440" height="300" fill="#fff"/><path d="M14 230H430" stroke="#000" stroke-width="3"/>` + mur(80, 230) + cotxe(x, 215) + fletxa(74, 176, x - 6, 176, '#3d85c6') + fletxa(x - 6, 194, 74, 194, V) + (l ? '' : SV.t(168, 166, 'so', {fs: 14, c: '#3d85c6'}) + SV.t(168, 214, 'eco', {fs: 14, c: V})) + SV.w(`M68 248v16M${x} 248v16M68 256H${x}`, '#000', 2) + SV.t((68 + x) / 2, 284, l ? '0,5 m' : d ? '1,02 m' : 'd = ?', {fs: 17, c: d || l ? V : '#000'}) + caixa(80, 16, 200, 44) + SV.t(180, 44, l ? 't = 2,94 ms' : t ? 't = 0,006 s' : 't = 6 ms', {fs: 18}) + (n || l ? caixa(300, 16, 126, 44, {f: l ? '#f4cccc' : '#d9ead3'}) + SV.t(363, 44, l ? '🔊 Límit' : '🔇 No sona', {fs: 16}) : '');
+});
+
+/* ---------- 4. Parts de la placa ---------- */
+(() => {
+  const P = {
+    davant: [[15, 'mb-davant', 'Cara de davant de la micro:bit', 653], [
+      [1, 'Polsadors A i B', 79.7, 51.8, 'Són <b>entrades digitals</b>. Es poden programar per separat o tots dos alhora (A+B).'],
+      [2, 'Pantalla i sensor de llum', 29.2, 34.2, '<b>25 LEDs</b> (5 × 5) que mostren icones, nombres i text. També serveixen de <b>sensor de llum</b>.'],
+      [3, 'Pins 0, 1 i 2', 21.8, 73, 'Pins <b>GPIO</b>: poden ser entrades (sensors) o sortides (actuadors).'],
+      [4, 'Pin 3V', 75, 77.5, 'Dona <b>tensió</b> per alimentar components petits.'],
+      [5, 'Pin GND', 94.6, 77.5, 'És el <b>negatiu</b>. Tanca el circuit.'],
+      [6, 'Logo tàctil', 42.4, 14.5, 'Funciona com un <b>tercer botó</b>: nota quan el tocam amb el dit (versió 2).'],
+      [7, 'LED del micròfon', 73, 24.5, 'S\'encén quan el <b>micròfon</b> està escoltant (versió 2).']]],
+    darrere: [[15, 'mb-darrere', 'Cara de darrere de la micro:bit', 646], [
+      [1, 'Antena de ràdio i Bluetooth', 17.8, 19, 'Comunica la placa <b>sense fils</b> amb altres micro:bits, mòbils i ordinadors.'],
+      [2, 'Processador i sensor de temperatura', 23.6, 44, 'El <b>microcontrolador</b>: executa el programa. A dins hi ha també el <b>sensor de temperatura</b>.'],
+      [3, 'Brúixola', 15.8, 68.7, 'O <b>magnetòmetre</b>: mesura camps magnètics i dona la direcció en graus.'],
+      [4, 'Acceleròmetre', 15.8, 75.9, 'Detecta <b>moviment</b>: sacsejades, inclinació i caigudes.'],
+      [5, 'Pins', 43.7, 85.3, 'Els mateixos pins de davant, amb els contactes petits per a la placa d\'expansió.'],
+      [6, 'Connector microUSB', 50, 7.1, 'Uneix la placa amb l\'ordinador per <b>descarregar el programa</b> i alimentar-la.'],
+      [9, 'Connector de pila', 86.4, 12.1, 'Per a un portapiles amb dues piles AAA (3 V).'],
+      [10, 'Xip del USB', 80.7, 46.4, 'Gestiona la connexió amb l\'ordinador.'],
+      [11, 'Altaveu', 50, 52, 'Reprodueix <b>tons i sons</b> (versió 2).'],
+      [12, 'Micròfon', 36.3, 32.9, 'Mesura el <b>nivell de so</b>, de 0 a 255 (versió 2).'],
+      [13, 'LED vermell', 37, 10.2, 'Encès quan la placa rep <b>energia</b>.'],
+      [14, 'LED groc', 58, 14.9, 'Parpelleja quan es <b>copien dades</b> per USB.'],
+      [15, 'Botó de reinici', 71.8, 15.2, 'Torna a <b>començar el programa</b>. Si el mantens premut, apaga la placa.']]],
+  };
+  const E = $('#explMb'); let c = 'davant', k = 1;
+  function pinta(nova) {
+    const [[, f, alt], L] = P[c];
+    if (nova) { const im = E.querySelector('.exf img'); im.src = DIR + f + '.jpg'; im.alt = alt; im.width = 800; im.height = P[c][0][3];
+      E.querySelector('.punts').innerHTML = L.map(([n, t, x, y]) => `<button type="button" data-n="${n}" style="left:${x}%;top:${y}%" aria-label="${t}">${n}</button>`).join('');
+      E.querySelector('.exl').classList.toggle('dos', L.length > 8); E.querySelector('.exl').innerHTML = L.map(([n, t]) => `<button type="button" data-n="${n}">${n}. ${t}</button>`).join(''); }
+    E.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === k));
+    const p = L.find(z => z[0] === k); $('#exTx').innerHTML = `<b>${p[0]}. ${p[1]}</b><br>${p[4]}`;
+  }
+  tria('#explMb [data-c]', 'c', x => { c = x; k = 1; pinta(true); });
+  E.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { k = +b.dataset.n; pinta(); } }); pinta(true);
+})();
+
+/* ---------- 4. Connexions ---------- */
+(() => {
+  let k = 'led', on = false; const bx = 148, by = 6, s = 1.1, p = n => bx + PX[n] * s, Y0 = by + 166 * s, C = {v: V, g: '#000', s: '#e69138'};
+  const croc = (n, c) => `<circle cx="${p(n)}" cy="${Y0}" r="8" fill="${c}" stroke="#000" stroke-width="2"/>`;
+  function pinta() {
+    const v = +$('#cnV').value, a = p('P0'), t = p('V3'), g = p('GND'); let h, o, disp = 'buida';
+    $('#cnW').hidden = k === 'led' || k === 'pols'; $('#cnB').hidden = !$('#cnW').hidden;
+    if (k === 'led') {
+      disp = on ? 'plena' : 'buida';
+      h = SV.w(`M${a} ${Y0}V340H305`, C.s, 4) + SV.w(`M300 340H${g}V${Y0}`, C.g, 4) + SV.res(225, 340, '330 Ω') + (on ? '<circle cx="318" cy="340" r="30" fill="#ff4d4d" opacity=".35"/>' : '') + SV.diode(318, 340, 'r', on ? '#ff4d4d' : '#fff', true) + SV.t(318, 384, 'LED', {fs: 15}) + croc('P0', C.s) + croc('GND', C.g);
+      $('#cnB').textContent = on ? 'Escriu 0 a P0' : 'Escriu 1 a P0';
+      o = `<b>P0 és una sortida.</b> ${on ? 'Dona 3,3 V: el corrent surt de P0, passa per la resistència i el LED i torna per GND.' : 'Dona 0 V: no passa corrent i el LED és apagat.'}` + (on ? K('I=\\dfrac{3{,}3-2}{330}=0{,}0039\\ \\text{A}=3{,}9\\ \\text{mA}') : '');
+    } else if (k === 'pols') {
+      disp = on ? 'feliç' : 'buida';
+      h = SV.w(`M${t} ${Y0}V340H285M229 340H${a}V${Y0}`, on ? V : '#000', 4) + SV.w(on ? 'M229 336H285' : 'M229 322H285', '#000', 5) + SV.w(on ? 'M257 336V312' : 'M257 322V298', '#000', 4) + SV.w(on ? 'M244 312h26' : 'M244 298h26', '#000', 5) + `<circle cx="229" cy="340" r="6"/><circle cx="285" cy="340" r="6"/>` + SV.t(257, 378, on ? 'Polsador premut' : 'Polsador obert', {fs: 15}) + croc('P0', on ? V : '#000') + croc('V3', C.v);
+      $('#cnB').textContent = on ? 'Amolla el polsador' : 'Prem el polsador';
+      o = `<b>P0 és una entrada digital.</b> ${on ? 'Hi arriben 3,3 V: la placa llegeix <b>1</b>.' : 'No hi arriba tensió: la placa llegeix <b>0</b>.'}`;
+    } else if (k === 'ldr') {
+      const R = +(100000 * Math.pow(.005, v / 100)).toPrecision(2), n = Math.round(1e4 / (1e4 + R) * 1023);
+      $('#cnL').textContent = 'Llum'; $('#cnO').textContent = v + ' %'; disp = n < 400 ? 'plena' : 'buida';
+      h = SV.w(`M${t} ${Y0}V300H257`, C.v, 4) + SV.w(`M257 300H${a}V${Y0}`, C.s, 4) + SV.w(`M${a} 300V376H290`, C.s, 4) + SV.w(`M270 376H${g}V${Y0}`, C.g, 4) + `<circle cx="257" cy="300" r="25" fill="${v > 50 ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="2.5"/><rect x="238" y="292" width="38" height="16" fill="#fff" stroke="#000" stroke-width="2.5"/>` + SV.t(257, 266, 'LDR: ' + ohm(R), {fs: 14}) + SV.res(282, 376, '') + SV.t(282, 410, '10 kΩ', {fs: 14}) + SV.nod(a, 300) + croc('P0', C.s) + croc('V3', C.v) + croc('GND', C.g);
+      o = `<b>P0 és una entrada analògica.</b> Al punt del mig hi ha ${num(n / 1023 * 3.3, 2)} V i la placa llegeix <b>${n}</b>. ${n < 400 ? 'És fosc: encén la pantalla.' : 'Hi ha prou llum.'}`;
+    } else {
+      const A = Math.round(v * 1.8), r = A * Math.PI / 180; $('#cnL').textContent = 'Angle'; $('#cnO').textContent = A + '°'; disp = 'feliç';
+      h = SV.w(`M${a} ${Y0}V330`, C.s, 4) + SV.w(`M214 350H450M${g} 350V${Y0}`, C.g, 4) + SV.w('M214 378H450', C.v, 4) + SV.nod(g, 350) + caixa(84, 328, 130, 62, {f: '#3d85c6'}) + SV.t(178, 365, 'servo', {fs: 14, c: '#fff'}) + `<path d="M114 358L${(114 + 52 * Math.cos(r)).toFixed(1)} ${(358 - 52 * Math.sin(r)).toFixed(1)}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M114 358L${(114 + 52 * Math.cos(r)).toFixed(1)} ${(358 - 52 * Math.sin(r)).toFixed(1)}" stroke="#990000" stroke-width="8" stroke-linecap="round"/><circle cx="114" cy="358" r="10" fill="#fff" stroke="#000" stroke-width="2.5"/>` + caixa(450, 330, 100, 66, {f: '#efefef'}) + SV.t(463, 355, '-', {fs: 18}) + SV.t(463, 384, '+', {fs: 17, c: V}) + linies(508, 358, ['piles', '4,5 V'], {fs: 14}) + SV.t(300, 342, 'GND comú', {fs: 13}) + SV.t(186, 292, 'senyal', {a: 'start', fs: 13}) + croc('P0', C.s) + croc('GND', C.g);
+      o = `<b>P0 és una sortida.</b> Només dona el senyal amb l'angle, ${A}°. L'energia ve de les <b>piles</b>, i el seu negatiu s'uneix amb el GND de la placa.`;
+    }
+    $('#svgCon').innerHTML = placa(bx, by, s, disp) + h; $('#cnOut').innerHTML = o;
+  }
+  tria('#labCon [data-k]', 'k', x => { k = x; on = false; pinta(); });
+  $('#cnB').addEventListener('click', () => { on = !on; pinta(); }); $('#cnV').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- 5. Caixa d'eines ---------- */
+$('#eines').innerHTML = [['basic', 'Bàsic', 'mostrar icones, nombres i text'], ['input', 'Entrada', 'botons i sensors de la placa'], ['music', 'Música', 'tons i melodies'], ['led', 'LED', 'encendre LEDs un a un'], ['radio', 'Ràdio', 'enviar i rebre missatges'], ['loops', 'Bucles', 'repetir instruccions'], ['logic', 'Lògica', 'condicionals i comparadors'], ['vars', 'Variables', 'guardar dades'], ['math', 'Matemàtiques', 'operacions i atzar'], ['pins', 'Pins (Avançat)', 'components connectats']].map(([k, t, d]) => `<div style="--k:${CAT[k]}"><b>${t}</b>${d}</div>`).join('');
+
+/* ---------- 5. De programa a placa ---------- */
+(() => {
+  const F = {0: '###|#.#|#.#|#.#|###', 1: '.#.|##.|.#.|.#.|###', 2: '##.|..#|.#.|#..|###', 3: '##.|..#|.#.|..#|##.', 4: '#.#|#.#|###|..#|..#', 5: '###|#..|##.|..#|##.', 6: '.##|#..|###|#.#|###', 7: '###|..#|.#.|.#.|.#.', 8: '###|#.#|###|#.#|###', 9: '###|#.#|###|..#|##.', '-': '...|...|###|...|...', ' ': '..|..|..|..|..', C: '.##|#..|#..|#..|.##', e: '.#.|#.#|###|#..|.##', l: '#.|#.|#.|#.|.#', s: '...|.##|#..|.##|##.', i: '#|.|#|#|#', u: '...|#.#|#.#|#.#|.##'};
+  let p = 'p9', per = 0, tmax = 22, prem = '', act = [], fix = 'buida', cinta = null, pos = 0, tPrem = 0, txt = '';
+  const T = () => +$('#spT').value, N = () => +$('#spS').value;
+  const cols = s => { const c = []; for (const ch of s) { const r = F[ch].split('|'); for (let i = 0; i < r[0].length; i++) c.push(r.map(z => z[i] === '#')); c.push([0, 0, 0, 0, 0]); } return c; };
+  const unDigit = s => { const c = cols(s); return Array.from({length: 25}, (_, i) => { const q = c[(i % 5) - 1]; return !!(q && i % 5 < 4 && q[i / 5 | 0]); }); };
+  function mostraTxt(s) { if (s.length === 1) { cinta = null; fix = unDigit(s); } else { cinta = [...Array(5).fill([0, 0, 0, 0, 0]), ...cols(s), ...Array(3).fill([0, 0, 0, 0, 0])]; pos = 0; } }
+  function leds() { if (!cinta) return fix; return Array.from({length: 25}, (_, i) => !!(cinta[pos + i % 5] || [])[i / 5 | 0]); }
+  function pinta() {
+    $('#spMb').innerHTML = placa(26, 12, 1.45, leds(), {prem});
+    $$('#spProg [data-b]').forEach(b => b.classList.toggle('act', !!b.dataset.b && act.includes(b.dataset.b)));
+    $('#spTo').textContent = T() + ' °C'; $('#spSo').textContent = N(); $('#spOut').innerHTML = txt;
+  }
+  /* El que fa «per sempre» quan no hi ha cap botó premut */
+  function fons() {
+    prem = '';
+    if (p === 'p9') { act = []; cinta = null; fix = 'buida'; txt = 'La placa espera. Prem el botó A o el botó B.'; }
+    if (p === 'p10') { cinta = null; const n = N(), z = n <= 50 ? 0 : n <= 100 ? 1 : 2; act = ['f', ['s1', 's2', 's3'][z]]; fix = ['buida', 'pis3', 'pis5'][z]; txt = `<b>Nivell ${n}:</b> ` + [`${n} ≤ 50, pantalla buida.`, `${n} no és ≤ 50, però sí ≤ 100: tres pisos.`, `${n} és major de 100: cinc pisos.`][z]; }
+    if (p === 'p12') { act = ['f', 'f1']; mostraTxt(String(per)); txt = `<b>persones = ${per}</b>`; }
+    if (p === 'p13') { const t = T(), puja = t > tmax, al = t < 4 || t > 27; tmax = Math.max(tmax, t); act = ['f', ...(puja ? ['m'] : []), ...(al ? ['al'] : [])]; cinta = null; fix = al ? 'alarma' : 'buida'; txt = `<b>temperatura = ${t} °C ; TempMax = ${tmax} °C</b><br>${al ? '🔔 Alarma: la temperatura és fora de 4 °C a 27 °C.' : 'Temperatura dins els límits.'}`; }
+    pinta();
+  }
+  function prement(b) {
+    clearTimeout(tPrem); prem = b; const t = T(); let espera = 1800;
+    if (p === 'p9' && b === 'A') { act = ['a', 'a1', 'a2']; mostraTxt(t + ' Celsius'); espera = 0; txt = `Mostra <b>${t}</b> i després «Celsius».`; }
+    else if (p === 'p9') { const c = t > 25; act = ['b', c ? 'b1' : 'b2']; cinta = null; fix = c ? 'feliç' : 'trista'; txt = `${t} &gt; 25? <b>${c ? 'Sí' : 'No'}</b>: cara ${c ? 'contenta' : 'trista'}.`; espera = 4000; }
+    else if (p === 'p12') { per += b === 'A' ? 1 : -1; act = b === 'A' ? ['a', 'a1'] : ['b', 'b1']; mostraTxt(String(per)); txt = `${b === 'A' ? 'Suma' : 'Resta'} 1: <b>persones = ${per}</b>`; espera = 900; }
+    else if (p === 'p13') { const x = b === 'A' ? t : tmax; act = b === 'A' ? ['a', 'a1'] : ['b', 'b1']; mostraTxt(String(x)); txt = b === 'A' ? `Temperatura actual: <b>${x} °C</b>` : `Temperatura màxima: <b>${x} °C</b>`; espera = 3500; }
+    else return;
+    pinta(); setTimeout(() => { prem = ''; pinta(); }, 250);
+    if (espera) tPrem = setTimeout(fons, espera);
+  }
+  setInterval(() => { if (!cinta || $('#v-a5').hidden) return; pos++; if (pos > cinta.length - 5) { if (p === 'p9') { fons(); return; } pos = 0; } pinta(); }, 150);
+  function programa(x) {
+    clearTimeout(tPrem); p = x; per = 0; tmax = T(); $('#spProg').className = 'spp prog'; $('#spProg').innerHTML = PROG[p];
+    $('#spTw').hidden = p !== 'p9' && p !== 'p13'; $('#spSw').hidden = p !== 'p10'; $('#spA').parentNode.hidden = p === 'p10'; fons();
+  }
+  tria('#simP [data-p]', 'p', programa);
+  $('#spA').addEventListener('click', () => prement('A')); $('#spB').addEventListener('click', () => prement('B'));
+  ['#spT', '#spS'].forEach(s => $(s).addEventListener('input', () => { clearTimeout(tPrem); fons(); })); programa('p9');
+})();
+
+/* ---------- 6. Diagrames de flux ---------- */
+const FL = {
+  ter: (cx, y, w, t) => caixa(cx - w / 2, y, w, 34, {r: 17, f: '#f4cccc'}) + SV.t(cx, y + 23, t, {fs: 15}),
+  es: (cx, y, w, t, f = '#fff') => `<path d="M${cx - w / 2 + 16} ${y}H${cx + w / 2}L${cx + w / 2 - 16} ${y + 38}H${cx - w / 2}Z" fill="${f}" stroke="#000" stroke-width="2.5"/>` + SV.t(cx, y + 25, t, {fs: 15}),
+  ac: (x, y, w, t, f = '#fff') => caixa(x, y, w, 40, {f}) + SV.t(x + w / 2, y + 26, t, {fs: 15}),
+  de: (cx, cy, w, h, t, f = '#fff') => `<path d="M${cx} ${cy - h / 2}L${cx + w / 2} ${cy}L${cx} ${cy + h / 2}L${cx - w / 2} ${cy}Z" fill="${f}" stroke="#000" stroke-width="2.5"/>` + SV.t(cx, cy + 5, t, {fs: 15}),
+};
+(() => {
+  function pinta() {
+    const L = +$('#fxL').value, on = L < 80, a = on ? V : '#000', b = on ? '#000' : V;
+    $('#fxLo').textContent = L;
+    $('#svgFlux').innerHTML = SV.w('M105 339V372M335 339V372M105 372H425V95H322') + fletxa(330, 95, 316, 95) + FL.ter(220, 8, 120, 'Inici') + fletxa(220, 42, 220, 74) + FL.es(220, 76, 200, 'Llegeix el nivell de llum') + fletxa(220, 114, 220, 146) +
+      SV.w('M115 195H105V270', a, on ? 4 : 3) + fletxa(105, 260, 105, 297, a) + SV.w('M325 195H335V270', b, on ? 3 : 4) + fletxa(335, 260, 335, 297, b) + FL.de(220, 195, 210, 94, 'llum &lt; 80?', '#fff2cc') + SV.t(94, 232, 'Sí', {a: 'end', fs: 16, c: a}) + SV.t(348, 232, 'No', {a: 'start', fs: 16, c: b}) + FL.ac(25, 299, 160, 'Encén el llum', on ? '#ffd966' : '#fff') + FL.ac(255, 299, 160, 'Apaga el llum', on ? '#fff' : '#ffd966') + SV.t(265, 392, 'torna a començar', {fs: 13.5, fw: 400});
+    $$('#fxProg [data-b]').forEach(x => x.classList.toggle('act', x.dataset.b === (on ? 'on' : 'off')));
+  }
+  $('#fxL').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- 6. Dos llindars ---------- */
+(() => {
+  const llum = t => 220 - 200 / (1 + Math.exp(-(t - 30) / 9)) + 20 * Math.sin(t * 1.25) * Math.exp(-Math.pow((t - 30) / 20, 2)) + 9 * Math.sin(t * 3.1 + 1) * Math.exp(-Math.pow((t - 30) / 20, 2));
+  const X = t => 58 + t / 60 * 482, Y = v => 252 - v / 250 * 204;
+  function pinta() {
+    const L = +$('#hiL').value, H = +$('#hiH').value; let on = false, n = 0, a = null, seg = '', d = '';
+    for (let i = 0; i <= 600; i++) { const t = i / 10, v = llum(t); if (!on && v < L - H) { on = true; n++; a = t; } else if (on && v > L + H) { on = false; seg += `<rect x="${X(a)}" y="283" width="${X(t) - X(a)}" height="18" fill="${V}"/>`; } d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(v).toFixed(1); }
+    if (on) seg += `<rect x="${X(a)}" y="283" width="${X(60) - X(a)}" height="18" fill="${V}"/>`;
+    $('#hiLo').textContent = L; $('#hiHo').textContent = '± ' + H;
+    let h = SV.w('M58 18h24', '#bf9000', 3.5) + SV.t(88, 23, 'Nivell de llum', {a: 'start', fs: 14}) + `<path d="M230 18h26" stroke="${V}" stroke-width="2.5" stroke-dasharray="6 5"/>` + SV.t(262, 23, H ? `Llindars: ${L - H} i ${L + H}` : `Llindar: ${L}`, {a: 'start', fs: 14});
+    [0, 50, 100, 150, 200, 250].forEach(v => h += `<path d="M58 ${Y(v)}H540" stroke="#d9d9d9"/>` + SV.t(50, Y(v) + 5, v, {a: 'end', fs: 13, fw: 400}));
+    [0, 10, 20, 30, 40, 50, 60].forEach(t => h += `<path d="M${X(t)} 252v5" stroke="#000" stroke-width="2"/>` + SV.t(X(t), 271, t, {fs: 13, fw: 400}));
+    if (H) h += `<rect x="58" y="${Y(L + H)}" width="482" height="${Y(L - H) - Y(L + H)}" fill="#fff2cc" opacity=".8"/>`;
+    h += SV.w('M58 40V252H540', '#000', 2.5) + SV.w(d, '#bf9000', 3.5) + (H ? [L - H, L + H] : [L]).map(v => `<path d="M58 ${Y(v)}H540" stroke="${V}" stroke-width="2.5" stroke-dasharray="6 5"/>`).join('');
+    h += caixa(58, 282, 482, 20, {sw: 2}) + seg + SV.t(58, 324, 'LED encès (en vermell)', {a: 'start', fs: 13, fw: 400}) + SV.t(540, 324, 'temps (min)', {a: 'end', fs: 13});
+    $('#svgHis').innerHTML = h;
+    $('#hiOut').innerHTML = `<b>Encén si:</b> llum &lt; ${L - H}<br><b>Apaga si:</b> llum &gt; ${L + H}<br><b>El LED s'ha encès ${n} ${n === 1 ? 'vegada' : 'vegades'}.</b> ${n > 1 ? 'Parpelleja amb els núvols.' : n ? 'No parpelleja.' : 'La llum no baixa mai de ' + (L - H) + ': redueix la histèresi o puja el llindar.'}`;
+  }
+  ['#hiL', '#hiH'].forEach(s => $(s).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- 6. Ràdio ---------- */
+(() => {
+  let msg = '', tm = 0;
+  const g = s => Math.min(255, Math.max(0, Math.round(+$(s).value || 0)));
+  function pinta() {
+    const a = g('#raG1'), b = g('#raG2'), d = +$('#raD').value, igual = a === b, arriba = igual && d <= 10, potser = igual && d > 10 && d <= 70;
+    $('#raDo').textContent = d + ' m';
+    let h = SV.t(112, 26, `Emissora: grup ${a}`, {fs: 16}) + SV.t(448, 26, `Receptora: grup ${b}`, {fs: 16}) + placa(16, 42, .8, 'buida', {prem: msg === 'SI' ? 'A' : msg === 'NO' ? 'B' : ''}) + placa(352, 42, .8, msg && arriba ? (msg === 'SI' ? 'si' : 'no') : 'buida');
+    const c = !msg ? '#d9d9d9' : arriba ? OK : potser ? '#bf9000' : V;
+    [0, 1, 2].forEach(i => h += SV.w(`M${228 + i * 24} ${100 - i * 10}q${14 + i * 4} ${20 + i * 10} 0 ${40 + i * 20}`, c, 5));
+    if (msg) h += SV.t(280, 58, `«${msg}»`, {fs: 18, c}) + (arriba ? '' : SV.t(324, 130, potser ? '?' : '✕', {fs: 34, c}));
+    h += SV.w('M112 222V240M448 222V240M112 231H448', '#000', 2) + SV.t(280, 258, d + ' m', {fs: 17});
+    $('#svgRad').innerHTML = h;
+    $('#raOut').innerHTML = !msg ? 'Prem un botó de l\'emissora.' : !igual ? `<b>No arriba.</b> Els grups són diferents (${a} i ${b}).` : arriba ? `<b>Arriba «${msg}».</b> La receptora mostra ${msg === 'SI' ? 'una marca de verificació' : 'una creu'}.` : potser ? '<b>Pot fallar.</b> A més de 10 m, depèn de les parets i dels obstacles.' : '<b>No arriba.</b> Les plaques són massa enfora.';
+  }
+  $$('#labRad [data-m]').forEach(b => b.addEventListener('click', () => { clearTimeout(tm); msg = b.dataset.m; pinta(); tm = setTimeout(() => { msg = ''; const o = $('#raOut').innerHTML; pinta(); $('#raOut').innerHTML = o; }, 4000); }));
+  ['#raG1', '#raG2', '#raD'].forEach(s => { $(s).addEventListener('input', () => { clearTimeout(tm); msg = ''; pinta(); }); });
+  ['#raG1', '#raG2'].forEach(s => $(s).addEventListener('change', () => { $(s).value = g(s); pinta(); })); pinta();
+})();
+
+/* Exemple guiat: reg automàtic */
+guiat('#guiaReg', [
+  ['Encàrrec', 'Què ens demanen?', {}, '<p>«Volem que l\'hort es regui sol quan la terra sigui seca i que s\'aturi quan sigui prou humida.»</p><ul class="txt"><li><b>Entrada:</b> sensor d\'humitat de la terra, al pin P0 (analògic).</li><li><b>Sortida:</b> la bomba d\'aigua, amb un relé al pin P1 (digital).</li></ul>'],
+  ['Llindars', 'Passam les tensions a lectures', {h: 'l'}, '<p>Hem provat el sensor: dona <b>1 V</b> amb la terra seca i <b>2 V</b> amb la terra humida.</p><div data-tex="\\text{seca}=\\dfrac{1}{3{,}3}\\cdot 1023=\\boxed{310}"></div><div data-tex="\\text{humida}=\\dfrac{2}{3{,}3}\\cdot 1023=\\boxed{620}"></div>'],
+  ['Primera decisió', 'Quan engega?', {h: '1'}, '<p>Si la humitat és <b>menor que 310</b>, la terra és seca: <b>engega la bomba</b>.</p>'],
+  ['Segona decisió', 'Quan atura?', {h: '2'}, '<p>Si no, miram si és <b>major que 620</b>. Si ho és, <b>atura la bomba</b>.</p><p>Si tampoc no ho és, no canviam res: la bomba <b>continua com estava</b>. És la histèresi.</p>'],
+  ['Programa', 'Ho escrivim amb blocs', {h: 'p'}, `<p>La variable <i>bomba</i> guarda l'estat: 1 engegada, 0 aturada.</p><div class="prog">${PROG.reg}</div>`],
+  ['Prova', 'Comprovam els casos', {h: 'l'}, '<table class="taula"><tr><th>Humitat</th><th>Bomba</th></tr><tr><td>250</td><td><b>Engega</b></td></tr><tr><td>450 (pujant)</td><td>Continua engegada</td></tr><tr><td>650</td><td><b>Atura</b></td></tr><tr><td>450 (baixant)</td><td>Continua aturada</td></tr></table>'],
+], ({h}) => {
+  const y = k => h === k || h === 'p' ? '#ffd966' : '#fff';
+  return '<rect width="440" height="400" fill="#fff"/>' + SV.w('M422 170H432V368M356 290V368M150 320V368M432 368H18V89H50') + fletxa(30, 89, 52, 89) + FL.ter(150, 8, 120, 'Inici') + fletxa(150, 42, 150, 68) + FL.es(150, 70, 190, 'Llegeix la humitat', y('l')) + fletxa(150, 108, 150, 128) + FL.de(150, 170, 200, 82, 'humitat &lt; 310?', y('1')) + fletxa(250, 170, 288, 170) + SV.t(268, 160, 'Sí', {fs: 15}) + FL.ac(290, 150, 132, 'Engega bomba', y('1')) + fletxa(150, 211, 150, 234) + SV.t(162, 229, 'No', {a: 'start', fs: 15}) + FL.de(150, 276, 200, 82, 'humitat &gt; 620?', y('2')) + fletxa(250, 276, 288, 276) + SV.t(268, 266, 'Sí', {fs: 15}) + FL.ac(290, 256, 132, 'Atura bomba', y('2')) + SV.t(162, 342, 'No', {a: 'start', fs: 15}) + SV.t(225, 388, 'torna a començar', {fs: 13.5, fw: 400});
+});
+
+/* ---------- Activitat lliurable ---------- */
+(() => {
+  function pinta(k) {
+    const [t, m, q] = ITI[k];
+    $('#iti').innerHTML = `<article class="itin"><h3><span>L'aula bioclimàtica - ${t}</span><span>Nota màxima: ${m}</span></h3><ol class="exs">${q.map(([p, e], i) => `<li><span class="n">${i + 1}.</span><div>${e}</div><span class="pt">${num(p, 1)} ${p === 1 ? 'punt' : 'punts'}</span></li>`).join('')}</ol><div class="tot">Total: ${num(q.reduce((s, x) => s + x[0], 0), 1)} punts</div></article>`;
+  }
+  tria('#itiB [data-i]', 'i', pinta); $('#itiP').addEventListener('click', () => print()); pinta('b');
+})();
+
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+</script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>
