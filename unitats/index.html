@@ -191,6 +191,7 @@
    foto:     imatge de unitats/img/ (sense text). Si no n'hi ha, posa-hi
              dibuix: "pneumatica" | "microbit"
    apartats: si no hi són, es llegeixen del menú de la mateixa unitat.
+   extra:    [ancora, nom] del tercer botó, si no és "Lliurables".
    Si el fitxer encara no és a la web, la unitat surt "En preparació"
    i s'activa sola quan s'hi publica.
    ================================================================= */
@@ -213,6 +214,10 @@ const unitats = [
   { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
     text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
     fitxer: "simuladors/s4/unitat-sistemes-automatics.html", dibuix: "microbit" },
+  { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
+    text: "Què és la IA, com aprèn de les dades i com fer-la servir amb criteri. Amb un debat de rol.",
+    fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "foto-intelligencia-artificial.jpg",
+    apartats: ["Què és la IA?", "Com aprèn?", "Usar-la bé", "Ètica i llei"], extra: ["debat", "Debat"] },
   { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
     text: "Com es mesura i es redueix la petjada del que fabricam, dels edificis i de la manera de moure'ns.",
     fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "foto-tecnologia-sostenible.jpg",
@@ -250,7 +255,7 @@ const info = u => {
   if (!u.llesta) return `<span class="udp pre">UdP ${u.udp} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">UdP ${u.udp}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
     ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
-    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a><a class="boto" href="${h}#repas">Repàs</a><a class="boto" href="${h}#lliurables">Lliurables</a></div>`;
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a><a class="boto" href="${h}#repas">Repàs</a><a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a></div>`;
 };
 caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="UdP ${u.udp} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="">` : dibuixos[u.dibuix] || ""}</div>

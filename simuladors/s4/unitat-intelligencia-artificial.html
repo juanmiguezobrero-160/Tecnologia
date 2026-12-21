@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="ca" data-curs="s4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>UdP 9 - Intel·ligència artificial (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: què és la intel·ligència artificial, com aprèn, com usar-la bé, ètica, llei europea i debat.">
+<style>
+:root{color-scheme:only light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:200px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* UdP 4 */
+.cami{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cami::before{left:10%;right:10%}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:26px;right:auto}}
+.tv{border-collapse:collapse;font-size:16px;margin:0 0 10px;background:#fff}
+.tv th,.tv td{border:1.5px solid #000;padding:3px 12px;text-align:center;color:#000}
+.tv th{background:var(--t);color:var(--c)}
+.tv th.so{background:var(--c);color:#fff}
+.tv td.v1{background:var(--ok-t);color:#274e13;font-weight:700}
+.tv td.v0{background:#fff;color:#000}
+.tv tr.cur td{box-shadow:inset 0 3px 0 #cc0000,inset 0 -3px 0 #cc0000;background:#fff2cc;font-weight:700}
+.tv td button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;width:100%;min-width:34px;min-height:26px}
+.tv.pet{font-size:14.5px}.tv.pet th,.tv.pet td{padding:1px 9px}
+.tvs{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start;margin:4px 0 8px}
+.tvs>div>b{display:block;color:var(--c);margin-bottom:3px}
+.ent2{display:flex;flex-wrap:wrap;gap:8px}
+.ent2 .boto{min-width:74px;justify-content:center;font-size:17px}
+.ent2 .boto[aria-pressed=true]{background:var(--s);color:#fff}
+.lab .esc{overflow-x:auto}
+.lab .esc.net{background-image:none}
+.portes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.portes figure{margin:0;border:var(--bt) solid #000;background:#fff;text-align:center}
+.portes svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;padding:8px}
+.portes figcaption{background:var(--t);color:var(--c);font-weight:700;padding:4px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.portes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kreg figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.kreg figure>div{padding:6px;flex:1;display:flex;align-items:center}
+.kreg figcaption{padding:6px 8px;font-size:14px;border-top:var(--bt) solid #000}
+.kreg .si figcaption{background:var(--ok-t);color:#274e13}.kreg .no figcaption{background:var(--ko-t);color:#660000}
+@media(max-width:900px){.kreg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grups{list-style:none;margin:0;padding:0}
+.grups li{border-left:8px solid;padding:3px 0 3px 10px;margin:0 0 6px;font-size:15px}
+.fun{font-size:19px;font-weight:700;color:#000;background:var(--yel);border:var(--bt) solid #000;padding:6px 12px;overflow-wrap:anywhere}
+.fun small{font-size:14px;font-weight:400}
+.circ{border:1.5px solid #999;background:#fff;padding:8px;overflow-x:auto}
+.targ .ifig.cob img{height:170px;object-fit:cover;max-height:none}
+.targ .ifig.sen img{height:210px;object-fit:contain;max-height:none}
+.targ .ifig{margin-top:0;border-width:0 0 var(--bt) 0}
+.credit{font-size:12.5px;color:var(--soft);margin:4px 8px}
+.calc input[type=text]{width:100%;max-width:340px}
+.calc .fila label.camp.ample{flex:1 1 260px}
+#convN{max-width:180px;text-transform:uppercase}
+.gcos .tv{font-size:14px}.gcos .tv td,.gcos .tv th{padding:1px 8px}
+.fam{text-align:center;vertical-align:middle}
+.tauest td:nth-child(2){background:#f4cccc}.tauest td:nth-child(3){background:var(--ok-t)}
+.ex .enun sub{font-weight:400}
+
+.ex .r{max-width:100%;padding:4px 10px;font-style:normal;line-height:1.5}
+.ex .r .tv{font-style:normal;margin-top:4px}
+#ex1-6 .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ex1-6 .figs img{height:190px}
+@media(max-width:600px){#ex1-6 .figs{grid-template-columns:minmax(0,1fr)}.tvs{gap:10px 14px}.tv.pet th,.tv.pet td{padding:1px 6px}.kreg{grid-template-columns:minmax(0,1fr)}}
+.fam svg{max-width:100%;height:auto}
+.nota.ok{color:#274e13}
+@media(max-width:900px){.capapt .dies{flex-wrap:wrap}}
+.fx .katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:600px){.fx>div[data-tex]{font-size:15px;max-width:100%}.fx{min-width:0}}
+.grid2+.lab{margin-top:18px}
+/* UdP Pneumàtica i hidràulica */
+.nav a,.cami b,.cami a,.cami .dsc,.cami .nod{color:#000}
+.cami a:hover .nod{color:#fff}
+.flux.rev{animation-direction:reverse}
+.porta{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;background:#fff;padding:14px}
+.porta svg{width:100%;height:auto;display:block}
+.dies button img{aspect-ratio:4/3;object-fit:cover}
+.avin p{margin:0 0 4px!important}.avin ul.txt{margin:0 0 10px;padding-left:20px}
+.mes{color:#274e13}.menys{color:var(--c)}.blau{color:#1155cc}
+.targ .ifig.cil img{height:120px;object-fit:contain;max-height:none;background:#fff}
+.ctr{text-align:center;min-height:92px;display:flex;align-items:center;justify-content:center}
+.ifig.ample img{max-height:none}
+.convs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.convs div{border:1.5px solid #000;background:var(--yel);padding:8px;text-align:center;overflow-wrap:anywhere}
+.convs b{display:block;font-size:20px}
+@media(max-width:600px){.convs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.galeria figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.galeria figure>div{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:96px}
+.galeria figcaption{background:var(--t);color:var(--c);font-weight:700;font-size:14px;text-align:center;padding:5px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jocs{width:100%;min-height:230px;display:flex;align-items:center;justify-content:center}
+.lab .esc .jocs svg{width:auto;max-width:100%;max-height:230px;height:auto}
+.jocops{display:grid;gap:8px}
+.jocops .boto{justify-content:flex-start;text-align:left;padding:6px 12px}
+.jocops .be{background:var(--ok-t);color:#274e13}.jocops .mal{background:var(--ko-t);text-decoration:line-through}
+.seg.circs{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 -2px}
+.seg.circs button{padding:6px}
+@media(max-width:900px){.seg.circs{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.circs button{border-bottom:1px solid #000}}
+@media(max-width:600px){.seg.circs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab.cirl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.lab.cirl .esc svg{max-height:460px}
+.lab.cirl .pan{min-height:440px}
+@media(max-width:900px){.lab.cirl{grid-template-columns:minmax(0,1fr)}.lab.cirl .pan{min-height:0}}
+#cirE{min-height:104px}
+g.clic:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+g.clic:hover rect{stroke:#cc0000}
+#ex2-1 .figs{grid-template-columns:repeat(4,minmax(0,1fr))}#ex2-1 .figs img{height:110px}
+#ex2-2 .figs{grid-template-columns:repeat(4,minmax(0,1fr))}#ex2-2 .figs img{height:190px}
+@media(max-width:900px){#ex2-1 .figs,#ex2-2 .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{grid-template-columns:44px minmax(0,1fr)}
+ol.sols{list-style:lower-alpha;margin:4px 0;padding-left:26px}ol.sols li{margin:0 0 6px}
+.tvs svg{background:#fff;display:block}
+.vista .kl{margin:4px 0;overflow-x:auto;overflow-y:hidden}
+#potOut .mini,#cilOut .mini{margin:4px 0 0}
+.models{grid-template-columns:repeat(2,minmax(0,300px))}
+.model .mb p{margin:0;font-size:15px}
+.taula{margin-top:0}
+.lab{margin-top:14px}
+.calc label.camp select{min-width:120px}
+#labVal label.camp{flex:1 1 120px}#labVal select{width:100%;font:300 15px var(--font)}
+.ifig.gran > img{height:230px;max-height:none;object-fit:contain;padding:8px}
+.ifig.marge > img{padding:10px}
+sub,sup{font-size:72%;line-height:0}
+.targ .grid2,.grid2:has(>.targ){align-items:stretch}
+.ctr.real{gap:26px;flex-wrap:wrap}.ctr.real img{width:150px;height:auto;border:1.5px solid #000;cursor:zoom-in}
+@media(max-width:600px){.taula{font-size:13px}.taula td,.taula th{padding:5px 5px;overflow-wrap:anywhere}}
+.vista .kl{padding:3px 0}
+.ctr.real{margin:0 0 10px}
+.ex .r:has(ol.sols){font-weight:400}
+
+/* ---------- UdP Intel·ligència artificial ---------- */
+.cami{grid-template-columns:repeat(4,minmax(0,1fr))}.cami::before{left:12.5%;right:12.5%}
+.nav a{font-size:15px}
+.grid2.alt{align-items:center;gap:24px;margin:0 0 16px}.grid2.alt>div>:last-child{margin-bottom:0}
+.vista .txt,.vista .def,.vista .nota{max-width:92ch}
+.cx{stroke:#d9d9d9;stroke-width:2;fill:none;transition:stroke .5s}.cx.on{stroke:#cc0000;stroke-width:3}
+.nu{fill:#fff;stroke:#000;stroke-width:3;transition:fill .5s}.nu.on{fill:#ea9999}
+.ifig.cob>img{height:170px;object-fit:cover;max-height:none;padding:0}
+.ifig.cob2>img{height:230px;object-fit:cover;max-height:none;padding:0}
+.cos ol.claus{margin:6px 0 10px}
+.fila .boto{white-space:nowrap}
+/* Jocs de classificar */
+.jocc{border:3px solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:#fff;margin:0 0 22px}
+.joi{border-right:3px solid #000;background:var(--t2);display:flex;align-items:center;justify-content:center;min-height:250px;font-size:96px;line-height:1;overflow:hidden;position:relative}
+.joi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jod{padding:14px 18px;display:flex;flex-direction:column;gap:12px;min-height:290px}.jod p{margin:0}
+.jon{display:flex;justify-content:space-between;font-weight:700;color:var(--c);font-size:15px}
+.jot{font-size:21px;line-height:1.3;font-weight:400}
+.joo{display:flex;flex-wrap:wrap;gap:8px}.joo .be{background:var(--ok-t);color:#274e13;opacity:1}.joo .mal{background:var(--ko-t);text-decoration:line-through}
+.joe:empty{display:none}.joe{padding:7px 11px;font-weight:700}.joe.ok{background:var(--ok-t);color:#274e13}.joe.ko{background:var(--ko-t);color:var(--c)}
+.seg1{align-self:flex-start;margin-top:auto}
+.jof{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding:26px}.jof .emo{font-size:64px}.jof b{font-size:24px}.jof p{margin:4px 0 12px}
+/* Correu brossa */
+.spw,.gen,.prw{width:100%;display:flex;flex-direction:column;gap:14px;align-self:flex-start}
+.spr{border:var(--bt) solid #000;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:#fff}
+.spr>b{color:var(--c)}.spr code{font:700 14px ui-monospace,Menlo,Consolas,monospace;background:#efefef;padding:6px 8px;grid-column:1/-1;grid-row:2;overflow-wrap:anywhere}
+.spr .vere{grid-column:2;grid-row:1}.spb{grid-column:1/-1;min-height:196px}
+.vere{font-weight:700;padding:4px 10px;border:var(--bt) solid #000;white-space:nowrap}.vere.br{background:var(--s);color:#fff}.vere.no{background:var(--ok-t);color:#274e13}
+.spc{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 4px}
+.spx{position:relative;height:27px;background:linear-gradient(#000,#000) 50% 0/2px 100% no-repeat}
+.spx i{position:absolute;top:4px;height:19px;border:1.5px solid #000}.spx i.br{background:#e06666}.spx i.no{background:#93c47d}
+.spx b{position:absolute;top:3px;font-size:14.5px;font-weight:400}
+.spl{display:grid;gap:6px}.spl button{border:1.5px solid #000;background:#fff;color:#000;text-align:left;font:400 14.5px var(--font);padding:7px 10px;cursor:pointer}
+.spl button:hover{background:var(--t)}.spl button[aria-pressed=true]{background:var(--s);color:#fff;font-weight:700}
+.lab .pan input[type=text]{width:100%;font-weight:400}
+/* Història */
+.hist{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;margin:0 0 22px;background:#fff}
+.hil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:var(--bt) solid #000}
+.hil button{border:0;border-right:var(--bt) solid #000;background:#fff;color:#000;padding:9px 4px;cursor:pointer;font:400 14px var(--font)}.hil button:last-child{border-right:0}
+.hil b{display:block;font-size:19px}.hil button:hover{background:var(--t)}.hil button[aria-pressed=true]{background:var(--s);color:#fff}
+.hid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);min-height:290px}
+.hii{border-right:var(--bt) solid #000;position:relative;background:#efefef}.hii img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hit{padding:20px 24px;align-self:center}.hia{margin:0;font-weight:700;font-size:44px;line-height:1;color:var(--s)}.hit h4{font-size:23px;margin:8px 0;line-height:1.2}.hip{margin:0;font-size:17px;line-height:1.55}
+/* ELIZA */
+.xat{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.xm{height:250px;overflow-y:auto;background:#fdf0f0;border:1.5px solid #000;padding:10px;display:flex;flex-direction:column;gap:8px}
+.xm p{margin:0;padding:7px 11px;max-width:84%;border:1.5px solid #000;overflow-wrap:anywhere}.xm .el{align-self:flex-start;background:#fff}.xm .jo{align-self:flex-end;background:var(--t)}
+.xat form{display:flex;gap:8px}.xat input{flex:1;font-weight:400}.xat .mini{min-height:40px}
+/* Dades, entrenament i model */
+.flux3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:0 0 18px}
+.flux3>div{border:var(--bt) solid #000;padding:12px 14px;position:relative;background:#fff}.flux3 .emo{font-size:34px;float:right}.flux3 b{color:var(--c)}.flux3>div>b{font-size:20px}.flux3 p{margin:6px 0 0}
+.flux3>div+div::before{content:"▶";position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--s)}
+.ent{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 0 20px;background:#fff}
+.entt{grid-column:1/-1;padding:10px 14px;border-bottom:var(--bt) solid #000;background:#fdf0f0}.en1{padding:12px 14px;border-right:var(--bt) solid #000}.en2{padding:12px 14px}.en3{grid-column:1/-1;border-top:var(--bt) solid #000;padding:12px 14px}
+.enh{margin:0 0 8px;font-weight:700}.enh b{color:var(--c)}.enp{gap:8px}.enp .boto{padding:0 10px;font-size:14px}
+.enk{margin:10px 0 5px;font-weight:700;color:var(--k)}.enr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.enr button{padding:0;border:4px solid #bbb;background:#fff;cursor:pointer;line-height:0;position:relative}.enr img{width:100%;aspect-ratio:1;display:block;filter:grayscale(1);opacity:.4}
+.enr button[aria-pressed=true]{border-color:var(--k)}.enr button[aria-pressed=true] img{filter:none;opacity:1}
+#svgEnt{width:100%;height:auto;display:block;max-width:460px;margin:0 auto}
+.ent6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 10px}.ent6 figure{margin:0;border:3px solid #000}.ent6 img{width:100%;aspect-ratio:1;display:block}.ent6 figcaption{font-weight:700;font-size:14.5px;text-align:center;padding:4px 2px}
+.ent6 .be{border-color:#38761d}.ent6 .be figcaption{background:var(--ok-t);color:#274e13}.ent6 .mal{border-color:#cc0000}.ent6 .mal figcaption{background:var(--ko-t);color:var(--c)}
+#roO{min-height:78px}
+/* Paraula següent */
+.genf{margin:0;font-size:25px;line-height:1.3;font-weight:700;min-height:68px;border-bottom:var(--bt) solid #000;padding-bottom:8px}
+.cur{display:inline-block;width:14px;height:26px;background:var(--s);vertical-align:-4px;margin-left:7px;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.genb{display:grid;gap:6px}.genb button{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;border:1.5px solid #000;background:#fff;color:#000;padding:6px 10px;font:700 16px var(--font);text-align:left;cursor:pointer}.genb button:hover{background:var(--t)}
+.genb i,.bh i{display:block;height:16px;background:#efefef;border:1.5px solid #000}.genb u,.bh u{display:block;height:100%;background:var(--m)}
+.gen{min-height:290px}.ge20{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ge20 div{border:var(--bt) solid #000;text-align:center;padding:8px;font-weight:700}.ge20 b{display:block;font-size:40px;line-height:1}.ge20 .be{background:var(--ok-t);color:#274e13}.ge20 .mal{background:var(--ko-t);color:var(--c)}
+.dets summary{cursor:pointer;font-weight:700}.dets ul{margin:8px 0 0}
+/* Instrucció, caça l'error i privacitat */
+.prx{border:var(--bt) solid #000;background:#fff;padding:14px;font-size:18px;line-height:1.6;min-height:190px;overflow-wrap:anywhere}.prw .boto{align-self:flex-start}.pp{background:var(--yel);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 3px}
+.prb{display:flex;flex-wrap:wrap;gap:8px}#prO,#caO,#piO{min-height:76px}
+.cac{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}.cac p{margin:0}#caX{line-height:1.75}
+.fr{display:inline;border:0;border-bottom:2px dotted #777;background:none;color:#000;font:400 16.5px/1.6 var(--font);padding:0 1px;cursor:pointer;text-align:left}.fr:hover{background:var(--t)}.fr.trob{background:var(--ko-t);color:var(--c);font-weight:700;border-bottom:2px solid var(--s)}.fr.res{background:var(--ok-t)}
+#caX .fr{border:1.5px solid #999;padding:3px 8px;margin:0 0 5px;display:block;width:100%;line-height:1.35}#caX .fr.trob{border-color:#cc0000}
+#piX .fr{font-size:18px;border-bottom:0}
+/* Barres */
+.bx{display:grid;gap:9px;padding:14px;box-shadow:4px 4px 0 #000}.bh{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:10px;align-items:center}.bh span{font-size:15px}.bh i{height:26px}.bh b{text-align:right}.bh.prev u{background:repeating-linear-gradient(45deg,#e06666 0 7px,#f4cccc 7px 14px)}
+/* Piràmide */
+.pi{outline:none}.pi path{transition:stroke-width .1s}.pi:hover path,.pi:focus-visible path{stroke-width:6}.pi.sel path{stroke:#f1c232;stroke-width:7}
+#labLlei .pan{min-height:330px}#llD ul{font-size:17px}
+/* Debat */
+.dadesb{margin:0}.dadesb td{font-size:16px}.dadesb td.tip{width:34%}
+.pers{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);margin:0 0 22px;background:#fff}
+.perl{border-right:var(--bt) solid #000;display:flex;flex-direction:column}.perl button{flex:1;display:flex;gap:10px;align-items:center;border:0;border-bottom:1.5px solid #000;background:#fff;color:#000;padding:7px 10px;text-align:left;font:400 13.5px var(--font);cursor:pointer}.perl button:last-child{border-bottom:0}
+.perl i{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}.perl b{display:block;font-size:16px}
+.perl button:hover{background:var(--t2)}.perl button[aria-pressed=true]{background:var(--s);color:#fff}
+.perd{padding:18px 22px;min-height:470px}.perd p{margin:0 0 10px}.peh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.peh h4{margin:0;font-size:27px}.peh span{font-weight:700;border:var(--bt) solid #000;padding:3px 10px}
+.perd .pef{font-size:20px;font-style:italic;color:var(--c);margin:8px 0 12px}.pe2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:0 0 12px}.pec{background:var(--yel);border:var(--bt) solid #000;padding:10px 12px}.pec p{margin:5px 0 0}.pe2 ul{margin:5px 0 0;padding-left:20px}
+.arg{border-right:var(--bt) solid #000}.arg textarea{width:100%;border:var(--bt) solid #000;border-radius:0;font:400 16px/1.35 var(--font);padding:7px 9px;color:#000;background:#fff;resize:vertical}
+#labArg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.argo .prx{flex:1}
+.targ .cos ul.txt{padding-left:20px;margin:0}
+.credits{margin-top:44px;font-size:13px;color:var(--soft)}.credits summary{cursor:pointer;font-weight:700}.credits+.peu{margin-top:12px}
+@media(max-width:900px){.jocc,.hid,.ent,.pers{grid-template-columns:minmax(0,1fr)}.joi,.hii,.en1,.perl,.arg{border-right:0;border-bottom:var(--bt) solid #000}.joi{min-height:190px}.jod{min-height:0}.hii{height:240px}.hid{min-height:0}.grid2.alt,.flux3,#labArg{grid-template-columns:minmax(0,1fr)}.flux3>div+div::before{left:50%;top:-24px;transform:translateX(-50%) rotate(90deg)}.perl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.perl button:nth-child(odd){border-right:1.5px solid #000}.perd{min-height:0}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:29px;right:auto}.hil{grid-template-columns:repeat(4,minmax(0,1fr))}.hil button{border-bottom:1.5px solid #000}.ent6{grid-template-columns:repeat(3,minmax(0,1fr))}.pe2{grid-template-columns:minmax(0,1fr)}.bh{grid-template-columns:104px minmax(0,1fr) 72px;gap:7px}.bh span{font-size:14px}.genb button{grid-template-columns:92px minmax(0,1fr) 48px}.hit{padding:14px 16px}.jot{font-size:19px}.perl button{padding:6px}.perl i{width:32px;height:32px;font-size:13px}.perl b{font-size:14.5px}.grid4.rols{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.jof{padding:16px}}
+@media(max-width:480px){.grid4:not(.rols){grid-template-columns:minmax(0,1fr)}}
+/* Ajustos de la revisió */
+[hidden]{display:none!important}
+.grid2+.txt,.grid2+.def{margin-top:18px}
+.grid2.alt{align-items:start}
+.flux3 p b{color:inherit}
+.jod{min-height:250px}.spb{min-height:0}
+.spx{height:36px}.spx i{top:5px;height:26px}.spx b{top:6px;font-size:16px}.xm{height:205px}
+.enr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2.pila{grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:901px){.pila ol.claus{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#caX{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#caX .fr{margin:0}#caO{min-height:0}}
+#piX .fr{font:inherit;padding:1px 0}.txt a,.hip a{color:#000;font-weight:700}
+@media(max-width:760px){.cami::before{left:24px;bottom:40px}.cami .dsc{padding-left:60px}.bh b{white-space:nowrap}.bh{grid-template-columns:96px minmax(0,1fr) 80px}.figs.dos figcaption{flex:1}.figs.dos .ifig{display:flex;flex-direction:column}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-intelligencia-artificial/logo-s4.png" width="534" height="138" alt="Tecnologia S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 9 - Intel·ligència artificial</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Què és la IA?</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Com aprèn?</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Usar-la bé</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Ètica i llei</a></li>
+  <li class="sep"><a href="#debat" data-v="debat"><span class="emo ic" aria-hidden="true">🗣️</span> Debat</a></li>
+  <li><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+</ul></nav>
+
+<!-- ================= INICI ================= -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Intel·ligència</b> artificial</h2>
+      <p class="callout">Et recomana cançons, tradueix textos i respon preguntes. <span>En aquesta unitat veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Prova els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">🗣️</span><span>Prepara els arguments per al <b>debat</b></span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <div class="porta"><svg id="svgPortada" viewBox="0 0 570 350" role="img" aria-label="Una foto d'un animal entra en una xarxa neuronal, que respon si és un moix o un ca"></svg></div>
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#debat"><span class="emo" aria-hidden="true">🗣️</span><span><b>Debat: Projecte Aura</b>Un poble ha de decidir si accepta un centre de dades per a IA.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>8 exercicis amb resposta per preparar la prova.</span></a>
+  </div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <h2 class="sec"><span class="num">1.</span> <b>Què és</b> la intel·ligència artificial?</h2>
+  <p class="def">La <b>intel·ligència artificial (IA)</b> és el conjunt de programes que fan tasques que associam a la intel·ligència humana: reconèixer, classificar, predir, decidir o crear. Ho fan a partir de <b>grans quantitats de dades</b>.</p>
+  <div class="grid4">
+    <div class="targ"><h4>Entendre la veu</h4><figure class="ifig cob"><img src="unitat-intelligencia-artificial/f-altaveu.jpg" alt="Tres altaveus intel·ligents amb els logotips dels seus assistents"></figure><div class="cos"><p>L'altaveu passa la teva veu a text i hi busca una ordre.</p></div></div>
+    <div class="targ"><h4>Mirar imatges</h4><figure class="ifig cob"><img src="unitat-intelligencia-artificial/f-radiografia.jpg" alt="Radiografia d'una espatlla i de les costelles"></figure><div class="cos"><p>Assenyala zones sospitoses d'una radiografia. El metge decideix.</p></div></div>
+    <div class="targ"><h4>Vigilar els camps</h4><figure class="ifig cob"><img src="unitat-intelligencia-artificial/f-dron.jpg" alt="Dron blanc damunt l'herba"></figure><div class="cos"><p>Amb les fotos d'un dron, detecta plantes malaltes o que necessiten aigua.</p></div></div>
+    <div class="targ"><h4>Conduir</h4><figure class="ifig cob"><img src="unitat-intelligencia-artificial/f-cotxe.jpg" alt="Taxi sense conductor amb sensors al sostre"></figure><div class="cos"><p>El cotxe combina càmeres, radar i làser per saber què té al voltant.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a1-regles">1.1. Seguir regles o aprendre de dades</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Programa tradicional</h4><div class="cos"><p>Una persona escriu les <b>regles</b> i el programa les segueix al peu de la lletra, com una recepta de cuina.</p><p>Només funciona en els casos que el programador ha previst.</p></div></div>
+    <div class="targ"><h4>Programa amb IA</h4><div class="cos"><p>Una persona li dona <b>exemples</b> i el programa hi troba patrons. D'això se'n diu <b>aprenentatge automàtic</b> (<i>machine learning</i>).</p><p>Pot encertar casos nous, però també es pot equivocar.</p></div></div>
+  </div>
+  <p class="txt">Compara'ls amb el correu brossa. El primer filtre té una sola regla escrita per una persona. El segon ha après de 20 missatges que algú havia etiquetat com a <b>correu brossa</b> o <b>normal</b>.</p>
+  <div class="lab" id="labSpam">
+    <div class="esc net"><div class="spw">
+      <div class="spr"><b>Filtre amb una regla</b><code>SI conté «gratis» o «oferta» → brossa</code><span class="vere" id="spR"></span></div>
+      <div class="spr"><b>Filtre que ha après</b><div id="spB" class="spb"></div><span class="vere" id="spM"></span></div>
+    </div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - El filtre de correu brossa</p>
+      <div class="spl" id="spL" role="group" aria-label="Missatges d'exemple"></div>
+      <label class="camp">O escriu el teu missatge<input type="text" id="spT" maxlength="120" autocomplete="off"></label>
+      <p class="passos" id="spO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-joc">1.2. Regles o IA?</h3>
+  <p class="txt">Que una màquina sigui automàtica no vol dir que tingui IA. Pregunta't si <b>ha après de dades</b> o si només fa allò que li han programat.</p>
+  <div data-joc="ia"></div>
+
+  <h3 class="sub" id="a1-hist">1.3. D'on ve la IA?</h3>
+  <p class="txt">Tria una fita per veure què va canviar.</p>
+  <div class="hist" id="hist"></div>
+
+  <h3 class="sub" id="a1-eliza">1.4. L'efecte ELIZA</h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="txt">El 1966, <b>ELIZA</b> imitava un psicòleg. No entenia res: buscava paraules clau i retornava la teva frase en forma de pregunta. Tot i així, hi havia gent que creia que la comprenia.</p>
+      <p class="def">L'<b>efecte ELIZA</b> és la tendència a creure que una màquina ens entén o té sentiments només perquè parla com una persona.</p>
+      <p class="txt">Avui els xatbots parlen molt millor, i l'efecte és més fort. Un xatbot no és un amic ni un psicòleg: si tens un problema, parla amb una persona de confiança.</p>
+      <p class="nota">Prova «Estic cansat», «Em preocupa l'examen» o «No puc dormir». Després prova una frase sense sentit.</p>
+    </div>
+    <div class="xat" id="eliza">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Parla amb ELIZA</p>
+      <div class="xm" id="elM" aria-live="polite"></div>
+      <form id="elF"><input type="text" id="elT" maxlength="100" autocomplete="off" aria-label="Escriu a ELIZA" placeholder="Escriu una frase"><button class="boto prim" type="submit">Envia</button></form>
+      <p class="mini" id="elP"></p>
+    </div>
+  </div>
+  <div data-exs="a1:1-3" data-apt="1"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <h2 class="sec"><span class="num">2.</span> <b>Com aprèn</b> una màquina?</h2>
+  <h3 class="sub" id="a2-mde">2.1. Dades, entrenament i model</h3>
+  <div class="flux3">
+    <div><span class="emo" aria-hidden="true">🗂️</span><b>Dades</b><p>Els exemples. Poden estar <b>etiquetades</b> (foto + «moix») o <b>sense etiquetar</b>.</p></div>
+    <div><span class="emo" aria-hidden="true">🏋️</span><b>Entrenament</b><p>El programa compara, s'equivoca i s'ajusta moltes vegades per reduir els errors.</p></div>
+    <div><span class="emo" aria-hidden="true">🧠</span><b>Model</b><p>El resultat: un programa que pot respondre davant d'un cas <b>nou</b>.</p></div>
+  </div>
+  <p class="txt">Ara entrena tu el model. Aquest compara cada animal nou amb l'exemple <b>més semblant</b> que ha vist, i només es fixa en dues coses: si té les <b>orelles punxegudes</b> i si té el <b>morro llarg</b>.</p>
+  <div class="ent" id="labEnt">
+    <p class="tsim entt"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Entrena un model: moix o ca?</p>
+    <div class="en1">
+      <p class="enh"><b>1.</b> Tria les fotos d'entrenament</p>
+      <div class="fila enp" id="enP"></div>
+      <div class="enf" id="enF"></div>
+    </div>
+    <div class="en2">
+      <p class="enh"><b>2.</b> Mira com ha après</p>
+      <svg id="svgEnt" viewBox="0 0 440 400" role="img" aria-label="Gràfica amb les orelles a l'eix horitzontal i el morro a l'eix vertical"></svg>
+    </div>
+    <div class="en3">
+      <p class="enh"><b>3.</b> Posa'l a prova amb 6 fotos que no ha vist mai</p>
+      <div class="ent6" id="enT"></div>
+      <p class="passos" id="enO" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="def">Un model <b>només sap el que li han ensenyat</b>. Si les dades són poques o no representen tots els casos, el model falla sempre amb els mateixos. D'això se'n diu <b>biaix</b>.</p>
+  <p class="nota">En aquest simulador hem triat nosaltres les dues característiques. Una IA real de reconeixement d'imatges s'entrena amb milers o milions de fotos i troba tota sola en què s'ha de fixar.</p>
+
+  <h3 class="sub" id="a2-tipus">2.2. Tres maneres d'aprendre</h3>
+  <div class="grid3">
+    <div class="targ"><h4>Supervisat</h4><div class="cos"><p><b>Com un alumne amb professor.</b> Rep dades etiquetades amb la resposta correcta i aprèn a classificar-ne de noves.</p><p>Exemple: fotos de moixos i cans amb el nom.</p></div></div>
+    <div class="targ"><h4>No supervisat</h4><div class="cos"><p><b>Com un explorador sense mapa.</b> Rep dades sense etiquetes i les agrupa per semblances.</p><p>Exemple: trobar grups de clients amb gustos semblants.</p></div></div>
+    <div class="targ"><h4>Per reforç</h4><div class="cos"><p><b>Com aprendre a anar amb bicicleta.</b> Prova, s'equivoca i rep premis o càstigs segons el que fa.</p><p>Exemple: un robot que aprèn a caminar.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:16px">Aquest robot no coneix el camí. Al principi es mou a l'atzar. Quan arriba a l'endoll rep un premi, i quan cau a l'aigua rep un càstig. Les <b>fletxes</b> mostren què ha après a cada casella.</p>
+  <div class="lab" id="labRob">
+    <div class="esc net"><svg id="svgRob" viewBox="0 0 482 322" role="img" aria-label="Quadrícula amb un robot, tolls d'aigua i un endoll"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - El robot que aprèn tot sol</p>
+      <div class="fila" style="margin:0" id="roB"><button type="button" class="boto" data-n="1">1 intent</button><button type="button" class="boto" data-n="10">10 intents</button><button type="button" class="boto" data-n="200">200 intents</button><button type="button" class="boto prim" id="roV">▶ Mostra el camí après</button><button type="button" class="boto" id="roR">↺ Torna a començar</button></div>
+      <p class="passos" id="roO" aria-live="polite"></p>
+      <p class="mini">Cada pas costa un poc, perquè busqui el camí curt.</p>
+    </div>
+  </div>
+  <h3 class="sub" id="a2-joc">2.3. Quin tipus d'aprenentatge és?</h3>
+  <div data-joc="tipus"></div>
+  <div data-exs="a2:1-3" data-apt="2"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <h2 class="sec"><span class="num">3.</span> <b>Usar-la bé</b>: la IA generativa</h2>
+  <div class="grid2 alt">
+    <div>
+      <p class="def">La <b>IA generativa</b> crea contingut nou (text, imatges, àudio, vídeo o codi) a partir dels patrons que ha après de milions d'exemples.</p>
+      <p class="txt">ChatGPT, Gemini, Claude o Copilot fan servir un <b>model de llenguatge</b>. En essència, el model calcula quina és la <b>paraula següent més probable</b>, l'afegeix i torna a començar.</p>
+    </div>
+    <figure class="ifig"><img src="unitat-intelligencia-artificial/f-chatgpt.jpg" alt="Quadre de text d'un xatbot, amb el cursor a punt d'escriure" style="max-height:190px;object-fit:cover"><figcaption>El que hi escrius s'anomena instrucció o <i>prompt</i></figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-par">3.1. Paraula a paraula</h3>
+  <p class="txt">Aquest minimodel només ha llegit <b>12 frases</b> i les 12 són certes. Per triar la paraula següent, compta quantes vegades ha vist cada paraula darrere l'anterior. Fes-lo escriure i comprova si diu la veritat.</p>
+  <div class="lab" id="labGen">
+    <div class="esc net"><div class="gen">
+      <p class="genf" id="geF" aria-live="polite"></p>
+      <p class="mini" id="geC"></p>
+      <div class="genb" id="geB"></div>
+      <div id="geD"></div>
+    </div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La paraula següent</p>
+      <div class="fila" style="margin:0"><button type="button" class="boto" id="ge1">＋ Una paraula</button><button type="button" class="boto prim" id="geT">✍️ Frase sencera</button><button type="button" class="boto" id="ge0">↺ Comença</button></div>
+      <button type="button" class="boto" id="ge20" style="align-self:flex-start">Escriu 20 frases i compta</button>
+      <p class="passos" id="geO" aria-live="polite"></p>
+      <details class="dets"><summary>Veure les 12 frases que ha llegit</summary><ul class="txt" id="geL"></ul></details>
+    </div>
+  </div>
+  <p class="def">Quan una IA escriu una cosa <b>falsa amb tota seguretat</b>, parlam d'una <b>al·lucinació</b>. No menteix: escriu el que <b>sona bé</b>, i no comprova si és cert.</p>
+  <p class="nota">Els models reals són molt més grans, tenen en compte tot el text anterior i s'equivoquen molt menys. Alguns també cerquen a internet. Però encara poden inventar dates, cites, enllaços i llibres que no existeixen.</p>
+
+  <h3 class="sub" id="a3-prompt">3.2. Demanar bé: la instrucció</h3>
+  <p class="txt">Si la petició és vaga, la resposta també ho serà. Afegeix-hi peces i mira com canvia la instrucció.</p>
+  <div class="lab" id="labPro">
+    <div class="esc net"><div class="prw"><div class="prx" id="prX" aria-live="polite"></div><button type="button" class="boto" id="prC">📋 Copia la instrucció</button></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Construeix la instrucció</p>
+      <div class="prb" id="prB"></div>
+      <p class="passos" id="prO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-ver">3.3. Comprovar la resposta</h3>
+  <div class="grid2 pila">
+    <div>
+      <p class="txt">Abans de donar per bona una resposta:</p>
+      <ol class="claus">
+        <li><b>Contrasta</b> les dades importants amb dues fonts fiables.</li>
+        <li><b>Obre els enllaços</b> i les cites: existeixen i diuen això?</li>
+        <li><b>Desconfia</b> de les xifres molt exactes sense font.</li>
+        <li><b>Pregunta't</b> si ho sabries explicar tu. Si no, encara no ho has après.</li>
+      </ol>
+    </div>
+    <div class="cac" id="labCac">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Caça l'error: hi ha 3 frases que no són de fiar</p>
+      <p class="mini">Un xatbot ha escrit aquest resum del curs. Toca les frases sospitoses.</p>
+      <div id="caX"></div>
+      <p class="passos" id="caO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-sem">3.4. A l'institut: quan sí i quan no?</h3>
+  <p class="txt">La IA t'ha d'ajudar a aprendre, no ha d'aprendre per tu. En cada activitat <b>mana el que indiqui el professor</b>. Si l'has feta servir, digues-ho: quina eina, per a què i què has canviat tu.</p>
+  <div data-joc="us"></div>
+  <div data-exs="a3:1-3" data-apt="3"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <h2 class="sec"><span class="num">4.</span> <b>Ètica i llei</b></h2>
+  <p class="callout">Que una cosa es pugui fer no vol dir que s'hagi de fer. <span>Aquests són els cinc grans debats sobre la IA.</span></p>
+
+  <h3 class="sub" id="a4-biaix">4.1. Biaixos: és justa amb tothom?</h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="txt">El 2018, un estudi del MIT va posar a prova tres programes comercials que deien si una cara era d'home o de dona. Amb homes de pell clara gairebé no fallaven. Amb dones de pell fosca, el pitjor fallava en <b>una de cada tres</b>.</p>
+      <p class="txt">La causa principal eren les dades: hi havia moltes més cares d'homes de pell clara. És el mateix que ha passat amb els cans petits del <a href="#labEnt">simulador</a>.</p>
+      <p class="def">Un <b>biaix</b> és un error que perjudica sempre el mateix grup. Es corregeix amb dades variades i provant el sistema amb gent diversa.</p>
+    </div>
+    <div class="graf bx">
+      <p class="tsim">Errors en reconèixer si és home o dona</p>
+      <div class="bh"><span>Homes de pell clara</span><i><u style="width:.8%"></u></i><b>0,8 %</b></div>
+      <div class="bh"><span>Dones de pell fosca</span><i><u style="width:34.7%"></u></i><b>34,7 %</b></div>
+      <p class="mini">Taxa màxima d'error entre els tres programes. Font: Gender Shades (MIT, 2018).</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-priv">4.2. Privacitat: què no has d'escriure mai</h3>
+  <p class="txt">El que escrius a un xatbot surt del teu dispositiu i es pot guardar o fer servir per entrenar models. A Espanya pots donar permís per tractar les teves dades a partir dels <b>14 anys</b>, i cada eina té, a més, la seva edat mínima.</p>
+  <div class="lab" id="labPri">
+    <div class="esc net"><div class="prw"><div class="prx" id="piX"></div></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Neteja el missatge</p>
+      <p>Na Mar vol ajuda per escriure un correu. Hi ha <b>5 dades personals</b>. Toca els trossos que hauria de llevar abans d'enviar-ho.</p>
+      <p class="passos" id="piO" aria-live="polite"></p>
+      <button type="button" class="boto" id="piR" style="align-self:flex-start">↺ Torna a començar</button>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-fake">4.3. Desinformació i <i>deepfakes</i></h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="def">Un <b><i>deepfake</i></b> és una imatge, un àudio o un vídeo creat o manipulat amb IA que fa dir o fer a una persona una cosa que no ha dit ni ha fet.</p>
+      <p class="txt">Cada vegada costa més detectar-los a simple vista. Per això, més que buscar errors a la imatge, comprova'n l'<b>origen</b>:</p>
+      <ol class="claus">
+        <li>Qui ho publica? És el compte oficial?</li>
+        <li>En parlen altres mitjans fiables?</li>
+        <li>Vol que t'enfadis i ho comparteixis de pressa?</li>
+      </ol>
+      <p class="nota av">Crear o reenviar una imatge íntima falsa d'una persona és greu, encara que sigui «una broma». Si et passa, guarda'n proves i demana ajuda a un adult o al <b>017</b>, gratuït i confidencial.</p>
+    </div>
+    <div class="figs dos" style="margin:0"><figure class="ifig cob2"><img src="unitat-intelligencia-artificial/f-cara.jpg" alt="Una cara amb una malla de punts, a punt de ser posada sobre la cara d'una altra persona"><figcaption>El programa copia els punts d'una cara a una altra</figcaption></figure><figure class="ifig cob2"><img src="unitat-intelligencia-artificial/f-fakenews.jpg" alt="Mòbil amb una pàgina titulada Fake News"><figcaption>Una notícia falsa pot semblar un diari real</figcaption></figure></div>
+  </div>
+
+  <h3 class="sub" id="a4-amb">4.4. Energia i aigua</h3>
+  <div class="grid2 alt">
+    <figure class="ifig"><img src="unitat-intelligencia-artificial/f-servidors.jpg" alt="Servidors dins un armari metàl·lic" style="max-height:300px;object-fit:cover"><figcaption>La IA funciona en servidors com aquests, encesos dia i nit</figcaption></figure>
+    <div>
+      <p class="txt">La IA «al núvol» funciona en <b>centres de dades</b>: edificis plens d'ordinadors que gasten electricitat i que s'han de refredar, sovint amb aigua.</p>
+      <div class="graf bx">
+        <p class="tsim">Electricitat dels centres de dades del món</p>
+        <div class="bh"><span>2024</span><i><u style="width:43.7%"></u></i><b>415 TWh</b></div>
+        <div class="bh"><span>2025</span><i><u style="width:51%"></u></i><b>485 TWh</b></div>
+        <div class="bh prev"><span>2030 (previsió)</span><i><u style="width:100%"></u></i><b>950 TWh</b></div>
+        <p class="mini">Inclou tots els usos, no només la IA. El 2030 seria un 3 % de l'electricitat mundial. Font: Agència Internacional de l'Energia.</p>
+      </div>
+      <p class="txt" style="margin-top:12px">Una pregunta curta gasta molt poc. Generar un <b>vídeo</b> en pot gastar centenars o milers de vegades més.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-feina">4.5. Feina i autoria</h3>
+  <div class="grid2">
+    <div class="targ"><h4>La feina</h4><figure class="ifig cob"><img src="unitat-intelligencia-artificial/f-robots.jpg" alt="Braços robòtics en una cadena de muntatge de cotxes"></figure><div class="cos"><p>Els robots van canviar les fàbriques. La IA canvia ara tasques d'oficina, disseny o atenció al públic.</p><p>Unes feines desapareixen, altres es transformen i en surten de noves. <b>Qui hi guanya i qui hi perd?</b></p></div></div>
+    <div class="targ"><h4>L'autoria</h4><div class="cos"><p>Els models han après amb obres de persones: llibres, fotos, cançons. Sovint sense demanar-los permís ni pagar-los.</p><p><b>Tres preguntes obertes:</b></p><ol class="claus"><li>S'ha de pagar els artistes de qui ha après la IA?</li><li>De qui és una imatge feta amb IA?</li><li>És honest signar com a teu un text que ha escrit una màquina?</li></ol><p>A classe la norma és clara: <b>indica sempre què ha fet la IA i què has fet tu</b>.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a4-llei">4.6. La llei europea: com més risc, més normes</h3>
+  <p class="txt">El <b>Reglament europeu d'IA</b> (2024) és la primera gran llei general sobre IA del món. No regula la tecnologia, sinó l'<b>ús</b> que se'n fa. Toca cada nivell de la piràmide.</p>
+  <div class="lab" id="labLlei">
+    <div class="esc net"><svg id="svgPir" viewBox="0 0 460 330" role="group" aria-label="Piràmide amb els quatre nivells de risc"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg><span id="llT"></span></p>
+      <div id="llD" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="nota">Les normes entren en vigor per etapes. Algunes prohibicions s'apliquen des del febrer de 2025, i les obligacions de transparència, des de l'agost de 2026. Les normes dels sistemes d'alt risc es van ajornar: s'aplicaran a partir del <b>desembre de 2027</b> o de l'<b>agost de 2028</b>, segons el cas.</p>
+  <h3 class="sub" id="a4-joc">4.7. Quin nivell de risc té?</h3>
+  <div data-joc="risc"></div>
+  <div data-exs="a4:1-4" data-apt="4"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="debat"></div>
+</section>
+
+<!-- ================= DEBAT ================= -->
+<section class="vista" id="v-debat" data-vista="debat" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🗣️</span> <b>Debat</b>: Projecte Aura</h2>
+  <p class="callout">Biniverd és un poble inventat del Pla de Mallorca que fa tres estius que té restriccions d'aigua. <span>La multinacional Helix Data hi vol construir un centre de dades per a IA. L'Ajuntament ho ha de votar en un ple obert. Hi diríeu que sí?</span></p>
+  <div class="grid2 alt">
+    <figure class="ifig"><img src="unitat-intelligencia-artificial/f-aura.jpg" alt="Dos armaris plens de servidors amb llums blaus" style="max-height:330px;object-fit:cover"><figcaption>Aura seria un edifici ple d'armaris de servidors com aquests</figcaption></figure>
+    <table class="taula dadesb">
+      <tr><th colspan="2">El projecte en xifres (cas inventat)</th></tr>
+      <tr><td class="tip">Potència</td><td><b>30 MW</b></td></tr>
+      <tr><td class="tip">Terreny</td><td><b>60 ha</b> de sòl agrícola</td></tr>
+      <tr><td class="tip">Doblers per al poble</td><td><b>1,8 M€</b> l'any, un 20 % del pressupost municipal</td></tr>
+      <tr><td class="tip">Feina</td><td><b>600</b> llocs durant l'obra</td></tr>
+      <tr><td class="tip">Aigua</td><td>Un consum equivalent al <b>48 %</b> del de tot el poble</td></tr>
+      <tr><td class="tip">Energia</td><td>La planta solar pròpia només en cobriria el <b>13 %</b></td></tr>
+      <tr><td class="tip">Educació i salut</td><td>Una aula d'IA i 10 beques per a l'IES, i un conveni amb l'hospital comarcal</td></tr>
+    </table>
+  </div>
+  <h3 class="sub" id="d-pers">Els personatges</h3>
+  <p class="txt">Cada grup en defensa un. Tots tenen una <b>contradicció</b>: els rivals l'aprofitaran per atacar, i heu de tenir la resposta preparada.</p>
+  <div class="pers"><div class="perl" id="peL" role="group" aria-label="Personatges"></div><div class="perd" id="peD" aria-live="polite"></div></div>
+
+  <h3 class="sub" id="d-org">Com ens organitzam?</h3>
+  <div class="grid4 rols">
+    <div class="targ"><h4>🎤 Portaveu</h4><div class="cos"><p>Parla en nom del personatge.</p></div></div>
+    <div class="targ"><h4>🔎 Documentalista</h4><div class="cos"><p>Cerca dades reals i n'apunta la font.</p></div></div>
+    <div class="targ"><h4>⚔️ Estratega</h4><div class="cos"><p>Estudia els rivals i prepara preguntes.</p></div></div>
+    <div class="targ"><h4>🛡️ Defensor</h4><div class="cos"><p>Prepara respostes als atacs.</p></div></div>
+  </div>
+  <ol class="claus" style="margin-top:14px">
+    <li><b>Primer debat.</b> Exposau la vostra postura i responeu els rivals. Qui no parla, pren notes dels altres grups.</li>
+    <li><b>Notícia d'última hora.</b> Cada grup rep informació nova. Revisau l'estratègia i canviau els rols.</li>
+    <li><b>Segon debat i votació.</b> Millorau el que va fallar. Després, votau amb el vostre propi criteri, no amb el del personatge.</li>
+  </ol>
+  <h3 class="sub" id="d-prep">Prepara el teu torn</h3>
+  <p class="txt">Un bon argument té quatre peces. Omple-les i copia el resultat a la llibreta o a un document. Aquí no es guarda res quan tanques la pàgina.</p>
+  <div class="lab" id="labArg">
+    <div class="pan arg" id="arF"></div>
+    <div class="pan argo"><p class="tsim">📝 El teu torn</p><div class="prx" id="arX" aria-live="polite"></div><p class="mini" id="arT"></p><button type="button" class="boto" id="arC" style="align-self:flex-start">📋 Copia el text</button></div>
+  </div>
+  <div class="grid2">
+    <div class="targ"><h4>✅ Al debat</h4><div class="cos"><ul class="txt"><li>Atacau les <b>idees</b>, mai la persona.</li><li>Donau dades i digau d'on surten.</li><li>Escoltau abans de respondre.</li></ul></div></div>
+    <div class="targ"><h4>🚫 Trampes que heu de detectar</h4><div class="cos"><ul class="txt"><li><b>Atac personal:</b> «Tu què en saps, si ets pagès?»</li><li><b>Fals dilema:</b> «O Aura o la misèria.»</li><li><b>Home de palla:</b> «Vols tornar a l'edat de pedra!»</li></ul></div></div>
+  </div>
+  <div class="segapt" data-ant="a4" data-seg="repas"></div>
+</section>
+
+<!-- ================= REPÀS ================= -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Respon amb frases completes i justifica les respostes. Després compara-les amb la proposta de resposta.</span></p>
+  <div data-exs="repas:1-8"></div>
+  <div class="segapt" data-ant="debat" data-seg="inici"></div>
+</section>
+
+<details class="credits"><summary>Crèdits de les fotos</summary><p>Fotos amb llicència <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, retallades, de Flickr (Open Images): <a href="https://www.flickr.com/photos/39242181@N00/2834834000">Shelley Ginger</a>, <a href="https://www.flickr.com/photos/aschaf/15392704144">Andrea Schaffer</a>, <a href="https://www.flickr.com/photos/vscript/8609143957">Vee Satayamas</a>, <a href="https://www.flickr.com/photos/31387699@N00/364938084">sam.romilly</a>, <a href="https://www.flickr.com/photos/tbisaacs/3129618788">Travis Isaacs</a>, <a href="https://www.flickr.com/photos/bearskinlodge/8064992403">Bearskin Lodge</a>, <a href="https://www.flickr.com/photos/airwaves1/3225115181">airwaves1</a>, <a href="https://www.flickr.com/photos/gabrielsaldana/4546982496">Gabriel Saldana</a>, <a href="https://www.flickr.com/photos/whatjeanlikes/5597083289">Jean G</a>, <a href="https://www.flickr.com/photos/basykes/2109971214">Bev Sykes</a>, <a href="https://www.flickr.com/photos/aturkus/333127438">Alan Turkus</a>, <a href="https://www.flickr.com/photos/voyagesetc/19393348502">Voyages etc...</a>, <a href="https://www.flickr.com/photos/129966603@N05/16518683507">erin hinebaugh</a>, <a href="https://www.flickr.com/photos/9334511@N06/16260686844">Canine To Five</a>, <a href="https://www.flickr.com/photos/ginevra/2996204889">miz_ginevra</a>, <a href="https://www.flickr.com/photos/90692443@N05/8239250167">hannah k</a>, <a href="https://www.flickr.com/photos/blue_rocketdog/18992036675">Daryl Brennan</a>, <a href="https://www.flickr.com/photos/landrovermena/15572646535">Land Rover MENA</a>, <a href="https://www.flickr.com/photos/adrianrbarnes/222098051">Adrian Barnes</a>, <a href="https://www.flickr.com/photos/lamountains/13957812891">LA Mountains</a>, <a href="https://www.flickr.com/photos/delaere/3582860656">Christophe Delaere</a>. La resta d'imatges són de la presentació de classe.</p></details>
+<p class="peu">Tecnologia - 4t ESO - UdP 9 - Intel·ligència artificial</p>
+</main>
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+
+<script>
+const DIR = 'unitat-intelligencia-artificial/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const premut = (bs, t) => bs.forEach(b => b.setAttribute('aria-pressed', b === t));
+
+/* ---------- Dades: exercicis ---------- */
+const EX = {
+  a1: {nom: 'Què és la IA', l: [
+    {n: 1, e: '<p>Explica amb les teves paraules la diferència entre un programa tradicional i un programa amb IA. Posa un exemple de cada un que no surti a l\'apartat.</p>', r: 'El tradicional segueix regles escrites per una persona (una calculadora, un temporitzador). El programa amb IA aprèn patrons a partir d\'exemples (el teclat que prediu paraules, el traductor automàtic).'},
+    {n: 2, e: '<p>Un filtre bloqueja tots els correus que contenen la paraula «gratis».</p><ol><li>Escriu un correu normal que bloquejaria per error.</li><li>Escriu un correu brossa que deixaria passar.</li><li>Com ho milloraria una IA?</li></ol>', r: 'a) «El museu és gratis els diumenges» ; b) «Has guanyat un premi, envia\'ns el teu PIN» ; c) aprendria de molts correus etiquetats i tendria en compte totes les paraules, no només una'},
+    {n: 3, e: '<p>Una amiga et diu: «Aquest xatbot m\'entén més que ningú». Com es diu aquest efecte i què li respondries?</p>', r: 'Efecte ELIZA. El xatbot imita com parla una persona, però no té sentiments ni la coneix. Si necessita ajuda, és millor parlar amb algú de confiança.'},
+  ]},
+  a2: {nom: 'Com aprèn una màquina', l: [
+    {n: 1, e: '<p>Vols una IA que separi envasos de plàstic, paper i vidre amb una càmera. Indica quines <b>dades</b> necessites, quines <b>etiquetes</b> hi posaries i com sabries si el <b>model</b> funciona.</p>', r: 'Dades: moltes fotos d\'envasos variats (nets, bruts, romputs, amb llum diferent). Etiquetes: plàstic, paper, vidre. Prova: fotos noves que no ha vist durant l\'entrenament, i comptar els encerts.'},
+    {n: 2, e: '<p>Un model que reconeix cans s\'ha entrenat només amb pastors alemanys i <i>golden retrievers</i>. Què passarà quan vegi un chihuahua? Com es diu aquest problema i com es resol?</p>', r: 'Probablement fallarà, perquè no s\'assembla als cans que ha vist. És un biaix de les dades. Es resol afegint fotos de moltes races i mides.'},
+    {n: 3, e: '<p>Associa cada cas amb un tipus d\'aprenentatge i justifica-ho:</p><ol><li>Una IA juga milions de partides contra ella mateixa i millora.</li><li>Una botiga agrupa els clients segons què compren, sense saber quins grups hi haurà.</li><li>Un programa aprèn a llegir números escrits a mà amb 60 000 imatges que indiquen quin número és.</li></ol>', r: 'a) per reforç: guanyar o perdre fa de premi o càstig ; b) no supervisat: no hi ha etiquetes ; c) supervisat: cada imatge té la resposta correcta'},
+  ]},
+  a3: {nom: 'Usar bé la IA', l: [
+    {n: 1, e: '<p>Millora aquesta instrucció: «Fes-me un resum de l\'electrònica digital». Afegeix-hi context, format i límits.</p>', r: 'Exemple: «Som alumne de 4t d\'ESO i dijous tenc una prova. Resumeix en 5 punts què són les portes AND, OR i NOT, amb un exemple quotidià de cada una. No facis servir mapes de Karnaugh. Acaba amb 3 preguntes perquè em posi a prova.»'},
+    {n: 2, e: '<p>Demanes a un xatbot tres llibres sobre el teu poble i et dona títols, autors i anys. Pots posar-los directament a la bibliografia? Què has de fer?</p>', r: 'No. Podrien ser al·lucinacions. S\'ha de cercar cada llibre al catàleg de biblioteques o a una llibreria i citar només els que existeixen i has consultat.'},
+    {n: 3, e: '<p>Has fet servir una IA per corregir la redacció d\'una memòria tècnica, amb permís del professor. Escriu la nota que hi afegiries.</p>', r: 'Exemple: «He utilitzat (nom de l\'eina) per corregir l\'ortografia i la puntuació dels apartats 2 i 3. Les idees, els càlculs i els dibuixos són meus i he revisat tots els canvis.»'},
+  ]},
+  a4: {nom: 'Ètica i llei', l: [
+    {n: 1, e: '<p>Una empresa entrena una IA per triar currículums amb les contractacions dels darrers deu anys. En aquells anys gairebé només va contractar homes. Quin problema hi haurà? Qui n\'és responsable?</p>', r: 'La IA aprendrà que «ser home» és un bon senyal i descartarà dones: és un biaix de gènere. La responsabilitat és de les persones i de l\'empresa, no de la màquina. És un ús d\'alt risc segons la llei europea.'},
+    {n: 2, e: '<p>T\'arriba un vídeo on el batle del teu poble insulta els veïnats. Escriu tres comprovacions que faries abans de compartir-lo.</p>', r: 'Mirar qui l\'ha publicat primer, cercar si en parlen mitjans fiables, i comprovar els comptes oficials de l\'Ajuntament. Si no es pot confirmar, no es comparteix.'},
+    {n: 3, e: '<p>Classifica segons el nivell de risc de la llei europea: un videojoc, un xatbot d\'una botiga, una IA que decideix qui entra a una universitat i una IA que puntua els ciutadans pel seu comportament.</p>', r: 'Videojoc: risc mínim ; xatbot: risc limitat (ha d\'avisar que és una màquina) ; accés a la universitat: alt risc ; puntuar ciutadans: prohibit'},
+    {n: 4, e: '<p>Escriu dues coses que pots fer tu per reduir l\'impacte ambiental de la IA.</p>', r: 'Exemples: no generar vídeos o imatges per entreteniment sense motiu, usar un cercador o la llibreta quan basta, fer una bona instrucció en lloc de repetir-la deu vegades, allargar la vida dels aparells.'},
+  ]},
+  repas: {nom: 'Repàs', l: [
+    {n: 1, t: 'a1-regles', tt: 'Apartat 1', e: '<p>Un semàfor canvia cada 40 segons. Un altre observa el trànsit amb càmeres i aprèn quins temps redueixen les cues. Quin fa servir IA? Per què?</p>', r: 'El segon, perquè aprèn de les dades del trànsit. El primer només segueix una regla fixa.'},
+    {n: 2, t: 'a1-hist', tt: 'Apartat 1', e: '<p>Ordena de més antic a més nou i explica en una frase per què va ser important cada fita: Deep Blue, Conferència de Dartmouth, ChatGPT, ELIZA, AlphaGo.</p>', r: 'Dartmouth (1956): neix el nom d\'intel·ligència artificial ; ELIZA (1966): primer xatbot ; Deep Blue (1997): guanya el campió mundial d\'escacs ; AlphaGo (2016): guanya un dels millors jugadors de go aprenent de partides ; ChatGPT (2022): la IA generativa arriba a tothom'},
+    {n: 3, t: 'a2-mde', tt: 'Apartat 2', e: '<p>Defineix <b>dades</b>, <b>entrenament</b> i <b>model</b> amb l\'exemple d\'una IA que reconeix fulles d\'arbres.</p>', r: 'Dades: fotos de fulles amb el nom de l\'arbre. Entrenament: el programa s\'ajusta fins que encerta el nom de les fotos. Model: el programa resultant, que pot dir de quin arbre és una fulla nova.'},
+    {n: 4, t: 'a2-tipus', tt: 'Apartat 2', e: '<p>Quina diferència hi ha entre aprenentatge supervisat i no supervisat? Posa un exemple de cada un.</p>', r: 'En el supervisat les dades porten la resposta correcta (correus etiquetats com a brossa o normals). En el no supervisat no n\'hi ha, i el programa cerca grups semblants (agrupar cançons per com sonen).'},
+    {n: 5, t: 'a3-par', tt: 'Apartat 3', e: '<p>Què és una al·lucinació d\'una IA? Per què diem que la IA no menteix?</p>', r: 'És una afirmació falsa escrita amb seguretat. No menteix perquè no té intenció d\'enganyar: escriu les paraules més probables sense comprovar si són certes.'},
+    {n: 6, t: 'a4-priv', tt: 'Apartat 4', e: '<p>Un company vol pujar a un xatbot la foto del butlletí de notes d\'una amiga perquè li expliqui els resultats. Què li diries?</p>', r: 'Que no ho faci: són dades personals d\'una altra persona i no té permís. Pot escriure la pregunta sense el nom, la foto ni l\'institut.'},
+    {n: 7, t: 'a4-llei', tt: 'Apartat 4', e: '<p>Anomena els quatre nivells de risc del Reglament europeu i posa un exemple de cada un.</p>', r: 'Prohibit (puntuar ciutadans) ; alt risc (triar currículums) ; risc limitat (xatbots i <i>deepfakes</i>, que s\'han d\'identificar) ; risc mínim (filtre de correu brossa)'},
+    {n: 8, t: 'debat', tt: 'Debat', e: '<p>Escriu un argument a favor i un en contra de construir un centre de dades a Mallorca. Cada un ha de tenir una afirmació, una dada i una conclusió.</p>', r: 'Resposta oberta. Comprova que cada dada té una font i que la conclusió es dedueix de la dada.'},
+  ]},
+};
+
+/* ---------- Dades: preguntes ràpides (la primera opció és la correcta) ---------- */
+const QZ = {
+  a1: [
+    ['Què diferencia un programa amb IA d\'un de tradicional?', ['Que aprèn patrons a partir de dades', 'Que funciona sense electricitat', 'Que no s\'equivoca mai'], 'El tradicional només segueix les regles que algú ha escrit.'],
+    ['Quin d\'aquests aparells segueix regles fixes?', ['Un temporitzador de reg', 'Un traductor automàtic', 'Un filtre de correu brossa'], 'El temporitzador obre l\'aigua a l\'hora programada. No aprèn res.'],
+    ['Què feia ELIZA per respondre?', ['Buscar paraules clau i fer-ne una pregunta', 'Comprendre els sentiments', 'Cercar la resposta a internet'], 'Era un mirall: retornava les teves pròpies paraules.'],
+    ['Què va fer Deep Blue el 1997?', ['Guanyar Kasparov als escacs', 'Conduir un cotxe', 'Escriure un llibre'], 'Va ser la primera màquina que va guanyar un matx al campió del món.'],
+  ],
+  a2: [
+    ['Què és el model?', ['El programa resultant de l\'entrenament', 'La llista de fotos', 'L\'ordinador on s\'executa'], 'És el que fas servir després, amb casos nous.'],
+    ['Per què es prova el model amb fotos que no ha vist?', ['Per saber si ha après de veritat', 'Per estalviar memòria', 'Perquè les altres s\'han esborrat'], 'Encertar les mateixes fotos de l\'entrenament no demostra res, com una prova amb les respostes damunt la taula.'],
+    ['Un robot rep punts cada vegada que camina sense caure. Quin aprenentatge és?', ['Per reforç', 'Supervisat', 'No supervisat'], 'Aprèn amb premis i càstigs.'],
+    ['Si a l\'entrenament només hi ha cans grans, què passa?', ['Que fallarà sovint amb els petits', 'Que aprendrà més ràpid i millor', 'Res, un ca és un ca'], 'El model només sap el que li han ensenyat.'],
+  ],
+  a3: [
+    ['Com escriu un model de llenguatge?', ['Afegint cada vegada una paraula probable', 'Copiant pàgines senceres d\'una enciclopèdia', 'Pensant com una persona'], 'Per això pot sonar molt bé i ser fals.'],
+    ['Un xatbot et dona un enllaç a un estudi. Què has de fer?', ['Obrir-lo i comprovar que existeix i diu això', 'Copiar-lo a la bibliografia', 'Demanar-li si n\'està segur'], 'Pot ser inventat. Demanar-li-ho a ell mateix no és comprovar-ho.'],
+    ['Quina instrucció és millor?', ['«Explica\'m la llei d\'Ohm en 5 línies per a 4t d\'ESO, amb un exemple»', '«Explica\'m coses d\'electricitat»', '«Ohm»'], 'Diu el tema, el nivell, la llargada i el format.'],
+    ['Has usat IA en un treball on estava permesa. Què has de fer?', ['Dir quina eina i per a què', 'No dir res si queda bé', 'Posar el xatbot com a company de grup'], 'La transparència és part de l\'ús responsable.'],
+  ],
+  a4: [
+    ['D\'on ve gairebé sempre el biaix d\'una IA?', ['De les dades i de les decisions de les persones', 'De la mala voluntat de la màquina', 'De la velocitat d\'internet'], 'La màquina repeteix els desequilibris de les dades.'],
+    ['Què has de fer si et circula un vídeo sospitós?', ['Comprovar-ne l\'origen abans de compartir-lo', 'Compartir-lo i demanar si és cert', 'Mirar si té molts m\'agrada'], 'Compartir-lo, encara que sigui per demanar, ja l\'escampa.'],
+    ['Segons la llei europea, puntuar els ciutadans pel seu comportament social és...', ['Prohibit', 'D\'alt risc', 'De risc mínim'], 'És un dels usos que Europa considera inacceptables.'],
+    ['Què ha de fer un xatbot segons la llei europea?', ['Deixar clar que és una màquina', 'Tenir nom de persona', 'Respondre en menys d\'un segon'], 'És una obligació de transparència.'],
+  ],
+};
+
+/* ---------- Dades: jocs de classificar ---------- */
+/* [text, foto o emoji, índex de l'opció correcta, explicació] */
+const JOCS = {
+  ia: {t: 'Regles o IA?', ops: ['⚙️ Segueix regles', '🧠 Ha après de dades'], l: [
+    ['Un semàfor que canvia de color cada 40 segons.', 'f-semafor.jpg', 0, 'Només compta el temps. Fa sempre el mateix.'],
+    ['Una plataforma que et recomana sèries.', 'f-series.jpg', 1, 'Compara què mires tu amb què miren milions de persones.'],
+    ['Una alarma que s\'activa si algú obre la porta i no escriu el codi.', 'f-alarma.jpg', 0, 'És una regla: SI s\'obre la porta I no hi ha codi, sona.'],
+    ['Un altaveu que entén «posa música», ho digui qui ho digui.', 'f-altaveu.jpg', 1, 'Ha après amb moltes hores de veus diferents.'],
+    ['Braços robòtics que repeteixen el mateix moviment en cada cotxe.', 'f-robots.jpg', 0, 'És un moviment programat. Un robot no té per què tenir IA.'],
+    ['Un filtre de correu que millora quan marques missatges com a brossa.', 'f-spam.jpg', 1, 'Cada missatge que marques és un exemple nou per aprendre.'],
+    ['Un taxi que condueix sol i distingeix persones, bicicletes i cotxes.', 'f-cotxe.jpg', 1, 'Ha après a reconèixer-los amb moltíssimes imatges de carrer.'],
+  ]},
+  tipus: {t: 'Quin tipus d\'aprenentatge?', ops: ['Supervisat', 'No supervisat', 'Per reforç'], l: [
+    ['Un programa mira milers de radiografies on un metge ha marcat si hi ha fractura.', '🩻', 0, 'Cada radiografia porta la resposta correcta.'],
+    ['Una IA juga contra ella mateixa i suma punts quan guanya.', '♟️', 2, 'El punt és el premi. Ningú li diu quina jugada és bona.'],
+    ['Un servei de música ajunta cançons que sonen semblant, sense saber-ne l\'estil.', '🎧', 1, 'No hi ha etiquetes: el programa fa els grups.'],
+    ['Un robot aspirador rep punts si neteja sense xocar.', '🧹', 2, 'Aprèn amb premis i càstigs.'],
+    ['Un programa prediu el preu d\'un pis a partir de milers de pisos amb el preu conegut.', '🏠', 0, 'El preu de cada pis és l\'etiqueta.'],
+    ['Un banc cerca moviments estranys que no s\'assemblen a cap grup.', '💳', 1, 'Ningú ha etiquetat els moviments: cerca els que queden fora dels grups.'],
+  ]},
+  us: {t: 'Quin ús és?', ops: ['🟢 Bon ús', '🟡 Depèn: demana-ho', '🔴 No'], l: [
+    ['Demanar-li que t\'expliqui d\'una altra manera el principi de Pascal.', '💡', 0, 'T\'ajuda a entendre-ho. Després fes-ne un exercici tot sol.'],
+    ['Copiar la solució d\'una activitat lliurable i entregar-la com a teva.', '📋', 2, 'És fer trampa i no aprens res. A la prova es nota.'],
+    ['Fer-te preguntes per repassar abans d\'un examen.', '❓', 0, 'És com tenir algú que et pregunta la lliçó. Comprova les respostes amb els apunts.'],
+    ['Corregir l\'ortografia de la memòria tècnica.', '✍️', 1, 'Demana si està permès i, si ho fas, digues-ho a la memòria.'],
+    ['Pujar una foto dels companys perquè en faci un vídeo divertit.', '📸', 2, 'La seva imatge és seva. Sense permís no es pot fer.'],
+    ['Generar una imatge per a la portada d\'un treball.', '🎨', 1, 'Demana-ho abans i escriu que està feta amb IA. Potser una foto teva és millor.'],
+    ['Explicar-li un problema personal greu en lloc de dir-ho a ningú.', '💬', 2, 'No et coneix i es pot equivocar. Parla amb algú de confiança: família, tutor o orientador.'],
+    ['Demanar-li idees per al projecte de taller i triar i millorar tu la solució.', '🛠️', 0, 'Bona manera de començar, si decideixes tu i ho pots justificar.'],
+  ]},
+  risc: {t: 'Quin nivell de risc?', ops: ['⛔ Prohibit', '⚠️ Alt risc', '🏷️ Limitat', '✅ Mínim'], l: [
+    ['Una IA que filtra el correu brossa.', '📧', 3, 'No afecta els drets de ningú. No té obligacions especials.'],
+    ['Una càmera que endevina les emocions dels alumnes a classe.', '😐', 0, 'Reconèixer emocions a l\'escola o a la feina està prohibit, tret de motius mèdics o de seguretat.'],
+    ['Una IA que tria quins currículums passen a l\'entrevista.', '📄', 1, 'Pot deixar algú sense feina. S\'ha de controlar i ha de poder intervenir-hi una persona.'],
+    ['El xatbot d\'atenció al client d\'una botiga.', '💬', 2, 'Ha de quedar clar que parles amb una màquina.'],
+    ['Una IA que posa la nota de les proves d\'accés a la universitat.', '🎓', 1, 'Pot decidir el futur d\'una persona. És d\'alt risc.'],
+    ['Un vídeo publicitari amb la cara d\'un actor feta amb IA.', '🎬', 2, 'Es permet amb condicions, però s\'ha d\'indicar que és artificial. A més, fa falta el permís de l\'actor.'],
+    ['Un govern que resta punts als ciutadans per com es comporten.', '📉', 0, 'La puntuació social està prohibida.'],
+    ['Els enemics d\'un videojoc que s\'adapten a com jugues.', '🎮', 3, 'Risc mínim.'],
+  ]},
+};
+
+/* ---------- Dades: història ---------- */
+const HIST = [
+  ['1950', 'Turing', 'h-turing.jpg', 'Retrat d\'Alan Turing', 'Alan Turing es demana si les màquines poden pensar', 'Proposa una prova, el <b>test de Turing</b>: si parles per escrit amb una màquina i no saps distingir-la d\'una persona, la màquina passa la prova. També diu que les màquines podrien <b>aprendre</b> de l\'experiència.'],
+  ['1956', 'Dartmouth', 'h-mccarthy.jpg', 'John McCarthy davant un ordinador antic', 'La IA ja té nom', 'John McCarthy organitza la Conferència de Dartmouth i anomena el nou camp <b>intel·ligència artificial</b>. Els investigadors volen màquines que raonin, parlin i juguin als escacs.'],
+  ['1966', 'ELIZA', 'h-eliza.jpg', 'Pantalla amb una conversa amb ELIZA', 'El primer xatbot', 'Joseph Weizenbaum crea <b>ELIZA</b> al MIT. Imita un psicòleg amb trucs senzills i sorprèn tothom. La pots provar a l\'<a href="#a1-eliza">apartat 1.4</a>.'],
+  ['1997', 'Deep Blue', 'h-deepblue.jpg', 'Garri Kaspàrov juga als escacs contra Deep Blue', 'Una màquina guanya el campió del món d\'escacs', 'El superordinador <b>Deep Blue</b> d\'IBM guanya Garri Kaspàrov. Analitzava uns 200 milions de posicions per segon. No aprenia: era <b>força bruta</b> i regles.'],
+  ['2012', 'Imatges', 'h-alexnet.jpg', 'Un moix persa blanc', 'Les màquines aprenen a mirar', '<b>AlexNet</b>, una xarxa neuronal, redueix molt els errors en reconèixer imatges. Comença l\'època de l\'aprenentatge profund, que avui desbloqueja el mòbil amb la cara.'],
+  ['2016', 'AlphaGo', 'h-alphago.jpg', 'Lee Sedol pensa una jugada de go', 'AlphaGo guanya Lee Sedol', 'El go té més posicions possibles que àtoms té l\'univers: no es pot fer amb força bruta. <b>AlphaGo</b> aprèn de partides humanes i després juga contra ell mateix, amb <b>aprenentatge per reforç</b>.'],
+  ['2022', 'ChatGPT', 'f-chatgpt.jpg', 'Quadre de text de ChatGPT', 'La IA generativa arriba a tothom', 'Des del 2020 els models ja escriuen i dibuixen, però amb <b>ChatGPT</b> qualsevol persona hi pot parlar. La IA passa de classificar a <b>crear</b>, i obre debats nous sobre veritat, autoria i feina.'],
+];
+
+/* ---------- Dades: piràmide de risc ---------- */
+const LLEI = [
+  ['Prohibit', '#990000', '⛔ Risc inacceptable: prohibit', ['Puntuar els ciutadans pel seu comportament.', 'Manipular les persones perquè es facin mal.', 'Reconèixer emocions a l\'escola o a la feina.', 'Crear imatges íntimes falses d\'una persona sense permís (des del desembre de 2026).'], 'No es poden usar a la Unió Europea.'],
+  ['Alt risc', '#cc0000', '⚠️ Alt risc: controls estrictes', ['Decidir qui entra en un centre educatiu o posar notes.', 'Triar persones per a una feina.', 'Decidir si et donen un crèdit.', 'Ajudar en un diagnòstic mèdic.'], 'Han de tenir dades de qualitat, documentació i <b>supervisió humana</b>.'],
+  ['Limitat', '#ea9999', '🏷️ Risc limitat: transparència', ['Xatbots.', 'Imatges, àudios i vídeos fets amb IA, com els <i>deepfakes</i>.'], 'T\'han d\'avisar que parles amb una màquina o que el contingut és artificial.'],
+  ['Mínim', '#f4cccc', '✅ Risc mínim: sense obligacions especials', ['Filtres de correu brossa.', 'Videojocs.', 'Recomanacions de música.'], 'És el cas de la majoria d\'aplicacions.'],
+];
+
+/* ---------- Dades: personatges del debat ---------- */
+const PERS = [
+  {n: 'Marta Ferrer', p: 'si', o: 'Directora d\'expansió de Helix Data', f: 'Estudis universitaris d\'enginyeria i direcció d\'empreses', b: 'Vaig néixer a Palma i ara obr centres de dades en diversos països. Vull que l\'illa on vaig créixer no visqui només del turisme.', d: ['Aura portaria 1,8 M€ l\'any i feina durant l\'obra.', 'Les dades dels europeus s\'han de quedar a Europa.', 'Hi haurà una aula d\'IA i beques per al jovent.'], c: 'Parla de feina per al poble, però els 600 llocs són només durant l\'obra. Diu que el projecte és verd, però la planta solar en cobreix un 13 %.', a: 'Toni Mas, Nil Coll', r: 'Pep Oliver, Carme Vidal', q: 'Les dades han de viure en algun lloc. Per què no aquí?'},
+  {n: 'Toni Mas', p: 'si', o: 'Regidor d\'Hisenda i Urbanisme de Biniverd', f: 'FP de grau superior d\'Administració i Finances', b: 'Som fill del poble. Veig com el jovent marxa perquè aquí no hi ha feina qualificada, i el pavelló fa dos anys que és tancat perquè no hi ha doblers.', d: ['1,8 M€ l\'any són el 20 % del pressupost: pavelló, escoleta i beques.', 'Feina tecnològica perquè el jovent no hagi de marxar.', 'És millor negociar ara les condicions que esperar que ens ho imposin.'], c: 'A la campanya va prometre «aigua per a tothom». A més, la finca on es construiria és del seu cunyat.', a: 'Marta Ferrer, Nil Coll', r: 'Pep Oliver, Carme Vidal', q: 'Amb bones intencions no es paga la coberta del pavelló.'},
+  {n: 'Nil Coll', p: 'si', o: 'Creador de contingut amb 85 000 seguidors', f: 'Cicle superior de Desenvolupament d\'Aplicacions, deixat a segon curs', b: 'Grav des de la meva habitació i faig servir IA per editar i traduir els vídeos. M\'ha permès viure del que m\'agrada sense marxar del poble.', d: ['La IA obre oportunitats a la gent jove des de qualsevol poble.', 'L\'aula d\'IA i les beques no es poden rebutjar.', 'Oposar-se a la tecnologia és quedar-se enrere.'], c: 'Fa un any va fer viral un vídeo contra la falta d\'aigua i la construcció en sòl rústic. I un <i>deepfake</i> seu li va fer perdre patrocinadors.', a: 'Marta Ferrer, Toni Mas', r: 'Aina Pons, Carme Vidal', q: 'Som la prova que des d\'un poble es pot arribar a tot el món.'},
+  {n: 'Laia Serra', p: 'cond', o: 'Investigadora en IA a la universitat', f: 'Matemàtiques, màster en IA i doctorat en Informàtica', b: 'Dirigesc un grup que desenvolupa IA per detectar càncer de pell. Estic cansada que els científics hagin de marxar per trobar ordinadors potents.', d: ['La IA pot salvar vides i ajudar a gestionar l\'aigua.', 'Tenir els servidors a prop protegeix les dades sanitàries.', 'Sí, però amb transparència i un comitè d\'ètica amb veïnat.'], c: 'El seu grup rep 400 000 € de Helix Data. I fa dos anys va signar un manifest per aturar els grans centres de dades.', a: 'Jaume Riera', r: 'Carme Vidal, Aina Pons', q: 'La IA no és bona ni dolenta: depèn de qui la controla i de com.'},
+  {n: 'Jaume Riera', p: 'cond', o: 'Metge de família de Biniverd', f: 'Medicina, especialitat de Medicina Familiar', b: 'Fa 30 anys que som el metge del poble. Hi ha setmanes d\'espera i el dermatòleg només ve un dia al mes.', d: ['La IA pot accelerar diagnòstics i reduir llistes d\'espera.', 'El poble tendria tecnologia que ara només tenen els grans hospitals.', 'Condicions: dades anònimes i decisió final d\'un metge.'], c: 'Repeteix que els xatbots fan més mal que bé. I el conveni obliga a compartir dades dels pacients, i no els ho ha demanat.', a: 'Laia Serra', r: 'Aina Pons, Carme Vidal', q: 'Un algoritme no m\'ha de substituir, però m\'ha d\'ajudar a arribar a temps.'},
+  {n: 'Pep Oliver', p: 'no', o: 'Pagès i president de la cooperativa agrícola', f: 'EGB i cursos agraris', b: 'Som la quarta generació de pagesos. Els darrers tres estius he vist baixar el nivell del pou un metre cada any.', d: ['L\'aigua és per a les persones i el camp, no per refredar ordinadors.', 'Perdre 60 ha de sòl agrícola és irreversible.', 'La feina qualificada no serà per a la gent del poble.'], c: 'Fa servir un dron amb IA i un reg intel·ligent, que funcionen en centres com Aura. I va vendre 8 ha seves per a un parc solar.', a: 'Carme Vidal, Aina Pons', r: 'Toni Mas, Marta Ferrer', q: 'Estic a favor de poder beure aigua a l\'agost.'},
+  {n: 'Aina Pons', p: 'no', o: 'Recepcionista d\'hotel i delegada sindical', f: 'Batxillerat; estudia Relacions Laborals a distància', b: 'Fa 17 anys que som recepcionista. He vist com s\'automatitzava l\'entrada dels clients i ara la direcció parla de xatbots.', d: ['Aura alimentarà la IA que substituirà feines de l\'illa.', 'La riquesa se\'n va a Dublín i aquí queden els costos.', 'La IA a la feina s\'ha de negociar: formació i repartiment.'], c: 'El sindicat fa servir xatbots per redactar comunicats. I el sindicat de la construcció ja ha pactat amb Helix els llocs de l\'obra.', a: 'Pep Oliver, Carme Vidal', r: 'Marta Ferrer, Nil Coll', q: 'Si la màquina fa la feina, qui cobra el sou?'},
+  {n: 'Carme Vidal', p: 'no', o: 'Portaveu d\'Aigua Viva i professora de Biologia', f: 'Biologia i màster en Gestió de Recursos Hídrics', b: 'Fa deu anys que mesur amb l\'alumnat la qualitat de l\'aigua dels pous. Sempre aport dades.', d: ['L\'aqüífer està sobreexplotat i Aura hi afegiria un 48 % del consum del poble.', 'La planta solar només cobreix el 13 % de l\'energia.', 'En casos reals costa saber quanta aigua gasten aquestes empreses.'], c: 'Va fer els cartells de la campanya amb un generador d\'imatges. I el seu IES rebria l\'aula d\'IA i les beques.', a: 'Pep Oliver, Aina Pons', r: 'Marta Ferrer, Toni Mas', q: 'Els núvols de dades no plouen: beuen.'},
+];
+
+/* ---------- Vistes ---------- */
+const CAMI = [['a1', 'Què és la IA?', 'Regles, dades i història'], ['a2', 'Com aprèn?', 'Entrena un model i un robot'], ['a3', 'Usar-la bé', 'Instruccions, errors i ús a classe'], ['a4', 'Ètica i llei', 'Biaixos, privacitat, energia i normes']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'debat', 'repas'];
+const TITOL = {inici: 'Portada', a1: '1. Què és la IA?', a2: '2. Com aprèn?', a3: '3. Usar-la bé', a4: '4. Ètica i llei', debat: '🗣️ Debat', repas: '🔁 Repàs'};
+
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+$('#dlgFig').addEventListener('click', e => { if (e.target === $('#dlgFig')) $('#dlgFig').close(); });
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra una resposta</button></div><div class="r" hidden><b>R:</b> ${x.r}</div></div></li>`;
+  }).join('');
+  const rtx = R.map(([a, b]) => a === b ? a : `${a} ${b - a === 1 ? 'i' : 'a'} ${b}`).join(', ');
+  const tit = d.dataset.tit || (d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom);
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt && !d.dataset.tit ? B.nom + (/^ex/.test(bloc) ? `: ${rtx}` : '') + ' - ' : ''}${sel.length === 1 ? '1 exercici. Fes-lo' : sel.length + ' exercicis. Fes-los'} a la llibreta i després comprova la resposta.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra una resposta' : '🙈 Amaga la resposta';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible = e => !e.closest('.vista').hidden;
+const tx = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}">${s}</text>`;
+const copia = (b, t) => { const ok = () => { const v = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = '✔ Copiat'; setTimeout(() => b.textContent = v, 1600); };
+  const vell = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, vell); else vell(); };
+
+/* ---------- Portada: la xarxa que classifica ---------- */
+(function () {
+  const svg = $('#svgPortada'), F = [['p-c2', 0, 97], ['p-d1', 1, 98], ['p-t2', 0, 91], ['p-t4', 1, 88]];
+  const C = [[222, [70, 140, 210, 280]], [302, [50, 112, 175, 238, 300]], [382, [105, 175, 245]]];
+  let h = '';
+  for (let k = 0; k < 2; k++) C[k][1].forEach((y, i) => C[k + 1][1].forEach((z, j) => h += `<path class="cx" d="M${C[k][0]} ${y}L${C[k + 1][0]} ${z}" data-k="${k}" data-i="${i}" data-j="${j}"/>`));
+  C[0][1].forEach(y => h = `<path class="cx" d="M170 175L${C[0][0]} ${y}"/>` + h);
+  C[2][1].forEach(y => h += `<path class="cx" d="M${C[2][0]} ${y}L432 125M${C[2][0]} ${y}L432 225"/>`);
+  C.forEach(([x, ys]) => ys.forEach(y => h += `<circle class="nu" cx="${x}" cy="${y}" r="15"/>`));
+  svg.innerHTML = h + `<image id="poI" x="12" y="96" width="158" height="158" preserveAspectRatio="xMidYMid slice"/><rect x="12" y="96" width="158" height="158" fill="none" stroke="#000" stroke-width="3"/>` + tx(91, 280, 'Foto nova') + `<g id="poS"></g>`;
+  const cx = [...svg.querySelectorAll('.cx')], nu = [...svg.querySelectorAll('.nu')]; let i = 0;
+  function pinta() {
+    const [f, q, p] = F[i % F.length]; i++;
+    $('#poI').setAttribute('href', DIR + f + '.jpg');
+    cx.forEach((e, n) => e.classList.toggle('on', (n * 7 + i * 5) % 4 === 0)); nu.forEach((e, n) => e.classList.toggle('on', (n * 5 + i * 3) % 3 === 0));
+    $('#poS').innerHTML = ['Moix', 'Ca'].map((t, k) => `<rect x="432" y="${k ? 200 : 100}" width="126" height="50" fill="${k === q ? '#cc0000' : '#fff'}" stroke="#000" stroke-width="3"/>` + tx(495, k ? 231 : 131, `${t} ${k === q ? p : 100 - p} %`, {fs: 19, c: k === q ? '#fff' : '#000'})).join('');
+  }
+  pinta(); if (!QUIET) setInterval(() => { if (visible(svg)) pinta(); }, 2600);
+})();
+
+/* ---------- Jocs de classificar ---------- */
+$$('[data-joc]').forEach(d => {
+  const J = JOCS[d.dataset.joc]; let i = 0, ok = 0, fet = false; d.className = 'jocc';
+  function pinta() {
+    if (i >= J.l.length) {
+      d.innerHTML = `<div class="jof"><span class="emo" aria-hidden="true">${ok === J.l.length ? '🏆' : '👏'}</span><div><b>${ok} de ${J.l.length} a la primera</b><p>${ok === J.l.length ? 'Perfecte!' : 'Torna-ho a provar i intenta fer-les totes bé.'}</p><button type="button" class="boto prim">↺ Torna a començar</button></div></div>`;
+      d.querySelector('button').onclick = () => { i = ok = 0; pinta(); }; return;
+    }
+    const [t, f, r, e] = J.l[i]; fet = false; let primer = true;
+    d.innerHTML = `<div class="joi">${/\.jpg$/.test(f) ? `<img src="${DIR}${f}" alt="">` : `<span aria-hidden="true">${f}</span>`}</div><div class="jod"><p class="jon"><span>${J.t}</span><span>${i + 1} de ${J.l.length}</span></p><p class="jot">${t}</p><div class="joo">${J.ops.map((o, k) => `<button type="button" class="boto" data-k="${k}">${o}</button>`).join('')}</div><p class="joe" aria-live="polite"></p><button type="button" class="boto prim seg1" hidden>${i + 1 < J.l.length ? 'Següent ▶' : 'Veure el resultat ▶'}</button></div>`;
+    const E = d.querySelector('.joe');
+    d.querySelectorAll('.joo button').forEach(b => b.onclick = () => {
+      if (fet) return; const be = +b.dataset.k === r; b.classList.add(be ? 'be' : 'mal');
+      if (be) { fet = true; if (primer) ok++; E.className = 'joe ok'; E.textContent = '✔ ' + e; d.querySelectorAll('.joo button').forEach(x => x.disabled = x !== b); d.querySelector('.seg1').hidden = false; }
+      else { primer = false; b.disabled = true; E.className = 'joe ko'; E.textContent = 'No és aquesta. Torna-ho a pensar.'; }
+    });
+    d.querySelector('.seg1').onclick = () => { i++; pinta(); };
+  }
+  pinta();
+});
+
+/* ---------- Filtre de correu brossa: regla i classificador bayesià entrenat amb 20 missatges ---------- */
+(function () {
+  const net = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w.length > 3);
+  const B = ['Has guanyat un premi, clica a l\'enllaç', 'Premi exclusiu: clica ara i guanya un mòbil', 'El teu compte serà bloquejat, verifica la contrasenya', 'Verifica el teu compte bancari en aquest enllaç', 'Guanya diners ràpid des de casa', 'Oferta gratis només avui, clica ara', 'Últim avís: paga la multa en aquest enllaç', 'Mòbil gratis per als primers cent', 'Has estat seleccionat per guanyar diners', 'Urgent: el teu paquet està bloquejat, paga ara'];
+  const N = ['Demà hi ha examen de tecnologia', 'La reunió de famílies és dimarts', 'T\'envii els apunts de la classe de tecnologia', 'La biblioteca obre dimarts horabaixa', 'Recorda portar el material del taller', 'Quedam demà per acabar el treball', 'El museu ofereix visites per a alumnes', 'Taller de robòtica per a alumnes de quart', 'Ja he penjat les notes de la classe', 'Portau la bata per al taller de dijous'];
+  const compta = L => { const m = {}; let t = 0; L.forEach(s => net(s).forEach(w => { m[w] = (m[w] || 0) + 1; t++; })); return [m, t]; };
+  const [mb, tb] = compta(B), [mn, tn] = compta(N), V = new Set([...Object.keys(mb), ...Object.keys(mn)]).size;
+  const pes = w => (mb[w] || mn[w]) ? Math.log(((mb[w] || 0) + .5) / (tb + V * .5) / (((mn[w] || 0) + .5) / (tn + V * .5))) : 0;
+  const M = ['Has guanyat un premi! Clica aquí abans de 24 hores', 'Taller de robòtica gratis per a alumnes a la biblioteca', 'El teu compte està bloquejat: verifica la contrasenya', 'Demà hi ha examen, repassau els apunts', 'Oferta: mòbil gratis si clica ara'];
+  $('#spL').innerHTML = M.map(t => `<button type="button">${t}</button>`).join(''); const bs = $$('#spL button');
+  const ver = (e, b) => { e.className = 'vere ' + (b ? 'br' : 'no'); e.textContent = b ? '🗑️ Brossa' : '📥 Normal'; };
+  function mira(t) {
+    const r = /gratis|oferta/i.test(t), W = [...new Set(net(t))].map(w => [w, pes(w)]).filter(x => x[1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6), s = W.reduce((a, x) => a + x[1], 0), m = s > 0;
+    ver($('#spR'), r); ver($('#spM'), m);
+    $('#spB').innerHTML = W.length ? '<div class="spc"><span>◀ normal</span><span>brossa ▶</span></div>' + W.map(([w, p]) => { const a = Math.min(48, Math.abs(p) * 20); return `<div class="spx"><i class="${p > 0 ? 'br' : 'no'}" style="${p > 0 ? 'left' : 'right'}:50%;width:${a}%"></i><b style="${p > 0 ? 'right' : 'left'}:52%">${w}</b></div>`; }).join('') : '<p class="mini">No coneix cap d\'aquestes paraules: no pot saber què és.</p>';
+    $('#spO').innerHTML = !t.trim() ? 'Escriu un missatge.' : !W.length ? 'El model només ha vist 20 missatges. Amb paraules noves <b>no té pistes</b> i el deixa passar.' : r === m ? 'Els dos filtres coincideixen.' : r ? 'La regla el bloqueja per una sola paraula. El model mira <b>totes les paraules</b> i veu que s\'assembla als missatges normals.' : 'La regla no hi troba les seves paraules i el deixa passar. El model reconeix paraules que <b>ha vist sovint</b> en correu brossa.';
+  }
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); $('#spT').value = ''; mira(M[i]); });
+  $('#spT').addEventListener('input', e => { premut(bs, null); mira(e.target.value); }); bs[0].click();
+})();
+
+/* ---------- Història ---------- */
+(function () {
+  const d = $('#hist');
+  d.innerHTML = `<div class="hil" role="group" aria-label="Fites de la IA">${HIST.map(h => `<button type="button"><b>${h[0]}</b><span>${h[1]}</span></button>`).join('')}</div><div class="hid" aria-live="polite"><div class="hii"><img alt=""></div><div class="hit"><p class="hia"></p><h4></h4><p class="hip"></p></div></div>`;
+  const bs = [...d.querySelectorAll('.hil button')];
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); const h = HIST[i], im = d.querySelector('img'); im.src = DIR + h[2]; im.alt = h[3]; d.querySelector('.hia').textContent = h[0]; d.querySelector('h4').textContent = h[4]; d.querySelector('.hip').innerHTML = h[5]; });
+  bs[0].click();
+})();
+
+/* ---------- ELIZA en català ---------- */
+(function () {
+  const M = $('#elM'); let k = 0;
+  const gira = s => ' ' + s.replace(/[.!?¿¡]+$/, '').trim() + ' ';
+  const canvi = {em: 'et', 'm\'ha': 't\'ha', meu: 'teu', meva: 'teva', meus: 'teus', meves: 'teves', jo: 'tu', som: 'ets', soc: 'ets', sóc: 'ets', tenc: 'tens', tinc: 'tens', estic: 'estàs', puc: 'pots', vull: 'vols', he: 'has', faig: 'fas', vaig: 'vas', mi: 'tu'};
+  const volta = s => gira(s).split(' ').map(w => canvi[w.toLowerCase()] || w).join(' ').trim();
+  const R = [[/\bestic (.+)/i, x => `Per què creus que estàs ${x}?`, 'estic'], [/\bem sent[oc]? (.+)/i, x => `Fa molt de temps que et sents ${x}?`, 'em sent'], [/\bem preocupa (.+)/i, x => `Què és el que més et preocupa: ${x} o una altra cosa?`, 'em preocupa'], [/\bno puc (.+)/i, x => `Què passaria si poguessis ${x}?`, 'no puc'], [/\b(?:necessit|necessito|vull) (.+)/i, x => `Què canviaria si tinguessis això: ${x}?`, 'vull / necessit'],
+    [/\b(mare|pare|germana?|família|padrina?)\b/i, () => 'Parla\'m més de la teva família.', 'família'], [/\b(examen|deures|institut|nota|notes|professor[ae]?)\b/i, () => 'Com et fa sentir, l\'institut?', 'institut'], [/\b(robot|màquina|ia|eliza|ordinador)\b/i, () => 'Et preocupen les màquines?', 'màquina'], [/\bperquè\b/i, () => 'És aquesta la raó de veritat?', 'perquè'], [/^(hola|bon dia|ei)\b/i, () => 'Hola. Com et trobes avui?', 'hola'], [/^(sí|si|no)\b/i, () => 'Sembles molt segur. Per què?', 'sí / no']];
+  const D = ['Ho entenc. Continua, per favor.', 'Què et suggereix, això?', 'Pots posar-me un exemple?', 'I això com et fa sentir?'];
+  const posa = (t, q) => { const p = document.createElement('p'); p.className = q; p.textContent = t; M.appendChild(p); M.scrollTop = M.scrollHeight; };
+  posa('Hola, som ELIZA. Què et preocupa?', 'el');
+  $('#elP').textContent = 'Aquí veuràs quin truc ha fet servir.';
+  $('#elF').addEventListener('submit', e => {
+    e.preventDefault(); const t = $('#elT').value.trim(); if (!t) return; posa(t, 'jo'); $('#elT').value = '';
+    let r = null, c = ''; for (const [x, f, n] of R) { const m = t.match(x); if (m) { r = f(volta(m[1] || '')); c = n; break; } }
+    if (!r) r = D[k++ % D.length];
+    posa(r, 'el'); $('#elP').textContent = c ? `Truc: ha trobat «${c}» i ha aplicat una regla. No ha entès res.` : 'Truc: no ha trobat cap paraula clau i ha dit una frase que serveix per a tot.';
+  });
+})();
+
+/* ---------- Entrena un model (veí més proper) ---------- */
+(function () {
+  /* id, 0 moix / 1 ca, orelles punxegudes 0-10, morro llarg 0-10 (estimades a partir de la foto) */
+  const T = [['c1', 0, 6.4, 2], ['c2', 0, 8, 2.2], ['c3', 0, 5, .9], ['c4', 0, 9.6, 2.9], ['d1', 1, 1, 7], ['d2', 1, 1.6, 8.2], ['d3', 1, 8.4, 9], ['d4', 1, 2, 1.4], ['d5', 1, 9, 4.3], ['d6', 1, 6.3, 4.2]];
+  const P = [['t1', 0, 8.7, 2.3], ['t2', 0, 6.5, 1.3], ['t3', 1, 1.6, 6.8], ['t4', 1, 8.8, 6.4], ['t5', 1, 9.6, 4.8], ['t6', 1, 2.6, 1.2]];
+  const PS = [['Pocs exemples', ['c1', 'd1']], ['Només cans grossos', ['c1', 'c2', 'c3', 'c4', 'd1', 'd2', 'd3']], ['Dades variades', T.map(t => t[0])]];
+  const N = ['Moix', 'Ca'], K = ['#1155cc', '#cc0000'], KT = ['#dbe6fb', '#f9dede'];
+  let on = new Set(PS[1][1]);
+  const X = v => 50 + v * 37, Y = v => 350 - v * 33;
+  const pred = (a, b) => { let m = null, md = 1e9; T.forEach(t => { if (!on.has(t[0])) return; const d = (t[2] - a) ** 2 + (t[3] - b) ** 2; if (d < md) { md = d; m = t; } }); return m; };
+  $('#enP').innerHTML = PS.map(([n], i) => `<button type="button" class="boto" data-i="${i}">${n}</button>`).join('');
+  $('#enF').innerHTML = [0, 1].map(k => `<p class="enk" style="--k:${K[k]}">${k ? 'Cans' : 'Moixos'}</p><div class="enr">${T.filter(t => t[1] === k).map(t => `<button type="button" data-id="${t[0]}" aria-label="${N[k]} ${t[0].slice(1)}" style="--k:${K[k]}"><img src="${DIR}p-${t[0]}.jpg" alt=""></button>`).join('')}</div>`).join('');
+  function pinta() {
+    $$('#enF button').forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.id)));
+    $$('#enP button').forEach((b, i) => { const s = PS[i][1]; b.setAttribute('aria-pressed', s.length === on.size && s.every(x => on.has(x))); });
+    let h = '<defs>' + [...T, ...P].map(t => `<clipPath id="cp${t[0]}"><circle cx="${X(t[2])}" cy="${Y(t[3])}" r="19"/></clipPath>`).join('') + '</defs>';
+    const n = 40; if (on.size) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = (i + .5) * 10 / n, b = (j + .5) * 10 / n, m = pred(a, b); h += `<rect x="${X(a - 5 / n)}" y="${Y(b + 5 / n)}" width="9.6" height="8.6" fill="${KT[m[1]]}"/>`; }
+    h += `<path d="M50 ${Y(10)}V350H420" fill="none" stroke="#000" stroke-width="3"/>` + tx(235, 388, 'Orelles punxegudes ▶', {fs: 16}) + `<g transform="rotate(-90 22 185)">${tx(22, 190, 'Morro llarg ▶', {fs: 16})}</g>` + tx(52, 368, 'gens', {fs: 13, fw: 400, a: 'start'}) + tx(420, 368, 'molt', {fs: 13, fw: 400, a: 'end'});
+    T.forEach(t => { if (on.has(t[0])) h += `<image href="${DIR}p-${t[0]}.jpg" x="${X(t[2]) - 19}" y="${Y(t[3]) - 19}" width="38" height="38" clip-path="url(#cp${t[0]})"/><circle cx="${X(t[2])}" cy="${Y(t[3])}" r="19" fill="none" stroke="${K[t[1]]}" stroke-width="4"/>`; });
+    $('#svgEnt').innerHTML = h;
+    const ms = [...on].some(x => x[0] === 'c'), cs = [...on].some(x => x[0] === 'd'), R = P.map(t => pred(t[2], t[3])), ok = R.filter((m, i) => m && m[1] === P[i][1]).length;
+    $('#enT').innerHTML = P.map((t, i) => { const m = R[i], b = m && m[1] === t[1]; return `<figure class="${m ? (b ? 'be' : 'mal') : ''}"><img src="${DIR}p-${t[0]}.jpg" alt="${N[t[1]]} de prova"><figcaption>${m ? `${b ? '✔' : '✘'} Diu: ${N[m[1]].toLowerCase()}` : '?'}</figcaption></figure>`; }).join('');
+    const f = P.filter((t, i) => R[i] && R[i][1] !== t[1]);
+    $('#enO').innerHTML = !on.size ? 'Sense dades no hi ha model. Tria fotos.' : `Encerta <b>${ok} de 6</b>. ` + (!ms || !cs ? `Només ha vist ${ms ? 'moixos' : 'cans'}, i per a ell tot és un ${ms ? 'moix' : 'ca'}.` : ok === 6 ? 'Amb exemples variats, encerta fins i tot els cans petits.' : f.every(t => t[1]) && ![...on].some(x => ['d4', 'd5', 'd6'].includes(x)) ? 'Confon cans amb moixos perquè <b>no ha vist cap ca petit</b>. Afegeix-n\'hi i torna a mirar.' : 'Prova d\'afegir exemples semblants als que falla.');
+  }
+  $$('#enP button').forEach((b, i) => b.onclick = () => { on = new Set(PS[i][1]); pinta(); });
+  $$('#enF button').forEach(b => b.onclick = () => { const i = b.dataset.id; on.has(i) ? on.delete(i) : on.add(i); pinta(); });
+  pinta();
+})();
+
+/* ---------- Robot: aprenentatge per reforç (Q-learning) ---------- */
+(function () {
+  const W = 6, H = 4, INI = [0, 3], FI = [5, 0], AIG = ['2,3', '2,2', '4,1', '4,0', '1,0'], A = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  let Q, tot, be, pos, tim = null, ruta = [];
+  const id = (x, y) => y * W + x, aig = (x, y) => AIG.includes(x + ',' + y), fi = (x, y) => x === FI[0] && y === FI[1];
+  const millor = s => { const q = Q[s], m = Math.max(...q), l = [0, 1, 2, 3].filter(i => q[i] === m); return l[Math.random() * l.length | 0]; };
+  const reset = () => { Q = Array.from({length: W * H}, () => [0, 0, 0, 0]); tot = 0; be = []; pos = INI; ruta = []; };
+  const pas = (x, y, a) => [Math.min(W - 1, Math.max(0, x + A[a][0])), Math.min(H - 1, Math.max(0, y + A[a][1]))];
+  function intent() {
+    let [x, y] = INI, r = [[x, y]], fin = '';
+    for (let n = 0; n < 80 && !fin; n++) {
+      const s = id(x, y), a = Math.random() < .15 ? Math.random() * 4 | 0 : millor(s), [u, v] = pas(x, y, a);
+      const g = fi(u, v) ? 10 : aig(u, v) ? -10 : -.2; if (fi(u, v)) fin = 'be'; else if (aig(u, v)) fin = 'aigua';
+      Q[s][a] += .5 * (g + (fin ? 0 : .9 * Math.max(...Q[id(u, v)])) - Q[s][a]); x = u; y = v; r.push([x, y]);
+    }
+    tot++; be.push(fin === 'be' ? 1 : 0); return [r, fin];
+  }
+  const cami = () => { let [x, y] = INI, r = [[x, y]]; for (let n = 0; n < 24; n++) { const q = Q[id(x, y)]; if (q.every(v => v === q[0])) break; [x, y] = pas(x, y, q.indexOf(Math.max(...q))); r.push([x, y]); if (fi(x, y) || aig(x, y)) break; } return r; };
+  function pinta() {
+    let h = ''; const c = 80;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const q = Q[id(x, y)], m = Math.max(...q), ap = !aig(x, y) && !fi(x, y) && !q.every(v => v === q[0]);
+      h += `<rect x="${1 + x * c}" y="${1 + y * c}" width="${c}" height="${c}" fill="${aig(x, y) ? '#cfe2f3' : fi(x, y) ? '#d9ead3' : m > 0 ? `rgba(56,118,29,${Math.min(.38, m / 26).toFixed(2)})` : '#fff'}" stroke="#000" stroke-width="2"/>`;
+      if (aig(x, y)) h += tx(41 + x * c, 54 + y * c, '💧', {fs: 34}); else if (fi(x, y)) h += tx(41 + x * c, 54 + y * c, '🔌', {fs: 36});
+      else if (ap) h += `<path d="M-15 0H9M1 -9L12 0L1 9" fill="none" stroke="#000" stroke-width="4" transform="translate(${41 + x * c} ${41 + y * c}) rotate(${q.indexOf(m) * 90 - 90})"/>`;
+      if (x === INI[0] && y === INI[1]) h += tx(41, 1 + y * c + 74, 'sortida', {fs: 13, fw: 400});
+    }
+    h += `<g transform="translate(${41 + pos[0] * c} ${35 + pos[1] * c})"><circle r="24" fill="#fff" stroke="#cc0000" stroke-width="4"/>${tx(0, 10, '🤖', {fs: 29})}</g>`;
+    $('#svgRob').innerHTML = h;
+  }
+  const para = () => { clearInterval(tim); tim = null; };
+  function corre(r, fet) { para(); if (QUIET) { pos = r[r.length - 1]; pinta(); fet(); return; } let i = 0; const v = r.length > 25 ? 60 : 260; pos = r[0]; pinta(); tim = setInterval(() => { if (++i >= r.length) { para(); fet(); return; } pos = r[i]; pinta(); }, v); }
+  const O = $('#roO'), estat = () => { const u = be.slice(-20), p = u.reduce((a, b) => a + b, 0); return `Intents: <b>${tot}</b>. Als darrers ${u.length}, ha arribat a l'endoll <b>${p}</b> ${p === 1 ? 'vegada' : 'vegades'}.`; };
+  $$('#roB [data-n]').forEach(b => b.onclick = () => { let r, f; for (let i = 0; i < +b.dataset.n; i++) [r, f] = intent(); O.innerHTML = estat() + ' Mirant el darrer intent...'; corre(r, () => O.innerHTML = estat() + (f === 'be' ? ' <b class="mes">El darrer ha arribat!</b>' : f === 'aigua' ? ' El darrer ha caigut a l\'aigua: ha après que per allà no.' : ' Al darrer s\'ha quedat sense bateria.')); });
+  $('#roV').onclick = () => { const r = cami(), z = r[r.length - 1]; if (r.length < 2) { O.innerHTML = 'Encara no ha après res. Fes-li fer uns quants intents.'; return; } corre(r, () => O.innerHTML = estat() + (fi(...z) ? ` <b class="mes">Camí après: ${r.length - 1} passos.</b>${r.length - 1 === 8 ? ' És el més curt possible.' : ''}` : ' Encara no sap arribar-hi. Necessita més intents.')); };
+  $('#roR').onclick = () => { para(); reset(); pinta(); O.innerHTML = 'El robot no sap res. Fes-li fer el primer intent.'; };
+  reset(); pinta(); O.innerHTML = 'El robot no sap res. Fes-li fer el primer intent.';
+})();
+
+/* ---------- La paraula següent: model de bigrames ---------- */
+(function () {
+  const L = ['Palma és la capital de Mallorca.', 'París és la capital de França.', 'Praga és la capital de Txèquia.', 'Lisboa és la capital de Portugal.', 'Palma té una catedral vora la mar.', 'París té una piràmide de vidre.', 'Praga té un carreró daurat.', 'Lisboa té un pont vermell.', 'Palma és una ciutat amb badia.', 'París és una ciutat amb metro.', 'Praga és una ciutat amb tramvia.', 'Lisboa és una ciutat amb tramvia.'];
+  const G = {}; L.forEach(f => { const w = ['', ...f.replace('.', '').split(' '), '.']; for (let i = 0; i + 1 < w.length; i++) { (G[w[i]] = G[w[i]] || {})[w[i + 1]] = (G[w[i]][w[i + 1]] || 0) + 1; } });
+  $('#geL').innerHTML = L.map(f => `<li>${f}</li>`).join('');
+  const vist = new Set(L), certes = new Set([...L, 'Palma és una ciutat amb metro.', 'Lisboa és una ciutat amb metro.', 'Praga és una ciutat amb metro.', 'París és una ciutat amb tramvia.']);
+  let F = []; const O = $('#geO');
+  const opc = () => { const o = G[F.length ? F[F.length - 1] : ''] || {}, t = Object.values(o).reduce((a, b) => a + b, 0); return Object.entries(o).map(([w, n]) => [w, n / t]).sort((a, b) => b[1] - a[1]); };
+  const tria = () => { let r = Math.random(); const o = opc(); for (const [w, p] of o) { r -= p; if (r <= 0) return w; } return o[o.length - 1][0]; };
+  const fi = () => F[F.length - 1] === '.', text = () => F.join(' ').replace(' .', '.');
+  const jutja = t => certes.has(t) ? (vist.has(t) ? '<b class="mes">✔ És certa.</b> L\'havia llegida tal qual.' : '<b class="mes">✔ És certa</b>, i no l\'havia llegida mai. Ha encertat per casualitat.') : '<b class="menys">✘ És falsa.</b> Està ben escrita, però ha barrejat trossos de frases certes. És una <b>al·lucinació</b>.';
+  function pinta() {
+    $('#geF').innerHTML = F.length ? text() + (fi() ? '' : '<span class="cur"></span>') : '<span class="cur"></span>'; $('#geD').innerHTML = '';
+    if (fi()) { $('#geC').textContent = 'Frase acabada.'; $('#geB').innerHTML = ''; O.innerHTML = jutja(text()); return; }
+    $('#geC').innerHTML = F.length ? `Paraules que ha vist darrere «<b>${F[F.length - 1]}</b>». Pots tocar-ne una:` : 'Paraules que comencen les frases. Pots tocar-ne una:';
+    $('#geB').innerHTML = opc().map(([w, p]) => `<button type="button" data-w="${w}"><span>${w === '.' ? 'punt final' : w}</span><i><u style="width:${p * 100}%"></u></i><b>${Math.round(p * 100)} %</b></button>`).join('');
+    O.innerHTML = 'El model no sap res de geografia. Només sap <b>quina paraula sol venir després</b>.';
+  }
+  const mes = w => { if (fi()) F = []; F.push(w || tria()); pinta(); };
+  $('#geB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mes(b.dataset.w); });
+  $('#ge1').onclick = () => { if (fi()) { F = []; } mes(); }; $('#ge0').onclick = () => { F = []; pinta(); };
+  const sencera = () => { F = []; while (!fi()) F.push(tria()); return text(); };
+  $('#geT').onclick = () => { if (fi()) F = []; while (!fi()) F.push(tria()); pinta(); };
+  $('#ge20').onclick = () => { const l = Array.from({length: 20}, sencera), c = l.filter(t => certes.has(t)).length, x = [...new Set(l.filter(t => !certes.has(t)))].slice(0, 4); F = []; pinta(); $('#geF').textContent = '20 frases escrites'; $('#geC').textContent = 'Quantes diuen la veritat?'; $('#geB').innerHTML = '';
+    $('#geD').innerHTML = `<div class="ge20"><div class="be"><b>${c}</b>certes</div><div class="mal"><b>${20 - c}</b>inventades</div></div>${x.length ? `<p class="mini" style="margin-top:8px">Algunes de falses:</p><ul class="txt">${x.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`; O.innerHTML = 'Totes les dades d\'entrenament eren certes i, tot i així, el model <b>inventa</b>.'; };
+  F = ['París']; pinta();
+})();
+
+/* ---------- Construeix la instrucció ---------- */
+(function () {
+  const B = [['Context', 'Som alumne de 4t d\'ESO i demà passat tenc una prova de Tecnologia.', 'Sap el teu nivell i per a què ho vols.'], ['Tasca concreta', 'Explica\'m com es carrega i es descarrega un condensador.', 'Substitueix la petició vaga per una de precisa.'], ['Format', 'Fes-ho en 5 passos curts, amb un exemple de la vida quotidiana.', 'La resposta té la mida i la forma que necessites.'], ['Límits', 'No facis servir fórmules que no siguin de 4t. Si no estàs segur d\'alguna cosa, digues-ho.', 'Evites contingut que no toca. Però encara has de comprovar-ho.'], ['Aprèn tu', 'Al final, fes-me 3 preguntes i espera la meva resposta abans de corregir-me.', 'Deixa de ser una màquina de respostes i et fa pensar.']];
+  const on = new Set(); $('#prB').innerHTML = B.map((b, i) => `<button type="button" class="boto" aria-pressed="false" data-i="${i}">＋ ${b[0]}</button>`).join('');
+  const parts = () => { const l = []; if (on.has(0)) l.push(0); l.push(1); [2, 3, 4].forEach(i => on.has(i) && l.push(i)); return l; };
+  const frase = i => i === 1 && !on.has(1) ? 'Explica\'m els condensadors.' : B[i][1];
+  function pinta(u) {
+    $('#prX').innerHTML = parts().map(i => `<span class="${on.has(i) ? 'pp' : ''}">${frase(i)}</span>`).join(' ');
+    $$('#prB button').forEach(b => { const s = on.has(+b.dataset.i); b.setAttribute('aria-pressed', s); b.textContent = (s ? '✔ ' : '＋ ') + B[b.dataset.i][0]; });
+    $('#prO').innerHTML = on.size === 5 ? '<b class="mes">Instrucció completa.</b> Copia-la i canvia el tema pel que necessitis.' : u !== undefined && on.has(u) ? `<b>${B[u][0]}:</b> ${B[u][2]}` : on.size ? `Has afegit ${on.size} de 5 peces.` : 'Petició vaga: podria respondre amb tres línies o amb tres pàgines.';
+  }
+  $$('#prB button').forEach(b => b.onclick = () => { const i = +b.dataset.i; on.has(i) ? on.delete(i) : on.add(i); pinta(i); });
+  $('#prC').onclick = e => copia(e.currentTarget, parts().map(frase).join(' ')); pinta();
+})();
+
+/* ---------- Tocar frases: caça l'error i privacitat ---------- */
+function toca(cos, sort, S, m) {
+  let n; const tot = S.filter(s => s[1]).length, C = $(cos), O = $(sort);
+  const reinicia = () => { n = 0; C.innerHTML = S.map((s, i) => m.fix ? `<span role="button" tabindex="0" class="fr" data-i="${i}">${s[0]}</span>${s[4] || ''}` : `<button type="button" class="fr" data-i="${i}">${s[0]}</button>`).join(' '); O.innerHTML = m.ini; };
+  C.addEventListener('click', e => { const b = e.target.closest('.fr'); if (!b || b.classList.contains('trob')) return; const s = S[b.dataset.i];
+    if (s[1]) { b.classList.add('trob'); n++; O.innerHTML = `<b class="mes">✔ ${n} de ${tot}.</b> ${s[2]}` + (n === tot ? ` <b>${m.fi}</b>` : ''); if (m.posa) b.textContent = s[3]; }
+    else { b.classList.add('res'); O.innerHTML = s[2] || m.no; } });
+  C.addEventListener('keydown', e => { if (m.fix && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); } });
+  reinicia(); return reinicia;
+}
+toca('#caX', '#caO', [
+  ['Un LED és un díode que emet llum.', 0], ['La xarxa elèctrica de les cases funciona a 230 V.', 0], ['El xatbot ELIZA el va crear Alan Turing el 1966.', 1, 'ELIZA la va crear Joseph Weizenbaum. Turing havia mort el 1954.'], ['La pneumàtica fa servir aire comprimit.', 0],
+  ['Segons Pérez i Adrover (2019), el 87,3 % dels alumnes aprèn el doble amb simuladors.', 1, 'Una xifra molt exacta i un estudi sense títol ni enllaç: aquest estudi és inventat.'], ['Una porta AND dona 1 si totes les entrades són 1.', 0], ['Un condensador emmagatzema càrrega elèctrica.', 0], ['Per això, una resistència de més valor deixa passar més corrent.', 1, 'És al revés: amb la mateixa tensió, com més resistència, menys corrent.'],
+], {ini: 'Totes les frases sonen igual de segures. Aquest és el problema.', no: 'Aquesta és certa, i ho pots comprovar als apunts.', fi: 'Les has trobat totes!'});
+$('#piR').onclick = toca('#piX', '#piO', [
+  ['Hola! Ajuda\'m a escriure un correu educat.', 0], ['Em dic', 0], ['Mar Ribas Coll', 1, 'El nom complet no fa falta per escriure un correu.', '[nom]'], ['i visc al', 0], ['carrer del Forn, 12', 1, 'L\'adreça diu on trobar-te.', '[adreça]', '.'], ['El meu telèfon és el', 0], ['600 00 00 00', 1, 'El telèfon no s\'ha de compartir mai amb un xatbot.', '[telèfon]', '.'],
+  ['Vull demanar al tutor un canvi de dia de l\'examen perquè', 0], ['tenc una prova mèdica pel meu asma', 1, 'Les dades de salut són de les més protegides. Basta dir «per un motiu personal».', '[motiu personal]', '.'], ['També vull que sàpiga que', 0], ['na Júlia Pons ha suspès tres matèries', 1, 'És una dada d\'una altra persona, i no t\'ha donat permís.', '[dada d\'una altra persona]', '.'], ['Gràcies!', 0],
+], {fix: 1, posa: 1, ini: 'N\'has trobat 0 de 5.', no: 'Aquest tros no diu qui ets ni res privat: es pot quedar.', fi: 'Missatge net: la IA et pot ajudar igual.'});
+
+/* ---------- Piràmide de risc ---------- */
+(function () {
+  const svg = $('#svgPir'), y = [14, 98, 172, 246, 320], x = v => [230 - (v - 14) * .7, 230 + (v - 14) * .7];
+  svg.innerHTML = LLEI.map((l, i) => { const [a, b] = x(y[i]), [c, d] = x(y[i + 1] - 5); return `<g class="clic pi" role="button" tabindex="0" aria-label="${l[0]}" data-i="${i}"><path d="M${a} ${y[i]}H${b}L${d} ${y[i + 1] - 5}H${c}Z" fill="${l[1]}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>${tx(230, (y[i] + y[i + 1]) / 2 + (i ? 5 : 22), l[0], {fs: i ? 22 : 16, c: i < 2 ? '#fff' : '#000'})}</g>`; }).join('');
+  const gs = [...svg.querySelectorAll('.pi')];
+  const mou = i => { gs.forEach((g, k) => { g.classList.toggle('sel', k === i); g.setAttribute('aria-pressed', k === i); }); const l = LLEI[i]; $('#llT').textContent = l[2]; $('#llD').innerHTML = `<ul class="txt">${l[3].map(t => `<li>${t}</li>`).join('')}</ul><p class="passos">${l[4]}</p>`; };
+  gs.forEach((g, i) => { g.addEventListener('click', () => mou(i)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mou(i); } }); }); mou(0);
+})();
+
+/* ---------- Personatges del debat ---------- */
+(function () {
+  const PO = {si: ['A favor', '#d9ead3', '#274e13'], cond: ['Sí, amb condicions', '#fff2cc', '#7f6000'], no: ['En contra', '#f4cccc', '#990000']}, ini = n => n.split(' ').map(w => w[0]).join('');
+  $('#peL').innerHTML = PERS.map(p => `<button type="button"><i style="background:${PO[p.p][1]};color:${PO[p.p][2]}">${ini(p.n)}</i><span><b>${p.n}</b>${PO[p.p][0]}</span></button>`).join(''); const bs = $$('#peL button');
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); const p = PERS[i], [t, f, c] = PO[p.p];
+    $('#peD').innerHTML = `<div class="peh"><h4>${p.n}</h4><span style="background:${f};color:${c}">${t}</span></div><p class="pef">«${p.q}»</p><p><b>Ofici:</b> ${p.o}<br><b>Formació:</b> ${p.f}</p><p>${p.b}</p><div class="pe2"><div><b>Què defensa</b><ul class="txt">${p.d.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="pec"><b>⚡ La seva contradicció</b><p>${p.c}</p></div></div><p class="mini"><b>Aliats:</b> ${p.a}. <b>Rivals:</b> ${p.r}.</p>`; });
+  bs[0].click();
+  /* Prepara el teu torn */
+  const C = [['Afirmació', 'Què defens, en una frase', 'No volem el centre de dades a Biniverd'], ['Dada', 'Una xifra o un fet, amb la font', 'gastaria tanta aigua com mig poble, segons la fitxa del projecte'], ['Conclusió', 'Què passaria, doncs', 'a l\'estiu hi hauria encara més talls d\'aigua'], ['Resposta a l\'atac', 'Què diràs quan treguin la teva contradicció', 'el meu dron estalvia aigua, i Aura en gasta']];
+  $('#arF').innerHTML = C.map((c, i) => `<label class="camp">${i + 1}. ${c[0]}<textarea rows="2" maxlength="260" placeholder="${c[1]}"></textarea></label>`).join('') + '<button type="button" class="boto" id="arE" style="align-self:flex-start">💡 Mostra un exemple</button>';
+  const T = $$('#arF textarea'), neta = s => s.trim().replace(/[.\s]+$/, ''), maj = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const comp = () => { const v = T.map(t => neta(t.value)), l = []; if (v[0]) l.push(maj(v[0]) + '.'); if (v[1]) l.push('Ho deim perquè ' + v[1] + '.'); if (v[2]) l.push('Per tant, ' + v[2] + '.'); if (v[3]) l.push('I si ens retreuen la nostra contradicció, responem: ' + v[3] + '.'); return l.join(' '); };
+  const pinta = () => { const s = comp(), n = s ? s.split(/\s+/).length : 0; $('#arX').textContent = s || 'Aquí apareixerà el teu text.'; $('#arT').textContent = n ? `${n} paraules: uns ${Math.max(5, Math.round(n / 2.2 / 5) * 5)} segons en veu alta.` : ''; };
+  T.forEach(t => t.addEventListener('input', pinta)); $('#arE').onclick = () => { T.forEach((t, i) => t.value = C[i][2]); pinta(); }; $('#arC').onclick = e => copia(e.currentTarget, comp()); pinta();
+})();
+
+mostra();
+</script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>
