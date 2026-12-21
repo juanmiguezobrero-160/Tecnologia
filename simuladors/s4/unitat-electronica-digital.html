@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ca" data-curs="s4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>UdP 4 - Electrònica digital (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: electrònica digital amb teoria, simuladors, exercicis per apartat, exercicis de repàs i activitats lliurables.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:only light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:200px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* UdP 4 */
+.cami{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cami::before{left:10%;right:10%}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:26px;right:auto}}
+.tv{border-collapse:collapse;font-size:16px;margin:0 0 10px;background:#fff}
+.tv th,.tv td{border:1.5px solid #000;padding:3px 12px;text-align:center;color:#000}
+.tv th{background:var(--t);color:var(--c)}
+.tv th.so{background:var(--c);color:#fff}
+.tv td.v1{background:var(--ok-t);color:#274e13;font-weight:700}
+.tv td.v0{background:#fff;color:#000}
+.tv tr.cur td{box-shadow:inset 0 3px 0 #cc0000,inset 0 -3px 0 #cc0000;background:#fff2cc;font-weight:700}
+.tv td button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;width:100%;min-width:34px;min-height:26px}
+.tv.pet{font-size:14.5px}.tv.pet th,.tv.pet td{padding:1px 9px}
+.tvs{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start;margin:4px 0 8px}
+.tvs>div>b{display:block;color:var(--c);margin-bottom:3px}
+.ent2{display:flex;flex-wrap:wrap;gap:8px}
+.ent2 .boto{min-width:74px;justify-content:center;font-size:17px}
+.ent2 .boto[aria-pressed=true]{background:var(--s);color:#fff}
+.lab .esc{overflow-x:auto}
+.lab .esc.net{background-image:none}
+.portes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.portes figure{margin:0;border:var(--bt) solid #000;background:#fff;text-align:center}
+.portes svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;padding:8px}
+.portes figcaption{background:var(--t);color:var(--c);font-weight:700;padding:4px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.portes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kreg figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.kreg figure>div{padding:6px;flex:1;display:flex;align-items:center}
+.kreg figcaption{padding:6px 8px;font-size:14px;border-top:var(--bt) solid #000}
+.kreg .si figcaption{background:var(--ok-t);color:#274e13}.kreg .no figcaption{background:var(--ko-t);color:#660000}
+@media(max-width:900px){.kreg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grups{list-style:none;margin:0;padding:0}
+.grups li{border-left:8px solid;padding:3px 0 3px 10px;margin:0 0 6px;font-size:15px}
+.fun{font-size:19px;font-weight:700;color:#000;background:var(--yel);border:var(--bt) solid #000;padding:6px 12px;overflow-wrap:anywhere}
+.fun small{font-size:14px;font-weight:400}
+.circ{border:1.5px solid #999;background:#fff;padding:8px;overflow-x:auto}
+.targ .ifig.cob img{height:170px;object-fit:cover;max-height:none}
+.targ .ifig.sen img{height:210px;object-fit:contain;max-height:none}
+.targ .ifig{margin-top:0;border-width:0 0 var(--bt) 0}
+.credit{font-size:12.5px;color:var(--soft);margin:4px 8px}
+.calc input[type=text]{width:100%;max-width:340px}
+.calc .fila label.camp.ample{flex:1 1 260px}
+#convN{max-width:180px;text-transform:uppercase}
+.gcos .tv{font-size:14px}.gcos .tv td,.gcos .tv th{padding:1px 8px}
+.fam{text-align:center;vertical-align:middle}
+.tauest td:nth-child(2){background:#f4cccc}.tauest td:nth-child(3){background:var(--ok-t)}
+.ex .enun sub{font-weight:400}
+
+.ex .r{max-width:100%;padding:4px 10px;font-style:normal;line-height:1.5}
+.ex .r .tv{font-style:normal;margin-top:4px}
+#ex1-6 .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ex1-6 .figs img{height:190px}
+@media(max-width:600px){#ex1-6 .figs{grid-template-columns:minmax(0,1fr)}.tvs{gap:10px 14px}.tv.pet th,.tv.pet td{padding:1px 6px}.kreg{grid-template-columns:minmax(0,1fr)}}
+.fam svg{max-width:100%;height:auto}
+.nota.ok{color:#274e13}
+@media(max-width:900px){.capapt .dies{flex-wrap:wrap}}
+.fx .katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:600px){.fx>div[data-tex]{font-size:15px;max-width:100%}.fx{min-width:0}}
+.grid2+.lab{margin-top:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-electronica-digital/logo-s4.png" width="534" height="138" alt="Tecnologia S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 4 - Electrònica digital</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">🏠 Inici</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Electrònica digital</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Taules de veritat</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Numeració</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Àlgebra de Boole</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Karnaugh</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
+</ul></nav>
+
+<!-- ================= INICI ================= -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Electrònica</b> digital</h2>
+      <p class="callout">Un ordinador, un semàfor o una alarma prenen decisions amb només dos valors: 0 i 1. <span>En aquesta unitat aprendràs a comptar en binari, a descriure un problema amb una taula de veritat i a convertir-lo en el circuit de portes lògiques més senzill possible.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">✏️</span><span>Fes els <b>exercicis</b> i comprova el resultat</span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img src="unitat-electronica-digital/dia-01.jpg" alt="Portada de la presentació: Introducció a l'electrònica digital, UdP 4, Tecnologia S4" width="1280" height="720">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitats lliurables</b>Els models A, B, C i D de l'Activitat lliurable 1.</span></a>
+  </div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> Introducció a l'<b>electrònica digital</b></h2><div class="dies" data-dies="2,3,4,5"></div></div>
+  <p class="def">L'<b>electrònica digital</b> treballa amb senyals que representen <b>dos estats lògics</b>: <b>0</b> i <b>1</b>. Aquests estats es materialitzen amb dos nivells de tensió: <b>baix (0 V)</b> i <b>alt (5 V)</b>.</p>
+  <div class="grid2">
+    <div>
+      <p class="txt">Cada dígit binari s'anomena <b>bit</b>. Combinant bits podem representar informació i definir el comportament dels circuits.</p>
+      <p class="txt">El significat del 0 i de l'1 <b>depèn del sistema</b>:</p>
+      <table class="taula tauest"><tr><th>Element</th><th>Estat 0</th><th>Estat 1</th></tr><tr><td>Interruptor</td><td>Obert</td><td>Tancat</td></tr><tr><td>Llum</td><td>Apagat</td><td>Encès</td></tr><tr><td>Sensor de porta</td><td>Porta tancada</td><td>Porta oberta</td></tr></table>
+    </div>
+    <figure class="ifig"><img src="unitat-electronica-digital/t-bits.jpg" alt="Pantalla plena de zeros i uns" width="700" height="467" style="max-height:260px;object-fit:cover"><figcaption>Tota la informació digital són zeros i uns</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a1-ex">1.1. Exemples d'aplicacions de l'electrònica digital</h3>
+  <div class="grid4">
+    <div class="targ"><h4>Alarma</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-alarma.jpg" alt="Teclat d'una alarma" width="760" height="415"></figure><div class="cos"><p>S'activa (1) quan algun sensor de portes o finestres detecta una <b>obertura</b> (1) mentre el sistema està <b>connectat</b> (1).</p></div></div>
+    <div class="targ"><h4>Ordinador i mòbil</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-ordinador.jpg" alt="Persona que escriu en un ordinador portàtil" width="760" height="507"></figure><div class="cos"><p>Emmagatzemen i processen text, imatges, so i vídeo en forma de <b>milions de bits</b>.</p></div></div>
+    <div class="targ"><h4>Semàfor</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-semafor.jpg" alt="Semàfor amb llums vermells i verds" width="640" height="640"></figure><div class="cos"><p>Com els ascensors o les rentadores, segueix una <b>seqüència d'estats</b>: un llum encès o apagat, un motor en marxa o aturat.</p></div></div>
+    <div class="targ"><h4>Plaques de control</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-placa.jpg" alt="Placa electrònica amb un xip" width="700" height="703"></figure><div class="cos"><p>La micro:bit o l'Arduino llegeixen <b>entrades</b> digitals (polsadors, sensors) i activen <b>sortides</b> (LEDs, brunzidors, relés).</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px"><b>Un cas complet: la porta automàtica d'un garatge.</b> El circuit de control decideix si el motor funciona (1) o està aturat (0) a partir d'altres senyals que també tenen només dos estats.</p>
+  <div class="circ" style="max-width:760px;margin:0 0 18px"><svg id="svgPorta" viewBox="0 0 700 190" role="img" aria-label="Entrades i sortida del control d'una porta automàtica" style="width:100%;height:auto;display:block"></svg></div>
+
+  <h3 class="sub" id="a1-ad">1.2. Senyals analògics i digitals</h3>
+  <p class="txt">Un <b>senyal</b> és la variació d'una magnitud elèctrica (la tensió o la intensitat) al llarg del temps que permet <b>transmetre informació</b>.</p>
+  <table class="taula">
+    <tr><th></th><th>Senyal analògic</th><th>Senyal digital</th></tr>
+    <tr><td class="tip">Gràfica</td><td class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 45C40 5 54 8 68 30S96 56 116 35S146 6 160 22S180 44 190 32" fill="none" stroke="#cc0000" stroke-width="3"/></svg></td><td class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 50H44V14H72V50H96V14H120V50H140V14H174V50H192" fill="none" stroke="#2a6fd6" stroke-width="3"/></svg></td></tr>
+    <tr><td class="tip">Valors possibles</td><td><b>Infinits</b>, entre un mínim i un màxim</td><td><b>Finits</b>: en sistemes binaris, només 0 i 1</td></tr>
+    <tr><td class="tip">Variació</td><td>Contínua</td><td>A salts, sense valors intermedis</td></tr>
+    <tr><td class="tip">Exemples</td><td>Temperatura, so captat per un micròfon, velocitat</td><td>Polsador premut o no, LED encès o apagat, dades d'un ordinador</td></tr>
+  </table>
+
+  <h3 class="sub" id="a1-av">1.3. Avantatges dels sistemes digitals</h3>
+  <div class="grid2">
+    <ul class="txt">
+      <li><b>Més precisió i fiabilitat</b>: només s'han de distingir dos valors. És molt difícil confondre un 0 amb un 1, encara que el senyal arribi amb soroll.</li>
+      <li><b>Emmagatzematge més econòmic</b>: guardar milions de bits és barat i ocupa molt poc espai.</li>
+      <li><b>Còpia sense pèrdues</b>: una còpia digital és idèntica a l'original.</li>
+      <li><b>Processament més fàcil</b>: els microcontroladors poden calcular, comparar i prendre decisions.</li>
+    </ul>
+    <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-mobil.jpg" alt="Mans amb un telèfon mòbil" width="760" height="406"><figcaption>Un mòbil envia i rep bits sense perdre qualitat</figcaption></figure>
+  </div>
+  <div class="lab" id="labSoroll">
+    <div class="esc"><svg id="svgSor" viewBox="0 0 460 330" role="img" aria-label="Senyal enviat, senyal rebut amb soroll i senyal recuperat"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Qui resisteix millor el soroll?</p>
+      <p>Enviam un senyal per un cable i pel camí s'hi afegeix <b>soroll</b>. El receptor digital només mira si la tensió supera <b>2,5 V</b>.</p>
+      <div class="seg" role="group" aria-label="Tipus de senyal"><button type="button" data-s="dig" aria-pressed="true">Digital</button><button type="button" data-s="ana" aria-pressed="false">Analògic</button></div>
+      <label class="lliscador">Soroll <input type="range" id="sorN" min="0" max="100" value="45"><output id="sorNo"></output></label>
+      <p class="passos" id="sorOut"></p>
+    </div>
+  </div>
+  <p class="nota"><b>El món real és analògic.</b> Per això calen convertidors. L'<b>ADC</b> (analògic-digital) transforma en bits el que mesura un sensor de temperatura, llum o so. El <b>DAC</b> (digital-analògic) fa el procés invers, per exemple per escoltar música pels altaveus.</p>
+  <div data-exs="d1:1-2" data-apt="1"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> Estats lògics i <b>taules de veritat</b></h2><div class="dies" data-dies="6,7,9,10"></div></div>
+  <p class="def">En electrònica digital, el 0 i l'1 <b>no són quantitats: representen estats</b>. El 0 pot significar aturat, obert, apagat o fals; l'1, actiu, tancat, encès o cert. Un element que només pot estar en un d'aquests dos estats és una <b>variable lògica</b> o binària.</p>
+  <div class="grid2">
+    <div class="targ"><h4>Interruptor obert (0): bombeta apagada (0)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-apagada.jpg" alt="Circuit amb pila, interruptor obert i bombeta apagada" width="340" height="500"></figure><div class="cos"><p>No circula corrent.</p></div></div>
+    <div class="targ"><h4>Interruptor tancat (1): bombeta encesa (1)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-encesa.jpg" alt="Circuit amb pila, interruptor tancat i bombeta encesa" width="340" height="500"></figure><div class="cos"><p>Circula corrent.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">L'interruptor és l'<b>entrada</b> (la variable que controlam) i la bombeta és la <b>sortida</b> (el resultat).</p>
+
+  <h3 class="sub" id="a2-tv">2.1. La taula de veritat</h3>
+  <p class="def">La <b>taula de veritat</b> mostra el valor de la sortida per a <b>totes les combinacions possibles</b> de les entrades.</p>
+  <div class="grid2">
+    <ul class="txt">
+      <li>Hi ha una <b>columna per a cada entrada</b> i una per a cada sortida.</li>
+      <li>Amb <i>n</i> entrades, la taula té <b>2<sup>n</sup> files</b>.</li>
+      <li>Les combinacions s'ordenen <b>comptant en binari</b> (00, 01, 10, 11...). Així no se n'oblida ni se'n repeteix cap.</li>
+    </ul>
+    <div class="fx"><div data-tex="\text{files}=2^{\,n}"></div><ul class="llegenda"><li><b>n</b>: nombre d'entrades</li></ul></div>
+  </div>
+  <div class="calc" id="calcFiles">
+    <p class="tsim">🧮 Totes les combinacions, en ordre</p>
+    <label class="lliscador" style="max-width:420px">Nombre d'entrades <input type="range" id="filN" min="1" max="4" value="2"><output id="filNo"></output></label>
+    <div class="tvs" id="filOut"></div>
+  </div>
+
+  <h3 class="sub" id="a2-hab" style="margin-top:24px">2.2. Exemple: els dos interruptors de l'habitació</h3>
+  <div class="grid2">
+    <p class="txt">En una habitació hi ha dos interruptors: <b>A</b>, a l'entrada, i <b>B</b>, al costat del llit. El llum (<b>L</b>) s'encén quan s'activa <b>qualsevol</b> dels dos. Com que hi ha 2 entrades, la taula té 2<sup>2</sup> = 4 files. Prem els interruptors i mira quina fila s'està complint.</p>
+    <figure class="ifig" style="max-width:340px"><img src="unitat-electronica-digital/t-interruptor.jpg" alt="Mà que prem l'interruptor d'una habitació" width="612" height="408" style="max-height:170px;object-fit:cover"></figure>
+  </div>
+  <div class="lab" id="labHab">
+    <div class="esc"><svg id="svgHab" viewBox="0 0 440 290" role="img" aria-label="Circuit amb pila, interruptors i bombeta"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Del circuit a la taula</p>
+      <div class="seg" role="group" aria-label="Circuit"><button type="button" data-m="2" aria-pressed="true">L'habitació (A i B)</button><button type="button" data-m="1" aria-pressed="false">Un sol interruptor</button></div>
+      <div class="ent2" id="habE"></div>
+      <div id="habT"></div>
+      <p class="passos" id="habOut"></p>
+    </div>
+  </div>
+  <p class="nota">El llum només està apagat quan <b>els dos</b> interruptors estan oberts. És la funció lògica <b>OR</b>, que estudiaràs a l'<a href="#a4-op">apartat 4</a>.</p>
+  <div data-exs="d2:1-3" data-apt="2"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> Sistemes de <b>numeració</b></h2><div class="dies" data-dies="12,13,14,15,16,18,19"></div></div>
+  <div class="tind"><a href="#a3-base"><b>3.1</b>Base</a><a href="#a3-bd"><b>3.2</b>Binari a decimal</a><a href="#a3-db"><b>3.3</b>Decimal a binari</a><a href="#a3-oh"><b>3.4</b>Octal i hexadecimal</a><a href="#a3-calc"><b>🧮</b>Conversions</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a3-base">3.1. Base d'un sistema de numeració</h3>
+  <p class="def">Un <b>sistema de numeració</b> és un conjunt de símbols i de regles per representar quantitats. La <b>base</b> és el nombre de símbols (dígits) diferents que utilitza, i s'escriu com a subíndex: 1101<sub>2</sub> és binari i 1101<sub>10</sub> és decimal.</p>
+  <table class="taula">
+    <tr><th>Sistema</th><th>Base</th><th>Dígits que utilitza</th></tr>
+    <tr><td class="tip">Decimal</td><td>10</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8 i 9</td></tr>
+    <tr><td class="tip">Binari</td><td>2</td><td>0 i 1</td></tr>
+    <tr><td class="tip">Octal</td><td>8</td><td>0, 1, 2, 3, 4, 5, 6 i 7</td></tr>
+    <tr><td class="tip">Hexadecimal</td><td>16</td><td>0 a 9 i A, B, C, D, E i F <b>(A = 10, B = 11, C = 12, D = 13, E = 14, F = 15)</b></td></tr>
+  </table>
+  <div class="grid2">
+    <div>
+      <p class="txt">Tots són <b>posicionals</b>: cada posició val una <b>potència de la base</b>, començant per la potència 0 a la dreta. En decimal:</p>
+      <div class="fx"><div data-tex="2165_{10}=2\times 10^3+1\times 10^2+6\times 10^1+5\times 10^0"></div></div>
+      <p class="txt">Cada dígit binari és un <b>bit</b>. El de la dreta és el de <b>menys pes</b> (LSB) i el de l'esquerra, el de <b>més pes</b> (MSB). Per això 10011<sub>2</sub> i 11001<sub>2</sub> no són iguals: valen 19 i 25.</p>
+      <p class="txt">Amb <b>n bits</b> es poden formar <b>2<sup>n</sup> combinacions</b>. Un grup de 8 bits és un <b>byte</b>: 2<sup>8</sup> = 256 combinacions, del 0 al 255.</p>
+    </div>
+    <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-mans.jpg" alt="Dues mans obertes amb deu dits" width="602" height="360"><figcaption>Comptam en base 10 perquè tenim deu dits</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-bd">3.2. De binari a decimal</h3>
+  <p class="txt">Es multiplica cada bit per la potència de 2 de la seva posició i se sumen els resultats. Les posicions es compten <b>de dreta a esquerra, començant per 0</b>.</p>
+  <table class="taula" style="max-width:640px;text-align:center"><tr><th>Posició</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="tip">Valor</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td class="tip">Bits de 110101</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td></tr></table>
+  <div class="fx"><div data-tex="\begin{aligned}110101_2&=1\times 2^5+1\times 2^4+0\times 2^3+1\times 2^2+0\times 2^1+1\times 2^0\\&=32+16+4+1=\boxed{53_{10}}\end{aligned}"></div></div>
+  <p class="nota">💡 <b>Truc:</b> només cal sumar els valors de les posicions on hi ha un 1.</p>
+
+  <h3 class="sub" id="a3-db">3.3. De decimal a binari</h3>
+  <p class="txt">Es divideix entre 2, i cada quocient es torna a dividir entre 2, <b>fins que el quocient és 1</b>. Aquest darrer quocient és el bit de més pes. A continuació s'escriuen els <b>residus, des de l'últim fins al primer</b>.</p>
+  <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - Exercicis, exercici 2 b)</h3>
+  <div class="guiat" id="guiaBin" data-guia="Divisions successives de 29 entre 2"></div>
+
+  <h3 class="sub" id="a3-oh">3.4. Sistemes octal i hexadecimal</h3>
+  <p class="txt">Els nombres binaris llargs són difícils de llegir. Amb l'<b>octal</b> i, sobretot, amb l'<b>hexadecimal</b>, la mateixa informació s'escriu amb menys xifres. Per exemple, els colors de les pàgines web: <b style="color:#990000">#FF0000</b> és el vermell.</p>
+  <div class="grid3">
+    <div class="targ"><h4>De decimal a octal o hexadecimal</h4><div class="cos"><p>Igual que amb el binari, però dividint <b>entre 8</b> o <b>entre 16</b>. En hexadecimal, un residu més gran que 9 s'escriu amb la seva lletra.</p><div data-tex="53:8=6,\ \text{residu }5\ \Rightarrow\ 65_8"></div><div data-tex="175:16=10,\ \text{residu }15\ \Rightarrow\ \text{AF}_{16}"></div></div></div>
+    <div class="targ"><h4>De binari a octal o hexadecimal</h4><div class="cos"><p>S'agrupen els bits <b>de 3 en 3</b> (octal) o <b>de 4 en 4</b> (hexadecimal), començant <b>per la dreta</b>. Si falten bits, s'afegeixen zeros a l'esquerra.</p><div data-tex="\underbrace{110}_{6}\ \underbrace{101}_{5}\ \Rightarrow\ 65_8"></div><div data-tex="\underbrace{0011}_{3}\ \underbrace{0101}_{5}\ \Rightarrow\ 35_{16}"></div></div></div>
+    <div class="targ"><h4>D'octal o hexadecimal a binari</h4><div class="cos"><p>És el camí invers: cada xifra es converteix en un grup de <b>3 bits</b> (octal) o de <b>4 bits</b> (hexadecimal).</p><div data-tex="\text{C5}_{16}\ \Rightarrow\ \underbrace{1100}_{\text{C}=12}\ \underbrace{0101}_{5}\ \Rightarrow\ 11000101_2"></div></div></div>
+  </div>
+  <div class="calc" id="a3-calc" style="margin-top:18px">
+    <p class="tsim">🧮 Calculadora - Conversions amb el procediment</p>
+    <div class="fila">
+      <label class="camp">Nombre<input type="text" id="convN" value="3A" autocomplete="off" spellcheck="false"></label>
+      <label class="camp">Està escrit en<select id="convD"><option value="2">Binari (2)</option><option value="8">Octal (8)</option><option value="10">Decimal (10)</option><option value="16" selected>Hexadecimal (16)</option></select></label>
+      <label class="camp">El vull en<select id="convA"><option value="2" selected>Binari (2)</option><option value="8">Octal (8)</option><option value="10">Decimal (10)</option><option value="16">Hexadecimal (16)</option></select></label>
+    </div>
+    <div class="passos" id="convOut" aria-live="polite"></div>
+  </div>
+  <div data-sims="sistemes-numeracio"></div>
+  <div data-exs="ex1:1-3" data-apt="3" id="a3-exs"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> Àlgebra de <b>Boole</b></h2><div class="dies" data-dies="20,21,22,23,24,25,26"></div></div>
+  <div class="tind"><a href="#a4-fun"><b>4.1</b>Funcions lògiques</a><a href="#a4-op"><b>4.2</b>Portes lògiques</a><a href="#a4-g"><b>👣</b>Analitzar un circuit</a><a href="#a4-prop"><b>4.3</b>Propietats</a><a href="#a4-tf"><b>4.4</b>De la taula a la funció</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr) 220px">
+    <div>
+      <p class="def">L'<b>àlgebra de Boole</b>, creada pel matemàtic anglès George Boole a mitjan segle XIX, permet descriure qualsevol raonament lògic amb només dos valors, el 0 i l'1. És la <b>matemàtica dels circuits digitals</b>.</p>
+      <h3 class="sub" id="a4-fun">4.1. Funcions lògiques</h3>
+      <p class="txt">Una <b>funció lògica</b> uneix variables binàries (les entrades) amb operacions lògiques. El resultat (la sortida) també és 0 o 1. La mateixa funció es pot representar de diverses maneres equivalents:</p>
+      <ul class="txt"><li>Amb una <b>expressió algebraica</b>: S = A + BC.</li><li>Amb una <b>taula de veritat</b>.</li><li>Amb un <b>circuit de portes lògiques</b> o amb un <b>circuit d'interruptors</b> equivalent.</li></ul>
+      <p class="nota">✍️ <b>Com s'escriu?</b> El producte, sense cap signe: <b>AB</b> es llegeix «A i B». La negació, amb un apòstrof (<b>A’</b>) o amb una ratlla a sobre (<b>Ā</b>): es llegeix «A negada».</p>
+    </div>
+    <figure class="ifig"><img src="unitat-electronica-digital/t-boole.jpg" alt="Retrat de George Boole" width="420" height="560" style="max-height:none"><figcaption>George Boole (1815-1864)</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a4-op">4.2. Operacions i portes lògiques</h3>
+  <p class="txt">Cada operació té la seva <b>porta lògica</b>, que és el component electrònic que la realitza. Les tres operacions bàsiques són la <b>suma (OR)</b>, el <b>producte (AND)</b> i la <b>negació (NOT)</b>. Si negam una OR o una AND obtenim la <b>NOR</b> i la <b>NAND</b>.</p>
+  <div class="portes" id="portes"></div>
+  <div class="grid2">
+    <div id="taulaPortes"></div>
+    <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-sn7400.jpg" alt="Circuit integrat SN7400N de catorze pins" width="800" height="445"><figcaption>El xip SN7400N té quatre portes NAND</figcaption><p class="credit">Foto: Stefan506, Wikimedia Commons (CC BY-SA 3.0)</p></figure>
+  </div>
+  <p class="nota">Les portes <b>NAND</b> i <b>NOR</b> s'anomenen <b>portes universals</b>: qualsevol circuit digital es pot construir només amb NAND o només amb NOR.</p>
+  <div class="lab" id="labPorta">
+    <div class="esc"><svg id="svgPor" viewBox="0 0 440 380" style="max-height:420px" role="img" aria-label="Porta lògica i circuit d'interruptors equivalent"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La porta i el seu circuit equivalent</p>
+      <div class="seg" role="group" aria-label="Porta" id="porT"></div>
+      <div class="ent2" id="porE"></div>
+      <div id="porV"></div>
+      <p class="passos" id="porOut"></p>
+    </div>
+  </div>
+  <div data-sims="laboratori-portes-logiques"></div>
+
+  <h3 class="sub" id="a4-g">👣 Exemple guiat: analitzar un circuit - Exercicis, exercici 6 f)</h3>
+  <p class="txt">Per obtenir la funció i la taula de veritat d'un circuit, escriu <b>què surt de cada porta</b>, d'esquerra a dreta, fins a arribar a la sortida.</p>
+  <div class="guiat" id="guiaCir" data-guia="Circuit de l'exercici 6 f"></div>
+
+  <h3 class="sub" id="a4-prop">4.3. Propietats i teoremes</h3>
+  <p class="txt">Les funcions es poden <b>simplificar</b> per obtenir circuits amb menys portes, que són més barats i més ràpids.</p>
+  <table class="taula">
+    <tr><th>Propietat</th><th>Suma (OR)</th><th>Producte (AND)</th></tr>
+    <tr><td class="tip">Element neutre</td><td>A + 0 = A</td><td>A × 1 = A</td></tr>
+    <tr><td class="tip">Element absorbent</td><td>A + 1 = 1</td><td>A × 0 = 0</td></tr>
+    <tr><td class="tip">Idempotència</td><td>A + A = A</td><td>AA = A</td></tr>
+    <tr><td class="tip">Complementació</td><td>A + A’ = 1</td><td>AA’ = 0</td></tr>
+    <tr><td class="tip">Commutativa</td><td>A + B = B + A</td><td>AB = BA</td></tr>
+    <tr><td class="tip">Associativa</td><td>A + (B + C) = (A + B) + C</td><td>A(BC) = (AB)C</td></tr>
+    <tr><td class="tip">Distributiva</td><td>A + BC = (A + B)(A + C)</td><td>A(B + C) = AB + AC</td></tr>
+    <tr><td class="tip">Absorció</td><td>A + AB = A</td><td>A(A + B) = A</td></tr>
+    <tr><td class="tip">Lleis de De Morgan</td><td>(A + B)’ = A’B’</td><td>(AB)’ = A’ + B’</td></tr>
+    <tr><td class="tip">Altres</td><td>A + A’B = A + B</td><td>(A’)’ = A</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="factor"><p class="ct">Exemple: F = AB + AB’</p>
+      <div data-tex="\begin{aligned}F&=AB+AB'&&\\&=A\,(B+B')&&\text{distributiva}\\&=A\times 1&&\text{complementació}\\&=\boxed{A}&&\text{element neutre}\end{aligned}"></div>
+      <p>El circuit, que necessitava dues AND, una OR i una NOT, queda reduït a <b>un simple cable</b>.</p></div>
+    <div class="factor"><p class="ct">Exemple: F = AB + A’B + BC (exercici 4 g)</p>
+      <div data-tex="\begin{aligned}F&=AB+A'B+BC&&\\&=B\,(A+A')+BC&&\text{distributiva}\\&=B+BC&&\text{complementació}\\&=\boxed{B}&&\text{absorció}\end{aligned}"></div>
+      <p>La sortida <b>només depèn de B</b>: A i C no hi influeixen.</p></div>
+  </div>
+  <div class="calc" id="calcFun" style="margin-top:18px">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Has simplificat bé?</p>
+    <p class="mini">Escriu la funció original i la teva simplificació. Si les dues columnes de la taula coincideixen, són <b>equivalents</b>. Fes servir A, B, C, D, el signe +, l'apòstrof per negar i parèntesis. Prem una fila per veure el circuit amb aquelles entrades.</p>
+    <div class="fila">
+      <label class="camp ample">Funció original, F₁<input type="text" id="cf1" value="A + A'B" autocomplete="off" spellcheck="false"></label>
+      <label class="camp ample">La teva simplificació, F₂<input type="text" id="cf2" value="A + B" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div id="cfMsg" aria-live="polite"></div>
+    <div class="grid2" style="grid-template-columns:auto minmax(0,1fr)"><div id="cfT"></div><div id="cfC"></div></div>
+  </div>
+
+  <h3 class="sub" id="a4-tf" style="margin-top:26px">4.4. De la taula de veritat a la funció</h3>
+  <p class="txt">A partir de la taula de veritat, la funció s'escriu com una <b>suma de productes</b>, la <b>funció canònica</b>:</p>
+  <ol class="claus"><li>Es busquen les files on la sortida val <b>1</b>.</li><li>Per a cada una s'escriu un <b>producte amb totes les variables</b>: tal com és si val 1 (A) i negada si val 0 (A’).</li><li>Se <b>sumen</b> tots els productes.</li></ol>
+  <div class="lab" id="labTF">
+    <div class="esc net" style="align-items:flex-start"><div id="tfT"></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Escriu la funció d'una taula</p>
+      <p>Prem les caselles de la columna <b>F</b> per canviar-les entre 0 i 1. Cada 1 afegeix un producte.</p>
+      <div class="seg" role="group" aria-label="Nombre d'entrades" id="tfN"><button type="button" data-n="2">2 entrades</button><button type="button" data-n="3" aria-pressed="true">3 entrades</button></div>
+      <div id="tfOut"></div>
+      <p class="mini">La taula inicial és l'exemple que simplificaràs a l'<a href="#a5-ex">apartat 5</a>.</p>
+    </div>
+  </div>
+  <div data-exs="ex1:4-7" data-apt="4" id="a4-exs"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">5.</span> Mètode de <b>Karnaugh</b></h2><div class="dies" data-dies="27,28,29"></div></div>
+  <div class="tind"><a href="#a5-1"><b>5.1</b>El mapa</a><a href="#a5-2"><b>5.2</b>Els grups</a><a href="#a5-3"><b>5.3</b>La funció</a><a href="#a5-ex"><b>5.4</b>Exemples</a><a href="#a5-sim"><b>5.5</b>Simulador</a><a href="#a5-g"><b>👣</b>Problema guiat</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">El <b>mètode de Karnaugh</b> és un procediment gràfic per <b>simplificar funcions lògiques</b> a partir de la taula de veritat, sense aplicar un per un els teoremes de l'àlgebra de Boole.</p>
+
+  <h3 class="sub" id="a5-1">5.1. Pas 1: construir el mapa</h3>
+  <p class="txt">El mapa té <b>una cel·la per a cada fila</b> de la taula de veritat: 4 cel·les amb 2 variables, 8 amb 3 i 16 amb 4. En passar d'una fila o d'una columna a la següent, <b>només pot canviar una variable</b>. Per això l'ordre és <b>00, 01, 11, 10</b>. Dins cada cel·la s'indica quina combinació li correspon:</p>
+  <div class="grid3" id="kMides"></div>
+
+  <h3 class="sub" id="a5-2" style="margin-top:22px">5.2. Pas 2: agrupar els 1</h3>
+  <p class="txt">Es fan grups amb els 1 de cel·les contigües. L'objectiu és fer els grups <b>tan grans</b> i <b>tan pocs</b> com sigui possible.</p>
+  <ul class="txt"><li>Han de tenir <b>1, 2, 4, 8 o 16 cel·les</b> i ser <b>rectangulars o quadrats</b>.</li><li>No poden incloure <b>cap 0</b> ni anar en <b>diagonal</b>.</li><li><b>Tots els 1</b> han de ser dins algun grup. Un mateix 1 pot ser en més d'un grup.</li><li>Les <b>vores oposades</b> del mapa són contigües: es poden agrupar.</li></ul>
+  <div class="kreg" id="kReg"></div>
+
+  <h3 class="sub" id="a5-3">5.3. Pas 3: obtenir la funció simplificada</h3>
+  <div class="grid2">
+    <p class="def">Cada grup dona un <b>producte</b>. Les variables que <b>canvien</b> de valor dins el grup <b>s'eliminen</b>. Les que <b>no canvien</b> es mantenen: tal com són si valen 1 i negades si valen 0. La funció és la <b>suma</b> de tots els productes.</p>
+    <table class="taula"><tr><th>Cel·les del grup</th><th>Variables que s'eliminen</th></tr><tr><td>1</td><td>Cap</td></tr><tr><td>2</td><td>1</td></tr><tr><td>4</td><td>2</td></tr><tr><td>8</td><td>3</td></tr></table>
+  </div>
+
+  <h3 class="sub" id="a5-ex">5.4. Dos exemples resolts</h3>
+  <div class="grid2" id="kEx"></div>
+  <p class="nota av" style="margin-top:14px">⚠️ <b>Errors habituals:</b> ordenar el mapa 00, 01, 10, 11; fer grups de 3 o de 6; oblidar que les vores es toquen; escriure una variable que canvia dins el grup; deixar algun 1 sense agrupar.</p>
+
+  <h3 class="sub" id="a5-sim">5.5. Simulador: comprova els teus mapes</h3>
+  <p class="txt">Fes primer el mapa a la llibreta. Després, copia'l aquí prement les cel·les i compara els teus grups i la teva funció.</p>
+  <div class="lab" id="labK">
+    <div class="esc net"><div id="kMapa" style="width:100%"></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Mapa de Karnaugh</p>
+      <div class="seg" role="group" aria-label="Nombre de variables" id="kN"><button type="button" data-n="2">2 variables</button><button type="button" data-n="3" aria-pressed="true">3 variables</button><button type="button" data-n="4">4 variables</button></div>
+      <div class="ent2"><button type="button" class="boto" id="kBuida">🧹 Tot a 0</button><button type="button" class="boto" id="kAtzar">🎲 Repte a l'atzar</button><button type="button" class="boto prim" id="kMostra">🙈 Amaga la solució</button></div>
+      <div id="kOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="kCirc"></div>
+  <div data-sims="mapes-karnaugh"></div>
+
+  <h3 class="sub" id="a5-g">👣 Problema guiat: de l'enunciat al circuit - Exercicis, exercici 9</h3>
+  <div class="guiat" id="guiaLab" data-guia="Resolució del problema d'accés al laboratori"></div>
+  <div data-exs="ex1:8-17" data-apt="5" id="a5-exs"></div>
+  <div data-quiz="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="repas"></div>
+</section>
+
+<!-- ================= REPÀS ================= -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra el procediment: potències o divisions, taules, mapes amb els grups marcats i circuits. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
+  <div data-exs="repas:1-10"></div>
+  <div class="segapt" data-ant="a5" data-seg="lliurables"></div>
+</section>
+
+<!-- ================= LLIURABLES ================= -->
+<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Activitats</b> lliurables</h2>
+  <p class="callout">Activitat lliurable 1 - Numeració, funcions lògiques i Karnaugh. <span>Hi ha quatre models (A, B, C i D). Cada alumne fa el model que li assigna el professor i l'entrega a Classroom.</span></p>
+  <div class="grid2">
+    <div>
+      <p class="txt"><b>Què hi trobaràs?</b> Cada model té 4 exercicis (10 punts):</p>
+      <ol class="claus">
+        <li><b>Conversions</b> entre sistemes de numeració, amb el procediment (2 punts). Repassa l'<a href="#a3">apartat 3</a>.</li>
+        <li><b>D'una funció</b> al circuit de portes i a la taula de veritat (2 punts). Repassa l'<a href="#a4-op">apartat 4.2</a>.</li>
+        <li><b>D'una taula de veritat</b> a la funció canònica, al mapa de Karnaugh i al circuit (2 punts). Repassa els apartats <a href="#a4-tf">4.4</a> i <a href="#a5">5</a>.</li>
+        <li><b>Problema</b> amb quatre entrades: taula, funció canònica, simplificació i circuit (4 punts). Repassa el <a href="#a5-g">problema guiat</a>.</li>
+      </ol>
+      <p class="nota">🔑 Per obrir els models has d'haver iniciat la sessió amb el teu <b>compte del centre</b> (@iesjoanalcover.cat).</p>
+    </div>
+    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos">
+      <ol class="claus">
+        <li>Comprova que la taula té <b>2<sup>n</sup> files</b> i que estan en ordre.</li>
+        <li>Mira que el mapa segueix l'ordre <b>00, 01, 11, 10</b>.</li>
+        <li>Marca els <b>grups</b> amb colors i escriu el producte de cada un.</li>
+        <li>Prova la funció simplificada amb <b>dues o tres files</b> de la taula.</li>
+      </ol></div></div>
+  </div>
+  <div class="models" id="models"></div>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+</section>
+
+<p class="peu">Tecnologia - 4t ESO - UdP 4 - Electrònica digital</p>
+</main>
+
+<dialog class="caixa" id="dlgDia"><img id="imgDia" alt=""><div class="barra"><button type="button" class="boto" id="diaAnt">◀ Anterior</button><span id="diaNum" style="font-weight:700"></span><button type="button" class="boto" id="diaSeg">Següent ▶</button><button type="button" class="boto prim" id="diaTanca">✕ Tanca</button></div></dialog>
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-electronica-digital/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d});
+
+/* ---------- KaTeX als resultats dels simuladors ---------- */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  batV: (x, y, lab, inv) => `<rect x="${x - 16}" y="${y - 14}" width="32" height="28" fill="#fff"/><path d="M${x - 18} ${inv ? y + 6 : y - 6}h36" stroke="#000" stroke-width="3"/><path d="M${x - 10} ${inv ? y - 6 : y + 6}h20" stroke="#000" stroke-width="7"/>` + SV.t(x - 26, inv ? y + 14 : y - 4, '+', {fs: 18}) + (lab ? SV.t(x - 24, y + 24, lab, {a: 'end'}) : ''),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  lamp: (x, y, on) => `${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".75"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x - 12},${y - 12}l24,24M${x + 12},${y - 12}l-24,24" stroke="#000" stroke-width="3"/>`,
+  diode: (x, y, dir, c = '#000', led) => { const s = dir === 'r' ? 1 : -1; return `<path d="M${x - 14 * s} ${y - 13}L${x + 12 * s} ${y}L${x - 14 * s} ${y + 13}Z" fill="${c === '#000' ? '#fff' : c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12 * s} ${y - 14}v28" stroke="#000" stroke-width="3.5"/>` + (led ? SV.w(`M${x} ${y - 18}l10 -14M${x + 8} ${y - 20}l10 -14`, '#cc0000', 2.5) : ''); },
+  fl: (x, y, dir, lab, c = '#cc0000') => {
+    const [dx, dy] = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir];
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(dy ? x + 12 : x, dy ? y + 5 : y + 24, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+  cap: (x, y, lab, hl, lc) => `<rect x="${x - 8}" y="${y - 18}" width="16" height="36" fill="${hl ? '#f4cccc' : '#fff'}" stroke="none"/><path d="M${x - 6} ${y - 18}v36M${x + 6} ${y - 18}v36" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="4.5"/>` + (lab ? SV.t(x, y - 25, lab, {c: lc || (hl ? '#cc0000' : '#000'), fs: 14}) : ''),
+};
+
+
+/* ---------- Motor de lògica: expressions, taules, simplificació i dibuix ---------- */
+const VARS = ['A', 'B', 'C', 'D'];
+const COLG = ['#cc0000', '#2a6fd6', '#38761d', '#b45f06', '#7d3fb8', '#0b7a75', '#a61c6b', '#595959'];
+const bin = (x, n) => x.toString(2).padStart(n, '0');
+/* Llegeix una expressió: A'B + C(A+B)' */
+function llegeix(txt) {
+  const s = txt.toUpperCase().replace(/[’`´′]/g, "'").replace(/[·*.×\s]/g, ''); let i = 0;
+  const err = m => { throw new Error(m); };
+  function suma() { const a = [prod()]; while (s[i] === '+') { i++; a.push(prod()); } return a.length > 1 ? {t: 'or', a} : a[0]; }
+  function prod() { const a = []; while (i < s.length && /[A-D01(]/.test(s[i])) a.push(fac()); if (!a.length) err(i < s.length ? `No esperava «${s[i]}» en aquesta posició.` : 'Falta un terme al final.'); return a.length > 1 ? {t: 'and', a} : a[0]; }
+  function fac() {
+    let n; const c = s[i++];
+    if (c === '(') { n = suma(); if (s[i++] !== ')') err('Falta tancar un parèntesi.'); } else if (c === '0' || c === '1') n = {t: 'k', v: +c}; else n = {t: 'v', v: c};
+    while (s[i] === "'") { i++; n = n.t === 'not' ? n.a[0] : {t: 'not', a: [n]}; }
+    return n;
+  }
+  if (!s) err('Escriu una funció.');
+  const r = suma(); if (i < s.length) err(`No esperava «${s[i]}» en aquesta posició.`); return r;
+}
+const val = (n, e) => n.t === 'v' ? e[n.v] : n.t === 'k' ? n.v : n.t === 'not' ? 1 - val(n.a[0], e) : n.t === 'and' ? +n.a.every(x => val(x, e)) : +n.a.some(x => val(x, e));
+const varsDe = n => n.t === 'v' ? [n.v] : n.t === 'k' ? [] : [...new Set(n.a.flatMap(varsDe))].sort();
+const entorn = (m, vs) => Object.fromEntries(vs.map((v, i) => [v, m >> (vs.length - 1 - i) & 1]));
+const columna = (n, vs) => Array.from({length: 1 << vs.length}, (_, m) => val(n, entorn(m, vs)));
+function escriu(n) {
+  if (n.t === 'v') return n.v; if (n.t === 'k') return String(n.v);
+  if (n.t === 'not') return n.a[0].t === 'v' ? n.a[0].v + '’' : '(' + escriu(n.a[0]) + ')’';
+  if (n.t === 'and') return n.a.map(x => x.t === 'or' || x.t === 'and' ? '(' + escriu(x) + ')' : escriu(x)).join('');
+  return n.a.map(escriu).join(' + ');
+}
+const producte = (m, vs) => vs.map((v, i) => (m >> (vs.length - 1 - i) & 1) ? v : v + '’').join('');
+const canonica = (ms, vs) => ms.length ? ms.map(m => producte(m, vs)).join(' + ') : '0';
+/* Cub = {v: valor, d: bits eliminats}. Quine-McCluskey amb recobriment mínim exacte */
+const cel = (c, n) => { const r = []; for (let m = 0; m < 1 << n; m++) if ((m & ~c.d) === c.v) r.push(m); return r; };
+const txtCub = (c, vs) => vs.map((v, i) => { const b = 1 << (vs.length - 1 - i); return c.d & b ? '' : c.v & b ? v : v + '’'; }).join('') || '1';
+function minimitza(ms, n) {
+  if (!ms.length) return [[]];
+  const S = new Set(ms); let cubs = [];
+  for (let d = 0; d < 1 << n; d++) for (let v = 0; v < 1 << n; v++) if (!(v & d)) { const c = {v, d}; if (cel(c, n).every(m => S.has(m))) cubs.push(c); }
+  const pr = cubs.filter(c => !cubs.some(g => g !== c && (c.d & ~g.d) === 0 && g.d !== c.d && (c.v & ~g.d) === g.v));
+  const lit = c => n - [...bin(c.d, n)].filter(x => x === '1').length;
+  let best = [], cost = Infinity;
+  (function cerca(tria, cob) {
+    const k = tria.length * 100 + tria.reduce((a, c) => a + lit(c), 0); if (k > cost) return;
+    const falta = ms.find(m => !cob.has(m));
+    if (falta === undefined) { if (k < cost) { cost = k; best = []; } const key = tria.map(c => c.v + '/' + c.d).sort().join(); if (!best.some(b => b.key === key)) best.push(Object.assign([...tria], {key})); return; }
+    pr.filter(c => (falta & ~c.d) === c.v).forEach(c => cerca([...tria, c], new Set([...cob, ...cel(c, n)])));
+  })([], new Set());
+  const ord = c => txtCub(c, VARS.slice(0, n));
+  best.forEach(b => b.sort((x, y) => lit(x) - lit(y) || ord(x).localeCompare(ord(y))));
+  return best;
+}
+const simple = (cs, vs) => cs.length ? cs.map(c => txtCub(c, vs)).join(' + ') : '0';
+
+/* ---------- Taula de veritat en HTML ---------- */
+function taulaV(vs, cols, o = {}) {
+  const N = 1 << vs.length; let h = `<table class="tv${o.cls ? ' ' + o.cls : ''}"><thead><tr>${vs.map(v => `<th>${v}</th>`).join('')}${cols.map(c => `<th class="so">${c.h}</th>`).join('')}</tr></thead><tbody>`;
+  for (let m = 0; m < N; m++) h += `<tr data-m="${m}"${o.cur === m ? ' class="cur"' : ''}>${[...bin(m, vs.length)].map(b => `<td>${b}</td>`).join('')}${cols.map((c, k) => `<td class="so v${c.v[m]}">${o.edita ? `<button type="button" data-m="${m}" aria-label="Sortida de la fila ${bin(m, vs.length)}: ${c.v[m]}">${c.v[m]}</button>` : c.v[m]}</td>`).join('')}</tr>`;
+  return h + '</tbody></table>';
+}
+
+/* ---------- Mapa de Karnaugh en SVG ---------- */
+const GRAY = {1: [0, 1], 2: [0, 1, 3, 2]};
+let kid = 0;
+function mapaK(n, ms, o = {}) {
+  const vs = VARS.slice(0, n), nf = n >> 1, nc = n - nf, F = GRAY[nf], C = GRAY[nc], S = new Set(ms), s = 54, x0 = 74, y0 = 48, W = x0 + C.length * s + 14, H = y0 + F.length * s + 14, id = 'kc' + (++kid);
+  let h = `<defs><clipPath id="${id}"><rect x="${x0 - 5}" y="${y0 - 5}" width="${C.length * s + 10}" height="${F.length * s + 10}"/></clipPath></defs>`;
+  h += `<path d="M${x0 - 44} ${y0 - 34}L${x0} ${y0}" stroke="#000" stroke-width="2"/>` + SV.t(x0 - 10, y0 - 26, vs.slice(nf).join(''), {fs: 15, a: 'middle', c: '#990000'}) + SV.t(x0 - 44, y0 - 6, vs.slice(0, nf).join(''), {fs: 15, c: '#990000'});
+  C.forEach((c, j) => h += SV.t(x0 + j * s + s / 2, y0 - 10, bin(c, nc), {fs: 16}));
+  F.forEach((f, i) => h += SV.t(x0 - 10, y0 + i * s + s / 2 + 6, bin(f, nf), {fs: 16, a: 'end'}));
+  F.forEach((f, i) => C.forEach((c, j) => {
+    const m = f << nc | c, u = S.has(m), x = x0 + j * s, y = y0 + i * s;
+    h += `<g${o.clic ? ` class="clic kcel" data-m="${m}" role="button" tabindex="0" aria-label="Cel·la ${bin(m, n)}: ${u ? 1 : 0}"` : ''}><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${u ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="2"/>` + (o.comb ? SV.t(x + s / 2, y + s / 2 + 6, bin(m, n), {fs: 15}) : o.buit ? '' : SV.t(x + s / 2, y + s / 2 + 8, u ? '1' : '0', {fs: 22, fw: u ? 700 : 400, c: u ? '#000' : '#767676'})) + '</g>';
+  }));
+  const trams = (ix, L) => { const t = []; ix.forEach(i => { const u = t[t.length - 1]; if (u && u[1] === i - 1) u[1] = i; else t.push([i, i]); }); return t.length === 2 ? [[-1, t[0][1]], [t[1][0], L]] : t; };
+  const pinta = (a, b, c, d, col, k) => { const q = 4 + (k % 4) * 4; h += `<rect x="${x0 + c * s + q}" y="${y0 + a * s + q}" width="${(d - c + 1) * s - 2 * q}" height="${(b - a + 1) * s - 2 * q}" rx="14" fill="${col}" fill-opacity=".1" stroke="${col}" stroke-width="3.5" clip-path="url(#${id})" pointer-events="none"/>`; };
+  (o.grups || []).forEach((g, k) => {
+    const cs = new Set(cel(g, n)), fi = F.map((f, i) => i).filter(i => C.some(c => cs.has(F[i] << nc | c))), co = C.map((c, j) => j).filter(j => F.some(f => cs.has(f << nc | C[j])));
+    trams(fi, F.length).forEach(([a, b]) => trams(co, C.length).forEach(([c, d]) => pinta(a, b, c, d, COLG[k % 8], k)));
+  });
+  (o.rect || []).forEach(([a, b, c, d]) => pinta(a, b, c, d, o.col || '#cc0000', 0));
+  if (o.diag) h += `<ellipse cx="${x0 + s}" cy="${y0 + s}" rx="52" ry="22" transform="rotate(45 ${x0 + s} ${y0 + s})" fill="#cc0000" fill-opacity=".1" stroke="#cc0000" stroke-width="3.5"/>`;
+  return {svg: h, w: W, h: H};
+}
+const enSvg = (d, alt, max, extra = '') => `<svg viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${alt}" style="width:100%;max-width:${max || d.w}px;height:auto;display:block;margin:0 auto"${extra}>${d.svg}</svg>`;
+/* Encaixa un dibuix {svg,w,h} dins un altre SVG */
+const dins = (d, x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${d.w} ${d.h}">${d.svg}</svg>`;
+
+/* ---------- Portes lògiques (símbols ANSI) ---------- */
+function porta(t, x, y, h, o = {}) { /* x = costat esquerre, y = centre. Torna el dibuix i la x de sortida */
+  const a = h / 2, st = `fill="${o.f || '#fff'}" stroke="${o.c || '#000'}" stroke-width="3" stroke-linejoin="round"`, bola = X => `<circle cx="${X + 6}" cy="${y}" r="5.5" ${st}/>`;
+  if (t === 'not') return [`<path d="M${x} ${y - 14}L${x + 25} ${y}L${x} ${y + 14}Z" ${st}/>` + bola(x + 25), x + 37];
+  const neg = t[0] === 'n', b = neg ? t.slice(1) : t;
+  const d = b === 'and' ? `M${x} ${y - a}H${x + 24}A${26} ${a} 0 0 1 ${x + 24} ${y + a}H${x}Z` : `M${x - 4} ${y - a}Q${x + 32} ${y - a} ${x + 52} ${y}Q${x + 32} ${y + a} ${x - 4} ${y + a}Q${x + 14} ${y} ${x - 4} ${y - a}Z`;
+  const X = x + (b === 'and' ? 50 : 52);
+  return [`<path d="${d}" ${st}/>` + (neg ? bola(X) : ''), X + (neg ? 12 : 0)];
+}
+/* Dibuixa el circuit d'una expressió. o: {e: entrades, hl: Set de nodes, txt: posa el nom de cada senyal, out} */
+function circuit(ast, vs, o = {}) {
+  const norm = n => n.t === 'not' && (n.a[0].t === 'and' || n.a[0].t === 'or') ? {t: 'n' + n.a[0].t, a: n.a[0].a.map(norm), src: n} : n.a ? {t: n.t, a: n.a.map(norm), src: n} : {...n, src: n};
+  const R = norm(ast), P = 42, rail = {}; let yl = 62; vs.forEach((v, i) => rail[v] = 26 + i * 28);
+  const X1 = 26 + vs.length * 28 + 6, X2 = X1 + 74; const PAS = o.txt ? 128 : 92;
+  const es = n => o.e ? val(n.src, o.e) : 0, col = n => o.e && es(n) ? '#cc0000' : '#000', gr = n => o.e && es(n) ? 3.8 : 2.6;
+  let cab = '', cos = '', peu = {}; const fulla = n => n.t === 'v' || n.t === 'k' || (n.t === 'not' && !n.a[0].a);
+  const niv = n => fulla(n) ? 0 : 1 + Math.max(...n.a.map(niv));
+  function posa(n) {
+    if (fulla(n)) {
+      const y = yl; yl += P; const v = n.t === 'not' ? n.a[0] : n;
+      if (v.t === 'k') { cos += SV.t(X1, y + 5, v.v); return {x: X1 + 10, y, n}; }
+      peu[v.v] = y; cab += `<circle cx="${rail[v.v]}" cy="${y}" r="4" fill="${col(v)}"/>`;
+      if (n.t === 'not') { const [g, x] = porta('not', X1 + 14, y, 28, o.hl && o.hl.has(n.src) ? {f: '#fff2cc', c: '#cc0000'} : {}); cab += SV.w(`M${rail[v.v]} ${y}H${X1 + 14}`, col(v), gr(v)); cos += g; if (o.txt && (!o.vist || o.vist.has(n.src))) cos += SV.t(X1 + 26, y - 17, v.v + '’', {fs: 14, c: '#990000'}); return {x, y, n}; }
+      return {x: rail[v.v], y, n};
+    }
+    const f = n.a.map(posa), y = (f[0].y + f[f.length - 1].y) / 2, x = X2 + (niv(n) - 1) * PAS, k = f.length, h = Math.max(42, k * 14 + 8), sep = k === 2 ? 20 : 14;
+    f.forEach((c, i) => { const py = y + (i - (k - 1) / 2) * sep, vora = Math.min(i, k - 1 - i), xv = x - 12 - (Math.ceil(k / 2) - 1 - vora) * 0 - vora * 7; cab += SV.w(`M${c.x} ${c.y}H${xv}V${py}H${x + (/or/.test(n.t) ? 5 : 0)}`, col(c.n), gr(c.n)); });
+    const [g, xo] = porta(n.t, x, y, h, o.hl && o.hl.has(n.src) ? {f: '#fff2cc', c: '#cc0000'} : {}); cos += g;
+    if (o.txt && (!o.vist || o.vist.has(n.src))) cos += SV.t(xo + 4, y - 12, escriu(n.src), {fs: 14, a: 'start', c: '#990000'});
+    return {x: xo, y, n};
+  }
+  const r = posa(R), xf = Math.max(r.x + (o.txt ? 74 : 34), X1 + 90);
+  cab += SV.w(`M${r.x} ${r.y}H${xf}`, col(R), gr(R)); cos += SV.t(xf + 8, r.y + 6, (o.out || 'F') + (o.e ? ' = ' + es(R) : ''), {a: 'start', fs: 18, c: o.e && es(R) ? '#cc0000' : '#000'});
+  vs.forEach(v => { const q = o.e && o.e[v]; if (peu[v]) cab = SV.w(`M${rail[v]} 34V${peu[v]}`, q ? '#cc0000' : '#000', q ? 3.8 : 2.6) + cab;
+    cos += `<g${o.clic ? ` class="clic ent" data-v="${v}"` : ''}><rect x="${rail[v] - 13}" y="4" width="26" height="30" fill="${q ? '#f4cccc' : '#fff'}" stroke="${q ? '#cc0000' : '#000'}" stroke-width="2.5"/>` + SV.t(rail[v], 25, v, {fs: 16, c: q ? '#cc0000' : '#000'}) + '</g>'; });
+  return {svg: cab + cos, w: xf + (o.e ? 66 : 40), h: Math.max(yl - 8, 70)};
+}
+
+
+/* ---------- Dades: simuladors del portal ---------- */
+const SIMS = {
+  'sistemes-numeracio': ["Convertidor de sistemes de numeració", "Encén i apaga bits, mira les divisions pas a pas i posa't a prova amb el repte de conversions.", 'sistemes-numeracio.html', 's4_sistemes-numeracio.jpg'],
+  'laboratori-portes-logiques': ["Portes lògiques", "Munta els teus circuits amb portes, mira exemples de la vida real i fes exercicis autocorregibles.", 'laboratori-portes-logiques.html', 's4_laboratori-portes-logiques.jpg'],
+  'mapes-karnaugh': ["Mapes de Karnaugh", "Agrupa tu mateix els 1 del mapa i comprova si els grups i la funció són correctes.", 'mapes-karnaugh.html', 's4_mapes-karnaugh.jpg'],
+};
+
+/* ---------- Dades: exercicis ---------- */
+const F = (f, c, alt) => ({f, c, alt});
+const tvF = (exp, out, vs) => { const a = llegeix(exp); vs = vs || varsDe(a); return taulaV(vs, [{h: out || 'F', v: columna(a, vs)}], {cls: 'pet'}); };
+const tvM = (ms, n) => taulaV(VARS.slice(0, n), [{h: 'F', v: Array.from({length: 1 << n}, (_, m) => +ms.includes(m))}], {cls: 'pet'});
+const tvs = l => '<div class="tvs" style="margin-top:6px">' + l.map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join('') + '</div>';
+const T7 = {a: [1, 2, 4, 5, 7], b: [1, 3, 4, 6, 7], c: [0, 1, 5, 6, 9, 11, 12, 14, 15], d: [0, 2, 3, 5, 7, 8, 9, 11, 14]};
+const EX = {
+  d1: {nom: 'Exercicis nous de la introducció', l: [
+    {n: 1, nou: 1, e: '<p>Indica si cada senyal és analògic o digital:</p><ol><li>La temperatura de l\'aula al llarg del matí.</li><li>L\'estat d\'un final de carrera d\'un ascensor.</li><li>El so que capta un micròfon.</li><li>El contingut d\'una fotografia guardada al mòbil.</li></ol>', r: 'a) analògic ; b) digital ; c) analògic ; d) digital'},
+    {n: 2, nou: 1, e: '<p>Una estació meteorològica escolar mesura la temperatura amb un sensor analògic i la mostra en una pantalla digital.</p><ol><li>Quin convertidor necessita entre el sensor i el microcontrolador?</li><li>El senyal digital viatja per un cable i s\'hi afegeix un soroll d\'1 V. Els nivells són 0 V i 5 V i el llindar és de 2,5 V. El receptor s\'equivocarà?</li><li>A partir de quin soroll es podria equivocar?</li></ol>', r: 'a) un convertidor analògic-digital (ADC) ; b) no: un 0 arriba, com a màxim, a 1 V i un 1 baixa, com a mínim, a 4 V ; c) a partir de 2,5 V'},
+  ]},
+  d2: {nom: 'Exercicis de taules de veritat', l: [
+    {n: 1, e: '<p><b>Desafiament 1.</b> Volem muntar un sistema d\'alarma a casa amb sensors a les dues portes: la principal (A) i la de darrere (B). L\'alarma (F) s\'ha d\'activar sempre que s\'obri qualsevol de les dues portes. Elabora la taula de veritat completa del sistema.</p>', figs: [F('t-tauleta.jpg', 'Control de l\'alarma', 'Tauleta de control d\'una alarma')], r: '' + tvF('A+B')},
+    {n: 2, e: '<p><b>Desafiament 2.</b> El meu cotxe té 3 portes: pilot (A), copilot (B) i maleter (C). Vull que el llum de l\'habitacle (H) s\'encengui sempre que s\'obri qualsevol porta i que el llum del maleter (M) s\'encengui només quan s\'obri el maleter. Elabora la taula de veritat completa, amb les dues sortides.</p>', figs: [F('t-cotxe.jpg', 'L\'habitacle del cotxe', 'Interior d\'un cotxe')], r: '' + taulaV(['A', 'B', 'C'], [{h: 'H', v: [0, 1, 1, 1, 1, 1, 1, 1]}, {h: 'M', v: [0, 1, 0, 1, 0, 1, 0, 1]}], {cls: 'pet'})},
+    {n: 3, nou: 1, e: '<p>Un sistema de control té 5 sensors digitals.</p><ol><li>Quantes files té la seva taula de veritat?</li><li>Quina és la primera combinació? I la darrera?</li><li>Si volem que la taula no passi de 16 files, quants sensors hi pot haver com a màxim?</li></ol>', r: 'a) 2<sup>5</sup> = 32 files ; b) 00000 i 11111 ; c) 4 sensors'},
+  ]},
+  ex1: {nom: 'Exercicis - Electrònica digital', l: [
+    {n: 1, e: '<p>Converteix a decimal els nombres binaris següents. Escriu les potències de 2 que utilitzes.</p><ol><li>1011<sub>2</sub></li><li>11010<sub>2</sub></li><li>100101<sub>2</sub></li><li>111111<sub>2</sub></li></ol>', r: '11 ; 26 ; 37 ; 63'},
+    {n: 2, e: '<p>Converteix els nombres decimals a binari amb divisions successives.</p><ol><li>18<sub>10</sub></li><li>29<sub>10</sub></li><li>42<sub>10</sub></li><li>75<sub>10</sub></li></ol>', r: '10010<sub>2</sub> ; 11101<sub>2</sub> ; 101010<sub>2</sub> ; 1001011<sub>2</sub>', nota: '👣 L\'apartat b) està resolt pas a pas a l\'<a href="#a3-g">exemple guiat</a>.'},
+    {n: 3, e: '<p>Fes les conversions següents i justifica el procediment.</p><ol><li>57<sub>8</sub> a decimal.</li><li>3A<sub>16</sub> a decimal.</li><li>46<sub>10</sub> a octal.</li><li>94<sub>10</sub> a hexadecimal.</li></ol>', r: '47<sub>10</sub> ; 58<sub>10</sub> ; 56<sub>8</sub> ; 5E<sub>16</sub>'},
+    {n: 4, e: '<p>Simplifica les funcions següents emprant teoremes o propietats de l\'àlgebra de Boole:</p><ol><li>F<sub>1</sub> = A + AB + CD</li><li>F<sub>2</sub> = AA + AB</li><li>F<sub>3</sub> = A(A + B)</li><li>F<sub>4</sub> = A + A’B</li><li>F<sub>5</sub> = (A + B)(A + C)</li><li>F<sub>6</sub> = ABC + ABC’</li><li>F<sub>7</sub> = AB + A’B + BC</li></ol>', r: 'A + CD ; A ; A ; A + B ; A + BC ; AB ; B'},
+    {n: 5, e: '<p>Confecciona la taula de veritat de cada funció lògica:</p><ol><li>F(A,B) = AB’</li><li>F(A,B) = A’B + B’</li><li>F(A,B,C) = A’B + AC</li><li>F(A,B,C) = A’C + BC’ + B’</li><li>F(A,B,C,D) = AB’ + C’D</li><li>F(A,B,C,D) = A’B’C + BD + AC’D’</li><li>F(A,B,C,D) = A’B’ + ACD + BC’</li></ol>', r: tvs([['a)', tvF("AB'")], ['b)', tvF("A'B+B'")], ['c)', tvF("A'B+AC")], ['d)', tvF("A'C+BC'+B'")], ['e)', tvF("AB'+C'D")], ['f)', tvF("A'B'C+BD+AC'D'")], ['g)', tvF("A'B'+ACD+BC'")]])},
+    {n: 6, e: '<p>Confecciona la taula de veritat de cada circuit de portes lògiques.</p>', figs: 'abcdef'.split('').map(l => F(`ex-6${l}.png`, l + ')', `Circuit de portes lògiques ${l}`)), nota: '👣 El circuit f) està resolt pas a pas a l\'<a href="#a4-g">exemple guiat</a>.',
+      r: tvs([['a) F = AB’', tvF("AB'")], ['b) G = A’ + B', tvF("A'+B", 'G')], ['c) H = A’BC', tvF("A'BC", 'H')], ['d) S = AB + B’', tvF("AB+B'", 'S')], ['e) M = A + B’ + C', tvF("A+B'+C", 'M')], ['f) N = (A + B’)(AC’)’', tvF("(A+B')(AC')'", 'N')]])},
+    {n: 7, e: '<p>A partir de les taules de veritat següents, escriu la funció corresponent:</p>' + tvs([['a)', tvM(T7.a, 3)], ['b)', tvM(T7.b, 3)], ['c)', tvM(T7.c, 4)], ['d)', tvM(T7.d, 4)]]), r: 'abcd'.split('').map(l => `${l}) F = ${canonica(T7[l], VARS.slice(0, l < 'c' ? 3 : 4))}`).join(' ;<br>')},
+    {n: 8, e: '<p>Fes servir el mètode de Karnaugh per obtenir la funció simplificada de les taules de veritat a) i b) de l\'<a href="#ex1-7">exercici 7</a>.</p>', r: 'a) F = B’C + AB’ + AC + A’BC’ ; b) F = A’C + AC’ + AB (o bé F = A’C + AC’ + BC, igual de curta)'},
+    {n: 9, e: '<p>Es disposa d\'un sistema de seguretat per accedir al laboratori farmacèutic on treballam, basat en l\'entrada d\'un codi per teclat o l\'ús d\'una targeta magnètica.</p><ul class="txt"><li>En horari de matí, és imprescindible introduir un codi correcte al teclat, independentment de si es fa servir una targeta magnètica o no.</li><li>A l\'horabaixa, és obligatori introduir una targeta magnètica correcta, independentment de si s\'introdueix un codi al teclat.</li></ul><p>Disposam de tres variables: <b>A</b> val 1 si és horabaixa i 0 si és matí; <b>B</b> val 1 si s\'ha introduït una targeta correcta; <b>C</b> val 1 si s\'ha introduït un codi correcte. La sortida <b>F</b> val 1 si es permet l\'entrada.</p><ol><li>Representa la taula de veritat.</li><li>Escriu la funció lògica no simplificada.</li><li>Representa el mapa de Karnaugh i simplifica la funció lògica.</li><li>Representa el circuit amb portes lògiques.</li></ol>', r: 'F = A’B’C + A’BC + ABC’ + ABC ; F = A’C + AB', nota: '👣 Aquest exercici està resolt pas a pas al <a href="#a5-g">problema guiat</a>.'},
+    {n: 10, e: '<p>En un museu, es col·loca una obra d\'art sobre tres sensors tàctils per detectar la posició de l\'objecte. Si com a mínim dos sensors deixen d\'estar pressionats, s\'activa una alarma, ja que es dedueix que l\'obra ha estat desplaçada o retirada del seu lloc. En quins casos s\'activarà l\'alarma?</p><ol><li>Assigna a cada entrada una lletra i estableix els valors 0 i 1.</li><li>Confecciona la taula de veritat.</li><li>Determina la funció no simplificada.</li><li>Simplifica la funció amb el mètode de Karnaugh.</li></ol>', r: '(1 = sensor pressionat) F = A’B’C’ + A’B’C + A’BC’ + AB’C’ ; F = A’B’ + A’C’ + B’C’'},
+    {n: 11, e: '<p>En un automòbil de dues portes s\'encenen els llums interiors quan es desactiva qualcun dels polsadors existents a cada porta (polsadors normalment tancats, sense activar), o quan el conductor polsa l\'interruptor manual situat a prop del retrovisor superior (normalment obert).</p><ol><li>Fes la taula de veritat.</li><li>Escriu la funció de sortida a partir de la taula.</li><li>Simplifica la funció amb el mètode de Karnaugh.</li><li>Representa el circuit amb portes lògiques.</li></ol>', r: '(A i B: 1 = porta tancada ; C: 1 = interruptor accionat) F = A’B’C’ + A’B’C + A’BC’ + A’BC + AB’C’ + AB’C + ABC ; F = A’ + B’ + C'},
+    {n: 12, e: '<p>Una premsa es posa en marxa mitjançant l\'activació simultània de 3 polsadors. Si es premen només dos polsadors, la premsa (<b>M</b>) funcionarà, però s\'activarà un senyal lluminós (<b>L</b>) que indica una manipulació incorrecta. Quan es premi només un polsador, s\'encendrà la làmpada però no s\'activarà la premsa.</p><ol><li>Obtén la taula de veritat per a les funcions M i L.</li><li>Determina les funcions lògiques M i L no simplificades.</li><li>Determina les funcions simplificades M i L amb el mètode de Karnaugh.</li></ol>', r: 'M = A’BC + AB’C + ABC’ + ABC ; L = A’B’C + A’BC’ + A’BC + AB’C’ + AB’C + ABC’ ; M = AB + AC + BC ; L = A’B + B’C + AC’ (o bé L = A’C + AB’ + BC’)'},
+    {n: 13, e: '<p>Un motor està accionat per 3 finals de carrera de manera que funciona si es compleix qualcuna de les condicions següents:</p><ul class="txt"><li>A accionat, B i C en repòs.</li><li>A i B accionats, C en repòs.</li><li>A i B en repòs i C accionat.</li><li>A en repòs i B i C accionats.</li></ul><ol><li>Fes la taula de veritat.</li><li>Escriu la funció de sortida a partir de la taula.</li><li>Simplifica la funció amb el mètode de Karnaugh.</li><li>Representa el circuit amb portes lògiques.</li></ol>', r: 'F = A’B’C + A’BC + AB’C’ + ABC’ ; F = A’C + AC’'},
+    {n: 14, e: '<p>En un cotxe de dues places es vol instal·lar un sistema que indiqui si els viatgers duen posat el cinturó de seguretat. S\'instal·len dos sensors de pes (<b>A</b> i <b>C</b>) que indiquen si hi ha algú assegut i dos sensors (<b>B</b> i <b>D</b>) que indiquen si els cinturons respectius estan fermats. La sortida serà 1 si el sistema detecta que qualque viatger no du el cinturó posat.</p><ol><li>Estableix els valors 0 i 1 de cada entrada.</li><li>Fes la taula de veritat.</li><li>Escriu la funció de sortida a partir de la taula.</li><li>Simplifica la funció amb el mètode de Karnaugh.</li><li>Representa el circuit amb portes lògiques.</li></ol>', r: 'F = A’B’CD’ + A’BCD’ + AB’C’D’ + AB’C’D + AB’CD’ + AB’CD + ABCD’ ; F = AB’ + CD’'},
+    {n: 15, e: '<p>El sistema d\'apagada del reactor d\'una central nuclear està controlat per quatre senyals: un d\'apagada manual (<b>A</b>) i tres d\'aturada automàtica (<b>B</b>, <b>C</b> i <b>D</b>). El sistema s\'activarà sempre que s\'apagui manualment o quan s\'activin almenys dos senyals d\'aturada automàtica.</p><ol><li>Fes la taula de veritat.</li><li>Escriu la funció de sortida a partir de la taula.</li><li>Simplifica la funció amb el mètode de Karnaugh.</li><li>Representa el circuit amb portes lògiques.</li></ol>', r: 'F = A’B’CD + A’BC’D + A’BCD’ + A’BCD + AB’C’D’ + AB’C’D + AB’CD’ + AB’CD + ABC’D’ + ABC’D + ABCD’ + ABCD ; F = A + BC + BD + CD'},
+    {n: 16, e: '<p>En un edifici de 16 plantes (numerades de la 0 a la 15) s\'instal·la un ascensor amb un sistema que avisa si es troba a les plantes 5, 7, 8, 11, 13 o 15. La planta es codifica en binari amb les entrades A, B, C i D.</p><ol><li>Fes la taula de veritat.</li><li>Escriu la funció lògica no simplificada.</li><li>Representa el mapa de Karnaugh i simplifica la funció lògica.</li></ol>', r: 'F = A’BC’D + A’BCD + AB’C’D’ + AB’CD + ABC’D + ABCD ; F = BD + ACD + AB’C’D’'},
+    {n: 17, e: '<p>En un parc natural es disposa de 4 drons per controlar l\'afluència de gent. Només poden volar simultàniament <b>un màxim de 2 drons</b>. Un dron que vola emet un 1; si està aturat, emet un 0. Dissenya un circuit que doni una sortida de valor 1 si la situació és permesa i 0 en cas contrari.</p><ol><li>Confecciona la taula de veritat.</li><li>Representa el mapa de Karnaugh.</li><li>Obtén la funció lògica simplificada.</li><li>Representa l\'esquema del circuit.</li></ol>', r: 'F = A’B’ + A’C’ + A’D’ + B’C’ + B’D’ + C’D’'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, nou: 1, t: 'a3', tt: '3 Numeració', e: '<p>Fes les conversions següents. Mostra les potències o les divisions.</p><ol><li>1101101<sub>2</sub> a decimal.</li><li>156<sub>10</sub> a binari.</li><li>2F<sub>16</sub> a decimal.</li><li>200<sub>10</sub> a octal i a hexadecimal.</li><li>B6<sub>16</sub> a binari, sense passar per decimal.</li></ol>', r: '109 ; 10011100<sub>2</sub> ; 47 ; 310<sub>8</sub> i C8<sub>16</sub> ; 10110110<sub>2</sub>'},
+    {n: 2, nou: 1, t: 'a3-oh', tt: '3.4 Hexadecimal', e: '<p>En una pàgina web, el color s\'escriu amb tres nombres hexadecimals de dues xifres: la quantitat de vermell, de verd i de blau. Un blau es codifica com a <b>#1E90FF</b>.</p><ol><li>Escriu en decimal la quantitat de cada color.</li><li>Quants bits calen per escriure un color? I quants bytes?</li><li>Quants valors diferents pot tenir cada un dels tres colors?</li><li>Escriu en hexadecimal el color amb 200 de vermell, 50 de verd i 10 de blau.</li></ol>', r: 'a) vermell 30, verd 144, blau 255 ; b) 24 bits = 3 bytes ; c) 2<sup>8</sup> = 256 ; d) #C8320A'},
+    {n: 3, nou: 1, t: 'a1', tt: '1 Introducció', e: '<p>L\'ADC d\'una placa micro:bit converteix una tensió d\'entre 0 V i 3,3 V en un nombre binari de 10 bits.</p><ol><li>Quants valors diferents pot donar? Quin és el més gran?</li><li>El sensor dona un valor de 600. Escriu-lo en binari.</li><li>Si el valor més gran correspon a 3,3 V, quina tensió correspon a 600?</li><li>El senyal del sensor és analògic o digital abans de l\'ADC? I després?</li></ol>', r: 'a) 2<sup>10</sup> = 1024 valors ; el més gran és 1023 ; b) 1001011000<sub>2</sub> ; c) V = 1,94 V ; d) abans, analògic ; després, digital'},
+    {n: 4, nou: 1, t: 'a4-op', tt: '4.2 Portes lògiques', e: '<p>Donada la funció F = AB + (AB)’C:</p><ol><li>Dibuixa el circuit amb portes lògiques.</li><li>Construeix-ne la taula de veritat.</li><li>Simplifica la funció amb la propietat X + X’Y = X + Y. Quantes portes estalviam?</li></ol>', r: 'a) amb AND, NAND, AND i OR: 4 portes. b) ' + tvF("AB+(AB)'C") + 'c) F = AB + C: 2 portes, n\'estalviam 2'},
+    {n: 5, nou: 1, t: 'a4-prop', tt: '4.3 Propietats', e: '<p>Simplifica aquestes funcions i indica la propietat que apliques a cada pas:</p><ol><li>F<sub>1</sub> = AB’ + AB + A’B</li><li>F<sub>2</sub> = (A + B)(A + B’)</li><li>F<sub>3</sub> = A(A’ + B)</li><li>F<sub>4</sub> = (A’B’)’</li></ol>', r: 'F<sub>1</sub> = A + B ; F<sub>2</sub> = A ; F<sub>3</sub> = AB ; F<sub>4</sub> = A + B'},
+    {n: 6, nou: 1, t: 'a5', tt: '5 Karnaugh', e: '<p>A partir d\'aquesta taula de veritat:</p>' + tvM([0, 2, 4, 5, 6], 3) + '<ol><li>Escriu la funció canònica.</li><li>Simplifica-la amb el mapa de Karnaugh.</li><li>Dibuixa el circuit de la funció simplificada.</li></ol>', r: 'F = A’B’C’ + A’BC’ + AB’C’ + AB’C + ABC’ ; F = C’ + AB’'},
+    {n: 7, t: 'a4-tf', tt: '4.4 De la taula a la funció', e: '<p>Per controlar el sistema d\'alarma d\'una casa s\'utilitzen tres variables: <b>A</b> (alarma activada), <b>B</b> (senyal de fum) i <b>C</b> (presència de persona). Es volen dues sortides:</p><ul class="txt"><li><b>Contra incendis (S<sub>1</sub>)</b>: s\'activa si l\'alarma està activada, hi ha senyal de fum i no hi ha cap persona.</li><li><b>Intrús a casa (S<sub>2</sub>)</b>: s\'activa si l\'alarma està activada i hi ha presència humana.</li></ul><p>Escriu la taula de veritat del sistema i determina la funció simplificada de cada sortida.</p>', r: 'S<sub>1</sub> = ABC’ ; S<sub>2</sub> = AB’C + ABC = AC'},
+    {n: 8, t: 'a5-g', tt: '5 Problema guiat', e: '<p>En un petit magatzem, un sistema digital encén un llum (F) només quan és necessari. Té tres sensors: <b>A</b>, de presència (1 si detecta algú); <b>B</b>, de llum ambiental (1 si hi ha prou llum natural), i <b>C</b>, de porta (1 si està oberta).</p><ul class="txt"><li>El llum s\'encén sempre que hi hagi algú dins i estigui fosc.</li><li>Si no hi ha ningú, el llum només s\'encén si la porta està oberta i hi ha poca llum natural.</li><li>En qualsevol altre cas, el llum queda apagat.</li></ul><ol><li>Fes la taula de veritat i escriu la funció canònica.</li><li>Simplifica-la amb el mètode de Karnaugh.</li><li>Representa el circuit.</li></ol>', r: 'F = A’B’C + AB’C’ + AB’C ; F = AB’ + B’C'},
+    {n: 9, t: 'a5-g', tt: '5 Problema guiat', e: '<p>El funcionament d\'un muntacàrregues està regulat per tres captadors (A, B i C) situats a sota. Ha de funcionar <b>en buit</b> (cap captador accionat) i amb càrregues <b>entre 10 kg i 100 kg</b> (A i B accionats). Ha d\'estar aturat amb càrregues <b>inferiors a 10 kg</b> (només A accionat) o <b>superiors a 100 kg</b> (els tres accionats). A està accionat sempre que ho està B, i A i B ho estan sempre que ho està C.</p><ol><li>Fes la taula de veritat. A les combinacions que no es poden donar, posa-hi un 0, per seguretat.</li><li>Escriu la funció lògica. Es pot simplificar amb Karnaugh?</li><li>Fes l\'esquema de portes lògiques.</li></ol>', r: 'F = A’B’C’ + ABC’ ; els dos 1 no són contigus al mapa: no se\'n poden fer grups més grans. Només es pot treure factor comú: F = C’(A’B’ + AB)'},
+    {n: 10, nou: 1, t: 'a5-2', tt: '5.2 Grups', e: '<p>Una funció de quatre variables, F(A,B,C,D), val 1 a les files 0, 2, 5, 7, 8, 10, 13 i 15 de la taula de veritat.</p><ol><li>Representa el mapa de Karnaugh. On són els 1 de les files 0, 2, 8 i 10?</li><li>Simplifica la funció.</li><li>Quines variables no influeixen en la sortida?</li><li>Quantes portes té el circuit simplificat?</li></ol>', r: 'a) a les quatre cantonades, que són contigües: formen un sol grup ; b) F = BD + B’D’ ; c) A i C ; d) 5 portes: 2 NOT, 2 AND i 1 OR'},
+  ]},
+};
+
+/* ---------- Dades: preguntes ràpides ---------- */
+const QZ = {
+  a1: [["Quin avantatge té un senyal digital quan hi ha soroll?", ["El receptor només ha de distingir dos valors", "Té més tensió que un d'analògic", "El soroll no l'afecta mai"], "Encara que arribi deformat, és fàcil decidir si és un 0 o un 1. Però amb massa soroll també falla."],
+       ["Com s'anomena un dígit binari?", ["Bit", "Byte", "Base"], "Bit ve de l'anglès binary digit. Un byte són 8 bits."],
+       ["Què fa un ADC?", ["Converteix un senyal analògic en bits", "Converteix bits en un senyal analògic", "Amplifica un senyal"], "ADC vol dir convertidor analògic-digital. El procés invers el fa un DAC."]],
+  a2: [["Quantes files té una taula de veritat amb 3 entrades?", ["8", "6", "9"], "2 × 2 × 2 = 8 files, de la 000 a la 111."],
+       ["En electrònica digital, què representa un 1?", ["Un estat: actiu, tancat, encès o cert", "Sempre una tensió d'1 V", "Una quantitat més gran que 0"], "El 0 i l'1 són estats. Un 1 sol correspondre a 5 V, no a 1 V."],
+       ["Quina combinació va després de 011?", ["100", "110", "012"], "Comptam en binari: 011 és 3 i el següent, 4, és 100."]],
+  a3: [["Quin nombre decimal és 1010 en binari?", ["10", "5", "12"], "8 + 2 = 10."],
+       ["En decimal a binari, en quin ordre s'escriuen els residus?", ["De l'últim al primer", "Del primer a l'últim", "De més gran a més petit"], "El primer residu és el bit de menys pes: va a la dreta de tot."],
+       ["Quina xifra hexadecimal representa el grup 1101?", ["D", "B", "13"], "1101 = 8 + 4 + 1 = 13, i en hexadecimal 13 s'escriu D."]],
+  a4: [["Quina porta només dona 1 quan totes les entrades valen 1?", ["AND", "OR", "NOR"], "La AND és com dos interruptors en sèrie."],
+       ["Quant val A + 1?", ["1", "A", "0"], "En una suma lògica, si un terme és 1, el resultat sempre és 1."],
+       ["Segons De Morgan, a què és igual (A + B)’?", ["A’B’", "A’ + B’", "AB"], "Es nega cada variable i la suma es converteix en producte."]],
+  a5: [["Quin és l'ordre correcte de les columnes del mapa?", ["00, 01, 11, 10", "00, 01, 10, 11", "11, 10, 01, 00"], "Entre dues columnes seguides només pot canviar una variable."],
+       ["Es pot fer un grup de 6 cel·les?", ["No, han de ser potències de 2", "Sí, si totes valen 1", "Sí, si és un rectangle"], "Només hi ha grups d'1, 2, 4, 8 o 16. En aquest cas, es fan dos grups de 4 que comparteixen cel·les."],
+       ["Dins un grup, B val 0 a una cel·la i 1 a una altra. Què feim amb B?", ["L'eliminam", "L'escrivim negada", "L'escrivim sense negar"], "Les variables que canvien de valor dins el grup desapareixen del producte."]],
+};
+
+/* ---------- Dades: models lliurables ---------- */
+const MODELS = [['A', '1KYOE0nSGeALEzV34Hx5-MBUv1k-gHzqfpK1YpJgU_TI'], ['B', '1V505RIizWUFh_1LLdDZIaWOJJCCtUKs2-y-KCQrweW4'], ['C', '1od9o9HfO7JGVP38yror00kl1ELVcVEGChTLt9DOZUso'], ['D', '1J74i0L2AKmwmE-UZWY5FJEn9OASWfwmx67PzCc3Pm1Y'], ['D', '1x-Vv8_NrCoVW6e_8v5rqd57o7eks00V3hFN1wjA9h44', 'en anglès']];
+
+/* ---------- Camí de la unitat (inici) ---------- */
+const CAMI = [['a1', 'Electrònica digital', 'Senyals, bits i avantatges'], ['a2', 'Taules de veritat', 'Entrades, sortides i combinacions'], ['a3', 'Sistemes de numeració', 'Binari, octal i hexadecimal'], ['a4', 'Àlgebra de Boole', 'Portes lògiques, propietats i funció canònica'], ['a5', 'Mètode de Karnaugh', 'Simplificar i dissenyar circuits']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+
+
+/* ---------- Navegació ---------- */
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'repas', 'lliurables'];
+const TITOL = {inici: 'Inici', a1: '1. Electrònica digital', a2: '2. Taules de veritat', a3: '3. Numeració', a4: '4. Àlgebra de Boole', a5: '5. Karnaugh', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a l\'inici' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Diapositives i figures ---------- */
+let diaLlista = [], diaI = 0;
+$$('.dies').forEach(d => {
+  const ns = d.dataset.dies.split(',').map(Number);
+  ns.forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Amplia la diapositiva ' + n);
+    b.innerHTML = `<img src="${DIR}dia-${String(n).padStart(2, '0')}.jpg" alt="Diapositiva ${n}" loading="lazy" width="1280" height="720">`;
+    b.addEventListener('click', () => { diaLlista = ns; diaI = ns.indexOf(n); obreDia(); });
+    d.appendChild(b);
+  });
+});
+function obreDia() {
+  const n = diaLlista[diaI];
+  $('#imgDia').src = `${DIR}dia-${String(n).padStart(2, '0')}.jpg`; $('#imgDia').alt = `Diapositiva ${n}`;
+  $('#diaNum').textContent = `Diapositiva ${n}`;
+  $('#diaAnt').disabled = diaI === 0; $('#diaSeg').disabled = diaI === diaLlista.length - 1;
+  if (!$('#dlgDia').open) $('#dlgDia').showModal();
+}
+$('#diaAnt').addEventListener('click', () => { diaI--; obreDia(); });
+$('#diaSeg').addEventListener('click', () => { diaI++; obreDia(); });
+$('#diaTanca').addEventListener('click', () => $('#dlgDia').close());
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgDia', '#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+/* ---------- Simuladors del portal ---------- */
+$$('[data-sims]').forEach(d => {
+  const ks = d.dataset.sims.split(',');
+  d.className = 'sims';
+  d.innerHTML = `<h3><svg aria-hidden="true"><use href="#i-sim"/></svg>Practica amb ${ks.length > 1 ? 'els simuladors' : 'el simulador'}</h3><div class="llista">${ks.map(k => { const [t, ds, u, th] = SIMS[k]; return `<article class="simk" data-u="${u}"><img src="../../img/miniatures/${th}" alt="Captura del simulador ${t}" loading="lazy" width="480" height="314"><div class="cs"><b>${t}</b><p>${ds}</p><div class="bts"><button type="button" class="boto prim prova">▶ Prova'l aquí</button><a class="boto" href="${u}" target="_blank" rel="noopener">↗ Pestanya nova</a></div></div></article>`; }).join('')}</div>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.simk .prova'); if (!b) return;
+  const k = b.closest('.simk'); let m = k.querySelector('.marc');
+  if (m) { m.remove(); k.classList.remove('obert'); b.textContent = "▶ Prova'l aquí"; return; }
+  m = document.createElement('div'); m.className = 'marc';
+  m.innerHTML = `<iframe src="${k.dataset.u}" title="${k.querySelector('b').textContent}" loading="lazy" allow="fullscreen"></iframe>`;
+  k.appendChild(m); k.classList.add('obert'); b.textContent = '✕ Tanca el simulador';
+  k.scrollIntoView({block: 'start', behavior: 'smooth'});
+});
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><div class="r" hidden><b>R:</b> ${x.r}</div></div></li>`;
+  }).join('');
+  const rtx = R.map(([a, b]) => a === b ? a : `${a} a ${b}`).join(' i ');
+  const tit = d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt ? B.nom + (bloc === 'ex1' ? `: ${rtx}` : '') + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+const premut = (bs, t) => bs.forEach(b => b.setAttribute('aria-pressed', b === t));
+const botonsEnt = (vs, e) => vs.map(v => `<button type="button" class="boto" data-v="${v}" aria-pressed="${!!e[v]}">${v} = ${e[v]}</button>`).join('');
+const teclat = root => root.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('[role=button]')) { ev.preventDefault(); ev.target.closest('[role=button]').dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
+
+/* ---------- Esquema de la porta automàtica ---------- */
+(function () {
+  const e = [['Comandament premut?', 35], ['Obstacle a la porta?', 95], ['Final del recorregut?', 155]];
+  let h = '';
+  e.forEach(([t, y]) => h += `<rect x="6" y="${y - 20}" width="190" height="40" fill="#fff" stroke="#000" stroke-width="2.5"/>` + SV.t(101, y + 5, t, {fs: 15}) + SV.w(`M196 ${y}H290`) + SV.t(243, y - 7, '0 o 1', {fs: 14, c: '#990000'}));
+  h += '<rect x="290" y="10" width="140" height="170" fill="#f4cccc" stroke="#990000" stroke-width="3"/>' + SV.t(360, 90, 'Circuit', {c: '#990000', fs: 18}) + SV.t(360, 112, 'de control', {c: '#990000', fs: 18});
+  h += SV.w('M430 95H545') + SV.t(487, 87, '0 o 1', {fs: 14, c: '#990000'}) + '<circle cx="585" cy="95" r="38" fill="#fff" stroke="#000" stroke-width="3"/>' + SV.t(585, 105, 'M', {fs: 28}) + SV.t(585, 158, 'Motor', {fs: 15}) + SV.t(101, 188, 'ENTRADES', {fs: 11, c: '#595959'}) + SV.t(585, 178, 'SORTIDA', {fs: 11, c: '#595959'});
+  $('#svgPorta').innerHTML = h;
+})();
+
+/* ---------- Simulador: soroll ---------- */
+(function () {
+  let mode = 'dig'; const B = [1, 0, 1, 1, 0, 0, 1, 0], X0 = 46, X1 = 450, N = 404;
+  const an = t => 2.5 + 1.5 * Math.sin(t * 9) + .8 * Math.sin(t * 21 + 1);
+  let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647 * 2 - 1;
+  const R = Array.from({length: N + 1}, rnd); [.55, -.7, .45, -.93, .8, .35, .6, .72].forEach((v, i) => { const c = Math.round((i + .5) / 8 * N); R[c] = v; });
+  function pinta() {
+    const A = $('#sorN').value / 100 * 3.6; $('#sorNo').textContent = '± ' + num(A, 1) + ' V';
+    const y = (v, b) => b - 14 - v * 11;
+    const env = i => mode === 'dig' ? B[Math.min(7, Math.floor(i / N * 8))] * 5 : an(i / N);
+    const corba = (f, b) => { let p = ''; for (let i = 0; i <= N; i++) p += (i ? 'L' : 'M') + (X0 + i) + ' ' + Math.max(b - 80, Math.min(b - 5, y(f(i), b))).toFixed(1); return p; };
+    let h = ''; const eix = (b, t, c) => { h += SV.w(`M${X0 - 8} ${b - 82}V${b - 2}H${X1}`, '#000', 2) + SV.t(X0 + 4, b - 91, t, {a: 'start', fs: 14, c}) + SV.t(X0 - 13, y(0, b) + 4, '0 V', {a: 'end', fs: 12, fw: 400}) + SV.t(X0 - 13, y(5, b) + 5, '5 V', {a: 'end', fs: 12, fw: 400}); };
+    eix(104, '1. Senyal enviat', '#2a6fd6'); h += SV.w(corba(env, 104), '#2a6fd6', 3);
+    eix(212, '2. Arriba amb soroll', '#b45f06'); h += SV.w(corba(i => env(i) + A * R[i], 212), '#e69138', 1.4);
+    if (mode === 'dig') h += `<path d="M${X0} ${y(2.5, 212)}H${X1}" stroke="#000" stroke-width="2" stroke-dasharray="6 5"/>`;
+    let err = 0; eix(320, mode === 'dig' ? '3. El receptor el recupera' : '3. El que sent el receptor', '#38761d');
+    if (mode === 'dig') {
+      const D = B.map((b, k) => +(b * 5 + A * R[Math.round((k + .5) / 8 * N)] > 2.5)); err = D.filter((d, k) => d !== B[k]).length;
+      h += SV.w(corba(i => D[Math.min(7, Math.floor(i / N * 8))] * 5, 320), '#38761d', 3);
+      D.forEach((d, k) => { const x = X0 + (k + .5) * N / 8, m = d !== B[k]; h += SV.t(x, 292, d, {fs: 16, c: m ? '#cc0000' : '#000'}) + (m ? `<circle cx="${x}" cy="286" r="13" fill="none" stroke="#cc0000" stroke-width="2.5"/>` : ''); h += SV.t(x, 76, B[k], {fs: 16}); });
+    } else h += SV.w(corba(i => env(i) + A * R[i], 320), '#38761d', 1.4);
+    $('#svgSor').innerHTML = h;
+    $('#sorOut').innerHTML = mode === 'ana' ? (A < .05 ? 'Sense soroll, el senyal arriba igual que ha sortit.' : `El receptor <b>no pot saber</b> quina part és senyal i quina és soroll: rep el senyal <b>deformat</b> per sempre.`) : err ? `✘ Massa soroll: <b>${err} ${err > 1 ? 'bits arriben malament' : 'bit arriba malament'}</b>. Quan el soroll supera 2,5 V, un 0 es pot confondre amb un 1.` : `✔ El receptor recupera <b>els 8 bits</b> sense cap error, encara que el senyal arribi brut.`;
+  }
+  $$('#labSoroll [data-s]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.s; premut($$('#labSoroll [data-s]'), b); pinta(); }));
+  $('#sorN').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- Totes les combinacions ---------- */
+(function () {
+  function pinta() {
+    const n = +$('#filN').value, vs = VARS.slice(0, n), N = 1 << n; $('#filNo').textContent = n;
+    const tros = (a, b) => `<table class="tv pet"><thead><tr><th class="so">Fila</th>${vs.map(v => `<th>${v}</th>`).join('')}</tr></thead><tbody>${Array.from({length: b - a}, (_, i) => `<tr><td><b>${a + i}</b></td>${[...bin(a + i, n)].map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#filOut').innerHTML = `<div>${K(`2^{${n}}=${N}\\ \\text{files}`)}<p class="mini" style="max-width:280px">La fila 0 és tot zeros i la darrera, tot uns. El número de la fila és la combinació passada a decimal.</p></div><div>${tros(0, Math.min(8, N))}</div>${N > 8 ? `<div>${tros(8, 16)}</div>` : ''}`;
+  }
+  $('#filN').addEventListener('input', pinta); pinta();
+})();
+
+/* ---------- Dibuix d'interruptors ---------- */
+const inter = (x, y, tancat, nom, o = {}) => `<g${o.v ? ` class="clic" data-v="${o.v}"` : ''}><rect x="${x - 34}" y="${y - 40}" width="68" height="56" fill="#fff" fill-opacity="0"/><rect x="${x - 20}" y="${y - 4}" width="40" height="8" fill="#fff"/>` + SV.w(tancat ? `M${x - 22} ${y}H${x + 22}` : `M${x - 22} ${y}L${x + 16} ${y - 22}`, tancat ? '#cc0000' : '#000', 4) + `<circle cx="${x - 22}" cy="${y}" r="4.5" fill="#000"/><circle cx="${x + 22}" cy="${y}" r="4.5" fill="#000"/>` + SV.t(x, y - 28, nom, {fs: 17, c: tancat ? '#cc0000' : '#000'}) + '</g>';
+
+/* ---------- Simulador: l'habitació ---------- */
+(function () {
+  let m = 2; const e = {A: 0, B: 0};
+  function pinta() {
+    const vs = m === 2 ? ['A', 'B'] : ['A'], on = m === 2 ? e.A | e.B : e.A, c = q => q ? '#cc0000' : '#000';
+    let h = SV.w('M60 130V60H120M330 60H390V120M390 154V240H60V155', c(on));
+    if (m === 2) h += SV.w('M120 60V130H330V60', '#000') + SV.w('M120 60H330', '#000') + (e.A ? SV.w('M120 60H330', '#cc0000') : '') + (e.B ? SV.w('M120 60V130H330V60', '#cc0000') : '') + SV.nod(120, 60) + SV.nod(330, 60) + inter(225, 130, e.B, 'B (llit)', {v: 'B'}) + inter(225, 60, e.A, 'A (entrada)', {v: 'A'});
+    else h += SV.w('M120 60H330', c(on)) + inter(225, 60, e.A, 'A', {v: 'A'});
+    h += SV.batV(60, 142, '') + SV.lamp(390, 137, on) + SV.t(390, 190, 'L = ' + on, {fs: 18, c: c(on)}).replace('<text', '<text paint-order="stroke" stroke="#fff" stroke-width="7"');
+    $('#svgHab').innerHTML = h; $('#habE').innerHTML = botonsEnt(vs, e);
+    const cur = vs.reduce((a, v) => a * 2 + e[v], 0);
+    $('#habT').innerHTML = taulaV(vs, [{h: 'L', v: m === 2 ? [0, 1, 1, 1] : [0, 1]}], {cur});
+    $('#habOut').innerHTML = on ? `Hi ha almenys un camí tancat: circula corrent i el llum està <b>encès (1)</b>.` : `${m === 2 ? 'Els dos interruptors estan oberts' : "L'interruptor està obert"}: no circula corrent i el llum està <b>apagat (0)</b>.`;
+  }
+  $('#labHab').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'), s = ev.target.closest('[data-m]'); if (b) { e[b.dataset.v] ^= 1; pinta(); const f = $(`#habE [data-v=${b.dataset.v}]`); if (b.tagName === 'BUTTON') f.focus(); } else if (s && s.tagName === 'BUTTON') { m = +s.dataset.m; premut($$('#labHab .seg button'), s); pinta(); } });
+  pinta();
+})();
+
+/* ---------- Calculadora de conversions ---------- */
+(function () {
+  const NOM = {2: 'binari', 8: 'octal', 10: 'decimal', 16: 'hexadecimal'}, X = s => /[A-F]/.test(s) ? `\\text{${s}}` : s;
+  const sub = (s, b) => `${X(s)}_{${b}}`;
+  const pes = d => d > 9 ? `\\text{${d.toString(16).toUpperCase()}}=${d}` : d;
+  function pinta() {
+    const s = $('#convN').value.trim().toUpperCase().replace(/^#/, ''), d = +$('#convD').value, a = +$('#convA').value, O = $('#convOut');
+    const ok = {2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^\d+$/, 16: /^[0-9A-F]+$/}[d];
+    if (!s) { O.textContent = 'Escriu un nombre.'; return; }
+    if (!ok.test(s)) { O.innerHTML = `✘ «${s.replace(/[<>&]/g, '')}» no és un nombre ${NOM[d]}: en base ${d} només es poden fer servir ${{2: '0 i 1', 8: 'les xifres del 0 al 7', 10: 'les xifres del 0 al 9', 16: 'les xifres del 0 al 9 i les lletres de la A a la F'}[d]}.`; return; }
+    const v = parseInt(s, d); if (v > 65535) { O.textContent = 'Prova amb un nombre més petit (fins a 65535).'; return; }
+    const net = v.toString(d).toUpperCase(), res = v.toString(a).toUpperCase(); let h = '';
+    if (d === a) { O.innerHTML = 'Tria dues bases diferents.'; return; }
+    const g = {8: 3, 16: 4};
+    if (d === 2 && g[a]) {
+      const n = g[a], p = net.padStart(Math.ceil(net.length / n) * n, '0').match(new RegExp(`.{${n}}`, 'g'));
+      h = `<p><b>Drecera:</b> agrupam els bits de ${n} en ${n}, començant per la dreta.</p>` + K(p.map(x => `\\underbrace{${x}}_{${pes(parseInt(x, 2))}}`).join('\\ ') + `\\ \\Rightarrow\\ \\boxed{${sub(res, a)}}`);
+    } else if (a === 2 && g[d]) {
+      h = `<p><b>Drecera:</b> cada xifra es converteix en ${g[d]} bits.</p>` + K([...net].map(x => `\\underbrace{${parseInt(x, d).toString(2).padStart(g[d], '0')}}_{${pes(parseInt(x, d))}}`).join('\\ ') + `\\ \\Rightarrow\\ \\boxed{${res}_{2}}`);
+      if (v && parseInt(net[0], d).toString(2).length < g[d]) h += '<p class="mini">Els zeros de l\'esquerra no canvien el valor: no cal escriure\'ls.</p>';
+    } else {
+      if (d !== 10) h += `<p><b>${a === 10 ? 'Sumam' : '1. Passam a decimal: sumam'} cada xifra per la potència de ${d} de la seva posició.</b></p>` + K(`${sub(net, d)}=${[...net].map((x, i) => `${parseInt(x, d)}\\times ${d}^{${net.length - 1 - i}}`).join('+')}`, `=${[...net].map((x, i) => parseInt(x, d) * d ** (net.length - 1 - i)).join('+')}=${a === 10 ? `\\boxed{${v}_{10}}` : `${v}_{10}`}`);
+      if (a !== 10) {
+        h += `<p><b>${d !== 10 ? '2. Dividim' : 'Dividim'} entre ${a} fins que el quocient és més petit que ${a}.</b></p>`; let q = v; const L = [];
+        while (q >= a) { const r = q % a; L.push(`<tr><td>${q} : ${a}</td><td>${Math.floor(q / a)}</td><td class="v1">${r}${r > 9 ? ' = ' + r.toString(16).toUpperCase() : ''}</td></tr>`); q = Math.floor(q / a); }
+        h += L.length ? `<table class="tv pet"><thead><tr><th>Divisió</th><th>Quocient</th><th class="so">Residu</th></tr></thead><tbody>${L.join('')}</tbody></table><p>Darrer quocient: <b>${q}${q > 9 ? ' = ' + q.toString(16).toUpperCase() : ''}</b>. Després, els residus de baix a dalt:</p>` : `<p>${v} ja és més petit que ${a}: s'escriu amb una sola xifra.</p>`;
+        h += K(`${v}_{10}=\\boxed{${sub(res, a)}}`);
+      }
+    }
+    O.innerHTML = h;
+  }
+  ['#convN', '#convD', '#convA'].forEach(s => $(s).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- Símbols i taula de les portes ---------- */
+const PT = {or: ['OR', "A+B", 'S = A + B', 'Suma lògica («o»)'], and: ['AND', "AB", 'S = AB', 'Producte lògic («i»)'], not: ['NOT', "A'", 'S = A’', 'Negació («no»)'], nor: ['NOR', "(A+B)'", 'S = (A + B)’', 'OR negada'], nand: ['NAND', "(AB)'", 'S = (AB)’', 'AND negada']};
+const simbPorta = t => { const [g, x] = porta(t, 55, 40, 44); return (t === 'not' ? SV.w('M15 40H55') : SV.w('M15 29H60M15 51H60')) + g + SV.w(`M${x} 40H${x + 34}`); };
+$('#portes').innerHTML = Object.entries(PT).map(([t, [n, , f]]) => `<figure><svg viewBox="0 0 160 80" role="img" aria-label="Símbol de la porta ${n}">${simbPorta(t)}</svg><figcaption>${n}<br><span style="color:#000">${f}</span></figcaption></figure>`).join('');
+$('#taulaPortes').innerHTML = taulaV(['A', 'B'], Object.values(PT).map(([n, x]) => ({h: n, v: columna(llegeix(x), ['A', 'B'])})), {cls: 'pet'}) + '<p class="mini">La NOT només té una entrada: aquí nega A.</p>';
+
+/* ---------- Simulador: porta i circuit equivalent ---------- */
+(function () {
+  let t = 'or'; const e = {A: 0, B: 0};
+  const EQ = {or: 'És com dos interruptors <b>en paral·lel</b>: basta que se\'n tanqui un.', and: 'És com dos interruptors <b>en sèrie</b>: s\'han de tancar tots dos.', not: 'És com un polsador <b>normalment tancat</b>: quan el prems, el circuit s\'obre.', nor: 'És com dos polsadors <b>normalment tancats en sèrie</b>: si en prems un, el circuit s\'obre.', nand: 'És com dos polsadors <b>normalment tancats en paral·lel</b>: només s\'obre si prems tots dos.'};
+  const QUAN = {or: 'val 1 quan <b>almenys una</b> entrada val 1', and: 'només val 1 quan <b>totes</b> les entrades valen 1', not: 'és <b>la contrària</b> de l\'entrada', nor: 'només val 1 quan <b>totes</b> les entrades valen 0', nand: 'només val 0 quan <b>totes</b> les entrades valen 1'};
+  $('#porT').innerHTML = Object.entries(PT).map(([k, [n]]) => `<button type="button" data-t="${k}" aria-pressed="${k === t}">${n}</button>`).join('');
+  function pinta() {
+    const vs = t === 'not' ? ['A'] : ['A', 'B'], ast = llegeix(PT[t][1]), s = val(ast, e), c = q => q ? '#cc0000' : '#000', nc = /^n/.test(t);
+    let h = SV.t(14, 22, 'Porta lògica', {a: 'start', fs: 14, c: '#595959'});
+    const [g, xo] = porta(t, 175, 80, 66); const ent = (v, y) => SV.w(`M95 ${y}H${t === 'not' ? 175 : 183}`, c(e[v]), e[v] ? 4 : 3) + `<g class="clic" data-v="${v}"><rect x="55" y="${y - 17}" width="40" height="34" fill="${e[v] ? '#f4cccc' : '#fff'}" stroke="${c(e[v])}" stroke-width="2.5"/>` + SV.t(75, y + 7, e[v], {fs: 20, c: c(e[v])}) + '</g>' + SV.t(38, y + 6, v, {fs: 18});
+    h += t === 'not' ? ent('A', 80) : ent('A', 60) + ent('B', 100); h += g + SV.w(`M${xo} 80H320`, c(s), s ? 4 : 3) + SV.t(332, 87, 'S = ' + s, {a: 'start', fs: 20, c: c(s)});
+    h += `<path d="M10 134H430" stroke="#999" stroke-width="1.5" stroke-dasharray="5 5"/>` + SV.t(14, 154, "Circuit d'interruptors equivalent", {a: 'start', fs: 14, c: '#595959'});
+    const k = v => nc ? 1 - e[v] : e[v], nom = v => nc ? v + ' (NT)' : v;
+    h += SV.w('M60 280V225H120M330 225H390V268M390 302V360H60V305', c(s));
+    if (t === 'or' || t === 'nand') { h += SV.w('M120 225H330M120 225V300H330V225') + (k('A') ? SV.w('M120 225H330', '#cc0000') : '') + (k('B') ? SV.w('M120 225V300H330V225', '#cc0000') : '') + SV.nod(120, 225) + SV.nod(330, 225) + inter(225, 300, k('B'), nom('B'), {v: 'B'}) + inter(225, 225, k('A'), nom('A'), {v: 'A'}); }
+    else if (t === 'not') h += SV.w('M120 225H330', c(s)) + inter(225, 225, k('A'), nom('A'), {v: 'A'});
+    else h += SV.w('M120 225H330', c(s)) + inter(165, 225, k('A'), nom('A'), {v: 'A'}) + inter(285, 225, k('B'), nom('B'), {v: 'B'});
+    h += SV.batV(60, 292, '') + SV.lamp(390, 285, s);
+    $('#svgPor').innerHTML = h; $('#porE').innerHTML = botonsEnt(vs, e);
+    $('#porV').innerHTML = taulaV(vs, [{h: PT[t][2], v: columna(ast, vs)}], {cur: vs.reduce((a, v) => a * 2 + e[v], 0)});
+    $('#porOut').innerHTML = `<b>${PT[t][0]} - ${PT[t][3]}.</b> La sortida ${QUAN[t]}. ${EQ[t]}${nc ? ' <span class="mini">NT = normalment tancat.</span>' : ''}`;
+  }
+  $('#labPorta').addEventListener('click', ev => { const b = ev.target.closest('[data-v]'), s = ev.target.closest('[data-t]'); if (b) { e[b.dataset.v] ^= 1; pinta(); if (b.tagName === 'BUTTON') $(`#porE [data-v=${b.dataset.v}]`).focus(); } else if (s) { t = s.dataset.t; premut($$('#porT button'), s); pinta(); } });
+  pinta();
+})();
+
+/* ---------- Simulador: has simplificat bé? ---------- */
+(function () {
+  let cur = 0;
+  function pinta() {
+    let a, b, vs, quin = 1; const M = $('#cfMsg');
+    try { a = llegeix($('#cf1').value); quin = 2; b = $('#cf2').value.trim() ? llegeix($('#cf2').value) : null; } catch (er) { M.innerHTML = `<p class="nota av">F${quin === 1 ? '₁' : '₂'}: ${er.message.replace(/[<>&]/g, '')} Només pots fer servir A, B, C, D, +, ' i parèntesis.</p>`; $('#cfT').innerHTML = $('#cfC').innerHTML = ''; return; }
+    vs = [...new Set([...varsDe(a), ...(b ? varsDe(b) : [])])].sort(); if (!vs.length) vs = ['A']; cur = Math.min(cur, (1 << vs.length) - 1);
+    const va = columna(a, vs), vb = b && columna(b, vs), dif = vb ? va.map((x, m) => x !== vb[m] ? m : -1).filter(m => m >= 0) : [];
+    M.innerHTML = !b ? '' : dif.length ? `<p class="nota ko">✘ No són equivalents. Falla a ${dif.length > 1 ? 'les files' : 'la fila'} ${dif.map(m => bin(m, vs.length)).join(', ')} (${vs.join('')}).</p>` : `<p class="nota ok">✔ Són equivalents: F₁ = ${escriu(a)} = ${escriu(b)} = F₂</p>`;
+    $('#cfT').innerHTML = taulaV(vs, [{h: 'F₁', v: va}, ...(b ? [{h: 'F₂', v: vb}] : [])], {cur, cls: 'pet files'});
+    const e = entorn(cur, vs), q = (x, n) => { const d = circuit(x, vs, {e, out: n}); return `<p class="mini"><b>Circuit de ${n} = ${escriu(x)}</b></p><div class="circ">${enSvg(d, 'Circuit de ' + n, Math.min(d.w * 1.1, 620))}</div>`; };
+    $('#cfC').innerHTML = q(a, 'F₁') + (b ? q(b, 'F₂') : '');
+  }
+  $('#cfT').addEventListener('click', ev => { const r = ev.target.closest('tr[data-m]'); if (r) { cur = +r.dataset.m; pinta(); } });
+  ['#cf1', '#cf2'].forEach(s => $(s).addEventListener('input', pinta)); pinta();
+})();
+
+/* ---------- Simulador: de la taula a la funció ---------- */
+(function () {
+  let n = 3, S = new Set([0, 2, 4, 5, 6, 7]);
+  function pinta() {
+    const vs = VARS.slice(0, n), N = 1 << n, ms = [...S].sort((a, b) => a - b);
+    $('#tfT').innerHTML = taulaV(vs, [{h: 'F', v: Array.from({length: N}, (_, m) => +S.has(m))}, {h: 'Producte', v: Array(N).fill('')}], {edita: 0});
+    $$('#tfT tbody tr').forEach((r, m) => { const c = r.children, u = S.has(m); c[n].innerHTML = `<button type="button" data-m="${m}" aria-label="Sortida de la fila ${bin(m, n)}: ${+u}">${+u}</button>`; c[n + 1].className = u ? 'v1' : 'v0'; c[n + 1].textContent = u ? producte(m, vs) : ' '; });
+    $('#tfOut').innerHTML = `<p class="fun">F = ${canonica(ms, vs)}</p><p class="mini" style="margin-top:8px">${ms.length ? `${ms.length} ${ms.length > 1 ? 'files valen' : 'fila val'} 1: la funció té ${ms.length} ${ms.length > 1 ? 'productes' : 'producte'}.` : 'Cap fila val 1: la sortida sempre és 0.'}</p>`;
+  }
+  $('#tfT').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const m = +b.dataset.m; S.has(m) ? S.delete(m) : S.add(m); pinta(); $(`#tfT button[data-m="${m}"]`).focus(); });
+  $('#tfN').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; n = +b.dataset.n; S = new Set(n === 2 ? [1, 2] : [0, 2, 4, 5, 6, 7]); premut($$('#tfN button'), b); pinta(); });
+  pinta();
+})();
+
+/* ---------- Apartat 5: figures ---------- */
+$('#kMides').innerHTML = [2, 3, 4].map(n => `<div class="targ"><h4>${n} variables: ${1 << n} cel·les</h4><div class="cos">${enSvg(mapaK(n, [], {comb: 1}), `Mapa de Karnaugh buit de ${n} variables`)}</div></div>`).join('');
+$('#kReg').innerHTML = [
+  ['si', '✔ Grup de 4 en quadrat', 3, [1, 3, 5, 7], {rect: [[0, 1, 1, 2]], col: '#38761d'}],
+  ['si', '✔ Les vores es toquen: grup de 4 entre la primera i la darrera columna', 3, [0, 2, 4, 6], {grups: [{v: 0, d: 6}]}],
+  ['no', '✘ En diagonal, no: són dos grups d\'1', 3, [0, 5], {diag: 1}],
+  ['no', '✘ Grup de 3, no: es fan dos grups de 2', 3, [4, 5, 7], {rect: [[1, 1, 0, 2]]}],
+].map(([c, t, n, ms, o]) => `<figure class="${c}"><div>${enSvg(mapaK(n, ms, o), t)}</div><figcaption><b>${t}</b></figcaption></figure>`).join('');
+const explica = (g, k, vs) => { const n = vs.length, fix = [], can = []; vs.forEach((v, i) => { const b = 1 << (n - 1 - i); g.d & b ? can.push(v) : fix.push(`${v} val sempre ${g.v & b ? 1 : 0}`); }); const q = 1 << can.length;
+  return `<li style="border-color:${COLG[k % 8]}"><b>Grup ${k + 1}</b> (${q} ${q > 1 ? 'cel·les' : 'cel·la'}): ${fix.length ? fix.join(', ') : 'canvien totes'}.${can.length && fix.length ? ` ${can.join(' i ').replace(/ i (?=.* i )/, ', ')} ${can.length > 1 ? 'canvien i s\'eliminen' : 'canvia i s\'elimina'}.` : ''} Producte: <b>${txtCub(g, vs)}</b></li>`; };
+$('#kEx').innerHTML = [['La taula de l\'apartat 4.4 (3 variables)', 3, [0, 2, 4, 5, 6, 7], 'La funció canònica tenia <b>sis productes de tres variables</b>. Ara basten una porta NOT i una OR.'], ['Un mapa de 4 variables', 4, [1, 3, 4, 5, 7, 9, 11, 13, 15, 8, 10], 'Fixa\'t que la fila AB = 10 dona <b>AB’</b>: A val 1 i B val 0.']].map(([t, n, ms, fi]) => {
+  const vs = VARS.slice(0, n), g = minimitza(ms, n)[0];
+  return `<div class="targ"><h4>${t}</h4><div class="cos">${enSvg(mapaK(n, ms, {grups: g}), 'Mapa de Karnaugh resolt', 330)}<ul class="grups" style="margin-top:10px">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${simple(g, vs)}</p><p>${fi}</p></div></div>`;
+}).join('');
+
+/* ---------- Simulador: mapa de Karnaugh ---------- */
+(function () {
+  let n = 3, S = new Set([0, 2, 4, 5, 6, 7]), vist = true;
+  function pinta() {
+    const vs = VARS.slice(0, n), ms = [...S].sort((a, b) => a - b), T = minimitza(ms, n), g = T[0];
+    const d = mapaK(n, ms, {clic: 1, grups: vist ? g : []});
+    $('#kMapa').innerHTML = enSvg(d, 'Mapa de Karnaugh. Prem una cel·la per canviar-la', n === 4 ? 400 : 420).replace('role="img"', 'role="group"');
+    $('#kMostra').textContent = vist ? '🙈 Amaga la solució' : '👁 Mostra la solució';
+    const f = simple(g, vs), cn = canonica(ms, vs);
+    $('#kOut').innerHTML = `<p style="margin-bottom:8px"><b>Funció canònica:</b> F = ${cn}</p>` + (vist ? `<ul class="grups">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${f}</p>${T.length > 1 ? `<p class="mini" style="margin-top:6px">Hi ha ${T.length - 1 > 1 ? `${T.length - 1} solucions més` : 'una altra solució'} igual de ${T.length - 1 > 1 ? 'curtes' : 'curta'}. Per exemple: F = ${simple(T[1], vs)}</p>` : ''}` : '<p class="nota">Agrupa els 1 a la llibreta i escriu la funció. Després, mostra la solució.</p>');
+    if (vist && ms.length && f !== '1') { const a = llegeix(f), c = circuit(a, vs); $('#kCirc').innerHTML = `<p class="mini"><b>Circuit de la funció simplificada: F = ${escriu(a)}</b></p><div class="circ" style="margin-bottom:18px">${enSvg(c, 'Circuit de la funció simplificada', Math.min(c.w * 1.1, 640))}</div>`; } else $('#kCirc').innerHTML = '';
+  }
+  const clica = ev => { const c = ev.target.closest('.kcel'); if (!c) return; const m = +c.dataset.m; S.has(m) ? S.delete(m) : S.add(m); pinta(); const q = $(`#kMapa .kcel[data-m="${m}"]`); if (ev.detail === 0) q.focus(); };
+  $('#kMapa').addEventListener('click', clica); teclat($('#kMapa'));
+  $('#kN').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; n = +b.dataset.n; S = new Set({2: [2, 3], 3: [0, 2, 4, 5, 6, 7], 4: [1, 3, 4, 5, 7, 8, 9, 10, 11, 13, 15]}[n]); vist = true; premut($$('#kN button'), b); pinta(); });
+  $('#kBuida').addEventListener('click', () => { S = new Set(); pinta(); });
+  $('#kAtzar').addEventListener('click', () => { const N = 1 << n; do { S = new Set(); for (let i = 0; i < N; i++) if (Math.random() < .5) S.add(i); } while (!S.size || S.size === N || minimitza([...S], n)[0].length > n); vist = false; pinta(); });
+  $('#kMostra').addEventListener('click', () => { vist = !vist; pinta(); });
+  pinta();
+})();
+
+
+/* ---------- Exemples guiats (motor) ---------- */
+function guiat(root, P, dib) {
+  const R = $(root); let k = 0;
+  const pts = R.querySelector('.gpunts');
+  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, cos] = P[k];
+    R.querySelector('svg').innerHTML = dib(c);
+    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
+    renderTex(R.querySelector('.gcos'));
+    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
+  }
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
+  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+}
+
+$$('[data-guia]').forEach(d => d.innerHTML = `<div class="gesq"><svg viewBox="0 0 440 340" role="img" aria-label="${d.dataset.guia}"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>`);
+
+/* Exemple guiat: 29 a binari (exercici 2 b) */
+guiat('#guiaBin', [
+  ['La idea', 'Què hem de fer?', 0, '<p>Volem escriure <b>29<sub>10</sub></b> en binari. Dividirem entre 2 fins que el quocient sigui <b>1</b>.</p><p class="mini">A cada divisió ens interessen dues coses: el quocient, que es torna a dividir, i el <b>residu</b>, que serà un bit.</p>'],
+  ['Dividim', 'Primera divisió: 29 entre 2', 1, '<div data-tex="29=2\\times 14+\\mathbf{1}"></div><p>Quocient <b>14</b> i residu <b>1</b>. Aquest primer residu és el <b>bit de menys pes</b>.</p>'],
+  ['Dividim', 'Segona divisió: 14 entre 2', 2, '<div data-tex="14=2\\times 7+\\mathbf{0}"></div><p>14 és parell: el residu és <b>0</b>. Tot i ser un zero, <b>s\'ha d\'escriure</b>.</p>'],
+  ['Dividim', 'Tercera i quarta divisions', 4, '<div data-tex="7=2\\times 3+\\mathbf{1}"></div><div data-tex="3=2\\times 1+\\mathbf{1}"></div><p>El quocient ja és <b>1</b>: aturam. Aquest 1 és el <b>bit de més pes</b>.</p>'],
+  ['Llegim', 'Del darrer quocient cap enrere', 5, '<p>Escrivim el darrer quocient i, després, els residus <b>de l\'últim al primer</b>: 1, 1, 1, 0, 1.</p><div data-tex="29_{10}=\\boxed{11101_2}"></div>'],
+  ['Comprovam', 'Tornam a decimal', 5, '<div data-tex="\\begin{aligned}11101_2&=1\\times 16+1\\times 8+1\\times 4+0\\times 2+1\\times 1\\\\&=16+8+4+1=29\\ \\checkmark\\end{aligned}"></div>'],
+], k => {
+  const Q = [29, 14, 7, 3, 1], R = [1, 0, 1, 1], fi = k === 5, d = Math.min(k, 4), P = 82; let h = '';
+  const X = i => 48 + i * P, Y = i => 50 + i * 48, bola = (x, y, c) => `<circle cx="${x}" cy="${y - 8}" r="17" fill="#fff2cc" stroke="${c}" stroke-width="3"/>`;
+  h += SV.t(X(0), Y(0), 29, {fs: 25});
+  for (let i = 0; i < d; i++) {
+    h += SV.w(`M${X(i) + 26} ${Y(i) - 24}V${Y(i) + 9}H${X(i) + 26 + 58}`, '#990000', 3) + SV.t(X(i) + 50, Y(i), 2, {fs: 25});
+    h += bola(X(i), Y(i + 1), fi ? '#cc0000' : '#b45f06') + SV.t(X(i), Y(i + 1), R[i], {fs: 25, c: '#990000'});
+    if (fi && i === 3) h += bola(X(4), Y(4), '#cc0000');
+    h += SV.t(X(i + 1), Y(i + 1), Q[i + 1], {fs: 25, c: fi && i === 3 ? '#990000' : '#000'});
+  }
+  if (d) h += SV.t(20, 326, '○ residus', {a: 'start', fs: 14, c: '#b45f06'});
+  if (fi) h += SV.w('M376 256V274H300L41 122.5', '#2a6fd6', 3) + SV.w('M56 123L39 121.5L49 135', '#2a6fd6', 3) + SV.t(150, 238, 'llegim així', {fs: 15, c: '#2a6fd6'}) + SV.t(330, 326, '1 1 1 0 1', {fs: 24, c: '#990000'});
+  return h;
+});
+
+/* Exemple guiat: circuit de l'exercici 6 f */
+(function () {
+  const a = llegeix("(A+B')(AC')'"), or = a.a[0], nb = or.a[1], nand = a.a[1], nc = nand.a[0].a[1], vs = ['A', 'B', 'C'], ac = llegeix("AC'");
+  const v = (h, x) => ({h, v: columna(x, vs)}), cols = [v('A + B’', or), v('(AC’)’', nand), v('N', a)];
+  guiat('#guiaCir', [
+    ['El circuit', 'Tres entrades i cinc portes', {hl: [], vist: []}, '<p>Hi ha tres entrades (A, B i C): la taula tindrà 2<sup>3</sup> = <b>8 files</b>.</p><p>Començam per les portes que estan connectades <b>directament a les entrades</b> i anam cap a la dreta.</p>'],
+    ['Les NOT', 'Negam B i C', {hl: [nb, nc], vist: [nb, nc]}, '<p>De les dues portes NOT surten <b>B’</b> i <b>C’</b>.</p>'],
+    ['La OR', 'Porta de dalt', {hl: [or], vist: [nb, nc, or]}, '<p>És una <b>OR</b>: suma les dues entrades, A i B’.</p><div data-tex="A+B\'"></div>'],
+    ['La NAND', 'Porta de baix', {hl: [nand], vist: [nb, nc, or, nand]}, '<p>Té una <b>boleta a la sortida</b>: és una <b>NAND</b>. Multiplica A i C’ i després nega el resultat.</p><div data-tex="(A\\,C\')\'"></div>'],
+    ['La sortida', 'La AND final', {hl: [a], vist: [nb, nc, or, nand, a]}, '<p>La darrera porta és una <b>AND</b>: multiplica els dos senyals anteriors.</p><div data-tex="\\boxed{N=(A+B\')\\,(A\\,C\')\'}"></div>'],
+    ['La taula', 'Omplim les columnes', {hl: [a], vist: [nb, nc, or, nand, a]}, '<p>Posam una columna per a cada senyal intermedi. <b>N</b> val 1 quan les dues columnes anteriors valen 1.</p>' + taulaV(vs, cols, {cls: 'pet'})],
+    ['Comprovam', 'Provam una fila: A = 1, B = 1, C = 0', {e: {A: 1, B: 1, C: 0}}, '<p>Els cables vermells porten un 1. A + B’ = 1, però (AC’)’ = 0. La sortida és <b>N = 0</b>, com diu la fila 110 de la taula. ✔</p>'],
+  ], o => { const d = circuit(a, vs, {out: 'N', e: o.e, txt: 1, hl: new Set(o.hl || []), vist: new Set(o.vist || [])}); return dins(d, 4, 10, 432, 320); });
+})();
+
+/* Problema guiat: accés al laboratori (exercici 9) */
+(function () {
+  const vs = ['A', 'B', 'C'], ms = [1, 3, 6, 7], g = [{v: 1, d: 2}, {v: 6, d: 1}], f = llegeix("A'C+AB"), e = {A: 1, B: 1, C: 0};
+  const taula = fins => { let h = ''; const x = 110, w = 55, r = 32; ['A', 'B', 'C', 'F'].forEach((t, j) => h += `<rect x="${x + j * w}" y="10" width="${w}" height="${r}" fill="${j === 3 ? '#990000' : '#f4cccc'}" stroke="#000" stroke-width="2"/>` + SV.t(x + j * w + w / 2, 32, t, {fs: 17, c: j === 3 ? '#fff' : '#990000'}));
+    for (let m = 0; m < 8; m++) [...bin(m, 3), m < fins ? +ms.includes(m) : ''].forEach((t, j) => h += `<rect x="${x + j * w}" y="${10 + (m + 1) * r}" width="${w}" height="${r}" fill="${j === 3 && t === 1 ? '#d9ead3' : '#fff'}" stroke="#000" stroke-width="1.5"/>` + SV.t(x + j * w + w / 2, 32 + (m + 1) * r, t, {fs: 17, fw: j === 3 ? 700 : 400}));
+    return h + SV.t(100, 32 + 2.5 * r + 5, fins >= 4 ? 'matí' : '', {a: 'end', c: '#b45f06'}) + SV.t(100, 32 + 6.5 * r + 5, fins >= 8 ? 'horabaixa' : '', {a: 'end', c: '#2a6fd6', fs: 14}); };
+  guiat('#guiaLab', [
+    ["L'enunciat", 'Entrades i sortida', () => { let h = ''; [['A', '1 = horabaixa, 0 = matí'], ['B', '1 = targeta correcta'], ['C', '1 = codi correcte']].forEach(([v, t], i) => { const y = 60 + i * 80; h += SV.t(20, y + 6, v, {fs: 24, a: 'start', c: '#990000'}) + SV.t(46, y + 5, t, {fs: 15, a: 'start', fw: 400}) + SV.w(`M225 ${y}H265`); }); return h + '<rect x="265" y="30" width="95" height="220" fill="#f4cccc" stroke="#990000" stroke-width="3"/>' + SV.t(312, 145, 'Circuit?', {c: '#990000', fs: 18}) + SV.w('M360 140H395') + SV.t(415, 147, 'F', {fs: 24, c: '#990000'}) + SV.t(220, 300, 'F = 1: es permet l\'entrada', {fs: 16}); }, '<p>El primer pas és sempre el mateix: decidir <b>què vol dir el 0 i l\'1</b> de cada variable. Aquí l\'enunciat ja ho diu.</p><p>Amb 3 entrades, la taula té 2<sup>3</sup> = 8 files.</p>'],
+    ['Taula de veritat', 'Al matí (A = 0) mana el codi', () => taula(4), '<p>A les quatre primeres files, A = 0. La targeta (B) <b>no importa</b>: F és igual a C.</p>'],
+    ['Taula de veritat', "A l'horabaixa (A = 1) mana la targeta", () => taula(8), '<p>A les quatre darreres files, A = 1. Ara el codi (C) <b>no importa</b>: F és igual a B.</p>'],
+    ['Funció canònica', 'Un producte per a cada 1', () => taula(8), '<p>Hi ha un 1 a les files 001, 011, 110 i 111:</p><div data-tex="F=A\'B\'C+A\'BC+ABC\'+ABC"></div>'],
+    ['Karnaugh', 'Passam la taula al mapa', () => dins(mapaK(3, ms), 20, 60, 400, 220), '<p>Files: A. Columnes: BC, en l\'ordre <b>00, 01, 11, 10</b>.</p><p class="mini">Compte amb les dues darreres columnes: la fila 110 de la taula va a la columna 10, la de la dreta.</p>'],
+    ['Karnaugh', 'Agrupam els 1', () => dins(mapaK(3, ms, {grups: g}), 20, 60, 400, 220), `<ul class="grups">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><div data-tex="\\boxed{F=A'C+AB}"></div><p class="mini">Els dos 1 de la columna 11 també són veïns, però ja estan agrupats: aquest tercer grup no cal.</p>`],
+    ['El circuit', 'Dibuixam les portes', () => dins(circuit(f, vs, {}), 20, 30, 400, 270), '<p>Una NOT per a A’, dues AND per als productes i una OR per a la suma: <b>4 portes</b>.</p>'],
+    ['Comprovam', "Horabaixa, amb targeta i sense codi", () => dins(circuit(f, vs, {e}), 20, 30, 400, 270), '<p>A = 1, B = 1 i C = 0. El producte AB val 1 i la sortida és <b>F = 1</b>: pot entrar. ✔</p><p>Coincideix amb la fila 110 de la taula.</p>'],
+  ], f2 => f2());
+})();
+
+
+/* ---------- Models lliurables ---------- */
+$('#models').innerHTML = MODELS.map(([m, id, nota]) => `<article class="model"><div class="ml">${m}<small>Model ${m}${nota ? ' - ' + nota : ''}</small></div><div class="mb">
+  <a class="boto prim" href="https://docs.google.com/document/d/${id}/edit" target="_blank" rel="noopener">📄 Obre el model ${m}</a>
+  <a class="boto" href="https://docs.google.com/document/d/${id}/export?format=pdf" target="_blank" rel="noopener">⬇️ Descarrega en PDF</a></div></article>`).join('');
+
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+</script>
+</body>
+</html>
