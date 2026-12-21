@@ -644,7 +644,7 @@ sub,sup{font-size:72%;line-height:0}
 .vista .kl{padding:3px 0}
 .ctr.real{margin:0 0 10px}
 .ex .r:has(ol.sols){font-weight:400}
-@media(min-width:1000px){.nav a{padding:0 6px;font-size:14px;gap:4px}}
+
 </style>
 </head>
 <body>
@@ -656,7 +656,6 @@ sub,sup{font-size:72%;line-height:0}
 <table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 5 - Pneumàtica i hidràulica</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
-  <li><a href="../../unitats/" title="Torna a totes les unitats">🏠 Inici</a></li>
   <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Els fluids</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Pressió i Pascal</a></li>
@@ -1275,7 +1274,7 @@ function mostra() {
 addEventListener('hashchange', mostra);
 $$('.segapt').forEach(d => {
   const a = d.dataset.ant, s = d.dataset.seg;
-  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
 });
 
 /* ---------- Diapositives i figures ---------- */
@@ -1627,7 +1626,9 @@ function renderTex(root) {
 }
 renderTex(document);
 mostra();
-
 </script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici>
+</script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
