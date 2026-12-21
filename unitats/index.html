@@ -83,6 +83,37 @@
 
   body>*{flex:none}
   .tria{width:100%}
+  /* ---------- Com funciona ---------- */
+  .portada .ajuda{display:inline-block;margin-top:10px;font-weight:700;text-underline-offset:4px;padding:4px 0}
+  .com{background:#fff;border-top:var(--bt) solid var(--ink);padding:clamp(30px,4vw,54px) 0 clamp(36px,5vw,64px);scroll-margin-top:0}
+  .com h2{font-size:clamp(30px,4.2vw,50px);line-height:1;letter-spacing:-.03em;margin:0;color:var(--c)}
+  .com h2 span{font-weight:300}
+  .com .intro{margin:12px 0 26px;font-size:18px;max-width:800px}
+  .guia{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:30px;align-items:start}
+  .passos{list-style:none;margin:0;padding:0;border:var(--bt) solid var(--ink)}
+  .passos li+li{border-top:var(--bt) solid var(--ink)}
+  .pas{display:flex;align-items:center;width:100%;min-height:52px;padding:0;border:0;background:#fff;cursor:pointer;text-align:left;font-weight:700;font-size:17px;line-height:1.2}
+  .pas i{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;width:52px;background:var(--t);color:var(--c);border-right:var(--bt) solid var(--ink);font-style:normal;font-size:20px;margin-right:14px}
+  .pas:hover{background:var(--fons)}
+  .pas:focus-visible{outline-offset:-5px}
+  .actiu .pas i{background:var(--s);color:#fff}
+  .detall{display:none;padding:2px 18px 18px 66px}
+  .actiu .detall{display:block}
+  .detall p{margin:0}
+  .detall .boto{margin-top:14px;min-height:44px;cursor:pointer}
+  .cap{position:relative;margin:0;border:var(--bt) solid var(--ink);box-shadow:7px 7px 0 var(--s);background:#fff;overflow:hidden}
+  .cap img{display:block;width:100%;height:auto}
+  .cap b{position:absolute;border:4px solid #f1c232;box-shadow:0 0 0 2px #000;animation:crida 1.6s ease-in-out infinite}
+  @keyframes crida{50%{box-shadow:0 0 0 2px #000,0 0 0 11px rgba(241,194,50,.45)}}
+  .detall .cap{display:none}
+  @media (max-width:860px){
+    .guia{grid-template-columns:minmax(0,1fr)}
+    .guia>.cap{display:none}
+    .detall{padding:4px 14px 18px}
+    .detall .cap{display:block;margin:0 6px 16px 0;box-shadow:5px 5px 0 var(--s)}
+    .cap b{border-width:3px}
+  }
+
   footer{margin-top:auto;background:var(--ink);color:#fff}
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
@@ -121,10 +152,17 @@
     <span class="curs">Tecnologia - 4t d'ESO</span>
     <h1>Unitats <span>interactives</span></h1>
     <p>Tria una unitat i treballa-la al teu ritme, amb teoria, simuladors, exercicis i repàs.</p>
+    <a class="ajuda" href="#com-funciona">És el primer cop? Mira com funciona</a>
   </div>
 </header>
 
 <main class="amp tria"><div class="unitats" id="unitats"></div></main>
+
+<section class="com" id="com-funciona" tabindex="-1" style="outline:0"><div class="amp">
+  <h2><span>Com funciona</span> una unitat?</h2>
+  <p class="intro">Totes les unitats s'organitzen igual. Segueix aquests sis passos i tingues la <b>llibreta</b> a mà.</p>
+  <div class="guia"><ol class="passos" id="passos"></ol><figure class="cap" id="captura"></figure></div>
+</div></section>
 
 <footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span><a id="taller" href="../index.html">Taller de simuladors</a></div></footer>
 
@@ -233,6 +271,39 @@ async function comprova(u) {
   if (u.llesta !== abans) seccio(u).querySelector(".info").innerHTML = info(u);
 }
 unitats.forEach(comprova);
+
+/* ---------- Tutorial ----------
+   img: captura de unitats/img/tutorial/ ; marca: [x, y, amplada, alçada] en % de la imatge */
+const tutorial = [
+  { t: "Tria un apartat", d: "Obre una unitat. Amb el menú de dalt passes d'un apartat a l'altre. Fes-los per ordre, perquè cada un prepara el següent. El botó <b>Inici</b> et torna a aquesta pàgina.",
+    img: "1.jpg", alt: "Menú d'una unitat amb la portada i els apartats numerats", marca: [4, 27.6, 92, 11.8] },
+  { t: "Llegeix la teoria", d: "Cada apartat comença amb l'explicació, les fórmules i els dibuixos. Si vols veure les diapositives de classe, clica les miniatures de dalt a la dreta.",
+    img: "2.jpg", alt: "Teoria de l'apartat de la llei d'Ohm, amb la fórmula i una gràfica", marca: [84.6, 2.6, 12.4, 12.2] },
+  { t: "Prova els simuladors", d: "Prem els botons i mou els lliscadors. Canvia <b>un sol valor cada vegada</b> i fixa't en què passa al dibuix i als resultats.",
+    img: "3.jpg", alt: "Simulador de càrrega d'un condensador amb botons, lliscadors i gràfica", marca: [55.6, 34.6, 41, 28] },
+  { t: "Segueix l'exemple guiat", d: "En molts apartats hi ha un problema resolt de mica en mica. Abans de prémer <b>Pas següent</b>, pensa què faries tu.",
+    img: "4.jpg", alt: "Exemple guiat de divisions successives, al pas 3 de 6", marca: [68, 52.6, 17.8, 9.6] },
+  { t: "Fes els exercicis i comprova'ls", d: "Resol-los a la llibreta amb tot el procediment. Després prem <b>Mostra el resultat</b> i compara'l amb el teu. Al final de l'apartat, respon les preguntes ràpides.",
+    img: "5.jpg", alt: "Exercici amb el resultat a la vista", marca: [11.2, 32.4, 26.6, 13] },
+  { t: "Repassa i entrega", d: "Abans de la prova, fes els exercicis de <b>Repàs</b>. A <b>Lliurables</b> hi ha els models de l'activitat. Fes el que t'assigni el professor i entrega'l a Classroom. Per obrir-lo, inicia la sessió amb el compte del centre.",
+    img: "6.jpg", alt: "Menú de la unitat amb les pestanyes Repàs i Lliurables", marca: [72.4, 27.8, 24.2, 11] },
+];
+const captura = p => `<img src="img/tutorial/${p.img}" alt="${esc(p.alt)}" width="1320" height="810" loading="lazy"><b style="left:${p.marca[0]}%;top:${p.marca[1]}%;width:${p.marca[2]}%;height:${p.marca[3]}%"></b>`;
+const passos = document.getElementById("passos");
+passos.innerHTML = tutorial.map((p, i) => `<li><button class="pas" type="button"><i>${i + 1}</i>${esc(p.t)}</button>
+  <div class="detall"><div class="cap">${captura(p)}</div><p>${p.d}</p><button class="boto" type="button">${i < tutorial.length - 1 ? "Pas següent" : "Tria una unitat"}</button></div></li>`).join("");
+function vesPas(n, mou) {
+  [...passos.children].forEach((li, i) => { li.classList.toggle("actiu", i === n); li.querySelector(".pas").setAttribute("aria-expanded", i === n); });
+  document.getElementById("captura").innerHTML = captura(tutorial[n]);
+  if (!mou) return;
+  const b = passos.children[n].querySelector(".pas"); b.focus({ preventScroll: true });
+  if (matchMedia("(max-width:860px)").matches) b.scrollIntoView({ block: "start" });
+}
+[...passos.children].forEach((li, i) => {
+  li.querySelector(".pas").addEventListener("click", () => vesPas(i, true));
+  li.querySelector(".boto").addEventListener("click", () => i < tutorial.length - 1 ? vesPas(i + 1, true) : caixa.scrollIntoView({ block: "center" }));
+});
+vesPas(0);
 
 /* Pistes de la placa, amb polsos de corrent */
 const pistes = ["M420 40H200l-50 50H40", "M420 88H260l-60 60H70", "M420 136H290l-60 60H130", "M420 184H330l-40 40H200l-40 40H30", "M420 232H360l-50 50H230", "M110 0v20l-20 20", "M300 0v40l48 48", "M420 290H390l-50 50"];
