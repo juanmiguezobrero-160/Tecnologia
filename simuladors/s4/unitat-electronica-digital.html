@@ -595,7 +595,7 @@ button{color:var(--ink)}
 <table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 4 - Electrònica digital</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
-  <li><a href="#inici" data-v="inici">🏠 Inici</a></li>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Electrònica digital</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Taules de veritat</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Numeració</a></li>
@@ -1207,7 +1207,7 @@ $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span cla
 
 /* ---------- Navegació ---------- */
 const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'repas', 'lliurables'];
-const TITOL = {inici: 'Inici', a1: '1. Electrònica digital', a2: '2. Taules de veritat', a3: '3. Numeració', a4: '4. Àlgebra de Boole', a5: '5. Karnaugh', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+const TITOL = {inici: 'Portada', a1: '1. Electrònica digital', a2: '2. Taules de veritat', a3: '3. Numeració', a4: '4. Àlgebra de Boole', a5: '5. Karnaugh', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1222,7 +1222,7 @@ function mostra() {
 addEventListener('hashchange', mostra);
 $$('.segapt').forEach(d => {
   const a = d.dataset.ant, s = d.dataset.seg;
-  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a l\'inici' : TITOL[s] + ' ▶'}</a>`;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
 });
 
 /* ---------- Diapositives i figures ---------- */
@@ -1609,5 +1609,6 @@ function renderTex(root) {
 renderTex(document);
 mostra();
 </script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>

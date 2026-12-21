@@ -514,7 +514,7 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
 <table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 2 - Electricitat i circuits elèctrics (repàs de S3)</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
-  <li><a href="#inici" data-v="inici">🏠 Inici</a></li>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Circuits</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Magnituds</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Llei d'Ohm</a></li>
@@ -1132,7 +1132,7 @@ $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span cla
 
 /* ---------- Navegació ---------- */
 const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'repas', 'lliurables'];
-const TITOL = {inici: 'Inici', a1: '1. Circuits elèctrics', a2: '2. Magnituds elèctriques', a3: "3. Llei d'Ohm", a4: '4. Potència i energia', a5: '5. La factura de la llum', a6: '6. Efecte Joule', a7: '7. Resolució de circuits', a8: '8. Lleis de Kirchhoff', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+const TITOL = {inici: 'Portada', a1: '1. Circuits elèctrics', a2: '2. Magnituds elèctriques', a3: "3. Llei d'Ohm", a4: '4. Potència i energia', a5: '5. La factura de la llum', a6: '6. Efecte Joule', a7: '7. Resolució de circuits', a8: '8. Lleis de Kirchhoff', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
   let vista = h, ancora = null;
@@ -1146,7 +1146,7 @@ function mostra() {
 addEventListener('hashchange', mostra);
 $$('.segapt').forEach(d => {
   const a = d.dataset.ant, s = d.dataset.seg;
-  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a l\'inici' : TITOL[s] + ' ▶'}</a>`;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
 });
 
 /* ---------- Diapositives i figures ---------- */
@@ -1629,6 +1629,6 @@ function renderTex(root) {
 renderTex(document);
 mostra();
 </script>
-<script src="../pantalla-completa.js"></script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/"></script>
 </body>
 </html>

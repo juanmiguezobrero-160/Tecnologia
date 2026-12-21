@@ -3,7 +3,9 @@
    «Inici» torna al portal de simuladors. «Pantalla completa» serveix per
    projectar a la pissarra digital: dins d'un iframe (Google Sites), si el
    navegador no deixa posar-lo a pantalla completa, obre el simulador en una
-   pestanya nova. */
+   pestanya nova.
+   Opcions a l'etiqueta <script>: data-portal="ruta" (on torna «Inici», p. ex. la
+   web d'unitats) i data-nomes-inici (sense el botó «Pantalla completa»). */
 (function () {
   if (window.__pantallaCompleta) return;
   window.__pantallaCompleta = true;
@@ -11,7 +13,10 @@
   var doc = document, el = doc.documentElement;
   /* El portal és la carpeta de sobre de simuladors/ (on hi ha aquest script) */
   var scriptSrc = (doc.currentScript && doc.currentScript.src) || '';
-  var portal = scriptSrc ? new URL('../', scriptSrc).href : '../../';
+  var opcions = (doc.currentScript && doc.currentScript.dataset) || {};
+  var portal = opcions.portal ? new URL(opcions.portal, location.href).href
+    : scriptSrc ? new URL('../', scriptSrc).href : '../../';
+  var nomesInici = 'nomesInici' in opcions;
   var dinsIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 
   /* Colors per defecte de cada curs (fosc, clar); si la pàgina té la capçalera
@@ -83,7 +88,7 @@
 
     var inici = boto('a', '🏠', 'Inici');
     inici.href = portal;
-    inici.title = 'Torna a la pàgina inicial dels simuladors';
+    inici.title = opcions.portal ? 'Torna a totes les unitats' : 'Torna a la pàgina inicial dels simuladors';
     inici.addEventListener('click', function () { if (esPantallaCompleta()) surt(); });
 
     var pc = boto('button', '🖥️', 'Pantalla completa');
@@ -99,7 +104,7 @@
     doc.addEventListener('webkitfullscreenchange', actualitza);
     actualitza();
     barra.appendChild(inici);
-    barra.appendChild(pc);
+    if (!nomesInici) barra.appendChild(pc);
 
     /* 1) A la dreta del logo del curs (o del ròtol de les activitats) */
     var logo = doc.querySelector('img.logo') || doc.querySelector('.rotol');
