@@ -31,7 +31,8 @@
   .pistes .pols{stroke:#fff;stroke-linecap:round;stroke-dasharray:26 974;animation:corrent 7s linear infinite}
   @keyframes corrent{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
   .portada .amp{position:relative;padding-top:clamp(24px,2.4vw,32px);padding-bottom:clamp(104px,10vw,132px)}
-  .curs{display:inline-block;background:#fff;color:var(--c);border:var(--bt) solid var(--ink);font-weight:700;font-size:16px;padding:5px 11px;margin:0 0 12px}
+  .curs{display:inline-block;background:#fff;color:var(--c);border:var(--bt) solid var(--ink);font-weight:700;font-size:16px;padding:5px 11px}
+  .dalt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 12px}
   h1{margin:0;font-size:clamp(42px,7.2vw,92px);line-height:.94;font-weight:700;letter-spacing:-.035em}
   h1 span{font-weight:300}
   .portada p{margin:14px 0 0;font-size:clamp(17px,1.5vw,19px);max-width:800px;font-weight:400}
@@ -50,13 +51,17 @@
   .foto img{transition:transform .4s}
   .tapa{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0}
   .tapa:focus-visible{outline-offset:-5px}
-  .u.oberta .tapa{display:none}
+  .u.oberta .tapa{right:440px;width:auto}
+  .u.oberta .tapa>*{display:none}
+  .tanca{position:absolute;top:14px;right:14px;width:44px;height:44px;border:var(--bt) solid var(--ink);background:#fff;font-weight:700;font-size:20px;line-height:1;cursor:pointer}
+  .tanca:hover{background:var(--s);color:#fff}
   .tapa .nom{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--t3);color:var(--c);font-weight:700;font-size:20px;line-height:1.1;white-space:nowrap;padding:16px 9px;border:var(--bt) solid var(--ink);border-top:0}
   .tapa:hover .nom{background:#fff}
   .num{display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:var(--s);color:#fff;border:var(--bt) solid var(--ink);font-weight:700;font-size:23px;margin-bottom:18px}
   .num.pre{background:#fff;color:var(--c)}
   .info{position:absolute;top:0;right:0;bottom:0;width:440px;background:#fff;border-left:var(--bt) solid var(--ink);padding:20px 26px 22px;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(40px)}
   .u.oberta .info{visibility:visible;opacity:1;transform:none;transition:opacity .3s .18s,transform .35s .18s}
+  .dins{flex:1;display:flex;flex-direction:column}
   .udp{align-self:flex-start;background:var(--s);color:#fff;font-weight:700;padding:3px 10px}
   .udp.pre{background:var(--t);color:var(--c)}
   h2{margin:10px 0 0;font-size:29px;line-height:1.08;letter-spacing:-.015em}
@@ -72,6 +77,14 @@
   .boto.prim{background:var(--s);color:#fff}
   .boto.prim:hover{background:var(--c)}
 
+  /* Tot recollit: les fotos es reparteixen l'espai i el nom es llegeix en horitzontal */
+  @media (min-width:861px){
+    .recollit .tapa{align-items:flex-start;padding:0 14px 18px 0}
+    .recollit .nom{order:2;writing-mode:horizontal-tb;transform:none;white-space:normal;text-align:left;border-left:0;border-top:var(--bt) solid var(--ink);font-size:clamp(17px,1.6vw,20px);padding:12px 14px;min-height:72px;display:flex;align-items:center}
+    .recollit .num{order:1;margin:0;border-left:0;border-bottom:0}
+    .recollit .u:not(.oberta) .foto svg{height:290px}
+  }
+
   /* Dibuixos animats */
   .foto .embol{animation:embol 4s ease-in-out infinite}
   @keyframes embol{0%,12%{transform:none}50%,62%{transform:translateX(66px)}100%{transform:none}}
@@ -84,7 +97,7 @@
   body>*{flex:none}
   .tria{width:100%}
   /* ---------- Com funciona ---------- */
-  .portada .ajuda{display:inline-block;margin-top:10px;font-weight:700;text-underline-offset:4px;padding:4px 0}
+  .portada .ajuda{display:inline-block;font-weight:700;text-underline-offset:4px;padding:4px 0}
   .com{background:#fff;border-top:var(--bt) solid var(--ink);padding:clamp(30px,4vw,54px) 0 clamp(36px,5vw,64px);scroll-margin-top:0}
   .com h2{font-size:clamp(30px,4.2vw,50px);line-height:1;letter-spacing:-.03em;margin:0;color:var(--c)}
   .com h2 span{font-weight:300}
@@ -118,7 +131,7 @@
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
 
-  @media (max-width:1080px){.info{width:390px}.u.oberta .foto{right:390px}.unitats{height:520px}}
+  @media (max-width:1080px){.pistes{display:none}.info{width:390px}.u.oberta .foto,.u.oberta .tapa{right:390px}.unitats{height:520px}}
   /* Mòbil i tauleta: les unitats s'obren cap avall */
   @media (max-width:860px){
     .unitats{flex-direction:column;height:auto;box-shadow:6px 6px 0 var(--ink);margin-right:6px}
@@ -133,6 +146,9 @@
     .tapa{flex-direction:row;justify-content:flex-start;align-items:center}
     .tapa .nom{writing-mode:horizontal-tb;transform:none;order:2;border:var(--bt) solid var(--ink);border-left:0;font-size:18px;padding:0 12px;height:46px;display:flex;align-items:center}
     .num{order:1;margin:0;border-left:0}
+    .u.oberta .tapa{right:0;bottom:auto;height:210px}
+    .info,.u.oberta .info{padding-right:16px}
+    .tanca{top:226px;right:12px}
     .info,.u.oberta .info{position:static;width:auto;border-left:0;border-top:var(--bt) solid var(--ink);transform:none;padding:18px 16px 20px}
     .u:not(.oberta) .info{display:none}
     h2{font-size:26px}
@@ -149,10 +165,9 @@
 <header class="portada">
   <svg class="pistes" id="pistes" viewBox="0 0 420 380" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
   <div class="amp">
-    <span class="curs">Tecnologia - 4t d'ESO</span>
+    <div class="dalt"><span class="curs">Tecnologia - 4t d'ESO</span><a class="ajuda" href="#com-funciona">És el primer cop? Mira com funciona</a></div>
     <h1>Unitats <span>interactives</span></h1>
     <p>Tria una unitat i treballa-la al teu ritme, amb teoria, simuladors, exercicis i repàs.</p>
-    <a class="ajuda" href="#com-funciona">És el primer cop? Mira com funciona</a>
   </div>
 </header>
 
@@ -229,7 +244,6 @@ const dibuixos = {
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const url = u => ARREL + u.fitxer;
 const caixa = document.getElementById("unitats");
-const recorda = v => { try { if (v) localStorage.setItem("unitat-s4", v); return localStorage.getItem("unitat-s4"); } catch (e) { return null; } };
 unitats.forEach(u => { u.llesta = !!u.apartats; });
 
 const info = u => {
@@ -241,21 +255,33 @@ const info = u => {
 };
 caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="UdP ${u.udp} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="">` : dibuixos[u.dibuix] || ""}</div>
-  <button class="tapa" type="button" aria-expanded="false"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.udp}</span></button>
-  <div class="info">${info(u)}</div></section>`).join("");
+  <button class="tapa" type="button" aria-expanded="false" aria-label="UdP ${u.udp} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.udp}</span></button>
+  <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca la UdP ${u.udp}" title="Tanca">✕</button></div></section>`).join("");
 const seccio = u => document.getElementById("udp-" + u.udp);
 
+/* Obre una unitat (o cap, amb null) i tanca la resta */
+let oberta = null;
 function obre(u, focus) {
-  unitats.forEach(x => { const s = seccio(x), si = x === u; s.classList.toggle("oberta", si); s.querySelector(".tapa").setAttribute("aria-expanded", si); });
-  recorda(String(u.udp));
+  const abans = oberta; oberta = u;
+  unitats.forEach(x => {
+    const s = seccio(x), si = x === u, b = s.querySelector(".tapa");
+    s.classList.toggle("oberta", si); b.setAttribute("aria-expanded", si);
+    b.title = si ? "Tanca la unitat" : "";
+  });
+  caixa.classList.toggle("recollit", !u);
   if (!focus) return;
-  const s = seccio(u), h = s.querySelector("h2"); h.tabIndex = -1; h.style.outline = "none"; h.focus({ preventScroll: true });
-  if (matchMedia("(max-width:860px)").matches) s.scrollIntoView({ block: "start" });
+  history.replaceState(null, "", u ? "#udp-" + u.udp : location.pathname + location.search);
+  seccio(u || abans).querySelector(".tapa").focus({ preventScroll: true });
+  if (u && matchMedia("(max-width:860px)").matches) seccio(u).scrollIntoView({ block: "start" });
 }
-unitats.forEach(u => seccio(u).querySelector(".tapa").addEventListener("click", () => { obre(u, true); history.replaceState(null, "", "#udp-" + u.udp); }));
+unitats.forEach(u => {
+  seccio(u).querySelector(".tapa").addEventListener("click", () => obre(oberta === u ? null : u, true));
+  seccio(u).querySelector(".tanca").addEventListener("click", () => obre(null, true));
+});
+caixa.addEventListener("keydown", e => { if (e.key === "Escape" && oberta) obre(null, true); });
 const deHash = () => unitats.find(u => "#udp-" + u.udp === location.hash);
 addEventListener("hashchange", () => { const u = deHash(); if (u) obre(u); });
-obre(deHash() || unitats.find(u => String(u.udp) === recorda()) || unitats[0]);
+obre(deHash() || null);
 
 /* Comprova quines unitats ja són a la web i, si cal, en llegeix els apartats */
 async function comprova(u) {
@@ -273,7 +299,7 @@ async function comprova(u) {
     }
   } catch (e) { /* sense connexió o obert com a fitxer local: es queda com estava */ }
   seccio(u).querySelector(".num").classList.toggle("pre", !u.llesta);
-  if (u.llesta !== abans) seccio(u).querySelector(".info").innerHTML = info(u);
+  if (u.llesta !== abans) seccio(u).querySelector(".dins").innerHTML = info(u);
 }
 unitats.forEach(comprova);
 
@@ -299,13 +325,14 @@ passos.innerHTML = tutorial.map((p, i) => `<li><button class="pas" type="button"
   <div class="detall"><div class="cap">${captura(p)}</div><p>${p.d}</p><button class="boto" type="button">${i < tutorial.length - 1 ? "Pas següent" : "Tria una unitat"}</button></div></li>`).join("");
 function vesPas(n, mou) {
   [...passos.children].forEach((li, i) => { li.classList.toggle("actiu", i === n); li.querySelector(".pas").setAttribute("aria-expanded", i === n); });
+  if (n < 0) return;
   document.getElementById("captura").innerHTML = captura(tutorial[n]);
   if (!mou) return;
   const b = passos.children[n].querySelector(".pas"); b.focus({ preventScroll: true });
   if (matchMedia("(max-width:860px)").matches) b.scrollIntoView({ block: "start" });
 }
 [...passos.children].forEach((li, i) => {
-  li.querySelector(".pas").addEventListener("click", () => vesPas(i, true));
+  li.querySelector(".pas").addEventListener("click", () => vesPas(li.classList.contains("actiu") ? -1 : i, true));
   li.querySelector(".boto").addEventListener("click", () => i < tutorial.length - 1 ? vesPas(i + 1, true) : caixa.scrollIntoView({ block: "center" }));
 });
 vesPas(0);
