@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitats interactives - Tecnologia</title>
+<meta name="description" content="Unitats interactives de Tecnologia: teoria, simuladors, exercicis i repàs de cada unitat.">
+<style>
+  :root{color-scheme:only light;--ink:#000;--paper:#fff;--soft:#595959;--bt:2px;
+    --font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+  b,strong{font-weight:700}
+  a{color:inherit}
+  .amp{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+  :focus-visible{outline:3px solid #f1c232;outline-offset:3px}
+
+  /* ---------- Portada ---------- */
+  .portada{position:relative;overflow:hidden;border-bottom:var(--bt) solid var(--ink);background-color:#fff;
+    background-image:linear-gradient(#e9e9e9 1px,transparent 1px),linear-gradient(90deg,#e9e9e9 1px,transparent 1px),linear-gradient(#f5f5f5 1px,transparent 1px),linear-gradient(90deg,#f5f5f5 1px,transparent 1px);
+    background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px}
+  .barra-logos{background:#fff;border-bottom:var(--bt) solid var(--ink)}
+  .logos{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+  .logos img{display:block;height:auto}
+  .logos .tecno{width:clamp(160px,20vw,220px)}
+  .logos .ies{width:clamp(56px,6.5vw,78px)}
+  .heroi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
+  .titol{padding:clamp(28px,5vw,56px) 0 clamp(28px,4vw,48px);align-self:center}
+  .etiqueta{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:5px 10px;margin:0 0 16px}
+  h1{margin:0;font-size:clamp(44px,7.6vw,88px);line-height:.94;font-weight:700;letter-spacing:-.035em}
+  h1 span{font-weight:300}
+  .titol p{margin:18px 0 0;font-size:clamp(17px,2vw,21px);max-width:520px}
+
+  /* Prestatge: un llibre per unitat */
+  .prestatge{margin:0;padding-top:34px}
+  .llibres{display:flex;align-items:flex-end;justify-content:center;gap:0;border-bottom:12px solid var(--ink);padding:0 8px}
+  .llibre{position:relative;flex:1 1 0;max-width:96px;margin-left:-2px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    border:var(--bt) solid var(--ink);border-bottom:0;padding:16px 4px 12px;text-decoration:none;background:var(--bg);color:var(--fg);transition:transform .16s}
+  .llibre:hover,.llibre:focus-visible{transform:translateY(-14px)}
+  .llibre::before{content:"";position:absolute;left:0;right:0;top:8px;height:5px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.5}
+  .llibre .nom{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:clamp(16px,1.6vw,19px);line-height:1.1;white-space:nowrap;margin-top:auto}
+  .llibre .n{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fff;border:var(--bt) solid var(--ink);color:var(--c);font-weight:700;font-size:20px;margin-top:10px}
+  .llibre.pendent{border-style:dashed;background:#fff;color:var(--soft)}
+  .llibre.pendent .n{color:var(--soft);border-style:dashed}
+  .prestatge figcaption{font-size:14px;color:var(--soft);padding:10px 0 22px}
+  .prestatge figcaption b{color:var(--ink)}
+
+  /* ---------- Unitats de cada curs ---------- */
+  section.curs{background:var(--fons);border-bottom:var(--bt) solid var(--ink);padding:clamp(28px,4vw,44px) 0 clamp(36px,5vw,60px)}
+  .curs-cap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:0 0 26px}
+  .curs-cap img{height:42px;width:auto;display:block}
+  h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1;font-weight:700;color:var(--c);letter-spacing:-.02em}
+  h2 span{font-weight:300}
+  .llista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .unitat{grid-column:1/-1;display:grid;grid-template:"foto cos" auto "botons cos" 1fr / minmax(0,1fr) minmax(0,1fr);background:#fff;border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 var(--ink);margin-right:6px}
+  .foto{grid-area:foto;display:block;position:relative;overflow:hidden;background:var(--t);border-bottom:var(--bt) solid var(--ink)}
+  .foto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
+  .foto:hover img{transform:scale(1.03)}
+  .foto .dib{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9}
+  .foto .dib svg{width:96px;height:96px;color:var(--c)}
+  .cos{grid-area:cos;border-left:var(--bt) solid var(--ink);padding:20px 24px 22px;display:flex;flex-direction:column}
+  .udp{align-self:flex-start;background:var(--s);color:#fff;font-weight:700;font-size:15px;padding:3px 9px;margin:0 0 10px}
+  h3{margin:0;font-size:clamp(22px,2.5vw,28px);line-height:1.12;font-weight:700;letter-spacing:-.01em}
+  h3 a{text-decoration:none}
+  h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .cos>p{margin:8px 0 0}
+  .apartats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #d9d9d9}
+  .apartats a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 4px;text-decoration:none;font-weight:400;font-size:15.5px;line-height:1.2;border-bottom:1px solid #d9d9d9}
+  .apartats a:hover{background:var(--t)}
+  .apartats i{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--t);color:var(--c);font-style:normal;font-weight:700;font-size:14px}
+  .botons{display:flex;flex-wrap:wrap;gap:10px;grid-area:botons;align-content:center;padding:18px 20px 20px}
+  .boto{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:var(--bt) solid var(--ink);background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+  .boto:hover{background:var(--t)}
+  .boto:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+  .boto.prim{background:var(--s);color:#fff}
+  .boto.prim:hover{background:var(--c)}
+  .unitat.pendent{grid-column:auto;grid-template:"foto cos" auto / 96px minmax(0,1fr);border-style:dashed;box-shadow:none;margin-right:0}
+  .unitat.pendent .foto{border:0;background:#fff}
+  .unitat.pendent .foto .dib{aspect-ratio:auto;height:100%}
+  .unitat.pendent .foto svg{width:52px;height:52px;color:var(--soft)}
+  .unitat.pendent .udp{background:#fff;color:var(--soft);padding:0}
+  .unitat.pendent h3{font-size:20px}
+  .unitat.pendent .cos{padding:16px 18px;border-left-style:dashed}
+  .unitat.pendent p{color:var(--soft)}
+
+  footer{padding:20px 0 30px;font-size:15px}
+  footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;color:var(--soft)}
+  footer a{color:var(--ink);font-weight:700}
+
+  @media (max-width:900px){
+    .heroi{grid-template-columns:minmax(0,1fr);gap:0}
+    .titol{padding-bottom:0}
+    .prestatge{max-width:560px}
+    .unitat:not(.pendent){grid-template:"foto" auto "cos" auto "botons" auto / minmax(0,1fr)}
+    .unitat:not(.pendent) .cos{border-left:0;padding-bottom:4px}
+  }
+  @media (max-width:700px){.unitat.pendent{grid-column:1/-1}}
+  @media (max-width:560px){
+    .apartats{grid-template-columns:minmax(0,1fr)}
+    .cos{padding:16px}
+    .botons{padding:16px}
+    .llibres{padding:0}
+    .llibre .n{width:36px;height:36px;font-size:17px}
+    .unitat.pendent{grid-template-columns:76px minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="barra-logos"><div class="amp logos">
+    <img class="tecno" src="../img/logo-tecnologia.png" alt="Tecnologia - IES Joan Alcover">
+    <img class="ies" src="../img/logo-ies.png" alt="IES Joan Alcover">
+  </div></div>
+  <div class="amp heroi">
+    <div class="titol">
+      <span class="etiqueta">Departament de Tecnologia</span>
+      <h1>Unitats<br><span>interactives</span></h1>
+      <p>Tria una unitat i treballa-la al teu ritme, amb teoria, simuladors, exercicis i repàs.</p>
+    </div>
+    <figure class="prestatge">
+      <div class="llibres" id="llibres"></div>
+      <figcaption><b>Agafa un llibre</b> per anar a la unitat</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="cursos"></main>
+
+<footer><div class="amp"><span>Unitats interactives de Tecnologia</span><a id="taller" href="../index.html">Taller de simuladors</a></div></footer>
+
+<script>
+/* =================================================================
+   AFEGEIX AQUÍ LES UNITATS - un bloc per unitat
+   -----------------------------------------------------------------
+   curs:     "S2" | "S3" | "S4" | "B2" (només surten els cursos amb unitats)
+   udp:      número de la unitat
+   fitxer:   ruta de la unitat dins la web, des de l'arrel
+   portada:  imatge de unitats/img/. Si no n'hi ha, es fa servir
+             dia-01.jpg de la carpeta de la unitat.
+   apartats: si no hi són, es llegeixen del menú de la mateixa unitat.
+   Si el fitxer encara no és a la web, la unitat surt "En preparació"
+   i s'activa sola quan s'hi publica.
+   ================================================================= */
+const unitats = [
+  { curs: "S4", udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
+    text: "Repàs de l'electricitat de 3r: dels elements d'un circuit a la resolució de circuits mixtos, amb les lleis de Kirchhoff com a ampliació.",
+    fitxer: "simuladors/s4/unitat-electricitat.html", portada: "unitat-electricitat.jpg",
+    apartats: ["Circuits elèctrics", "Magnituds elèctriques", "Llei d'Ohm", "Potència i energia", "La factura de la llum", "Efecte Joule", "Resolució de circuits", "Lleis de Kirchhoff"] },
+  { curs: "S4", udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
+    text: "Els components que controlen el corrent i tracten la informació, de la resistència al circuit integrat.",
+    fitxer: "simuladors/s4/unitat-electronica-analogica.html", portada: "unitat-electronica-analogica.jpg",
+    apartats: ["Introducció", "Resistències", "Díodes i LEDs", "Condensadors", "Relé i transistor", "Circuits integrats"] },
+  { curs: "S4", udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
+    text: "Com un circuit pren decisions amb només dos valors, 0 i 1: de la taula de veritat al circuit de portes lògiques més senzill.",
+    fitxer: "simuladors/s4/unitat-electronica-digital.html", portada: "unitat-electronica-digital.jpg",
+    apartats: ["Electrònica digital", "Taules de veritat", "Sistemes de numeració", "Àlgebra de Boole", "Mètode de Karnaugh"] },
+  { curs: "S4", udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
+    text: "Com l'aire comprimit i els líquids a pressió transmeten força i moviment.",
+    fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", icona: "pneumatica" },
+  { curs: "S4", udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
+    text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
+    fitxer: "simuladors/s4/unitat-sistemes-automatics.html", icona: "control" },
+];
+
+/* c: color de text, t: color clar, s: color fort, fons: fons de la secció */
+const cursos = {
+  S2: { c: "#b45f06", t: "#fce5cd", s: "#e69138", fons: "#fef6ee", nom: "2n d'ESO", logo: "../simuladors/s2/s2-tecno-capcalera.png" },
+  S3: { c: "#0b5394", t: "#c9daf8", s: "#3c78d8", fons: "#eef4fd", nom: "3r d'ESO", logo: "../simuladors/s3/s3-tecno-capcalera.png" },
+  S4: { c: "#990000", t: "#f4cccc", s: "#cc0000", fons: "#fdf0f0", nom: "4t d'ESO", logo: "img/logo-s4.png" },
+  B2: { c: "#134f5c", t: "#d0e0e3", s: "#45818e", fons: "#eef5f6", nom: "2n de Batxillerat", logo: "../simuladors/b2/b2-tecno-capcalera.png" },
+};
+const icones = {
+  pneumatica: '<rect x="3" y="12" width="22" height="16"/><path d="M14 12v16M14 20h23"/><path d="M8 28v6M5 34h6"/><path d="M30 8l3-3 3 3M33 5v9"/>',
+  control: '<circle cx="9" cy="14" r="4"/><path d="M1 14h4M13 14h4M17 8h10v12H17zM27 14h12M33 14v14H9V18"/>',
+  llibre: '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/>',
+};
+const ARREL = "../";
+
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const vars = k => `--c:${k.c};--t:${k.t};--s:${k.s};--fons:${k.fons}`;
+const id = u => `${u.curs.toLowerCase()}-udp${u.udp}`;
+const url = u => ARREL + u.fitxer;
+unitats.forEach(u => { u.llesta = !!u.apartats; });
+
+function pintaLlibres() {
+  const alt = [336, 312, 328, 316, 340, 320, 332];
+  document.getElementById("llibres").innerHTML = unitats.map((u, i) => {
+    const k = cursos[u.curs], fosc = i % 2 === 0;
+    return `<a class="llibre${u.llesta ? "" : " pendent"}" href="#${id(u)}" title="UdP ${u.udp} - ${esc(u.titol)}"
+      style="${vars(k)};height:${alt[i % alt.length]}px;--bg:${fosc ? k.s : k.t};--fg:${fosc ? "#fff" : k.c}">
+      <span class="nom">${esc(u.curt)}</span><span class="n">${u.udp}</span></a>`;
+  }).join("");
+}
+
+function fitxa(u) {
+  const dib = `<span class="dib"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${icones[u.icona] || icones.llibre}</svg></span>`;
+  if (!u.llesta) return `<article class="unitat pendent" id="${id(u)}"><div class="foto">${dib}</div>
+    <div class="cos"><span class="udp">UdP ${u.udp} - En preparació</span><h3>${esc(u.titol)}</h3><p>${esc(u.text)}</p></div></article>`;
+  const h = esc(url(u)), img = u.portada ? "img/" + u.portada : url(u).replace(/\.html$/, "/dia-01.jpg");
+  return `<article class="unitat" id="${id(u)}">
+    <a class="foto" href="${h}" tabindex="-1" aria-hidden="true"><img src="${esc(img)}" alt="" width="960" height="540" data-icona="${esc(u.icona || "llibre")}"></a>
+    <div class="cos">
+      <span class="udp">UdP ${u.udp}</span>
+      <h3><a href="${h}">${esc(u.titol)}</a></h3>
+      <p>${esc(u.text)}</p>
+      ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
+    </div>
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a><a class="boto" href="${h}#repas">Exercicis de repàs</a><a class="boto" href="${h}#lliurables">Lliurables</a></div></article>`;
+}
+
+function pinta() {
+  pintaLlibres();
+  document.getElementById("cursos").innerHTML = Object.keys(cursos).filter(c => unitats.some(u => u.curs === c)).map(c => {
+    const k = cursos[c];
+    return `<section class="curs" style="${vars(k)}"><div class="amp">
+      <div class="curs-cap"><img src="${k.logo}" alt=""><h2><span>Unitats de</span> ${esc(k.nom)}</h2></div>
+      <div class="llista">${unitats.filter(u => u.curs === c).map(fitxa).join("")}</div></div></section>`;
+  }).join("");
+  /* Si falta la portada, s'hi posa la icona */
+  document.querySelectorAll(".foto img").forEach(im => im.addEventListener("error", () => {
+    im.outerHTML = `<span class="dib"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${icones[im.dataset.icona] || icones.llibre}</svg></span>`;
+  }));
+}
+
+/* Comprova quines unitats ja són a la web i, si cal, en llegeix els apartats */
+async function comprova(u) {
+  try {
+    const r = await fetch(url(u), { method: u.apartats ? "HEAD" : "GET" });
+    if (r.status === 404) { u.llesta = false; return; }
+    if (!r.ok) return;
+    if (!u.apartats) {
+      const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+      u.apartats = [...doc.querySelectorAll(".nav a")].filter(a => /^#a\d+$/.test(a.getAttribute("href")))
+        .map(a => { const b = a.querySelector(".nn"); if (b) b.remove(); return a.textContent.trim(); });
+    }
+    u.llesta = true;
+  } catch (e) { /* sense connexió o obert com a fitxer local: es queda com estava */ }
+}
+pinta();
+const abans = unitats.map(u => u.llesta).join();
+Promise.all(unitats.map(comprova)).then(() => {
+  if (unitats.map(u => u.llesta).join() !== abans) pinta();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+</script>
+</body>
+</html>
