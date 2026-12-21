@@ -186,6 +186,7 @@
    AFEGEIX AQUÍ LES UNITATS DE 4t D'ESO - un bloc per unitat
    -----------------------------------------------------------------
    udp:      número de la unitat
+   projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
    curt:     nom que surt a la unitat tancada
    fitxer:   ruta de la unitat dins la web, des de l'arrel
    foto:     imatge de unitats/img/ (sense text). Si no n'hi ha, posa-hi
@@ -213,8 +214,12 @@ const unitats = [
   { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
     text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
     fitxer: "simuladors/s4/unitat-sistemes-automatics.html", dibuix: "microbit" },
+  { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
+    text: "Fabrica, programa i pilota un robot submarí amb tubs de PVC, motors i Arduino.",
+    fitxer: "simuladors/s4/unitat-robosub.html", foto: "foto-robosub.jpg" },
 ];
 const ARREL = "../";
+const nomU = u => u.projecte ? "Projecte" : "UdP " + u.udp;
 
 const cor = [0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0];
 const dibuixos = {
@@ -243,15 +248,15 @@ unitats.forEach(u => { u.llesta = !!u.apartats; });
 
 const info = u => {
   const h = esc(url(u));
-  if (!u.llesta) return `<span class="udp pre">UdP ${u.udp} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
-  return `<span class="udp">UdP ${u.udp}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
+  if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
+  return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
     ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
     <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a><a class="boto" href="${h}#repas">Repàs</a><a class="boto" href="${h}#lliurables">Lliurables</a></div>`;
 };
-caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="UdP ${u.udp} - ${esc(u.titol)}">
+caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="${nomU(u)} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="">` : dibuixos[u.dibuix] || ""}</div>
-  <button class="tapa" type="button" aria-expanded="false" aria-label="UdP ${u.udp} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.udp}</span></button>
-  <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca la UdP ${u.udp}" title="Tanca">✕</button></div></section>`).join("");
+  <button class="tapa" type="button" aria-expanded="false" aria-label="${nomU(u)} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.projecte ? "P" : u.udp}</span></button>
+  <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca: ${nomU(u)}" title="Tanca">✕</button></div></section>`).join("");
 const seccio = u => document.getElementById("udp-" + u.udp);
 
 /* Obre una unitat (o cap, amb null) i tanca la resta */
