@@ -680,7 +680,7 @@ sub,sup{font-size:72%;line-height:0}
       </div>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
-    <div class="porta"><svg id="svgPortada" viewBox="0 14 570 376" role="img" aria-label="Circuit pneumàtic en moviment: una vàlvula 4/2 fa sortir i tornar un cilindre de doble efecte"></svg></div>
+    <img src="unitat-pneumatica-hidraulica/cap-inici.jpg" alt="Portes grogues d'un tren, que s'obren amb aire comprimit" width="1200" height="760">
   </div>
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
@@ -1552,12 +1552,6 @@ llisca(['#potP', '#potQ'], () => { const p = +$('#potP').value, q = +$('#potQ').
   $('#cirV').addEventListener('input', () => { S.v = +$('#cirV').value; pinta(1); }); pinta(1);
 })();
 
-/* ---------- Portada en moviment ---------- */
-(function () {
-  const svg = $('#svgPortada'), S = {c: 'de', a: 1, pos: .55}; const p = m => svg.innerHTML = dibuixa(S, {mou: m, noms: 0}); p(1); if (QUIET) return;
-  let t0 = 0, esp = 0; requestAnimationFrame(function pas(t) { const dt = Math.min(50, t - t0); t0 = t; if (visible(svg)) { if (esp > 0) { esp -= dt; if (esp <= 0) S.a = 1 - S.a; } else { S.pos = Math.max(0, Math.min(1, S.pos + (S.a ? 1 : -1) * dt / 1600)); if (S.pos === 0 || S.pos === 1) esp = 700; } p(esp <= 0); } requestAnimationFrame(pas); });
-})();
-
 /* ---------- Exemples guiats (motor) ---------- */
 function guiat(root, P, dib) {
   const R = $(root); let k = 0;
@@ -1628,8 +1622,7 @@ function renderTex(root) {
 renderTex(document);
 mostra();
 </script>
-<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici>
-</script>
+<script src="../lib/unitat.js" data-fotos="unitat-pneumatica-hidraulica/"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
