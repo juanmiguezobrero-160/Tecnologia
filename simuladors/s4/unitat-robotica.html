@@ -677,6 +677,7 @@ button{color:var(--ink)}
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>Un rover a Mart: itineraris Bàsic, Intermedi i Avançat.</span></a>
   </div>
+  <p class="mini">Aquesta unitat té algunes imatges creades amb IA.</p>
 </section>
 
 <!-- 1 -->
@@ -747,7 +748,7 @@ button{color:var(--ink)}
         <li><b>Efector final:</b> l'eina de la punta. Pot ser una pinça, una ventosa, un soldador...</li>
         <li><b>Controlador:</b> l'armari o la placa que executa el programa.</li>
       </ul>
-      <div class="figs" style="grid-template-columns:minmax(0,1fr)"><figure class="ifig f-obj"><img src="unitat-robotica/f-cobot.jpg" alt="Braç robòtic gris i blau amb sis articulacions rotatives" loading="lazy"><figcaption>Un braç de 6 articulacions. Cada tapa blava amaga un motor</figcaption></figure></div>
+      <div class="figs" style="grid-template-columns:minmax(0,1fr)"><figure class="ifig f-obj"><img src="unitat-robotica/f-cobot.jpg" alt="Braç robòtic gris i blau amb articulacions rotatives i una pinça (imatge creada amb IA)" loading="lazy" style="object-fit:cover;padding:0;height:auto;max-height:none"><figcaption>Un braç de 6 articulacions. Cada tapa blava amaga un motor</figcaption></figure></div>
     </div>
   </div>
 
@@ -812,8 +813,13 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a3-en">3.2. L'encoder: comptar per saber quant ha girat</h3>
+  <div class="grid2">
+    <div>
   <p class="txt">Un <b>encoder</b> òptic és un disc amb <b>ranures</b> que gira amb l'eix del motor. A un costat hi ha un LED i a l'altre, un receptor de llum. Cada ranura que passa dona un <b>pols</b>. El controlador compta els polsos i en treu l'angle.</p>
   <div class="fx"><div data-tex="\text{angle}=\dfrac{\text{polsos}}{N}\cdot 360^\circ"></div><ul class="llegenda"><li><b>polsos</b>: els que ha comptat el controlador</li><li><b>N</b>: ranures del disc, és a dir, polsos per volta</li><li>El gir més petit que pot detectar és <b>360° / N</b></li></ul></div>
+    </div>
+    <figure class="ifig f-obj"><img src="unitat-robotica/f-encoder.jpg" alt="Disc negre amb ranures a l'eix d'un motor, que passa per dins un sensor en forma d'U (imatge creada amb IA)" loading="lazy" style="object-fit:cover;padding:0;height:auto;max-height:none"><figcaption>El disc gira amb l'eix. Les ranures passen per dins el sensor</figcaption></figure>
+  </div>
   <div class="lab" id="labEnc">
     <div class="esc"><svg id="svgEnc" viewBox="0 0 520 330" role="img" aria-label="Disc d'encoder amb ranures, LED i receptor, i el senyal de polsos"></svg></div>
     <div class="pan">
@@ -891,17 +897,16 @@ button{color:var(--ink)}
   <div class="fx"><div data-tex="v=\dfrac{\pi\cdot D\cdot n}{60}\qquad t=\dfrac{d}{v}"></div><ul class="llegenda"><li><b>v</b>: velocitat, en m/s</li><li><b>D</b>: diàmetre de la roda, en m</li><li><b>n</b>: velocitat de gir, en rpm. Dividim entre 60 per passar de minuts a segons</li></ul></div>
 
   <h3 class="sub" id="a4-di">4.3. Dues rodes, tots els girs</h3>
-  <div class="grid2">
-    <div>
-      <p class="txt">Molts robots no tenen volant. Porten <b>dues rodes motrius</b>, cada una amb el seu motor, i una roda boja que només aguanta. És la <b>direcció diferencial</b>: el robot gira perquè les dues rodes van a <b>velocitat diferent</b>.</p>
-      <ul class="txt">
-        <li><b>Iguals:</b> va recte.</li>
-        <li><b>Diferents:</b> fa una corba cap al costat de la roda <b>lenta</b>.</li>
-        <li><b>Una aturada:</b> gira al voltant d'aquesta roda.</li>
-        <li><b>Oposades:</b> gira damunt ell mateix, sense avançar.</li>
-      </ul>
-    </div>
-    <figure class="ifig f-obj"><img src="unitat-robotica/f-mbot2.jpg" alt="Robot mBot2 blau, vist de costat" loading="lazy"><figcaption>El mBot2, amb dues rodes motrius i una de boja</figcaption></figure>
+  <p class="txt">Molts robots no tenen volant. Porten <b>dues rodes motrius</b>, cada una amb el seu motor, i una roda boja que només aguanta. És la <b>direcció diferencial</b>: el robot gira perquè les dues rodes van a <b>velocitat diferent</b>.</p>
+  <ul class="txt">
+    <li><b>Iguals:</b> va recte.</li>
+    <li><b>Diferents:</b> fa una corba cap al costat de la roda <b>lenta</b>.</li>
+    <li><b>Una aturada:</b> gira al voltant d'aquesta roda.</li>
+    <li><b>Oposades:</b> gira damunt ell mateix, sense avançar.</li>
+  </ul>
+  <div class="figs dos">
+    <figure class="ifig f-obj"><img src="unitat-robotica/f-mbot2.jpg" alt="Robot mBot2 blau, vist de costat" loading="lazy" style="height:auto;max-height:none;aspect-ratio:3/2"><figcaption>El mBot2, amb dues rodes motrius i una de boja</figcaption></figure>
+    <figure class="ifig f-obj"><img src="unitat-robotica/f-diferencial.jpg" alt="Xassís d'un robot vist per sota, amb dos motors grocs, dues rodes i una bola d'acer (imatge creada amb IA)" loading="lazy" style="object-fit:cover;object-position:top;padding:0;height:auto;max-height:none;aspect-ratio:3/2"><figcaption>Un robot vist per sota: un motor per roda i una bola que fa de roda boja</figcaption></figure>
   </div>
   <div class="lab" id="labDif">
     <div class="esc"><svg id="svgDif" viewBox="0 0 540 420" role="img" aria-label="Trajectòria vista des de dalt d'un robot amb dues rodes motrius"></svg></div>
@@ -1091,7 +1096,7 @@ button{color:var(--ink)}
     <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Escriu la <b>fórmula</b> abans de substituir.</li><li>Passa les dades a les <b>unitats del SI</b> (cm a m, minuts a s...).</li><li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li><li>Cita les <b>fonts</b> d'on has tret la informació.</li></ol></div></div>
     <div class="targ"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> pensament computacional, automatització i robòtica. Disseny, construcció i control de robots senzills, de manera física o simulada.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>4.1</b> Dissenyar, construir, controlar i simular sistemes automàtics programables i robots.</li><li><b>4.2</b> Integrar tecnologies digitals emergents amb sentit crític i ètic.</li><li><b>5.1</b> Resoldre tasques amb eines digitals, amb autonomia.</li></ul></div></div>
   </div>
-  <details class="curr cred nopr"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, reduïdes: <a href="https://www.flickr.com/photos/landrovermena/15572646535" target="_blank" rel="noopener">Land Rover MENA</a>, <a href="https://www.flickr.com/photos/dailylifeofmojo/3463695542" target="_blank" rel="noopener">dailylifeofmojo</a>, <a href="https://www.flickr.com/photos/sparkfun/15158416399" target="_blank" rel="noopener">SparkFun Electronics</a>, <a href="https://www.flickr.com/photos/kevinkrejci/5599403579" target="_blank" rel="noopener">Kevin Krejci</a>, <a href="https://www.flickr.com/photos/leonziegler/7549458512" target="_blank" rel="noopener">Leon Ziegler</a>, <a href="https://www.flickr.com/photos/nasarobonaut/6941654857" target="_blank" rel="noopener">NASA Robonaut</a>, <a href="https://www.flickr.com/photos/123225107@N03/14841128684" target="_blank" rel="noopener">Team B-Human</a>. Rèplica de rover: <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener">JPL Open Source Rover</a>. Model del Curiosity: <a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">NASA 3D Resources</a>. La resta, de la presentació de classe.</p><p>Dades: <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">IFR, World Robotics 2026</a>, <a href="https://www.europarl.europa.eu/doceo/document/TA-8-2017-0051_EN.html" target="_blank" rel="noopener">Resolució del Parlament Europeu de 16 de febrer de 2017</a> i <a href="https://www.jpl.nasa.gov/news/press_kits/MSLLanding.pdf" target="_blank" rel="noopener">NASA/JPL</a>.</p></details>
+  <details class="curr cred nopr"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, reduïdes: <a href="https://www.flickr.com/photos/landrovermena/15572646535" target="_blank" rel="noopener">Land Rover MENA</a>, <a href="https://www.flickr.com/photos/dailylifeofmojo/3463695542" target="_blank" rel="noopener">dailylifeofmojo</a>, <a href="https://www.flickr.com/photos/sparkfun/15158416399" target="_blank" rel="noopener">SparkFun Electronics</a>, <a href="https://www.flickr.com/photos/kevinkrejci/5599403579" target="_blank" rel="noopener">Kevin Krejci</a>, <a href="https://www.flickr.com/photos/leonziegler/7549458512" target="_blank" rel="noopener">Leon Ziegler</a>, <a href="https://www.flickr.com/photos/nasarobonaut/6941654857" target="_blank" rel="noopener">NASA Robonaut</a>, <a href="https://www.flickr.com/photos/123225107@N03/14841128684" target="_blank" rel="noopener">Team B-Human</a>. Rèplica de rover: <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener">JPL Open Source Rover</a>. Model del Curiosity: <a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">NASA 3D Resources</a>. Algunes imatges estan creades amb IA. La resta, de la presentació de classe.</p><p>Dades: <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">IFR, World Robotics 2026</a>, <a href="https://www.europarl.europa.eu/doceo/document/TA-8-2017-0051_EN.html" target="_blank" rel="noopener">Resolució del Parlament Europeu de 16 de febrer de 2017</a> i <a href="https://www.jpl.nasa.gov/news/press_kits/MSLLanding.pdf" target="_blank" rel="noopener">NASA/JPL</a>.</p></details>
   <div class="segapt" data-ant="repas" data-seg="inici"></div>
 </section>
 <p class="peu">Tecnologia - 4t ESO - UdP 7 - Robòtica</p>
