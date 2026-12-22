@@ -77,6 +77,7 @@
   .fila .ico{margin-left:auto}
   .fila img{display:none}
   .fila:hover{background:var(--t)}
+  .junt{font-style:normal;white-space:nowrap}
   .fila:focus-visible{outline-offset:-4px}
   .fila[aria-expanded=true]{background:var(--s);color:#fff;font-weight:700;padding-left:calc(3vw + 12px)}
   .fila.tancada:not([aria-expanded=true]){background:#ececec;color:var(--soft)}
@@ -263,7 +264,7 @@ const unitats = [
   { udp: 11, titol: "<b>Tecnologia</b> sostenible", curt: "Tecnologia sostenible",
     text: "Una unitat per mesurar i reduir la petjada del que fabricam. Aprendràs a triar materials, a calcular l'energia que perd una paret, a dissenyar l'ombra d'una finestra i a comparar maneres de moure't.",
     icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg" },
-  { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "<b>Sistema mecano-elèctric</b> Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
+  { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "<b>Sistema mecano-elèctric</b> Ascensor, cinta o pont", curt: "Projecte Sistema mecano-elèctric",
     text: "Un projecte per construir en equip un ascensor, una cinta o un pont que es mou amb un motor i s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que la maqueta funciona amb càrrega.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
   { udp: "RoboSub", projecte: true, tipus: "Desafiament", titol: "<b>RoboSub</b> Robot submarí", curt: "Desafiament RoboSub",
@@ -395,7 +396,8 @@ const fitxa = u => {
 /* Llista: primer les unitats del curs i després els projectes */
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
 const foto = u => "img/" + esc(u.foto);
-const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, ""));
+/* Les paraules amb guionet no es parteixen */
+const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, "")).replace(/\S+-\S+/g, '<em class="junt">$&</em>');
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = [
   ["", u => !u.projecte],
