@@ -57,14 +57,7 @@
   .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;padding:3px 10px}
   .udp.pre{background:#fff;color:var(--c)}
   .fitxa h2{margin:10px 0 8px;font-size:38px;line-height:1.03;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
-  .fitxa p{margin:0;font-size:17px}
-  /* A l'ordinador, només els números dels apartats, perquè es vegi la foto; al mòbil, també els noms */
-  .apartats{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-  .apartats a{display:block;text-decoration:none;font-size:15px;line-height:1.15}
-  .apartats span{display:none}
-  .apartats i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;color:var(--c);border:var(--bt) solid var(--ink);font-style:normal;font-weight:700;font-size:16px}
-  .apartats a:hover i{background:var(--s);color:#fff}
-  .apartats .fet i{background:#38761d;color:#fff}
+  .fitxa p{margin:0;font-size:17px;line-height:1.45;text-wrap:pretty}
   .botons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .oblida{margin:0;padding:10px max(3vw,16px);background:#fff;font-size:14px;color:var(--soft);border-bottom:var(--bt) solid var(--ink)}
   .oblida button{border:0;background:none;padding:6px 4px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink)}
@@ -124,10 +117,6 @@
     .escena>img.vista{display:block;position:static;height:clamp(210px,50vw,380px);border-bottom:var(--bt) solid var(--ink)}
     .fitxa{width:auto;margin:0;border:0;padding:18px 16px 22px}
     .fitxa h2{font-size:31px}
-    .apartats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border-top:1px solid var(--c)}
-    .apartats a{display:flex;gap:9px;align-items:center;min-height:46px;height:100%;padding:3px 2px;border-bottom:1px solid var(--t3)}
-    .apartats span{display:block}
-    .apartats i{width:26px;height:26px;border:0;font-size:14px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -160,6 +149,7 @@
    -----------------------------------------------------------------
    udp:      número de la unitat
    projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
+   text:     descripció de la unitat, de dues o tres frases
    curt:     nom que surt a la unitat tancada
    icona:    emoji del tema
    fitxer:   ruta de la unitat dins la web, des de l'arrel
@@ -171,53 +161,53 @@
    ================================================================= */
 const unitats = [
   { udp: 1, titol: "Missió Secure The Egg!", curt: "Secure The Egg!",
-    text: "El procés tecnològic de principi a fi, amb un repte: que un ou cru arribi sencer a terra.",
+    text: "Un ou cru, un pis d'altura i un dispositiu fet pel teu equip: arribarà intacte a terra? Amb aquest repte aprendràs a fer un projecte de tecnologia sencer: investigar, dibuixar i acotar plànols, repartir la feina, fer el pressupost i escriure la memòria.",
     icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg",
     apartats: ["El repte", "La caiguda", "Plànols", "Acotació", "Treball en equip", "Pressupost", "Memòria tècnica"] },
   { udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
-    text: "Repàs de l'electricitat de 3r, amb les lleis de Kirchhoff com a ampliació.",
+    text: "Com funciona un circuit i què mesuren el voltatge, la intensitat i la resistència. Aplicaràs la llei d'Ohm, calcularàs potència i energia i acabaràs entenent la factura de la llum. Com a ampliació, les lleis de Kirchhoff.",
     icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg",
     apartats: ["Circuits elèctrics", "Magnituds elèctriques", "Llei d'Ohm", "Potència i energia", "La factura de la llum", "Efecte Joule", "Resolució de circuits", "Lleis de Kirchhoff"] },
   { udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
-    text: "Els components que controlen el corrent i tracten la informació, de la resistència al circuit integrat.",
+    text: "Coneixeràs els components que controlen el corrent: resistències, díodes, LEDs, condensadors, relés, transistors i circuits integrats. Els provaràs als simuladors i muntaràs circuits reals a la protoboard amb deu pràctiques de taller.",
     icona: "🎛️", fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg",
     apartats: ["Introducció", "Resistències", "Díodes i LEDs", "Condensadors", "Relé i transistor", "Circuits integrats"] },
   { udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
-    text: "Com un circuit pren decisions amb només dos valors, 0 i 1: de la taula de veritat al circuit de portes lògiques més senzill.",
+    text: "Un ordinador, un semàfor o una alarma prenen decisions amb només dos valors: 0 i 1. Aprendràs a comptar en binari, a descriure un problema amb una taula de veritat i a convertir-lo en el circuit de portes lògiques més senzill.",
     icona: "💻", fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg",
     apartats: ["Electrònica digital", "Taules de veritat", "Sistemes de numeració", "Àlgebra de Boole", "Mètode de Karnaugh"] },
   { udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
-    text: "Com l'aire comprimit i els líquids a pressió transmeten força i moviment.",
+    text: "L'aire comprimit obre les portes d'un autobús i l'oli a pressió aixeca un cotxe. Calcularàs força, pressió i cabal, reconeixeràs els components pel seu símbol i aprendràs a interpretar i dissenyar circuits.",
     icona: "💨", fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "../../simuladors/s4/unitat-pneumatica-hidraulica/cap-inici.jpg" },
   { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
-    text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
+    text: "Una porta que s'obre quan t'hi acostes, un llum que s'encén quan fa fosca. Descobriràs com una màquina mesura el que passa, decideix i actua, i programaràs els teus propis sistemes de control amb la placa micro:bit.",
     icona: "🚦", fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
   { udp: 7, titol: "Robòtica", curt: "Robòtica",
-    text: "Com és un robot per dins, com es mou, com es programa i quines normes ha de complir.",
+    text: "Els robots solden cotxes, netegen el terra de casa i exploren Mart. Veuràs com és un robot per dins, com es mou i com es programa, i quines normes ha de complir per treballar al costat de les persones.",
     icona: "🤖", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg",
     apartats: ["Què és un robot?", "Estructura", "Sensors i motors", "Robots mòbils", "Programació", "Robots i societat"] },
   { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
-    text: "Què és la IA, com aprèn de les dades i com fer-la servir amb criteri. Amb un debat de rol.",
+    text: "Et recomana cançons, tradueix textos i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
     icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg",
     apartats: ["Què és la IA?", "Com aprèn?", "Usar-la bé", "Ètica i llei"], extra: ["debat", "Debat"] },
   { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
-    text: "Com es mesura i es redueix la petjada del que fabricam, dels edificis i de la manera de moure'ns.",
+    text: "Tot el que fabricam deixa petjada. Aprendràs a mesurar-la i a reduir-la: triaràs materials, calcularàs l'energia que perd una paret, dissenyaràs l'ombra d'una finestra i compararàs maneres de moure't.",
     icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg",
     apartats: ["Impacte de la tecnologia", "Cicle de vida i ecodisseny", "Materials i disseny per a tothom", "Energia neta i estalvi", "Arquitectura bioclimàtica", "Transport sostenible", "Tecnologia i comunitat"] },
   { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
-    text: "Fabrica, programa i pilota un robot submarí amb tubs de PVC, motors i Arduino.",
+    text: "En equip, construireu un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
     icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
   { udp: "REedificam", projecte: true, titol: "Projecte REedificam - Rehabilitam el centre", curt: "Projecte REedificam",
-    text: "Mesura un espai de l'institut, troba què hi falla i dissenya una rehabilitació sostenible per al concurs de la UIB.",
+    text: "Quin espai del teu institut milloraries? En equip, en triareu un, el mesurareu i trobareu què hi falla. Després dissenyareu una rehabilitació sostenible i la presentareu al concurs REedificam de la UIB.",
     icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
   { udp: "MEET Robotics", projecte: true, titol: "Projecte MEET Robotics - Robots amb mBot2", curt: "Projecte MEET Robotics",
-    text: "Programa des de zero dos robots mBot2 perquè juguin tots sols, amb sensors, pinça i IA.",
+    text: "Programaràs dos robots mBot2 perquè juguin tots sols. Es comença des de zero, amb un missatge a la pantalla, i s'avança repte a repte: moure's amb precisió, llegir sensors, agafar bobines i jugar una partida sencera.",
     icona: "🏆", fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "../../simuladors/s4/unitat-meet-robotics/cap-inici.jpg", senseRepas: true, extra: [] },
   { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "Desafiament CanSat - Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
-    text: "Dissenya, construeix, programa i llança un satèl·lit de la mida d'una llauna de refresc.",
+    text: "Pots fer cabre un satèl·lit dins una llauna de refresc? En equip, el dissenyareu, el construireu i el programareu. Després caurà amb paracaigudes des de centenars de metres i en rebreu les dades en directe.",
     icona: "🛰️", fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
   { udp: "Mecano-electric", projecte: true, titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
-    text: "Construeix i solda una maqueta amb motor que es mou en els dos sentits i s'atura tota sola.",
+    text: "En equip, construireu un ascensor, una cinta o un pont que un motor mou en els dos sentits i que s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que funciona amb càrrega. Sense placa ni programa.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
 ];
 const ARREL = "../";
@@ -241,7 +231,6 @@ const fitxa = u => {
   const h = esc(url(u)), p = progres[clau(u)];
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
-    ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a class="${vistos(u).includes("a" + (i + 1)) ? "fet" : ""}" href="${h}#a${i + 1}" title="${esc(a)}" aria-label="${i + 1}. ${esc(a)}"><i>${i + 1}</i><span>${esc(a)}</span></a></li>`).join("")}</ol>` : ""}
     <div class="botons">${p ? `<a class="boto prim" href="${h}#${esc(p.ultim)}">Continua: ${esc(p.titol)}</a><a class="boto" href="${h}">Portada</a>` : `<a class="boto prim" href="${h}">Obre la unitat</a>`}${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
 };
 
