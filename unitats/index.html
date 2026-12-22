@@ -24,7 +24,8 @@
   .logo-jm{--h:62px;position:relative;left:calc(var(--h)*-.024);top:calc(var(--h)*-.078);display:inline-flex;align-items:flex-end;gap:calc(var(--h)*.2);margin:0;padding:0;border:0;background:none;color:#000;text-align:left;font:inherit;font-weight:300;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   .logos .amp,.logos.amp{justify-content:center}
   .logo-jm svg{position:relative;z-index:1;display:block;height:var(--h);width:auto;flex:none;overflow:visible;pointer-events:none}
-  .logo-jm .j{fill:none;stroke:#000;stroke-width:16}
+  .logo-jm .j{fill:none;stroke:currentColor;stroke-width:16}
+  .logo-jm .m{fill:currentColor}
   .logo-jm .femella path,.logo-jm .cua path{fill:#cc0000;fill-rule:evenodd}
   .logo-jm .agafa{fill:transparent;pointer-events:auto;touch-action:none;cursor:grab}
   .logo-jm .agafa:active{cursor:grabbing}
@@ -282,7 +283,11 @@ document.querySelectorAll(".logo-jm").forEach(el => {
     bot.a1 = (Math.round(P.a / 60) + Math.sign(s.x - P.x) * Math.max(1, Math.round(d / 22))) * 60; en = -1; };
   /* Distància del centre al punt més baix segons com està girada */
   const peu = a => R * Math.cos((30 - Math.abs(((a % 60) + 90) % 60 - 30)) * Math.PI / 180);
-  const cop = (i, f) => { S[i].v += f; };
+  /* En rebre el cop, la lletra sencera es pinta d'un color i torna a poc a poc al negre */
+  const COLORS = ["#cc0000", "#f1c232", "#ea9999"], pintades = new Map();
+  let torn = 0;
+  const cop = (i, f) => { S[i].v += f; const n = S[i].n || q(i ? ".m" : ".j"), c = COLORS[torn++ % COLORS.length];
+    pintades.get(n)?.cancel(); pintades.set(n, n.animate([{ color: c }, { color: c, offset: .6 }, { color: "#000" }], 2200)); };
   const pas = dt => {
     let viu = false;
     if (ma) { P.a += (ma.x - P.x) * dt * 60; P.x += (ma.x - P.x) * Math.min(1, dt * 28); P.y += (ma.y - P.y) * Math.min(1, dt * 28); viu = true; }
