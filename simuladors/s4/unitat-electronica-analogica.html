@@ -964,6 +964,19 @@ body.imp-pr .prpanel.imp~.prpanel.imp{break-before:page}
   </table>
   <p class="txt" style="margin-top:4px"><b>Analogia hidràulica:</b> l'aigua que entra per la base (B) empeny la comporta i deixa passar l'aigua del col·lector (C) a l'emissor (E).</p>
   <div class="grid3" style="margin:0 0 16px"><figure class="ifig"><img src="unitat-electronica-analogica/f-aigua-tall.svg" alt="Comporta tancada: no entra aigua per la base i no passa aigua de C a E" width="464" height="280" loading="lazy"><figcaption><b>Tall</b>: I<sub>B</sub> = 0, la comporta està tancada</figcaption></figure><figure class="ifig"><img src="unitat-electronica-analogica/f-aigua-actiu.svg" alt="Comporta mig oberta per un raig d'aigua petit a la base" width="464" height="280" loading="lazy"><figcaption><b>Actiu</b>: poca aigua a la base obre una mica la comporta</figcaption></figure><figure class="ifig"><img src="unitat-electronica-analogica/f-aigua-saturacio.svg" alt="Comporta oberta del tot per molta aigua a la base" width="464" height="280" loading="lazy"><figcaption><b>Saturació</b>: la comporta s'obre del tot i passa el màxim</figcaption></figure></div>
+  <h4 class="sub" id="a5-pnp" style="margin-top:4px">Dos tipus: NPN i PNP</h4>
+  <p class="txt">Fan la mateixa feina, però s'activen al revés. Al símbol es distingeixen per la <b>fletxa de l'emissor</b>: a l'NPN surt cap a fora i al PNP entra cap a la base.</p>
+  <div class="lab" id="labPnp">
+    <div class="esc"><svg id="svgPnp" viewBox="0 0 460 300" role="img" aria-label="Transistor que encén un LED segons la tensió de la base"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg> Simulador - NPN o PNP?</p>
+      <div class="seg" role="group" aria-label="Tipus de transistor"><button type="button" data-tt="npn" aria-pressed="true">NPN</button><button type="button" data-tt="pnp" aria-pressed="false">PNP</button></div>
+      <p><b>Tensió a l'entrada de la base</b></p>
+      <div class="seg" role="group" aria-label="Tensió de la base"><button type="button" data-tb="0" aria-pressed="true">0 V</button><button type="button" data-tb="1" aria-pressed="false">5 V</button></div>
+      <p class="passos" id="pnpOut" aria-live="polite"></p>
+      <table class="taula petita" style="margin:0"><tr><th></th><th>NPN</th><th>PNP</th></tr><tr><td>Condueix amb la base...</td><td>a 5 V</td><td>a 0 V</td></tr><tr><td>L'emissor va...</td><td>al negatiu</td><td>al positiu</td></tr><tr><td>El corrent va...</td><td>de C a E</td><td>de E a C</td></tr></table>
+    </div>
+  </div>
   <div class="calc" id="calcTr">
     <p class="tsim">🧮 Calculadora - Tall, actiu o saturació?</p>
     <p class="mini" style="margin:0">Un transistor encén un LED de 2 V connectat al col·lector amb una resistència R<sub>C</sub>. Considera V<sub>CE</sub> ≈ 0 V en saturació.</p>
@@ -991,7 +1004,7 @@ body.imp-pr .prpanel.imp~.prpanel.imp{break-before:page}
     <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
       <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
   </div>
-  <div data-exs="tr:1-3" data-apt="5" id="a5-exs"></div>
+  <div data-exs="tr:1-4" data-apt="5" id="a5-exs"></div>
   <div data-quiz="a5"></div>
   <div class="segapt" data-ant="a4" data-seg="a6"></div>
 </section>
@@ -1021,7 +1034,15 @@ body.imp-pr .prpanel.imp~.prpanel.imp{break-before:page}
       <p class="passos" id="t5Out"></p>
     </div>
   </div>
-  <div data-exs="ci:1-2" data-apt="6"></div>
+  <h3 class="sub" id="a6-pcb">El circuit imprès: de la protoboard a la placa</h3>
+  <p class="def">Un <b>circuit imprès</b> (PCB) és una placa aïllant amb <b>pistes de coure</b> que fan de cables. Els components s'hi <b>solden</b> i el muntatge queda fix, petit i resistent.</p>
+  <div class="grid2">
+    <figure class="ifig"><img src="unitat-electronica-analogica/f-circuit-impres.jpg" alt="Placa verda petita amb un xip, resistències, un polsador i forats metàl·lics als costats" width="890" height="410"><figcaption>S'hi veuen les pistes, els forats i els noms de cada component. Foto: Limor, <a href="https://www.flickr.com/photos/ladyada/5079584635" target="_blank" rel="noopener">Flickr</a>, CC BY 2.0, retallada</figcaption></figure>
+    <figure class="ifig"><svg viewBox="0 0 480 221" role="img" aria-label="Tall d'una placa: component a dalt, pota que travessa la placa i soldadura a la pista de coure de baix" style="display:block;width:100%;background:#fff"><rect x="20" y="92" width="300" height="40" fill="#93c47d" stroke="#000" stroke-width="2.500"/><rect x="40" y="132" width="110" height="9" fill="#e69138" stroke="#000" stroke-width="1.500"/><rect x="190" y="132" width="110" height="9" fill="#e69138" stroke="#000" stroke-width="1.500"/><rect x="120" y="50" width="100" height="32" rx="8" fill="#f6e0b5" stroke="#000" stroke-width="2.500"/><path d="M142 50v32" stroke="#990000" stroke-width="7"/><path d="M160 50v32" stroke="#674ea7" stroke-width="7"/><path d="M178 50v32" stroke="#e69138" stroke-width="7"/><path d="M120 66H94V158M220 66H246V158" fill="none" stroke="#666" stroke-width="5"/><path d="M72 141Q74 161 94 163Q114 161 116 141ZM224 141Q226 161 246 163Q266 161 268 141Z" fill="#b7b7b7" stroke="#000" stroke-width="2"/><g font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700"><path d="M222 58H340M322 110H340M300 137H318L340 158M258 158L276 196H340" fill="none" stroke="#000" stroke-width="1.500"/><text x="346" y="63">Component</text><text x="346" y="115">Placa aïllant</text><text x="346" y="163">Pista de coure</text><text x="346" y="201">Soldadura</text></g></svg><figcaption>Tall d'una placa: la pota travessa el forat i se solda a la pista</figcaption></figure>
+  </div>
+  <ol class="claus"><li><b>Dibuixa l'esquema</b> i prova'l a la protoboard. Un error és molt més fàcil de corregir aquí.</li><li><b>Dissenya les pistes</b> amb un programa: han d'unir els components <b>sense creuar-se</b>.</li><li><b>Fabrica la placa</b>: s'elimina el coure que sobra, amb un producte químic o amb una fresadora, i queden les pistes.</li><li><b>Trepa</b> els forats i <b>solda</b> els components amb estany.</li><li><b>Comprova amb el multímetre</b> que no hi ha talls ni curtcircuits abans de donar-li corrent.</li></ol>
+  <p class="nota">Per aprendre a soldar pas a pas, mira l'apartat de soldadura del projecte <a href="unitat-mecano-electric.html#a6">Sistema mecano-elèctric</a>.</p>
+  <div data-exs="ci:1-3" data-apt="6"></div>
   <div data-quiz="a6"></div>
   <div class="segapt" data-ant="a5" data-seg="practiques"></div>
 </section>
@@ -1272,10 +1293,12 @@ const EX = {
     {n: 1, nou: 1, e: '<p>Un transistor té un guany β = 150. Per la base hi circula un corrent de 0,1 mA i està en zona activa.</p><ol><li>Calcula el corrent de col·lector, I<sub>C</sub>.</li><li>Calcula el corrent d\'emissor, I<sub>E</sub>.</li><li>En quin estat estaria el transistor si I<sub>B</sub> = 0? Com actuaria?</li></ol>', r: 'a) I<sub>C</sub> = 15 mA ; b) I<sub>E</sub> = 15,1 mA ; c) en tall: com un interruptor obert'},
     {n: 2, nou: 1, e: '<p>Un transistor amb β = 100 encén un LED de 2 V connectat al col·lector amb una resistència R<sub>C</sub>. La font és de 9 V. Considera V<sub>CE</sub> ≈ 0 V en saturació.</p><ol><li>Calcula R<sub>C</sub> perquè pel LED passin 15 mA.</li><li>Tria el valor comercial més proper entre 390 Ω, 470 Ω i 560 Ω que no superi els 15 mA. Quin corrent hi passa?</li><li>Quin corrent de base mínim cal perquè el transistor arribi a aquest corrent?</li></ol>', r: 'a) R<sub>C</sub> = 466,7 Ω ; b) 470 Ω, I ≈ 14,9 mA ; c) I<sub>B</sub> ≈ 0,149 mA', nota: '👣 Aquest exercici està resolt pas a pas a l\'<a href="#a5-g">exemple guiat</a>.'},
     {n: 3, nou: 1, e: '<p>Volem engegar un ventilador de 230 V amb una placa que dona 5 V i molt poc corrent.</p><ol><li>Quin component necessitam? Quins són els seus dos circuits i què hi connectam a cadascun?</li><li>Per què és més segur que connectar el ventilador directament a la placa?</li></ol>', r: 'a) Un relé: circuit activador (5 V, la bobina) i circuit de commutació (230 V, el ventilador). b) Els dos circuits estan separats: la placa només alimenta la bobina i mai no està en contacte amb els 230 V.'},
+    {n: 4, nou: 1, e: '<p>Un transistor treballa com a interruptor i encén un LED. Digues si el LED s\'encén en cada cas i per què.</p><ol><li>Transistor NPN amb l\'entrada de la base a 5 V.</li><li>Transistor PNP amb l\'emissor a 5 V i l\'entrada de la base a 5 V.</li><li>Transistor PNP amb l\'emissor a 5 V i l\'entrada de la base a 0 V.</li></ol>', r: 'a) sí: circula corrent per la base ; b) no: la base i l\'emissor estan a la mateixa tensió i no hi ha corrent de base ; c) sí: el corrent surt per la base i el transistor condueix'},
   ]},
   ci: {nom: 'Exercicis nous dels circuits integrats', l: [
     {n: 1, nou: 1, e: '<p>Indica si el 555 ha de funcionar en mode monoestable o astable en cada cas:</p><ol><li>El llum d\'una escala que roman encès 30 s després de prémer el polsador.</li><li>El pilot intermitent d\'una bicicleta.</li><li>Un raspall de dents elèctric que s\'atura sol al cap de 2 minuts.</li><li>Una alarma que fa sonar un brunzidor a cops (pip, pip, pip...).</li></ol>', r: 'a) monoestable ; b) astable ; c) monoestable ; d) astable'},
     {n: 2, nou: 1, e: '<p>Un LM35 dona 10 mV per cada °C.</p><ol><li>Quina tensió dona a 22 °C? Expressa-la en mV i en V.</li><li>Si dona 0,37 V, quina temperatura mesura?</li><li>Quin sensor triaries per a una estació meteorològica que també ha de mesurar la humitat?</li></ol>', r: 'a) 220 mV = 0,22 V ; b) 37 °C ; c) el DHT11'},
+    {n: 3, nou: 1, e: '<p>Ordena els passos per fer un circuit imprès i digues per què serveix cadascun: soldar els components, dibuixar l\'esquema, comprovar amb el multímetre, trepar la placa, provar el circuit a la protoboard, fer les pistes de coure.</p>', r: 'esquema (decidir els components i les connexions) ; protoboard (comprovar que funciona) ; pistes (unir els components sense cables) ; trepar (fer lloc a les potes) ; soldar (fixar-los i connectar-los) ; multímetre (trobar talls i curtcircuits)'},
   ]},
   pr: {nom: 'Exercicis nous de les pràctiques', l: [
     {n: 1, nou: 1, e: '<p>En una protoboard com la del simulador de l\'apartat 7.1, indica si aquests forats estan connectats entre si:</p><ol><li>a3 i e3.</li><li>e3 i f3.</li><li>a3 i a4.</li><li>Dos forats de la mateixa filera del carril +.</li><li>Un forat del carril + i un del carril −.</li></ol>', r: 'a) sí, és el mateix grup de cinc ; b) no, la separació central els separa ; c) no, són columnes diferents ; d) sí ; e) no, els carrils + i − són independents'},
@@ -1322,7 +1345,8 @@ const QZ = {
   a5: [["Quins són els tres terminals d'un transistor?", ["Emissor, base i col·lector", "Ànode, càtode i base", "Positiu, negatiu i comú"], "El transistor té emissor (E), base (B) i col·lector (C)."],
        ["Com actua un transistor en tall?", ["Com un interruptor obert", "Com un interruptor tancat", "Com un amplificador"], "En tall no passa corrent per la base i tampoc entre col·lector i emissor."],
        ["Un transistor amb β = 200 té un corrent de base de 0,05 mA en zona activa. Quin és el corrent de col·lector?", ["10 mA", "4 mA", "0,25 mA"], "I<sub>C</sub> = β × I<sub>B</sub> = 200 × 0,05 mA = 10 mA."],
-       ["Quin és l'avantatge principal d'un relé?", ["Un circuit petit en controla un de més potència", "Amplifica els senyals de so d'un altaveu", "Emmagatzema energia com un condensador"], "El circuit activador i el de commutació estan separats: amb poca energia controlam un circuit de més potència."]],
+       ["Quin és l'avantatge principal d'un relé?", ["Un circuit petit en controla un de més potència", "Amplifica els senyals de so d'un altaveu", "Emmagatzema energia com un condensador"], "El circuit activador i el de commutació estan separats: amb poca energia controlam un circuit de més potència."],
+       ["Un PNP té l'emissor a 5 V. Quan condueix?", ["Quan la base va a 0 V", "Quan la base va a 5 V", "Quan la base no està connectada"], "El PNP s'activa al revés que l'NPN: necessita la base a una tensió més baixa que l'emissor."]],
   a7: [["Quins forats d'una protoboard estan connectats entre si?", ["Els cinc d'una mateixa columna, a cada costat de la separació", "Tots els forats d'una mateixa columna, de la a a la j", "Els forats que estan un al costat de l'altre"], "A la zona central, cada columna té dos grups de cinc forats connectats (a-e i f-j). La separació central els separa."],
        ["Com connectes el multímetre per mesurar la intensitat?", ["En sèrie, obrint el circuit", "En paral·lel amb el component", "Amb el circuit sense alimentació"], "L'amperímetre forma part del circuit: va en sèrie. En paral·lel faria un curtcircuit."],
        ["Com mesures el valor d'una resistència?", ["Sense alimentació, als seus extrems", "En sèrie, amb el circuit encès", "En paral·lel, amb el circuit encès"], "Les resistències es mesuren sense alimentació i, millor, fora del circuit."],
@@ -1331,7 +1355,8 @@ const QZ = {
   a6: [["En quin mode ha de funcionar un 555 per fer parpellejar un LED contínuament?", ["Astable", "Monoestable", "En tall"], "En mode astable el 555 dona impulsos un darrere l'altre sense aturar-se."],
        ["Què mesura un DHT11?", ["La temperatura i la humitat relativa", "La intensitat de la llum ambiental", "El corrent que passa per un circuit"], "El DHT11 és un sensor de temperatura i humitat."],
        ["Un LM35 dona 0,25 V a la sortida. Quina temperatura mesura?", ["25 °C", "2,5 °C", "250 °C"], "L'LM35 dona 10 mV per cada °C: 250 mV / 10 mV = 25 °C."],
-       ["Per què els circuits integrats permeten fer aparells més petits?", ["Posen molts components dins un mateix xip", "No necessiten cap font d'alimentació", "Només contenen un sol component"], "Integrar transistors, resistències i díodes en un xip redueix la mida, el pes i el cost."]],
+       ["Per què els circuits integrats permeten fer aparells més petits?", ["Posen molts components dins un mateix xip", "No necessiten cap font d'alimentació", "Només contenen un sol component"], "Integrar transistors, resistències i díodes en un xip redueix la mida, el pes i el cost."],
+       ["En un circuit imprès, què fa la feina dels cables?", ["Les pistes de coure", "La placa aïllant", "Els forats per a les potes"], "Les pistes de coure uneixen els components; la placa només els aguanta i els aïlla."]],
 };
 
 /* ---------- Dades: models lliurables ---------- */
@@ -1487,6 +1512,29 @@ const SIMB = {
   rele: [`<rect x="12" y="28" width="40" height="26" ${sw}/><path d="M12 54l40 -26" ${sw}/><path d="M32 10v18M32 54v18" ${sw}/><path d="M52 41h28" stroke="#000" stroke-width="2" stroke-dasharray="4 4"/><path d="M100 12v18l16 -6M100 70v-24" ${sw}/><circle cx="118" cy="42" r="3" fill="#000"/><path d="M118 45v25" ${sw}/>`, 'Relé'],
   npn: [`<circle cx="85" cy="40" r="30" ${sw}/><path d="M20 40h50M70 22v36M70 32l28 -22M70 48l28 22" ${sw}/><path d="M86 58l12 12-16 -2" fill="#000" stroke="#000" stroke-width="2"/><text x="20" y="32" font-size="15" font-weight="700" font-family="Helvetica">B</text><text x="104" y="16" font-size="15" font-weight="700" font-family="Helvetica">C</text><text x="104" y="76" font-size="15" font-weight="700" font-family="Helvetica">E</text>`, 'Transistor NPN'],
 };
+/* ---------- Simulador: NPN o PNP ---------- */
+(function () {
+  let t = 'npn', b = 0;
+  /* LED vertical amb el corrent cap avall */
+  const led = (y, on) => (on ? `<circle cx="300" cy="${y}" r="30" fill="#ff9999" opacity=".7"/>` : '') + `<path d="M285 ${y - 13}H315L300 ${y + 11}Z" fill="${on ? '#cc0000' : '#fff'}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M284 ${y + 12}H316" stroke="#000" stroke-width="3.5"/>` + SV.w(`M322 ${y - 4}l13 -9M324 ${y + 6}l13 -9`, on ? '#cc0000' : '#999', 2.5) + SV.t(346, y + 7, 'LED', {a: 'start'});
+  const res = y => `<rect x="289" y="${y - 20}" width="22" height="40" fill="#fff" stroke="#000" stroke-width="3"/>` + SV.t(320, y + 5, 'R', {a: 'start'});
+  function pinta() {
+    const n = t === 'npn', on = n ? b === 1 : b === 0, cy = n ? 192 : 92, c = on ? '#cc0000' : '#000';
+    let h = SV.w('M300 28V272', '#000') + `<circle cx="300" cy="28" r="5"/>` + SV.t(288, 33, '+5 V', {a: 'end', c: '#990000'}) + SV.w('M280 272H320M288 279H312M295 286H305', '#000') + SV.t(270, 282, '0 V', {a: 'end'});
+    if (on) h += '<path class="flux" d="M300 28V272"/>';
+    h += n ? res(64) + led(122, on) : led(168, on) + res(228);
+    /* transistor */
+    h += `<circle cx="288" cy="${cy}" r="34" fill="#fff" stroke="#000" stroke-width="3"/>` + SV.w(`M190 ${cy}H276`, c) + `<path d="M276 ${cy - 19}V${cy + 19}" stroke="#000" stroke-width="5"/>` + SV.w(`M276 ${cy - 9}L300 ${cy - 26}V${cy - 36}M276 ${cy + 9}L300 ${cy + 26}V${cy + 36}`, '#000');
+    h += n ? `<path d="M298 ${cy + 24.6}L291.500 ${cy + 13}L284.500 ${cy + 22.8}Z"/>` : `<path d="M279 ${cy - 11}L292 ${cy - 13.500}L285 ${cy - 23.300}Z"/>`;
+    h += SV.t(330, cy - 26, n ? 'C' : 'E', {a: 'start'}) + SV.t(330, cy + 36, n ? 'E' : 'C', {a: 'start'}) + SV.t(244, cy - 9, 'B') + SV.t(330, cy + 5, t.toUpperCase(), {a: 'start', c: '#990000'});
+    h += SV.w(`M96 ${cy}H130`, c) + `<rect x="130" y="${cy - 11}" width="60" height="22" fill="#fff" stroke="#000" stroke-width="3"/>` + SV.t(160, cy - 19, 'R base', {fs: 14}) + `<rect x="24" y="${cy - 19}" width="72" height="38" fill="${b ? '#f4cccc' : '#efefef'}" stroke="#000" stroke-width="3"/>` + SV.t(60, cy + 6, b ? '5 V' : '0 V', {fs: 18});
+    if (on) h += SV.fl(216, cy, n ? 'r' : 'l');
+    $('#svgPnp').innerHTML = h;
+    $('#pnpOut').innerHTML = on ? `<b>El LED s'encén.</b> ${n ? 'Entra' : 'Surt'} un corrent petit per la base i el transistor condueix, com un interruptor tancat.` : `<b>El LED està apagat.</b> ${n ? "Sense tensió a la base no hi entra corrent" : "La base i l'emissor estan a 5 V i no circula corrent de base"}: el transistor està en tall.`;
+  }
+  const tr = (k, g) => $$(`#labPnp [data-${k}]`).forEach(x => x.addEventListener('click', () => { $$(`#labPnp [data-${k}]`).forEach(y => y.setAttribute('aria-pressed', y === x)); g(x.dataset[k]); pinta(); }));
+  tr('tt', v => { t = v; }); tr('tb', v => { b = +v; }); pinta();
+})();
 $$('[data-simb]').forEach(d => { const [s, n] = SIMB[d.dataset.simb]; d.innerHTML = `<svg viewBox="0 0 150 80" aria-hidden="true">${s}</svg><span>Símbol: <b>${n}</b></span>`; });
 
 /* ---------- Taula del codi de colors ---------- */
