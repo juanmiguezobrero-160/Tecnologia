@@ -174,7 +174,48 @@
 <footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span><a id="taller" href="../index.html">Taller de simuladors</a></div></footer>
 
 <script>
-/* ==========================================================  { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
+/* =================================================================
+   AFEGEIX AQUÍ LES UNITATS DE 4t D'ESO - un bloc per unitat
+   -----------------------------------------------------------------
+   udp:      número de la unitat
+   projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
+   curt:     nom que surt a la unitat tancada
+   fitxer:   ruta de la unitat dins la web, des de l'arrel
+   foto:     imatge de unitats/img/ (sense text). Si no n'hi ha, posa-hi
+             dibuix: "pneumatica" | "microbit"
+   apartats: si no hi són, es llegeixen del menú de la mateixa unitat.
+   extra:    [ancora, nom] del tercer botó, si no és "Lliurables".
+   Si el fitxer encara no és a la web, la unitat surt "En preparació"
+   i s'activa sola quan s'hi publica.
+   ================================================================= */
+const unitats = [
+  { udp: 1, titol: "Missió Secure The Egg!", curt: "Secure The Egg!",
+    text: "El procés tecnològic de principi a fi, amb un repte: que un ou cru arribi sencer a terra.",
+    fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "foto-secure-the-egg.jpg",
+    apartats: ["El repte", "La caiguda", "Plànols", "Acotació", "Treball en equip", "Pressupost", "Memòria tècnica"] },
+  { udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
+    text: "Repàs de l'electricitat de 3r, amb les lleis de Kirchhoff com a ampliació.",
+    fitxer: "simuladors/s4/unitat-electricitat.html", foto: "foto-electricitat.jpg",
+    apartats: ["Circuits elèctrics", "Magnituds elèctriques", "Llei d'Ohm", "Potència i energia", "La factura de la llum", "Efecte Joule", "Resolució de circuits", "Lleis de Kirchhoff"] },
+  { udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
+    text: "Els components que controlen el corrent i tracten la informació, de la resistència al circuit integrat.",
+    fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "foto-electronica-analogica.jpg",
+    apartats: ["Introducció", "Resistències", "Díodes i LEDs", "Condensadors", "Relé i transistor", "Circuits integrats"] },
+  { udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
+    text: "Com un circuit pren decisions amb només dos valors, 0 i 1: de la taula de veritat al circuit de portes lògiques més senzill.",
+    fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "foto-electronica-digital.jpg",
+    apartats: ["Electrònica digital", "Taules de veritat", "Sistemes de numeració", "Àlgebra de Boole", "Mètode de Karnaugh"] },
+  { udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
+    text: "Com l'aire comprimit i els líquids a pressió transmeten força i moviment.",
+    fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "foto-pneumatica-hidraulica.jpg" },
+  { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
+    text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
+    fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "foto-sistemes-automatics.jpg" },
+  { udp: 7, titol: "Robòtica", curt: "Robòtica",
+    text: "Com és un robot per dins, com es mou, com es programa i quines normes ha de complir.",
+    fitxer: "simuladors/s4/unitat-robotica.html", foto: "foto-robotica.jpg",
+    apartats: ["Què és un robot?", "Estructura", "Sensors i motors", "Robots mòbils", "Programació", "Robots i societat"] },
+  { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
     text: "Què és la IA, com aprèn de les dades i com fer-la servir amb criteri. Amb un debat de rol.",
     fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "foto-intelligencia-artificial.jpg",
     apartats: ["Què és la IA?", "Com aprèn?", "Usar-la bé", "Ètica i llei"], extra: ["debat", "Debat"] },
