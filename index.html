@@ -125,6 +125,10 @@
   .sim h4{margin:0 0 3px;font-size:16.5px;line-height:1.2;font-weight:700}
   .sim p{margin:0;font-size:14px;color:var(--soft);line-height:1.35}
 
+  .sim.tancat{background:#ececec;cursor:default}
+  .sim.tancat .mini img{filter:grayscale(1);opacity:.6;transform:none!important;box-shadow:none!important}
+  .sim.tancat h4{color:var(--soft)}
+
   .buit{color:var(--soft);padding:30px 0}
 
   footer{border-top:var(--bt) solid var(--ink);padding:18px 0 30px;color:var(--soft);font-size:15px}
@@ -448,6 +452,10 @@ function reparteix(panells, pesos) {
 let ultimesCols = nCols();
 window.addEventListener("resize", () => { if (nCols() !== ultimesCols) { ultimesCols = nCols(); pinta(); centraIcones(); } });
 
+/* Simuladors bloquejats des del panell de control */
+const tancat = r => !!window.Bloqueig && Bloqueig.es(r.enllac.replace(/\.html$/, "")) && !Bloqueig.professor();
+document.addEventListener("bloqueig", () => { pinta(); centraIcones(); });
+
 function pinta() {
   const q = net(text);
   const visibles = recursos.filter(r => !q || net(r.titol + " " + r.descripcio + " " + r.tema + " " + r.bloc).includes(q));
@@ -461,9 +469,9 @@ function pinta() {
         return `<div class="panell${p ? " projecte" : ""}">
           <h3><span class="num">${i + 1}</span><span class="txt">${p ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
           ${delCurs.filter(r => r.bloc === b).map(r => `
-          <a class="sim" href="${esc(r.enllac)}" data-mini="${esc(mini(r))}">
+          <a class="sim${tancat(r) ? " tancat" : ""}" ${tancat(r) ? 'role="link" aria-disabled="true"' : `href="${esc(r.enllac)}"`} data-mini="${esc(mini(r))}">
             <span class="mini"><img src="${esc(mini(r))}" alt="" loading="lazy"><span class="ic">${svg(icona(r))}</span></span>
-            <span><h4>${esc(r.titol)}</h4><p>${esc(r.descripcio)}</p></span>
+            <span><h4>${esc(r.titol)}</h4><p>${tancat(r) ? "<b>🔒 Bloquejat.</b> El professor l'obrirà quan toqui." : esc(r.descripcio)}</p></span>
           </a>`).join("")}
         </div>`;
       }), blocsDe(delCurs).map(b => 1.5 + delCurs.filter(r => r.bloc === b).length))}</div>
@@ -644,5 +652,6 @@ addEventListener("scroll", marcaCurs, { passive: true });
   });
 })();
 </script>
+<script src="simuladors/lib/bloqueig.js" data-id="index"></script>
 </body>
 </html>
