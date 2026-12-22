@@ -80,6 +80,8 @@
   /* Els noms llargs van en dues línies equilibrades */
   .fila span{padding:4px 0;text-wrap:balance}
   .junt{font-style:normal;white-space:nowrap}
+  .fila small{display:block;font-size:13px;line-height:1.1;font-weight:700;color:var(--c)}
+  .fila[aria-expanded=true] small{color:#fff}
   .fila:focus-visible{outline-offset:-4px}
   .fila[aria-expanded=true]{background:var(--s);color:#fff;font-weight:700;padding-left:calc(3vw + 12px)}
   .fila.tancada:not([aria-expanded=true]){background:#ececec;color:var(--soft)}
@@ -118,6 +120,8 @@
   }
   .fitxa{position:relative;z-index:1;width:min(500px,86%);margin:40px 0 36px;background:var(--t);border:var(--bt) solid var(--ink);border-left:0;padding:22px 28px 26px}
   .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;font-size:19px;line-height:1.2;padding:6px 14px}
+  .udp.record{background:#fff;color:var(--c);border:var(--bt) solid var(--ink);padding:4px 12px;margin-left:4px}
+  .tessela .record{position:absolute;left:0;top:0;z-index:1;background:var(--t);color:var(--c);font-size:14px;line-height:1.2;padding:5px 10px;border:solid var(--ink);border-width:0 var(--bt) var(--bt) 0}
   .udp.pre{background:#fff;color:var(--c)}
   .fitxa h2{margin:12px 0 10px;font-size:38px;font-weight:300;line-height:1.05;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
   .fitxa h2 b{font-weight:700}
@@ -248,10 +252,10 @@
    i s'activa sola quan s'hi publica.
    ================================================================= */
 const unitats = [
-  { udp: 1, titol: "Missió <b>Secure The Egg!</b>", curt: "Secure The Egg!",
+  { udp: 1, recordatori: "Recordatori de 3r", titol: "Missió <b>Secure The Egg!</b>", curt: "Secure The Egg!",
     text: "Una unitat per recordar com es treballa al taller, amb un repte: que un ou cru arribi intacte a terra des d'un pis d'altura. Repassaràs el procés de disseny, els plànols, el treball en equip, el pressupost, la memòria tècnica i l'exposició oral.",
     icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg" },
-  { udp: 2, titol: "<b>Electricitat</b> i&nbsp;circuits elèctrics", curt: "Electricitat",
+  { udp: 2, recordatori: "Recordatori de 3r", titol: "<b>Electricitat</b> i&nbsp;circuits elèctrics", curt: "Electricitat",
     text: "Una unitat per recordar l'electricitat que ja coneixes i començar el curs amb bona base. Repassaràs les magnituds elèctriques, la llei d'Ohm i els circuits en sèrie, en paral·lel i mixts abans de passar a l'electrònica.",
     icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg" },
   { udp: 3, titol: "<b>Electrònica</b> analògica", curt: "Electrònica analògica",
@@ -403,7 +407,7 @@ const fitxa = u => {
   const h = esc(url(u));
   if (tancada(u)) return `<span class="udp pre">🔒 ${nomU(u)} - Bloquejada</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>El professor l'obrirà quan toqui a classe.</b></p>`;
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
-  return `<span class="udp">${nomU(u)}</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p>
+  return `<span class="udp">${nomU(u)}</span>${u.recordatori ? ` <span class="udp record">${esc(u.recordatori)}</span>` : ""}<h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p>
     <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
 };
 
@@ -412,7 +416,7 @@ const llista = document.getElementById("llista"), escena = document.getElementBy
 const foto = u => "img/" + esc(u.foto);
 /* Les paraules amb guionet no es parteixen */
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, "")).replace(/\S+-\S+/g, '<em class="junt">$&</em>');
-const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
+const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}${u.recordatori ? ` <small>${esc(u.recordatori)}</small>` : ""}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = [
   ["", u => !u.projecte],
   ["Projectes de taller", u => u.taller],
@@ -424,7 +428,7 @@ const caixa = escena.querySelector(".fitxa"), mosaic = escena.querySelector(".mo
 /* Mosaic: les primeres unitats ocupen dos quadres si cal per omplir l'última fila, sigui quin sigui el nombre d'unitats */
 const deCurs = unitats.filter(u => !u.projecte), blocs = [["Projectes de taller", unitats.filter(u => u.taller)], ["Desafiaments i concursos", unitats.filter(u => u.projecte && !u.taller)]].filter(b => b[1].length);
 const files = c => Math.ceil((deCurs.length + 2) / c), sobren = c => files(c) * c - deCurs.length - 2;
-const tessela = (u, cl) => `<button class="tessela${cl}" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt=""><span>${curt(u)}</span></button>`;
+const tessela = (u, cl) => `<button class="tessela${cl}" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt="">${u.recordatori ? `<b class="record">${esc(u.recordatori)}</b>` : ""}<span>${curt(u)}</span></button>`;
 mosaic.style.cssText = `--f4:${files(4)};--f3:${files(3)}`;
 mosaic.innerHTML = `<div class="dalt">${deCurs.map((u, i) => tessela(u, (i < sobren(4) ? " a4" : "") + (i < sobren(3) ? " a3" : ""))).join("")}
   <div class="benvinguda"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div></div>
