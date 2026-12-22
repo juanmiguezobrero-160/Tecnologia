@@ -301,69 +301,60 @@ document.querySelectorAll(".logo-jm").forEach(el => {
 /* =================================================================
    AFEGEIX AQUÍ ELS SIMULADORS - una línia per simulador
    -----------------------------------------------------------------
-   bloc:   saber o projecte on va (p. ex. "Electrònica digital"
-           o "Projecte de taller - Mecanoelèctric: cinta transportadora, pont llevadís i ascensor"). Els projectes
-           surten primer; la resta, en l'ordre d'aquesta llista.
+   udp:    número de la unitat de programació. Els projectes no en porten.
+   bloc:   nom de la unitat (p. ex. "Electrònica digital") o del projecte
+           (p. ex. "Projecte de taller - Mecanoelèctric: ..."). Les unitats
+           surten per número i els projectes, al final.
    curs:   "2n ESO" | "3r ESO" | "4t ESO" | "1r Batx" | "2n Batx"
    tema:   dona la icona si el simulador no en té una de pròpia
    enllac: ruta del fitxer dins la web (p. ex. "simuladors/s2/arc.html")
    Recorda posar una coma al final de cada línia.
+   Aquí només hi van simuladors: les unitats interactives tenen la seva
+   web (unitats/) i no s'enllacen des del taller.
    ================================================================= */
 const recursos = [
   // ---------- 2n ESO ----------
-  { bloc: "Mecanismes", curs: "2n ESO", tema: "Mecanismes",  titol: "Banc d'engranatges", descripcio: "Combina rodes dentades, canvia el nombre de dents i observa la relació de transmissió i el sentit de gir.", enllac: "simuladors/s2/banc-engranatges.html" },
-  { bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "L'arc: construcció i tipus", descripcio: "Com es construeix un arc amb la cintra i la clau, i com es tracen sis tipus d'arc.", enllac: "simuladors/s2/arc.html" },
-  { bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Laboratori d'esforços", descripcio: "Tracció, compressió, flexió, torsió i cisallament: aplica forces i mira com es deformen les peces.", enllac: "simuladors/s2/laboratori-esforcos.html" },
-  { bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Triangulació i estabilitat", descripcio: "Quadrat, quadrat amb barra o cable, triangle: descobreix per què el triangle no es deforma.", enllac: "simuladors/s2/triangulacio.html" },
+  { udp: 2, bloc: "Eines al taller", curs: "2n ESO", tema: "Taller i seguretat", titol: "Eines i EPI al taller", descripcio: "Panell amb 21 eines del taller per descobrir i classificar per famílies, i un treballador per equipar amb els EPI de cada situació.", enllac: "simuladors/s2/eines-epi.html" },
+  { udp: 3, bloc: "Representació gràfica", curs: "2n ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces de les fitxes 1, 2, 3, 4, E i de repàs, amb arestes ocultes i forats.", enllac: "simuladors/s2/laboratori-vistes.html" },
+  { udp: 5, bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Laboratori d'esforços", descripcio: "Tracció, compressió, flexió, torsió i cisallament: aplica forces i mira com es deformen les peces.", enllac: "simuladors/s2/laboratori-esforcos.html" },
+  { udp: 5, bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "Triangulació i estabilitat", descripcio: "Quadrat, quadrat amb barra o cable, triangle: descobreix per què el triangle no es deforma.", enllac: "simuladors/s2/triangulacio.html" },
+  { udp: 5, bloc: "Estructures", curs: "2n ESO", tema: "Estructures", titol: "L'arc: construcció i tipus", descripcio: "Com es construeix un arc amb la cintra i la clau, i com es tracen sis tipus d'arc.", enllac: "simuladors/s2/arc.html" },
+  { udp: 7, bloc: "Màquines simples i mecanismes", curs: "2n ESO", tema: "Mecanismes",  titol: "Banc d'engranatges", descripcio: "Combina rodes dentades, canvia el nombre de dents i observa la relació de transmissió i el sentit de gir.", enllac: "simuladors/s2/banc-engranatges.html" },
   { bloc: "Projecte - La cúpula de Leonardo", curs: "2n ESO", tema: "Estructures", titol: "Muntatge de la cúpula de Leonardo", descripcio: "Pas a pas del muntatge d'una cúpula autoportant amb peces que s'entrecreuen.", enllac: "simuladors/s2/cupula-leonardo.html" },
-  { bloc: "Dibuix tècnic", curs: "2n ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces de les fitxes 1, 2, 3, 4, E i de repàs, amb arestes ocultes i forats.", enllac: "simuladors/s2/laboratori-vistes.html" },
-  { bloc: "Taller i seguretat", curs: "2n ESO", tema: "Taller i seguretat", titol: "Eines i EPI al taller", descripcio: "Panell amb 21 eines del taller per descobrir i classificar per famílies, i un treballador per equipar amb els EPI de cada situació.", enllac: "simuladors/s2/eines-epi.html" },
 
   // ---------- 3r ESO ----------
-  { bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Laboratori de circuits sèrie, paral·lel i mixt", descripcio: "Connecta bombetes en sèrie, en paral·lel o mixt, treu-ne una o obre l'interruptor i mira quines s'apaguen.", enllac: "simuladors/s3/laboratori-circuits.html" },
-  { bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Analogia hidràulica de la llei d'Ohm", descripcio: "Dipòsits, bomba i canonades: la tensió és el desnivell, la resistència l'estrenyiment i la intensitat el cabal.", enllac: "simuladors/s3/analogia-hidraulica.html" },
-  { bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Resolutor de circuits mixtos pas a pas", descripcio: "Circuits nous cada vegada per resoldre pas a pas, amb comprovació, pistes i solució de cada pas.", enllac: "simuladors/s3/resolutor-circuits-mixtos.html" },
+  { udp: 1, bloc: "Disseny i representació d'objectes tecnològics", curs: "3r ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces d'Exercicis (I): Vistes i dels exercicis de repàs, amb arestes ocultes, forats cilíndrics i corbes.", enllac: "simuladors/s3/laboratori-vistes.html" },
+  { udp: 1, bloc: "Disseny i representació d'objectes tecnològics", curs: "3r ESO", tema: "Expressió gràfica", titol: "Acotació de figures", descripcio: "Posa cotes en sèrie a les figures de l'exercici d'acotació, escriu-ne el valor i comprova si compleixes les normes.", enllac: "simuladors/s3/acotacio.html" },
+  { udp: 2, bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Analogia hidràulica de la llei d'Ohm", descripcio: "Dipòsits, bomba i canonades: la tensió és el desnivell, la resistència l'estrenyiment i la intensitat el cabal.", enllac: "simuladors/s3/analogia-hidraulica.html" },
+  { udp: 2, bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Laboratori de circuits sèrie, paral·lel i mixt", descripcio: "Connecta bombetes en sèrie, en paral·lel o mixt, treu-ne una o obre l'interruptor i mira quines s'apaguen.", enllac: "simuladors/s3/laboratori-circuits.html" },
+  { udp: 2, bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Consum i factura elèctrica", descripcio: "Tria aparells i hores d'ús, calcula els kWh (E = P · t) i mira quant costa la factura i quant pots estalviar.", enllac: "simuladors/s3/consum-factura.html" },
+  { udp: 3, bloc: "Circuits elèctrics", curs: "3r ESO", tema: "Electricitat", titol: "Resolutor de circuits mixtos pas a pas", descripcio: "Circuits nous cada vegada per resoldre pas a pas, amb comprovació, pistes i solució de cada pas.", enllac: "simuladors/s3/resolutor-circuits-mixtos.html" },
   { bloc: "Projecte de taller - Maqueta d'un saló d'una casa amb instal·lació elèctrica", curs: "3r ESO", tema: "Electricitat", titol: "Instal·lació elèctrica d'una habitació", descripcio: "Esquema i plànol d'una habitació: interruptors, commutadors i endolls, amb la intensitat de cada aparell.", enllac: "simuladors/s3/installacio-habitacio.html" },
-  { bloc: "Electricitat", curs: "3r ESO", tema: "Electricitat", titol: "Consum i factura elèctrica", descripcio: "Tria aparells i hores d'ús, calcula els kWh (E = P · t) i mira quant costa la factura i quant pots estalviar.", enllac: "simuladors/s3/consum-factura.html" },
   { bloc: "Projecte de taller - Maqueta d'un saló d'una casa amb instal·lació elèctrica", curs: "3r ESO", tema: "Expressió gràfica", titol: "Escala del plànol", descripcio: "Mesura parets i mobles d'un plànol amb el regle i calcula la mida real amb escales de reducció i d'ampliació.", enllac: "simuladors/s3/escala-planol.html" },
-  { bloc: "Dibuix tècnic", curs: "3r ESO", tema: "Expressió gràfica", titol: "Laboratori de vistes", descripcio: "Dibuixa l'alçat, la planta i el perfil de les peces d'Exercicis (I): Vistes i dels exercicis de repàs, amb arestes ocultes, forats cilíndrics i corbes.", enllac: "simuladors/s3/laboratori-vistes.html" },
-  { bloc: "Dibuix tècnic", curs: "3r ESO", tema: "Expressió gràfica", titol: "Acotació de figures", descripcio: "Posa cotes en sèrie a les figures de l'exercici d'acotació, escriu-ne el valor i comprova si compleixes les normes.", enllac: "simuladors/s3/acotacio.html" },
 
   // ---------- 4t ESO ----------
-  { bloc: "Projecte de taller - Missió Secure The Egg!", curs: "4t ESO", tema: "Expressió gràfica", titol: "Unitat interactiva UdP 1: Missió Secure The Egg!", descripcio: "Procés tecnològic, plànols, acotació, treball en equip, pressupost i memòria tècnica, amb simuladors, exercicis de cada apartat, repàs i llista de comprovació.", enllac: "simuladors/s4/unitat-secure-the-egg.html" },
+  { udp: 2, bloc: "Electricitat i circuits elèctrics", curs: "4t ESO", tema: "Electricitat", titol: "Llei d'Ohm", descripcio: "Canvia la tensió i la resistència i observa com varia el corrent.", enllac: "simuladors/llei-ohm.html" },
+  { udp: 3, bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Codi de colors de resistències", descripcio: "Llegeix i forma el valor d'una resistència a partir de les bandes de colors.", enllac: "simuladors/s4/codi-colors.html" },
+  { udp: 3, bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Funcions de la resistència", descripcio: "La resistència com a limitadora de corrent d'un LED i com a divisor de tensió.", enllac: "simuladors/s4/funcions-resistencia.html" },
+  { udp: 3, bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Càrrega i descàrrega del condensador", descripcio: "Carrega el condensador, descarrega'l a través d'un LED i compara el temps amb t = 5 · R · C.", enllac: "simuladors/s4/condensador.html" },
+  { udp: 3, bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Transistor com a interruptor", descripcio: "Llum nocturn amb LDR o alarma amb NTC: tall, actiu i saturació del transistor.", enllac: "simuladors/s4/transistor.html" },
+  { udp: 4, bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Convertidor de sistemes de numeració", descripcio: "Binari, octal, decimal i hexadecimal: encén bits i mira com canvia el nombre a cada base.", enllac: "simuladors/s4/sistemes-numeracio.html" },
+  { udp: 4, bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Laboratori de portes lògiques", descripcio: "Portes lògiques, taules de veritat, funció canònica, simulador de circuits i exercicis.", enllac: "simuladors/s4/laboratori-portes-logiques.html" },
+  { udp: 4, bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Mapes de Karnaugh", descripcio: "Simplifica funcions lògiques agrupant uns al mapa de Karnaugh.", enllac: "simuladors/s4/mapes-karnaugh.html" },
+  { udp: 5, bloc: "Pneumàtica i hidràulica", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Premsa hidràulica", descripcio: "El principi de Pascal en acció: forces, superfícies i desplaçaments dels èmbols.", enllac: "simuladors/s4/premsa-hidraulica.html" },
+  { udp: 5, bloc: "Pneumàtica i hidràulica", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Simulador pneumàtic bàsic", descripcio: "Acciona vàlvules i mira per on passa l'aire a pressió i com surt i torna el vàstag del cilindre.", enllac: "simuladors/s4/pneumatica.html" },
   { bloc: "Projecte de taller - Mecanoelèctric: cinta transportadora, pont llevadís i ascensor", curs: "4t ESO", tema: "Electricitat", titol: "Circuit d'inversió de gir", descripcio: "Ascensor, cinta transportadora i pont llevadís: un motor que canvia de sentit amb finals de carrera.", enllac: "simuladors/s4/inversio-gir.html" },
   { bloc: "Projecte de taller - Mecanoelèctric: cinta transportadora, pont llevadís i ascensor", curs: "4t ESO", tema: "Mecanismes",  titol: "Mecanismes de transmissió", descripcio: "Tambor, politges, engranatges, cargol sense fi i pinyó-cremallera aixecant càrregues amb un motor.", enllac: "simuladors/s4/mecanismes-transmissio.html" },
-  { bloc: "Electricitat i circuits elèctrics", curs: "4t ESO", tema: "Electricitat", titol: "Unitat interactiva UdP 2: repàs d'electricitat", descripcio: "Repàs de 3r: teoria, simuladors i exercicis de cada apartat, exercicis de repàs i els 5 models de l'activitat lliurable.", enllac: "simuladors/s4/unitat-electricitat.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Unitat interactiva UdP 3: electrònica analògica", descripcio: "Teoria, simuladors i exercicis de cada apartat (resistències, díodes, condensadors, relé, transistor i circuits integrats), exercicis de repàs i els 6 models de l'activitat lliurable.", enllac: "simuladors/s4/unitat-electronica-analogica.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electricitat", titol: "Llei d'Ohm", descripcio: "Canvia la tensió i la resistència i observa com varia el corrent.", enllac: "simuladors/llei-ohm.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Codi de colors de resistències", descripcio: "Llegeix i forma el valor d'una resistència a partir de les bandes de colors.", enllac: "simuladors/s4/codi-colors.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Funcions de la resistència", descripcio: "La resistència com a limitadora de corrent d'un LED i com a divisor de tensió.", enllac: "simuladors/s4/funcions-resistencia.html" },
-  { bloc: "Pneumàtica i hidràulica", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Unitat interactiva UdP 5: pneumàtica i hidràulica", descripcio: "Teoria, simuladors i exercicis de cada apartat (fluids, pressió i Pascal, cabal i potència, components i circuits), exercicis de repàs i les activitats lliurables.", enllac: "simuladors/s4/unitat-pneumatica-hidraulica.html" },
-  { bloc: "Pneumàtica i hidràulica", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Premsa hidràulica", descripcio: "El principi de Pascal en acció: forces, superfícies i desplaçaments dels èmbols.", enllac: "simuladors/s4/premsa-hidraulica.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Càrrega i descàrrega del condensador", descripcio: "Carrega el condensador, descarrega'l a través d'un LED i compara el temps amb t = 5 · R · C.", enllac: "simuladors/s4/condensador.html" },
-  { bloc: "Electrònica analògica", curs: "4t ESO", tema: "Electrònica", titol: "Transistor com a interruptor", descripcio: "Llum nocturn amb LDR o alarma amb NTC: tall, actiu i saturació del transistor.", enllac: "simuladors/s4/transistor.html" },
-  { bloc: "Pneumàtica i hidràulica", curs: "4t ESO", tema: "Pneumàtica i hidràulica", titol: "Simulador pneumàtic bàsic", descripcio: "Acciona vàlvules i mira per on passa l'aire a pressió i com surt i torna el vàstag del cilindre.", enllac: "simuladors/s4/pneumatica.html" },
-  { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Unitat interactiva UdP 4: electrònica digital", descripcio: "Teoria, simuladors i exercicis de cada apartat (senyals, taules de veritat, numeració, portes lògiques, àlgebra de Boole i Karnaugh), exercicis de repàs i els models de l'activitat lliurable.", enllac: "simuladors/s4/unitat-electronica-digital.html" },
-  { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Convertidor de sistemes de numeració", descripcio: "Binari, octal, decimal i hexadecimal: encén bits i mira com canvia el nombre a cada base.", enllac: "simuladors/s4/sistemes-numeracio.html" },
-  { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Laboratori de portes lògiques", descripcio: "Portes lògiques, taules de veritat, funció canònica, simulador de circuits i exercicis.", enllac: "simuladors/s4/laboratori-portes-logiques.html" },
-  { bloc: "Electrònica digital", curs: "4t ESO", tema: "Electrònica digital", titol: "Mapes de Karnaugh", descripcio: "Simplifica funcions lògiques agrupant uns al mapa de Karnaugh.", enllac: "simuladors/s4/mapes-karnaugh.html" },
-  { bloc: "Control i programació", curs: "4t ESO", tema: "Sistemes automàtics", titol: "Unitat interactiva UdP 6: sistemes automàtics i programació", descripcio: "Teoria, simuladors i exercicis de cada apartat (llaç obert i tancat, sensors i actuadors, micro:bit, MakeCode i ràdio), exercicis de repàs i una activitat lliurable amb tres itineraris.", enllac: "simuladors/s4/unitat-sistemes-automatics.html" },
-  { bloc: "Control i programació", curs: "4t ESO", tema: "Robòtica", titol: "Unitat interactiva UdP 7: robòtica", descripcio: "Teoria, simuladors i exercicis de cada apartat (tipus de braços, encoder, moment i reductora, direcció diferencial, programació per punts i seguretat), exercicis de repàs i una activitat lliurable sobre un rover a Mart.", enllac: "simuladors/s4/unitat-robotica.html" },
-  { bloc: "Control i programació", curs: "4t ESO", tema: "Robòtica", titol: "Unitat interactiva: projecte RoboSub, robot submarí", descripcio: "Guia per fabricar, programar i pilotar un robot submarí: xassís de PVC, flotabilitat, motors estancs, caixa de control, codi d'Arduino, proves a la piscina i memòria amb tres itineraris.", enllac: "simuladors/s4/unitat-robosub.html" },
-  { bloc: "Tecnologia sostenible", curs: "4t ESO", tema: "Arquitectura sostenible", titol: "Unitat interactiva: projecte REedificam, rehabilitam el centre", descripcio: "Guia per al concurs REedificam de la UIB: anàlisi del lloc, diagnosi de l'espai, problemes, solucions sostenibles, pressupost, pòster, vídeo i memòria amb tres itineraris.", enllac: "simuladors/s4/unitat-reedificam.html" },
-  { bloc: "Control i programació", curs: "4t ESO", tema: "Robòtica", titol: "Unitat interactiva: projecte MEET Robotics, robots amb mBot2", descripcio: "Guia per programar des de zero dos robots mBot2 autònoms per al concurs de la UIB: blocs, distàncies, girs, coordenades, sensors, kit IoT, pinça i IA, amb simuladors i 27 reptes de programació, de fàcils a nivell concurs.", enllac: "simuladors/s4/unitat-meet-robotics.html" },
-  { bloc: "Control i programació", curs: "4t ESO", tema: "Desafiament CanSat", titol: "Unitat interactiva: Desafiament CanSat, un satèl·lit dins una llauna", descripcio: "Guia per dissenyar, construir, programar i llançar un CanSat: requisits de les bases, missió, electrònica, programa, antena Yagi, carcassa 3D, paracaigudes, proves, informes i defensa, amb simuladors a cada fase.", enllac: "simuladors/s4/unitat-cansat.html" },
-  { bloc: "Sistemes mecànics", curs: "4t ESO", tema: "Sistema mecano-elèctric", titol: "Unitat interactiva: projecte Sistema mecano-elèctric", descripcio: "Guia per dissenyar, construir, soldar i provar una maqueta d'ascensor, cinta transportadora o pont llevadís: mecanismes, circuit d'inversió de gir amb finals de carrera, soldadura, muntatge, proves i memòria.", enllac: "simuladors/s4/unitat-mecano-electric.html" },
-  { bloc: "Tecnologia sostenible", curs: "4t ESO", tema: "Sostenibilitat", titol: "Unitat interactiva UdP 11: tecnologia sostenible", descripcio: "Teoria, simuladors i exercicis de cada apartat (impacte, cicle de vida, materials, energia, arquitectura bioclimàtica, transport i comunitat), exercicis de repàs i una activitat lliurable amb tres itineraris.", enllac: "simuladors/s4/unitat-tecnologia-sostenible.html" },
+
   // ---------- 2n Batxillerat (Tecnologia i Enginyeria II) ----------
-  { bloc: "Sistemes mecànics", curs: "2n Batx", tema: "Estructures", titol: "Bigues: reaccions, tallants i flectors", descripcio: "Biga recolzada o encastada amb forces puntuals i càrregues repartides: reaccions i diagrames d'esforços tallants i de moments flectors.", enllac: "simuladors/b2/bigues.html" },
-  { bloc: "Materials", curs: "2n Batx", tema: "Materials", titol: "Assaigs de materials", descripcio: "Assaig de tracció amb el diagrama tensió-deformació, duresa Brinell i Vickers i resiliència amb el pèndol de Charpy.", enllac: "simuladors/b2/assaigs.html" },
-  { bloc: "Sistemes mecànics", curs: "2n Batx", tema: "Màquines tèrmiques", titol: "Màquines tèrmiques i frigorífiques", descripcio: "Transformacions d'un gas ideal al diagrama p-V, motor alternatiu de quatre temps i màquines de Carnot.", enllac: "simuladors/b2/maquines-termiques.html" },
-  { bloc: "Sistemes elèctrics", curs: "2n Batx", tema: "Electricitat", titol: "Motor de corrent continu", descripcio: "Motor d'excitació independent, en derivació o en sèrie: força contraelectromotriu, balanç de potències, característica parell-velocitat i arrencada amb reòstat.", enllac: "simuladors/b2/motor-cc.html" },
-  { bloc: "Sistemes pneumàtics", curs: "2n Batx", tema: "Pneumàtica i hidràulica", titol: "Pneumàtica: cilindres i circuits", descripcio: "Força i consum d'aire dels cilindres de simple i doble efecte, i circuits amb vàlvules 3/2 i 5/2, selectora, simultaneïtat i finals de carrera.", enllac: "simuladors/b2/pneumatica.html" },
-  { bloc: "Sistemes digitals", curs: "2n Batx", tema: "Electrònica digital", titol: "Lògica combinacional", descripcio: "De la taula de veritat al mapa de Karnaugh, la funció simplificada i el circuit amb portes AND, OR i NOT o només NAND.", enllac: "simuladors/b2/logica-combinacional.html" },
-  { bloc: "Sistemes digitals", curs: "2n Batx", tema: "Electrònica digital", titol: "Lògica seqüencial: biestables i comptadors", descripcio: "Biestables RS, D, JK i T amb el seu cronograma, i comptadors asíncrons i síncrons de mòdul N.", enllac: "simuladors/b2/logica-sequencial.html" },
-  { bloc: "Sistemes de control", curs: "2n Batx", tema: "Sistemes de control", titol: "Sistemes de control", descripcio: "Reducció pas a pas de diagrames de blocs fins a la funció de transferència, i comparació entre llaç obert i llaç tancat.", enllac: "simuladors/b2/sistemes-control.html" },
+  { udp: 2, bloc: "Materials i estructures", curs: "2n Batx", tema: "Materials", titol: "Assaigs de materials", descripcio: "Assaig de tracció amb el diagrama tensió-deformació, duresa Brinell i Vickers i resiliència amb el pèndol de Charpy.", enllac: "simuladors/b2/assaigs.html" },
+  { udp: 2, bloc: "Materials i estructures", curs: "2n Batx", tema: "Estructures", titol: "Bigues: reaccions, tallants i flectors", descripcio: "Biga recolzada o encastada amb forces puntuals i càrregues repartides: reaccions i diagrames d'esforços tallants i de moments flectors.", enllac: "simuladors/b2/bigues.html" },
+  { udp: 3, bloc: "Motors tèrmics i frigorífics", curs: "2n Batx", tema: "Màquines tèrmiques", titol: "Màquines tèrmiques i frigorífiques", descripcio: "Transformacions d'un gas ideal al diagrama p-V, motor alternatiu de quatre temps i màquines de Carnot.", enllac: "simuladors/b2/maquines-termiques.html" },
+  { udp: 4, bloc: "Pneumàtica i hidràulica", curs: "2n Batx", tema: "Pneumàtica i hidràulica", titol: "Pneumàtica: cilindres i circuits", descripcio: "Força i consum d'aire dels cilindres de simple i doble efecte, i circuits amb vàlvules 3/2 i 5/2, selectora, simultaneïtat i finals de carrera.", enllac: "simuladors/b2/pneumatica.html" },
+  { udp: 5, bloc: "Corrent altern", curs: "2n Batx", tema: "Electricitat", titol: "Motor de corrent continu", descripcio: "Motor d'excitació independent, en derivació o en sèrie: força contraelectromotriu, balanç de potències, característica parell-velocitat i arrencada amb reòstat.", enllac: "simuladors/b2/motor-cc.html" },
+  { udp: 6, bloc: "Electrònica digital", curs: "2n Batx", tema: "Electrònica digital", titol: "Lògica combinacional", descripcio: "De la taula de veritat al mapa de Karnaugh, la funció simplificada i el circuit amb portes AND, OR i NOT o només NAND.", enllac: "simuladors/b2/logica-combinacional.html" },
+  { udp: 6, bloc: "Electrònica digital", curs: "2n Batx", tema: "Electrònica digital", titol: "Lògica seqüencial: biestables i comptadors", descripcio: "Biestables RS, D, JK i T amb el seu cronograma, i comptadors asíncrons i síncrons de mòdul N.", enllac: "simuladors/b2/logica-sequencial.html" },
+  { udp: 7, bloc: "Sistemes de control automàtic", curs: "2n Batx", tema: "Sistemes de control", titol: "Sistemes de control", descripcio: "Reducció pas a pas de diagrames de blocs fins a la funció de transferència, i comparació entre llaç obert i llaç tancat.", enllac: "simuladors/b2/sistemes-control.html" },
 ];
 
 /* Cada curs: color de text, color clar, color fort, fons de la secció i etiqueta */
@@ -391,19 +382,6 @@ const P = {
   "consum-factura": '<path d="M6 30a14 14 0 1128 0"/><path d="M20 30l7-9"/><circle cx="20" cy="30" r="2"/><path d="M9 21l2 1M20 16v2M31 21l-2 1"/><path d="M8 35h24"/>',
   "escala-planol": '<path d="M4 30L28 6l8 8-24 24z"/><path d="M9 25l3 3M13 21l2 2M17 17l3 3M21 13l2 2M25 9l3 3"/>',
   "acotacio": '<path d="M8 14h24v20H8z"/><path d="M8 5v6M32 5v6M8 8h24"/><path d="M11.5 6.2L8 8l3.5 1.8M28.5 6.2L32 8l-3.5 1.8"/>',
-  "unitat-sistemes-automatics": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M24 15h6v5h-6zM27 20v4M24 26h6"/>',
-  "unitat-robotica": '<path d="M7 34h16M10 34l2-6h6l2 6"/><circle cx="15" cy="25" r="3"/><path d="M16 22l4-10M22 10l8 3"/><circle cx="21" cy="9" r="3"/><path d="M28 18l2-5 5 3-1 5"/>',
-  "unitat-secure-the-egg": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M28 13c3 0 4.5 4.5 4.5 7.5a4.5 4.5 0 01-9 0c0-3 1.5-7.5 4.5-7.5z"/>',
-  "unitat-robosub": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M24 15h6v5h-6zM24 25q1.5-2 3 0t3 0"/>',
-  "unitat-cansat": '<path d="M8 14Q8 4 20 4t12 10z"/><path d="M8 14l12 9 12-9M20 14v9"/><rect x="15" y="23" width="10" height="13" rx="1"/><path d="M15 27h10"/>',
-  "unitat-mecano-electric": '<path d="M10 36V6h20v30M6 36h28"/><path d="M20 6v12"/><rect x="14" y="18" width="12" height="11"/><circle cx="20" cy="6" r="3"/>',
-  "unitat-reedificam": '<path d="M5 19L20 7l15 12M9 16v18h22V16"/><path d="M17 34V24h6v10M13 19h4M23 19h4"/>',
-  "unitat-meet-robotics": '<path d="M10 14h20v14H10z"/><path d="M20 14V8M15 28v5M25 28v5M6 18v6M34 18v6"/><path d="M16 20v2M24 20v2"/>',
-  "unitat-tecnologia-sostenible": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M24 24c-1-6 2-10 8-10 0 6-2 10-8 10zM23 27l5-8"/>',
-  "unitat-electricitat": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M28 13l-4 6h4l-3 6"/>',
-  "unitat-electronica-analogica": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M23 19h3l1.5-3 2 6 1.5-3h2"/>',
-  "unitat-electronica-digital": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M23 17h2M23 23h2M25 14v12h2a6 6 0 000-12zM33 20h1"/>',
-  "unitat-pneumatica-hidraulica": '<path d="M6 8h11a3 3 0 013 3v23a3 3 0 00-3-3H6z"/><path d="M34 8H23a3 3 0 00-3 3v23a3 3 0 013-3h11z"/><path d="M22.5 15h7v8h-7zM26 15v8M26 19h7.5"/>',
   "inversio-gir": '<circle cx="20" cy="20" r="7"/><path d="M20 17v6M17 20h6"/><path d="M7 14a14 14 0 0126 0M33 14V8M33 14h-6"/><path d="M33 26a14 14 0 01-26 0M7 26v6M7 26h6"/>',
   "mecanismes-transmissio": '<circle cx="20" cy="9" r="6"/><circle cx="20" cy="9" r="1.6"/><path d="M14 9v14M26 9v10"/><rect x="21" y="19" width="10" height="9"/><path d="M14 23v10M10 33h8"/>',
   "codi-colors": '<path d="M2 20h8M30 20h8"/><rect x="10" y="13" width="20" height="14" rx="5"/><path d="M15 13v14M19 13v14M23 13v14M27 14v12"/>',
@@ -443,7 +421,8 @@ const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const presents = Object.keys(cursos).filter(c => recursos.some(r => r.curs === c));
 const esProjecte = b => /^projecte/i.test(b);
 const idCurs = c => "curs-" + net(c).replace(/[^a-z0-9]+/g, "-");
-const blocsDe = llista => { const b = [...new Set(llista.map(r => r.bloc))]; return [...b.filter(esProjecte), ...b.filter(x => !esProjecte(x))]; };
+const numDe = (llista, b) => (llista.find(r => r.bloc === b) || {}).udp || Infinity;
+const blocsDe = llista => [...new Set(llista.map(r => r.bloc))].sort((a, b) => { const x = numDe(llista, a), y = numDe(llista, b); return x === y ? 0 : x - y; });
 const vars = k => `--c:${k.c};--t:${k.t};--s:${k.s};--fons:${k.fons}`;
 
 /* Fitxes de curs a la portada */
@@ -474,16 +453,16 @@ document.addEventListener("bloqueig", () => { pinta(); centraIcones(); });
 
 function pinta() {
   const q = net(text);
-  const visibles = recursos.filter(r => !q || net(r.titol + " " + r.descripcio + " " + r.tema + " " + r.bloc).includes(q));
+  const visibles = recursos.filter(r => !q || net(r.titol + " " + r.descripcio + " " + r.tema + " " + r.bloc + (r.udp ? ` udp ${r.udp} unitat ${r.udp}` : "")).includes(q));
   const llista = presents.filter(c => visibles.some(r => r.curs === c));
   document.getElementById("llista").innerHTML = llista.length ? llista.map(c => {
     const k = cursos[c], delCurs = visibles.filter(r => r.curs === c);
     return `<section class="curs" id="${idCurs(c)}" style="${vars(k)}"><div class="amp">
       <div class="curs-cap">${k.logo ? `<img src="${k.logo}" alt="">` : ""}<h2><span>Simuladors de</span> ${esc(k.curs)}</h2></div>
-      <div class="panells">${reparteix(blocsDe(delCurs).map((b, i) => {
-        const p = esProjecte(b), k2 = b.indexOf(" - "), etq = p ? (k2 > 0 ? b.slice(0, k2) : "Projecte") : "", nom = p && k2 > 0 ? b.slice(k2 + 3) : b;
+      <div class="panells">${reparteix(blocsDe(delCurs).map(b => {
+        const p = esProjecte(b), u = numDe(delCurs, b), k2 = b.indexOf(" - "), etq = p ? (k2 > 0 ? b.slice(0, k2) : "Projecte") : u < Infinity ? "Unitat " + u : "", nom = p && k2 > 0 ? b.slice(k2 + 3) : b;
         return `<div class="panell${p ? " projecte" : ""}">
-          <h3><span class="num">${i + 1}</span><span class="txt">${p ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
+          <h3>${u < Infinity ? `<span class="num" aria-hidden="true">${u}</span>` : ""}<span class="txt">${etq ? `<small>${esc(etq)}</small>` : ""}${esc(nom)}</span></h3>
           ${delCurs.filter(r => r.bloc === b).map(r => `
           <a class="sim${tancat(r) ? " tancat" : ""}" ${tancat(r) ? 'role="link" aria-disabled="true"' : `href="${esc(r.enllac)}"`} data-mini="${esc(mini(r))}">
             <span class="mini"><img src="${esc(mini(r))}" alt="" loading="lazy"><span class="ic">${svg(icona(r))}</span></span>
@@ -668,6 +647,7 @@ addEventListener("scroll", marcaCurs, { passive: true });
   });
 })();
 </script>
+<script src="simuladors/lib/llicencia.js" data-dins="footer .amp"></script>
 <script src="simuladors/lib/bloqueig.js" data-id="index"></script>
 </body>
 </html>

@@ -85,6 +85,7 @@
   </main>
 </div>
 
+<script src="../simuladors/lib/llicencia.js"></script>
 <script src="../simuladors/lib/bloqueig.js" data-nomes-dades></script>
 <script>
 const B = window.Bloqueig, $ = i => document.getElementById(i);
@@ -125,7 +126,7 @@ async function carrega() {
     { nom: "Projectes de taller de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.taller) },
     { nom: "Desafiaments i concursos de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.p && !x.taller) },
     ...[...new Set(sims.map(s => s.curs))].map(c => ({ nom: "Simuladors de " + c, c, files: sims.filter(s => s.curs === c) })),
-    { nom: "Webs senceres", nota: "Tanca la portada. Els enllaços directes a cada unitat o simulador depenen dels seus propis interruptors.", c: "portades", files: [{ id: "unitats", nom: "Portada de les unitats de 4t" }, { id: "index", nom: "Portada del taller de simuladors" }, { id: "pau", nom: "Web de la PAU" }] },
+    { nom: "Webs senceres", nota: "Tanca la portada. Els enllaços directes a cada unitat o simulador depenen dels seus propis interruptors.", c: "portades", files: [{ id: "unitats", nom: "Portada de les unitats de 4t" }, { id: "index", nom: "Portada del taller de simuladors" }] },
   ];
   $("blocs").innerHTML = blocs.map((b, i) => { const k = COLORS[b.c] || COLORS.portades;
     return `<section style="--c:${k[0]};--t:${k[1]};--s:${k[2]}"><header><h2>${esc(b.nom)}${b.nota ? `<small>${esc(b.nota)}</small>` : ""}</h2>
