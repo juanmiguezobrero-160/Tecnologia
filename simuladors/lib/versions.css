@@ -1,0 +1,107 @@
+/* Botó «Versió» i peces de les versions adaptades. Va amb versions.js, després d'unitat.css */
+.vbarra{display:inline-flex;align-items:stretch;flex-wrap:wrap;border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000;font:700 15px/1.1 var(--font)}
+.vbarra>b{display:flex;align-items:center;padding:0 11px;background:var(--t);color:var(--c)}
+.vbarra button{min-height:36px;padding:0 12px;border:0;border-left:2px solid #000;background:#fff;color:#000;font:inherit;cursor:pointer}
+.vbarra button:hover{background:var(--yel,#fff2cc)}
+.vbarra button[aria-pressed=true]{background:var(--s);color:#fff}
+.vbarra button:focus-visible{outline:3px solid #000;outline-offset:2px}
+main>.vbarra{margin:0 0 14px}
+
+/* Quan hi ha una versió adaptada, del contingut estàndard només queda la capçalera i la navegació */
+body[data-versio]:not([data-versio=estandard]) .vista>:not(.capfoto,.vversio,.segapt,.portada,[data-mat=p]){display:none!important}
+body[data-versio]:not([data-versio=estandard]) .portada .callout{display:none}
+
+.vversio{font-size:19px;line-height:1.6;font-weight:400}
+.vversio p,.vversio li{hyphens:none;text-align:left}
+.veines{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.veines .boto{min-height:46px;font-size:16px}
+.vavis{flex-basis:100%;margin:0;padding:8px 12px;background:var(--yel);color:var(--yel-i);font-size:17px;font-weight:700}
+.vbloc{margin:0 5px 26px 0;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff}
+.vtit{display:flex;align-items:center;gap:12px;margin:0;padding:9px 12px;border-bottom:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-size:23px;line-height:1.25;font-weight:700}
+.vtit>span:nth-child(2){flex:1}
+.vtit .emo{font-size:26px;line-height:1}
+.vpetit{flex:none;width:44px;height:44px;border:2px solid #000;background:#fff;font-size:19px;cursor:pointer}
+.vpetit:hover{background:var(--yel,#fff2cc)}
+.vcos{padding:16px 18px 18px}
+.vcos p{margin:0 0 9px;max-width:62ch}
+.vcos p:last-child{margin-bottom:0}
+.vcos h4{margin:18px 0 8px;font-size:20px;color:var(--c)}
+.vcos>h4:first-child{margin-top:0}
+.vllegint{background:var(--yel,#fff2cc)!important;box-shadow:0 0 0 5px var(--yel,#fff2cc)}
+.vfila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.vfila img,.vfila>svg,.vfila>div>svg{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;border:var(--bt) solid var(--ink);background:#fff}
+.vfila>svg{object-fit:contain}
+
+.vmots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.vmots figure{display:flex;flex-direction:column;margin:0;border:var(--bt) solid var(--ink)}
+.vim{display:flex;align-items:center;justify-content:center;height:150px;border-bottom:var(--bt) solid var(--ink);background:#fff;overflow:hidden}
+.vim img{width:100%;height:100%;object-fit:cover}
+.vim img.sencer{object-fit:contain}
+.vim svg{width:100%;height:100%;padding:8px;box-sizing:border-box}
+.vim .emo{font-size:76px;line-height:1}
+.vmots figcaption{padding:10px 12px 12px;font-size:18px;line-height:1.5;text-align:left;background:#fff;color:var(--ink);font-weight:400}
+.vmots figcaption b{display:block;font-size:20px;color:var(--c);margin-bottom:3px}
+
+.vpas{counter-reset:p;list-style:none;margin:0;padding:0}
+.vpas>li{counter-increment:p;position:relative;min-height:44px;margin:0;padding:10px 0 12px 60px;border-bottom:1px solid var(--grey)}
+.vpas>li:last-child{border-bottom:0}
+.vpas>li::before{content:counter(p);position:absolute;left:0;top:7px;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border:var(--bt) solid var(--ink);background:var(--s);color:#fff;font-weight:700;font-size:20px;line-height:1}
+.vpas>li>p{margin:0;padding-top:2px}
+.vpista{margin:9px 0 0;max-width:64ch}
+.vpista summary{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:2px solid #000;background:var(--yel,#fff2cc);font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+.vpista summary::-webkit-details-marker{display:none}
+.vpista summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.vpista>div{margin-top:8px;padding:10px 14px;border-left:6px solid #f1c232;background:#fffaf0}
+
+.vsim{margin:14px 0 0}.vsim:first-child{margin-top:0}
+.vsim .lab,.vsim .matw,.vsim .aval,.vsim .cadena,.vsim .cami,.vsim .avanc,.vsim .grid3{margin-bottom:0}
+.vsim .pan,.vsim .passos,.vsim .taula,.vsim .caw{font-size:17px}
+.vsim .pan .mini,.vsim .matt>.tsim,.vsim .pan>p:not(.tsim,[id]),.vsim .veredicte{display:none}
+.vcos>.vsim+*{margin-top:16px}
+
+.vtb{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.vtb button{min-height:46px;min-width:52px;padding:6px 13px;border:2px solid #000;background:#fff;color:#000;box-shadow:3px 3px 0 #000;font:700 17px/1.2 var(--font);text-align:left;cursor:pointer}
+.vtb button:hover{background:var(--yel,#fff2cc)}
+.vtb button[aria-pressed=true]{background:var(--s);color:#fff;box-shadow:none;transform:translate(3px,3px)}
+.vtp{padding:14px 16px;border-left:6px solid var(--s);background:var(--t2)}
+.vtp h4{margin-top:0}
+.vtp[hidden]{display:none}
+
+.vtargs{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;counter-reset:t}
+.vtargs>div{border:var(--bt) solid var(--ink);background:#fff;font-size:18px;line-height:1.5}
+.vtargs svg{display:block;width:100%;height:auto;max-height:240px;border-bottom:var(--bt) solid var(--ink);background:#fff}
+.vtargs h4{margin:0;padding:10px 12px 0;font-size:19px}
+.vtargs p{margin:0;padding:4px 12px 0}.vtargs p:last-child{padding-bottom:12px}
+.vtargs .be h4{color:var(--ok)}.vtargs .mal h4{color:var(--ko)}
+
+.vclau{margin:14px 0 0!important;padding:11px 14px;background:var(--t2);border-left:6px solid var(--s);font-weight:700;max-width:none!important}
+.valerta{margin:14px 0 0!important;padding:11px 14px;background:var(--ko-t);color:var(--ko);font-weight:700;max-width:none!important}
+.vsi{margin:0;padding:0;list-style:none}.vsi li{position:relative;padding:5px 0 5px 34px}.vsi li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+.vfra{display:grid;gap:16px}
+.vfra label{display:block}.vfra label>b{display:block;font-size:19px}
+.vfra textarea{display:block;width:100%;box-sizing:border-box;margin:5px 0 4px;padding:9px 11px;border:2px solid #000;border-radius:0;font:400 18px/1.5 var(--font);resize:vertical}
+.vfra small{display:block;font-size:16.5px;color:#444}
+.vfra .boto{justify-self:start;font-size:16px}
+.vfet{display:grid;gap:4px}
+.vfet .chk{align-items:center;gap:14px;padding:9px 0;font-size:19px;border-bottom:1px solid var(--grey)}
+.vfet .chk:last-child{border-bottom:0}
+.vfet .chk input{width:30px;height:30px}
+.vfet .chk input:checked+span{text-decoration:none;color:var(--ok);font-weight:700}
+.vmes{margin:0 0 20px}
+.vmes .boto{font-size:16px}
+@media(max-width:760px){
+  .vversio{font-size:18px}
+  .vbarra button{padding:0 10px}
+  .vtit{font-size:20px;padding:8px 10px}
+  .vcos{padding:13px 12px 15px}
+  .vfila{grid-template-columns:minmax(0,1fr);gap:14px}
+  .vpas>li{padding-left:51px}
+  .vpas>li::before{width:36px;height:36px;font-size:18px}
+  .vmots{grid-template-columns:minmax(0,1fr)}
+  .vmots figure{flex-direction:row}
+  .vim{flex:none;width:118px;height:auto;min-height:118px;border-bottom:0;border-right:var(--bt) solid var(--ink)}
+  .vim .emo{font-size:54px}
+}
+@media print{.veines,.vpetit,.vbarra,.vcopia{display:none!important}.vbloc{box-shadow:none;break-inside:avoid-page}}
+/* Al mòbil, «Inici» es queda al costat del logo i el botó «Versió» va a sota */
+@media(max-width:600px){.pc-barra:has(.vbarra){display:contents}.pc-barra .vbarra{order:1}}
