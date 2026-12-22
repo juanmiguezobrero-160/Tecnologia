@@ -39,9 +39,9 @@
 
   /* ---------- Selector d'unitats ---------- */
   .tria{position:relative;margin-top:clamp(-108px,-8.6vw,-78px);padding-bottom:clamp(30px,4vw,52px)}
-  .unitats{display:flex;height:474px;border:var(--bt) solid var(--ink);background:var(--ink);gap:2px;box-shadow:9px 9px 0 var(--ink);margin-right:9px}
+  .unitats{display:flex;height:504px;border:var(--bt) solid var(--ink);background:var(--ink);gap:2px;box-shadow:9px 9px 0 var(--ink);margin-right:9px}
   .u{position:relative;flex:1 1 0;overflow:hidden;background:var(--t);transition:flex-grow .45s cubic-bezier(.3,.9,.3,1)}
-  .u.oberta{flex-grow:var(--obre,7.5)}
+  .u.oberta{flex-grow:var(--obre,10.5)}
   .foto{position:absolute;inset:0;transition:right .45s cubic-bezier(.3,.9,.3,1)}
   .u.oberta .foto{right:440px}
   .foto img,.foto svg{display:block;width:100%;height:100%;object-fit:cover}
@@ -123,7 +123,7 @@
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
 
-  @media (max-width:1080px){.pistes{display:none}.info{width:390px}.u.oberta .foto,.u.oberta .tapa{right:390px}.unitats{height:520px}}
+  @media (max-width:1080px){.pistes{display:none}.info{width:390px}.u.oberta .foto,.u.oberta .tapa{right:390px}.unitats{height:540px}}
   /* Mòbil i tauleta: les unitats s'obren cap avall */
   @media (max-width:860px){
     .unitats{flex-direction:column;height:auto;box-shadow:6px 6px 0 var(--ink);margin-right:6px}
@@ -231,7 +231,10 @@ const unitats = [
     fitxer: "simuladors/s4/unitat-reedificam.html", foto: "foto-reedificam.jpg" },
   { udp: "MEET Robotics", projecte: true, titol: "Projecte MEET Robotics - Robots amb mBot2", curt: "Projecte MEET Robotics",
     text: "Programa des de zero dos robots mBot2 perquè juguin tots sols, amb sensors, pinça i IA.",
-    fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "foto-meet-robotics.jpg" },
+    fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "foto-meet-robotics.jpg", senseRepas: true, extra: [] },
+  { udp: "CanSat", projecte: true, titol: "Projecte CanSat - Un satèl·lit dins una llauna", curt: "Projecte CanSat",
+    text: "Dissenya, construeix, programa i llança un satèl·lit de la mida d'una llauna de refresc.",
+    fitxer: "simuladors/s4/unitat-cansat.html", foto: "foto-cansat.jpg", senseRepas: true, extra: ["informes", "Informes"] },
 ];
 const ARREL = "../";
 const nomU = u => u.projecte ? "Projecte" : "UdP " + u.udp;
@@ -266,7 +269,7 @@ const info = u => {
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
     ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
-    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a><a class="boto" href="${h}#repas">Repàs</a><a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a></div>`;
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a>`}</div>`;
 };
 caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="${nomU(u)} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="">` : dibuixos[u.dibuix] || ""}</div>
