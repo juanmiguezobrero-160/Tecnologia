@@ -526,11 +526,66 @@ button{color:var(--ink)}
 #ccM{width:100%;min-width:0}
 .fila{align-items:end}:where(p,li,td,figcaption,div.nota)>a:where(:not([class])){color:#1a4fb5}.grid2+*,.grid3+*{margin-top:22px}.grid2:has(>.targ),.grid3:has(>.targ){align-items:stretch}#svgAss{width:100%;height:auto;display:block;background:#fff}
 #calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
-.pracl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:8px 0 22px}
-.prac{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #ccc}
-.prac .pn{display:grid;place-items:center;width:40px;height:40px;background:var(--c);color:#fff;font-weight:700;font-size:18px;border:var(--bt) solid var(--ink)}
-.prac b{color:var(--c);font-size:16px}.prac p{margin:3px 0 0;font-size:15px}
-@media(max-width:760px){.pracl{grid-template-columns:minmax(0,1fr)}}
+.finals{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.finals{grid-template-columns:minmax(0,1fr)}}
+.prgrup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 110px;gap:10px 14px;margin:0 0 16px}
+.prgrup input,.prgrup select{width:100%;min-width:0}
+.prtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 24px}
+.prtabs a{display:flex;align-items:center;gap:8px;padding:7px 8px;border:var(--bt) solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.2;position:relative;min-height:48px}
+.prtabs a b{display:grid;place-items:center;min-width:30px;height:30px;background:var(--c);color:#fff;font-size:16px;flex:none}
+.prtabs a:hover{background:#f2f2f2}
+.prtabs a[aria-current=true]{background:var(--ink);color:#fff}
+.prtabs a[aria-current=true] b{background:#fff;color:var(--c)}
+.prtabs a[data-estat]:not([data-estat=""])::after{position:absolute;top:-9px;right:-7px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:700;color:#fff;border:1.5px solid #fff}
+.prtabs a[data-estat=fet]::after{content:'…';background:#e69138}
+.prtabs a[data-estat=ok]::after{content:'✔';background:#38761d}
+.prcap{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.prcap .prn{display:grid;place-items:center;width:58px;height:58px;background:var(--c);color:#fff;font-size:28px;font-weight:700;border:var(--bt) solid var(--ink);flex:none}
+.prcap .prk{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--c);font-weight:700}
+.prcap h3{margin:2px 0 0;font-size:24px;line-height:1.2}
+.prinfo{border:var(--bt) solid var(--ink);background:#fdf3f3;padding:12px 14px;margin:0 0 14px}.prinfo p{margin:0;font-size:16px}.prinfo b{color:var(--c)}.prmat{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px!important}.prmat span{background:#fff;border:1.5px solid var(--ink);padding:2px 9px;font-size:14px}
+.dib{max-width:880px}
+.prrep{font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.prrep a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;background:#fff}
+.prrep a:hover{background:#f2f2f2}
+.prrep svg{width:18px;height:18px}
+.prpassos{list-style:none;padding:0;margin:18px 0 10px}
+.prpas{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid #ccc}
+.prpas>.pn{display:grid;place-items:center;width:40px;height:40px;background:var(--c);color:#fff;font-weight:700;font-size:18px;border:var(--bt) solid var(--ink)}
+.prpas.info>.pn{background:#fff;color:var(--c)}
+.prpas p{margin:0 0 8px;font-size:16px}.prpas ol.txt{margin:0 0 8px}
+.prsub{font-size:19px;padding:16px 0 6px;border-top:3px solid var(--ink)}
+.rlab{display:block;font-weight:700;font-size:14px;margin-top:8px}
+textarea.resp{display:block;width:100%;min-height:72px;margin-top:4px;font:300 16px var(--font);padding:8px;border:1.5px solid var(--ink);resize:vertical;overflow:hidden;background:#fff;color:var(--ink)}
+.tria{display:flex;flex-wrap:wrap;gap:8px 24px}
+.tria label,.valida label{display:inline-flex;gap:6px;align-items:center;font-size:16px}
+.tria input,.valida input{width:18px;height:18px;accent-color:var(--c)}
+.dlab{margin:14px 0 6px!important}
+.dib canvas{display:block;width:100%;aspect-ratio:800/380;border:1.5px solid var(--ink);touch-action:none;background:#fff;cursor:crosshair}
+.dib .eines{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;align-items:center}
+.dib .eines .seg{margin:0}
+.valida{display:grid;grid-template-columns:150px 220px minmax(0,1fr);gap:14px;border:1.5px solid var(--ink);padding:12px;margin-top:8px;background:#fafafa}
+.valida>div,.valida>label{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.valida>div label{align-self:start}
+.valida.estreta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.valida.estreta>label{grid-column:1/-1}
+.valida .signa{display:block;height:50px;border-bottom:1.5px dashed #888}
+.valida textarea.resp{min-height:50px;margin:0}
+.prtau input{width:100%;min-width:90px;font:300 16px var(--font);padding:5px 6px;border:1px solid #999;color:var(--ink)}
+.prtau td.tip{white-space:normal}
+.ifig.estret{max-width:280px}
+.dibimg{align-items:start}
+.prpeu{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:12px 0 26px}
+.prreg td{height:32px}
+@media(max-width:900px){.prtabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.prtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.prgrup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.valida{grid-template-columns:minmax(0,1fr)}.prpas{grid-template-columns:34px minmax(0,1fr);gap:10px}.prpas>.pn{width:32px;height:32px;font-size:16px}.prcap h3{font-size:20px}}
+@media print{
+body.imp-pr .vista:not(#v-practiques),body.imp-pr .capapt .dies,body.imp-pr .callout,body.imp-pr .prtabs,body.imp-pr .segapt,body.imp-pr .prrep,body.imp-pr .prpeu,body.imp-pr .dib .eines,body.imp-pr .prpas .mini,body.imp-pr .nav{display:none!important}
+body.imp-pr .prpanel{display:none!important}
+body.imp-pr .prpanel.imp{display:block!important}
+body.imp-pr .prpanel.imp~.prpanel.imp{break-before:page}
+.prpas,.valida,.prinfo{break-inside:avoid}
+.prtau input,textarea.resp{border:1px solid #000}
+}
 #labPB svg rect.pbh:hover{fill:#cc0000}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
@@ -551,8 +606,8 @@ button{color:var(--ink)}
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Condensadors</a></li>
   <li><a href="#a5" data-v="a5"><b class="nn">5</b> Relé i transistor</a></li>
   <li><a href="#a6" data-v="a6"><b class="nn">6</b> Circuits integrats</a></li>
-  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Pràctiques</a></li>
-  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li class="sep"><a href="#practiques" data-v="practiques"><span class="emo ic" aria-hidden="true">🔌</span> Pràctiques</a></li>
+  <li><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
 </ul></nav>
 
@@ -575,6 +630,7 @@ button{color:var(--ink)}
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
+    <a class="final" href="#practiques"><span class="emo" aria-hidden="true">🔌</span><span><b>Pràctiques al taller</b>Les 10 pràctiques del dossier per muntar a la protoboard.</span></a>
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitats lliurables</b>Els 6 models (A, B, C, D, E i F) de l'Activitat lliurable 1.</span></a>
   </div>
@@ -967,16 +1023,42 @@ button{color:var(--ink)}
   </div>
   <div data-exs="ci:1-2" data-apt="6"></div>
   <div data-quiz="a6"></div>
-  <div class="segapt" data-ant="a5" data-seg="a7"></div>
+  <div class="segapt" data-ant="a5" data-seg="practiques"></div>
 </section>
 
-<!-- ================= 7 PRÀCTIQUES AL TALLER ================= -->
-<section class="vista" id="v-a7" data-vista="a7" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">7.</span> <b>Pràctiques</b> al taller</h2><div class="dies" data-dies="24,25,26,27,28,29,30,31"></div></div>
-  <div class="tind"><a href="#a7-pb"><b>7.1</b>Protoboard</a><a href="#a7-mm"><b>7.2</b>Multímetre</a><a href="#a7-tk"><b>7.3</b>Tinkercad</a><a href="#a7-ab"><b>7.4</b>Abans de muntar</a><a href="#a7-pr"><b>7.5</b>Les pràctiques</a><a href="#a7-ex"><span class="emo" aria-hidden="true">✏️</span>Exercicis</a></div>
-  <p class="def">A les pràctiques passam de la teoria als <b>circuits reals</b>: els muntam a la <b>protoboard</b>, els alimentam amb els <b>5 V de la placa Arduino</b>, comprovam les mesures amb el <b>multímetre</b> i, abans de muntar-los, els podem provar a <b>Tinkercad</b>.</p>
+<!-- ================= PRÀCTIQUES ================= -->
+<section class="vista" id="v-practiques" data-vista="practiques" hidden>
+  <div class="capapt"><h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔌</span> <b>Pràctiques</b> al taller</h2><div class="dies" data-dies="24,25,26,27,28,29,30,31"></div></div>
+  <p class="callout">Ara muntam circuits reals a la protoboard. <span>Tria una pràctica: hi tens l'objectiu, el material i tots els passos del dossier. Pots respondre i dibuixar els esquemes aquí mateix o fer-ho a paper, i imprimir la pràctica quan l'acabis.</span></p>
+  <div class="prgrup" id="prgrup">
+    <label class="camp">Alumne/a 1<input type="text" data-g="a1" autocomplete="off"></label>
+    <label class="camp">Alumne/a 2<input type="text" data-g="a2" autocomplete="off"></label>
+    <label class="camp">Alumne/a 3<input type="text" data-g="a3" autocomplete="off"></label>
+    <label class="camp">Grup<select data-g="g"><option value=""></option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+  </div>
+  <nav class="prtabs" id="prtabs" aria-label="Pràctiques del dossier"><a href="#pr0"><b>🧰</b><span>Abans de començar</span></a><a href="#pr1"><b>1</b><span>La protoboard</span></a><a href="#pr2"><b>2</b><span>LEDs en sèrie</span></a><a href="#pr3"><b>3</b><span>LEDs en paral·lel</span></a><a href="#pr4"><b>4</b><span>Elements de control</span></a><a href="#pr5"><b>5</b><span>Circuits mixtos</span></a><a href="#pr6"><b>6</b><span>LED RGB</span></a><a href="#pr7"><b>7</b><span>Potenciòmetres</span></a><a href="#pr8"><b>8</b><span>LDR</span></a><a href="#pr9"><b>9</b><span>Sensor de llum</span></a><a href="#pr10"><b>10</b><span>Nivell d'aigua</span></a><a href="#prav"><b>📋</b><span>Avaluació</span></a></nav>
 
-  <h3 class="sub" id="a7-pb">7.1. La protoboard o placa de proves</h3>
+  <div class="prpanel" id="pr0">
+  <div class="tind"><a href="#pr-nor"><b>📋</b>Com treballam</a><a href="#pr-pb"><b>🔲</b>Protoboard</a><a href="#pr-mm"><b>📟</b>Multímetre</a><a href="#pr-tk"><b>💻</b>Tinkercad</a><a href="#pr-ab"><b>💡</b>LEDs en sèrie i en paral·lel</a><a href="#pr-ex"><span class="emo" aria-hidden="true">✏️</span>Exercicis</a></div>
+  <p class="def">A les pràctiques passam de la teoria als <b>circuits reals</b>: els muntam a la <b>protoboard</b>, els alimentam amb els <b>5 V de la placa Arduino</b>, comprovam les mesures amb el <b>multímetre</b> i, abans de muntar-los, els podem provar a <b>Tinkercad</b>.</p>
+  <h3 class="sub" id="pr-nor">Com treballam a les pràctiques?</h3>
+  <div class="grid2">
+    <div>
+      <ol class="txt">
+        <li>Treballau en <b>grup</b> i repartiu-vos les tasques. Tots els membres heu de participar en els muntatges i entendre com funcionen.</li>
+        <li>Utilitzau els terminals de <b>5 V</b> i <b>GND</b> (0 V) de la placa Arduino per alimentar els circuits: la placa fa de pila.</li>
+        <li>Abans d'alimentar el circuit, revisau les connexions, la <b>polaritat</b> dels components i les <b>resistències de protecció</b> dels LEDs. Evitau connectar directament 5 V amb GND.</li>
+        <li>Completau els esquemes, les observacions i les respostes de cada pràctica.</li>
+        <li>Si el circuit no funciona, intentau trobar i corregir l'error abans de demanar ajuda al professor.</li>
+        <li>Les pràctiques es validen amb la <b>signatura del professor</b>: comprovarà el circuit i podrà fer una pregunta breu a qualsevol membre del grup. Si cal corregir alguna cosa, hi posarà una <b>R</b> (revisar). No desmunteu el circuit fins que estigui validat.</li>
+      </ol>
+      <p class="avis">⚠️ En acabar, desconnectau la placa Arduino, desmuntau el circuit quan ho indiqui el professor i deixau el material recollit i ordenat.</p>
+      <div class="fila"><a class="boto prim" href="#pr1">🔌 Comença per la pràctica 1</a><a class="boto" href="https://docs.google.com/document/d/1AhPPkNMtnREwmWdoItTkaIhcYcTb8tzj7qR25PQnyiU/edit" target="_blank" rel="noopener">📄 Dossier en paper</a></div>
+    </div>
+    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-protoboard.jpg" alt="Circuit de LEDs i resistències muntat en una protoboard" width="640" height="480"><figcaption>Un muntatge de LEDs a la protoboard</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="pr-pb">La protoboard o placa de proves</h3>
   <div class="grid2">
     <div>
       <p class="txt">La <b>protoboard</b> permet <b>connectar components sense soldar-los</b>. Així podem provar un circuit, canviar-hi una peça i tornar-lo a provar de manera ràpida i segura.</p>
@@ -999,7 +1081,7 @@ button{color:var(--ink)}
     </div>
   </div>
 
-  <h3 class="sub" id="a7-mm">7.2. El multímetre</h3>
+  <h3 class="sub" id="pr-mm">El multímetre</h3>
   <div class="grid2">
     <div>
       <p class="txt">El <b>multímetre</b> o <b>polímetre</b> mesura les magnituds elèctriques bàsiques d'un circuit: <b>tensió</b>, <b>intensitat</b> i <b>resistència</b>.</p>
@@ -1031,7 +1113,7 @@ button{color:var(--ink)}
     </div>
   </div>
 
-  <h3 class="sub" id="a7-tk">7.3. Simular abans de muntar: Tinkercad</h3>
+  <h3 class="sub" id="pr-tk">Simular abans de muntar: Tinkercad</h3>
   <div class="grid2">
     <div>
       <p class="txt"><b>Tinkercad</b> és una eina gratuïta en línia per <b>dissenyar, muntar i simular circuits</b> sense tenir els components. Permet detectar errors abans de muntar el circuit de veritat i també programar plaques com l'Arduino.</p>
@@ -1050,7 +1132,7 @@ button{color:var(--ink)}
     <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-tinkercad.jpg" alt="Circuit a Tinkercad amb tres multímetres que mesuren tensió, intensitat i resistència" width="730" height="525"><figcaption>A Tinkercad: tensió del LED (en paral·lel), corrent (en sèrie) i resistència (fora del circuit)</figcaption></figure>
   </div>
 
-  <h3 class="sub" id="a7-ab">7.4. Abans de muntar: LEDs en sèrie i en paral·lel</h3>
+  <h3 class="sub" id="pr-ab">Abans de muntar: LEDs en sèrie i en paral·lel</h3>
   <p class="txt">A les pràctiques 2, 3 i 5 associam LEDs. Abans de muntar-los, calcula el corrent: en <b>sèrie</b> les tensions dels LEDs se sumen i han de cabre dins els 5 V; en <b>paral·lel</b> cada LED duu <b>la seva resistència</b>.</p>
   <div class="lab" id="labAS">
     <div class="esc"><svg id="svgAS" viewBox="0 0 520 330" role="img" aria-label="LEDs associats alimentats a 5 V"></svg></div>
@@ -1067,28 +1149,41 @@ button{color:var(--ink)}
     </div>
   </div>
 
-  <h3 class="sub" id="a7-pr">7.5. Les pràctiques del dossier</h3>
-  <div class="grid2">
-    <div>
-      <p class="txt">Treballam en <b>grups</b> amb el <b>dossier de pràctiques</b>. Tots els membres han de participar en el muntatge i saber explicar com funciona el circuit.</p>
-      <ol class="txt">
-        <li>Llegeix l'objectiu i prepara el material.</li>
-        <li>Quan el dossier ho demana, dibuixa l'<b>esquema</b> i ensenya'l al professor <b>abans de començar</b>.</li>
-        <li>Munta el circuit <b>amb l'Arduino desconnectat</b> i revisa'l.</li>
-        <li>Si no funciona, intenta trobar l'error abans de demanar ajuda.</li>
-        <li>El professor el comprova, pot fer una pregunta a qualsevol membre del grup i el <b>signa</b>. Si cal corregir-lo, hi posa una <b>R</b> (revisar).</li>
-        <li>No el desmuntis fins que estigui validat. En acabar, desconnecta l'Arduino i deixa el material recollit.</li>
-      </ol>
-      <p class="mini">Cada incidència (no participar, copiar, començar sense permís, fer un mal ús del material...) resta 1 punt sobre 10 de la nota del dossier a tot el grup.</p>
-      <div class="fila"><a class="boto prim" href="https://docs.google.com/document/d/1AhPPkNMtnREwmWdoItTkaIhcYcTb8tzj7qR25PQnyiU/edit" target="_blank" rel="noopener">📄 Obre el dossier</a><a class="boto" href="https://docs.google.com/document/d/1AhPPkNMtnREwmWdoItTkaIhcYcTb8tzj7qR25PQnyiU/export?format=pdf" target="_blank" rel="noopener">⬇️ Descarrega en PDF</a></div>
-      <p class="mini">🔑 Per obrir el dossier has d'haver iniciat la sessió amb el teu compte del centre.</p>
-    </div>
-    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-protoboard.jpg" alt="Circuit de LEDs i resistències muntat en una protoboard" width="640" height="480"><figcaption>Un muntatge de LEDs a la protoboard</figcaption></figure>
-  </div>
-  <div class="practs" id="practs"></div>
-
-  <div data-exs="pr:1-6" data-apt="7" id="a7-ex"></div>
+  <div data-exs="pr:1-6" id="pr-ex"></div>
   <div data-quiz="a7"></div>
+  </div>
+  <div class="prpanel" id="pr1" hidden></div>
+  <div class="prpanel" id="pr2" hidden></div>
+  <div class="prpanel" id="pr3" hidden></div>
+  <div class="prpanel" id="pr4" hidden></div>
+  <div class="prpanel" id="pr5" hidden></div>
+  <div class="prpanel" id="pr6" hidden></div>
+  <div class="prpanel" id="pr7" hidden></div>
+  <div class="prpanel" id="pr8" hidden></div>
+  <div class="prpanel" id="pr9" hidden></div>
+  <div class="prpanel" id="pr10" hidden></div>
+
+  <div class="prpanel" id="prav" hidden>
+    <div class="prcap"><span class="prn">📋</span><div><p class="prk">Dossier de pràctiques</p><h3>Avaluació i penalitzacions</h3></div></div>
+    <p class="txt">Aquesta tasca avaluable forma part de l'apartat <b>Construcció i fabricació d'objectes tecnològics</b> de l'assignatura (<b>20 %</b> de la qualificació global).</p>
+    <p class="txt">Durant les pràctiques es valora el treball en equip, la participació activa, l'autonomia, el compliment de les instruccions i l'ús correcte del material. Cada incidència suposa una <b>penalització d'1 punt</b> sobre la nota final del dossier. Les penalitzacions s'<b>apliquen a tots els membres del grup</b>, ja que són responsables de l'organització, la col·laboració i el bon funcionament de l'equip.</p>
+    <h3 class="sub">Motius de penalització</h3>
+    <ol class="txt">
+      <li>No participar activament en les pràctiques o no fer les tasques assignades.</li>
+      <li>Copiar els esquemes o muntatges d'altres grups sense haver-los treballat ni comprendre'n el funcionament.</li>
+      <li>Començar a fer un circuit sense permís del professor quan així ho indiqui el dossier.</li>
+      <li>No prestar atenció a les explicacions o indicacions del professor.</li>
+      <li>Distreure's reiteradament o dificultar el treball dels companys.</li>
+      <li>Fer un ús inadequat del material (inclòs el dossier de pràctiques) o no deixar-lo recollit i ordenat.</li>
+      <li>No respectar les normes de seguretat del taller.</li>
+      <li>No seguir les instruccions del professor o continuar amb una conducta inadequada després d'un avís.</li>
+      <li>Falsificar una signatura al dossier.</li>
+      <li>Qualsevol altra conducta no prevista en els punts anteriors que el professor consideri inadequada i que afecti el desenvolupament de les pràctiques, el treball en equip o el compliment de les normes de l'aula.</li>
+    </ol>
+    <h3 class="sub">Registre de penalitzacions <span class="mini">(l'omple el professor)</span></h3>
+    <div style="overflow-x:auto"><table class="taula prtau prreg"><tr><th>Data</th><th>Motiu de la penalització (marcat amb una X)</th><th>Punts</th></tr><tr><td></td><td>1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</td><td>−1</td></tr><tr><td></td><td>1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</td><td>−1</td></tr><tr><td></td><td>1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</td><td>−1</td></tr><tr><td></td><td>1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</td><td>−1</td></tr><tr><td></td><td>1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10</td><td>−1</td></tr><tr><td colspan="2"><b>Total de punts descomptats</b></td><td></td></tr></table></div>
+    <div class="prpeu"><a class="boto" href="#pr10">◀ Pràctica 10</a><button type="button" class="boto" data-imp="tot">🖨️ Imprimeix tot el dossier</button><button type="button" class="boto" data-esb>🗑️ Esborra les meves respostes</button></div>
+  </div>
   <div class="segapt" data-ant="a6" data-seg="repas"></div>
 </section>
 
@@ -1097,7 +1192,7 @@ button{color:var(--ink)}
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
   <div data-exs="repas:1-10"></div>
-  <div class="segapt" data-ant="a7" data-seg="lliurables"></div>
+  <div class="segapt" data-ant="practiques" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLES ================= -->
@@ -1243,12 +1338,12 @@ const QZ = {
 const MODELS = [['A', '1cvLZkeQKpIcKMSJlSKOVvHer5hHhcDWcvQXFI--c0jk'], ['B', '1qpm7YRN8PaQ2bCOAkpwZZ-ww67yktlx4Ayy1dgDzBQo'], ['C', '1HGQXHleuf2mVY4m3v0rv3-L8yo0rsZ3n3n9e-ZSWCVU'], ['D', '1OIxPJ804jdaJfVtWOQAFFl02ALR4bN7kavb6LrLDIVU'], ['E', '1u8hz0sG_fM1yM_lOaPUzOz3mClDQqcUo6pfjMYDWqHc'], ['F', '11hOmHTZNy2JEdhvP_fT0NDynHItLEjMkLdKyjKjsgHk', 'en anglès']];
 
 /* ---------- Camí de la unitat (inici) ---------- */
-const CAMI = [['a1', 'Introducció a l\'electrònica', 'Electricitat i electrònica, analògica i digital, passius i actius'], ['a2', 'Resistències', 'Funcions, codi de colors, resistències variables i divisors'], ['a3', 'Díodes i LEDs', 'Polarització, resistència de protecció i LED RGB'], ['a4', 'Condensadors', 'Capacitat, temporitzadors i associacions'], ['a5', 'Relé i transistor', 'Interruptors controlats i amplificació'], ['a6', 'Circuits integrats', 'El 555, l\'LM35 i el DHT11'], ['a7', 'Pràctiques al taller', 'Protoboard, multímetre, Tinkercad i les deu pràctiques']];
+const CAMI = [['a1', 'Introducció a l\'electrònica', 'Electricitat i electrònica, analògica i digital, passius i actius'], ['a2', 'Resistències', 'Funcions, codi de colors, resistències variables i divisors'], ['a3', 'Díodes i LEDs', 'Polarització, resistència de protecció i LED RGB'], ['a4', 'Condensadors', 'Capacitat, temporitzadors i associacions'], ['a5', 'Relé i transistor', 'Interruptors controlats i amplificació'], ['a6', 'Circuits integrats', 'El 555, l\'LM35 i el DHT11']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 /* ---------- Navegació ---------- */
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Introducció', a2: '2. Resistències', a3: '3. Díodes i LEDs', a4: '4. Condensadors', a5: '5. Relé i transistor', a6: '6. Circuits integrats', a7: '7. Pràctiques al taller', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'practiques', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Introducció', a2: '2. Resistències', a3: '3. Díodes i LEDs', a4: '4. Condensadors', a5: '5. Relé i transistor', a6: '6. Circuits integrats', practiques: 'Pràctiques al taller', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1257,6 +1352,8 @@ function mostra() {
   $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
   $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
   const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) ancora = prObre(ancora);
+  else if (vista === 'practiques') prActiva(prLlegeix('vista') || 'pr0');
   if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
   else window.scrollTo(0, 0);
 }
@@ -1805,25 +1902,6 @@ function renderTex(root) {
 renderTex(document);
 mostra();
 
-/* ---------- Apartat 7: les deu pràctiques ---------- */
-(function () {
-  const P = [
-    ['1', 'Introducció a la protoboard', 'LED amb resistència de protecció i un polsador. Què passa amb la brillantor si canviam 330 Ω per 1 kΩ?', ''],
-    ['2', 'LEDs en sèrie', 'Dos LEDs vermells i una sola resistència. Mesura amb el multímetre la tensió i la intensitat de cada LED.', ''],
-    ['3', 'LEDs en paral·lel', 'Cada LED amb la seva resistència. Compara les intensitats i les tensions de cada branca.', ''],
-    ['4', 'Elements de control', 'Tres LEDs en sèrie amb un polsador comú, i tres LEDs en paral·lel amb un polsador cadascun.', ''],
-    ['5', 'Circuits mixtes', 'Dissenya un circuit mixt de 3 LEDs i, després, un de 4 LEDs amb dos polsadors com a mínim.', ''],
-    ['6', 'LED RGB', 'Tres polsadors encenen el vermell, el verd i el blau. Combinant-los surten colors nous.', 'f-p6-rgb.png'],
-    ['7', 'Potenciòmetres', 'Un potenciòmetre regula la llum d\'un LED i, després, la de tres LEDs en sèrie.', ''],
-    ['8', 'LDR i potenciòmetre', 'Un LED que canvia amb la llum gràcies a una LDR. Amb un potenciòmetre en regulam la sensibilitat.', ''],
-    ['9', 'Transistor: sensor de llum', 'LDR, potenciòmetre de 10 kΩ, transistor BD137 i LED amb 220 Ω. Després, el transformam en sensor de foscor.', 'f-p9-transistor.png'],
-    ['10', 'Nivell d\'aigua d\'un tassó', 'Uns cables dins l\'aigua encenen LEDs i un brunzidor segons el nivell, primer sense i després amb transistors NPN.', 'f-p10-aigua.jpg'],
-  ];
-  const apt = {'1': ['a3-led', 'El díode LED'], '2': ['a7-ab', 'Abans de muntar'], '3': ['a7-ab', 'Abans de muntar'], '4': ['a7-ab', 'Abans de muntar'], '5': ['a7-ab', 'Abans de muntar'], '6': ['a3-rgb', 'El LED RGB'], '7': ['a2-var', 'Resistències variables'], '8': ['a2-sim', 'Divisor amb sensors'], '9': ['a5-t', 'El transistor'], '10': ['a5-t', 'El transistor']};
-  $('#practs').innerHTML = '<div class="pracl">' + P.map(([n, t, d]) => `<div class="prac"><span class="pn">${n}</span><div><b>${t}</b><p>${d}</p><p class="mini">📘 Teoria: <a href="#${apt[n][0]}">${apt[n][1]}</a></p></div></div>`).join('') + '</div>' +
-    '<div class="grid3">' + P.filter(p => p[3]).map(([n, t, , img]) => `<figure class="ifig"><img src="${DIR}${img}" alt="Esquema de la pràctica ${n}: ${t}" loading="lazy" style="height:230px;object-fit:contain;padding:6px"><figcaption>Pràctica ${n} - ${t}</figcaption></figure>`).join('') + '</div>';
-})();
-
 /* ---------- Simulador: la protoboard ---------- */
 (function () {
   const NC = 20, X0 = 70, DX = 23, ROWS = 'abcdefghij';
@@ -1982,6 +2060,243 @@ mostra();
   $$('#labAS select').forEach(s => s.addEventListener('input', pinta));
   pinta();
 })();
+
+/* ---------- Pràctiques al taller: el dossier interactiu ---------- */
+function prDesa(k, v) { try { localStorage.setItem('udp3-practiques:' + k, v); } catch (e) { /* sense desar */ } }
+function prLlegeix(k) { try { return localStorage.getItem('udp3-practiques:' + k); } catch (e) { return null; } }
+const VALP = 'Feis el muntatge a la placa de proves. Una vegada acabat, cridau el professor perquè el revisi.';
+const PRACT = [
+  {n: 1, curt: 'La protoboard', tit: 'Introducció al muntatge de circuits analògics amb protoboard',
+    obj: 'Conèixer les connexions de la placa de proves o protoboard i muntar un circuit amb un LED i una resistència de protecció.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cables Dupont', '1 LED vermell', '1 resistència de 220 o 330 Ω', '1 resistència d\'1 kΩ', '1 polsador'],
+    avis: '<b>Muntatge de LEDs: resistències i polaritat.</b> Sempre que es connecta un LED a un circuit, s\'ha de col·locar en sèrie amb una resistència. Això serveix per controlar la intensitat que arriba al LED i, d\'aquesta manera, protegir-lo. Igualment, fixa\'t en la polaritat!',
+    rep: [['a3-led', 'El LED i la seva resistència'], ['pr-pb', 'Simulador de la protoboard']],
+    passos: [
+      {t: 'txt', h: '<b>Abans de començar.</b> La <b>protoboard</b> o <b>placa de proves</b> permet <b>connectar components sense soldar-los</b>. A la <b>zona central</b>, els forats estan <b>connectats en grups de cinc</b>. La separació central interromp la connexió entre els dos costats. Els <b>carrils laterals</b> serveixen <b>per distribuir l\'alimentació</b>.', nn: 1},
+      {t: 'dib', q: '<b>Preparam el circuit.</b> Amb l\'Arduino desconnectat del cable USB:<ol><li>Connectau el terminal de 5 V al carril positiu de la protoboard.</li><li>Connectau un terminal GND al carril negatiu.</li><li>Col·locau el LED amb cada pota en un grup de connexions diferent.</li><li>Connectau la resistència de 220/330 Ω entre el carril positiu i l\'ànode del LED.</li><li>Connectau el càtode del LED al carril negatiu.</li></ol>Les connexions han de seguir aquest recorregut: <b>5 V → resistència de 330 Ω → ànode del LED → càtode del LED → GND</b>.', d: '✏️ Dibuixa l\'esquema elèctric del circuit:'},
+      {t: 'dib', q: '<b>Afegim un element de control.</b> Afegiu <b>un polsador</b> al circuit per tal d\'encendre i apagar el LED quan vulgueu.<br><i>Els polsadors de quatre potes tenen dos parells de terminals connectats internament. En prémer el botó, s\'uneixen els dos parells. Cal utilitzar un terminal de cada parell; si utilitzam dos terminals que ja estan units internament, el polsador no controlarà el LED.</i>', d: '✏️ Dibuixa l\'esquema elèctric del circuit:', img: ['f-polsador.jpg', 'Polsador de quatre potes', 'Polsador de quatre potes']},
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Abans de fer el canvi, pensau: què passarà amb la brillantor del LED si substituïm la resistència de 220/330 Ω per una d\'1 kΩ?'},
+      {t: 'txt', h: '<b>Seguim.</b> Desconnectau l\'alimentació, substituïu la resistència i tornau a provar el circuit.', nn: 1},
+      {t: 'tria', q: '✏️ <b>Contestau.</b> Amb la resistència d\'1 kΩ, el LED fa:', ops: ['Més llum.', 'Aproximadament la mateixa llum.', 'Menys llum.']},
+    ]},
+  {n: 2, curt: 'LEDs en sèrie', tit: 'Associacions de LEDs (I): circuits en sèrie',
+    obj: 'Muntar un circuit electrònic de LEDs associats en sèrie.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cables Dupont', '2 LEDs vermells', 'Resistències de 220 o 330 Ω'],
+    rep: [['pr-ab', 'Simulador de LEDs en sèrie i en paral·lel'], ['pr-mm', 'El multímetre']],
+    passos: [
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dibuixa l\'esquema elèctric d\'un circuit amb tots els components connectats en sèrie. Quantes resistències fan falta?', d: 'Esquema:', resp: 'Quantes resistències fan falta?'},
+      {t: 'val', q: VALP},
+      {t: 'taula', q: '✏️ Realitzau la simulació a <b>Tinkercad</b> i, amb el polímetre, comprovau els paràmetres següents:', cols: ['LED 1', 'LED 2'], files: ['Color del LED', 'Valor de la intensitat', 'Valor del voltatge']},
+      {t: 'val', q: '✏️ Feis el muntatge a la placa de proves, però afegint <b>un LED més de color verd</b>. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Justificau el perquè dels valors de les intensitats i dels voltatges a cada LED.'},
+    ]},
+  {n: 3, curt: 'LEDs en paral·lel', tit: 'Associacions de LEDs (II): circuits en paral·lel',
+    obj: 'Muntar un circuit electrònic de LEDs associats en paral·lel.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cables Dupont', '2 LEDs (vermell o verd)', 'Resistències de diferents valors'],
+    rep: [['pr-ab', 'Simulador de LEDs en sèrie i en paral·lel'], ['pr-mm', 'El multímetre']],
+    passos: [
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dibuixa l\'esquema elèctric d\'un circuit amb els LEDs associats en paral·lel. En aquest cas, quantes resistències calen?', d: 'Esquema:', resp: 'Quantes resistències calen?'},
+      {t: 'val', q: VALP},
+      {t: 'taula', q: '✏️ Realitzau la simulació a <b>Tinkercad</b> i, amb el polímetre, comprovau els paràmetres següents:', cols: ['LED 1', 'LED 2'], files: ['Color del LED', 'Valor de la intensitat', 'Valor del voltatge', 'Valor de la resistència associada a cada LED']},
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Justificau el perquè dels valors de les intensitats i dels voltatges a cada LED.'},
+    ]},
+  {n: 4, curt: 'Elements de control', tit: 'Associacions de LEDs (III): incorporació d\'elements de control',
+    obj: 'Muntar un circuit electrònic de LEDs, en sèrie i en paral·lel, amb polsadors d\'accionament.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cables Dupont', '3 LEDs (vermell o verd)', '3 polsadors', 'Resistències de diferents valors'],
+    rep: [['pr-ab', 'Simulador de LEDs en sèrie i en paral·lel']],
+    passos: [
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dibuixa els dos esquemes elèctrics següents. ⚠️ <b>Mostrau al professor els esquemes abans de començar.</b>', d: '<b>A)</b> Circuit de tres LEDs en sèrie accionats conjuntament per un polsador.', d2: '<b>B)</b> Circuit de tres LEDs en paral·lel accionats individualment per un polsador.'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del <b>circuit A</b>. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del <b>circuit B</b>. Una vegada acabat, cridau el professor perquè el revisi.'},
+    ]},
+  {n: 5, curt: 'Circuits mixtes', tit: 'Associacions de LEDs (IV): circuits mixtos',
+    obj: 'Muntar un circuit electrònic de LEDs en associació mixta.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cables Dupont', '3 LEDs de diferents colors (vermell o verd)', 'Polsadors', 'Resistències de diferents valors'],
+    rep: [['pr-ab', 'Simulador de LEDs en sèrie i en paral·lel']],
+    passos: [
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit mixt de 3 LEDs on utilitzeu tots els components de la llista de material. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'taula', q: '✏️ Realitzau la simulació a <b>Tinkercad</b> i, amb el polímetre, comprovau els paràmetres següents:', cols: ['LED 1', 'LED 2', 'LED 3'], files: ['Color del LED', 'Valor de la intensitat', 'Valor del voltatge']},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit mixt (diferent de l\'anterior) de 4 LEDs. Heu d\'afegir, com a mínim, 2 elements de control (polsadors). ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+    ]},
+  {n: 6, curt: 'LED RGB', tit: 'LED RGB',
+    obj: 'Muntar un circuit amb un LED RGB.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cablejat', '1 LED RGB', '3 polsadors', 'Resistències de 220 Ω'],
+    rep: [['a3-rgb', 'El LED RGB']],
+    passos: [
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Què és un LED RGB? Què volen dir les lletres RGB? Quin és el seu símbol normalitzat?'},
+      {t: 'val', q: 'Feis el muntatge d\'aquest esquema a la placa de proves. Una vegada acabat, cridau el professor perquè el revisi.', img: ['f-p6-rgb.png', 'Esquema: tres polsadors, cadascun amb la seva resistència, encenen el vermell, el verd i el blau d\'un LED RGB alimentat a 5 V', 'Esquema del muntatge'], estret: 1},
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Indicau, almenys, <b>5</b> combinacions de polsadors que donin com a resultat diferents colors de llum al LED.'},
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Què passaria si no hi col·locàssim els polsadors?'},
+    ]},
+  {n: 7, curt: 'Potenciòmetres', tit: 'Circuits bàsics amb potenciòmetres',
+    obj: 'Muntar un circuit amb una resistència variable.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cablejat', '3 LEDs (vermell o verd)', '1 potenciòmetre'],
+    rep: [['a2-var', 'Resistències variables']],
+    passos: [
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Què és un potenciòmetre? Com funciona? Quin és el seu símbol?'},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit en què s\'il·lumini un LED a partir d\'un potenciòmetre. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit en què s\'il·luminin, almenys, 3 LEDs en sèrie amb un potenciòmetre. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+    ]},
+  {n: 8, curt: 'LDR', tit: 'Circuit amb una LDR i potenciòmetres',
+    obj: 'Muntar un circuit electrònic d\'encesa d\'un LED amb una LDR.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cablejat', '1 LED (vermell o verd)', '1 LDR', '1 potenciòmetre'],
+    rep: [['a2-var', 'Resistències variables'], ['a2-sim', 'Simulador del divisor amb sensors']],
+    passos: [
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Què és una resistència LDR? Com funciona? Quin és el seu símbol?'},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit en què s\'il·lumini un LED a partir d\'una LDR. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit com l\'anterior, però afegint un <b>potenciòmetre</b> per regular el funcionament de la LDR. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+    ]},
+  {n: 9, curt: 'Sensor de llum', tit: 'Circuits bàsics amb transistors (I): sensor de lluminositat',
+    obj: 'Muntatge guiat d\'un circuit electrònic senzill que actuï com a sensor de lluminositat fent ús d\'un transistor i altres elements resistius.',
+    mat: ['Arduino amb cable USB', 'Placa de proves o protoboard', 'Cablejat', '1 LED vermell', '1 transistor BD137 o similar', '1 LDR', '1 potenciòmetre de 10 kΩ', '1 resistència de 220 Ω'],
+    rep: [['a5-t', 'El transistor']],
+    passos: [
+      {t: 'resp', q: '✏️ <b>Contestau.</b> Què és un transistor? En quines 3 modalitats pot funcionar? Explicau-les amb poques paraules.'},
+      {t: 'txt', h: '<b>Realitzau el muntatge següent:</b>', img: ['f-p9-transistor.png', 'Esquema i muntatge a la protoboard del sensor de llum amb LDR, potenciòmetre, transistor i LED', 'Sensor de lluminositat amb transistor']},
+      {t: 'val', q: VALP},
+      {t: 'resp', q: 'Comprovau el que succeeix al receptor del circuit en presència i absència de llum i amb diferents valors de la resistència variable. Anotau què observau.'},
+      {t: 'dib', q: '✏️ <b>Contestau.</b> Dissenyau i dibuixau l\'esquema elèctric d\'un circuit que actuï com a <b>sensor de foscor</b>. ⚠️ <b>Mostrau al professor l\'esquema abans de començar.</b>', d: 'Esquema:'},
+    ]},
+  {n: 10, curt: 'Nivell d\'aigua', tit: 'Circuits amb transistors (II): mesurador del nivell d\'aigua d\'un tassó',
+    obj: 'Muntatge guiat d\'un circuit electrònic mesurador del nivell d\'aigua d\'un tassó.',
+    mat: ['Chromebook', 'Palet de fusta', 'Cinta adhesiva', 'Cables Dupont', 'LEDs de diferents colors', 'Brunzidor', 'Transistors NPN'],
+    rep: [['a5-t', 'El transistor']],
+    passos: [
+      {t: 'cap', h: 'Exercici 1. Circuit <b>sense</b> transistors'},
+      {t: 'txt', h: 'Seguiu els passos que s\'indiquen a la <b>primera part</b> del vídeo.', video: 1, img: ['f-p10-aigua.jpg', 'Tassó amb cables a diferents altures connectats a LEDs a la protoboard', 'Indicador del nivell d\'aigua']},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+      {t: 'cap', h: 'Exercici 2. Circuit <b>amb</b> transistors'},
+      {t: 'txt', h: 'Seguiu mirant la <b>segona part</b> del vídeo per repetir el circuit, però ara emprant 5 transistors.', video: 1},
+      {t: 'val', q: 'Feis el muntatge a la placa de proves del circuit proposat. Una vegada acabat, cridau el professor perquè el revisi.'},
+    ]},
+];
+const VIDEO = 'https://www.youtube.com/watch?v=glbeT4i-ghs';
+
+/* Text que creix amb el contingut i es desa */
+function prCamp(el, k) {
+  const v = prLlegeix(k); if (v !== null) { if (el.type === 'checkbox' || el.type === 'radio') el.checked = v === '1'; else el.value = v; }
+  const creix = () => { if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; } };
+  el.addEventListener('input', () => { prDesa(k, el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? '1' : '0') : el.value); creix(); prMarca(); });
+  el.addEventListener('change', () => { if (el.type === 'radio') $$(`input[name="${el.name}"]`).forEach(r => prDesa(r.dataset.k, r.checked ? '1' : '0')); prMarca(); });
+  el.dataset.k = k; requestAnimationFrame(creix);
+}
+
+/* Llenç per dibuixar esquemes */
+function prDibuix(box, k) {
+  const W = 800, H = 380, G = 20;
+  box.innerHTML = '<div class="eines"><div class="seg" role="group" aria-label="Eina"><button type="button" data-e="p" aria-pressed="true">✏️ Llapis</button><button type="button" data-e="l" aria-pressed="false">📏 Línia recta</button><button type="button" data-e="g" aria-pressed="false">🧽 Goma</button></div><button type="button" class="boto" data-a="u">↩️ Desfés</button><button type="button" class="boto" data-a="x">🗑️ Esborra-ho tot</button></div><canvas width="1600" height="760" aria-label="Llenç per dibuixar l\'esquema"></canvas>';
+  const cv = box.querySelector('canvas'), cx = cv.getContext('2d');
+  let tr = []; try { tr = JSON.parse(prLlegeix(k) || '[]'); } catch (e) { tr = []; }
+  let eina = 'p', act = null;
+  const snap = v => Math.round(v / G) * G;
+  function pinta() {
+    cx.setTransform(2, 0, 0, 2, 0, 0); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = '#c9c9c9'; for (let x = G; x < W; x += G) for (let y = G; y < H; y += G) cx.fillRect(x - 1, y - 1, 2, 2);
+    cx.strokeStyle = '#000'; cx.lineWidth = 3; cx.lineCap = cx.lineJoin = 'round';
+    [...tr, ...(act ? [act] : [])].forEach(s => { cx.beginPath(); s.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); if (s.length === 1) cx.lineTo(s[0][0] + .1, s[0][1]); cx.stroke(); });
+  }
+  const desa = () => prDesa(k, JSON.stringify(tr));
+  const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * W), Math.round((e.clientY - r.top) / r.height * H)]; };
+  const esborra = ([x, y]) => { const n = tr.length; tr = tr.filter(s => !s.some(([a, b], i) => { if (Math.hypot(a - x, b - y) < 12) return true; const q = s[i + 1]; if (!q) return false; const dx = q[0] - a, dy = q[1] - b, l = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / l)); return Math.hypot(a + t * dx - x, b + t * dy - y) < 12; })); if (tr.length !== n) pinta(); };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pt(e);
+    if (eina === 'g') { act = 'g'; esborra(p); return; }
+    act = eina === 'l' ? [[snap(p[0]), snap(p[1])], [snap(p[0]), snap(p[1])]] : [p]; pinta();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!act) return; const p = pt(e);
+    if (act === 'g') { esborra(p); return; }
+    if (eina === 'l') act[1] = [snap(p[0]), snap(p[1])];
+    else { const q = act[act.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= 2) act.push(p); }
+    pinta();
+  });
+  const fi = () => { if (!act) return; if (act !== 'g') tr.push(act); act = null; desa(); pinta(); prMarca(); };
+  cv.addEventListener('pointerup', fi); cv.addEventListener('pointercancel', fi);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.e) { eina = b.dataset.e; box.querySelectorAll('[data-e]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+    if (b.dataset.a === 'u') { tr.pop(); desa(); pinta(); prMarca(); }
+    if (b.dataset.a === 'x' && (!tr.length || confirm('Vols esborrar tot el dibuix?'))) { tr = []; desa(); pinta(); prMarca(); }
+  });
+  box.dataset.k = k; pinta();
+}
+
+/* Construcció de cada pràctica */
+PRACT.forEach(P => {
+  const el = document.getElementById('pr' + P.n); let nn = 0;
+  const img = (i, est) => `<figure class="ifig${est ? ' estret' : ''}"><img src="${DIR}${i[0]}" alt="${i[1]}"><figcaption>${i[2]}</figcaption></figure>`;
+  const rep = P.rep.map(([a, t]) => `<a href="#${a}">${a.startsWith('pr-') && t.startsWith('Simulador') ? '<svg aria-hidden="true"><use href="#i-sim"/></svg>' : '📘 '}${t}</a>`).join('');
+  let h = `<div class="prcap"><span class="prn">${P.n}</span><div><p class="prk">Pràctica ${P.n}</p><h3>${P.tit}</h3></div></div>
+  <div class="prinfo"><p><b>🎯 Objectiu:</b> ${P.obj}</p><p class="prmat"><b>🧰 Material:</b>${P.mat.map(m => `<span>${m}</span>`).join('')}</p></div>
+  ${P.avis ? `<p class="avis">⚠️ ${P.avis}</p>` : ''}<p class="prrep">Repassa: ${rep}</p><ol class="prpassos">`;
+  P.passos.forEach((s, i) => {
+    const k = `p${P.n}-${i}`;
+    if (s.t === 'cap') { h += `<li class="prsub">${s.h}</li>`; return; }
+    nn++;
+    let c = '';
+    if (s.t === 'txt') c = `<p>${s.h}</p>${s.video ? `<p><a class="boto" href="${VIDEO}" target="_blank" rel="noopener">▶️ Mira el vídeo: circuit indicador del nivell d'aigua</a></p>` : ''}${s.img ? img(s.img) : ''}`;
+    if (s.t === 'resp') c = `<p>${s.q}</p><label class="rlab">Resposta:<textarea class="resp" rows="3" data-c="${k}"></textarea></label>`;
+    if (s.t === 'tria') c = `<p>${s.q}</p><div class="tria">${s.ops.map((o, j) => `<label><input type="radio" name="${k}" data-c="${k}-${j}"> ${o}</label>`).join('')}</div>`;
+    if (s.t === 'dib') c = `<div class="${s.img ? 'grid2 dibimg' : ''}"><div>${s.q.includes('<ol>') ? s.q.replace(/^(.*?)<ol>/, '<p>$1</p><ol class="txt">').replace(/<\/ol>(.*)$/, '</ol><p>$1</p>') : `<p>${s.q}</p>`}</div>${s.img ? img(s.img, 1) : ''}</div><p class="dlab">${s.d}</p><div class="dib" data-d="${k}"></div>${s.d2 ? `<p class="dlab">${s.d2}</p><div class="dib" data-d="${k}b"></div>` : ''}${s.resp ? `<label class="rlab">${s.resp}<textarea class="resp" rows="2" data-c="${k}r"></textarea></label>` : ''}<p class="mini">Dibuixa amb el dit, el llapis o el ratolí. Si ho prefereixes, fes-ho a paper.</p>`;
+    if (s.t === 'taula') c = `<p>${s.q}</p><div style="overflow-x:auto"><table class="taula prtau"><tr><th></th>${s.cols.map(x => `<th>${x}</th>`).join('')}</tr>${s.files.map((f, r) => `<tr><td class="tip">${f}</td>${s.cols.map((x, cI) => `<td><input type="text" data-c="${k}-${r}-${cI}" aria-label="${f}, ${x}"></td>`).join('')}</tr>`).join('')}</table></div>`;
+    if (s.t === 'val') c = `<div class="${s.img ? 'grid2 dibimg' : ''}"><div><p>${s.q}</p>${s.img ? '' : '</div></div>'}<div class="valida${s.img ? ' estreta' : ''}"><div><b>Funciona?</b><label><input type="radio" name="${k}" data-c="${k}-si" class="vsi"> Sí</label><label><input type="radio" name="${k}" data-c="${k}-no"> No</label></div><div><b>Signatura del professor:</b><span class="signa"></span></div><label><b>Observacions:</b><textarea class="resp" rows="2" data-c="${k}-obs"></textarea></label></div>${s.img ? '</div>' + img(s.img, s.estret) + '</div>' : ''}`;
+    h += `<li class="prpas${s.t === 'txt' ? ' info' : ''}"><span class="pn">${nn}</span><div>${c}</div></li>`;
+  });
+  const ant = P.n === 1 ? ['pr0', 'Abans de començar'] : ['pr' + (P.n - 1), 'Pràctica ' + (P.n - 1)];
+  const seg = P.n === 10 ? ['prav', 'Avaluació'] : ['pr' + (P.n + 1), 'Pràctica ' + (P.n + 1)];
+  h += `</ol><div class="prpeu"><a class="boto" href="#${ant[0]}">◀ ${ant[1]}</a><button type="button" class="boto" data-imp="una">🖨️ Imprimeix aquesta pràctica</button><a class="boto prim" href="#${seg[0]}">${seg[1]} ▶</a></div>`;
+  el.innerHTML = h;
+});
+$$('#v-practiques [data-c]').forEach(x => prCamp(x, x.dataset.c));
+$$('#prgrup [data-g]').forEach(x => prCamp(x, 'grup-' + x.dataset.g));
+$$('#v-practiques .dib').forEach(d => prDibuix(d, d.dataset.d));
+
+/* Marca de les pràctiques començades i validades */
+function prMarca() {
+  PRACT.forEach(P => {
+    const p = document.getElementById('pr' + P.n), t = document.querySelector(`#prtabs a[href="#pr${P.n}"]`); if (!p || !t) return;
+    const vs = p.querySelectorAll('.vsi'), ok = vs.length && [...vs].every(v => v.checked);
+    const fet = [...p.querySelectorAll('textarea,input[type=text]')].some(x => x.value.trim()) || [...p.querySelectorAll('input[type=radio]')].some(x => x.checked) || [...p.querySelectorAll('.dib')].some(d => (prLlegeix(d.dataset.k) || '[]') !== '[]');
+    t.dataset.estat = ok ? 'ok' : fet ? 'fet' : '';
+  });
+}
+prMarca();
+
+/* Pestanyes: quina pràctica es veu */
+function prObre(el) {
+  const p = el.closest('.prpanel'); if (!p) return el;
+  prActiva(p.id);
+  return p === el ? $('#prtabs') : el;
+}
+function prActiva(id) {
+  $$('.prpanel').forEach(p => p.hidden = p.id !== id);
+  $$('#prtabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
+  prDesa('vista', id);
+  $$('#v-practiques textarea').forEach(t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; });
+}
+
+/* Impressió: una pràctica o tot el dossier */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-imp]'); if (!b) return;
+  const actiu = $('.prpanel:not([hidden])');
+  $$('.prpanel').forEach(p => p.classList.toggle('imp', b.dataset.imp === 'tot' ? /^pr([1-9]|10|av)$/.test(p.id) : p === actiu));
+  document.body.classList.add('imp-pr');
+  $$('#v-practiques textarea').forEach(t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; });
+  setTimeout(() => window.print(), 50);
+});
+addEventListener('afterprint', () => document.body.classList.remove('imp-pr'));
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-esb]')) return;
+  if (!confirm('Vols esborrar totes les respostes i els dibuixos de les pràctiques d\'aquest dispositiu?')) return;
+  try { Object.keys(localStorage).filter(k => k.startsWith('udp3-practiques:')).forEach(k => localStorage.removeItem(k)); } catch (er) { /* res */ }
+  location.reload();
+});
 </script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
