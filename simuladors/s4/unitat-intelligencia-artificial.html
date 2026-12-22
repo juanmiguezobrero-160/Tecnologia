@@ -785,7 +785,7 @@ sub,sup{font-size:72%;line-height:0}
       </div>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
-    <div class="porta"><svg id="svgPortada" viewBox="0 0 570 350" role="img" aria-label="Una foto d'un animal entra en una xarxa neuronal, que respon si és un moix o un ca"></svg></div>
+    <img src="unitat-intelligencia-artificial/cap-inici.jpg" alt="Cotxe sense conductor amb sensors al sostre, en un carrer" width="1200" height="760">
   </div>
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
@@ -1340,26 +1340,6 @@ const copia = (b, t) => { const ok = () => { const v = b.dataset.t || (b.dataset
   const vell = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, vell); else vell(); };
 
-/* ---------- Portada: la xarxa que classifica ---------- */
-(function () {
-  const svg = $('#svgPortada'), F = [['p-c2', 0, 97], ['p-d1', 1, 98], ['p-t2', 0, 91], ['p-t4', 1, 88]];
-  const C = [[222, [70, 140, 210, 280]], [302, [50, 112, 175, 238, 300]], [382, [105, 175, 245]]];
-  let h = '';
-  for (let k = 0; k < 2; k++) C[k][1].forEach((y, i) => C[k + 1][1].forEach((z, j) => h += `<path class="cx" d="M${C[k][0]} ${y}L${C[k + 1][0]} ${z}" data-k="${k}" data-i="${i}" data-j="${j}"/>`));
-  C[0][1].forEach(y => h = `<path class="cx" d="M170 175L${C[0][0]} ${y}"/>` + h);
-  C[2][1].forEach(y => h += `<path class="cx" d="M${C[2][0]} ${y}L432 125M${C[2][0]} ${y}L432 225"/>`);
-  C.forEach(([x, ys]) => ys.forEach(y => h += `<circle class="nu" cx="${x}" cy="${y}" r="15"/>`));
-  svg.innerHTML = h + `<image id="poI" x="12" y="96" width="158" height="158" preserveAspectRatio="xMidYMid slice"/><rect x="12" y="96" width="158" height="158" fill="none" stroke="#000" stroke-width="3"/>` + tx(91, 280, 'Foto nova') + `<g id="poS"></g>`;
-  const cx = [...svg.querySelectorAll('.cx')], nu = [...svg.querySelectorAll('.nu')]; let i = 0;
-  function pinta() {
-    const [f, q, p] = F[i % F.length]; i++;
-    $('#poI').setAttribute('href', DIR + f + '.jpg');
-    cx.forEach((e, n) => e.classList.toggle('on', (n * 7 + i * 5) % 4 === 0)); nu.forEach((e, n) => e.classList.toggle('on', (n * 5 + i * 3) % 3 === 0));
-    $('#poS').innerHTML = ['Moix', 'Ca'].map((t, k) => `<rect x="432" y="${k ? 200 : 100}" width="126" height="50" fill="${k === q ? '#cc0000' : '#fff'}" stroke="#000" stroke-width="3"/>` + tx(495, k ? 231 : 131, `${t} ${k === q ? p : 100 - p} %`, {fs: 19, c: k === q ? '#fff' : '#000'})).join('');
-  }
-  pinta(); if (!QUIET) setInterval(() => { if (visible(svg)) pinta(); }, 2600);
-})();
-
 /* ---------- Jocs de classificar ---------- */
 $$('[data-joc]').forEach(d => {
   const J = JOCS[d.dataset.joc]; let i = 0, ok = 0, fet = false; d.className = 'jocc';
@@ -1589,6 +1569,7 @@ $('#piR').onclick = toca('#piX', '#piO', [
 
 mostra();
 </script>
+<script src="../lib/unitat.js" data-fotos="unitat-intelligencia-artificial/" data-sense="repas"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
