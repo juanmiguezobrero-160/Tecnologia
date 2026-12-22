@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projecte MEET Robotics - Robots amb mBot2 (S4)</title>
 <meta name="description" content="Unitat interactiva de 4t d'ESO per programar des de zero dos robots mBot2 autònoms, amb el kit AI i IoT Scientist, per al concurs MEET Robotics.">
-<link rel="stylesheet" href="../lib/katex/katex.min.css">
-<script src="../lib/katex/katex.min.js"></script>
 <style>
 :root{color-scheme:light;
   --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
@@ -656,7 +654,6 @@ button{color:var(--ink)}
 @media(max-width:760px){.guiat.foto .ifig{border-width:0 0 var(--bt) 0}.guiat.foto .ifig img{height:250px}.ifig.retall.alta>img{flex-basis:230px;height:230px}}
 /* ---------- MEET Robotics ---------- */
 .nav a{padding:0 7px;gap:4px;font-size:13px}
-@media(min-width:761px){.cami{grid-template-columns:repeat(5,minmax(0,1fr))!important;row-gap:14px}.cami::before{display:none}.cami li{position:relative}.cami li:not(:nth-child(5n))::after{content:"";position:absolute;left:50%;width:100%;top:24px;height:6px;background:var(--s)}.cami a{z-index:1}}
 .porm{background:#fff;object-fit:contain!important;padding:14px}
 .ifig.igual.gran img{height:260px}.ifig.igual{border-width:var(--bt)}.targ .ifig.igual{border-width:0 0 var(--bt)}
 .ifig.sol{margin:10px 0 18px}.ifig.sol img{padding:12px;max-height:420px}
@@ -696,7 +693,24 @@ button{color:var(--ink)}
 .grid2>*,.pan>*{min-width:0}.guiat .gcos .taula{width:100%}
 @media(max-width:600px){.plr .seg button{padding:0 7px}.boto{white-space:normal}.lab.solt .fila{gap:8px}}
 @media(max-width:600px){.tw .taula{font-size:13px}.tw .taula td,.tw .taula th{padding:5px 5px}}
+.ex .enun ol.claus{list-style:none;padding-left:0}
+.grid2>.fx{align-self:stretch;box-sizing:border-box}
+.plr b{min-width:88px}
+.qest svg{display:block;width:100%;height:auto;background:#fff}
+@media(max-width:600px){.prac .tot{flex-wrap:wrap;gap:8px 14px}#punT{font-size:12px}#punT td,#punT th{padding:4px 3px}#punT .pass button{width:22px;height:30px}#punT .pass output{min-width:15px}#punT th{font-size:11px}}
+/* reptes amb el robot */
+.reps{display:grid;gap:22px;margin:12px 0 22px}.rep{border:var(--bt) solid var(--ink);background:#fff;box-shadow:4px 4px 0 #000}
+.rep h4{margin:0;display:flex;align-items:center;gap:12px;background:#000;color:#fff;padding:8px 14px;font-size:18px}.rep .rn{background:#fff;color:#000;min-width:34px;height:34px;display:grid;place-items:center;font-size:18px}.rep .rt{flex:1;min-width:0}
+.rk{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:400}.rk i{font-style:normal;margin-right:5px}.rk s{width:12px;height:12px;border:1.5px solid #fff;display:block;box-sizing:border-box}.rk s.p{background:#fff}
+.rc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.re{padding:14px 16px;border-right:var(--bt) solid var(--ink)}.re p{margin:0 0 12px}.rm{font-size:17px;line-height:1.45}.rq{background:#d9ead3;padding:9px 12px;border-left:6px solid #38761d}.rx{font-size:15px;margin:0!important}
+.re details{margin:0 0 12px;border:1.5px solid var(--ink);background:var(--t2)}.re summary{cursor:pointer;font-weight:700;padding:9px 12px;min-height:24px}.re details ul{margin:0;padding:2px 14px 10px 30px}.re details li{margin:0 0 5px}
+.rp{padding:14px 16px;background:#fafafa}.rp>b{display:block;margin-bottom:8px}.rp .prog{margin:0}.rf{display:flex;margin:0;padding:10px 16px;border-top:var(--bt) solid var(--ink);background:#fff;font-weight:700}.rep.fet .rf{background:#d9ead3}.rep.fet h4{background:#274e13}
+.nivs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:12px 0 18px}.nivs .cos{display:flex;flex-direction:column;gap:8px;flex:1}.nivs .cos p{margin:0}.nivs .boto{margin-top:auto;align-self:flex-start}.bar{height:14px;border:2px solid #000;background:#fff}.bar span{display:block;height:100%;background:#38761d}
+@media(max-width:760px){.rc,.nivs{grid-template-columns:minmax(0,1fr)}.re{border-right:0;border-bottom:var(--bt) solid var(--ink)}.rk i{display:none}.rep h4{padding:8px 10px;gap:9px;font-size:17px}}
+@media print{.rep{break-inside:avoid;box-shadow:none}}
+.rf input:checked+span{text-decoration:none!important;color:#000!important}
 </style>
+<link rel="stylesheet" href="../lib/unitat.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -718,8 +732,6 @@ button{color:var(--ink)}
   <li><a href="#a8" data-v="a8"><b class="nn">8</b> Kit IoT</a></li>
   <li><a href="#a9" data-v="a9"><b class="nn">9</b> IA</a></li>
   <li><a href="#a10" data-v="a10"><b class="nn">10</b> Partida</a></li>
-  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
-  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
 </ul></nav>
 
 <!-- INICI -->
@@ -731,7 +743,7 @@ button{color:var(--ink)}
       <div class="ordre">
         <div><b>📘</b><span>Entén <b>la idea</b></span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Prova-la al <b>simulador</b></span></div>
-        <div><span class="emo" aria-hidden="true">🤖</span><span>Fes la <b>pràctica</b> amb el robot</span></div>
+        <div><span class="emo" aria-hidden="true">🤖</span><span>Supera el <b>repte</b> amb el robot</span></div>
       </div>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
@@ -739,11 +751,11 @@ button{color:var(--ink)}
   </div>
   <h3 class="sub">El camí, de més fàcil a més difícil</h3>
   <ol class="cami" id="cami"></ol>
-  <p class="nota">Cada apartat acaba amb una <b>pràctica</b> per fer amb el robot. No passis a l'apartat següent fins que la pràctica surti bé <b>tres vegades seguides</b>.</p>
-  <div class="finals">
-    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat, un per apartat.</span></a>
-    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Diari d'enginyeria</b>Itineraris Bàsic, Intermedi i Avançat.</span></a>
-  </div>
+  <h3 class="sub">27 reptes de programació</h3>
+  <p class="txt">Cada apartat acaba amb <b>reptes</b> per programar el robot de veres. Cada repte aprofita el programa de l'anterior. No passis al següent fins que surti bé <b>tres vegades seguides</b>.</p>
+  <div class="nivs" id="nivs"></div>
+  <p class="nota">Marca cada repte quan el superis: el comptador es desa en aquest navegador.</p>
+  <p class="mini"><b>Fonts de les imatges:</b> materials del programa Codi Escola 4.0 (ParcBit, 2025, CC BY-NC-SA 4.0), Makeblock i MEET Robotics Challenge, Escola Politècnica Superior, Universitat de les Illes Balears (CC BY 4.0). Ús educatiu.</p>
 </section>
 
 <!-- 1 -->
@@ -769,7 +781,7 @@ button{color:var(--ink)}
     </div>
   </div>
   <div class="figs dos">
-    <figure class="ifig "><img src="unitat-meet-robotics/plataforma.jpg" alt="Plataforma de fusta amb dos allotjaments rodons a dalt" loading="lazy"><figcaption>Plataforma: classificar és posar la bobina a sota ; elevar, a dalt</figcaption></figure>
+    <figure class="ifig "><img src="unitat-meet-robotics/plataforma.jpg" alt="Plataforma de fusta amb dos allotjaments rodons a dalt" loading="lazy"><figcaption>Plataforma: classificar és posar la bobina a sota; elevar, a dalt</figcaption></figure>
     <figure class="ifig "><img src="unitat-meet-robotics/barrera.jpg" alt="Plataforma amb una barrera lila que en tanca el pas" loading="lazy"><figcaption>La barrera lila: un robot l'ha d'aguantar oberta mentre l'altre hi entra</figcaption></figure>
   </div>
 
@@ -795,17 +807,21 @@ button{color:var(--ink)}
   </div>
   <p class="nota av">⚠️ Aquesta unitat segueix la <b>Guia per als participants, versió 1.0</b> (desembre de 2026). L'organització hi pot fer petits ajusts: demanau al professor la darrera versió. Les peces oficials són al <a href="https://github.com/EPS-UIB/meet-robotics-challenge" target="_blank" rel="noopener">repositori de l'EPS</a>.</p>
   <p class="txt">Un robot que fa <b>poques coses però sempre bé</b> sol guanyar a un que ho intenta tot i falla. Per això anirem a poc a poc.</p>
-  <h3 class="sub" id="a1-p">1.4. Pràctica amb l'equip</h3>
-  <div data-prac="0"></div>
-  <div data-exs="e1:1-3" data-apt="1"></div>
-  <div data-quiz="a1"></div>
+  <h3 class="sub" id="a1-p">1.4. Què ha de saber fer el robot?</h3>
+  <table class="taula"><tr><th>A la partida</th><th>Què aprendràs a programar</th><th>On?</th></tr>
+    <tr><td class="tip">Sortir quan toca</td><td>Botons, espera i arrencada segura</td><td><a href="#a3">Apartat 3</a></td></tr>
+    <tr><td class="tip">Arribar a una bobina</td><td>Rectes, girs i blocs propis</td><td><a href="#a4">Apartats 4 a 6</a></td></tr>
+    <tr><td class="tip">Saber de quin color és</td><td>Sensors i condicionals</td><td><a href="#a7">Apartat 7</a></td></tr>
+    <tr><td class="tip">Agafar-la i deixar-la</td><td>Servo i pinça</td><td><a href="#a8">Apartat 8</a></td></tr>
+    <tr><td class="tip">Encertar amb qualsevol llum</td><td>Un classificador entrenat per vosaltres</td><td><a href="#a9">Apartat 9</a></td></tr>
+    <tr><td class="tip">Jugar en equip i a temps</td><td>Missatges entre robots i cronòmetre</td><td><a href="#a10">Apartat 10</a></td></tr></table>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
 </section>
 
 <!-- 2 -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>El robot</b> i mBlock</h2></div>
-  <p class="def">El <b>mBot2</b> té tres tipus de peces: <b>sensors</b>, que perceben ; un <b>controlador</b>, que decideix ; i <b>actuadors</b>, que fan coses.</p>
+  <p class="def">El <b>mBot2</b> té tres tipus de peces: <b>sensors</b>, que perceben; un <b>controlador</b>, que decideix; i <b>actuadors</b>, que fan coses.</p>
   <h3 class="sub" id="a2-pa">2.1. Les parts</h3>
   <div class="expl" id="explMb">
     <div class="exi"><div class="exf"><img src="unitat-meet-robotics/mbot2.jpg" alt="mBot2 vist de costat"><div class="punts"></div></div><p class="mini">El robot mira cap a la dreta. A davant hi ha els ultrasons i, a sota, el sensor quad RGB.</p></div>
@@ -840,15 +856,15 @@ button{color:var(--ink)}
       <div class="fila"><button type="button" class="boto" id="modU">⬆️ Carrega el programa</button><button type="button" class="boto" id="modC"></button></div>
       <button type="button" class="boto prim" id="modA">Prem el botó A del robot</button>
       <p class="nota" id="modO" aria-live="polite"></p>
-      <p class="mini">Repte: aconsegueix que funcioni amb el cable desconnectat.</p>
+      <p class="mini">Prova: aconsegueix que funcioni amb el cable desconnectat.</p>
     </div>
   </div>
   <div class="grid2">
     <div class="targ"><h4>En viu</h4><div class="cos"><p>L'ordinador envia les ordres mentre el robot està connectat. Va bé per <b>provar</b> i per veure què llegeix un sensor.</p></div></div>
     <div class="targ"><h4>Carrega ✅</h4><div class="cos"><p>El programa es desa <b>dins el CyberPi</b> i funciona sense ordinador. És l'únic mode vàlid al concurs.</p></div></div>
   </div>
-  <div data-exs="e2:1-3" data-apt="2"></div>
-  <div data-quiz="a2"></div>
+  <h3 class="sub" id="a2-p">2.6. El primer repte</h3>
+  <div data-rep="1"></div>
   <div class="segapt" data-ant="a1" data-seg="a3"></div>
 </section>
 
@@ -878,10 +894,8 @@ button{color:var(--ink)}
     <ol class="claus gran"><li>Construeix aquest programa a mBlock.</li><li>Comprova que ets al mode <b>Carrega</b>.</li><li>Prem <b>Carrega</b> i espera que acabi.</li><li>Desconnecta el cable i prem <b>A</b>.</li></ol>
   </div>
   <p class="nota">Mostrar valors a la pantalla és la millor manera de <b>trobar errors</b>. Si no saps què passa, fes que el robot t'ho digui.</p>
-  <h3 class="sub" id="a3-p">3.4. Pràctica amb el robot</h3>
-  <div data-prac="1"></div>
-  <div data-exs="e3:1-3" data-apt="3"></div>
-  <div data-quiz="a3"></div>
+  <h3 class="sub" id="a3-p">3.4. Reptes amb el robot</h3>
+  <div data-rep="2 3 4 5"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
 
@@ -890,22 +904,15 @@ button{color:var(--ink)}
   <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Línia recta</b>: distància i error</h2></div>
   <p class="def">Cada motor té un <b>encoder</b>: un sensor que compta els <b>graus</b> que ha girat la roda. En una volta completa, el robot avança el <b>perímetre</b> de la roda.</p>
   <h3 class="sub" id="a4-vo">4.1. De voltes a centímetres</h3>
-  <div class="fx"><div data-tex="D=n\cdot \pi\cdot d"></div><ul class="llegenda"><li><b>D</b>: distància (cm)</li><li><b>n</b>: nombre de voltes</li><li><b>d</b>: diàmetre de la roda (cm)</li></ul></div>
   <div class="lab" id="labRo">
     <div class="esc"><svg id="svgRo" viewBox="0 85 600 145" role="img" aria-label="Roda que avança damunt un regle"></svg></div>
-    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>La roda i l'encoder</p><label class="lliscador">Voltes <input type="range" id="roN" min="0" max="5" step="0.05" value="2"><output id="roNo"></output></label><label class="lliscador">Diàmetre de la roda <input type="range" id="roD" min="5" max="7" step="0.1" value="6.5"><output id="roDo"></output></label><div class="passos" id="roO"></div><p class="mini">Quantes voltes calen per arribar a 100 cm?</p></div>
+    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>La roda i l'encoder</p><label class="lliscador">Voltes <input type="range" id="roN" min="0" max="5" step="0.05" value="2"><output id="roNo"></output></label><label class="lliscador">Diàmetre de la roda <input type="range" id="roD" min="5" max="7" step="0.1" value="6.5"><output id="roDo"></output></label><div class="passos" id="roO"></div><p class="mini">Mou les voltes i mira fins on arriba el robot.</p></div>
   </div>
-  <h3 class="sub" id="a4-g">👣 Exemple guiat pas a pas - Avançar 80 cm</h3>
-  <div class="guiat" id="guiaRec"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Roda amb el diàmetre acotat"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
   <h3 class="sub" id="a4-pr">4.2. Programa-ho</h3>
   <div class="grid2"><div data-prog="recta"></div><p class="txt">mBlock ja fa el càlcul: basta dir-li els <b>centímetres</b>. L'espera d'1 segon et deixa temps per <b>enretirar la mà</b>. Els <b>rpm</b> són les voltes per minut: com més alts, més velocitat.</p></div>
   <div id="progRec"></div>
   <h3 class="sub" id="a4-er">4.3. La realitat no és perfecta: l'error</h3>
   <p class="txt">Les rodes rellisquen i el robot té <b>inèrcia</b>: quan els motors s'aturen, encara avança un poc. La diferència entre la distància programada i la real és l'<b>error</b>.</p>
-  <div class="grid2">
-    <div class="fx"><div data-tex="E_a=|D_{\text{real}}-D_{\text{prog}}|"></div><ul class="llegenda"><li><b>E<sub>a</sub></b>: error absolut (cm)</li></ul></div>
-    <div class="fx"><div data-tex="E_r=\dfrac{E_a}{D_{\text{prog}}}\cdot 100"></div><ul class="llegenda"><li><b>E<sub>r</sub></b>: error relatiu (%)</li></ul></div>
-  </div>
   <div class="lab" id="labEr">
     <div class="esc"><svg id="svgEr" viewBox="0 0 560 270" role="img" aria-label="Punts amb la distància real de cada prova"></svg></div>
     <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>5 proves de 60 cm</p>
@@ -913,16 +920,14 @@ button{color:var(--ink)}
       <div class="fila"><button type="button" class="boto" id="er1">1 prova</button><button type="button" class="boto prim" id="er5">5 proves</button></div>
       <div class="passos" id="erO" aria-live="polite"></div>
       <label class="lliscador">Factor de correcció <input type="range" id="erF" min="0.9" max="1.1" step="0.005" value="1"><output id="erFo"></output></label>
-      <p class="mini">Repte: posa el factor calculat i fes que els 5 punts quedin dins la franja verda. Ho aconsegueixes a 100 rpm?</p></div>
+      <p class="mini">Mou el factor fins que els 5 punts quedin dins la franja verda. Ho aconsegueixes a 100 rpm?</p></div>
   </div>
   <div class="grid2">
-    <div class="targ"><h4>Error sempre igual</h4><div class="cos"><p>El robot sempre fa un poc més o un poc menys. Es corregeix amb el <b>factor de correcció</b>: distància volguda entre distància real mitjana.</p></div></div>
-    <div class="targ"><h4>Error que canvia</h4><div class="cos"><p>Cada prova surt diferent. No es pot calcular: s'ha de <b>reduir</b> anant més a poc a poc, netejant les rodes i sortint sempre del mateix lloc.</p></div></div>
+    <div class="targ"><h4>Error sempre igual</h4><div class="cos"><p>El robot sempre fa un poc més o un poc menys. Es corregeix <b>canviant un poc el número</b> del programa: si es queda curt, posa'n més; si es passa, menys.</p></div></div>
+    <div class="targ"><h4>Error que canvia</h4><div class="cos"><p>Cada prova surt diferent. No s'arregla canviant el número: s'ha de <b>reduir</b> anant més a poc a poc, netejant les rodes i sortint sempre del mateix lloc.</p></div></div>
   </div>
-  <h3 class="sub" id="a4-p">4.4. Pràctica amb el robot</h3>
-  <div data-prac="2"></div>
-  <div data-exs="e4:1-3" data-apt="4"></div>
-  <div data-quiz="a4"></div>
+  <h3 class="sub" id="a4-p">4.4. Reptes amb el robot</h3>
+  <div data-rep="6 7 8"></div>
   <div class="segapt" data-ant="a3" data-seg="a5"></div>
 </section>
 
@@ -930,11 +935,7 @@ button{color:var(--ink)}
 <section class="vista" id="v-a5" data-vista="a5" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>Girs</b> exactes</h2></div>
   <p class="def">Per girar damunt si mateix, el robot mou les dues rodes en <b>sentits contraris</b>. El centre del gir és el punt mitjà entre les rodes.</p>
-  <h3 class="sub" id="a5-ar">5.1. Quant recorre cada roda?</h3>
-  <div class="fx"><div data-tex="\text{arc}=\dfrac{\theta}{360^\circ}\cdot\pi\cdot b"></div><ul class="llegenda"><li><b>θ</b>: angle que gira el robot (°)</li><li><b>b</b>: via, distància entre els centres de les rodes (cm)</li></ul></div>
-  <h3 class="sub" id="a5-g">👣 Exemple guiat pas a pas - Fer mitja volta</h3>
-  <div class="guiat" id="guiaGir"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Robot vist des de dalt amb l'arc que fan les rodes"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
-  <h3 class="sub" id="a5-me">5.2. Encoder o giroscopi?</h3>
+  <h3 class="sub" id="a5-me">5.1. Encoder o giroscopi?</h3>
   <div class="grid2">
     <div class="targ"><h4>Amb encoder</h4><div class="cos"><p>Compta els graus de les <b>rodes</b>. És molt fàcil, però si rellisquen el robot gira <b>menys</b> del que creu.</p><div data-prog="girEnc"></div></div></div>
     <div class="targ"><h4>Amb giroscopi</h4><div class="cos"><p>Mesura el gir <b>real</b> del robot. El lliscament no l'afecta, però la inèrcia fa que es passi un poc.</p><div data-prog="girGir"></div></div></div>
@@ -946,16 +947,14 @@ button{color:var(--ink)}
       <label class="lliscador">Velocitat <input type="range" id="giV" min="10" max="80" step="5" value="40"><output id="giVo"></output></label><label class="lliscador">Lliscament de les rodes <input type="range" id="giS" min="0" max="15" step="1" value="5"><output id="giSo"></output></label>
       <div id="giAw"><label class="lliscador">Atura els motors quan l'angle arriba a <input type="range" id="giA" min="75" max="90" step="1" value="90"><output id="giAo"></output></label></div>
       <button type="button" class="boto prim" id="giG">↻ Gira</button><div class="passos" id="giO" aria-live="polite"></div>
-      <p class="mini">Repte: amb un 10 % de lliscament, aconsegueix un error mitjà de menys d'1°.</p></div>
+      <p class="mini">Prova: amb un 10 % de lliscament, aconsegueix un error mitjà de menys d'1°.</p></div>
   </div>
-  <h3 class="sub" id="a5-pr">5.3. Programa figures</h3>
-  <p class="txt">El robot gira l'angle <b>exterior</b> de la figura. En qualsevol polígon regular de N costats, a cada cantó gira:</p>
-  <div class="fx"><div data-tex="\theta=\dfrac{360^\circ}{N}"></div><ul class="llegenda"><li>Quadrat: 360° / 4 = <b>90°</b></li><li>Hexàgon: 360° / 6 = <b>60°</b></li></ul></div>
+  <h3 class="sub" id="a5-pr">5.2. Programa figures</h3>
+  <p class="txt">El robot repeteix <b>avança i gira</b> una vegada per cada costat. L'angle que ha de girar depèn de la figura:</p>
+  <table class="taula"><tr><th>Figura</th><th>Repeteix</th><th>Gir a cada cantó</th></tr><tr><td class="tip">Triangle</td><td>3 vegades</td><td>120°</td></tr><tr><td class="tip">Quadrat</td><td>4 vegades</td><td>90°</td></tr><tr><td class="tip">Hexàgon</td><td>6 vegades</td><td>60°</td></tr></table>
   <div id="progGir"></div>
-  <h3 class="sub" id="a5-p">5.4. Pràctica amb el robot</h3>
-  <div data-prac="3"></div>
-  <div data-exs="e5:1-3" data-apt="5"></div>
-  <div data-quiz="a5"></div>
+  <h3 class="sub" id="a5-p">5.3. Reptes amb el robot</h3>
+  <div data-rep="9 10 11"></div>
   <div class="segapt" data-ant="a4" data-seg="a6"></div>
 </section>
 
@@ -970,17 +969,17 @@ button{color:var(--ink)}
     <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Troba la cel·la</p><p class="nota" id="coR" aria-live="polite"></p><div class="passos" id="coO"></div><p class="mini">Prem qualsevol punt del taulell. Les lletres i els números de les cel·les són els vermells.</p></div>
   </div>
   <table class="taula"><tr><th>Lloc</th><th>Coordenades (cm)</th></tr>
-    <tr><td class="tip">Sortida R1</td><td>x de 0 a 30, y de 0 a 30</td></tr><tr><td class="tip">Sortida R2</td><td>x de 170 a 200, y de 0 a 30</td></tr><tr><td class="tip">P1, P2, P3 i P4</td><td>y = 30 ; x = 50, 70, 90 i 110</td></tr><tr><td class="tip">P5, P6, P7 i P8</td><td>y = 50 ; x = 50, 70, 90 i 110</td></tr><tr><td class="tip">Plataforma vermella</td><td>x de 20 a 40, y de 90 a 100</td></tr><tr><td class="tip">Plataforma blava</td><td>x de 70 a 90, y de 90 a 100</td></tr><tr><td class="tip">Zona lila</td><td>x de 170 a 200, y de 80 a 100</td></tr></table>
-  <h3 class="sub" id="a6-g">👣 Exemple guiat pas a pas - De R1 a P6 per dues rutes</h3>
-  <div class="guiat" id="guiaRut"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Ruta en línia recta i ruta amb girs de 90 graus"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+    <tr><td class="tip">Sortida R1</td><td>x de 0 a 30, y de 0 a 30</td></tr><tr><td class="tip">Sortida R2</td><td>x de 170 a 200, y de 0 a 30</td></tr><tr><td class="tip">P1, P2, P3 i P4</td><td>y = 30; x = 50, 70, 90 i 110</td></tr><tr><td class="tip">P5, P6, P7 i P8</td><td>y = 50; x = 50, 70, 90 i 110</td></tr><tr><td class="tip">Plataforma vermella</td><td>x de 20 a 40, y de 90 a 100</td></tr><tr><td class="tip">Plataforma blava</td><td>x de 70 a 90, y de 90 a 100</td></tr><tr><td class="tip">Zona lila</td><td>x de 170 a 200, y de 80 a 100</td></tr></table>
+  <div class="grid2">
+    <div class="targ"><h4>Ruta en diagonal</h4><div class="cos"><p>És més curta, però demana un angle diferent per a cada lloc. Un error petit en el gir es nota molt al final.</p></div></div>
+    <div class="targ"><h4>Ruta amb girs de 90° ✅</h4><div class="cos"><p>És més llarga, però fa servir moviments que <b>ja has ajustat</b>. Comença sempre per aquesta.</p></div></div>
+  </div>
   <h3 class="sub" id="a6-bl">6.2. Blocs propis</h3>
   <p class="txt">A <b>Els meus blocs</b> pots crear un bloc amb nom que n'agrupa d'altres. El programa principal queda curt, es llegeix com una frase i, si una ruta falla, només has d'arreglar <b>un bloc</b>.</p>
   <div class="grid2"><div class="targ"><h4>Programa principal</h4><div class="cos"><div data-prog="blocs"></div></div></div><div class="targ"><h4>Definició del bloc</h4><div class="cos"><div data-prog="blocs2"></div></div></div></div>
   <div id="progNav"></div>
-  <h3 class="sub" id="a6-p">6.3. Pràctica amb el robot</h3>
-  <div data-prac="4"></div>
-  <div data-exs="e6:1-3" data-apt="6"></div>
-  <div data-quiz="a6"></div>
+  <h3 class="sub" id="a6-p">6.3. Reptes amb el robot</h3>
+  <div data-rep="12 13"></div>
   <div class="segapt" data-ant="a5" data-seg="a7"></div>
 </section>
 
@@ -991,7 +990,7 @@ button{color:var(--ink)}
   <h3 class="sub" id="a7-us">7.1. Ultrasons: a quina distància és?</h3>
   <div class="grid2">
     <figure class="ifig igual gran"><img src="unitat-meet-robotics/ultrasons.jpg" alt="Sensor d'ultrasons amb els 8 LED numerats" loading="lazy"><figcaption>El sensor d'ultrasons. Els 8 LED blaus també es programen</figcaption></figure>
-    <div><p class="txt">El sensor envia un so que no podem sentir i mesura el temps <b>t</b> que tarda a tornar. El so va i torna: per això dividim entre dos.</p><div class="fx"><div data-tex="d=\dfrac{v\cdot t}{2}"></div><ul class="llegenda"><li><b>v</b>: velocitat del so, 340 m/s</li><li><b>t</b>: temps d'anada i tornada (s)</li></ul></div><div data-prog="us"></div></div>
+    <div><p class="txt">El sensor envia un so que no podem sentir i mesura el temps que tarda a tornar. El bloc ja et dona la distància en <b>centímetres</b>: només l'has de comparar.</p><div data-prog="us"></div></div>
   </div>
   <div class="lab" id="labUs">
     <div class="esc"><svg id="svgUs" viewBox="0 0 560 220" role="img" aria-label="Robot que s'acosta a una paret"></svg></div>
@@ -999,11 +998,7 @@ button{color:var(--ink)}
   </div>
   <h3 class="sub" id="a7-qu">7.2. Quad RGB: quatre ulls que miren a terra</h3>
   <p class="txt">Els sensors es diuen <b>L2, L1, R1 i R2</b>. Cada un diu <b>1</b> si veu la línia i <b>0</b> si veu el fons. Junts fan un nombre binari de 0 a 15. Funciona bé entre <b>5 i 15 mm</b> de terra.</p>
-  <div class="figs">
-    <figure class="ifig igual"><img src="unitat-meet-robotics/linia-6.jpg" alt="Els sensors L1 i R1 veuen la línia" loading="lazy"><figcaption>Estat 6 (0110): recte</figcaption></figure>
-    <figure class="ifig igual"><img src="unitat-meet-robotics/linia-2.jpg" alt="Només R1 veu la línia" loading="lazy"><figcaption>Estat 2 (0010): gira un poc a la dreta</figcaption></figure>
-    <figure class="ifig igual"><img src="unitat-meet-robotics/linia-3.jpg" alt="R1 i R2 veuen la línia" loading="lazy"><figcaption>Estat 3 (0011): gira a la dreta</figcaption></figure>
-  </div>
+  <div class="figs" id="quF"></div>
   <div class="lab" id="labQu">
     <div class="esc"><svg id="svgQu" viewBox="0 0 560 270" role="img" aria-label="Quatre sensors damunt una línia negra"></svg></div>
     <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>De sensors a nombre</p><label class="lliscador">Posició de la línia <input type="range" id="quX" min="-36" max="36" step="2" value="0"><output id="quXo"></output></label><div class="passos" id="quO"></div><p class="mini">Troba els estats 6, 2, 3, 1 i 0. Què ha de fer el robot en cada cas?</p></div>
@@ -1013,14 +1008,11 @@ button{color:var(--ink)}
     <div class="targ"><h4>1. Per casos</h4><div class="cos"><p>Fàcil d'entendre, però el robot va <b>a estrebades</b>.</p><div data-prog="lin1"></div></div></div>
     <div class="targ"><h4>2. Proporcional</h4><div class="cos"><p>Com més desviat, més corregeix. La <b>desviació</b> va de -100 a 100.</p><div data-prog="linP"></div></div></div>
   </div>
-  <div class="grid2">
-    <div class="fx"><div data-tex="v_{\text{esq}}=\text{base}-k\cdot\text{desviació}"></div><div data-tex="v_{\text{dre}}=\text{base}+k\cdot\text{desviació}"></div></div>
-    <div class="fx"><ul class="llegenda"><li><b>base</b>: velocitat quan va centrat (rpm)</li><li><b>k</b>: factor, diu com de fort corregeix</li><li>Desviació positiva: la línia és a l'esquerra</li></ul></div>
-  </div>
+  <p class="txt">Al programa, <b>30</b> és la velocitat quan va centrat i <b>0,3</b> és el <b>factor</b>: diu com de fort corregeix. Si la desviació és positiva, la línia és a l'esquerra. No has de calcular res: prova factors i queda't amb el que vagi millor.</p>
   <p class="nota">Al mBot2 el motor dret va muntat al revés. Si fas servir el bloc que controla els dos motors per separat, el valor del <b>dret</b> s'ha d'escriure amb el <b>signe canviat</b>.</p>
   <div class="lab ample" id="labLi">
     <div class="esc"><canvas id="liCan" width="1200" height="672" role="img" aria-label="Robot que segueix una línia negra"></canvas></div>
-    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Seguidor proporcional</p><label class="lliscador">Velocitat base <input type="range" id="liB" min="20" max="100" step="5" value="40"><output id="liBo"></output></label><label class="lliscador">Factor k <input type="range" id="liF" min="0" max="1.5" step="0.05" value="0.1"><output id="liFo"></output></label><button type="button" class="boto prim" id="liG">▶ Endavant</button><div class="passos" id="liO" aria-live="polite"></div><p class="mini">Repte: fes la volta en menys de 14 s. Primer troba un factor que funcioni i després puja la velocitat.</p></div>
+    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Seguidor proporcional</p><label class="lliscador">Velocitat base <input type="range" id="liB" min="20" max="100" step="5" value="40"><output id="liBo"></output></label><label class="lliscador">Factor k <input type="range" id="liF" min="0" max="1.5" step="0.05" value="0.1"><output id="liFo"></output></label><button type="button" class="boto prim" id="liG">▶ Endavant</button><div class="passos" id="liO" aria-live="polite"></div><p class="mini">Prova: fes la volta en menys de 14 s. Primer troba un factor que funcioni i després puja la velocitat.</p></div>
   </div>
   <h3 class="sub" id="a7-co">7.4. De quin color és la bobina?</h3>
   <div class="grid2">
@@ -1028,11 +1020,8 @@ button{color:var(--ink)}
     <div><p class="txt">El mateix sensor reconeix colors. El robot <b>llegeix</b> i un condicional <b>decideix</b>. Si la bobina és verda o no és clar, millor no tocar-la.</p><div data-prog="color"></div></div>
   </div>
   <p class="nota">El sensor ve muntat mirant cap a terra. Per llegir una bobina dreta, haureu de pensar <b>on el col·locau</b> o afegir-n'hi un altre mirant cap endavant.</p>
-  <h3 class="sub" id="a7-p">7.5. Pràctiques amb el robot</h3>
-  <div data-prac="5"></div>
-  <div data-prac="6"></div>
-  <div data-exs="e7:1-3" data-apt="7"></div>
-  <div data-quiz="a7"></div>
+  <h3 class="sub" id="a7-p">7.5. Reptes amb el robot</h3>
+  <div data-rep="14 15 16 17 18"></div>
   <div class="segapt" data-ant="a6" data-seg="a8"></div>
 </section>
 
@@ -1057,7 +1046,7 @@ button{color:var(--ink)}
   <div class="figs">
     <figure class="ifig igual"><img src="unitat-meet-robotics/cable4.jpg" alt="Cable mBuild de 4 pins" loading="lazy"><figcaption>Cable mBuild: té una sola posició. No el forcis!</figcaption></figure>
     <figure class="ifig igual"><img src="unitat-meet-robotics/cadena.jpg" alt="CyberPi amb tres mòduls connectats un darrere l'altre" loading="lazy"><figcaption>Una cadena de mòduls surt del CyberPi</figcaption></figure>
-    <figure class="ifig igual"><img src="unitat-meet-robotics/k-altaveu.jpg" alt="Mòdul d'altaveu" loading="lazy"><figcaption>Mòdul mBuild</figcaption></figure>
+    <figure class="ifig igual"><img src="unitat-meet-robotics/k-altaveu.jpg" alt="Mòdul d'altaveu" loading="lazy"><figcaption>Un mòdul mBuild: l'altaveu</figcaption></figure>
   </div>
   <p class="txt">Cada mòdul té una <b>entrada</b> i una <b>sortida</b>. Si n'hi ha dos del mateix tipus, mBlock els distingeix amb un número: compta des del CyberPi.</p>
   <div class="lab solt" id="labCa"><div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Munta una cadena</p><div class="exl cadb" id="caP"></div><div class="cadw" id="caC"></div><div class="passos" id="caO" aria-live="polite"></div></div></div>
@@ -1066,11 +1055,10 @@ button{color:var(--ink)}
   <div class="grid2"><div data-prog="temp"></div><ol class="claus gran"><li>Amb el CyberPi <b>apagat</b>, connecta els mòduls.</li><li>Afegeix l'extensió del sensor a mBlock.</li><li>Mostra el valor a la pantalla i comprova que <b>té sentit</b>.</li><li>Quan funcioni, afegeix-hi el condicional.</li></ol></div>
   <figure class="ifig sol"><img src="unitat-meet-robotics/munt-barrera.jpg" alt="CyberPi amb controlador de servo, sensor de distància, lliscador i matriu de LED" loading="lazy"><figcaption>Una barrera automàtica: servo, sensor de distància, lliscador i matriu de LED en una sola cadena</figcaption></figure>
   <h3 class="sub" id="a8-br">8.4. El servo i la pinça</h3>
-  <p class="txt">Un <b>servo</b> gira fins a l'angle que li demanes i s'hi queda. Però té una força limitada. El <b>moment</b> que ha de fer depèn del pes i de la llargada del braç:</p>
-  <div class="fx"><div data-tex="M=m\cdot L\cdot\cos\alpha"></div><ul class="llegenda"><li><b>M</b>: moment (g cm). El màxim del servo del kit és 1500 g cm</li><li><b>m</b>: massa de la pinça i la bobina (g)</li><li><b>L</b>: llargada del braç (cm)</li><li><b>α</b>: angle del braç amb l'horitzontal</li></ul></div>
+  <p class="txt">Un <b>servo</b> gira fins a l'angle que li demanes i s'hi queda. Però té una força limitada. Com més <b>llarg</b> és el braç i més <b>pesa</b> la pinça, més li costa. Prova-ho aquí abans de construir res.</p>
   <div class="lab" id="labBr">
     <div class="esc"><svg id="svgBr" viewBox="0 0 520 300" role="img" aria-label="Robot amb un braç que aixeca una bobina davant d'una plataforma"></svg></div>
-    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Pot el servo?</p><label class="lliscador">Angle del braç <input type="range" id="brA" min="0" max="80" step="5" value="0"><output id="brAo"></output></label><label class="lliscador">Llargada del braç <input type="range" id="brL" min="8" max="20" step="1" value="16"><output id="brLo"></output></label><label class="lliscador">Massa de la pinça i la bobina <input type="range" id="brM" min="50" max="200" step="10" value="120"><output id="brMo"></output></label><div class="passos" id="brO"></div><p class="mini">Repte: passa per damunt de la plataforma amb 80 g sense superar el màxim en cap angle.</p></div>
+    <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Pot el servo?</p><label class="lliscador">Angle del braç <input type="range" id="brA" min="0" max="80" step="5" value="0"><output id="brAo"></output></label><label class="lliscador">Llargada del braç <input type="range" id="brL" min="8" max="20" step="1" value="16"><output id="brLo"></output></label><label class="lliscador">Massa de la pinça i la bobina <input type="range" id="brM" min="50" max="200" step="10" value="120"><output id="brMo"></output></label><div class="passos" id="brO"></div><p class="mini">Prova: passa per damunt de la plataforma amb 80 g sense superar el màxim en cap angle.</p></div>
   </div>
   <div class="grid2"><div data-prog="servo"></div><div data-prog="servo2"></div></div>
   <p class="nota">La bobina fa 8 cm d'alçada, 5 cm als extrems i 3,4 cm al mig, i té una massa estimada de 56 g. Agafa-la per la <b>part estreta</b>: no pot relliscar ni cap amunt ni cap avall.</p>
@@ -1083,11 +1071,8 @@ button{color:var(--ink)}
     <figure class="ifig igual gran"><img src="unitat-meet-robotics/m-caixa.jpg" alt="mBot2 amb una plataforma giratòria i peces de construcció" loading="lazy"><figcaption>Classificador giratori</figcaption></figure>
     <figure class="ifig igual gran"><img src="unitat-meet-robotics/m-cavallets.jpg" alt="Cavallets de fusta que giren amb la roda del mBot2" loading="lazy"><figcaption>Cavallets: el motor fa girar una peça de fusta</figcaption></figure>
   </div>
-  <h3 class="sub" id="a8-p">8.7. Pràctiques amb el kit</h3>
-  <div data-prac="7"></div>
-  <div data-prac="8"></div>
-  <div data-exs="e8:1-3" data-apt="8"></div>
-  <div data-quiz="a8"></div>
+  <h3 class="sub" id="a8-p">8.7. Reptes amb el robot</h3>
+  <div data-rep="19 20 21"></div>
   <div class="segapt" data-ant="a7" data-seg="a9"></div>
 </section>
 
@@ -1123,16 +1108,12 @@ button{color:var(--ink)}
       <div class="passos" id="knO" aria-live="polite"></div>
       <p class="mini">Entrena'l només amb llum al 100 % i prova'l. Després, afegeix exemples amb poca llum. Què canvia?</p></div>
   </div>
-  <h3 class="sub" id="a9-g">👣 Exemple guiat pas a pas - Quin color és?</h3>
-  <div class="guiat" id="guiaKnn"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Lectura nova i tres exemples en una gràfica"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
   <div class="grid2">
     <div class="targ"><h4>Bones dades</h4><div class="cos"><ol class="claus"><li><b>Moltes</b> i <b>variades</b>: llums, distàncies i angles diferents.</li><li>El mateix nombre d'exemples de cada color.</li><li>Prova'l amb lectures que <b>no</b> hagis fet servir per entrenar.</li></ol></div></div>
     <div class="targ"><h4>Pensa-hi</h4><div class="cos"><p>Un model només sap el que ha vist. Si l'entrenes amb poques dades o molt semblants, té <b>biaix</b> i s'equivoca fora de l'aula.</p><p>Qui és responsable si el robot s'equivoca: el robot o qui l'ha entrenat?</p></div></div>
   </div>
-  <h3 class="sub" id="a9-p">9.5. Pràctica amb el robot</h3>
-  <div data-prac="9"></div>
-  <div data-exs="e9:1-3" data-apt="9"></div>
-  <div data-quiz="a9"></div>
+  <h3 class="sub" id="a9-p">9.5. Reptes amb el robot</h3>
+  <div data-rep="22 23"></div>
   <div class="segapt" data-ant="a8" data-seg="a10"></div>
 </section>
 
@@ -1141,7 +1122,7 @@ button{color:var(--ink)}
   <div class="capapt"><h2 class="sec"><span class="num">10.</span> <b>La partida</b> sencera</h2></div>
   <p class="def">Ja teniu totes les peces: moure's, llegir, agafar i decidir. Ara les heu d'<b>unir</b> en una estratègia de <b>120 segons</b> per a dos robots.</p>
   <h3 class="sub" id="a10-pl">10.1. Planifica l'estratègia</h3>
-  <p class="txt">Els <b>punts esperats</b> són els punts multiplicats per la probabilitat que surti bé. Una tasca difícil que falla la meitat de les vegades val la meitat.</p>
+  <p class="txt">Una tasca de molts punts que falla sovint pot valer menys que una de fàcil que surt sempre. Tria tasques i el simulador fa els comptes.</p>
   <div class="lab ample" id="labPl">
     <div class="esc"><svg id="svgPl" viewBox="0 0 590 205" role="img" aria-label="Diagrama de temps dels dos robots"></svg></div>
     <div class="pan"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Planificador</p><div id="plB"></div><div class="passos" id="plO" aria-live="polite"></div></div>
@@ -1155,49 +1136,30 @@ button{color:var(--ink)}
     <div class="targ"><h4>Nivell 4</h4><div class="cos"><p>Cooperar amb les <b>lila</b> i elevar.</p><p class="mini">Apartats 8 i 10</p></div></div>
   </div>
   <p class="nota">Passau de nivell quan l'anterior surti bé <b>5 vegades seguides</b>. Desau una còpia de cada versió que funcioni.</p>
-  <h3 class="sub" id="a10-co">10.3. Tornar a temps i cooperar</h3>
+  <h3 class="sub" id="a10-mi">10.3. Assaja la missió al simulador</h3>
+  <p class="txt">El robot no sap quina bobina trobarà. Un sol programa ha de servir per a <b>tots els sortejos</b>: es prova amb un darrere l'altre.</p>
+  <div id="progFin"></div>
+  <h3 class="sub" id="a10-co">10.4. Tornar a temps i cooperar</h3>
   <div class="grid2">
     <div class="targ"><h4>⏱️ Mirar el rellotge</h4><div class="cos"><p>El programa comprova el cronòmetre abans de cada bobina i torna amb marge.</p><div data-prog="temps"></div></div></div>
     <div class="targ"><h4>🤝 Robot de la barrera</h4><div class="cos"><p>Empeny la pala cap a la dreta, l'aguanta i avisa. Després la deixa anar: si la barrera no queda <b>tancada</b>, les lila no puntuen.</p><div data-prog="lanA"></div></div></div>
     <div class="targ"><h4>📡 Robot de la bobina lila</h4><div class="cos"><p>Espera l'avís abans d'entrar.</p><div data-prog="lanB"></div></div></div>
     <div class="targ"><h4>Sense missatges?</h4><div class="cos"><p>La guia permet que els dos robots es comuniquin <b>sense fils</b> entre ells, però no amb cap ordinador, mòbil ni internet. L'organització no garanteix la connexió.</p><p>Per si falla, pactau també el <b>temps</b>: els dos robots surten alhora i cada un sap en quin segon ha de fer cada cosa.</p></div></div>
   </div>
-  <h3 class="sub" id="a10-di">10.4. Com va el dia del concurs?</h3>
+  <h3 class="sub" id="a10-di">10.5. Com va el dia del concurs?</h3>
   <div class="targ"><h4>📋 De la inspecció al full de puntuació</h4><div class="cos quatre"><div><b>1</b><b>Inspecció.</b> Comproven el material i que cada robot cap a la caixa.</div><div><b>2</b><b>Quarantena.</b> Els robots no es poden tocar. Llavors se sorteja la posició de les bobines.</div><div><b>3</b><b>Al taulell.</b> Podeu calibrar els sensors i triar un programa ja carregat, però no connectar cap ordinador.</div><div><b>4</b><b>Partida.</b> 2 minuts. Es juguen tres rondes, amb uns 15 minuts de descans per ajustar els robots.</div></div></div>
-  <h3 class="sub" id="a10-ch">10.5. Abans de sortir i quan alguna cosa falla</h3>
+  <h3 class="sub" id="a10-ch">10.6. Abans de sortir i quan alguna cosa falla</h3>
   <div class="grid2">
     <div class="targ"><h4>✅ Llista de comprovació</h4><div class="cos"><div id="llista"></div><div class="passos" id="chkO"></div></div></div>
     <div class="targ" id="labDia"><h4>🔧 Què li passa al robot?</h4><div class="cos"><div class="exl"></div><div class="passos" aria-live="polite" style="margin-top:10px"></div></div></div>
   </div>
-  <h3 class="sub" id="a10-ju">10.6. Davant del tribunal</h3>
+  <h3 class="sub" id="a10-ju">10.7. Davant del tribunal</h3>
   <div class="targ"><h4>🎤 Té premis propis i no compta per a la classificació. Prepara't aquestes preguntes</h4><div class="cos quatre"><div><b>1</b>Per què heu triat aquesta <b>estratègia</b>? Amb quines dades?</div><div><b>2</b>Quina part del <b>disseny</b> heu canviat més vegades?</div><div><b>3</b>Com sap el robot de quin <b>color</b> és una bobina?</div><div><b>4</b>Què faríeu diferent si tornàssiu a <b>començar</b>?</div></div></div>
-  <h3 class="sub" id="a10-p">10.7. Pràctica final</h3>
-  <div data-prac="10"></div>
-  <div data-exs="e10:1-3" data-apt="10"></div>
-  <div data-quiz="a10"></div>
-  <div class="segapt" data-ant="a9" data-seg="repas"></div>
+  <h3 class="sub" id="a10-p">10.8. Reptes amb el robot</h3>
+  <div data-rep="24 25 26 27"></div>
+  <div class="segapt" data-ant="a9" data-seg="inici"></div>
 </section>
 
-<!-- REPAS -->
-<section class="vista" id="v-repas" data-vista="repas" hidden>
-  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
-  <p class="callout">Un exercici de cada apartat. <span>Fes-los a la llibreta, amb fórmules, operacions i unitats, i comprova el resultat amb el botó.</span></p>
-  <div data-exs="repas:1-10"></div>
-  <div class="segapt" data-ant="a10" data-seg="lliurables"></div>
-</section>
-
-<!-- LLIURABLE -->
-<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
-  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Diari</b> d'enginyeria</h2>
-  <p class="callout">Explica com heu fet els vostres robots i per què. <span>Cada alumne tria un itinerari i l'escriu amb les dades reals de l'equip: les de les pràctiques.</span></p>
-  <div class="seg" role="group" aria-label="Itinerari" id="itiB"><button type="button" data-i="b" aria-pressed="true">Bàsic (fins a 6)</button><button type="button" data-i="i">Intermedi (fins a 8)</button><button type="button" data-i="a">Avançat (fins a 10)</button></div>
-  <div id="iti"></div>
-  <div class="fila" id="itiF"><button type="button" class="boto" id="itiP">🖨️ Imprimeix l'itinerari</button></div>
-  <div class="targ nopr"><h4>📓 Què ha de tenir cada entrada del diari?</h4><div class="cos quatre"><div><b>1</b><b>Data</b> i qui hi ha treballat.</div><div><b>2</b>Què volíem <b>aconseguir</b>.</div><div><b>3</b>Què hem <b>mesurat</b>, amb una foto o una captura.</div><div><b>4</b>Què canviarem <b>el pròxim dia</b>.</div></div></div>
-  <div class="targ nopr"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> estratègies de gestió de projectes col·laboratius, fabricació digital i impressió 3D, control programat i robòtica, internet de les coses, intel·ligència artificial i presentació i difusió del projecte.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>1.1</b> Idear i planificar solucions tecnològiques.</li><li><b>1.2</b> Aplicar estratègies col·laboratives de gestió de projectes.</li><li><b>2.2</b> Fabricar productes amb tècniques manuals, mecàniques i digitals.</li><li><b>3.2</b> Presentar i difondre les solucions amb el vocabulari tècnic adequat.</li><li><b>4.1</b> Dissenyar, construir, controlar i simular sistemes automàtics programables i robots.</li><li><b>4.2</b> Integrar en les màquines i els sistemes tecnològics aplicacions informàtiques i tecnologies digitals emergents, com ara IoT i IA.</li></ul></div></div>
-  <p class="nota nopr"><b>Fonts de les imatges:</b> materials del programa Codi Escola 4.0 (ParcBit, 2025, CC BY-NC-SA 4.0), Makeblock i MEET Robotics Challenge, Escola Politècnica Superior, Universitat de les Illes Balears (CC BY 4.0). Ús educatiu.</p>
-  <div class="segapt" data-ant="repas" data-seg="inici"></div>
-</section>
 <p class="peu">Tecnologia - 4t ESO - Projecte MEET Robotics</p>
 </main>
 
@@ -1207,195 +1169,11 @@ const DIR = 'unitat-meet-robotics/';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d, useGrouping: false});
 
-/* ---------- Dades: exercicis ---------- */
-const EX = {
-  e1: {nom: 'Exercicis - El repte', l: [
-    {n: 1, e: '<p>Un equip acaba la partida amb 2 bobines vermelles ben classificades, 1 blava elevada a la seva plataforma i un sol robot aparcat. Quants punts té?</p>', r: '2 × 8 + 16 + 4 = 36 punts'},
-    {n: 2, e: '<p>Un altre equip té 1 bobina vermella elevada a la seva plataforma, 1 lila tombada a sota de la plataforma lila, amb la barrera tancada, i els dos robots aparcats. Però ha recollit un robot amb la mà una vegada. Quants punts té?</p>', r: '16 + 24 / 2 + 2 × 4 - 4 = 32 punts'},
-    {n: 3, e: '<p>Quins d\'aquests robots poden començar la partida? La caixa fa 25 x 25 x 30 cm.</p><ol><li>24 x 25 x 31 cm</li><li>20 x 24 x 29 cm, i després desplega un braç de 20 cm</li><li>26 x 20 x 15 cm</li></ol>', r: 'a) Dret no: fa 31 cm d\'alçada ; b) Sí ; c) No: 26 cm passa de 25 cm'},
-  ]},
-  e2: {nom: 'Exercicis - El robot', l: [
-    {n: 1, e: '<p>Quin component faries servir per a cada tasca?</p><ol><li>Saber si el robot ha girat 90° de veritat.</li><li>Saber si hi ha una paret a davant.</li><li>Saber si el robot és damunt una línia negra.</li><li>Saber quantes voltes ha fet una roda.</li></ol>', r: 'a) Giroscopi ; b) Ultrasons ; c) Sensor quad RGB ; d) Encoder'},
-    {n: 2, e: '<p>La bateria és de 2500 mAh i el robot consumeix de mitjana 500 mA.</p><ol><li>Quantes hores dura?</li><li>Quantes partides de 2 minuts són?</li></ol>', r: 'a) t = 2500 / 500 = 5 h ; b) 300 min / 2 min = 150 partides'},
-    {n: 3, e: '<p>Un equip prova el robot a classe i va perfecte. Desconnecta el cable, el posa al taulell, prem el botó i no fa res. Què ha passat? Com ho arregla?</p>', r: 'Treballava en mode En viu. Ha de passar a mode Carrega, carregar el programa i tornar-ho a provar sense cable.'},
-  ]},
-  e3: {nom: 'Exercicis - Blocs', l: [
-    {n: 1, e: '<p>Què val la variable <b>n</b> al final?</p><ol class="claus"><li>assigna a n el valor 3</li><li>repeteix 4 vegades: canvia n en 2</li></ol>', r: 'n = 3 + 4 × 2 = 11'},
-    {n: 2, e: '<p>Un programa diu: <b>si</b> llum &lt; 30 <b>aleshores</b> LED en groc, <b>si no</b> apaga els LED. Què fa si la llum val 12? I si val 30?</p>', r: 'Amb 12 s\'encenen en groc. Amb 30 s\'apaguen, perquè 30 no és més petit que 30.'},
-    {n: 3, e: '<p>Un company vol que els LED facin pampallugues 10 vegades i ha escrit 40 blocs. Escriu el mateix programa amb una repetició.</p>', r: 'repeteix 10 vegades: LED en vermell, espera 0,5 s, apaga els LED, espera 0,5 s'},
-  ]},
-  e4: {nom: 'Exercicis - Línia recta', l: [
-    {n: 1, e: '<p>Una roda fa 6,4 cm de diàmetre.</p><ol><li>Calcula el perímetre.</li><li>Quant avança el robot en 3 voltes?</li></ol>', r: 'a) P = 20,1 cm ; b) D = 60,3 cm', nota: '👣 Mira l\'<a href="#a4-g">exemple guiat</a>.'},
-    {n: 2, e: '<p>Programam 60 cm i el robot fa 58,8 cm, 59,4 cm i 59,1 cm.</p><ol><li>Calcula l\'error absolut mitjà.</li><li>Calcula l\'error relatiu mitjà.</li><li>Quina distància hem de programar per corregir-ho?</li></ol>', r: 'a) 0,9 cm ; b) 1,5 % ; c) 60 × 60 / 59,1 = 60,9 cm'},
-    {n: 3, e: '<p>Els motors giren a 100 rpm i el perímetre de la roda és de 20,42 cm.</p><ol><li>Quina velocitat té el robot, en cm/s?</li><li>Quant tarda a recórrer 120 cm?</li></ol>', r: 'a) v = 100 × 20,42 / 60 = 34 cm/s ; b) t = 3,5 s'},
-  ]},
-  e5: {nom: 'Exercicis - Girs', l: [
-    {n: 1, e: '<p>Un robot té una via d\'11,5 cm i rodes de 20,42 cm de perímetre. Ha de girar 120° damunt si mateix.</p><ol><li>Quina distància recorre cada roda?</li><li>Quants graus compta l\'encoder?</li></ol>', r: 'a) 12,04 cm ; b) 212°', nota: '👣 Mira l\'<a href="#a5-g">exemple guiat</a>.'},
-    {n: 2, e: '<p>Volem que el robot dibuixi un hexàgon regular de 25 cm de costat.</p><ol><li>Quants graus ha de girar a cada cantó?</li><li>Quina distància recorre en total?</li></ol>', r: 'a) 360 / 6 = 60° ; b) 150 cm'},
-    {n: 3, e: '<p>El robot s\'equivoca 2° a cada gir, sempre cap al mateix costat.</p><ol><li>Quin error té després de 4 girs?</li><li>Si després avança 100 cm, quant es desvia de costat?</li></ol>', r: 'a) 8° ; b) 100 × sin 8° = 13,9 cm'},
-  ]},
-  e6: {nom: 'Exercicis - Taulell', l: [
-    {n: 1, e: '<ol><li>Quines coordenades té el centre de la cel·la H7?</li><li>En quina cel·la és el punt (128, 42)?</li></ol>', r: 'a) (75, 65) ; b) M5'},
-    {n: 2, e: '<p>El robot és al centre de R1, (15, 15), i mira cap al fons. Vol anar a P5, (50, 50), en línia recta. Calcula la distància i l\'angle de gir.</p>', r: 'D = 49,5 cm ; angle = 45° a la dreta', nota: '👣 Mira l\'<a href="#a6-g">exemple guiat</a>.'},
-    {n: 3, e: '<p>El robot és al centre de R2, (185, 15), i mira cap al fons. Vol anar a P8, (110, 50).</p><ol><li>Calcula la distància i l\'angle en línia recta.</li><li>Escriu la ruta amb girs de 90°.</li></ol>', r: 'a) 82,8 cm i 65° a l\'esquerra ; b) Avança 35 cm, gira 90° a l\'esquerra, avança 75 cm'},
-  ]},
-  e7: {nom: 'Exercicis - Sensors', l: [
-    {n: 1, e: '<p>El sensor d\'ultrasons rep l\'eco al cap de 1,2 ms. El so va a 340 m/s. A quina distància és la paret?</p>', r: 'd = 340 × 0,0012 / 2 = 0,204 m = 20,4 cm'},
-    {n: 2, e: '<p>L\'estat del sensor quad RGB és L2 L1 R1 R2. Passa\'l a decimal i digues cap a on ha de girar el robot:</p><ol><li>1100</li><li>0001</li><li>0110</li></ol>', r: 'a) 12, a l\'esquerra ; b) 1, molt a la dreta ; c) 6, recte'},
-    {n: 3, e: '<p>Un seguidor de línia té base = 30 rpm i factor = 0,3. La desviació és de -40. Calcula la velocitat de cada motor. Cap a on gira?</p>', r: 'esquerre = 30 - 0,3 × (-40) = 42 rpm ; dret = 30 + 0,3 × (-40) = 18 rpm. Gira a la dreta.'},
-  ]},
-  e8: {nom: 'Exercicis - Kit IoT', l: [
-    {n: 1, e: '<p>Del CyberPi surten, en cadena: sensor de distància, sensor de temperatura, un altre sensor de distància i controlador de LED. Quin número té cada mòdul a mBlock?</p>', r: 'Distància 1, temperatura 1, distància 2 i controlador de LED 1'},
-    {n: 2, e: '<p>La pinça amb la bobina pesen 80 g i el servo fa com a màxim 1500 g cm.</p><ol><li>Quin moment fa un braç horitzontal de 15 cm?</li><li>Quina és la llargada màxima del braç?</li></ol>', r: 'a) 1200 g cm: pot ; b) 1500 / 80 = 18,75 cm'},
-    {n: 3, e: '<p>Volem tancar la pinça suaument, de 90° a 35°, de 5 en 5 graus i esperant 0,05 s a cada pas. Quants passos fa? Quant tarda?</p>', r: '(90 - 35) / 5 = 11 passos ; 11 × 0,05 = 0,55 s'},
-  ]},
-  e9: {nom: 'Exercicis - IA', l: [
-    {n: 1, e: '<p>El sensor llegeix (60, 90, 170). El model té dos exemples: blava (40, 80, 180) i lila (140, 90, 170). Calcula les dues distàncies i digues de quin color és.</p>', r: 'Blava: 24,5 ; lila: 80. És blava.', nota: '👣 Mira l\'<a href="#a9-g">exemple guiat</a>.'},
-    {n: 2, e: '<p>Un model encerta 34 de 40 lectures.</p><ol><li>Quin percentatge d\'encerts té?</li><li>En una partida ha de llegir 7 bobines. Quants errors esperes?</li></ol>', r: 'a) 85 % ; b) 7 × 0,15 = 1,05: un error, aproximadament'},
-    {n: 3, e: '<p>El programa diu: si el resultat de la veu <b>és igual a</b> «endavant», avança. Dius «vés endavant» i no fa res. Per què? Com ho arregles?</p>', r: '«vés endavant» no és igual a «endavant». S\'ha de fer servir «conté».'},
-  ]},
-  e10: {nom: 'Exercicis - La partida', l: [
-    {n: 1, e: '<p>Els dos robots treballen alhora. Classificar una bobina costa 20 s, posar una lila costa 30 s (amb els dos robots) i aparcar, 10 s. L\'equip vol classificar 4 bobines, posar 1 lila i aparcar.</p><ol><li>Quant dura la partida?</li><li>Quants punts fa si tot surt bé?</li></ol>', r: 'a) 2 × 20 + 30 + 10 = 80 s ; b) 32 + 24 + 8 = 64 punts'},
-    {n: 2, e: '<p>Classificar una bobina (8 punts) surt bé el 90 % de les vegades i dura 18 s. Elevar-la (16 punts) surt bé el 50 % i dura 30 s.</p><ol><li>Quants punts esperats té cada opció?</li><li>Quants punts per segon?</li></ol>', r: 'a) 7,2 i 8 punts ; b) 0,40 i 0,27 punts per segon. Si falta temps, convé classificar.'},
-    {n: 3, e: '<p>R1 ha d\'aguantar la barrera mentre R2 posa la bobina lila. Com sap R2 quan pot entrar? Dona dues solucions. Què ha de fer R1 abans que acabi la partida?</p>', r: 'Amb un missatge sense fils entre els dos CyberPi, que la guia permet, o amb un temps pactat: els dos programes comencen alhora i R2 espera uns segons fixos. Abans del final, R1 ha de deixar anar la pala: si la barrera no queda tancada, la lila no puntua.'},
-  ]},
-  repas: {nom: 'Exercicis de repàs', l: [
-    {n: 1, t: 'a1-pu', tt: '1. El repte', e: '<p>Un equip classifica bé les 4 bobines vermelles i blaves, posa 1 lila, mou la verda i aparca els dos robots. Quants punts té?</p>', r: '32 + 24 - 8 + 8 = 56 punts'},
-    {n: 2, t: 'a2-mo', tt: '2. El robot', e: '<p>Explica la diferència entre els modes En viu i Carrega. Quin es fa servir a la partida?</p>', r: 'En viu necessita l\'ordinador connectat. Carrega desa el programa dins el CyberPi: és el de la partida.'},
-    {n: 3, t: 'a3-pr', tt: '3. Blocs', e: '<p>Un programa assigna a n el valor 8 i repeteix 4 vegades: mostra n i canvia n en -2. Què es veu a la pantalla? Quant val n al final?</p>', r: 'Es veu 8, 6, 4 i 2. Al final n = 0.'},
-    {n: 4, t: 'a4-g', tt: '4. Recta', e: '<p>Les rodes fan 6,5 cm de diàmetre. Quantes voltes i quants graus han de girar per avançar 45 cm?</p>', r: 'n = 45 / 20,42 = 2,20 voltes ; 793°'},
-    {n: 5, t: 'a5-g', tt: '5. Girs', e: '<p>Un robot amb una via de 12 cm i rodes de 6,5 cm de diàmetre gira 270°. Quina distància fa cada roda? Quants graus compta l\'encoder?</p>', r: 'arc = 28,27 cm ; 498°'},
-    {n: 6, t: 'a6-g', tt: '6. Taulell', e: '<p>El robot és a (30, 20) i mira cap al fons. Vol anar a (110, 80) en línia recta. Calcula la distància i l\'angle.</p>', r: 'D = 100 cm ; angle = 53,1° a la dreta'},
-    {n: 7, t: 'a7-li', tt: '7. Sensors', e: '<p>Un seguidor de línia té base = 40 rpm, factor = 0,4 i desviació = 50. Calcula la velocitat de cada motor. Cap a on gira?</p>', r: 'esquerre = 20 rpm ; dret = 60 rpm. Gira a l\'esquerra.'},
-    {n: 8, t: 'a8-br', tt: '8. Kit IoT', e: '<p>Un braç de 20 cm aguanta 60 g i forma 30° amb l\'horitzontal. Quin moment fa? El servo de 1500 g cm pot?</p>', r: 'M = 60 × 20 × cos 30° = 1039 g cm. Sí que pot.'},
-    {n: 9, t: 'a9-g', tt: '9. IA', e: '<p>El sensor llegeix (100, 140, 80). Exemples: verda (60, 150, 70) i vermella (190, 50, 50). De quin color és? Què ha de fer el robot?</p>', r: 'Verda: 42,4 ; vermella: 130,8. És verda: no l\'ha de moure.'},
-    {n: 10, t: 'a10-pl', tt: '10. Partida', e: '<p>Un equip fa cada tasca bé el 90 % de les vegades. Vol classificar 4 bobines i aparcar els dos robots. Calcula els punts màxims i els esperats.</p>', r: 'Màxim: 32 + 8 = 40 punts ; esperats: 40 × 0,9 = 36 punts'},
-  ]},
-};
-
-/* ---------- Dades: preguntes ràpides ---------- */
-const QZ = {
-  a1: [["Què vol dir que un robot és autònom?", ["Que segueix el seu programa sense que ningú el controli", "Que es controla amb el mòbil", "Que no necessita bateria"], "Durant la partida no es pot fer servir cap ordinador, mòbil ni comandament."],
-       ["Què val més?", ["Una bobina lila ben posada", "Una bobina vermella elevada", "Dos robots aparcats"], "La lila val 24 punts, perquè demana cooperar amb la barrera."],
-       ["Què hem de fer amb la bobina verda?", ["No moure-la de lloc", "Portar-la a R2", "Elevar-la"], "Si es mou, l'equip perd 8 punts. Tocar-la sense moure-la no resta."]],
-  a2: [["Quina peça executa el programa?", ["El CyberPi", "La roda boja", "El sensor d'ultrasons"], "El CyberPi és el cervell del robot."],
-       ["En quin mode funciona el robot sense ordinador?", ["Carrega", "En viu", "En tots dos"], "En mode Carrega el programa queda desat dins el CyberPi."],
-       ["Quin sensor mira cap a terra?", ["El quad RGB", "El d'ultrasons", "El giroscopi"], "Hi llegeix línies i colors."]],
-  a3: [["Quin bloc evita copiar els mateixos blocs moltes vegades?", ["repeteix", "si ... aleshores", "mostra"], "Una repetició executa els blocs de dins tantes vegades com vulguis."],
-       ["Per què serveix una variable?", ["Per guardar un valor que pot canviar", "Per connectar un sensor", "Per aturar els motors"], "El compte enrere fa servir una variable que baixa d'1 en 1."],
-       ["Com ha de començar el programa de la partida?", ["Quan es prem un botó del CyberPi", "Quan es fa clic a la bandera verda", "Quan s'encén el robot"], "La bandera verda necessita l'ordinador, i arrencar en encendre'l és perillós."]],
-  a4: [["Què compta l'encoder?", ["Els graus que gira la roda", "Els centímetres de la regla", "Els obstacles"], "Amb els graus i el perímetre, el robot calcula la distància."],
-       ["El robot sempre es queda curt. Quin factor de correcció hem d'aplicar?", ["Més gran que 1", "Més petit que 1", "Igual a 0"], "Distància volguda entre distància real: més gran que 1."],
-       ["Per què a molta velocitat hi ha més error?", ["Perquè les rodes rellisquen i el robot té inèrcia", "Perquè les rodes es fan grans", "Perquè l'encoder s'apaga"], "Arrencar i frenar fort fa relliscar les rodes."]],
-  a5: [["Com es mouen les rodes per girar damunt si mateix?", ["En sentits contraris", "En el mateix sentit", "Només una"], "Una va endavant i l'altra, enrere."],
-       ["Les rodes rellisquen. Quin mètode és més fiable?", ["El giroscopi", "L'encoder", "Tots dos igual"], "El giroscopi mesura el gir real del robot."],
-       ["Quants graus gira el robot a cada cantó d'un triangle equilàter?", ["120°", "60°", "90°"], "Gira l'angle exterior: 180° - 60°."]],
-  a6: [["On és l'origen de coordenades del taulell?", ["Al cantó de davant a l'esquerra, a R1", "Al centre", "A la plataforma lila"], "La x creix cap a la dreta i la y, cap al fons."],
-       ["Per què feim blocs propis?", ["Per reutilitzar-los i llegir millor el programa", "Perquè el robot vagi més ràpid", "Perquè gasten menys bateria"], "«anar a P8» s'entén tot sol."],
-       ["Tenim els girs de 90° ben ajustats. Quina ruta és més segura?", ["La de trams rectes i girs de 90°", "La diagonal amb un angle qualsevol", "La més ràpida"], "És més llarga, però fa moviments que ja hem provat."]],
-  a7: [["El robot s'ha d'aturar a 10 cm de la paret. Quin llindar posam?", ["Un poc més de 10 cm", "Exactament 0 cm", "Un poc menys de 10 cm"], "Mentre frena, el robot encara avança."],
-       ["L'estat és 0110. Què fa el robot?", ["Va recte", "Gira a la dreta", "S'atura"], "Els dos sensors del centre veuen la línia."],
-       ["Amb un factor massa gran, el seguidor de línia...", ["fa ziga-zaga", "va perfectament recte", "s'atura"], "Corregeix massa i es passa a cada costat."]],
-  a8: [["Com es connecten els mòduls mBuild?", ["En cadena, un darrere l'altre", "Cada un a un port diferent", "Amb Wi-Fi"], "Un sol port del CyberPi basta per a tota la cadena."],
-       ["Què necessita un servo del kit?", ["El seu controlador", "Un altre CyberPi", "Una pila de 9 V"], "El servo, el motor i la tira de LED no van directament a la cadena."],
-       ["Què passa si allargam el braç?", ["El servo ha de fer més moment", "El servo ha de fer menys moment", "No canvia res"], "El moment és la força per la distància."]],
-  a9: [["Què necessita un model de classificació per aprendre?", ["Exemples amb la seva etiqueta", "Un motor més potent", "Moltes línies de codi"], "Compara el que veu amb els exemples que li hem donat."],
-       ["El model falla quan hi ha poca llum. Què feim?", ["Afegim exemples amb poca llum", "Esborram tots els exemples", "Canviam les rodes"], "Els exemples s'han d'assemblar a la situació real."],
-       ["Quina IA pot funcionar durant la partida?", ["Una que s'executi dins el CyberPi", "Una que necessiti el portàtil", "Una controlada pel mòbil"], "El robot ha de ser autònom."]],
-  a10: [["Quan ha de tornar el robot a la sortida?", ["Amb temps de sobra, encara que falti feina", "Quan acabin els 2 minuts", "Quan ho digui l'àrbitre"], "Aparcar val 4 punts per robot i és molt segur."],
-        ["Quantes proves seguides ha de superar una missió abans de donar-la per bona?", ["Cinc o més", "Una", "Cap, si el codi és curt"], "Al concurs compta la fiabilitat."],
-        ["La posició de les bobines se sorteja. Què ha de fer el programa?", ["Llegir el color abans de decidir on va", "Suposar que P1 és vermella", "Esperar que algú ho digui"], "Per això el robot necessita el sensor de color."]],
-};
-
-/* ---------- Dades: pràctiques. Les 0 a 4 són les fitxes del curs ---------- */
-const PRAC = [
-  {t: 'El repte', d: '1 sessió', o: 'entendre què demana el concurs, com es puntua i organitzar l\'equip abans de tocar cap robot.', m: 'aquesta unitat i el diari de l\'equip.', p: ['Llegiu l\'apartat 1 i feu tres sortejos al simulador del taulell.', 'Provau partides diferents al simulador de puntuació.', 'Feu les activitats en equip i anotau-les al diari.'], a: [
-    [2, 'Explica amb les teves paraules què vol dir que un robot és <b>autònom</b>. Posa un exemple d\'una cosa que <b>no</b> podreu fer durant la partida.'],
-    [2, 'En una partida, el vostre equip aconsegueix això: 3 bobines vermelles o blaves ben col·locades a sota de la plataforma del seu color, 1 bobina blava a sota de la plataforma vermella, 1 bobina lila tombada però en part a sota de la plataforma lila (barrera tancada), el robot R1 aparcat i el robot R2 fora de la sortida. A més, R2 ha empès la bobina verda. <b>Calcula la puntuació</b> i mostra les operacions.'],
-    [2, 'Compara aquestes dues estratègies: (A) classificar les 4 bobines vermelles i blaves, posar les 2 lila a la zona lila i aparcar ; (B) elevar les 4 bobines vermelles i blaves als allotjaments i aparcar, sense fer les lila. Calcula els punts màxims de cada una. <b>Quina recomanaries</b> al vostre equip, tenint en compte la dificultat? Justifica-ho.'],
-    [2, 'Un equip ha construït un robot que, amb el braç plegat, fa 27 x 22 x 28 cm. Quan comença la partida, el braç es desplega i arriba als 40 cm de llargària. <b>Pot participar així?</b> Explica què hauria de canviar, si cal.'],
-    [2, 'Repartiu els rols de l\'equip i justificau per què cada persona és adequada per al seu: <b>programació R1</b>, <b>programació R2</b>, <b>disseny mecànic</b>, <b>capitania i estratègia</b> i <b>documentació</b>.']]},
-  {t: 'Primer contacte amb el mBot2', d: '1 sessió', o: 'conèixer les parts del robot, programar-lo amb mBlock 5 i carregar-hi un programa que funcioni sense ordinador.', m: 'mBot2 carregat, cable USB-C i ordinador amb mBlock 5.', p: ['Obriu mBlock 5, afegiu el dispositiu <b>CyberPi</b> i l\'extensió del <b>mBot2</b>. Connectau el robot amb el cable USB.', 'Feu un programa que, <b>quan es prem el botó A</b>, mostri el nom de l\'equip a la pantalla, faci un compte enrere de 10 a 0 (un número per segon) i, en acabar, posi els LED en verd.', 'Passau a mode <b>Carrega</b>, carregau el programa i desconnectau el cable. Comprovau que funciona sense ordinador.', 'Feu una captura del programa i enganxau-la al diari d\'enginyeria.'], a: [
-    [2, 'Relaciona cada component amb la seva funció: <b>encoder</b>, <b>sensor quad RGB</b>, <b>sensor d\'ultrasons</b>, <b>giroscopi</b> i <b>CyberPi</b>.<ol class="abc"><li>Mesura la distància a un objecte.</li><li>Compta les voltes de la roda.</li><li>Executa el programa i mostra informació.</li><li>Mesura l\'angle que gira el robot.</li><li>Detecta el color o la línia del terra.</li></ol>'],
-    [2, 'Explica per què al concurs heu de treballar en mode <b>Carrega</b> i no <b>En viu</b>. Quina norma del concurs incompliríeu si ho féssiu al revés?'],
-    [3, 'Escriu l\'<b>algorisme</b> del programa del pas 2 en forma de llista de passos numerats. Indica quin bloc fa servir una <b>repetició</b> i quantes vegades es repeteix.'],
-    [3, 'Al concurs, dos membres de l\'equip han de prémer alhora el botó de cada robot quan l\'àrbitre dona el senyal. Si un robot arrenca abans d\'hora, es repeteix la sortida i, la segona vegada, l\'equip perd 8 punts. Proposa <b>com programaríeu l\'arrencada</b> perquè el robot no surti per error i explica per què la vostra solució és segura.']]},
-  {t: 'Moure\'s en línia recta', d: '1 sessió', o: 'fer que el robot avanci una distància exacta, mesurar-ne l\'error i corregir-lo.', m: 'mBot2, peu de rei, cinta mètrica i cinta adhesiva.', p: ['Mesurau la roda i marcau la sortida amb cinta.', 'Programau el bloc d\'avançar una distància i carregau-lo.', 'Feu les proves sempre des del mateix punt i mesurau <b>des de la mateixa part del robot</b>.', 'Anotau els resultats abans de canviar res.'], a: [
-    [2, 'Mesurau el <b>diàmetre de la roda</b> del mBot2 amb el peu de rei i calculau-ne el <b>perímetre</b> en centímetres.'],
-    [2, 'Quantes <b>voltes</b> ha de fer la roda perquè el robot avanci 50 cm? I quants <b>graus</b> ha de girar? Mostra les operacions.'],
-    [3, '<b>Experiment.</b> Programau el robot perquè avanci 50 cm a velocitat mitjana i feu <b>5 proves</b>. Anotau la distància real i l\'error absolut de cada una. Calculau l\'<b>error mitjà</b> i l\'<b>error relatiu</b> mitjà.<table class="taula full5"><tr><th>Prova</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Mitjana</th></tr><tr><td class="tip">Real (cm)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="tip">Error (cm)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>'],
-    [1, 'Repetiu 2 proves a <b>velocitat alta</b> i 2 a <b>velocitat baixa</b>. Quina és més precisa? Per què creus que passa?'],
-    [2, '<b>Repte.</b> Aconseguiu que el robot s\'aturi a 50 cm amb un error <b>menor d\'1 cm</b> en 3 proves seguides. Explicau quina correcció heu aplicat i el resultat.']]},
-  {t: 'Girs exactes', d: '1 sessió', o: 'fer girs de 90° fiables i comparar dues maneres de controlar-los.', m: 'mBot2, regle, transportador de paper i cinta adhesiva.', p: ['Mesurau la via, d\'un centre de roda a l\'altre.', 'Posau el transportador de paper davall el robot.', 'Programau primer el gir amb el bloc de graus i després amb el giroscopi.', 'Triau un mètode i provau-lo amb el quadrat.'], a: [
-    [2, 'Mesurau la <b>via</b> del vostre robot. Calculau quina distància recorre cada roda en un gir de <b>90°</b>.'],
-    [3, '<b>Experiment.</b> Feu 4 girs de 90° amb el bloc de gir del mBot2 (encoder). Després de cada gir, mostrau a la pantalla l\'<b>angle del giroscopi</b> i comprovau-lo amb el transportador. Anotau els valors i calculau l\'error mitjà.<table class="taula full5"><tr><th>Gir</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Error mitjà</th></tr><tr><td class="tip">Angle (°)</td><td></td><td></td><td></td><td></td><td></td></tr></table>'],
-    [2, 'Programau un <b>gir de 90° amb el giroscopi</b>: posar l\'angle a zero, girar fins que l\'angle arribi a 90° i aturar. Si el robot es passa, explicau per què passa i proposau una manera d\'evitar-ho.'],
-    [3, '<b>Repte del quadrat.</b> Feu que el robot dibuixi un quadrat de 40 cm de costat i torni al punt de sortida. Mesurau a quina distància acaba del punt inicial. Explicau per què els errors petits de cada gir <b>s\'acumulen</b> i quin mètode de gir heu triat per al concurs.']]},
-  {t: 'Navegar pel taulell', d: '1 sessió', o: 'convertir posicions del taulell en moviments del robot i resoldre el primer mini-repte.', m: 'mBot2, taulell o cinta adhesiva per marcar-lo a terra, i una bobina o un objecte semblant.', p: ['Marcau a terra la zona R1 i la posició P3.', 'Calculau la ruta al paper abans de programar.', 'Creau els blocs propis i provau-los <b>per separat</b>.', 'Uniu-los al programa principal.'], a: [
-    [2, 'Escriu les coordenades (x, y) del <b>centre de la sortida R1</b>, del <b>centre de la sortida R2</b> i de les posicions <b>P1, P3, P6 i P8</b>.'],
-    [2, 'La posició P3 és a (90, 30). En quina <b>cel·la</b> o cel·les del taulell cau? Explica per què la resposta no és una sola cel·la.'],
-    [3, 'El robot surt del centre de R1, mirant cap al fons, i ha d\'arribar a P3. Compara dues rutes. <b>Ruta A:</b> girar i anar en línia recta. Calcula la distància i l\'angle. <b>Ruta B:</b> avançar fins a y = 30 cm, girar 90° a la dreta i avançar en x. Calcula les distàncies. <b>Quina és més fiable</b> amb el vostre robot? Justifica-ho amb el que has après a les pràctiques 2 i 3.'],
-    [3, '<b>Mini-repte.</b> Col·locau una bobina a P3. Creau els blocs propis «anar a P3» i «tornar a R1» i feu un programa que surti de R1, toqui la bobina i torni a <b>aparcar completament dins R1</b>. Es valora: arriba a P3 (1 punt), aparca dins R1 (1 punt) i els blocs propis estan ben fets i ben anomenats (1 punt).']]},
-  {t: 'No xocar: ultrasons', d: '1 sessió', o: 'fer que el robot s\'aturi a una distància exacta d\'un obstacle.', m: 'mBot2, una capsa que faci de paret i cinta mètrica.', p: ['Feu un programa que mostri contínuament la distància a la pantalla.', 'Comparau la lectura amb la cinta mètrica a 10, 20, 40 i 80 cm.', 'Programau: avança fins que la distància sigui més petita que el llindar i atura\'t.', 'Ajustau el llindar per quedar a 10 cm.'], a: [
-    [2, 'Feu una taula amb la distància real i la distància llegida a <b>10, 20, 40 i 80 cm</b>. On és més gran l\'error?'],
-    [2, 'Posau davant el sensor una capsa plana, una capsa <b>inclinada 45°</b> i un tros de roba. Què llegeix en cada cas? Explica-ho pensant en com rebota el so.'],
-    [3, 'Programau l\'aturada a <b>10 cm</b> de la paret. Feu 3 proves, amb la paret en un lloc diferent cada vegada, i anotau a quina distància s\'atura. Quin llindar heu fet servir? Per què no és 10?'],
-    [3, '<b>Repte.</b> El robot avança i, quan troba un obstacle, l\'esquiva i continua en la mateixa direcció. Entrega l\'algorisme i una captura del programa.']]},
-  {t: 'Línia i colors', d: '2 sessions', o: 'seguir una línia i reconèixer el color d\'una bobina.', m: 'mBot2, circuit de cinta negra i cartolines o bobines de color vermell, blau, lila i verd.', p: ['Calibrau el sensor amb un <b>doble clic</b> al seu botó: moveu-lo damunt el fons i la línia fins que els LED deixin de parpellejar.', 'Mostrau a la pantalla l\'estat de 0 a 15 i moveu el robot amb la mà damunt la línia.', 'Programau el seguidor per casos i, després, el proporcional.', 'Llegiu els colors amb la bobina a menys de 15 mm del sensor.'], a: [
-    [2, 'Anota l\'estat que mostra la pantalla en 5 posicions del robot. Passa\'l a binari i digues quins sensors veuen la línia.'],
-    [3, 'Programau un seguidor de línia que faci <b>una volta completa</b>. Mesurau el temps de 3 voltes i calculau la mitjana.'],
-    [2, 'Canviau al seguidor <b>proporcional</b>. Provau 3 factors diferents amb la mateixa velocitat i feu una taula: factor, temps i com es mou.'],
-    [3, '<b>Repte.</b> El robot llegeix el color d\'una bobina i ho diu amb els LED: vermell, blau, lila o verd. Feu <b>5 lectures de cada color</b> i calculau el percentatge d\'encerts.']]},
-  {t: 'La primera cadena mBuild', d: '1 sessió', o: 'connectar mòduls del kit AI & IoT Scientist i programar una alerta.', m: 'CyberPi, sensor de temperatura amb sonda, controlador i tira de LED, cables mBuild i un got d\'aigua tèbia.', p: ['Connectau els mòduls en cadena amb el <b>CyberPi apagat</b>: mirau l\'orientació del connector i no el forceu.', 'Afegiu a mBlock les extensions dels mòduls.', 'Mostrau la temperatura a la pantalla, un cop per segon.', 'Afegiu-hi l\'alerta amb un condicional.'], a: [
-    [2, 'Dibuixa la <b>cadena</b> que heu muntat, amb el nom i el número de cada mòdul. Quins mòduls són <b>sensors</b> i quins fan alguna cosa (<b>actuadors</b>)?'],
-    [2, 'Posau la sonda a l\'aigua tèbia i anotau la temperatura cada 10 s durant un minut. Fes-ne la <b>gràfica</b>.'],
-    [3, 'Programau l\'<b>alerta</b>: verd per davall de 28 °C i vermell amb so per damunt. Entrega l\'algorisme i una captura.'],
-    [3, '<b>Repte.</b> Prop de 28 °C la llum canvia contínuament. Feu servir <b>dos llindars</b>, un per encendre l\'alerta i un altre per apagar-la, i explica per què funciona millor.']]},
-  {t: 'La pinça', d: '2 sessions', o: 'dissenyar, programar i provar una pinça que agafi una bobina sense tombar-la.', m: 'mBot2, servo, cartó o peces impreses en 3D o tallades amb làser, una bobina i una balança.', p: ['Pesau i mesurau la bobina.', 'Dissenyau la pinça i feu primer un <b>prototip de cartó</b>.', 'Trobau els angles d\'obrir i de tancar, de 5 en 5 graus.', 'Creau els blocs propis «obrir pinça» i «tancar pinça».'], a: [
-    [2, 'Dibuixa la pinça amb les <b>mides en mm</b> i marca-hi el servo, l\'eix i el punt on agafa la bobina.'],
-    [2, 'Pesa la pinça amb la bobina i mesura el braç. Calcula el <b>moment</b> que ha de fer el servo i compara\'l amb el màxim, 1500 g cm.'],
-    [3, 'Feu <b>10 intents</b> d\'agafar la bobina i portar-la 30 cm. Anotau quants surten bé i calculau la <b>fiabilitat</b>. Millorau una cosa i repetiu-ho.'],
-    [3, '<b>Repte.</b> Des de R1, agafau la bobina de P1, deixau-la a sota de la plataforma vermella i tornau a aparcar. Es valora: l\'agafa (1 punt), la classifica dreta (1 punt) i aparca (1 punt).']]},
-  {t: 'Entrena una IA', d: '1 sessió', o: 'crear un classificador de colors, mesurar-ne la fiabilitat i decidir si serveix per a la partida.', m: 'mBot2, bobines dels quatre colors i un llum.', p: ['Llegiu els valors R, G i B de cada bobina a mBlock.', 'Repetiu les lectures amb la llum encesa, apagada i a contrallum.', 'Desau els exemples en llistes.', 'Programau la distància i triau l\'exemple més proper.'], a: [
-    [2, 'Feu una <b>taula d\'exemples</b> amb 3 lectures RGB de cada color, amb llums diferents.'],
-    [3, 'Llegiu una bobina nova i calculau <b>a mà</b> la distància a un exemple de cada color. Quin color tria el model? L\'encerta?'],
-    [3, 'Provau el classificador amb <b>20 lectures</b>. Feu una taula amb el color real i el que diu el model. Quin percentatge encerta? Quins dos colors confon més?'],
-    [2, 'Comparau aquest classificador amb el <b>reconeixement de veu</b> i amb <b>Teachable Machine</b>. Quins podríeu fer servir durant la partida? Per què?']]},
-  {t: 'La partida', d: '3 sessions', o: 'unir tots els blocs en una estratègia, provar-la amb els dos robots i millorar-la amb dades.', m: 'els dos robots, el taulell complet, set bobines, cronòmetre i full de puntuació.', p: ['Triau l\'estratègia amb el planificador de l\'apartat 10.', 'Uniu els blocs propis de cada robot en un programa principal curt.', 'Jugau <b>5 partides senceres</b> amb sorteig, sense tocar els robots.', 'Canviau <b>una sola cosa</b> i tornau a jugar-ne 5.'], a: [
-    [2, 'Dibuixa el <b>diagrama de temps</b> dels dos robots, de 0 a 120 s. Marca-hi quan han de tornar a la sortida.'],
-    [2, 'Escriu el programa principal de cada robot fent servir només <b>blocs propis</b> i condicionals.'],
-    [3, 'Omple el full de puntuació de <b>5 partides</b>: punts, durada i què ha fallat. Calcula la mitjana i compara-la amb els punts esperats.'],
-    [3, 'Aplicau una millora, jugau 5 partides més i calculau el <b>percentatge de millora</b>. Presentau-ho en 3 minuts, com si fóssiu davant del tribunal.']]},
-];
-
-/* ---------- Dades: diari d'enginyeria (lliurable) ---------- */
-const ITI = {
-  b: ['Itinerari Bàsic', 6, [
-    [1, '<b>El robot.</b> Dibuixa el vostre robot o enganxa\'n una foto i posa nom a sis parts. Digues per què serveix cada una.'],
-    [1, '<b>El repte.</b> Tria una partida del simulador de puntuació i calcula\'n els punts, amb les operacions.'],
-    [1.5, '<b>La recta.</b> Copia la taula de les 5 proves de la pràctica 2. Calcula l\'error mitjà i explica què heu canviat per reduir-lo.'],
-    [1.5, '<b>El programa.</b> Entrega una captura del programa que va a P3 i torna a R1. Explica amb una frase què fa cada bloc.'],
-    [1, '<b>El procés.</b> Explica un problema real que heu tingut, la causa i com l\'heu resolt.']]],
-  i: ['Itinerari Intermedi', 8, [
-    [1.5, '<b>Moviment.</b> Presenta en una taula els errors de la recta i del gir de 90°, abans i després de corregir-los. Calcula l\'error relatiu.'],
-    [1.5, '<b>Navegació.</b> Dibuixa el taulell a escala 1:10 amb la ruta d\'un robot fins a dues bobines. Escriu les coordenades, les distàncies i els girs.'],
-    [2, '<b>Sensors.</b> Explica com distingeix el vostre robot una bobina vermella, una blava i la verda. Inclou l\'algorisme amb condicionals i el percentatge d\'encerts.'],
-    [2, '<b>La pinça.</b> Entrega el dibuix acotat en mm, el càlcul del moment del servo i la fiabilitat en 10 intents.'],
-    [1, '<b>El procés.</b> Explica dues versions del robot o del programa i què va millorar entre l\'una i l\'altra.']]],
-  a: ['Itinerari Avançat', 10, [
-    [1.5, '<b>Decisions de disseny.</b> Compara dues alternatives de pinça o de braç amb tres criteris. Justifica la vostra amb el càlcul del moment i el plànol acotat en mm.'],
-    [2, '<b>Control.</b> Explica el seguidor proporcional amb un exemple numèric. Presenta una taula amb almenys 3 factors i tria\'n un amb dades.'],
-    [2, '<b>IA.</b> Entrega la taula d\'exemples del classificador, una distància calculada pas a pas i el percentatge d\'encerts amb dues llums diferents.'],
-    [2, '<b>Estratègia.</b> Fes el diagrama de temps dels dos robots, calcula els punts esperats de dues estratègies i justifica quina jugareu.'],
-    [1.5, '<b>Millora amb dades.</b> Compara 5 partides abans i 5 després d\'un canvi: mitjana, percentatge de millora i conclusió.'],
-    [1, '<b>La defensa.</b> Respon una pregunta tècnica del professor sobre una part que <b>no</b> hagis fet tu.']]],
-};
-
 const CAMI = [['a1', 'El repte', 'El concurs, el taulell i els punts'], ['a2', 'El robot', 'Parts del mBot2 i mBlock'], ['a3', 'Primers blocs', 'Pantalla, LED, repetir i decidir'], ['a4', 'Línia recta', 'Voltes, distància i error'], ['a5', 'Girs', 'Encoder i giroscopi'], ['a6', 'Taulell', 'Coordenades i blocs propis'], ['a7', 'Sensors', 'Ultrasons, línia i color'], ['a8', 'Kit IoT', 'Cadena mBuild, servo i pinça'], ['a9', 'IA', 'Veu, models i colors'], ['a10', 'La partida', 'Estratègia, cooperació i proves']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. El repte', a2: '2. El robot', a3: '3. Primers blocs', a4: '4. Línia recta', a5: '5. Girs', a6: '6. Taulell', a7: '7. Sensors', a8: '8. Kit IoT', a9: '9. IA', a10: '10. La partida', repas: 'Exercicis de repàs', lliurables: 'Diari d\'enginyeria'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10'];
+const TITOL = {inici: 'Portada', a1: '1. El repte', a2: '2. El robot', a3: '3. Primers blocs', a4: '4. Línia recta', a5: '5. Girs', a6: '6. Taulell', a7: '7. Sensors', a8: '8. Kit IoT', a9: '9. IA', a10: '10. La partida'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
@@ -1420,47 +1198,6 @@ $('#figTanca').addEventListener('click', () => $('#dlgFig').close());
 document.addEventListener('click', e => {
   const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
   $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
-});
-
-
-/* ---------- Exercicis ---------- */
-$$('[data-exs]').forEach(d => {
-  const [bloc, rangs] = d.dataset.exs.split(':');
-  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
-  const B = EX[bloc];
-  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
-  const h = sel.map(x => {
-    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
-    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
-    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
-    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
-    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
-  }).join('');
-  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
-  d.className = 'exbloc';
-  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt || d.dataset.tit ? B.nom + '' + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('.mres'); if (!b) return;
-  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
-  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
-});
-
-/* ---------- Preguntes ràpides ---------- */
-$$('[data-quiz]').forEach(d => {
-  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
-  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
-    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
-    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
-  }).join('') + '</ol>';
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
-  const li = b.closest('li'), ok = b.dataset.ok === '1';
-  b.classList.add(ok ? 'ok' : 'ko');
-  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
-  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
-  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
 });
 
 
@@ -1558,7 +1295,7 @@ function taulell(o = {}) {
   let h = '<rect x="0" y="0" width="200" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>';
   let g = ''; for (let i = 1; i < 20; i++) g += `M${i * 10} 0V100`; for (let i = 1; i < 10; i++) g += `M0 ${i * 10}H200`;
   h += `<path d="${g}" stroke="#d9d9d9" stroke-width=".35" fill="none"/>`;
-  [[0, 'R1'], [170, 'R2']].forEach(([x, t]) => { h += `<rect x="${x + .6}" y="70" width="29.4" height="29.4" fill="#eeeeee" stroke="#000" stroke-width=".8" stroke-dasharray="2.5 1.6"/>` + ttx(x ? 195 : 5, 76, t, {fs: 5.5}); });
+  [[0, 'R1'], [170, 'R2']].forEach(([x, t]) => { h += `<rect x="${x + .6}" y="70" width="29.4" height="29.4" fill="#eeeeee" stroke="#000" stroke-width=".8" stroke-dasharray="2.5 1.6"/>` + ttx(x ? 195 : 5, 97.6, t, {fs: 5.5}); });
   if (!o.net) h += `<path d="${CINTA}" fill="none" stroke="#222" stroke-width="1.9" stroke-linecap="square"/>`;
   if (!o.net) PLAT.forEach(([c, x, w, a]) => { h += `<rect x="${x}" y="0.6" width="${w}" height="${a}" fill="${COL[c][0]}" fill-opacity=".28" stroke="${COL[c][0]}" stroke-width="1.2"/>`; });
   if (!o.net) h += `<rect x="171" y="1.2" width="9" height="14.6" fill="#e2c08d" stroke="#000" stroke-width=".6"/><path d="M175 17H199.4" stroke="${LILA}" stroke-width="2"/>`;
@@ -1578,12 +1315,14 @@ const TIP = {
   dre: ['mo', v => ['gira a la dreta', v, 'graus'], 90], esq: ['mo', v => ['gira a l\'esquerra', v, 'graus'], 90],
   esp: ['co', v => ['espera', v, 'segons'], 1], rep: ['co', v => ['repeteix', v, 'vegades'], 2, 1],
   obre: ['my', () => ['obrir pinça']], tanca: ['my', () => ['tancar pinça']], c1: ['my', () => ['anar a P8']], c2: ['my', () => ['tornar a R1']],
+  c3: ['my', () => ['portar a la vermella']], c4: ['my', () => ['portar a la blava']],
+  sv: ['co', () => ['si la bobina és vermella'], 0, 1], sb: ['co', () => ['si la bobina és blava'], 0, 1],
 };
-const NPAL = {fwd: 'avança', back: 'retrocedeix', dre: 'gira a la dreta', esq: 'gira a l\'esquerra', esp: 'espera', rep: 'repeteix', obre: 'obrir pinça', tanca: 'tancar pinça', c1: 'anar a P8', c2: 'tornar a R1'};
+const NPAL = {fwd: 'avança', back: 'retrocedeix', dre: 'gira a la dreta', esq: 'gira a l\'esquerra', esp: 'espera', rep: 'repeteix', obre: 'obrir pinça', tanca: 'tancar pinça', c1: 'anar a P8', c2: 'tornar a R1', c3: 'portar a la vermella', c4: 'portar a la blava', sv: 'si és vermella', sb: 'si és blava'};
 function progLab(sel, cfg) {
   const E = $(sel); let id = 0, R = 0, corrent = 0, real = false, S = {}, vel = 1;
   E.classList.add('plab');
-  E.innerHTML = `<div class="plt"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>${cfg.t}</p><div class="fila"><div class="seg rp" role="group" aria-label="Repte">${cfg.reptes.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="${!i}">Repte ${i + 1}</button>`).join('')}</div></div></div>
+  E.innerHTML = `<div class="plt"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>${cfg.t}</p><div class="fila"><div class="seg rp" role="group" aria-label="Nivell">${cfg.reptes.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="${!i}">Nivell ${i + 1}</button>`).join('')}</div></div></div>
   <div class="plm"><svg viewBox="-12 -8 222 118" role="img" aria-label="Taulell amb el robot"></svg></div>
   <div class="plp"><b>Blocs</b><div class="pal">${cfg.pal.map(k => `<button type="button" data-k="${k}" class="${NEGRE[TIP[k][0]] ? 'neg' : ''}" style="--k:${CATB[TIP[k][0]]}">+ ${NPAL[k]}</button>`).join('')}</div><p class="mini">Prem un bloc per afegir-lo. Es posa a la pila que té el marc groc.</p></div>
   <div class="plc"></div>
@@ -1597,13 +1336,14 @@ function progLab(sel, cfg) {
   const hb = n => { const [c, f] = TIP[n.t], p = f(n.v), te = p.length > 1; const cap = p[0] + (te ? ` <input type="number" value="${n.v}" min="0" max="400" step="${n.t === 'esp' ? .5 : 1}" data-id="${n.id}" aria-label="${p[0]}"> ${p[2]}` : ''); const e = `<span class="ed"><button type="button" data-o="u" data-id="${n.id}" aria-label="Puja el bloc">▲</button><button type="button" data-o="d" data-id="${n.id}" aria-label="Baixa el bloc">▼</button><button type="button" data-o="x" data-id="${n.id}" aria-label="Lleva el bloc">✕</button></span>`;
     return n.c ? `<div class="bk h${NEGRE[c] ? ' neg' : ''}${act === n.id ? ' sel' : ''}" data-b="${n.id}" data-a="${n.id}" style="--k:${CATB[c]}"><span class="bt">${cap}${e}</span><div class="in">${n.c.map(hb).join('') || '<i>Buit</i>'}</div></div>` : `<div class="bk${NEGRE[c] ? ' neg' : ''}" data-b="${n.id}" style="--k:${CATB[c]}">${cap}${e}</div>`; };
   const blocs = () => { q('.plc').innerHTML = piles.map(([k, t]) => `<div class="pila prog${act === k ? ' sel' : ''}" data-a="${k}">${bk(k === 'main' ? 'ev' : 'my', (k === 'main' ? '' : 'defineix ') + t)}${P[k].map(hb).join('') || '<i>Encara no hi ha cap bloc</i>'}</div>`).join(''); };
-  const ini = () => { const r = cfg.reptes[R], [x, y, a] = r.ini || cfg.ini || [15, 15, 0]; S = {x, y, a, tr: [[x, y]], bob: (r.bob || []).map(([x, y, c]) => ({x, y, c, x0: x, y0: y})), pin: cfg.pin ? 2 : 0, duu: null, gir: 0, fet: 0, toc: false, ini: [x, y, a], para: 0}; corrent++; sortida(''); marca(0); dib(); };
+  const ini = cas => { const r = cfg.reptes[R], [x, y, a] = r.ini || cfg.ini || [15, 15, 0]; S = {x, y, a, tr: [[x, y]], bob: (cas || (r.casos || [])[0] || r.bob || []).map(([x, y, c]) => ({x, y, c, x0: x, y0: y})), pin: cfg.pin ? 2 : 0, duu: null, gir: 0, fet: 0, toc: false, ini: [x, y, a], para: 0}; corrent++; sortida(''); marca(0); dib(); };
   const sortida = (t, k) => { const s = q('.sor'); s.hidden = !t; s.className = 'nota sor' + (k ? ' ' + k : ''); s.innerHTML = t; };
   const marca = i => E.querySelectorAll('.plc .bk').forEach(b => b.classList.toggle('act', +b.dataset.b === i && !!i));
   const dib = () => { q('.plm svg').innerHTML = taulell({net: cfg.net, pos: !cfg.net}) + (cfg.reptes[R].dib || '') + `<path d="M${S.tr.map(([x, y]) => `${x.toFixed(1)} ${(100 - y).toFixed(1)}`).join('L')}" fill="none" stroke="${V}" stroke-width=".9" stroke-dasharray="2 1.4"/>` + S.bob.filter(b => b !== S.duu).map(b => bobina(b.x, b.y, b.c)).join('') + robot(S.x, S.y, S.a, {pin: S.pin}) + (S.duu ? bobina(S.duu.x, S.duu.y, S.duu.c) : ''); };
   const relatiu = b => { const dx = b.x - S.x, dy = b.y - S.y, s = Math.sin(S.a * RAD), c = Math.cos(S.a * RAD); return [dx * s + dy * c, dx * c - dy * s]; };
   const abs = (f, l) => { const s = Math.sin(S.a * RAD), c = Math.cos(S.a * RAD); return [S.x + f * s + l * c, S.y + f * c - l * s]; };
   const empeny = () => S.bob.forEach(b => { if (b === S.duu) { [b.x, b.y] = abs(12, 0); return; } const [f, l] = relatiu(b); if (Math.abs(l) < 9 && f < 11.6 && f > -9) { S.toc = true; [b.x, b.y] = abs(f > -2 ? 11.6 : -9, l); } });
+  const davant = () => S.bob.find(b => { const [f, l] = relatiu(b); return Math.abs(f - 12) < 3.5 && Math.abs(l) < 3.5; });
   const pausa = ms => new Promise(r => setTimeout(r, ms));
   /* mou el robot d cm i g graus, a trossos */
   async function mou(d, g, tk) {
@@ -1620,16 +1360,27 @@ function progLab(sel, cfg) {
       if (tk !== corrent) return false; if (niv < 9) marca(n.id); const v = +n.v || 0; let ok = true;
       if (n.t === 'fwd') ok = await mou(v, 0, tk); else if (n.t === 'back') ok = await mou(-v, 0, tk); else if (n.t === 'dre') ok = await mou(0, v, tk); else if (n.t === 'esq') ok = await mou(0, -v, tk);
       else if (n.t === 'esp') { S.para++; await pausa(vel ? Math.min(v, 3) * 350 : 0); } else if (n.t === 'rep') { for (let i = 0; i < Math.min(v, 50) && ok; i++) ok = await corre(n.c, tk, niv + 1); }
-      else if (n.t === 'c1' || n.t === 'c2') { S[n.t] = 1; ok = niv < 6 && await corre(P[n.t], tk, niv + 1); }
-      else if (n.t === 'tanca') { const b = S.bob.map(b => [b, ...relatiu(b)]).filter(([, f, l]) => Math.abs(f - 12) < 3.5 && Math.abs(l) < 3.5)[0]; S.pin = 1; if (b) { S.duu = b[0]; empeny(); } dib(); await pausa(vel ? 300 : 0); }
+      else if (/^c\d$/.test(n.t)) { S[n.t] = 1; ok = niv < 6 && await corre(P[n.t], tk, niv + 1); }
+      else if (n.t === 'sv' || n.t === 'sb') { const b = S.duu || davant(); if (b && 's' + b.c === n.t) ok = await corre(n.c, tk, niv); }
+      else if (n.t === 'tanca') { const b = davant(); S.pin = 1; if (b) { S.duu = b; empeny(); } dib(); await pausa(vel ? 300 : 0); }
       else if (n.t === 'obre') { S.pin = 2; S.duu = null; dib(); await pausa(vel ? 300 : 0); }
       if (!ok) return false;
     } return true;
   }
   const te = (t, L) => (L ? [L] : Object.values(P)).some(l => l.some(n => n.t === t || n.c && te(t, n.c)));
   const compta = L => L.reduce((s, n) => s + 1 + (n.c ? compta(n.c) : 0), 0);
-  async function executa() { ini(); const tk = corrent; if (!P.main.length) { sortida('Afegeix almenys un bloc a la pila.', 'ko'); return; } sortida('El robot s\'està movent...'); if (await corre(P.main, tk) && tk === corrent) { marca(0); const r = cfg.reptes[R].ok(S, {te, n: compta(P.main), P}); sortida(r === true ? '✔ Repte aconseguit!' + (cfg.reptes[R].be ? ' ' + cfg.reptes[R].be : '') : '✘ ' + r, r === true ? 'ok' : 'ko'); } }
-  const posa = i => { R = i; carrega(cfg.reptes[R].prog || cfg.prog); q('.rtx').innerHTML = `<b>Repte ${R + 1}.</b> ${cfg.reptes[R].t}`; blocs(); ini(); };
+  async function executa() {
+    const r = cfg.reptes[R], C = r.casos || [null];
+    for (let k = 0; k < C.length; k++) {
+      ini(C[k]); const tk = corrent, pre = C.length > 1 ? `<b>Sorteig ${k + 1} de ${C.length}.</b> ` : '';
+      if (!P.main.length) { sortida('Afegeix almenys un bloc a la pila.', 'ko'); return; }
+      sortida(pre + 'El robot s\'està movent...'); if (!await corre(P.main, tk) || tk !== corrent) return;
+      marca(0); const v = r.ok(S, {te, n: compta(P.main), P}); if (v !== true) { sortida(pre + '✘ ' + v, 'ko'); return; }
+      if (k < C.length - 1) await pausa(vel ? 900 : 0); if (tk !== corrent) return;
+    }
+    sortida('✔ Aconseguit!' + (r.be ? ' ' + r.be : ''), 'ok');
+  }
+  const posa = i => { R = i; carrega(cfg.reptes[R].prog || cfg.prog); q('.rtx').innerHTML = `<b>Nivell ${R + 1}.</b> ${cfg.reptes[R].t}`; blocs(); ini(); };
   E.addEventListener('click', e => {
     const b = e.target.closest('button'), a = e.target.closest('[data-a]');
     if (b && b.dataset.k) { dest().push(node([b.dataset.k])); if (TIP[b.dataset.k][3]) act = id; corrent++; blocs(); return; }
@@ -1646,17 +1397,67 @@ const dist = (a, b, x, y) => Math.hypot(a - x, b - y), angN = a => ((a % 360) + 
 /* Completament dins R1: també hi compten la pinça i les rodes. La cinta forma part de la sortida */
 const aparcat = S => { const a = S.a * Math.PI / 180, f = S.pin ? 14.6 : 9; return [[-7.6, f], [7.6, f], [-7.6, -6.5], [7.6, -6.5]].every(([l, d]) => { const x = S.x + d * Math.sin(a) + l * Math.cos(a), y = S.y + d * Math.cos(a) - l * Math.sin(a); return x > -.5 && x < 31 && y > -.5 && y < 31; }); };
 
-/* ---------- Fitxes de pràctiques ---------- */
-$$('[data-prac]').forEach(D => {
-  const p = PRAC[D.dataset.prac], n = D.dataset.prac;
-  D.innerHTML = `<article class="itin prac" id="prac${n}"><h3><span>🤖 Pràctica ${n} - ${p.t}</span><span>${p.d}</span></h3><div class="pcap"><p><b>Objectiu:</b> ${p.o}</p><p><b>Material:</b> ${p.m}</p></div><div class="ppas"><b>Passos</b><ol class="claus">${p.p.map(x => `<li>${x}</li>`).join('')}</ol></div><ol class="exs">${p.a.map(([v, e], i) => `<li><span class="n">${i + 1}.</span><div>${e}</div><span class="pt">${num(v, 2)} ${v === 1 ? 'punt' : 'punts'}</span></li>`).join('')}</ol><div class="tot"><button type="button" class="boto impr" data-n="${n}">🖨️ Imprimeix la pràctica</button><span>Total: ${num(p.a.reduce((s, x) => s + x[0], 0), 2)} punts</span></div></article>`;
+/* ---------- Reptes amb el robot, de més fàcil a més difícil ----------
+   [títol, nivell 1-5, missió, superat quan, punt de partida, pistes, un pas més] */
+const Q = bv('?'), EVA = bk('ev', 'quan es prem el botó ' + bv('A')), EVB = bk('ev', 'quan es prem el botó ' + bv('B')), ATURA = bk('mo', 'atura els motors');
+const led = c => bk('le', 'mostra el color ' + bv(c) + ' als LED'), espera = s => bk('co', 'espera ' + bv(s) + ' segons'), avanca = (d, r = 50) => bk('mo', 'avança a ' + bv(r) + ' rpm durant ' + bv(d) + ' cm'), gira = (c, g) => bk('mo', 'gira a ' + c + ' ' + bv(g) + ' graus'), meu = t => bk('my', t), def = t => bk('my', 'defineix <b>' + t + '</b>'), FALTA = t => bk('no', t);
+const REPTES = [null,
+  ['Hola, robot!', 1, 'Quan premis el botó A, el robot mostra el <b>nom de l\'equip</b> a la pantalla i encén els LED del vostre color.', 'Funciona amb el cable <b>desconnectat</b>, encara que apaguis i tornis a engegar el robot.', [EVA, bk('pa', 'mostra ' + Q), led('?')], ['Comprova que ets al mode <b>Carrega</b>.', 'Si no passa res, mira si el programa comença amb la bandera verda: ha de començar amb un botó.'], 'Fes que el botó B mostri un altre missatge.'],
+  ['El semàfor', 1, 'Els LED fan de semàfor: <b>verd</b> 3 segons, <b>groc</b> 1 segon, <b>vermell</b> 3 segons, i tornen a començar.', 'Fa <b>cinc cicles</b> seguits sense aturar-se.', [EVA, bc('co', 'per sempre', [led('verd'), espera(3), FALTA('Afegeix aquí els altres colors')])], ['Tot el que es repeteix va <b>dins</b> del bloc «per sempre».', 'Sense les esperes, els colors passen tan ràpid que no els veus.'], 'Mostra a la pantalla «Passa» o «Atura\'t» segons el color.'],
+  ['El compte enrere', 1, 'La pantalla compta de <b>10 a 0</b>, un número cada segon. En acabar, sona un so i els LED es posen verds.', 'Surten <b>tots</b> els números, també el 10 i el 0.', [EVA, bk('va', 'assigna a ' + bv('n') + ' el valor ' + bv(10)), bc('co', 'repeteix ' + Q + ' vegades', [bk('pa', 'mostra ' + bq('n', 'va')), FALTA('Què ha de passar abans de repetir?')]), led('verd')], ['Dins de la repetició fan falta tres coses: mostrar, esperar i <b>canviar n en -1</b>.', 'Si l\'últim número no surt, augmenta les repeticions.'], 'Canvia el color dels LED quan quedin 3 segons.'],
+  ['Llum automàtica', 2, 'El robot encén els LED <b>tot sol</b> quan hi ha poca llum i els apaga quan n\'hi ha prou.', 'Tapes el sensor amb la mà i s\'encenen; la treus i s\'apaguen, <b>cinc vegades</b> seguides.', [EVA, bc('co', 'per sempre', [bk('pa', 'mostra ' + bq('llum ambiental')), bsi('llum ambiental &lt; ?', [led('blanc')], [FALTA('I si hi ha llum?')])])], ['Primer mira a la pantalla quin valor surt <b>amb</b> la mà i <b>sense</b>. Posa el llindar enmig.', 'El condicional ha d\'anar dins de «per sempre»: si no, només ho comprova una vegada.'], 'Fes tres nivells: molta llum, poca i gairebé gens.'],
+  ['Arrencada segura', 2, 'El botó A <b>prepara</b> el robot (LED vermells). Només llavors, el botó B el fa <b>sortir</b> (LED verds). Si prems B sense preparar-lo, no passa res.', 'Prems B sense preparar i no es mou; prems A i després B, i surt.', [EVA, bk('va', 'assigna a ' + bv('preparat') + ' el valor ' + bv(1)), led('vermell'), EVB, bsi('preparat = ?', [led('verd'), FALTA('Què més ha de fer quan surt?')], null)], ['Al principi del programa, <b>preparat</b> ha de valer 0.', 'Torna a posar <b>preparat</b> a 0 quan el robot surti.'], 'Desa aquest programa: serà el <b>començament</b> de tots els altres. Al concurs, sortir abans d\'hora per segona vegada costa 8 punts.'],
+
+  ['Avança i atura\'t', 2, 'El robot surt d\'una marca i s\'atura damunt una altra que és a <b>50 cm</b>.', 'S\'atura a menys d\'<b>1 cm</b> de la marca, tres vegades seguides.', [EVB, espera(1), avanca('?'), ATURA], ['Prova\'l i mira on s\'atura. Si es queda curt, posa més centímetres; si es passa, menys.', 'Surt sempre del mateix lloc i mira sempre la mateixa part del robot.', 'Si cada vegada s\'atura en un lloc diferent, baixa la velocitat.'], 'Aconsegueix-ho també amb <b>100 cm</b>.'],
+  ['Anar i tornar', 2, 'El robot avança <b>100 cm</b>, espera 1 segon i torna a la sortida <b>sense girar</b>.', 'Torna a menys de <b>2 cm</b> del punt de sortida, tres vegades seguides.', [EVB, avanca(100), FALTA('Espera i torna')], ['Hi ha un bloc per <b>retrocedir</b>.', 'Si torna torçat, comprova que les rodes són netes i que cap cable les frega.'], 'Fes-ho dues vegades seguides amb <b>repeteix</b>.'],
+  ['Cambrer', 3, 'Posa una bobina <b>dreta</b> damunt del robot. Ha d\'avançar 60 cm i tornar sense que caigui.', 'La bobina no cau en <b>tres viatges</b> seguits.', [EVB, avanca(10, 20), avanca(40, '?'), avanca(10, 20), ATURA], ['El que fa caure la bobina són les <b>arrencades</b> i les <b>frenades</b>, no la velocitat.', 'Divideix el camí en tres trams: a poc a poc, més ràpid i a poc a poc.'], 'Quina velocitat màxima aguanta sense que caigui?'],
+
+  ['Un quart de volta', 2, 'El robot gira <b>90°</b> i mostra l\'angle del giroscopi a la pantalla. Prova-ho amb el bloc de graus i amb el giroscopi, i queda\'t amb el que surti millor.', 'Fa <b>quatre girs</b> seguits i queda mirant com al principi.', [EVB, bk('se', 'posa a zero l\'angle de gir'), bk('mo', 'gira a la dreta a ' + bv(25) + ' rpm'), bk('co', 'espera fins que ' + bq('angle de gir ≥ ?', 'op')), ATURA, bk('pa', 'mostra ' + bq('angle de gir'))], ['Posa l\'angle a zero <b>abans de cada gir</b>.', 'Si es passa, atura els motors uns graus abans o gira més a poc a poc.'], 'Guarda-ho en dos blocs propis: <b>girar dreta</b> i <b>girar esquerra</b>.'],
+  ['El quadrat', 3, 'El robot fa un <b>quadrat de 40 cm</b> i torna al punt de sortida.', 'Acaba a menys de <b>5 cm</b> d\'on ha sortit i mirant cap al mateix costat.', [EVB, bc('co', 'repeteix ' + Q + ' vegades', [avanca(40), FALTA('Aquí falta un bloc')])], ['Fes servir el gir que has ajustat al repte 9.', 'Si el quadrat no es tanca, corregeix primer el <b>gir</b> i després la distància.'], 'Fes un hexàgon canviant només dos números.'],
+  ['Eslàlom', 3, 'Posa <b>tres bobines</b> en fila, separades 40 cm. El robot hi passa fent ziga-zaga, sense tocar-les.', 'Passa les tres bobines sense tocar-ne cap, <b>tres vegades</b> seguides.', [def('passar una bobina'), gira('la dreta', '?'), avanca('?'), FALTA('Com torna a la línia?'), EVB, bc('co', 'repeteix ' + bv(3) + ' vegades', [meu('passar una bobina')])], ['Dibuixa el camí a terra amb el dit abans de programar.', 'Aconsegueix primer passar-ne <b>una</b> i acabar mirant recte. Després, repeteix.'], 'Torna fent el mateix eslàlom.'],
+
+  ['Toca P3 i torna a casa', 3, 'Des de R1, el robot toca una bobina que és a <b>P3</b> i torna a aparcar.', 'Toca la bobina i acaba <b>tot sencer dins R1</b>, tres vegades seguides.', [EVB, meu('anar a P3'), meu('tornar a R1'), def('anar a P3'), FALTA('Avança, gira i avança'), def('tornar a R1'), FALTA('El mateix camí, al revés')], ['Fes la ruta amb trams rectes i girs de 90°.', 'Prova cada bloc propi <b>tot sol</b> abans d\'unir-los.', 'Per tornar pots <b>retrocedir</b>: així no fa falta fer mitja volta.'], 'Fes la mateixa missió des de R2.'],
+  ['Evita la verda', 3, 'Hi ha una bobina a <b>P4</b>, una a <b>P8</b> i la verda a <b>P6</b>. Toca les dues primeres sense moure la verda i aparca.', 'La verda no es mou de lloc i el robot aparca, <b>tres vegades</b> seguides.', [EVB, meu('anar a P4'), meu('de P4 a P8'), meu('tornar a R1')], ['Mira el taulell des de dalt: quin camí no passa per damunt de P6?', 'Aprofita els blocs del repte 12 i crea\'n només un de nou cada vegada.'], 'Que un company canviï la verda de lloc i tu només hagis de tocar <b>un bloc</b>.'],
+
+  ['Atura\'t a 10 cm', 2, 'El robot avança i s\'atura <b>tot sol</b> a 10 cm d\'una paret, sigui on sigui.', 'S\'atura entre 9 i 11 cm amb la paret en <b>tres llocs</b> diferents.', [EVB, bk('mo', 'avança a ' + bv(30) + ' rpm'), bk('co', 'espera fins que ' + bq('distància (cm) &lt; ?')), ATURA], ['Mostra la distància a la pantalla per saber què veu el robot.', 'Mentre frena encara avança: el llindar ha de ser un poc <b>més gran</b> que 10.'], 'Quan trobi la paret, que l\'<b>esquivi</b> i continuï.'],
+  ['Troba la bobina', 3, 'Posa una bobina en qualsevol lloc a menys de 40 cm. El robot <b>gira a poc a poc</b> fins que la veu, s\'hi acosta i s\'atura a 5 cm.', 'La troba en <b>quatre posicions</b> diferents, sense tombar-la.', [EVB, bk('mo', 'gira a la dreta a ' + bv(10) + ' rpm'), bk('co', 'espera fins que ' + bq('distància (cm) &lt; 40')), ATURA, FALTA('Ara acosta-t\'hi')], ['Fes-ho en un espai buit: el sensor també veu parets i cames.', 'El sensor veu el <b>costat</b> de la bobina abans que el centre: gira uns graus més.'], 'Si fa una volta sencera i no veu res, que ho digui amb un so.'],
+  ['Segueix la línia', 3, 'El robot fa una <b>volta sencera</b> al circuit de cinta negra.', 'Fa <b>tres voltes</b> sense sortir-se\'n.', [EVB, bc('co', 'per sempre', [bsi('estat L1, R1 = 3 (11)', [bk('mo', 'avança a ' + bv(30) + ' rpm')], [FALTA('Cap a on ha de girar en cada cas?')])])], ['<b>Calibra</b> el sensor abans de començar, amb un doble clic al seu botó.', 'Mou el robot amb la mà damunt la línia i mira a la pantalla quin estat surt.', 'Quan funcioni per casos, passa al seguidor <b>proporcional</b> i ajusta el factor.'], 'Baixa el temps de la volta sense perdre la línia.'],
+  ['Digues el color', 3, 'El robot llegeix una bobina i posa els LED <b>del mateix color</b>: vermell, blau, lila o verd.', 'Encerta <b>cinc lectures seguides</b> de cada color.', [EVB, bc('co', 'per sempre', [bsi('el sensor R1 detecta vermell', [led('vermell')], [FALTA('Afegeix-hi els altres colors')])])], ['Posa la bobina a menys de <b>15 mm</b> del sensor.', 'Si falla, fes tres lectures i queda\'t amb la que es repeteix.'], 'Afegeix-hi un cinquè cas: <b>«no ho sé»</b>. És millor que equivocar-se.'],
+  ['La cruïlla', 4, 'El robot segueix la línia fins a un paper de color. Si és <b>vermell</b>, gira a l\'esquerra; si és <b>blau</b>, a la dreta. Després avança 20 cm i s\'atura.', 'Encerta el costat <b>sis vegades</b> seguides, canviant el color sense avisar.', [EVB, bc('co', 'repeteix fins que ' + bq('veu vermell o blau'), [meu('seguir la línia un poc')]), ATURA, bsi('el sensor R1 detecta vermell', [FALTA('Cap a on?')], [FALTA('I si no?')])], ['Uneix els programes dels reptes 16 i 17 en blocs propis.', 'Llegeix el color amb el robot <b>aturat</b>.'], 'Això és el que farà a la partida: <b>llegir i decidir</b>.'],
+
+  ['L\'alarma IoT', 3, 'Munta una cadena amb el sensor de temperatura i la tira de LED. Verd si tot va bé; <b>vermell i so</b> si fa massa calor.', 'L\'alarma salta quan escalfes la sonda amb la mà i s\'apaga quan es refreda.', [EVA, bc('co', 'per sempre', [bk('pa', 'mostra ' + bq('temperatura (°C)')), bsi('temperatura (°C) &gt; ?', [FALTA('Alarma')], [FALTA('Tot bé')]), espera(1)])], ['Connecta els mòduls amb el CyberPi <b>apagat</b>.', 'Mira primer quina temperatura marca i posa el llindar 2 graus per damunt.'], 'Envia l\'avís <b>sense fils</b> a un altre CyberPi de la classe.'],
+  ['Obre i tanca', 3, 'La pinça obre, agafa una bobina, la manté <b>10 segons</b> i la deixa dreta.', 'Ho fa <b>cinc vegades</b> seguides sense que caigui.', [def('obrir pinça'), bk('mo', 'servo ' + bv('S1') + ' a ' + Q + ' graus'), espera('0,5'), def('tancar pinça'), FALTA('El mateix, amb un altre angle')], ['Troba els dos angles provant de <b>5 en 5 graus</b>.', 'Si el servo tremola, està fent massa força: obre\'l un poc.', 'Agafa la bobina per la part <b>estreta</b> del mig.'], 'Tanca la pinça a poc a poc amb una <b>repetició</b>.'],
+  ['Els primers 8 punts', 4, 'Des de R1, agafa la bobina de <b>P1</b>, deixa-la a sota de la plataforma vermella i torna a aparcar.', 'La bobina queda <b>dreta</b> i el robot aparca, tres vegades seguides.', [EVB, meu('anar a P1'), meu('tancar pinça'), FALTA('Continua amb blocs propis')], ['Fes-ho primer al <b>simulador</b> d\'aquest apartat.', 'Atura\'t abans d\'arribar a la bobina: la pinça va per davant del robot.', 'Després d\'obrir la pinça, <b>retrocedeix</b> abans de girar.'], 'Fes el mateix amb la bobina a <b>P2</b>.'],
+
+  ['Obeeix la veu', 3, 'El robot entén tres ordres: <b>endavant</b>, <b>gira</b> i <b>enrere</b>.', 'Obeeix <b>sis ordres</b> seguides de dues persones diferents.', [EVA, bk('ia', 'reconeix la veu en ' + bv('català') + ' durant ' + bv(3) + ' segons'), bk('pa', 'mostra ' + bq('resultat de la veu')), bsi('resultat de la veu conté «endavant»', [avanca(20)], [FALTA('Les altres ordres')])], ['Fes servir <b>conté</b>, no «és igual a».', 'Mostra a la pantalla el text que ha entès.', 'Necessita Wi-Fi: per això <b>no</b> es pot fer servir al concurs.'], 'Afegeix-hi l\'ordre «balla» i inventa\'n la coreografia.'],
+  ['Entrena el robot', 4, 'El robot <b>aprèn</b> els colors amb els exemples que li mostres. Després, diu de quin color és una bobina nova.', 'Encerta <b>18 de 20</b> bobines, amb la llum encesa i apagada.', [def('desar un exemple'), bk('va', 'afegeix ' + bq('R, G i B del sensor') + ' a les llistes'), def('comparar amb l\'exemple i'), bk('va', 'assigna a ' + bv('diferència') + ' el valor ' + bq('|R - Rᵢ| + |G - Gᵢ| + |B - Bᵢ|', 'op')), bsi('diferència &lt; millor', [FALTA('Què ha de recordar el robot?')], null)], ['El robot ja fa els comptes: tu només has de dir-li que es quedi amb la diferència <b>més petita</b>.', 'Comença amb dos colors. Quan funcioni, afegeix els altres.', 'Si falla amb poca llum, dona-li <b>exemples amb poca llum</b>.'], 'Si la diferència més petita encara és molt gran, que digui <b>«no ho sé»</b>.'],
+
+  ['Quatre bobines', 5, 'El robot va a quatre posicions, <b>llegeix</b> cada bobina i la porta a la plataforma del seu color. Si és verda, no la toca.', 'Funciona amb <b>tres sortejos</b> diferents sense canviar el programa.', [EVB, meu('anar a P1'), meu('llegir i decidir'), meu('anar a P2'), meu('llegir i decidir'), FALTA('Continua')], ['Comença amb <b>una</b> bobina. Quan surti, afegeix la segona.', 'Tots els camins han d\'acabar en el <b>mateix punt</b>: així el següent sempre comença igual.'], 'Decideix l\'ordre: quines quatre posicions queden més a prop?'],
+  ['Contra rellotge', 5, 'El robot treballa fins que queda poc temps i torna a aparcar <b>encara que falti feina</b>.', 'Aparca abans dels <b>110 segons</b> en cinc partides seguides.', [EVB, bk('se', 'posa a zero el cronòmetre'), bc('co', 'repeteix fins que ' + bq('cronòmetre &gt; ?', 'op'), [meu('classificar la bobina següent')]), meu('tornar a R1'), ATURA], ['El robot només mira el rellotge <b>entre</b> bobina i bobina: deixa temps per acabar la que tingui a mitges.', 'Cronometra la tornada des del lloc més llunyà.'], 'Mostra a la pantalla els segons que queden.'],
+  ['Dos robots que es parlen', 5, 'R1 obre la <b>barrera</b> i avisa. R2 deixa la bobina <b>lila</b>, surt i respon. Llavors, R1 deixa anar la barrera.', 'La lila queda a lloc i la barrera <b>tancada</b>, tres vegades seguides.', [EVB, meu('obrir i aguantar la barrera'), bk('la', 'envia ' + bv('oberta') + ' per LAN'), FALTA('Espera la resposta i deixa anar la pala')], ['Prova primer només els missatges, amb els robots quiets i els LED.', 'Si el missatge no arriba, el robot no es pot quedar esperant per sempre: posa-hi un <b>temps màxim</b>.'], 'Fes una segona versió <b>sense missatges</b>, només amb temps pactats.'],
+  ['La partida', 5, 'Els dos robots juguen <b>120 segons</b> tots sols: surten alhora, classifiquen, cooperen amb la lila i aparquen.', '<b>Cinc partides</b> seguides amb sorteig, sense tocar els robots i amb els dos aparcats al final.', [EVB, meu('preparar'), meu('feina segura'), meu('feina difícil'), meu('tornar i aparcar')], ['Primer la feina que <b>sempre</b> surt. La difícil, al final.', 'Canvia <b>una sola cosa</b> cada vegada i torna a jugar cinc partides.', 'Desa una còpia de cada versió que funcioni.'], 'Millora la vostra marca. Ja esteu <b>a punt per al concurs</b>!'],
+];
+const NIVS = [['Bàsic', 6, 1, 13, 'El robot arrenca, es mou amb precisió i aparca.'], ['Intermedi', 8, 14, 21, 'Llegeix sensors, agafa bobines i fa els primers punts.'], ['Avançat', 10, 22, 27, 'Decideix, coopera i juga la partida sencera.']];
+const APTS = {1: 'a2', 2: 'a3', 6: 'a4', 9: 'a5', 12: 'a6', 14: 'a7', 19: 'a8', 22: 'a9', 24: 'a10'};
+let FETS = {}; try { FETS = JSON.parse(localStorage.getItem('mrReptes') || '{}'); } catch (e) {}
+const NOMN = ['', 'Molt fàcil', 'Fàcil', 'Mitjà', 'Difícil', 'Nivell concurs'];
+$$('[data-rep]').forEach(D => {
+  D.className = 'reps';
+  D.innerHTML = D.dataset.rep.split(' ').map(n => { const [t, k, m, ok, p, h, mes] = REPTES[n];
+    return `<article class="rep" id="repte-${n}"><h4><b class="rn">${n}</b><span class="rt">${t}</span><span class="rk" title="${NOMN[k]}"><i>${NOMN[k]}</i>${[1, 2, 3, 4, 5].map(i => `<s class="${i <= k ? 'p' : ''}"></s>`).join('')}</span></h4><div class="rc"><div class="re"><p class="rm">${m}</p><p class="rq"><b>Superat quan:</b> ${ok}</p><details><summary>💡 Pistes</summary><ul>${h.map(x => `<li>${x}</li>`).join('')}</ul></details><p class="rx"><b>Un pas més:</b> ${mes}</p></div><div class="rp"><b>Punt de partida</b><div class="prog">${p.join('')}</div></div></div><label class="chk rf"><input type="checkbox" data-fet="${n}"><span>Repte superat</span></label></article>`; }).join('');
 });
-$$('.impr').forEach(b => b.addEventListener('click', () => { const D = b.closest('[data-prac]'); D.classList.add('imp'); document.body.classList.add('imprac'); print(); D.classList.remove('imp'); document.body.classList.remove('imprac'); }));
+function comptaReptes() {
+  $$('[data-fet]').forEach(c => { c.checked = !!FETS[c.dataset.fet]; c.closest('.rep').classList.toggle('fet', c.checked); });
+  $('#nivs').innerHTML = NIVS.map(([t, m, a, b, d]) => { let f = 0, s = null; for (let i = a; i <= b; i++) { if (FETS[i]) f++; else if (!s) s = i; } const ap = s && APTS[Math.max(...Object.keys(APTS).map(Number).filter(x => x <= s))]; const tot = b - a + 1;
+    return `<div class="targ"><h4>${t}, fins a ${m}</h4><div class="cos"><p>${d}</p><div class="bar"><span style="width:${f / tot * 100}%"></span></div><p><b>${f} de ${tot}</b> reptes superats (del ${a} al ${b})</p>${s ? `<a class="boto" href="#${ap}-p">Ves al repte ${s}</a>` : '<b>✔ Nivell complet!</b>'}</div></div>`; }).join('');
+}
+document.addEventListener('change', e => { const n = e.target.dataset && e.target.dataset.fet; if (!n) return; if (e.target.checked) FETS[n] = 1; else delete FETS[n]; try { localStorage.setItem('mrReptes', JSON.stringify(FETS)); } catch (e) {} comptaReptes(); });
+comptaReptes();
 
 /* ---------- 1.2. El taulell i el sorteig ---------- */
 (() => {
   const B = ['v', 'v', 'b', 'b', 'l', 'l', 'g']; let S = [];
-  const txt = {p: '<b>Plataformes.</b> La vermella va de x = 20 a 40 cm i la blava, de x = 70 a 90 cm. A sota es classifiquen les bobines ; a dalt, en dos allotjaments a 10 cm d\'altura, s\'eleven. La lila és al cantó del fons, amb la <b>barrera</b> a davant.', r: '<b>Zones de sortida R1 i R2.</b> Mesuren 30 x 30 cm. Cada robot hi comença i hi ha d\'acabar <b>completament a dins</b> per aparcar.', b: '<b>Bobines.</b> 2 vermelles, 2 blaves, 2 lila i 1 verda. Se sortegen entre 8 posicions: sempre en queda <b>una de buida</b>.', n: '<b>Línies negres.</b> Són de cinta de 19 mm. Serveixen de <b>referència</b> per col·locar els objectes: el robot les pot seguir, però no és obligatori.'};
+  const txt = {p: '<b>Plataformes.</b> La vermella va de x = 20 a 40 cm i la blava, de x = 70 a 90 cm. A sota es classifiquen les bobines; a dalt, en dos allotjaments a 10 cm d\'altura, s\'eleven. La lila és al cantó del fons, amb la <b>barrera</b> a davant.', r: '<b>Zones de sortida R1 i R2.</b> Mesuren 30 x 30 cm. Cada robot hi comença i hi ha d\'acabar <b>completament a dins</b> per aparcar.', b: '<b>Bobines.</b> 2 vermelles, 2 blaves, 2 lila i 1 verda. Se sortegen entre 8 posicions: sempre en queda <b>una de buida</b>.', n: '<b>Línies negres.</b> Són de cinta de 19 mm. Serveixen de <b>referència</b> per col·locar els objectes: el robot les pot seguir, però no és obligatori.'};
   const sorteig = () => { const p = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - .5); S = B.map((c, i) => [p[i], c]).sort((a, b) => a[0] - b[0]); $('#svgTau').innerHTML = taulell() + S.map(([i, c]) => bobina(...POS[i], c)).join('') + robot(15, 15, 0) + robot(185, 15, 0); const buit = [0, 1, 2, 3, 4, 5, 6, 7].find(i => !S.some(s => s[0] === i)); $('#tauOut').innerHTML = `Posició buida: <b>P${buit + 1}</b>. Bobina verda: <b>P${S.find(s => s[1] === 'g')[0] + 1}</b>.<br>Bobines lila: <b>${S.filter(s => s[1] === 'l').map(s => 'P' + (s[0] + 1)).join(' i ')}</b>.`; };
   $('#tauS').onclick = sorteig; tria('#labTau [data-i]', 'i', k => { $('#tauInf').innerHTML = txt[k]; }); $('#tauInf').innerHTML = txt.p; sorteig();
 })();
@@ -1726,7 +1527,7 @@ const cyber = (lin = [], led = [], o = {}) => { const g = o.g || 1; return `<rec
     $('#roNo').textContent = num(n, 2); $('#roDo').textContent = num(d, 1) + ' cm';
     let h = '<rect width="600" height="230" fill="#fff"/>' + SV.w('M20 170H590', '#000', 3); for (let i = 0; i <= 110; i += 10) h += SV.w(`M${60 + i * k} 170v8`, '#000', 2) + SV.t(60 + i * k, 196, i, {fs: 13, fw: 400});
     h += SV.t(585, 220, 'Distància (cm)', {a: 'end', fs: 14}) + SV.w(`M60 166H${x}`, V, 7) + `<circle cx="60" cy="${170 - r}" r="${r}" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="4 4"/><g transform="translate(${x} ${170 - r}) rotate(${a})"><circle r="${r}" fill="#333" stroke="#000" stroke-width="3"/><circle r="${r * .62}" fill="#eee" stroke="#000" stroke-width="2"/><path d="M0 0V${r}" stroke="${V}" stroke-width="4"/><circle cx="0" cy="${r - 2}" r="5" fill="${V}"/></g>`;
-    $('#svgRo').innerHTML = h; $('#roO').innerHTML = `Perímetre: ${num(P, 1)} cm<br>L'encoder compta <b>${num(a, 0)}°</b><br>Distància: ${num(n, 2)} × ${num(P, 1)} = <b class="res">${num(D, 1)} cm</b>`;
+    $('#svgRo').innerHTML = h; $('#roO').innerHTML = `L'encoder compta <b>${num(a, 0)}°</b><br>El robot avança <b class="res">${num(D, 1)} cm</b>`;
   }
   ['#roN', '#roD'].forEach(i => $(i).addEventListener('input', pinta)); pinta();
 })();
@@ -1740,40 +1541,13 @@ const cyber = (lin = [], led = [], o = {}) => { const g = o.g || 1; return `<rec
     h += `<rect x="${X(59)}" y="38" width="${X(61) - X(59)}" height="176" fill="#d9ead3"/>` + SV.w(`M${X(60)} 38V214`, OK, 3) + SV.w('M50 214H540', '#000', 2.5); for (let i = 50; i <= 70; i += 2) h += SV.w(`M${X(i)} 214v6`, '#000', 2) + SV.t(X(i), 238, i, {fs: 13, fw: 400});
     h += SV.t(540, 262, 'cm', {a: 'end', fs: 14}); T.slice(-5).forEach((d, i) => { const y = 58 + i * 34; h += SV.t(34, y + 5, i + 1, {fs: 14}) + `<circle cx="${X(lim(d, 50, 70))}" cy="${y}" r="9" fill="${Math.abs(d - D) < 1 ? OK : V}" stroke="#000" stroke-width="2"/>`; });
     $('#svgEr').innerHTML = h; const L = T.slice(-5);
-    if (!L.length) { $('#erO').innerHTML = 'Fes 5 proves i mira on s\'atura el robot. La franja verda és l\'error de menys d\'1 cm.'; return; }
-    const mj = L.reduce((a, b) => a + b, 0) / L.length, er = L.reduce((a, b) => a + Math.abs(b - D), 0) / L.length;
-    $('#erO').innerHTML = `Distància mitjana: ${num(mj, 1)} cm<br>Error absolut mitjà: <b>${num(er, 1)} cm</b><br>Error relatiu mitjà: <b>${num(er / D * 100, 1)} %</b>${L.length === 5 ? `<br>Factor de correcció: 60 / ${num(mj, 1)} = <b>${num(D / mj, 3)}</b>` : ''}`;
+    if (!L.length) { $('#erO').innerHTML = 'Fes 5 proves i mira on s\'atura el robot. Dins la franja verda, falla menys d\'1 cm.'; return; }
+    const mj = L.reduce((a, b) => a + b, 0) / L.length;
+    const df = mj - D; $('#erO').innerHTML = `De mitjana s'atura a <b>${num(mj, 1)} cm</b><br>${Math.abs(df) < .4 ? 'Molt a prop del que volem ✔' : df > 0 ? 'Es passa: baixa el factor.' : 'Es queda curt: puja el factor.'}<br>${L.filter(d => Math.abs(d - D) < 1).length} de ${L.length} proves dins la franja verda`;
   }
   const llanca = n => { const [, b, s] = VEL[v]; for (let i = 0; i < n; i++) T.push(+(D * val('#erF') * b + s * lim(gauss(), -2, 2)).toFixed(1)); pinta(); };
   tria('#labEr [data-v]', 'v', x => { v = x; T = []; pinta(); }); $('#er1').onclick = () => { if (T.length >= 5) T = []; llanca(1); }; $('#er5').onclick = () => { T = []; llanca(5); }; $('#erF').addEventListener('input', () => { T = []; pinta(); }); pinta();
 })();
-
-function guiat(root, P, dib) {
-  const R = $(root); let k = 0;
-  const pts = R.querySelector('.gpunts');
-  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
-  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
-  function pinta() {
-    const [fase, tit, c, cos] = P[k];
-    R.querySelector('svg').innerHTML = dib(c);
-    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
-    renderTex(R.querySelector('.gcos'));
-    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
-    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
-  }
-  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
-  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
-  pinta();
-}
-
-
-const dRecta = ({d, n, g}) => `<rect width="300" height="300" fill="#fff"/><circle cx="90" cy="110" r="62" fill="#333" stroke="#000" stroke-width="3"/><circle cx="90" cy="110" r="42" fill="#eee" stroke="#000" stroke-width="2"/>` + fletxa(90, 110, 152, 110, V, 3) + fletxa(90, 110, 28, 110, V, 3) + SV.t(90, 100, 'd = 6,5 cm', {fs: 14}) + SV.w('M20 175H285', '#000', 3) + (d ? SV.w('M90 205H270M90 197v16M270 197v16', V, 3) + SV.t(180, 230, '80 cm', {c: V}) : '') + (n ? SV.t(215, 80, `${n} voltes`, {fs: 17}) : '') + (g ? SV.t(215, 110, `${g}°`, {fs: 17, c: V}) : '');
-guiat('#guiaRec', [
-  ['Dades', 'Què sabem?', {}, '<p>Volem que el robot avanci <b>80 cm</b>. La roda fa <b>6,5 cm</b> de diàmetre.</p><div data-tex="d=6{,}5\\ \\text{cm}\\qquad D=80\\ \\text{cm}"></div><p class="mini">Mesura la roda del teu robot amb el peu de rei: el valor pot canviar un poc.</p>'],
-  ['Perímetre', 'Quant avança en una volta?', {}, '<div data-tex="P=\\pi\\cdot d=\\pi\\cdot 6{,}5\\ \\text{cm}=\\boxed{20{,}42\\ \\text{cm}}"></div>'],
-  ['Voltes', 'Quantes voltes ha de fer?', {d: 1, n: '3,92'}, '<div data-tex="n=\\dfrac{D}{P}=\\dfrac{80\\ \\text{cm}}{20{,}42\\ \\text{cm}}=\\boxed{3{,}92\\ \\text{voltes}}"></div>'],
-  ['Graus', 'Què ha de comptar l\'encoder?', {d: 1, n: '3,92', g: '1410'}, '<p>Una volta són 360°. Feim servir totes les xifres de n:</p><div data-tex="\\alpha=n\\cdot 360^\\circ=3{,}918\\cdot 360^\\circ=\\boxed{1410^\\circ}"></div><p>Quan l\'encoder arriba a 1410°, el robot atura els motors.</p>'],
-], dRecta);
 
 /* ---------- 5.1. Encoder o giroscopi ---------- */
 (() => {
@@ -1786,19 +1560,12 @@ guiat('#guiaRec', [
   }
   function txt() {
     $('#giVo').textContent = val('#giV') + ' rpm'; $('#giSo').textContent = val('#giS') + ' %'; $('#giAo').textContent = val('#giA') + '°'; $('#giAw').hidden = m === 'e';
-    $('#giO').innerHTML = T.length ? `Girs: ${T.map(x => num(x, 1) + '°').join(' ; ')}<br>Error mitjà: <b>${num(T.reduce((s, x) => s + Math.abs(x - 90), 0) / T.length, 1)}°</b>` : 'Fes 4 girs i compara l\'error mitjà dels dos mètodes.';
+    $('#giO').innerHTML = T.length ? `Girs: ${T.map(x => num(x, 1) + '°').join('; ')}<br>Error mitjà: <b>${num(T.reduce((s, x) => s + Math.abs(x - 90), 0) / T.length, 1)}°</b>` : 'Fes 4 girs i compara l\'error mitjà dels dos mètodes.';
   }
   function anima(ob) { cancelAnimationFrame(an); const t0 = performance.now(), f = t => { const p = lim((t - t0) / 700, 0, 1); a = ob * p; dib(); if (p < 1) an = requestAnimationFrame(f); }; an = requestAnimationFrame(f); }
   tria('#labGi [data-m]', 'm', x => { m = x; T = []; a = 0; dib(); txt(); }); $('#giG').onclick = () => { if (T.length >= 4) T = []; const g = gir(); T.push(g); txt(); anima(g); };
   ['#giV', '#giS', '#giA'].forEach(i => $(i).addEventListener('input', () => { T = []; a = 0; dib(); txt(); })); dib(); txt();
 })();
-guiat('#guiaGir', [
-  ['Dades', 'Què sabem?', {}, '<p>El robot ha de fer <b>mitja volta</b> (180°) damunt si mateix. La via és de <b>12 cm</b> i la roda té <b>6,5 cm</b> de diàmetre.</p><div data-tex="b=12\\ \\text{cm}\\qquad d=6{,}5\\ \\text{cm}\\qquad \\theta=180^\\circ"></div>'],
-  ['Arc', 'Quina distància fa cada roda?', {a: 1}, '<div data-tex="\\text{arc}=\\dfrac{\\theta}{360^\\circ}\\cdot\\pi\\cdot b=\\dfrac{180^\\circ}{360^\\circ}\\cdot\\pi\\cdot 12\\ \\text{cm}=\\boxed{18{,}85\\ \\text{cm}}"></div><p>Una roda el fa <b>endavant</b> i l\'altra, <b>enrere</b>.</p>'],
-  ['Voltes', 'Quantes voltes són?', {a: 1, n: 1}, '<div data-tex="n=\\dfrac{\\text{arc}}{\\pi\\cdot d}=\\dfrac{18{,}85\\ \\text{cm}}{20{,}42\\ \\text{cm}}=\\boxed{0{,}92\\ \\text{voltes}}"></div>'],
-  ['Graus', 'Què compta l\'encoder?', {a: 1, n: 1}, '<div data-tex="\\alpha=n\\cdot 360^\\circ=0{,}923\\cdot 360^\\circ=\\boxed{332^\\circ}"></div><p>No confonguis els <b>332°</b> que gira la roda amb els <b>180°</b> que gira el robot.</p>'],
-], ({a, n}) => `<rect width="300" height="300" fill="#fff"/><circle cx="150" cy="150" r="91" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>` + `<g transform="translate(150 150) scale(14) translate(0 -100)" opacity="${a ? .3 : 1}">${robot(0, 0, 0)}</g>` + (a ? SV.w('M59 150A91 91 0 0 1 241 150', V, 5) + SV.w('M241 150A91 91 0 0 1 59 150', BLAU, 5) + SV.t(150, 45, 'arc = 18,85 cm', {c: V}) : '') + fletxa(150, 262, 59, 262, '#000', 2.5) + fletxa(150, 262, 241, 262, '#000', 2.5) + SV.t(150, 285, 'b = 12 cm') + (n ? SV.t(262, 85, '332°', {c: V}) : ''));
-
 /* ---------- 6.1. Coordenades ---------- */
 (() => {
   let O = null; const S = $('#svgCo'); let p = [55, 25];
@@ -1807,19 +1574,11 @@ guiat('#guiaGir', [
     const [x, y] = p, c = Math.min(19, Math.floor(x / 10)), f = Math.min(9, Math.floor(y / 10)); let h = taulell({eixos: true});
     for (let i = 0; i < 20; i++) h += ttx(i * 10 + 5, -2, String.fromCharCode(65 + i), {fs: 4.5, c: '#990000'}); for (let i = 0; i < 10; i++) h += ttx(204, 96.6 - i * 10, i + 1, {fs: 4.5, c: '#990000'});
     h += `<rect x="${c * 10}" y="${90 - f * 10}" width="10" height="10" fill="#ffd966" fill-opacity=".75" stroke="#000" stroke-width=".6"/><path d="M${x} ${100 - y}V100M${x} ${100 - y}H0" stroke="${V}" stroke-width=".8" stroke-dasharray="2 1.5"/><circle cx="${x}" cy="${100 - y}" r="1.7" fill="${V}"/>`; S.innerHTML = h;
-    $('#coO').innerHTML = `x = <b>${x} cm</b> ; y = <b>${y} cm</b><br>Cel·la: <b>${String.fromCharCode(65 + c)}${f + 1}</b>`;
+    $('#coO').innerHTML = `x = <b>${x} cm</b>; y = <b>${y} cm</b><br>Cel·la: <b>${String.fromCharCode(65 + c)}${f + 1}</b>`;
     if (clic && O) { if (O[0] === c * 10 && O[1] === f * 10) { $('#coR').innerHTML = '✔ Correcte!'; setTimeout(nou, 1100); } else $('#coR').innerHTML = `✘ Has marcat ${String.fromCharCode(65 + c)}${f + 1}. Cerca la <b>${String.fromCharCode(65 + O[0] / 10)}${O[1] / 10 + 1}</b>: primer la lletra, després el número.`; }
   }
   S.addEventListener('click', e => { const m = S.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); if (q.x < 0 || q.x > 200 || q.y < 0 || q.y > 100) return; p = [Math.round(q.x), Math.round(100 - q.y)]; pinta(true); }); nou(); pinta();
 })();
-guiat('#guiaRut', [
-  ['Dades', 'D\'on a on?', {}, '<p>El robot és al centre de R1, <b>(15, 15)</b>, i mira cap al fons. Vol arribar a P6, <b>(70, 50)</b>.</p><div data-tex="\\Delta x=70-15=55\\ \\text{cm}\\qquad \\Delta y=50-15=35\\ \\text{cm}"></div>'],
-  ['Ruta A', 'En línia recta: distància', {a: 1}, '<p>Teorema de Pitàgores:</p><div data-tex="D=\\sqrt{55^2+35^2}=\\sqrt{4250}=\\boxed{65{,}2\\ \\text{cm}}"></div>'],
-  ['Ruta A', 'En línia recta: angle', {a: 1}, '<p>L\'angle es mesura des de la direcció en què mira el robot (eix y):</p><div data-tex="\\theta=\\arctan\\dfrac{\\Delta x}{\\Delta y}=\\arctan\\dfrac{55}{35}=\\boxed{57{,}5^\\circ}\\text{ a la dreta}"></div>'],
-  ['Ruta B', 'En angle recte', {a: 1, b: 1}, '<ol class="claus"><li>Avança <b>35 cm</b>.</li><li>Gira <b>90°</b> a la dreta.</li><li>Avança <b>55 cm</b>.</li></ol><div data-tex="D=35+55=\\boxed{90\\ \\text{cm}}"></div>'],
-  ['Compara', 'Quina triam?', {a: 1, b: 1}, '<p>La ruta A és <b>25 cm més curta</b>, però demana un angle poc habitual: si l\'error és d\'1°, al final ens desviam uns 1,1 cm.</p><p>La ruta B és més llarga, però només fa girs de <b>90°</b>, que ja tenim ben ajustats. Prova-les amb el teu robot i mesura.</p><p class="mini">El programa ha d\'aturar el <b>centre</b> del robot abans: la pinça va uns 12 cm per davant.</p>'],
-], ({a, b}) => { const X = x => 35 + x * 2.9, Y = y => 250 - y * 2.9; return `<rect width="300" height="300" fill="#fff"/>` + fletxa(35, 250, 285, 250, '#000', 2) + fletxa(35, 250, 35, 60, '#000', 2) + SV.t(280, 275, 'x') + SV.t(18, 72, 'y') + `<rect x="35" y="${Y(30)}" width="87" height="87" fill="#eee" stroke="#000" stroke-dasharray="6 4"/>` + (a ? fletxa(X(15), Y(15), X(70), Y(50), V, 4) : '') + (b ? SV.w(`M${X(15)} ${Y(15)}V${Y(50)}`, BLAU, 4) + fletxa(X(15), Y(50), X(67), Y(50), BLAU, 4) : '') + `<circle cx="${X(15)}" cy="${Y(15)}" r="8" fill="#000"/><circle cx="${X(70)}" cy="${Y(50)}" r="10" fill="${V}" stroke="#000" stroke-width="2.5"/>` + SV.t(X(15), Y(15) + 26, '(15, 15)', {fs: 14}) + SV.t(X(70) + 4, Y(50) - 17, 'P6 (70, 50)', {fs: 14}) + (a ? SV.t(X(48), Y(24), '65,2 cm', {c: V}) + SV.t(X(48), Y(24) + 18, '57,5°', {c: V}) : '') + (b ? SV.t(X(38), Y(50) - 10, '55 cm', {c: BLAU, fs: 14}) + SV.t(X(15) + 8, Y(39), '35 cm', {c: BLAU, fs: 14, a: 'start'}) : ''); });
-
 /* ---------- Programadors dels apartats 4, 5, 6 i 8 ---------- */
 progLab('#progRec', {t: 'Programador - Línia recta', net: 1, real: 1, pal: ['fwd', 'back', 'esp', 'rep'], ini: [15, 50, 90], prog: {main: [['fwd', 20]]}, reptes: [
   {t: 'Fes que el robot avanci <b>60 cm</b> i s\'aturi dins la franja verda.', dib: `<rect x="72" y="20" width="6" height="60" fill="${OK}" fill-opacity=".35"/>`, ok: S => dist(S.x, S.y, 75, 50) <= 3 || `Ha avançat ${num(S.x - 15, 1)} cm. En volem 60.`, be: 'Marca ara «Robot real» i repeteix-ho.'},
@@ -1840,6 +1599,14 @@ progLab('#progPin', {t: 'Programador - Agafa i classifica', pin: 1, pal: ['fwd',
   {t: '<b>Agafa</b> la bobina vermella de P1, a (50, 30). El centre de la pinça va <b>12 cm</b> per davant del robot. Després, retrocedeix 10 cm amb la bobina.', prog: {main: [['fwd', 15], ['dre', 90]]}, bob: [[50, 30, 'v']], ok: S => !S.duu ? 'La pinça no té la bobina. Atura\'t quan sigui a 12 cm del centre del robot i tanca-la.' : S.bob[0].x < 44 || 'Ara retrocedeix 10 cm.'},
   {t: '<b>Classifica-la:</b> porta-la a sota de la plataforma vermella (x de 20 a 40 cm, y de 90 a 100 cm), obre la pinça i separa\'t.', bob: [[50, 30, 'v']], ok: S => S.duu ? 'Encara la tens agafada: obre la pinça.' : !(S.bob[0].x > 23.5 && S.bob[0].x < 36.5 && S.bob[0].y > 92.4) ? `La bobina és a (${num(S.bob[0].x, 0)}, ${num(S.bob[0].y, 0)}).` : S.y < 82 || dist(S.x, S.y, S.bob[0].x, S.bob[0].y) > 14 || 'El robot encara toca la bobina: retrocedeix.', be: 'Són 8 punts.'},
   {t: 'La missió completa: agafa-la, classifica-la, torna i <b>aparca dins R1</b>, pinça inclosa.', bob: [[50, 30, 'v']], ok: S => S.duu || !(S.bob[0].x > 23.5 && S.bob[0].x < 36.5 && S.bob[0].y > 92.4) ? 'La bobina no és a sota de la plataforma vermella.' : aparcat(S) || `No és completament dins R1: el centre és a (${num(S.x, 0)}, ${num(S.y, 0)}).`, be: '8 + 4 = 12 punts.'},
+]});
+/* Missió del concurs: el mateix programa ha de funcionar amb diferents sortejos */
+const sota = (b, c) => b.c !== c || (c === 'v' ? b.x > 23.5 && b.x < 36.5 : b.x > 73.5 && b.x < 86.5) && b.y > 92.4;
+const missio = (S, y) => { const vd = S.bob.find(b => b.c === 'g'); if (vd && dist(vd.x, vd.y, vd.x0, vd.y0) > .5) return 'Has mogut la bobina verda: 8 punts menys.'; if (S.duu) return 'El robot encara té una bobina: obre la pinça.'; const m = S.bob.find(b => !sota(b, 'v') || !sota(b, 'b')); if (m) return `La bobina ${COL[m.c][1]} no és a sota de la seva plataforma: és a (${num(m.x, 0)}, ${num(m.y, 0)}).`; return !y || aparcat(S) || `Falta aparcar: el centre del robot és a (${num(S.x, 0)}, ${num(S.y, 0)}).`; };
+progLab('#progFin', {t: 'Programador - La missió del concurs', pin: 1, pal: ['fwd', 'back', 'dre', 'esq', 'obre', 'tanca', 'sv', 'sb', 'c3', 'c4'], piles: [['main', 'quan es prem el botó ' + bv('B')], ['c3', '<b>portar a la vermella</b>'], ['c4', '<b>portar a la blava</b>']], prog: {main: [['fwd', 15], ['dre', 90], ['fwd', 23]]}, reptes: [
+  {t: 'A P1 hi pot haver una bobina <b>vermella o blava</b>. El programa ha de llegir-la i portar-la a la seva plataforma. El simulador prova els <b>dos sortejos</b>.', casos: [[[50, 30, 'v']], [[50, 30, 'b']]], ok: S => missio(S), be: 'El mateix programa serveix per als dos sortejos.'},
+  {t: 'Ara a P1 també hi pot haver la <b>verda</b>: si surt, no la moguis. En tots els casos, acaba <b>aparcat a R1</b>.', casos: [[[50, 30, 'v']], [[50, 30, 'b']], [[50, 30, 'g']]], ok: S => missio(S, 1), be: 'Primer llegeix i després decideix si l\'agafa.'},
+  {t: 'Hi ha <b>dues bobines</b>, a P1 i a P2. Classifica-les totes dues i <b>aparca</b>.', casos: [[[50, 30, 'v'], [70, 30, 'b']], [[50, 30, 'b'], [70, 30, 'v']]], ok: S => missio(S, 1), be: 'Són 8 + 8 + 4 = 20 punts. A punt per provar-ho amb el robot!'},
 ]});
 
 /* ---------- 7.1. Aturar-se amb ultrasons ---------- */
@@ -1862,7 +1629,7 @@ progLab('#progPin', {t: 'Programador - Agafa i classifica', pin: 1, pal: ['fwd',
     $('#quXo').textContent = o ? `${num(Math.abs(o), 0)} mm a ${o > 0 ? 'la dreta' : 'l\'esquerra'}` : 'centrada';
     $('#svgQu').innerHTML = `<rect width="560" height="270" fill="#fff"/><rect x="${280 + (o - 12) * k}" y="0" width="${24 * k}" height="270" fill="#222"/><rect x="90" y="90" width="380" height="84" rx="12" fill="#7a8794" stroke="#fff" stroke-width="6"/><rect x="90" y="90" width="380" height="84" rx="12" fill="#7a8794" stroke="#000" stroke-width="2.5"/>` + X.map((x, i) => `<circle cx="${280 + x * k}" cy="124" r="17" fill="${B[i] ? '#ffd966' : '#fff'}" stroke="#000" stroke-width="2.5"/>` + SV.t(280 + x * k, 130, B[i], {fs: 18}) + SV.t(280 + x * k, 164, N[i], {c: '#fff', fs: 15})).join('');
     const que = {6: 'Recte', 2: 'Gira un poc a la dreta', 3: 'Gira a la dreta', 1: 'Gira molt a la dreta', 4: 'Gira un poc a l\'esquerra', 12: 'Gira a l\'esquerra', 8: 'Gira molt a l\'esquerra', 0: 'Ha perdut la línia', 15: 'Cruïlla'}[n] || 'Cas intermedi';
-    $('#quO').innerHTML = `Estat: <b>${B.join('')}</b> en binari<br>${B.map((b, i) => `${b} × ${8 >> i}`).join(' + ')} = <b class="res">${n}</b><br><b>${que}.</b>`;
+    $('#quO').innerHTML = `Sensors: <b>${B.join('')}</b> - estat <b class="res">${n}</b><br><b>${que}.</b>`;
   }
   $('#quX').addEventListener('input', pinta); pinta();
 })();
@@ -1885,7 +1652,7 @@ progLab('#progPin', {t: 'Programador - Agafa i classifica', pin: 1, pal: ['fwd',
     li([...PT, PT[0], PT[1]], 2.4, '#222'); if (R.tr.length > 1) li(R.tr, .7, V);
     c.save(); c.translate(R.x, R.y); c.rotate(R.a); c.lineWidth = .7; c.strokeStyle = '#000'; c.fillStyle = '#000'; c.fillRect(-3, -7.4, 6, 2.4); c.fillRect(-3, 5, 6, 2.4); c.fillStyle = 'rgba(74,163,223,.9)'; c.fillRect(-6, -5, 12, 10); c.strokeRect(-6, -5, 12, 10); c.fillStyle = '#ffd966'; [-2.4, -.8, .8, 2.4].forEach(y => { c.beginPath(); c.arc(5, y, .6, 0, 7); c.fill(); }); c.restore();
   }
-  const out = () => { $('#liO').innerHTML = R.perd ? `✘ <b>Ha perdut la línia</b> als ${num(R.t, 1)} s. ${val('#liF') < .3 ? 'El factor és massa petit: corregeix poc.' : 'Va massa ràpid o corregeix massa.'}` : R.fi ? `✔ Volta completa en <b>${num(R.t, 1)} s</b>.<br>Desviació mitjana: <b>${num(R.er / R.n, 0)} de 100</b>.` : R.t ? `Desviació: <b>${num(R.de, 0)}</b><br>Motor esquerre: ${num(R.vl, 0)} rpm ; motor dret: ${num(R.vr, 0)} rpm` : 'Prem Endavant. El robot fa una volta completa al circuit.'; };
+  const out = () => { $('#liO').innerHTML = R.perd ? `✘ <b>Ha perdut la línia</b> als ${num(R.t, 1)} s. ${val('#liF') < .3 ? 'El factor és massa petit: corregeix poc.' : 'Va massa ràpid o corregeix massa.'}` : R.fi ? `✔ Volta completa en <b>${num(R.t, 1)} s</b>.<br>Desviació mitjana: <b>${num(R.er / R.n, 0)} de 100</b>.` : R.t ? `Desviació: <b>${num(R.de, 0)}</b><br>Motor esquerre: ${num(R.vl, 0)} rpm; motor dret: ${num(R.vr, 0)} rpm` : 'Prem Endavant. El robot fa una volta completa al circuit.'; };
   function anima(t) { if (!run) return; const dt = Math.min(.05, (t - t0) / 1000); t0 = t; for (let q = dt; q > 0; q -= .02) if (!R.perd && !R.fi) pas(.02); dib(); out(); if (R.perd || R.fi || $('#v-a7').hidden) { run = false; return; } requestAnimationFrame(anima); }
   $('#liG').onclick = () => { nou(); run = true; t0 = performance.now(); requestAnimationFrame(anima); };
   ['#liB', '#liF'].forEach(i => $(i).addEventListener('input', () => { $('#liBo').textContent = val('#liB') + ' rpm'; $('#liFo').textContent = num(val('#liF'), 2); run = false; nou(); out(); })); $('#liBo').textContent = val('#liB') + ' rpm'; $('#liFo').textContent = num(val('#liF'), 2); nou(); out();
@@ -1911,7 +1678,7 @@ progLab('#progPin', {t: 'Programador - Agafa i classifica', pin: 1, pal: ['fwd',
     const a = val('#brA'), L = val('#brL'), m = val('#brM'), k = 9, x0 = 150, y0 = 210, x = x0 + L * k * Math.cos(a * RAD), y = y0 - L * k * Math.sin(a * RAD), alt = 6 + L * Math.sin(a * RAD), M = m * L * Math.cos(a * RAD), MX = m * L;
     $('#brAo').textContent = a + '°'; $('#brLo').textContent = L + ' cm'; $('#brMo').textContent = m + ' g'; const terra = y0 + 6 * k, py = terra - 10 * k;
     $('#svgBr').innerHTML = `<rect width="520" height="300" fill="#fff"/>` + SV.w(`M10 ${terra}H510`, '#000', 3) + `<rect x="410" y="${py}" width="90" height="7" fill="#c9a26b" stroke="#000" stroke-width="2"/><rect x="484" y="${py}" width="7" height="${10 * k}" fill="#c9a26b" stroke="#000" stroke-width="2"/>` + SV.t(400, py + 6, '10 cm', {a: 'end', fs: 14}) + `<rect x="40" y="196" width="112" height="36" fill="#4aa3df" stroke="#000" stroke-width="2.5"/><circle cx="70" cy="237" r="27" fill="#333" stroke="#000" stroke-width="2.5"/><circle cx="70" cy="237" r="13" fill="#eee"/><rect x="132" y="192" width="36" height="34" rx="3" fill="#222"/>` + `<path d="M${x0} ${y0}L${x} ${y}" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M${x0} ${y0}L${x} ${y}" stroke="${M > 1500 ? V : '#efefef'}" stroke-width="8" stroke-linecap="round"/><circle cx="${x0}" cy="${y0}" r="7" fill="#fff" stroke="#000" stroke-width="2.5"/>` + `<path d="M${x - 14} ${y - 36}h28v8l-7 10v36l7 10v8h-28v-8l7 -10v-36l-7 -10z" fill="${V}" stroke="#000" stroke-width="2"/>` + fletxa(x + 26, y, x + 26, y + 46, '#000', 3) + SV.t(x + 36, y + 30, m + ' g', {a: 'start', fs: 14});
-    $('#brO').innerHTML = `Moment: ${m} × ${L} × cos ${a}° = <b>${num(M, 0)} g cm</b><br>Màxim del servo: 1500 g cm<br>${M > 1500 ? '✘ <b>El servo no pot.</b> Escurça el braç o alleugereix la pinça.' : M > 1000 ? '⚠️ Pot, però amb poc marge.' : '✔ Pot amb marge.'}<br>Alçada de la punta: ${num(alt, 1)} cm ${alt > 14 ? '✔ La bobina passa per damunt de la plataforma.' : '- Per passar-hi per damunt ha de ser de més de 14 cm.'}`;
+    $('#brO').innerHTML = `Força que cal: <b>${num(M, 0)}</b> de 1500 g cm<br>${M > 1500 ? '✘ <b>El servo no pot.</b> Escurça el braç o alleugereix la pinça.' : M > 1000 ? '⚠️ Pot, però amb poc marge.' : '✔ Pot amb marge.'}<br>Alçada de la punta: ${num(alt, 1)} cm ${alt > 14 ? '✔ La bobina passa per damunt de la plataforma.' : '- Per passar-hi per damunt ha de ser de més de 14 cm.'}`;
   }
   ['#brA', '#brL', '#brM'].forEach(i => $(i).addEventListener('input', pinta)); pinta();
 })();
@@ -1944,14 +1711,6 @@ progLab('#progPin', {t: 'Programador - Agafa i classifica', pin: 1, pal: ['fwd',
   $('#knZ').onclick = () => { X = []; pr = T = null; dib(); out('Model buit. Captura exemples de cada bobina.'); }; $('#knL').addEventListener('input', dib); dib(); out('Model buit. Captura exemples de cada bobina.');
   window.__kn = lums => { X = []; lums.forEach(f => 'vblg'.split('').forEach(k => X.push([k, les(k, f)]))); let s = 0; for (let i = 0; i < 20; i++) s += prova(); T = null; return s / 20; };
 })();
-guiat('#guiaKnn', [
-  ['Dades', 'Quina bobina és?', {}, '<p>El sensor llegeix <b>(150, 60, 70)</b>. El model té un exemple de cada color:</p><table class="taula"><tr><th>Exemple</th><th>R</th><th>G</th><th>B</th></tr><tr><td>Vermella</td><td>190</td><td>50</td><td>50</td></tr><tr><td>Lila</td><td>140</td><td>90</td><td>170</td></tr><tr><td>Blava</td><td>40</td><td>80</td><td>180</td></tr></table>'],
-  ['Fórmula', 'Com de semblants són?', {f: 1}, '<p>Calculam la <b>distància</b> entre dues lectures. Com més petita, més semblants:</p><div data-tex="d=\\sqrt{(\\Delta R)^2+(\\Delta G)^2+(\\Delta B)^2}"></div>'],
-  ['Vermella', 'Distància a la vermella', {f: 1, v: 1}, '<div data-tex="d=\\sqrt{(150-190)^2+(60-50)^2+(70-50)^2}"></div><div data-tex="d=\\sqrt{1600+100+400}=\\boxed{45{,}8}"></div>'],
-  ['Lila', 'Distància a la lila', {f: 1, v: 1, l: 1}, '<div data-tex="d=\\sqrt{(150-140)^2+(60-90)^2+(70-170)^2}"></div><div data-tex="d=\\sqrt{100+900+10\\,000}=\\boxed{104{,}9}"></div>'],
-  ['Blava', 'Distància a la blava', {f: 1, v: 1, l: 1, b: 1}, '<div data-tex="d=\\sqrt{(150-40)^2+(60-80)^2+(70-180)^2}"></div><div data-tex="d=\\sqrt{12\\,100+400+12\\,100}=\\boxed{156{,}8}"></div>'],
-  ['Decisió', 'Triam la més propera', {f: 1, v: 1, l: 1, b: 1, r: 1}, '<div data-tex="45{,}8<104{,}9<156{,}8"></div><p>El model diu que la bobina és <b>vermella</b>. El robot la portarà a la plataforma vermella.</p>'],
-], ({v, l, b, r}) => { const X = q => 40 + q * 1.15, Y = q => 250 - q * 1.05, P = {v: [190, 50, '45,8'], l: [140, 170, '104,9'], b: [40, 180, '156,8']}; let h = '<rect width="300" height="300" fill="#fff"/>' + fletxa(40, 250, 290, 250, '#000', 2.5) + fletxa(40, 250, 40, 25, '#000', 2.5) + SV.t(285, 280, 'R') + SV.t(20, 35, 'B'); [['v', v], ['l', l], ['b', b]].forEach(([k, o]) => { const [x, y, t] = P[k]; if (o) h += SV.w(`M${X(150)} ${Y(70)}L${X(x)} ${Y(y)}`, r && k === 'v' ? V : '#999', r && k === 'v' ? 5 : 2.5); h += `<circle cx="${X(x)}" cy="${Y(y)}" r="10" fill="${COL[k][0]}" stroke="#000" stroke-width="2.5"/>` + (o ? SV.t(X(x) + (k === 'v' ? 14 : 0), Y(y) + (k === 'v' ? 30 : -18), t, {fs: 14}) : ''); }); return h + `<path d="M${X(150)} ${Y(70) - 13}l13 13l-13 13l-13 -13z" fill="#ffd966" stroke="#000" stroke-width="2.5"/>` + SV.t(X(150), Y(70) + 5, '?'); });
 
 /* ---------- 10.1. Planificador de la partida ---------- */
 (() => {
@@ -1982,7 +1741,7 @@ guiat('#guiaKnn', [
     ['No es connecta a mBlock', ['El cable és només de càrrega: prova\'n un altre de <b>dades</b>.', 'El robot està apagat o has triat un altre port sèrie.', 'Una altra pestanya de mBlock té el port ocupat: tanca-la.']],
     ['Funciona amb cable i sense cable no', ['Has treballat en mode <b>En viu</b>: canvia a Carrega i torna a carregar.', 'El programa comença amb la <b>bandera verda</b>: fes servir el botó del CyberPi.', 'La bateria està descarregada.']],
     ['No avança recte', ['Una roda frega amb el xassís o amb un cable.', 'Hi ha pols a les rodes: neteja-les.', 'El robot no estava ben alineat a la sortida.']],
-    ['Sempre es passa o es queda curt', ['Aplica el <b>factor de correcció</b>.', 'Baixa la velocitat: hi haurà menys lliscament i menys inèrcia.']],
+    ['Sempre es passa o es queda curt', ['Canvia un poc el número dels centímetres i torna a provar.', 'Baixa la velocitat: hi haurà menys lliscament i menys inèrcia.']],
     ['Els girs no són de 90°', ['Reinicia l\'angle abans de cada gir.', 'Calibra el giroscopi amb el robot <b>quiet</b> damunt la taula.', 'Atura el gir uns graus abans.']],
     ['Confon els colors', ['El sensor és massa lluny: ha de quedar entre <b>5 i 15 mm</b>.', 'La llum ha canviat: torna a calibrar.', 'Fes tres lectures i queda\'t amb la que es repeteix.']],
     ['El servo tremola', ['Demana massa força: escurça el braç o alleugereix la pinça.', 'La peça ha arribat al límit: canvia l\'angle uns graus.', 'La bateria està baixa.']],
@@ -1993,22 +1752,8 @@ guiat('#guiaKnn', [
   E.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) pinta(+b.dataset.n); }); pinta(0);
 })();
 
-/* ---------- Lliurable ---------- */
-(() => {
-  function pinta(k) {
-    const [t, m, q] = ITI[k];
-    $('#iti').innerHTML = `<article class="itin"><h3><span>Diari d'enginyeria - ${t}</span><span>Nota màxima: ${m}</span></h3><ol class="exs">${q.map(([p, e], i) => `<li><span class="n">${i + 1}.</span><div>${e}</div><span class="pt">${num(p, 2)} ${p === 1 ? 'punt' : 'punts'}</span></li>`).join('')}</ol><div class="tot">Total: ${num(q.reduce((s, x) => s + x[0], 0), 2)} punts</div></article>`;
-  }
-  tria('#itiB [data-i]', 'i', pinta); if ($('#itiP')) $('#itiP').addEventListener('click', () => print()); pinta('b');
-})();
-
-/* ---------- Fórmules (KaTeX) ---------- */
-function renderTex(root) {
-  if (!window.katex) return;
-  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
-}
-renderTex(document);
-mostra();
+/* ---------- 7.2. Tres estats del sensor quad RGB ---------- */
+$('#quF').innerHTML = [[160, '0110', 'Estat 6 (0110): recte'], [200, '0010', 'Estat 2 (0010): gira un poc a la dreta'], [225, '0011', 'Estat 3 (0011): gira a la dreta']].map(([c, e, t]) => `<figure class="ifig qest"><svg viewBox="0 0 320 170" role="img" aria-label="${t}"><rect width="320" height="170" fill="#fff"/><rect x="${c - 45}" y="0" width="90" height="170" fill="#222"/><rect x="28" y="56" width="264" height="70" rx="10" fill="#7a8794" stroke="#fff" stroke-width="5"/><rect x="28" y="56" width="264" height="70" rx="10" fill="#7a8794" stroke="#000" stroke-width="2.5"/>${[60, 130, 190, 260].map((x, i) => `<circle cx="${x}" cy="82" r="16" fill="${e[i] === '1' ? '#ffd966' : '#fff'}" stroke="#000" stroke-width="2.5"/>` + SV.t(x, 88, e[i], {fs: 18}) + SV.t(x, 118, ['L2', 'L1', 'R1', 'R2'][i], {c: '#fff', fs: 15})).join('')}</svg><figcaption>${t}</figcaption></figure>`).join('');
 </script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
