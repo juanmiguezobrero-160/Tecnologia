@@ -8,7 +8,7 @@
 (() => {
   if (window.Bloqueig) return;
   /* Adreça del servei (script de Google de panell/servei/Codi.gs). Buida: tot obert i cap consulta. */
-  const SERVEI = '';
+  const SERVEI = 'https://script.google.com/macros/s/AKfycbwGZqPwq88sAoSf6uZIhtId2MBfeMOT8QL3LkXkXnwi3B2pE1vK3AerlwkoTADTJIKy/exec';
 
   const meu = document.currentScript, op = meu.dataset, arrel = new URL('../../', meu.src);
   const id = op.id || decodeURIComponent(location.href.split(/[?#]/)[0].slice(arrel.href.length)).replace(/\.html$/, '');
