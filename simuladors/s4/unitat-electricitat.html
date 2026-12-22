@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
 <script src="../lib/katex/katex.min.js"></script>
 <style>
-:root{color-scheme:light;
+:root{color-scheme:only light;
   --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
   --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
   --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
@@ -503,14 +503,17 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
 .chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--s);color:#fff}
 .icp .icpr{font-size:15px;margin-top:2px}
+button{color:var(--ink)}
+.sfa,#taulaSimb{overflow-x:auto}
 </style>
+<link rel="stylesheet" href="../lib/unitat.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </svg>
 <main class="full">
-<img class="logo" src="s4-tecno-capcalera.png" width="535" height="134" alt="Tecnologia, S4">
+<img class="logo" src="unitat-electricitat/logo-s4.png" width="534" height="138" alt="Tecnologia, S4">
 <table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 2 - Electricitat i circuits elèctrics (repàs de S3)</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
@@ -670,7 +673,7 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
   </div>
   <div class="grid2" style="margin-top:14px;align-items:center">
     <div class="fx"><div data-tex="R=\rho\cdot\dfrac{L}{S}"></div><ul class="llegenda"><li><b>R</b>: resistència, en ohms (Ω)</li><li><b>ρ</b>: resistivitat del material</li><li><b>L</b>: longitud del conductor</li><li><b>S</b>: secció. Si el fil és rodó: <span data-tex="S=\dfrac{\pi\cdot d^2}{4}"></span></li></ul></div>
-    <figure class="ifig"><img src="unitat-electricitat/t-fil.png" alt="Fil conductor amb àrea, longitud i resistivitat" width="832" height="322"><figcaption>Un cable llarg i prim té més resistència que un de curt i gruixut</figcaption></figure>
+    <figure class="ifig"><img src="unitat-electricitat/t-fil.svg" alt="Fil conductor amb la secció, la longitud i la resistivitat" width="832" height="330"><figcaption>Un cable llarg i prim té més resistència que un de curt i gruixut</figcaption></figure>
   </div>
   <div class="lab">
     <div class="esc"><svg id="svgFil" viewBox="0 0 440 200" role="img" aria-label="Fil conductor amb longitud i gruix variables"></svg></div>
@@ -707,7 +710,7 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
       <p class="txt">Un LED només suporta una tensió i una intensitat petites (per exemple <b>2 V</b> i <b>20 mA</b>). Si el connectam directament a una pila de 9 V, es crema. Per protegir-lo hi posam una <b>resistència en sèrie</b>: la resistència «es queda» la tensió que sobra i limita la intensitat.</p>
       <div class="fx"><div data-tex="R=\dfrac{V_{pila}-V_{LED}}{I_{LED}}=\dfrac{9-2}{0{,}02}=350\ \Omega"></div></div>
     </div>
-    <svg id="svgLED" viewBox="0 0 360 210" role="img" aria-label="Pila de 9 V, resistència de protecció de 350 ohms i LED en sèrie"></svg>
+    <svg id="svgLED" viewBox="0 -14 360 224" role="img" aria-label="Pila de 9 V, resistència de protecció de 350 ohms i LED en sèrie"></svg>
   </div>
   <div data-sims="llei-ohm"></div>
   <div data-exs="ex1:8-9" data-apt="3"></div>
@@ -1629,6 +1632,6 @@ function renderTex(root) {
 renderTex(document);
 mostra();
 </script>
-<script src="../pantalla-completa.js" data-portal="../../unitats/"></script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
