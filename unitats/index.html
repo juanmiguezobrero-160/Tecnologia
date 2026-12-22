@@ -193,6 +193,7 @@
    icona:    emoji del tema
    fitxer:   ruta de la unitat dins la web, des de l'arrel
    foto:     imatge sense text (ruta des de unitats/img/)
+   enquadrament: (opcional) punt horitzontal de la foto gran que ha de quedar a la vista, com "65%"
    extra:    [ancora, nom] del tercer botó, si no és "Lliurables".
    Si el fitxer encara no és a la web, la unitat surt "En preparació"
    i s'activa sola quan s'hi publica.
@@ -230,7 +231,7 @@ const unitats = [
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
   { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
     text: "Un projecte per construir en equip un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
-    icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
+    icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg", enquadrament: "65%" },
   { udp: "REedificam", projecte: true, titol: "Projecte REedificam - Rehabilitam el centre", curt: "Projecte REedificam",
     text: "Un projecte per millorar un espai real del teu institut. En equip, el mesurareu, trobareu què hi falla, dissenyareu una rehabilitació sostenible i la presentareu al concurs REedificam de la UIB.",
     icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
@@ -372,7 +373,7 @@ const boto = u => document.getElementById("fila-" + u.udp);
 const mobil = matchMedia("(max-width:860px)");
 let triada = null;
 
-const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) im.src = "img/" + unitats[i].foto; };
+const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) { im.style.objectPosition = unitats[i].enquadrament || ""; im.src = "img/" + unitats[i].foto; } };
 /* Mostra una unitat a l'escena; amb null torna la portada inicial (al mòbil, només la llista) */
 function tria(u) {
   triada = u;
