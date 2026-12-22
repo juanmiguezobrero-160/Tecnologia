@@ -1,0 +1,110 @@
+/* Retocs visuals comuns a totes les unitats interactives de S4.
+   Es carrega després de l'<style> de cada unitat:
+   <link rel="stylesheet" href="../lib/unitat.css"> */
+
+/* ---------- Capçalera: franja llisa, sense línies que travessin el títol ---------- */
+.capu .strong{background-image:none}
+
+/* ---------- Portada: títol a tot l'ample; imatge alineada amb el text ---------- */
+.portada{align-items:start;column-gap:26px;row-gap:0;margin:0 0 26px}
+.portada .sec{margin:0 0 14px;text-wrap:balance}
+.portada .callout{margin:0 0 14px;max-width:none}
+.portada .ordre{margin:0 0 14px}
+.portada .fila{margin:0}
+@media(min-width:901px){
+  .portada{grid-template-rows:auto auto auto 1fr}
+  .portada>div:first-child{display:contents}
+  .portada>div:first-child>.sec{grid-column:1/-1}
+  .portada>div:first-child>:not(.sec){grid-column:1}
+  .portada>:not(:first-child){grid-column:2;grid-row:2/5}
+  /* Les fotos omplen l'alçada del text; les portades de presentació i els dibuixos no es retallen */
+  .portada>img:not([src*="dia-"]),.portada>figure.ifig{height:0;min-height:100%}
+  .portada>img:not([src*="dia-"]){aspect-ratio:auto;object-fit:cover}
+  .portada>figure.ifig>img{height:100%;aspect-ratio:auto;object-fit:cover}
+  .portada:has(>img[src*="dia-"]){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .portada>img[src*="unitat-robosub/"]{object-position:0 50%}
+  .portada>.porta{height:0;min-height:100%;display:flex;align-items:center}
+  .portada>.porta svg{width:100%;height:100%}
+}
+@media(max-width:900px){.portada>:not(:first-child){margin-top:20px}}
+
+/* ---------- Camí d'apartats: cada tram de línia va de centre a centre dels cercles ---------- */
+.cami{--nod:54px;--gruix:6px;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:14px 0 24px}
+.cami::before{content:none;display:none}
+.cami li{position:relative;margin:0}
+.cami li::after{content:"";position:absolute;display:block;z-index:0;background:var(--s);left:calc(50% + var(--nod)/2 - 1px);width:calc(100% - var(--nod) + 2px);top:calc((var(--nod) - var(--gruix))/2);height:var(--gruix)}
+.cami li:last-child::after{content:none}
+.cami a{z-index:1;padding:0 8px 4px;gap:4px;color:var(--ink)}
+.cami .nod{box-sizing:border-box;flex:none;width:var(--nod);height:var(--nod);line-height:1;margin:0 0 6px;color:var(--ink)}
+.cami a b{color:var(--ink);text-wrap:balance}
+.cami a .dsc{color:var(--soft);text-wrap:balance}
+.cami a:hover b{text-decoration:underline;text-underline-offset:3px}
+.cami a:hover .nod{color:#fff;transform:none}
+.cami a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+/* Amb més de vuit apartats, dues files */
+@media(min-width:761px){
+  .cami:has(li:nth-child(9)){grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))!important;row-gap:18px}
+  .cami:has(li:nth-child(9)) li:nth-child(5n)::after{content:none}
+}
+@media(max-width:760px){
+  .cami{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)!important}
+  .cami li{padding:0 0 18px}
+  .cami li:last-child{padding:0}
+  .cami li::after{left:calc((var(--nod) - var(--gruix))/2);width:var(--gruix);top:calc(var(--nod) - 1px);height:auto;bottom:-1px}
+  .cami a{display:grid;grid-template-columns:var(--nod) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:14px;row-gap:2px;justify-items:start;text-align:left;padding:0;min-height:var(--nod)}
+  .cami .nod{grid-row:1/5;margin:0}
+  .cami a b{grid-column:2;grid-row:2}
+  .cami a .dsc{grid-column:2;grid-row:3;margin:0;padding:0}
+}
+.finals{gap:18px;align-items:stretch;margin:0 0 18px}
+.final b{color:var(--ink)}
+.final .emo,.final svg{align-self:center}
+
+/* ---------- Caixes de text: fan tot l'ample de la columna i el text no s'allarga massa ---------- */
+.vista .def,.vista .callout,.vista .nota{max-width:none;padding-right:max(13px,calc(100% - 92ch))}
+.ex .nota,.pan .nota,.cos .nota,.targ .nota{padding-right:12px}
+
+/* ---------- Llistes numerades: els quadres no es toquen i queden centrats amb la primera línia ---------- */
+ol.claus>li{min-height:42px;padding:8px 0 8px 42px}
+ol.claus>li::before{box-sizing:border-box;top:5px;font-size:15px;line-height:1}
+ol.claus>li:last-child{border-bottom:0}
+
+/* ---------- Botons agrupats: si salten de línia conserven totes les vores ---------- */
+.seg{border:0;gap:0;padding:0 var(--bt) var(--bt) 0}
+.seg button,.seg button:last-child,.seg.vert button,.seg.vert button:last-child,.seg.circs button{border:var(--bt) solid var(--ink);margin:0 calc(-1*var(--bt)) calc(-1*var(--bt)) 0}
+
+/* ---------- Separació entre blocs ---------- */
+.vista>.grid2,.vista>.grid3,.vista>.grid4{margin-bottom:18px}
+.claus2,.factor{margin-bottom:16px}
+.grid2>div>.targ+.targ{margin-top:14px}
+
+/* ---------- Mòbil: res no surt de la pantalla ---------- */
+.fx>div{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.vista .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.nav ul{justify-content:flex-start}
+@media(max-width:900px){
+  .nav ul{scrollbar-width:none;scroll-padding:0 min(150px,25%)}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul{border-right-width:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .nav li:last-child{padding-right:28px}
+  .nav li:last-child a{border-right:var(--bt) solid var(--ink)}
+}
+
+/* ---------- Exercicis i detalls ---------- */
+.ex .figs img[src*="/kir-"]{height:auto;max-height:280px}
+.ods b{flex:none}
+@media(max-width:600px){.ex>.n{font-size:17px;white-space:nowrap}}
+@media(max-width:600px){
+  .taula.simb td.foto{width:78px}
+  .taula.simb td.foto img{max-width:100%}
+  .taula.simb td.sim{width:66px;padding:4px}
+  .taula.simb td.sim svg{width:56px}
+  .fx>div[data-tex]{font-size:16.5px}
+  .factor .katex-display{font-size:.8em}
+  .sfa{padding:10px}
+  .sftaula{font-size:13px}
+  .sftaula th,.sftaula td{padding:3px}
+  .sftaula .sfe{display:none}
+  .sftaula input[type=number]{width:50px;padding:3px;appearance:textfield;-moz-appearance:textfield}
+  .sftaula select{max-width:76px;padding:2px}
+}
