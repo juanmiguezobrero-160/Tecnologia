@@ -743,6 +743,22 @@ ol.claus.dues{max-width:none}
 @media(max-width:900px){#cdM{height:206px;flex:none}}
 @media(max-width:900px){#coPre{flex:none;max-height:420px}}
 @media(max-width:760px){.vid.dosb{flex-wrap:wrap;grid-template-columns:auto minmax(0,1fr)}.vid.dosb .fila{grid-column:1/-1;width:100%}.vid.dosb .boto{flex:1;justify-content:center}}
+
+/* Material de l'equip, connexions i disseny */
+.mat{display:flex;flex-wrap:wrap;gap:10px 22px;border:var(--bt) solid var(--ink);background:#fdf0f0;padding:10px 14px;margin:0 0 14px}.matg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.matg>b{color:var(--c)}.mat .seg{width:auto}.mat .seg button{padding:0 12px;font-size:14.5px}
+.mat.gran{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-bottom:8px}.mat.gran .matg{display:block}.mat.gran .matg>b{display:block;margin-bottom:6px;font-size:17px}.mat.gran .seg{display:flex;width:100%}.mat.gran .seg button{flex:1 1 0;padding:9px 12px;text-align:left;font-size:17px;line-height:1.25;height:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.mat small{display:block;font-size:14px;font-weight:400;margin-top:3px;white-space:normal}
+.eines{display:flex;flex-wrap:wrap;gap:0 14px}.eines .mat{flex:1 1 auto}
+#coB{flex-wrap:wrap}#coB button{padding:0 11px;font-size:14px}#coT{width:100%}#coT .taula{margin:0}.cab{display:inline-block;width:26px;height:7px;margin-right:9px;vertical-align:middle;border:1px solid #000}
+@media(prefers-reduced-motion:no-preference){.entra{animation:entra 2.4s ease-in-out infinite}}@keyframes entra{0%{transform:translateX(70px)}45%,100%{transform:none}}
+.munta{list-style:none;margin:8px 0 16px;padding:0;border:var(--bt) solid var(--ink)}.munta li{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr);gap:6px 16px;align-items:center;padding:10px 14px;border-bottom:1.5px solid var(--ink);background:#fff}.munta li:last-child{border-bottom:0}.munta p{margin:2px 0 0;line-height:1.35}.munta.dos li{grid-template-columns:auto minmax(0,1fr)}
+.nm{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--s);color:#fff;font-weight:700;border:2px solid #000}.munta .be{background:var(--ok-t);border-left:5px solid var(--ok);padding:7px 11px;font-size:15px}
+.misl button[aria-pressed=true] .nm{background:#fff;color:#000}.misd.dibd{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:center}.dibd svg{width:100%;height:auto;display:block}.dibd p{margin:8px 0}.dibd .passos{border-width:var(--bt)}
+.passos.llista span{display:block;font-weight:700;padding:2px 0}.passos.llista .si{color:var(--ok)}.passos.llista .no{color:var(--ko)}.passos.llista>b{display:block;margin-top:6px}
+.terra{border:var(--bt) solid var(--ink);margin:0 0 20px;background:#fff}.terra .codb{flex-wrap:wrap}.terra .codb .fila{margin:0;align-items:center}.terra .seg{width:auto}.terra .seg button{padding:0 12px;min-height:36px}.terra .prog{padding:14px;margin:0}
+#cdP{max-height:640px}
+@media(max-width:760px){.mat.gran{grid-template-columns:minmax(0,1fr)}.mat.gran .seg{flex-direction:column}.mat.gran .seg button{border-right:0;border-bottom:var(--bt) solid var(--ink);width:100%}.mat.gran .seg button:last-child{border-bottom:0}.munta li{grid-template-columns:auto minmax(0,1fr)}.munta .be{grid-column:1/-1}.misd.dibd{grid-template-columns:minmax(0,1fr)}.dibd svg{max-width:240px;margin:auto}.matg{width:100%}.matg .seg{flex-wrap:wrap}#labCon .esc svg{min-width:640px}}
+#labCon .esc{overflow-x:auto;display:block}#coT{max-width:100%}
+.terra pre{margin:0;overflow:auto;max-height:420px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px 0;background:#fff;color:#000}.terra pre .ln{display:block;padding:0 12px;white-space:pre}.terra pre i{font-style:normal}.terra .c{color:#38761d}.terra .k{color:#0b5394;font-weight:700}.terra pre .v{color:#990000}.terra pre .q{color:#a61c00}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -784,6 +800,9 @@ ol.claus.dues{max-width:none}
     </div>
     <img src="unitat-cansat/f-portada.jpg" alt="CanSat lila amb el paracaigudes groc, trofeu de primer classificat i antena Yagi damunt d'una taula" width="1400" height="804">
   </div>
+  <h3 class="sub">Quin material teniu?</h3>
+  <div data-mat="gran"></div>
+  <p class="mini">Triau la placa i la ràdio del vostre equip: les connexions, el programa, la bateria, la carcassa i l'antena s'hi adapten. Ho podeu canviar quan vulgueu.</p>
   <h3 class="sub">Fases del projecte</h3>
   <ol class="cami" id="cami"></ol>
   <h3 class="sub">Com anau?</h3>
@@ -943,6 +962,7 @@ ol.claus.dues{max-width:none}
     <figure class="ifig foto32"><img src="unitat-cansat/f-interior.jpg" alt="CanSat blau obert amb un embut, llavors i l'interior a la vista" width="1000" height="666" loading="lazy"><figcaption>Una missió amb experiment: tot ha de cabre dins el xassís</figcaption></figure>
     <figure class="ifig foto32"><img src="unitat-cansat/f-drona.jpg" alt="CanSat amb quatre hèlixs desplegades" width="880" height="512" loading="lazy"><figcaption>Aterratge sense paracaigudes: espectacular, però molt difícil</figcaption></figure>
   </div>
+  <div class="vid"><span class="emo" aria-hidden="true">📷</span><div><b>Voleu fer fotos durant el vol?</b><p>Quina càmera triar, quant gasta i on va dins la llauna. Una placa petita només per a la càmera evita que una avaria aturi la missió primària.</p></div><a class="boto" href="https://claude.ai/artifact/HrgYZ3YdB9NmVVXUnMqV9e" target="_blank" rel="noopener">Obre la guia</a></div>
   <div class="targ tanca"><h4>⚠️ Tres errors que es repeteixen cada any</h4><div class="cos quatre tres3"><div><b>1</b>Posar <b>massa sensors</b>. Més val un sensor ben calibrat que cinc que ningú no sap interpretar.</div><div><b>2</b>Mesurar una cosa que en <b>un minut de vol</b> no canvia. Si no canvia, no hi haurà gràfica.</div><div><b>3</b>No tenir amb què <b>comparar</b>. Mesurau també a terra, al pati o a un altre lloc.</div></div></div>
   <div data-feina="a4"></div>
   <div class="segapt" data-ant="a3" data-seg="a5"></div>
@@ -953,9 +973,9 @@ ol.claus.dues{max-width:none}
   <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>L'electrònica</b>: què hi va a dins</h2></div>
   <p class="def">El CanSat fa sempre el mateix: els <b>sensors</b> mesuren, la <b>placa</b> ordena les dades, i la <b>ràdio</b> i la <b>microSD</b> les envien i les guarden. La <b>bateria</b> ho alimenta tot.</p>
   <div class="cat quatre4">
-    <figure><img src="unitat-cansat/m-uno.jpg" alt="Placa Arduino UNO" width="800" height="349" loading="lazy"><figcaption><b>Placa</b>El cervell. Arduino UNO o ESP32 STEAMakers.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-uno.jpg" alt="Placa Arduino UNO" width="800" height="349" loading="lazy"><figcaption><b>Placa</b>El cervell. Arduino UNO, ESP32 o ESP32 STEAMakers.</figcaption></figure>
     <figure><img src="unitat-cansat/m-bmp280.jpg" alt="Sensor BMP280" width="500" height="500" loading="lazy"><figcaption><b>BMP280</b>Temperatura i pressió. És la missió primària.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-apc220.jpg" alt="Dos mòduls de ràdio APC220 i un adaptador USB" width="500" height="358" loading="lazy"><figcaption><b>Ràdio APC220</b>Dos mòduls: un dins la llauna i l'altre a l'ordinador.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-apc220.jpg" alt="Dos mòduls de ràdio APC220 i un adaptador USB" width="500" height="358" loading="lazy"><figcaption><b>Ràdio</b>APC220 o LoRa. Sempre dos mòduls: un dins la llauna i l'altre a terra.</figcaption></figure>
     <figure><img src="unitat-cansat/m-sd.jpg" alt="Lector de targetes microSD" width="500" height="500" loading="lazy"><figcaption><b>microSD</b>Còpia de seguretat de totes les dades.</figcaption></figure>
     <figure><img src="unitat-cansat/m-gps.jpg" alt="Mòdul GPS amb antena" width="500" height="500" loading="lazy"><figcaption><b>GPS</b>On és? Ajuda a trobar-lo (R13).</figcaption></figure>
     <figure><img src="unitat-cansat/m-gas.jpg" alt="Sensor de gasos" width="500" height="497" loading="lazy"><figcaption><b>Gasos</b>CO₂ equivalent i compostos volàtils.</figcaption></figure>
@@ -963,19 +983,30 @@ ol.claus.dues{max-width:none}
     <figure><div class="noimg" aria-hidden="true">🔋</div><figcaption><b>Bateria</b>9 V o 18650 amb portapiles. Mai LiPo (R3).</figcaption></figure>
   </div>
 
-  <h3 class="sub" id="a5-con">5.1. Com es connecta?</h3>
+  <h3 class="sub" id="a5-tri">5.1. Quina placa i quina ràdio?</h3>
+  <div class="tw"><table class="taula"><tr><th>Placa</th><th>A favor</th><th>Compte amb...</th><th>Bona si...</th></tr>
+    <tr><td class="tip">Arduino UNO</td><td>Senzilla, resistent i amb milers d'exemples</td><td>Té molt poca memòria: GPS, microSD i ràdio alhora hi van justs</td><td>Feis la missió primària i un sensor més</td></tr>
+    <tr><td class="tip">ESP32</td><td>Petita, ràpida i amb memòria de sobra</td><td>Tots els pins van a 3,3 V: 5 V l'espanyen</td><td>Voleu GPS, càmera o molts sensors, i us agrada el codi</td></tr>
+    <tr><td class="tip">ESP32 STEAMakers</td><td>Blocs, microSD a la placa i LoRa sense cables</td><td>És gran com l'UNO: ocupa mitja llauna</td><td>Preferiu programar amb blocs</td></tr></table></div>
+  <div class="tw"><table class="taula"><tr><th>Ràdio</th><th>Freqüència</th><th>A favor</th><th>Compte amb...</th></tr>
+    <tr><td class="tip">APC220</td><td>418 a 455 MHz</td><td>Quatre cables. L'estació és només un adaptador USB</td><td>Antena Yagi gran, de 75 cm. Configurar-la demana pràctica</td></tr>
+    <tr><td class="tip">LoRa</td><td>868 MHz</td><td>Més abast i antena Yagi petita, de 45 cm</td><td>L'estació necessita una segona placa. Línies curtes i una per segon, com a màxim</td></tr></table></div>
+  <div data-mat="pr"></div>
+
+  <h3 class="sub" id="a5-con">5.2. Com es connecta?</h3>
   <div class="lab ample" id="labCon">
-    <div class="pan fila2"><div><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Esquema de connexió amb Arduino UNO</p></div><div class="seg" id="coB" role="group" aria-label="Component"></div></div>
-    <div class="esc"><svg id="svgCon" viewBox="0 0 860 430" role="img" aria-label="Connexions entre l'Arduino i els mòduls"></svg></div>
+    <div class="pan fila2"><div><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Esquema de connexió</p></div><div class="seg" id="coB" role="group" aria-label="Component"></div></div>
+    <div class="esc"><svg id="svgCon" viewBox="0 0 860 360" role="img" aria-label="Connexions entre la placa i el mòdul triat"></svg><div class="tw" id="coT" hidden></div></div>
     <div class="passos" id="coOut" aria-live="polite"></div>
   </div>
-  <p class="nota">Amb l'<b>ESP32 STEAMakers</b> la idea és la mateixa, però els sensors I2C van als connectors marcats I2C i la placa ja porta el lector de microSD. Mirau sempre els noms impresos a la vostra placa.</p>
+  <p class="nota">Els noms dels pins són els de la placa <b data-txt="placa"></b>. Abans de donar corrent, comparau-los amb els que hi ha <b>impresos</b> a la vostra: hi ha models diferents.</p>
 
-  <h3 class="sub" id="a5-ord">5.2. Muntau-lo per parts</h3>
-  <div class="targ"><div class="cos quatre"><div><b>1</b><b>Un sensor sol</b>. Fins que no llegeix bé, no connecteu res més.</div><div><b>2</b><b>microSD</b>. Comprovau que el fitxer es crea i s'obre a l'ordinador.</div><div><b>3</b><b>Ràdio</b>. Primer damunt la taula, després d'una aula a l'altra.</div><div><b>4</b><b>Bateria</b>. Desconnectau l'USB i mirau si tot continua funcionant.</div></div></div>
-  <p class="nota av">La protoboard serveix per provar, no per volar. Per al vol, soldau els cables o feis servir connectors fixats: una sacsejada en desconnecta qualsevol.</p>
+  <h3 class="sub" id="a5-ord">5.3. Muntau-lo per parts</h3>
+  <p class="txt">No ho connecteu tot de cop. Cada pas acaba amb una prova: fins que no va bé, <b>no passeu al següent</b>.</p>
+  <ol class="munta" id="muntaE"></ol>
+  <p class="nota av">La protoboard serveix per provar, no per volar. Una sacsejada en desconnecta qualsevol cable.</p>
 
-  <h3 class="sub" id="a5-bat">5.3. Aguantarà quatre hores?</h3>
+  <h3 class="sub" id="a5-bat">5.4. Aguantarà quatre hores?</h3>
   <div class="lab" id="labBat">
     <div class="esc"><svg id="svgBat" viewBox="0 0 520 360" role="img" aria-label="Bateria i durada estimada"></svg></div>
     <div class="pan">
@@ -995,7 +1026,12 @@ ol.claus.dues{max-width:none}
   <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>El programa</b>, pas a pas</h2></div>
   <p class="def">El programa del CanSat és un <b>bucle</b>: llegeix, escriu una línia de dades, l'envia, la guarda i espera un segon. No el feu tot de cop: afegiu <b>una cosa cada vegada</b> i provau-la.</p>
 
-  <h3 class="sub" id="a6-cod">6.1. Construïm el programa</h3>
+  <h3 class="sub" id="a6-pre">6.1. Preparau l'ordinador</h3>
+  <div data-mat="p"></div>
+  <div class="targ"><div class="cos quatre" id="prepC"></div></div>
+
+  <h3 class="sub" id="a6-cod">6.2. Construïm el programa</h3>
+  <div data-mat="pr"></div>
   <div class="codw" id="labCod">
     <div class="codt"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Programa i monitor sèrie</p><div class="seg" id="cdL" role="group" aria-label="Llenguatge"><button type="button" data-l="ino" aria-pressed="true">Arduino</button><button type="button" data-l="blo" aria-pressed="false">Blocs</button></div></div>
     <div class="code">
@@ -1008,12 +1044,12 @@ ol.claus.dues{max-width:none}
   </div>
   <p class="mini">En groc, el que s'afegeix a cada pas. Els blocs són un esquema per a STEAMakersBlocks: el nom exacte pot canviar.</p>
 
-  <h3 class="sub" id="a6-tra">6.2. Llegiu una línia de dades</h3>
+  <h3 class="sub" id="a6-tra">6.3. Llegiu una línia de dades</h3>
   <div class="trama" id="trama"></div>
   <div class="passos" id="trOut" aria-live="polite"></div>
-  <p class="txt">Totes les línies tenen <b>el mateix ordre</b> i el mateix separador. Així, un full de càlcul les obre en columnes i pot fer les gràfiques tot sol.</p>
+  <p class="txt">Totes les línies tenen <b>el mateix ordre</b> i el mateix separador. Així, un full de càlcul les obre en columnes i pot fer les gràfiques tot sol. Si hi afegiu el GPS, abans del nom surten dues columnes més: latitud i longitud.</p>
 
-  <h3 class="sub" id="a6-alt">6.3. L'altitud: posau el zero a terra</h3>
+  <h3 class="sub" id="a6-alt">6.4. L'altitud: posau el zero a terra</h3>
   <p class="txt">El BMP280 no mesura l'altitud: mesura la <b>pressió</b>. Com més amunt, menys pressió. El programa fa el càlcul, però necessita saber la <b>pressió de referència</b> d'aquell dia i d'aquell lloc.</p>
   <div class="lab" id="labAlt">
     <div class="esc"><svg id="svgAlt" viewBox="0 0 520 360" role="img" aria-label="CanSat a terra i lectura d'altitud"></svg></div>
@@ -1026,13 +1062,8 @@ ol.claus.dues{max-width:none}
     </div>
   </div>
 
-  <h3 class="sub" id="a6-fal">6.4. No funciona?</h3>
-  <table class="taula"><tr><th>Què passa?</th><th>Què miram primer?</th></tr>
-    <tr><td class="tip">No troba el BMP280</td><td>Provau l'altra adreça: <b>0x76</b> o <b>0x77</b>. Depèn del pin SDO: connectat a 3,3 V és 0x77; si no, 0x76. Després revisau SDA i SCL.</td></tr>
-    <tr><td class="tip">Surten símbols estranys</td><td>La velocitat del monitor no és la del programa. Posau <b>9600</b> als dos llocs.</td></tr>
-    <tr><td class="tip">No es pot carregar el programa</td><td>La ràdio APC220 fa servir els mateixos pins que l'USB (0 i 1). <b>Desconnectau-la</b>, carregau i tornau-la a connectar.</td></tr>
-    <tr><td class="tip">La temperatura surt massa alta</td><td>El sensor és aferrat a la placa o a la bateria, que s'escalfen. Allunyau-lo i posau-lo prop dels forats.</td></tr>
-    <tr><td class="tip">El fitxer de la microSD és buit</td><td>La targeta ha de tenir format FAT32 i el fitxer s'ha de <b>tancar</b> després de cada línia.</td></tr></table>
+  <h3 class="sub" id="a6-fal">6.5. No funciona?</h3>
+  <table class="taula" id="fallT"></table>
   <div class="vid dosb"><span class="emo" aria-hidden="true">🔗</span><div><b>Per aprendre'n més</b><p>Tutorials de CanSat amb ESP32 STEAMakers, amb blocs i esquemes.</p></div><div class="fila sm"><a class="boto" href="https://cansat.robolot.online/index.html" target="_blank" rel="noopener">En català</a><a class="boto" href="https://clubroboticagranada.github.io/democratizandocansat2/index.html" target="_blank" rel="noopener">En castellà</a></div></div>
   <div data-feina="a6"></div>
   <div class="segapt" data-ant="a5" data-seg="a7"></div>
@@ -1044,7 +1075,15 @@ ol.claus.dues{max-width:none}
   <p class="def">L'<b>estació de terra</b> és tot el que queda a baix: l'antena, el mòdul receptor i l'ordinador. Si el CanSat es perd o la microSD es romp, el que hàgiu rebut per ràdio és <b>l'única prova del vol</b>.</p>
   <div class="cadena"><div><b>Sensor</b>mesura</div><i>▶</i><div><b>Placa</b>fa la línia</div><i>▶</i><div><b>Ràdio emissora</b>dins la llauna</div><i class="ona">)))</i><div><b>Antena Yagi</b>i receptor</div><i>▶</i><div><b>Ordinador</b>desa i dibuixa</div></div>
 
-  <h3 class="sub" id="a7-fre">7.1. Els dos mòduls han de parlar igual</h3>
+  <h3 class="sub" id="a7-ter">7.1. Muntau l'estació de terra</h3>
+  <div data-mat="pr"></div>
+  <ol class="munta dos" id="terraP"></ol>
+  <div class="terra" id="terraC" hidden>
+    <div class="codb"><b id="tcF"></b><div class="fila"><div class="seg" id="tcL" role="group" aria-label="Llenguatge"><button type="button" data-l="ino" aria-pressed="true">Arduino</button><button type="button" data-l="blo" aria-pressed="false">Blocs</button></div><button type="button" class="boto" id="tcC">📋 Copia</button></div></div>
+    <pre class="pre" id="tcPre"></pre><div class="prog" id="tcB"></div>
+  </div>
+
+  <h3 class="sub" id="a7-fre">7.2. Els dos mòduls han de parlar igual</h3>
   <div class="lab" id="labFre">
     <div class="esc"><svg id="svgFre" viewBox="0 0 560 300" role="img" aria-label="Mòdul emissor i mòdul receptor"></svg></div>
     <div class="pan">
@@ -1058,7 +1097,7 @@ ol.claus.dues{max-width:none}
   </div>
   <p class="nota">El dia del vol tindreu <b>molt poc temps</b> per canviar la freqüència (R10). Assajau-ho: una persona llegeix, l'altra configura, i en acabat ho comprovau amb una lectura.</p>
 
-  <h3 class="sub" id="a7-yag">7.2. Per què una antena Yagi?</h3>
+  <h3 class="sub" id="a7-yag">7.3. Per què una antena Yagi?</h3>
   <p class="txt">Una antena normal escolta cap a tots els costats. Una <b>Yagi</b> escolta molt bé cap <b>endavant</b> i poc cap als costats. Arriba més lluny, però s'ha d'<b>apuntar</b>.</p>
   <div class="lab ample" id="labApu">
     <div class="esc"><canvas id="cvApu" width="900" height="420" tabindex="0" role="img" aria-label="Joc d'apuntar l'antena al CanSat que baixa. Es pot moure amb el ratolí, el dit o les fletxes."></canvas></div>
@@ -1071,16 +1110,15 @@ ol.claus.dues{max-width:none}
   </div>
   <p class="mini">Mou el ratolí o el dit damunt el dibuix, o fes servir les fletxes amunt i avall. Prova el mateix vol amb les dues antenes.</p>
 
-  <h3 class="sub" id="a7-con">7.3. Construïu l'antena</h3>
+  <h3 class="sub" id="a7-con">7.4. Construïu l'antena</h3>
+  <p class="nota">Una antena només va bé a la <b>seva</b> freqüència. Amb la ràdio <b data-txt="radio"></b> l'heu de fer de <b data-txt="mhz"></b>.</p>
   <div class="lab ample" id="labYag">
     <div class="pan fila2"><div><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Mides de l'antena, a escala</p></div><div class="seg" id="yaB" role="group" aria-label="Freqüència"><button type="button" data-f="433" aria-pressed="true">433 MHz (APC220)</button><button type="button" data-f="868" aria-pressed="false">868 MHz (LoRa)</button></div></div>
     <div class="esc"><svg id="svgYag" viewBox="0 0 900 400" role="img" aria-label="Antena Yagi amb les mides"></svg></div>
     <div class="passos" id="yaOut" aria-live="polite"></div>
   </div>
-  <div class="grid2">
-    <div class="targ"><h4>🧰 Material per a una antena</h4><div class="cos"><ul class="txt net"><li>Tub de PVC de <b>25 mm</b> de diàmetre exterior</li><li>Vareta d'alumini de <b>4 mm</b></li><li>Suports, taps i empunyadura impresos en 3D</li><li>13 cargols M3 (9 de 8 mm i 4 de 12 mm) i les femelles</li><li>2 terminals d'anella, 2 brides i 1 m de cable coaxial</li></ul></div></div>
-    <div class="targ"><h4>🔧 Passos</h4><div class="cos"><ol class="claus"><li>Mesurau el tub amb el <b>peu de rei</b> abans d'imprimir.</li><li>Tallau les varetes, llimau les puntes i marcau el tub.</li><li>Posau els suports a les marques, tots <b>alineats</b>.</li><li>Connectau el cable al dipol: el <b>nucli</b> a una meitat i la <b>malla</b> a l'altra.</li><li>Comprovau amb el polímetre que les dues meitats <b>no es toquen</b>.</li></ol></div></div>
-  </div>
+  <div class="guiat" id="guiaYag"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Construcció de l'antena Yagi"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+  <div class="vid"><span class="emo" aria-hidden="true">📡</span><div><b>Peces en 3D i instruccions de muntatge</b><p>La web del centre per construir l'antena, amb les imatges de cada peça.</p></div><div class="fila sm"><a class="boto" href="https://claude.ai/artifact/LDAiqFS3E3N5sZLMZ9Tah6" target="_blank" rel="noopener">433 MHz</a><a class="boto" href="https://claude.ai/artifact/LDAiqFS3E3N5sZLMZ9Tah6#opcio-868" target="_blank" rel="noopener">868 MHz</a></div></div>
   <div class="figs">
     <figure class="ifig igual"><img src="unitat-cansat/y-433.jpg" alt="Model 3D de l'antena Yagi amb empunyadura vermella" loading="lazy"><figcaption>El model del centre, amb peces impreses en 3D</figcaption></figure>
     <figure class="ifig foto32"><img src="unitat-cansat/f-antena.jpg" alt="Detall de les varetes d'una antena Yagi" width="1000" height="667" loading="lazy"><figcaption>Una altra manera: regletes i un perfil d'alumini</figcaption></figure>
@@ -1101,17 +1139,34 @@ ol.claus.dues{max-width:none}
     <figure class="ifig igual"><img src="unitat-cansat/c-parts.jpg" alt="Cos i dues tapes d'una carcassa blava" loading="lazy"><figcaption>Cos i dues tapes amb suports per als mòduls</figcaption></figure>
   </div>
 
-  <h3 class="sub" id="a8-mun">8.1. Com es munta?</h3>
-  <div class="guiat" id="guiaCar"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Muntatge de la carcassa"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+  <h3 class="sub" id="a8-bas">8.1. La primera carcassa, pas a pas</h3>
+  <p class="txt">Començau per una de <b>bàsica</b>: un tub i dues tapes. Quan encaixi i hi càpiga tot, la milloreu. No comenceu mai per la versió bonica.</p>
+  <div class="eines"><div data-mat="p"></div><div class="mat"><div class="matg"><b>Programa 3D</b><div class="seg" id="diE" role="group" aria-label="Programa 3D"><button type="button" data-e="t" aria-pressed="true">Tinkercad</button><button type="button" data-e="f" aria-pressed="false">Fusion</button></div></div></div></div>
+  <div class="guiat" id="guiaDis"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Disseny de la carcassa bàsica"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
 
-  <h3 class="sub" id="a8-dis">8.2. Dissenyau la vostra</h3>
-  <div class="grid2">
-    <div class="targ"><h4>📐 Regles que estalvien impressions</h4><div class="cos"><ol class="claus"><li>Feis la llauna una mica <b>més petita</b> que el límit: 114,5 mm i 65,5 mm.</li><li>Deixau <b>joc</b> entre peces que encaixen: de 0,2 a 0,5 mm.</li><li>Parets de <b>2 a 3 mm</b>. Més primes, es rompen.</li><li>Forats per a l'aire, l'<b>interruptor</b> i el cable USB.</li><li>Antenes només a <b>dalt o baix</b>, mai als costats.</li></ol></div></div>
-    <div class="targ"><h4>🖨️ Abans d'imprimir</h4><div class="cos"><ol class="claus"><li>Mesurau <b>tots</b> els components amb el peu de rei, cables inclosos.</li><li>Imprimiu primer una <b>anella de prova</b> de l'encaix, i no la peça sencera.</li><li>Posau el cos <b>dret</b> damunt la placa.</li><li>Comprovau la massa que diu el laminador.</li><li>Desau el fitxer amb el número de versió.</li></ol></div></div>
+  <h3 class="sub" id="a8-mid">8.2. Provau les mides abans d'imprimir</h3>
+  <div class="lab" id="labDis">
+    <div class="esc"><svg id="svgDis" viewBox="0 0 380 415" role="img" aria-label="Secció de la carcassa amb la placa i la bateria"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Mides de la carcassa</p>
+      <label class="lliscador">Gruix de la paret <input type="range" id="dsP" min="1" max="7" step="0.5" value="5"><output id="dsPo"></output></label>
+      <label class="lliscador">Joc de la tapa, per banda <input type="range" id="dsJ" min="0" max="1" step="0.1" value="0.1"><output id="dsJo"></output></label>
+      <label class="lliscador">Forats per a l'aire <input type="range" id="dsF" min="0" max="36" step="2" value="6"><output id="dsFo"></output></label>
+      <div class="passos llista" id="dsOut" aria-live="polite"></div>
+      <p class="mini">Massa aproximada en PLA massís. Amb menys farciment en surt menys: mirau el que diu el laminador.</p>
+    </div>
   </div>
+
+  <h3 class="sub" id="a8-dis">8.3. De la bàsica a la vostra</h3>
+  <p class="txt">Ja vola? Ara la podeu millorar. Feis <b>una millora cada vegada</b>, imprimiu-la i desau-la amb un número de versió nou.</p>
+  <div class="missw"><div class="misl num" id="miB2" role="group" aria-label="Millores"></div><div class="misd dibd" id="miD2" aria-live="polite"></div></div>
   <p class="nota av">A un equip, les primeres rosques no tancaven perquè gairebé no hi havia joc entre la tapa i el cos. Amb 0,2 mm als flancs, va entrar a la primera.</p>
 
-  <h3 class="sub" id="a8-mas">8.3. La massa i l'equilibri</h3>
+  <h3 class="sub" id="a8-mun">8.4. Com es munta?</h3>
+  <p class="txt">Aquest és un exemple amb totes les millores: xassís, baioneta i cargol de seguretat.</p>
+  <div class="guiat" id="guiaCar"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Muntatge de la carcassa"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+
+  <h3 class="sub" id="a8-mas">8.5. La massa i l'equilibri</h3>
   <div class="lab" id="labMas">
     <div class="esc"><svg id="svgMas" viewBox="0 0 520 440" role="img" aria-label="CanSat amb les masses a dins i una bàscula"></svg></div>
     <div class="pan">
@@ -1298,7 +1353,28 @@ const num = (x, d = 1) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d
 const desa = (k, v) => { try { localStorage.setItem('cansat-' + k, JSON.stringify(v)); } catch (e) {} };
 const llegeix = (k, d) => { try { return JSON.parse(localStorage.getItem('cansat-' + k)) ?? d; } catch (e) { return d; } };
 
-const CAMI = [['a1', 'El repte', 'El vol, les missions i el concurs'], ['a2', 'Requisits', 'Les 15 regles i la inspecció'], ['a3', 'L\'equip', 'Rols, calendari i diari'], ['a4', 'La missió', 'De la pregunta a la gràfica'], ['a5', 'Electrònica', 'Sensors, connexions i bateria'], ['a6', 'El programa', 'Llegir, enviar i desar'], ['a7', 'La ràdio', 'Freqüència i antena Yagi'], ['a8', 'La carcassa', 'Disseny 3D, muntatge i massa'], ['a9', 'Paracaigudes', 'Mida, forma i costura'], ['a10', 'El vol', 'Proves, llançament i dades']];
+/* Material de l'equip: placa i ràdio. Tota la unitat s'hi adapta */
+const PLACA = {uno: ['Arduino UNO', 'Codi amb Arduino IDE. Senzilla, però amb la memòria justa'], esp: ['ESP32', 'Codi amb Arduino IDE. Petita, potent i amb lloc per al GPS'], ste: ['ESP32 STEAMakers', 'Blocs amb STEAMakersBlocks. Ja porta el lector de microSD']};
+const RADIO = {apc: ['APC220', '433 MHz. Va amb qualsevol placa, amb quatre cables', 433], lora: ['LoRa', '868 MHz. Arriba més lluny i gasta poc. Va millor amb un ESP32', 868]};
+const MAT = Object.assign({p: 'uno', r: 'apc'}, llegeix('material', {}));
+if (!PLACA[MAT.p]) MAT.p = 'uno'; if (!RADIO[MAT.r]) MAT.r = 'apc';
+const escolta = [], ambMat = f => { escolta.push(f); f(); };
+function pintaMat() {
+  $$('[data-mat]').forEach(d => {
+    const gran = d.dataset.mat === 'gran', q = d.dataset.mat;
+    const g = (t, k, O) => `<div class="matg"><b>${t}</b><div class="seg" role="group" aria-label="${t}">${Object.entries(O).map(([v, o]) => `<button type="button" data-m="${k}" data-v="${v}" aria-pressed="${MAT[k] === v}">${o[0]}${gran ? `<small>${o[1]}</small>` : ''}</button>`).join('')}</div></div>`;
+    d.className = 'mat' + (gran ? ' gran' : ''); d.innerHTML = (q === 'r' ? '' : g('Placa', 'p', PLACA)) + (q === 'p' ? '' : g('Ràdio', 'r', RADIO));
+  });
+  $$('[data-txt]').forEach(e => { e.textContent = {placa: PLACA[MAT.p][0], radio: RADIO[MAT.r][0], mhz: RADIO[MAT.r][2] + ' MHz'}[e.dataset.txt]; });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const d = b.closest('[data-mat]'), y = d.getBoundingClientRect().top;
+  MAT[b.dataset.m] = b.dataset.v; desa('material', MAT); pintaMat(); escolta.forEach(f => f());
+  const n = d.querySelector(`[data-m="${b.dataset.m}"][data-v="${b.dataset.v}"]`); if (n) n.focus({preventScroll: true}); scrollBy(0, d.getBoundingClientRect().top - y);
+});
+pintaMat();
+
+const CAMI = [['a1', 'El repte', 'El vol, les missions i el concurs'], ['a2', 'Requisits', 'Les 15 regles i la inspecció'], ['a3', 'L\'equip', 'Rols, calendari i diari'], ['a4', 'La missió', 'De la pregunta a la gràfica'], ['a5', 'Electrònica', 'Connexions segons la vostra placa'], ['a6', 'El programa', 'Llegir, enviar i desar'], ['a7', 'La ràdio', 'Estació de terra i antena Yagi'], ['a8', 'La carcassa', 'De la bàsica a la vostra'], ['a9', 'Paracaigudes', 'Mida, forma i costura'], ['a10', 'El vol', 'Proves, llançament i dades']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 const VISTES = ['inici', ...CAMI.map(c => c[0]), 'informes'];
@@ -1311,10 +1387,10 @@ const FEINA = {
   a2: ['Hem fet la llista dels 15 requisits, amb una persona responsable de cada un', 'Hem marcat quins es comproven amb una prova', 'Tenim un motlle de 115 x 66 mm per comprovar mides'],
   a3: ['Hem repartit els rols: responsable i suport', 'Tenim el calendari penjat al taller', 'Hem obert el diari de projecte i la carpeta compartida', 'L\'equip té nom'],
   a4: ['La pregunta de la missió cap en una frase', 'Sabem què mesuram, amb quin sensor i amb quina gràfica', 'Tenim un lloc o unes dades per comparar', 'La idea passa el semàfor'],
-  a5: ['Cada sensor funciona tot sol', 'Tot funciona alhora amb la bateria', 'Tenim fet l\'esquema de connexions', 'La prova de 4 hores està superada'],
+  a5: ['Hem triat la placa i la ràdio, i sabem dir per què', 'Cada sensor funciona tot sol', 'Tot funciona alhora amb la bateria', 'Tenim fet l\'esquema de connexions', 'La prova de 4 hores està superada'],
   a6: ['El programa escriu una línia cada segon amb número i nom de l\'equip', 'El fitxer de la microSD s\'obre al full de càlcul', 'El zero de l\'altitud s\'ajusta a terra', 'El programa té comentaris i una còpia desada'],
   a7: ['Els dos mòduls parlen a la mateixa freqüència', 'Sabem canviar la freqüència en pocs minuts', 'L\'antena està muntada i provada', 'Hem fet la prova d\'abast en camp obert'],
-  a8: ['El model 3D té lloc per a cada component', 'La carcassa impresa tanca bé i passa pel motlle', 'La massa total és entre 300 i 350 g', 'El llast és a baix i ben fixat'],
+  a8: ['Hem imprès la carcassa bàsica i l\'anella de prova', 'El model 3D té lloc per a cada component', 'La carcassa impresa tanca bé i passa pel motlle', 'La massa total és entre 300 i 350 g', 'El llast és a baix i ben fixat'],
   a9: ['Hem provat un prototip de bossa', 'Hem triat forma i mida, i sabem dir per què', 'El paracaigudes de tela està cosit i reforçat', 'La unió aguanta 5,1 kg durant 1 minut', 'Hem mesurat la velocitat de descens'],
   a10: ['Totes les proves estan fetes i fotografiades', 'Hem fet l\'assaig general', 'La capsa d\'eines i recanvis està preparada', 'Sabem fer les dues gràfiques de la missió primària'],
   informes: ['El CDR està escrit i revisat', 'El pressupost no passa de 500 €', 'Hem fet com a mínim tres accions de difusió', 'Hem assajat la defensa amb preguntes']
@@ -1541,121 +1617,222 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
   C.forEach(c => c.addEventListener('change', pinta)); pinta();
 }
 
-/* ---------- 5.1 Connexions (Arduino UNO) ---------- */
-{
-  const P = {'3.3V': [300, 118, 'd'], '5V': [300, 146, 'd'], 'GND': [300, 174, 'd'], 'A4': [300, 230, 'd'], 'A5': [300, 258, 'd'], '13': [560, 104], '12': [560, 130], '11': [560, 156], '10': [560, 182], '7': [560, 222], '2': [560, 248], '1 (TX)': [560, 282], '0 (RX)': [560, 308]};
-  const C = {
-    bmp: ['BMP280', 20, 60, 150, [['VCC', '3.3V', '#cc0000'], ['GND', 'GND', '#000'], ['SCL', 'A5', '#e69138'], ['SDA', 'A4', '#bf9000']], 'El <b>BMP280</b> parla per <b>I2C</b>: només dos cables de dades, SDA i SCL. Va a <b>3,3 V</b>; si el connectau a 5 V es pot fer malbé. Altres sensors I2C poden compartir els mateixos dos cables.'],
-    sd: ['microSD', 690, 12, 150, [['SCK', '13', '#38761d'], ['MISO', '12', '#0b5394'], ['MOSI', '11', '#674ea7'], ['CS', '10', '#e69138'], ['VCC', '5V', '#cc0000'], ['GND', 'GND', '#000']], 'La <b>microSD</b> parla per <b>SPI</b>. El pin CS (10) és el que diu al lector «ara va per tu» i ha de coincidir amb el del programa.'],
-    dht: ['DHT22', 690, 176, 150, [['Dades', '2', '#0b5394'], ['VCC', '5V', '#cc0000'], ['GND', 'GND', '#000']], 'El <b>DHT22</b> mesura humitat i temperatura amb un sol cable de dades. És lent: una lectura cada dos segons com a màxim.'],
-    rad: ['APC220', 690, 282, 150, [['RXD', '1 (TX)', '#cc0000'], ['TXD', '0 (RX)', '#e69138'], ['VCC', '5V', '#cc0000'], ['GND', 'GND', '#000']], 'Els cables de la <b>ràdio</b> van <b>creuats</b>: el que un envia (TX), l\'altre ho rep (RX). Desconnectau-la quan carregueu el programa. <b>No l\'encengueu mai sense antena.</b>'],
-    bat: ['Bateria 9 V', 20, 300, 150, [['+', 'Vin', '#cc0000'], ['-', 'GND', '#000']], 'El positiu de la <b>bateria</b> passa per l\'<b>interruptor</b> i va a <b>Vin</b>. Comprovau la polaritat amb el polímetre abans de connectar-la.']};
-  P.Vin = [300, 202, 'd'];
-  $('#coB').innerHTML = `<button type="button" data-c="tot" aria-pressed="false">Tot</button>` + Object.entries(C).map(([k, c]) => `<button type="button" data-c="${k}" aria-pressed="${k === 'bmp'}">${c[0]}</button>`).join('');
-  const pinta = q => {
-    let s = `<rect x="300" y="60" width="260" height="290" rx="10" fill="#0b5394" stroke="#000" stroke-width="3"/><rect x="340" y="40" width="62" height="44" fill="#d9d9d9" stroke="#000" stroke-width="2"/>${tx(371, 68, 'USB', {a: 'middle', w: 700})}<rect x="396" y="190" width="68" height="110" fill="#222" stroke="#000"/>${tx(430, 128, 'Arduino UNO', {a: 'middle', s: 19, w: 700, f: '#fff'})}`, w = '';
-    const us = new Set();
-    Object.entries(C).forEach(([k, [t, x, y, a, l]]) => {
-      const on = q === 'tot' || q === k, esq = x < 300;
-      s += `<g opacity="${on ? 1 : .22}"><rect x="${x}" y="${y}" width="${a}" height="${32 + l.length * 21}" fill="#fff" stroke="#000" stroke-width="${q === k ? 4 : 2}"/><rect x="${x}" y="${y}" width="${a}" height="24" fill="#f4cccc" stroke="#000" stroke-width="2"/>${tx(x + a / 2, y + 17, t, {a: 'middle', w: 700, f: '#990000'})}`;
-      l.forEach(([n, p, c], i) => {
-        const yy = y + 40 + i * 21, x1 = esq ? x + a : x; s += tx(esq ? x1 - 10 : x1 + 10, yy + 5, n, {a: esq ? 'end' : 'start', w: 700, s: 14});
-        const [px, py, d] = P[p]; if (on) us.add(p);
-        let cam; const dx = esq ? 200 + i * 14 + (k === 'bat' ? 42 : 0) : 664 - i * 14 - (k === 'dht' ? 4 : k === 'rad' ? 8 : 0);
-        if (esq) cam = `M${x1} ${yy}H${dx}V${py}H${px}`;
-        else if (d) { const b = k === 'sd' ? 18 - i * 0 + (i - 4) * 9 : 384 + i * 7 + (k === 'rad' ? 14 : 0), z = 284 - i * 7 - (k === 'rad' ? 6 : 0); cam = `M${x1} ${yy}H${dx}V${b}H${z}V${py}H${px}`; }
-        else cam = `M${x1} ${yy}H${dx}V${py}H${px}`;
-        w += on ? `<path d="${cam}" fill="none" stroke="#fff" stroke-width="6"/><path d="${cam}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>` : '';
-      });
-      s += '</g>';
-    });
-    Object.entries(P).forEach(([n, [x, y, d]]) => { const o = us.has(n); s += `<rect x="${d ? x : x - 12}" y="${y - 6}" width="12" height="12" fill="${o ? '#ffd966' : '#222'}" stroke="#fff" stroke-width="1.5"/>${tx(d ? x + 18 : x - 18, y + 5, n, {a: d ? 'start' : 'end', s: 14, w: 700, f: o ? '#ffd966' : '#fff'})}`; });
-    if (q === 'bat' || q === 'tot') w += `<g transform="translate(228 342)"><rect x="-13" y="-9" width="26" height="18" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-7 3L7 -5" stroke="#cc0000" stroke-width="3"/></g>${q === 'bat' ? tx(196, 382, 'Interruptor', {s: 13, w: 700}) : ''}`;
-    $('#svgCon').innerHTML = s + w;
-    $('#coOut').innerHTML = q === 'tot' ? 'Tot junt fa por, però són <b>cinc connexions senzilles</b>. Muntau-les i provau-les d\'una en una. Per repartir 5 V i GND, feis servir una línia comuna.' : C[q][5];
-  };
-  seg('#coB', b => pinta(b.dataset.c)); pinta('bmp');
+/* ---------- 5.1 Connexions segons la placa i la ràdio ---------- */
+const VM = '#cc0000', NG = '#000', TR = '#e69138', GR = '#7f6000', VE = '#38761d', BL = '#0b5394', LI = '#674ea7', MA = '#783f04';
+/* Cada component: [nom, files [pin de la placa, pin del mòdul, color], text, dibuix especial] */
+function connexions(p, r) {
+  const u = p === 'uno', st = p === 'ste', lo = r === 'lora', v3 = u ? '3.3V' : '3V3', C = {};
+  const io = (d, n) => st ? `${d} (IO${n})` : 'GPIO' + n;
+  C.bmp = ['BMP280', [[v3, 'VCC', VM], ['GND', 'GND', NG], [u ? 'A5' : st ? 'SCL' : 'GPIO22', 'SCL', TR], [u ? 'A4' : st ? 'SDA' : 'GPIO21', 'SDA', GR]], `El <b>BMP280</b> parla per <b>I2C</b>: només dos cables de dades, SDA i SCL. Va a <b>3,3 V</b>; a 5 V es pot fer malbé.${st ? ' A la STEAMakers, feis servir els connectors marcats <b>I2C</b> i comprovau que donen 3,3 V.' : ''} Altres sensors I2C poden compartir els mateixos cables, perquè cada un té la seva adreça.`];
+  C.sd = st ? ['microSD', [], 'La STEAMakers <b>ja porta el lector</b> de microSD. Posau-hi la targeta, amb format FAT32, i no cal cap cable.', 'sd']
+    : ['microSD', [[u ? '13' : 'GPIO18', 'SCK', VE], [u ? '12' : 'GPIO19', 'MISO', BL], [u ? '11' : 'GPIO23', 'MOSI', LI], [u ? (lo ? '5' : '10') : 'GPIO5', 'CS', TR], ['5V', 'VCC', VM], ['GND', 'GND', NG]], `La <b>microSD</b> parla per <b>SPI</b>. El pin CS diu al lector «ara va per tu» i ha de coincidir amb el del programa.${lo ? ' La ràdio LoRa <b>comparteix</b> els tres primers cables, però té un CS diferent.' : ''} Si el vostre lector és només de 3,3 V, alimentau-lo a 3,3 V.`];
+  C.rad = !lo ? ['APC220', [[u ? '1 (TX)' : io('A1', 4), 'RXD', BL], [u ? '0 (RX)' : io('D3', 25), 'TXD', TR], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], `Els cables de dades van <b>creuats</b>: el que un envia (TX), l'altre ho rep (RX). ${u ? '<b>Desconnectau la ràdio</b> quan carregueu el programa, perquè comparteix els pins amb l\'USB.' : 'Amb l\'ESP32 la ràdio té un port sèrie propi: no l\'heu de desconnectar per carregar el programa. Alimentada a <b>3,3 V</b>, parla amb el mateix voltatge que la placa.'} <b>No l'encengueu mai sense antena.</b>`]
+    : st ? ['LoRa', [], 'El mòdul LoRa <b>s\'endolla damunt la placa</b>, des del pin 5V fins al D6. El VCC del mòdul ha de coincidir amb el 5V. Els pins que tapa <b>no els podeu fer servir</b> per a res més. <b>No l\'encengueu mai sense antena.</b>', 'lora']
+    : u ? ['LoRa', [], 'Triau un <b>shield LoRa</b> per a Arduino UNO: s\'endolla damunt i ocupa els pins 2, 9, 10, 11, 12 i 13. Un mòdul RFM95 tot sol va a <b>3,3 V</b> i els pins de l\'UNO donen 5 V: l\'espanyarien. La memòria de l\'UNO hi va <b>molt justa</b>; amb LoRa és millor un ESP32.', 'lora']
+    : ['LoRa', [['GPIO18', 'SCK', VE], ['GPIO19', 'MISO', BL], ['GPIO23', 'MOSI', LI], ['GPIO27', 'NSS', TR], ['GPIO14', 'RST', MA], ['GPIO32', 'DIO0', GR], ['3V3', 'VCC', VM], ['GND', 'GND', NG]], 'El mòdul <b>RFM95</b> va per <b>SPI</b> i a <b>3,3 V</b>, com l\'ESP32. Comparteix SCK, MISO i MOSI amb la microSD, i cada un té el seu pin de selecció. <b>No l\'encengueu mai sense antena.</b>'];
+  if (!u) C.gps = ['GPS', [[io('D5', 16), 'TX', TR], [io('D4', 17), 'RX', BL], [v3, 'VCC', VM], ['GND', 'GND', NG]], 'El <b>GPS</b> té un port sèrie propi, amb TX i RX creuats. A l\'aire lliure pot tardar uns minuts a trobar la posició la primera vegada; dins l\'aula, gairebé mai.'];
+  C.dht = ['DHT22', [[u ? (lo ? '3' : '2') : lo ? io('D3', 25) : io('D9', 13), 'Dades', BL], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], 'El <b>DHT22</b> és opcional: mesura humitat i temperatura amb un sol cable de dades. És lent: una lectura cada dos segons com a màxim.'];
+  C.int = ['Interruptor de ràdio', [[u ? '4' : io('D2', 26), 'Pota 1', BL], ['GND', 'Pota 2', NG]], 'No talla el corrent: la placa <b>mira</b> com està i, si és obert, no envia res (R11). Així el CanSat continua mesurant i desant a la microSD.'];
+  C.bat = u ? ['Bateria', [['Vin', '+ (interruptor)', VM], ['GND', '-', NG]], 'Pila de 9 V: el positiu passa per l\'<b>interruptor general</b> i va a <b>Vin</b>. Comprovau la polaritat amb el polímetre abans de connectar-la.', 'b9']
+    : ['Bateria', [['5V', '5 V', VM], ['GND', 'GND', NG]], 'Una <b>18650</b> dona uns 3,7 V. Passa per l\'<b>interruptor general</b> i per un <b>mòdul elevador</b> que en treu 5 V. Tots els GND han d\'anar units. Quan connecteu l\'USB, apagau la bateria. Confirmau amb l\'organització que accepten la 18650 abans de comprar-la.', 'b18'];
+  return C;
 }
+{
+  let q = 'bmp';
+  const pinta = () => {
+    const C = connexions(MAT.p, MAT.r); if (!C[q] && q !== 'tot') q = 'bmp';
+    $('#coB').innerHTML = Object.entries(C).map(([k, c]) => `<button type="button" data-c="${k}" aria-pressed="${k === q}">${c[0]}</button>`).join('') + `<button type="button" data-c="tot" aria-pressed="${q === 'tot'}">Tot en una taula</button>`;
+    const S = $('#svgCon'), T = $('#coT'); S.hidden = q === 'tot'; T.hidden = q !== 'tot'; S.style.display = q === 'tot' ? 'none' : '';
+    if (q === 'tot') {
+      T.innerHTML = `<table class="taula"><tr><th>Component</th><th>Pin del mòdul</th><th>Pin de la placa</th></tr>${Object.values(C).map(c => c[1].length ? c[1].map((f, i) => `<tr>${i ? '' : `<td class="tip" rowspan="${c[1].length}">${c[0]}</td>`}<td><i class="cab" style="background:${f[2]}"></i>${f[1]}</td><td><b>${f[0]}</b></td></tr>`).join('') : `<tr><td class="tip">${c[0]}</td><td colspan="2">${c[3] === 'sd' ? 'Ja és dins la placa' : 'S\'endolla damunt la placa'}</td></tr>`).join('')}</table>`;
+      $('#coOut').innerHTML = `Mapa de pins per a <b>${PLACA[MAT.p][0]}</b> amb ràdio <b>${RADIO[MAT.r][0]}</b>. Copiau-lo al diari i anau marcant cada cable quan estigui posat i <b>provat</b>.`; return;
+    }
+    const [t, F, x, esp] = C[q], n = F.length, pas = n > 6 ? 38 : 46, H = 330, y0 = 178 - (n - 1) * pas / 2, col = MAT.p === 'uno' ? '#0b5394' : '#222'; let s = '', w = '';
+    if (n && !esp) {
+      s = `<rect x="60" y="24" width="270" height="310" rx="10" fill="${col}" stroke="#000" stroke-width="3"/><rect x="38" y="60" width="50" height="40" fill="#d9d9d9" stroke="#000" stroke-width="2"/>${tx(63, 85, 'USB', {a: 'middle', w: 700, s: 13})}<rect x="96" y="150" width="82" height="82" fill="#000" stroke="#999" stroke-width="2"/>${tx(76, 316, PLACA[MAT.p][0], {s: 18, w: 700, f: '#fff'})}
+        <rect x="620" y="${y0 - 42}" width="200" height="${(n - 1) * pas + 72}" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><path d="M620 ${y0 - 18}h200" stroke="#000" stroke-width="2"/>${tx(720, y0 - 24, t, {a: 'middle', w: 700, s: 17, f: '#990000'})}`;
+      F.forEach(([a, b, c], i) => { const y = y0 + 6 + i * pas; w += `<path d="M336 ${y}H620" stroke="#fff" stroke-width="9"/><path d="M330 ${y}H626" stroke="${c}" stroke-width="5"/><rect x="316" y="${y - 8}" width="16" height="16" fill="#ffd966" stroke="#000" stroke-width="2"/>${tx(306, y + 6, a, {a: 'end', s: 17, w: 700, f: '#ffd966'})}<circle cx="628" cy="${y}" r="7" fill="#ffd966" stroke="#000" stroke-width="2"/>${tx(646, y + 6, b, {s: 17, w: 700})}`; });
+    } else if (esp === 'lora' || esp === 'sd') {
+      s = `<rect x="180" y="70" width="430" height="230" rx="10" fill="${col}" stroke="#000" stroke-width="3"/><rect x="156" y="110" width="54" height="44" fill="#d9d9d9" stroke="#000" stroke-width="2"/>${tx(183, 137, 'USB', {a: 'middle', w: 700, s: 13})}${tx(396, 280, PLACA[MAT.p][0], {a: 'middle', s: 19, w: 700, f: '#fff'})}<path d="M230 82H596" stroke="#ffd966" stroke-width="12" stroke-dasharray="12 8"/>`;
+      s += esp === 'sd' ? `<rect x="500" y="150" width="120" height="80" fill="#d9d9d9" stroke="#000" stroke-width="3"/><g class="${calma ? '' : 'entra'}"><path d="M560 164h70l12 12v50h-82z" fill="#cc0000" stroke="#000" stroke-width="3"/>${tx(600, 204, 'microSD', {a: 'middle', w: 700, f: '#fff', s: 14})}</g>${tx(764, 196, 'Cap cable!', {a: 'middle', w: 700, s: 20, f: '#990000'})}`
+        : `<rect x="290" y="62" width="230" height="150" rx="6" fill="#38761d" stroke="#000" stroke-width="3"/><path d="M304 82H506" stroke="#ffd966" stroke-width="12" stroke-dasharray="12 8"/><rect x="350" y="112" width="110" height="72" fill="#d9d9d9" stroke="#000" stroke-width="2"/>${tx(405, 154, 'LoRa', {a: 'middle', w: 700, s: 20})}${MAT.p === 'ste' ? tx(296, 52, '5V', {a: 'middle', w: 700, s: 17, f: '#990000'}) + tx(512, 52, 'D6', {a: 'middle', w: 700, s: 17, f: '#990000'}) : tx(405, 46, 'S\'endolla a tots els pins', {a: 'middle', w: 700, s: 17, f: '#990000'})}<path d="M520 150H660V44" fill="none" stroke="#000" stroke-width="6"/><path d="M660 60V24" stroke="#cc0000" stroke-width="12"/>${tx(676, 50, 'Antena de 868 MHz', {w: 700, s: 16})}`;
+    } else {
+      const b9 = esp === 'b9', Y1 = 130, Y2 = 250;
+      s = `<rect x="30" y="80" width="${b9 ? 110 : 90}" height="200" rx="8" fill="#a4c2f4" stroke="#000" stroke-width="3"/><rect x="${b9 ? 52 : 58}" y="66" width="${b9 ? 24 : 34}" height="14" fill="#000"/>${b9 ? '<rect x="96" y="66" width="24" height="14" fill="#000"/>' : ''}${tx(b9 ? 85 : 75, 172, b9 ? '9 V' : '18650', {a: 'middle', w: 700, s: 20})}${tx(b9 ? 85 : 75, 198, b9 ? '' : '3,7 V', {a: 'middle', s: 16})}
+        <path d="M${b9 ? 140 : 120} ${Y1}H640" stroke="${VM}" stroke-width="5"/><path d="M${b9 ? 140 : 120} ${Y2}H640" stroke="#000" stroke-width="5"/><g><rect x="200" y="${Y1 - 28}" width="96" height="56" fill="#fff" stroke="#000" stroke-width="3"/><path d="M216 ${Y1 + 6}L278 ${Y1 - 16}" stroke="#cc0000" stroke-width="6"/><circle cx="216" cy="${Y1 + 6}" r="6"/><circle cx="280" cy="${Y1 + 6}" r="6"/>${tx(248, Y1 + 52, 'Interruptor', {a: 'middle', w: 700, s: 16})}${tx(248, Y1 + 71, 'general', {a: 'middle', s: 15})}</g>
+        ${b9 ? '' : `<rect x="390" y="96" width="140" height="188" fill="#f4cccc" stroke="#000" stroke-width="3"/>${tx(460, 182, 'Elevador', {a: 'middle', w: 700, s: 19, f: '#990000'})}${tx(460, 208, '3,7 V a 5 V', {a: 'middle', w: 700, s: 16})}`}
+        <rect x="620" y="60" width="210" height="260" rx="10" fill="${col}" stroke="#000" stroke-width="3"/>${[[Y1, F[0][0]], [Y2, 'GND']].map(([y, l]) => `<rect x="616" y="${y - 8}" width="16" height="16" fill="#ffd966" stroke="#000" stroke-width="2"/>${tx(644, y + 6, l, {w: 700, s: 18, f: '#ffd966'})}`).join('')}${tx(725, 198, PLACA[MAT.p][0], {a: 'middle', w: 700, s: 17, f: '#fff'})}`;
+    }
+    S.innerHTML = s + w; $('#coOut').innerHTML = x;
+  };
+  $('#coB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { q = b.dataset.c; pinta(); } }); ambMat(pinta);
+}
+
+/* ---------- 5.2 Muntatge per parts ---------- */
+ambMat(() => {
+  const u = MAT.p === 'uno', st = MAT.p === 'ste', lo = MAT.r === 'lora', on = st ? 'la consola' : 'el monitor sèrie';
+  const P = [['La placa tota sola', 'Connectau-la amb l\'USB i carregau-hi un programa que faci pampalluguejar un LED.', 'El LED s\'encén i s\'apaga.'],
+    ['El BMP280', 'Quatre cables i el pas 1 del programa. Bufau damunt del sensor i pujau-lo i baixau-lo.', `A ${on} canvien la temperatura i l'altitud.`],
+    ['La microSD', st ? 'Posau la targeta a la placa i afegiu els blocs de microSD (pas 5).' : 'Sis cables i el pas 5 del programa. La targeta, en format FAT32.', 'A l\'ordinador, el fitxer dades.csv s\'obre i té línies.'],
+    ['La ràdio', lo ? (st || u ? 'Endollau el mòdul amb la placa <b>apagada</b> i l\'antena posada. Prepareu també la segona placa, que serà l\'estació.' : 'Vuit cables, amb la placa <b>apagada</b>. Prepareu també la segona placa, que serà l\'estació.') : 'Quatre cables i l\'antena. Abans, configurau els dos mòduls (apartat 7.1).', 'L\'estació rep les línies d\'una aula a l\'altra.'],
+    ...(u ? [] : [['El GPS', 'Quatre cables i el pas 8 del programa. Sortiu al pati i esperau amb l\'antena mirant al cel.', 'La posició que surt, posada a un mapa, és el vostre pati.']]),
+    ['El sensor de la missió', 'El de la missió secundària, tot sol i amb un programa a part. Quan va bé, l\'afegiu al programa gran.', 'La dada canvia quan canviau el que mesura.'],
+    ['La bateria', `Desconnectau l'USB i enceneu-lo amb l'interruptor. ${u ? '' : 'Mesurau primer que l\'elevador dona 5 V. '}Deixau-lo encès.`, 'Tot funciona igual que amb l\'USB, i dura quatre hores.'],
+    ['Soldat i dins el xassís', 'Passau de la protoboard a cables soldats o connectors fixats. Brides, i res penjant.', 'El sacsejau encès i no se\'n perd cap línia.']];
+  $('#muntaE').innerHTML = P.map(([t, x, c], i) => `<li><span class="nm">${i + 1}</span><div><b>${t}</b><p>${x}</p></div><p class="be"><b>Va bé si...</b> ${c}</p></li>`).join('');
+});
 
 /* ---------- 5.3 Bateria ---------- */
 {
-  const B = [['Pila de 9 V alcalina', 450], ['Bateria 18650 (2600 mAh)', 2600], ['Bateria 18650 (3400 mAh)', 3400]];
-  const K = [['Arduino UNO', 50, 1], ['ESP32 sense WiFi', 60, 0], ['BMP280', 1, 1], ['Ràdio', 35, 1], ['microSD', 30, 0], ['GPS', 45, 0], ['Sensor de gasos amb escalfador (MQ-135)', 150, 0], ['Càmera', 160, 0]];
+  /* nom, capacitat i part que s'aprofita (la 18650 perd una mica en pujar a 5 V) */
+  const B = [['Pila de 9 V alcalina', 450, .8], ['Bateria 18650 (2600 mAh)', 2600, .6], ['Bateria 18650 (3400 mAh)', 3400, .6]];
+  const K = [['Placa', 50, 1], ['BMP280', 1, 1], ['Ràdio', 35, 1], ['microSD', 30, 1], ['GPS', 45, 0], ['Sensor de gasos amb escalfador (MQ-135)', 150, 0], ['Càmera amb placa pròpia (XIAO)', 200, 0]];
   $('#baT').innerHTML = B.map((b, i) => `<option value="${i}">${b[0]}</option>`).join('');
-  $('#baC').innerHTML = K.map((k, i) => `<label class="chk"><input type="checkbox" value="${i}"${k[2] ? ' checked' : ''}><span>${k[0]} <i>${k[1]} mA</i></span></label>`).join('');
   const pinta = () => {
-    const c = B[$('#baT').value][1], l = $$('#baC input').filter(x => x.checked).map(x => K[x.value]), I = l.reduce((a, k) => a + k[1], 0), h = I ? c * .8 / I : 99, ok = h >= 4, f = Math.min(1, h / 8);
+    const b = B[$('#baT').value], c = b[1], l = $$('#baC input').filter(x => x.checked).map(x => K[x.value]), I = l.reduce((a, k) => a + k[1], 0), h = I ? c * b[2] / I : 99, ok = h >= 4, f = Math.min(1, h / 8);
     let y = 60, s = `<rect x="60" y="40" width="130" height="270" rx="12" fill="#fff" stroke="#000" stroke-width="4"/><rect x="98" y="24" width="54" height="16" fill="#000"/><rect x="66" y="${304 - 258 * f}" width="118" height="${258 * f}" rx="6" fill="${ok ? '#93c47d' : '#e06666'}"/><path d="M50 ${304 - 129}H200" stroke="#990000" stroke-width="3" stroke-dasharray="7 5"/>${tx(206, 304 - 124, '4 h', {w: 700, s: 16, f: '#990000'})}${tx(125, 340, I ? (h >= 24 ? 'més de 24 h' : num(h) + ' h') : 'Res connectat', {a: 'middle', s: 24, w: 700, f: ok ? '#38761d' : '#990000'})}`;
     s += tx(270, 44, 'Qui gasta més?', {w: 700, s: 16, f: '#990000'});
-    [...l].sort((a, b) => b[1] - a[1]).forEach(k => { s += `<rect x="270" y="${y}" width="${Math.max(3, k[1] * 1.25)}" height="16" fill="#cc0000" stroke="#000" stroke-width="1.5"/>${tx(270, y + 31, k[0].replace(' amb escalfador (MQ-135)', ''), {s: 13.5})}`; y += 36; });
+    [...l].sort((a, b) => b[1] - a[1]).forEach(k => { s += `<rect x="270" y="${y}" width="${Math.max(3, k[1] * 1.1)}" height="16" fill="#cc0000" stroke="#000" stroke-width="1.5"/>${tx(270, y + 31, k[0].replace(' amb escalfador (MQ-135)', ''), {s: 13.5})}`; y += 42; });
     $('#svgBat').innerHTML = s;
-    $('#baOut').innerHTML = !I ? 'Marca què hi connectau.' : ok ? '<b>Aguantarà</b> les quatre hores de les bases, amb marge si fa fred.' : `<b>No hi arriba.</b> ${l.some(k => k[1] >= 150) ? 'Un sol component s\'endú gairebé tota l\'energia: hi ha una alternativa que gasti menys?' : 'Prova una bateria més gran o lleva el que no sigui imprescindible.'}`;
+    $('#baOut').innerHTML = !I ? 'Marca què hi connectau.' : ok ? `<b>Aguantarà</b> les quatre hores de les bases${h < 6 ? ', però <b>just</b>: comprovau-ho amb la prova real' : ', amb marge si fa fred'}.` : `<b>No hi arriba.</b> ${l.some(k => k[1] >= 150) ? 'Un sol component s\'endú gairebé tota l\'energia: hi ha una alternativa que gasti menys?' : 'Prova una bateria més gran o lleva el que no sigui imprescindible.'}`;
   };
-  $('#labBat').addEventListener('input', pinta); pinta();
+  $('#labBat').addEventListener('input', pinta);
+  ambMat(() => {
+    K[0][0] = PLACA[MAT.p][0]; K[0][1] = {uno: 50, esp: 60, ste: 65}[MAT.p]; K[2][0] = 'Ràdio ' + RADIO[MAT.r][0]; K[2][1] = 35;
+    $('#baC').innerHTML = K.map((k, i) => `<label class="chk"><input type="checkbox" value="${i}"${k[2] ? ' checked' : ''}><span>${k[0]} <i>${k[1]} mA</i></span></label>`).join(''); $('#baT').value = MAT.p === 'uno' ? 0 : 1; pinta();
+  });
 }
 
+/* ---------- 6 Programa pas a pas, segons la placa i la ràdio ---------- */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pint = s => { const [, a, c] = s.match(/^((?:"[^"]*"|(?!\/\/).)*)(\/\/.*)?$/); return esc(a).replace(/("[^"]*")|\b(void|int|float|String|File|if|while|unsigned|long)\b|(#include)|\b(\d+(?:x\d+)?)\b/g, (m, q, k, i, n) => q ? `<i class="q">${q}</i>` : k || i ? `<i class="k">${m}</i>` : `<i class="v">${n}</i>`) + (c ? `<i class="c">${esc(c)}</i>` : ''); };
+const bk = (k, t, nou, dins) => `<div class="bk${dins ? ' h' : ''}${nou ? ' act' : ''}" style="--k:${k}">${dins ? `<span class="bt">${t}</span><div class="in">${dins}</div>` : t}</div>`;
+const vv = t => `<span class="v">${t}</span>`;
+const copia = async (btn, txt, pre) => {
+  let ok = 0; try { await navigator.clipboard.writeText(txt); ok = 1; } catch (e) { const s = getSelection(), r = document.createRange(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); }
+  btn.textContent = ok ? '✓ Copiat' : 'Seleccionat: Ctrl + C'; setTimeout(() => { btn.textContent = '📋 Copia'; }, 2200);
+};
+const EQ = 'LlunaSat';
 
-/* ---------- 6.1 Programa pas a pas ---------- */
+/* 6.1 Preparar l'ordinador */
+ambMat(() => {
+  const P = MAT.p === 'ste' ? [['Entrau a STEAMakersBlocks', 'Obriu <b>steamakersblocks.com</b> i creau un compte d\'equip. També hi serveix ArduinoBlocks.'], ['Projecte nou', 'Triau la placa <b>ESP32 STEAMakers</b>. Si triau una altra placa, els pins no coincidiran.'], ['El connector', 'Instal·lau el programa <b>Connector</b> i deixau-lo obert: és el que parla amb la placa per l\'USB.'], ['Prova', 'Carregau un bucle que escrigui «Hola» per la consola. Velocitat: <b>9600</b>.']]
+    : MAT.p === 'esp' ? [['Arduino IDE 2', 'Instal·lau-lo a l\'ordinador des de la web oficial d\'Arduino.'], ['Les plaques ESP32', 'Al gestor de plaques, cercau <b>esp32</b>, d\'Espressif, i instal·lau-lo. Tarda una estona.'], ['Triau la placa', 'Posau <b>ESP32 Dev Module</b> i el port. Si no surt cap port, falta el controlador <b>CH340</b> o el cable és només de càrrega.'], ['Les biblioteques', `Instal·lau <b>Adafruit BMP280</b>, <b>TinyGPSPlus</b>${MAT.r === 'lora' ? ' i <b>LoRa</b>, de Sandeep Mistry' : ''}.`]]
+    : [['Arduino IDE 2', 'Instal·lau-lo a l\'ordinador des de la web oficial d\'Arduino.'], ['Triau la placa', 'Posau <b>Arduino Uno</b> i el port on l\'heu connectada.'], ['Les biblioteques', `Instal·lau <b>Adafruit BMP280</b>${MAT.r === 'lora' ? ' i <b>LoRa</b>, de Sandeep Mistry' : ''}. La de la microSD (SD) ja hi és.`], ['Prova', 'Carregau l\'exemple <b>Blink</b>: el LED de la placa ha de pampalluguejar.']];
+  $('#prepC').innerHTML = P.map(([t, x], i) => `<div><b>${i + 1}</b><b>${t}</b>. ${x}</div>`).join('');
+});
+
+/* 6.2 El programa */
 {
-  const P = [['Llegeix el sensor', 'El programa busca el BMP280 i, cada segon, mostra <b>temperatura, pressió i altitud</b> en línies separades. Es llegeix bé, però a un ordinador li costa.'],
-    ['Una sola línia', 'Ho posam tot en <b>una línia</b>, separat amb punt i coma. Ara cada lectura és una fila i cada dada, una columna.'],
-    ['Número de paquet', 'La variable <b>paquet</b> puja d\'un en un. Si al vol passau del 41 al 44, sabreu que n\'heu <b>perdut dos</b>.'],
-    ['Nom de l\'equip', 'Volen diversos CanSats alhora. El nom al final diu que la línia és <b>vostra</b> (requisit R12).'],
-    ['Còpia a la microSD', 'Cada línia també es <b>desa</b> dins la llauna. Si la ràdio falla, les dades hi són. I si falla la targeta, el programa <b>continua</b>.'],
-    ['El zero, a terra', 'En encendre\'l, el CanSat llegeix la pressió del lloc i la fa servir de <b>referència</b>. L\'altitud surt des d\'on l\'heu encès.'],
-    ['Transmissió amb interruptor', 'Un interruptor entre el pin 4 i GND <b>atura la ràdio</b> sense apagar el CanSat (R11). La ràdio APC220 envia tot el que surt per <b>Serial</b>.']];
-  /* [des del pas, fins al pas, línia] */
-  const L = [[1, 9, '#include <Wire.h>'], [1, 9, '#include <Adafruit_BMP280.h>'], [5, 9, '#include <SPI.h>'], [5, 9, '#include <SD.h>'], [1, 9, ''], [1, 9, 'Adafruit_BMP280 bmp;        // sensor per I2C'], [3, 9, 'int paquet = 0;             // número de línia'], [6, 9, 'float ref;                  // pressió a terra (hPa)'], [1, 9, ''],
-    [1, 9, 'void setup() {'], [1, 9, '  Serial.begin(9600);'], [7, 9, '  pinMode(4, INPUT_PULLUP); // interruptor de ràdio'], [1, 9, '  if (!bmp.begin(0x76)) {'], [1, 9, '    Serial.println("Error: no trob el BMP280");'], [1, 9, '    while (1);'], [1, 9, '  }'], [6, 9, '  delay(1000);'], [6, 9, '  ref = bmp.readPressure() / 100;'], [5, 9, '  if (!SD.begin(10)) {'], [5, 9, '    Serial.println("Error: microSD");'], [5, 9, '  }'], [1, 9, '}'], [1, 9, ''],
-    [1, 9, 'void loop() {'], [1, 9, '  float t = bmp.readTemperature();   // en ºC'], [1, 9, '  float p = bmp.readPressure();      // en Pa'], [1, 5, '  float h = bmp.readAltitude(1016);  // en m'], [6, 9, '  float h = bmp.readAltitude(ref);   // en m'], [1, 9, ''],
-    [1, 1, '  Serial.print("Temperatura: ");'], [1, 1, '  Serial.println(t);'], [1, 1, '  Serial.print("Pressió: ");'], [1, 1, '  Serial.println(p);'], [1, 1, '  Serial.print("Altitud: ");'], [1, 1, '  Serial.println(h);'],
-    [2, 2, '  String linia = String(t) + ";" + String(p);'], [3, 9, '  String linia = String(paquet) + ";" + String(t);'], [3, 9, '  linia += ";" + String(p);'], [2, 9, '  linia += ";" + String(h);'], [4, 9, '  linia += ";GloSat";       // el vostre equip'], [2, 6, '  Serial.println(linia);'], [7, 9, '  if (digitalRead(4) == LOW) {'], [7, 9, '    Serial.println(linia);  // surt per la ràdio'], [7, 9, '  }'],
-    [5, 9, ''], [5, 9, '  File f = SD.open("dades.csv", FILE_WRITE);'], [5, 9, '  if (f) {'], [5, 9, '    f.println(linia);'], [5, 9, '    f.close();              // sense això, es perd'], [5, 9, '  }'], [1, 9, ''], [3, 9, '  paquet++;'], [1, 9, '  delay(1000);              // una lectura per segon'], [1, 9, '}']];
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const pint = s => { const [, a, c] = s.match(/^((?:"[^"]*"|(?!\/\/).)*)(\/\/.*)?$/); return esc(a).replace(/("[^"]*")|\b(void|int|float|String|File|if|while)\b|(#include)|\b(\d+(?:x\d+)?)\b/g, (m, q, k, i, n) => q ? `<i class="q">${q}</i>` : k || i ? `<i class="k">${m}</i>` : `<i class="v">${n}</i>`) + (c ? `<i class="c">${esc(c)}</i>` : ''); };
-  const bk = (k, t, nou, dins) => `<div class="bk${dins ? ' h' : ''}${nou ? ' act' : ''}" style="--k:${k}">${dins ? `<span class="bt">${t}</span><div class="in">${dins}</div>` : t}</div>`;
-  const vv = t => `<span class="v">${t}</span>`;
-  const blocs = n => {
-    const G = '#5b80a5', S = '#38761d', V = '#a55b80', R = '#0b5394', O = '#b45f06';
-    let ini = bk(R, `Sèrie: inicia a ${vv(9600)}`, n === 1) + bk(S, `BMP280: inicia, adreça ${vv('0x76')}`, n === 1);
-    if (n >= 3) ini += bk(V, `Estableix ${vv('paquet')} a ${vv(0)}`, n === 3); if (n >= 5) ini += bk(O, 'microSD: inicia', n === 5);
-    if (n >= 6) ini += bk(V, `Estableix ${vv('ref')} a la pressió llegida (hPa)`, n === 6);
-    const D = [...(n >= 3 ? ['paquet'] : []), 'temperatura', 'pressió', 'altitud', ...(n >= 4 ? ['GloSat'] : [])];
-    const env = n === 1 ? bk(R, `Sèrie: escriu ${vv('temperatura')}`, 1) + bk(R, `Sèrie: escriu ${vv('pressió')}`, 1) + bk(R, `Sèrie: escriu ${vv('altitud')}`, 1) : bk(R, `Sèrie: escriu ${vv('linia')}`, n === 2);
-    let b = n >= 2 ? bk(V, `Estableix ${vv('linia')} a: uneix ${D.map(vv).join(' ; ')}`, n >= 2 && n <= 4) : '';
-    b += n >= 7 ? bk(G, `Si l'interruptor del pin ${vv(4)} és activat`, 1, env) : env;
-    if (n >= 5) b += bk(O, `microSD: afegeix ${vv('linia')} a ${vv('dades.csv')}`, n === 5); if (n >= 3) b += bk(V, `Incrementa ${vv('paquet')} en ${vv(1)}`, n === 3);
-    return bk(G, 'Inicialitza', 0, ini) + bk(G, 'Bucle', 0, b + bk('#7a5ba5', `Espera ${vv(1000)} ms`, n === 1));
+  let n = 1, lng = MAT.p === 'ste' ? 'blo' : 'ino', k = 0, lin = [];
+  const cas = () => ({u: MAT.p === 'uno', st: MAT.p === 'ste', lo: MAT.r === 'lora', dir: MAT.p === 'uno' && MAT.r === 'apc'});
+  const passos = () => {
+    const {u, lo, dir} = cas(), io = u ? 'el pin 4' : MAT.p === 'ste' ? 'el pin D2 (IO26)' : 'el GPIO26';
+    return [['Llegeix el sensor', 'El programa cerca el BMP280 i, cada segon, mostra <b>temperatura, pressió i altitud</b> en línies separades. Es llegeix bé, però a un ordinador li costa.'],
+      ['Una sola línia', 'Ho posam tot en <b>una línia</b>, separat amb punt i coma. Ara cada lectura és una fila i cada dada, una columna.'],
+      ['Número de paquet', 'La variable <b>paquet</b> puja d\'un en un. Si al vol passau del 41 al 44, sabreu que n\'heu <b>perdut dos</b>.'],
+      ['Nom de l\'equip', 'Volen diversos CanSats alhora. El nom al final diu que la línia és <b>vostra</b> (requisit R12). Posau-hi el del vostre equip.'],
+      ['Còpia a la microSD', 'Cada línia també es <b>desa</b> dins la llauna. Si la ràdio falla, les dades hi són. I si falla la targeta, el programa <b>continua</b>.'],
+      ['El zero, a terra', 'En encendre\'l, el CanSat llegeix la pressió del lloc i la fa servir de <b>referència</b>. L\'altitud surt des d\'on l\'heu encès.'],
+      ['La ràdio, amb interruptor', `Un interruptor entre ${io} i GND <b>atura la ràdio</b> sense apagar el CanSat (R11). ` + (dir ? 'La ràdio APC220 envia tot el que surt per <b>Serial</b>.' : lo ? 'La ràdio LoRa envia la línia sencera d\'un cop. Posau-hi la <b>freqüència assignada</b>, la mateixa que a l\'estació. La línia va <b>curta</b>, amb pocs decimals, perquè a 868 MHz la normativa limita el temps d\'emissió.' : 'La ràdio APC220 va a un <b>port sèrie propi</b>, diferent del de l\'USB.')],
+      ...(u ? [] : [['El GPS', 'S\'afegeixen <b>latitud i longitud</b> a la línia. Mentre espera el segon, el programa va <b>escoltant</b> el GPS: amb una espera normal, en perdria les dades. Fins que no té senyal, surt 0.']])];
   };
-  let n = 1, lng = 'ino', k = 0, lin = [];
-  $('#cdN').innerHTML = P.map((p, i) => `<button type="button" aria-label="Pas ${i + 1}: ${p[0]}">${i + 1}</button>`).join('');
-  const lect = () => { const t = 21.4 + Math.sin(k * 1.7) * .08 - k * .01, p = 100540 + Math.sin(k * 2.3) * 4, h = (n >= 6 ? 0 : 87) + Math.sin(k) * .3; const [T, Q, H] = [t.toFixed(2), p.toFixed(2), h.toFixed(2)]; k++; return n === 1 ? [`Temperatura: ${T}`, `Pressió: ${Q}`, `Altitud: ${H}`] : [[...(n >= 3 ? [k - 1] : []), T, Q, H, ...(n >= 4 ? ['GloSat'] : [])].join(';')]; };
+  /* [des del pas, fins al pas, línia] */
+  const linies = () => {
+    const {u, lo, dir} = cas(), cs = u ? (lo ? 5 : 10) : 5, sw = u ? 4 : 26, d1 = lo ? ', 1' : '', d0 = lo ? ', 0' : '';
+    const L = [[1, 9, '#include <Wire.h>'], [1, 9, '#include <Adafruit_BMP280.h>'], [5, 9, '#include <SPI.h>'], [5, 9, '#include <SD.h>']];
+    if (lo) L.push([7, 9, '#include <LoRa.h>']); if (!u) L.push([8, 9, '#include <TinyGPSPlus.h>']);
+    L.push([1, 9, ''], [1, 9, 'Adafruit_BMP280 bmp;        // sensor per I2C']);
+    if (!u) L.push([8, 9, 'TinyGPSPlus gps;']); if (!u && !lo) L.push([7, 9, '#define radio Serial1       // port de l\'APC220']);
+    L.push([3, 9, 'int paquet = 0;             // número de línia'], [6, 9, 'float ref;                  // pressió a terra (hPa)'], [1, 9, ''],
+      [1, 9, 'void setup() {'], [1, 9, '  Serial.begin(9600);'], [7, 9, `  pinMode(${sw}, INPUT_PULLUP); // interruptor de ràdio`]);
+    if (!u && !lo) L.push([7, 9, '  radio.begin(9600, SERIAL_8N1, 25, 4);  // RX, TX']);
+    if (!u) L.push([8, 9, '  Serial2.begin(9600, SERIAL_8N1, 16, 17);  // GPS'], [1, 9, '  Wire.begin(21, 22);       // SDA, SCL']);
+    L.push([1, 9, '  if (!bmp.begin(0x76)) {'], [1, 9, '    Serial.println("Error: no trob el BMP280");'], [1, 9, '    while (1);'], [1, 9, '  }'], [6, 9, '  delay(1000);'], [6, 9, '  ref = bmp.readPressure() / 100;']);
+    if (lo) L.push([7, 9, `  LoRa.setPins(${u ? '10, 9, 2' : '27, 14, 32'});${u ? '  ' : ''}   // NSS, RST, DIO0`], [7, 9, '  if (!LoRa.begin(869500000)) {  // 869,5 MHz'], [7, 9, '    Serial.println("Error: LoRa");'], [7, 9, '  }']);
+    L.push([5, 9, `  if (!SD.begin(${cs})) {`], [5, 9, '    Serial.println("Error: microSD");'], [5, 9, '  }'], [1, 9, '}'], [1, 9, ''],
+      [1, 9, 'void loop() {'], [1, 9, '  float t = bmp.readTemperature();   // en °C'], [1, 9, '  float p = bmp.readPressure();      // en Pa'], [1, 5, '  float h = bmp.readAltitude(1016);  // en m'], [6, 9, '  float h = bmp.readAltitude(ref);   // en m'], [1, 9, ''],
+      [1, 1, '  Serial.print("Temperatura: ");'], [1, 1, '  Serial.println(t);'], [1, 1, '  Serial.print("Pressió: ");'], [1, 1, '  Serial.println(p);'], [1, 1, '  Serial.print("Altitud: ");'], [1, 1, '  Serial.println(h);'],
+      [2, 2, '  String linia = String(t' + d1 + ') + ";" + String(p' + d0 + ');'], [3, 9, '  String linia = String(paquet) + ";" + String(t' + d1 + ');'], [3, 9, '  linia += ";" + String(p' + d0 + ');'], [2, 9, '  linia += ";" + String(h' + d1 + ');']);
+    if (!u) L.push([8, 9, '  linia += ";" + String(gps.location.lat(), 5);'], [8, 9, '  linia += ";" + String(gps.location.lng(), 5);']);
+    L.push([4, 9, `  linia += ";${EQ}";     // el vostre equip`], [2, dir ? 6 : 9, dir ? '  Serial.println(linia);' : '  Serial.println(linia);    // a l\'ordinador, per l\'USB'], [7, 9, `  if (digitalRead(${sw}) == LOW) {`]);
+    if (dir) L.push([7, 9, '    Serial.println(linia);  // surt per la ràdio']); else if (!lo) L.push([7, 9, '    radio.println(linia);   // surt per la ràdio']);
+    else L.push([7, 9, '    LoRa.beginPacket();'], [7, 9, '    LoRa.print(linia);      // surt per la ràdio'], [7, 9, '    LoRa.endPacket();']);
+    L.push([7, 9, '  }'], [5, 9, ''], [5, 9, u ? '  File f = SD.open("dades.csv", FILE_WRITE);' : '  File f = SD.open("/dades.csv", FILE_APPEND);'], [5, 9, '  if (f) {'], [5, 9, '    f.println(linia);'], [5, 9, '    f.close();              // sense això, es perd'], [5, 9, '  }'], [1, 9, ''], [3, 9, '  paquet++;'], [1, u ? 9 : 7, '  delay(1000);              // una lectura per segon']);
+    if (!u) L.push([8, 9, '  unsigned long ara = millis();'], [8, 9, '  while (millis() - ara < 1000) {   // espera 1 s'], [8, 9, '    while (Serial2.available()) gps.encode(Serial2.read());'], [8, 9, '  }']);
+    L.push([1, 9, '}']); return L;
+  };
+  const blocs = n => {
+    const {u, st, lo, dir} = cas(), G = '#5b80a5', V = '#a55b80', S = '#38761d', R = '#0b5394', O = '#b45f06', M = '#741b47', sw = u ? 4 : st ? 'D2 (IO26)' : 26;
+    let ini = bk(R, `Consola: inicia a ${vv(9600)}`, n === 1) + bk(S, `BMP280: inicia, adreça ${vv('0x76')}`, n === 1);
+    if (n >= 3) ini += bk(V, `Estableix ${vv('paquet')} a ${vv(0)}`, n === 3); if (n >= 5) ini += bk(O, `microSD${st ? ' de la placa' : ''}: inicia`, n === 5);
+    if (n >= 6) ini += bk(V, `Estableix ${vv('ref')} a la pressió llegida (hPa)`, n === 6);
+    if (n >= 7 && lo) ini += bk(M, `LoRa: inicia, freqüència ${vv('869,5')} MHz`, n === 7);
+    if (n >= 7 && !lo && !dir) ini += bk(M, `Port sèrie de la ràdio: RX ${vv(25)} TX ${vv(4)}, a ${vv(9600)}`, n === 7);
+    if (n >= 8) ini += bk(S, `GPS: inicia, RX ${vv(16)} TX ${vv(17)}, a ${vv(9600)}`, 1);
+    const D = [...(n >= 3 ? ['paquet'] : []), 'temperatura', 'pressió', 'altitud', ...(n >= 8 ? ['latitud', 'longitud'] : []), ...(n >= 4 ? [EQ] : [])];
+    const con = n === 1 ? ['temperatura', 'pressió', 'altitud'].map(x => bk(R, `Consola: escriu ${vv(x)}`, 1)).join('') : bk(R, `Consola: escriu ${vv('linia')}`, n === 2);
+    let b = n >= 2 ? bk(V, `Estableix ${vv('linia')} a: uneix ${D.map(vv).join(' ; ')}`, n <= 4 || n === 8) : '';
+    if (!(dir && n >= 7)) b += con;
+    if (n >= 7) b += bk(G, `Si l'interruptor del pin ${vv(sw)} és tancat`, n === 7, dir ? con : bk(M, lo ? `LoRa: envia ${vv('linia')}` : `Ràdio: escriu ${vv('linia')}`, 0));
+    if (n >= 5) b += bk(O, `microSD: afegeix ${vv('linia')} a ${vv('dades.csv')}`, n === 5); if (n >= 3) b += bk(V, `Incrementa ${vv('paquet')} en ${vv(1)}`, n === 3);
+    return bk(G, 'Inicialitza', 0, ini) + (n >= 8 ? bk(G, 'Bucle', 0, bk(G, `Executa cada ${vv(1000)} ms`, 1, b)) : bk(G, 'Bucle', 0, b + bk('#7a5ba5', `Espera ${vv(1000)} ms`, n === 1)));
+  };
+  const lect = () => { const t = 21.4 + Math.sin(k * 1.7) * .08 - k * .01, p = 100540 + Math.sin(k * 2.3) * 4, h = (n >= 6 ? 0 : 87) + Math.sin(k) * .3; const c = MAT.r === 'lora' && n > 1, [T, Q, H] = [t.toFixed(c ? 1 : 2), p.toFixed(c ? 0 : 2), h.toFixed(c ? 1 : 2)]; k++; return n === 1 ? [`Temperatura: ${T}`, `Pressió: ${Q}`, `Altitud: ${H}`] : [[...(n >= 3 ? [k - 1] : []), T, Q, H, ...(n >= 8 ? ['39.57120', '2.65040'] : []), ...(n >= 4 ? [EQ] : [])].join(';')]; };
   const mon = () => { $('#cdM').textContent = lin.slice(-9).join('\n'); };
   const reini = () => { k = 0; lin = []; for (let i = 0; i < (n === 1 ? 1 : 3); i++) lin.push(...lect()); mon(); };
-  const codi = () => L.filter(l => n >= l[0] && n <= l[1]);
+  const codi = () => linies().filter(l => n >= l[0] && n <= l[1]);
   const pinta = () => {
-    [...$('#cdN').children].forEach((b, i) => { b.classList.toggle('fet', i < n - 1); b.setAttribute('aria-current', i === n - 1); });
+    const P = passos(), st = MAT.p === 'ste'; n = Math.min(n, P.length); const ino = lng === 'ino' && !st;
+    $('#cdN').innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" class="${i < n - 1 ? 'fet' : ''}" aria-current="${i === n - 1}" aria-label="Pas ${i + 1}: ${p[0]}">${i + 1}</button>`).join('');
     $('#cdH').textContent = `Pas ${n} - ${P[n - 1][0]}`; $('#cdT').innerHTML = P[n - 1][1];
-    $('#coPre').hidden = lng !== 'ino'; $('#cdP').hidden = lng === 'ino'; $('#cdC').hidden = lng !== 'ino'; $('#cdF').textContent = lng === 'ino' ? 'cansat.ino' : 'Blocs';
+    $('#cdL').hidden = st; $('#cdL').style.display = st ? 'none' : '';
+    $('#coPre').hidden = !ino; $('#cdP').hidden = ino; $('#cdC').hidden = !ino; $('#cdF').textContent = ino ? 'cansat.ino' : 'Blocs';
     $('#coPre').innerHTML = codi().map(l => `<span class="ln${n > 1 && l[0] === n && l[2] ? ' on' : ''}">${pint(l[2]) || ' '}</span>`).join('');
     const o = $('#coPre .on'); $('#coPre').scrollTop = o ? Math.max(0, o.offsetTop - 60) : 0;
     $('#cdP').innerHTML = blocs(n); reini();
   };
-  [...$('#cdN').children].forEach((b, i) => b.addEventListener('click', () => { n = i + 1; pinta(); }));
+  $('#cdN').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { n = +b.dataset.i + 1; pinta(); } });
   seg('#cdL', b => { lng = b.dataset.l; pinta(); });
   $('#cdR').addEventListener('click', reini);
-  $('#cdC').addEventListener('click', async () => {
-    const t = codi().map(l => l[2]).join('\n'); let ok = 0;
-    try { await navigator.clipboard.writeText(t); ok = 1; } catch (e) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#coPre')); s.removeAllRanges(); s.addRange(r); }
-    $('#cdC').textContent = ok ? '✓ Copiat' : 'Seleccionat: Ctrl + C'; setTimeout(() => { $('#cdC').textContent = '📋 Copia'; }, 2200);
-  });
-  pinta();
+  $('#cdC').addEventListener('click', () => copia($('#cdC'), codi().map(l => l[2]).join('\n'), $('#coPre')));
+  ambMat(pinta);
   setInterval(() => { if (document.hidden || !$('#cdM').offsetParent) return; lin.push(...lect()); if (lin.length > 40) lin = lin.slice(-20); mon(); }, 1000);
 }
 
-/* ---------- 6.2 Trama ---------- */
+/* 6.5 Errors segons la placa */
+ambMat(() => {
+  const u = MAT.p === 'uno', st = MAT.p === 'ste', lo = MAT.r === 'lora';
+  const F = [['No troba el BMP280', `Provau l'altra adreça: <b>0x76</b> o <b>0x77</b>. Depèn del pin SDO: connectat a 3,3 V és 0x77; si no, 0x76. Després revisau SDA i SCL${st ? ', i que el sensor és a un connector I2C' : ''}.`],
+    ['Surten símbols estranys', 'La velocitat del monitor no és la del programa. Posau <b>9600</b> als dos llocs.'],
+    ['No es pot carregar el programa', u && !lo ? 'La ràdio APC220 fa servir els mateixos pins que l\'USB (0 i 1). <b>Desconnectau-la</b>, carregau i tornau-la a connectar.' : u ? 'Comprovau la placa i el port triats, i que cap mòdul no toca els pins 0 i 1.' : st ? 'Mirau que el programa <b>Connector</b> és obert, que el port és el bo i que la bateria està apagada.' : 'Si surt «Failed to connect», mantingueu premut el botó <b>BOOT</b> de la placa mentre comença a carregar.'],
+    ...(u ? [['El programa es penja o fa coses rares', 'A l\'UNO li pot faltar <b>memòria</b>. Escurçau els textos, llevau biblioteques que no feis servir o passau a un ESP32.']] : [['La placa es reinicia tota sola', 'Falta corrent. Revisau que l\'elevador dona <b>5 V</b> amb tot encès i que cada GND està connectat. Apagau el wifi i el Bluetooth.'], ['El GPS sempre diu 0', 'Sortiu <b>a l\'aire lliure</b> i esperau uns minuts. Si no arriba res, comprovau que TX i RX van creuats.']]),
+    lo ? ['L\'estació no rep res', 'Freqüència diferent, l\'antena sense posar o l\'interruptor de ràdio obert. Provau-ho a <b>dos metres</b>, no enganxats.'] : ['L\'estació no rep res', 'Els dos APC220 no tenen la mateixa configuració, o TXD i RXD no van creuats.'],
+    ['La temperatura surt massa alta', 'El sensor és aferrat a la placa o a la bateria, que s\'escalfen. Allunyau-lo i posau-lo prop dels forats.'],
+    ['El fitxer de la microSD és buit', 'La targeta ha de tenir format FAT32 i el fitxer s\'ha de <b>tancar</b> després de cada línia.']];
+  $('#fallT').innerHTML = `<tr><th>Què passa?</th><th>Què miram primer?</th></tr>` + F.map(([a, b]) => `<tr><td class="tip">${a}</td><td>${b}</td></tr>`).join('');
+});
+
+/* 7.1 Estació de terra */
 {
-  const T = [['128', 'Paquet', 'És la línia <b>128</b>. Com que n\'enviam una per segon, fa uns dos minuts que el programa funciona.'], ['19.87', 'Temperatura', '<b>19,87 °C</b>. L\'Arduino escriu el decimal amb punt. Si el full de càlcul no ho entén, substituïu el punt per la coma.'], ['95410.25', 'Pressió', '<b>95 410 Pa</b>, que són 954 hPa. Com més amunt, menys pressió.'], ['441.30', 'Altitud', '<b>441 m</b> per damunt del punt on l\'heu encès. No es mesura: es calcula amb la pressió.'], ['GloSat', 'Equip', 'El nom de l\'equip. Si rebeu una línia amb un altre nom, <b>no és vostra</b>: canviau de freqüència i avisau l\'organització.']];
+  let lng = 'ino';
+  const pinta = () => {
+    const lo = MAT.r === 'lora', st = MAT.p === 'ste', u = MAT.p === 'uno';
+    const P = lo ? [['Una segona placa', `Amb LoRa, l'estació és <b>una altra placa amb un altre mòdul LoRa</b>${st ? ' endollat igual que el del CanSat' : u ? ', que també pot ser un UNO amb el mateix shield' : ', amb els mateixos vuit cables'}.`], ['El programa receptor', 'Carregau-hi el programa d\'aquí davall. Només escolta i escriu el que li arriba.'], ['La mateixa freqüència', 'Posau el <b>mateix número</b> a l\'emissor i al receptor. Per canviar-la s\'ha de tornar a carregar el programa als dos: duis-ho assajat.'], ['L\'antena', 'Primer la petita, per provar. Després, la Yagi de <b>868 MHz</b>, amb el connector del mòdul.'], ['Desar-ho', 'Copiau les línies de la consola a un fitxer <b>.csv</b> cada vegada que acabeu una prova.']]
+      : [['El mòdul a l\'USB', 'Posau un APC220 a l\'<b>adaptador USB</b> i connectau-lo a l\'ordinador. No cal cap altra placa.'], ['RF-Magic', 'És el programa que configura l\'APC220. Posau la <b>freqüència</b> (de 418 a 455 MHz), 9600 de velocitat i el mateix <b>NET ID</b>.'], ['Escriviu-ho als dos', 'Configurau un mòdul, treis-lo i posau-hi l\'altre. Tot ha de ser <b>idèntic</b>. Feis una captura de pantalla.'], ['L\'antena', 'Primer la petita, per provar. Després, la Yagi de <b>433 MHz</b>, al connector del mòdul de terra.'], ['Desar-ho', 'Obriu el monitor sèrie a <b>9600</b> i copiau les línies a un fitxer <b>.csv</b> després de cada prova.']];
+    $('#terraP').innerHTML = P.map(([t, x], i) => `<li><span class="nm">${i + 1}</span><div><b>${t}</b><p>${x}</p></div></li>`).join('');
+    $('#terraC').hidden = !lo; if (!lo) return;
+    const ino = !st && lng === 'ino', C = ['#include <SPI.h>', '#include <LoRa.h>', '', 'void setup() {', '  Serial.begin(9600);', `  LoRa.setPins(${u ? '10, 9, 2' : '27, 14, 32'});   // NSS, RST, DIO0`, '  if (!LoRa.begin(869500000)) {  // la mateixa freqüència', '    Serial.println("Error: LoRa");', '    while (1);', '  }', '}', '', 'void loop() {', '  if (LoRa.parsePacket()) {      // ha arribat una línia?', '    while (LoRa.available()) {', '      Serial.print((char)LoRa.read());', '    }', '    Serial.print(";");', '    Serial.println(LoRa.packetRssi());  // força del senyal', '  }', '}'];
+    $('#tcF').textContent = ino ? 'estacio.ino' : 'Blocs'; $('#tcL').style.display = st ? 'none' : ''; $('#tcC').hidden = !ino; $('#tcPre').hidden = !ino; $('#tcB').hidden = ino;
+    $('#tcPre').innerHTML = C.map(l => `<span class="ln">${pint(l) || ' '}</span>`).join(''); $('#tcC').onclick = () => copia($('#tcC'), C.join('\n'), $('#tcPre'));
+    $('#tcB').innerHTML = bk('#5b80a5', 'Inicialitza', 0, bk('#0b5394', `Consola: inicia a ${vv(9600)}`) + bk('#741b47', `LoRa: inicia, freqüència ${vv('869,5')} MHz`)) + bk('#741b47', 'LoRa: quan es reben dades', 0, bk('#0b5394', `Consola: escriu ${vv('dades rebudes')} ; ${vv('RSSI')}`)) + bk('#5b80a5', 'Bucle', 0, '&nbsp;');
+  };
+  seg('#tcL', b => { lng = b.dataset.l; pinta(); }); ambMat(pinta);
+}
+
+/* ---------- 6.3 Trama ---------- */
+{
+  const T = [['128', 'Paquet', 'És la línia <b>128</b>. Com que n\'enviam una per segon, fa uns dos minuts que el programa funciona.'], ['19.87', 'Temperatura', '<b>19,87 °C</b>. La placa escriu el decimal amb punt. Si el full de càlcul no ho entén, substituïu el punt per la coma.'], ['95410.25', 'Pressió', '<b>95 410 Pa</b>, que són 954 hPa. Com més amunt, menys pressió.'], ['441.30', 'Altitud', '<b>441 m</b> per damunt del punt on l\'heu encès. No es mesura: es calcula amb la pressió.'], ['LlunaSat', 'Equip', 'El nom de l\'equip. Si rebeu una línia amb un altre nom, <b>no és vostra</b>: canviau de freqüència i avisau l\'organització.']];
   $('#trama').innerHTML = T.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><small>${t[1]}</small>${t[0]}</button>`).join('<b>;</b>');
   seg('#trama', b => { $('#trOut').innerHTML = T[b.dataset.i][2]; }); $('#trOut').innerHTML = T[0][2];
 }
@@ -1674,9 +1851,9 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
   $('#alP').addEventListener('input', pinta); pinta();
 }
 
-/* ---------- 7.1 Freqüència ---------- */
+/* ---------- 7.2 Freqüència ---------- */
 {
-  let a = 434.5;
+  let a = 434.5, m = 432;
   const pinta = () => {
     const t = +$('#frT').value, r = +$('#frR').value, junts = t === r, ok = junts && t === a, f = x => num(x) + ' MHz';
     $('#frA').textContent = f(a); $('#frTo').textContent = f(t); $('#frRo').textContent = f(r);
@@ -1684,16 +1861,18 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
     let s = mod(30, 'CanSat', t, ok) + mod(400, 'Estació', r, ok);
     [0, 1, 2, 3].forEach(i => { s += `<path d="M${182 + i * 46} ${64 - i * 4}q18 26 0 ${52 + i * 8}" fill="none" stroke="${junts ? '#38761d' : '#999'}" stroke-width="4"/>`; });
     if (!junts) s += '<path d="M250 40L312 132M312 40L250 132" stroke="#cc0000" stroke-width="8"/>';
-    s += `<rect x="30" y="206" width="500" height="74" fill="#222" stroke="#000" stroke-width="2"/><text font-family="monospace" font-size="17" fill="${junts ? '#93c47d' : '#999'}">${(junts ? (ok ? ['12;21.40;100540.10;0.12;GloSat', '13;21.39;100538.90;0.22;GloSat'] : ['12;21.40;100540.10;0.12;GloSat', '88;19.02;98211.40;190.5;UnAltreEquip']) : ['(no arriba res)']).map((l, i) => `<tspan x="44" y="${236 + i * 26}">${l}</tspan>`).join('')}</text>`;
+    s += `<rect x="30" y="206" width="500" height="74" fill="#222" stroke="#000" stroke-width="2"/><text font-family="monospace" font-size="17" fill="${junts ? '#93c47d' : '#999'}">${(junts ? (ok ? ['12;21.40;100540.10;0.12;LlunaSat', '13;21.39;100538.90;0.22;LlunaSat'] : ['12;21.40;100540.10;0.12;LlunaSat', '88;19.02;98211.40;190.5;UnAltreEquip']) : ['(no arriba res)']).map((l, i) => `<tspan x="44" y="${236 + i * 26}">${l}</tspan>`).join('')}</text>`;
     $('#svgFre').innerHTML = s;
     $('#frOut').innerHTML = ok ? '<b>Connexió correcta</b>: els dos mòduls parlen a la freqüència assignada.' : junts ? '<b>Compte!</b> Us sentiu, però no és la vostra freqüència: molestau un altre equip i rebeu les seves dades.' : 'Els dos mòduls <b>no se senten</b>. Han de tenir exactament la mateixa configuració.';
   };
   ['T', 'R'].forEach(k => $('#fr' + k).addEventListener('input', pinta));
-  $('#frN').addEventListener('click', () => { let b; do b = 432 + Math.round(Math.random() * 8) / 2; while (b === a); a = b; pinta(); });
-  pinta();
+  $('#frN').addEventListener('click', () => { let b; do b = m + Math.round(Math.random() * 2 * +($('#frT').max - m)) / 2; while (b === a); a = b; pinta(); });
+  ambMat(() => {
+    const lo = MAT.r === 'lora'; m = lo ? 868 : 432; ['T', 'R'].forEach((k, i) => { const e = $('#fr' + k); e.min = 0; e.max = lo ? 869.5 : 436; e.min = m; e.value = lo ? 868 + i : 433 + i * 1.5; }); a = lo ? 869.5 : 434.5; pinta();
+  });
 }
 
-/* ---------- 7.2 Apunta l'antena ---------- */
+/* ---------- 7.3 Apunta l'antena ---------- */
 {
   const cv = $('#cvApu'), c = cv.getContext('2d'), A = [90, 366], DUR = 14; let ang = -.6, tip = 'y', t = 0, viu = 0, last = 0, paq = [], fi = null;
   const pos = u => [380 + 480 * u + Math.sin(u * 9) * 22 * u, 48 + 318 * u];
@@ -1728,14 +1907,14 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
   window.__apu = {segueix: v => { const f = () => { if (!viu) return; const [x, y] = pos(t / DUR); if (v) ang = Math.atan2(y - A[1], x - A[0]); requestAnimationFrame(f); }; f(); }};
 }
 
-/* ---------- 7.3 Mides de la Yagi (peces i mides del centre) ---------- */
+/* ---------- 7.4 Mides de la Yagi (peces i mides del centre) ---------- */
+/* tub, empunyadura, forat del cable, [nom, llargada total, posició] */
+const YAGI = {433: [750, 100, 280, [['Reflector', 340, 190], ['Dipol', 324, 319], ['Director 1', 305, 387], ['Director 2', 305, 543], ['Director 3', 297, 710]], '2 x 158,5', '2 varetes d\'1 m'], 868: [450, 80, 200, [['Reflector', 165, 160], ['Dipol', 157, 227], ['Director 1', 147, 264], ['Director 2', 147, 341], ['Director 3', 143, 421]], '2 x 75', '1 vareta d\'1 m']};
 {
-  /* tub, empunyadura, forat del cable, [nom, llargada total, posició] */
-  const Y = {433: [750, 100, 280, [['Reflector', 340, 190], ['Dipol', 324, 319], ['Director 1', 305, 387], ['Director 2', 305, 543], ['Director 3', 297, 710]], '2 x 158,5', '2 varetes d\'1 m'], 868: [450, 80, 200, [['Reflector', 165, 160], ['Dipol', 157, 227], ['Director 1', 147, 264], ['Director 2', 147, 341], ['Director 3', 143, 421]], '2 x 75', '1 vareta d\'1 m']};
   const E = ['Rebota el senyal cap endavant. És la vareta més llarga.', 'La part que emet i rep. Hi va el cable: són dues meitats que no es toquen.', 'Concentra el senyal cap endavant.', 'Concentra el senyal cap endavant.', 'La punta de l\'antena: per aquí s\'apunta.'];
   let f = 433, q = 1;
   const pinta = () => {
-    const [tub, em, fo, el, di, va] = Y[f], x0 = 60, y = 200; let s = `<rect x="${x0}" y="${y - 12}" width="${tub}" height="25" rx="3" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M${x0 + em - 16} ${y + 13}l-14 92h44l4 -92z" fill="#cc0000" stroke="#000" stroke-width="2.5"/><circle cx="${x0 + fo}" cy="${y}" r="5" fill="#000"/>`;
+    const [tub, em, fo, el, di, va] = YAGI[f], x0 = 60, y = 200; let s = `<rect x="${x0}" y="${y - 12}" width="${tub}" height="25" rx="3" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M${x0 + em - 16} ${y + 13}l-14 92h44l4 -92z" fill="#cc0000" stroke="#000" stroke-width="2.5"/><circle cx="${x0 + fo}" cy="${y}" r="5" fill="#000"/>`;
     el.forEach(([n, l, p], i) => {
       const x = x0 + p, on = i === q, w = on ? 9 : 6, col = i === 1 ? '#cc0000' : i ? '#38761d' : '#0b5394';
       s += `<g class="clic" data-i="${i}"><rect x="${x - 20}" y="${y - l / 2}" width="40" height="${l}" fill="transparent"/><rect x="${x - 13}" y="${y - 19}" width="26" height="38" fill="${on ? '#ffd966' : '#ea9999'}" stroke="#000" stroke-width="2"/>${i === 1 ? `<path d="M${x} ${y - l / 2}V${y - 5}M${x} ${y + 5}V${y + l / 2}" stroke="${col}" stroke-width="${w}"/>` : `<path d="M${x} ${y - l / 2}V${y + l / 2}" stroke="${col}" stroke-width="${w}"/>`}${tx(i === 1 && f === 868 ? x + 12 : x, y - l / 2 - 9, i === 1 ? di : l, {a: i === 1 && f === 868 ? 'end' : 'middle', w: 700, s: 15, f: col})}${tx(i === 1 && f === 868 ? x - 6 : x, y + l / 2 + 20, ['R', 'Dipol', 'D1', 'D2', 'D3'][i], {a: 'middle', w: 700, s: 15})}</g>`;
@@ -1746,24 +1925,126 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
     $('#yaOut').innerHTML = `<b>${n}</b>: ${q === 1 ? `<b>${di} mm</b>` : `<b>${l} mm</b>`} de llarg, a <b>${p} mm</b> de l'extrem del darrere. ${E[q]}<br>Tub de <b>${tub} mm</b>, empunyadura a ${em} mm i forat del cable a ${fo} mm. Alumini: ${va}. Clica les varetes per veure les altres mides.`;
   };
   $('#svgYag').addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (g) { q = +g.dataset.i; pinta(); } });
-  seg('#yaB', b => { f = +b.dataset.f; pinta(); }); pinta();
+  seg('#yaB', b => { f = +b.dataset.f; pinta(); });
+  ambMat(() => { f = RADIO[MAT.r][2]; $$('#yaB button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === f)); pinta(); });
 }
 
 
 /* ---------- Guies pas a pas ---------- */
-function guia(root, P, dib) {
+function guia(root, F, dib) {
+  const din = typeof F === 'function'; let P = din ? F() : F;
   const R = $(root); let k = 0; const pts = R.querySelector('.gpunts');
   pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
   const pinta = () => {
+    if (din) P = F();
     R.querySelector('svg').innerHTML = dib(k); R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length}`; R.querySelector('h4').textContent = P[k][0]; R.querySelector('.gcos').innerHTML = P[k][1];
     [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
     R.querySelector('.gant').disabled = !k; R.querySelector('.gseg').disabled = k === P.length - 1;
   };
   [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
-  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); }); R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); }); pinta();
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); }); R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); }); if (din) ambMat(pinta); else pinta();
+  return pinta;
 }
 
-/* 8.1 Muntatge de la carcassa */
+/* 7.4 Construir l'antena, segons la freqüència */
+guia('#guiaYag', () => {
+  const [tub, em, fo, el, di, va] = YAGI[RADIO[MAT.r][2]], hz = RADIO[MAT.r][2], g = hz === 433;
+  return [
+    ['Material i peces', `<p>Tub de PVC de <b>25 mm</b>, vareta d'alumini de <b>4 mm</b> (${va}), 1 m de cable coaxial amb el connector de la ràdio, 13 cargols M3 i dos terminals d'anella.</p><p>Imprimiu en PLA l'empunyadura, 4 suports de vareta, el suport del dipol i els taps. Abans, <b>mesurau el tub</b>: si no fa 25 mm justs, canviau la mida del forat.</p>`],
+    ['Tallau les varetes', `<p>Reflector <b>${el[0][1]} mm</b>, dipol <b>${di} mm</b>, directors <b>${el[2][1]}</b>, <b>${el[3][1]}</b> i <b>${el[4][1]} mm</b>.</p><p>Marcau, tallau i llimau fins a la mida: <b>un parell de mil·límetres</b> ja es noten${g ? '' : ', i a 868 MHz encara més'}. Posau una etiqueta a cada una.</p>`],
+    ['Preparau el tub', `<p>Tallau-lo a <b>${tub} mm</b> i dibuixau-hi una <b>línia recta</b> d'un extrem a l'altre. Damunt la línia, marcau les posicions des del darrere: ${el.map(e => e[2]).join(', ')} mm.</p><p>A ${fo} mm, un forat de 8 mm per al cable.</p>`],
+    ['Col·locau els suports', '<p>Entren pel tub <b>en ordre</b>: empunyadura, reflector, dipol i els tres directors. Si us en deixau un, els heu de treure tots.</p><p>La ranura en forma de V ha de coincidir amb la línia: així queden tots <b>alineats</b>.</p>'],
+    ['Posau les varetes', '<p>Reflector i directors, <b>centrats</b>: el mateix tros a cada costat. Estrenyeu els cargols sense passar-vos.</p><p>Les dues meitats del dipol entren cada una pel seu costat i <b>no es toquen</b> al mig.</p>'],
+    ['Passau el cable', '<p>El coaxial va <b>per dins el tub</b>: entra pel darrere, travessa el tap i surt pel forat, devora el dipol. Deixau-ne un poc de sobra.</p>'],
+    ['Connectau el dipol', '<p>Pelau la punta. El <b>fil central</b> va a una meitat (C) i la <b>malla</b> a l\'altra (M), cada un amb un terminal d\'anella i un cargol. Cap fil de la malla no ha de tocar el central.</p>'],
+    ['Comprovau-ho', '<p>Amb el polímetre en mode de <b>continuïtat</b>:</p><p>Entre el centre i la malla del connector, <b>no</b> ha de xiular. Entre el centre i la meitat C, <b>sí</b>.</p>'],
+    ['Provau-la al pati', `<p>Una persona camina amb el CanSat encès i l'altra apunta. A <b>200 m</b>, girau l'antena i mirau quan arriben més línies${g ? '' : ' i quin és l\'<b>RSSI</b>: -70 és millor que -100'}.</p><p>El dia del vol, les varetes en <b>vertical</b>, igual que l'antena del CanSat, i la punta mirant-lo.</p>`]];
+}, k => {
+  const hz = RADIO[MAT.r][2], [tub, em, fo, el] = YAGI[hz], q = 262 / tub, X = p => 19 + p * q, Y = 150, cols = ['#0b5394', '#cc0000', '#38761d', '#38761d', '#38761d'], nom = ['R', 'Dipol', 'D1', 'D2', 'D3'];
+  let s = '<rect width="300" height="300" fill="#fff"/>';
+  if (k === 1) { const m = 200 / el[0][1]; s += tx(20, 34, 'Longituds, en mm', {w: 700, f: '#990000', s: 15}); el.forEach(([, l], i) => { const w = l * m, y = 66 + i * 46; s += `<rect x="70" y="${y}" width="${i === 1 ? w / 2 - 4 : w}" height="10" fill="${cols[i]}" stroke="#000" stroke-width="1.5"/>${i === 1 ? `<rect x="${74 + w / 2}" y="${y}" width="${w / 2 - 4}" height="10" fill="${cols[i]}" stroke="#000" stroke-width="1.5"/>` : ''}${tx(62, y + 11, nom[i], {a: 'end', w: 700, s: 14})}${tx(72, y - 5, i === 1 ? YAGI[hz][4] : l, {w: 700, s: 14, f: cols[i]})}`; }); return s; }
+  if (k === 6) return s + `<rect x="0" y="120" width="300" height="60" fill="#efefef" stroke="#000" stroke-width="2"/><rect x="92" y="96" width="116" height="108" rx="8" fill="#ea9999" stroke="#000" stroke-width="3"/><path d="M150 0V126" stroke="#cc0000" stroke-width="16"/><path d="M150 174V300" stroke="#cc0000" stroke-width="16"/><path d="M0 150H70" stroke="#222" stroke-width="18"/><path d="M70 146Q110 146 134 118" fill="none" stroke="#e69138" stroke-width="6"/><path d="M70 154Q110 154 134 182" fill="none" stroke="#7f7f7f" stroke-width="8" stroke-dasharray="5 2"/><circle cx="148" cy="114" r="11" fill="#ffd966" stroke="#000" stroke-width="3"/><circle cx="148" cy="186" r="11" fill="#ffd966" stroke="#000" stroke-width="3"/>${tx(172, 119, 'C', {w: 700, s: 20})}${tx(172, 193, 'M', {w: 700, s: 20})}${tx(8, 82, 'Fil central', {w: 700, s: 14, f: '#b45f06'})}${tx(8, 226, 'Malla', {w: 700, s: 14})}${tx(8, 135, 'Coaxial', {w: 700, s: 13})}`;
+  if (k === 7) return s + [[40, 'Centre i malla', 'No ha de xiular', 0], [170, 'Centre i meitat C', 'Ha de xiular', 1]].map(([y, a, b, ok]) => `<rect x="20" y="${y}" width="74" height="100" rx="8" fill="#ffd966" stroke="#000" stroke-width="3"/><rect x="30" y="${y + 12}" width="54" height="30" fill="${ok ? '#d9ead3' : '#fff'}" stroke="#000" stroke-width="2"/>${tx(57, y + 33, ok ? '0.2' : 'OL', {a: 'middle', w: 700, s: 17})}<circle cx="57" cy="${y + 70}" r="16" fill="#fff" stroke="#000" stroke-width="2"/><path d="M57 ${y + 70}l9 -10" stroke="#cc0000" stroke-width="4"/>${tx(112, y + 38, a, {w: 700, s: 17})}${tx(112, y + 64, (ok ? '✓ ' : '✗ ') + b, {w: 700, s: 16, f: ok ? '#38761d' : '#990000'})}`).join('');
+  if (k === 8) return `<rect width="300" height="300" fill="#cfe2f3"/><path d="M0 250H300V300H0Z" fill="#93c47d"/><path d="M0 250H300" stroke="#000" stroke-width="3"/>${sat(240, 92, 1, 1)}<g transform="translate(62 212) rotate(-32)"><path d="M0 0H112" stroke="#000" stroke-width="7"/>${[8, 32, 44, 74, 104].map((x, i) => `<path d="M${x} ${-30 + i}V${30 - i}" stroke="${cols[i]}" stroke-width="5"/>`).join('')}</g><path d="M62 212V250" stroke="#cc0000" stroke-width="10"/><path d="M168 146L222 110" stroke="#990000" stroke-width="3" stroke-dasharray="4 8"/>${tx(16, 40, 'Varetes en vertical', {w: 700, s: 15, f: '#990000'})}${tx(16, 60, 'i la punta cap al CanSat', {s: 14})}`;
+  const cable = k >= 5 ? `<path d="M0 ${Y}H${X(fo)}Q${X(fo) + 6} ${Y} ${X(el[1][2]) - 2} ${Y - 5}" fill="none" stroke="#e69138" stroke-width="4"/>` : '';
+  s += `<rect x="${X(0)}" y="${Y - 9}" width="${tub * q}" height="18" fill="${k >= 5 ? '#fff2cc' : '#efefef'}" stroke="#000" stroke-width="2"/>${cable}<circle cx="${X(fo)}" cy="${Y}" r="4"/>`;
+  if (k === 0) return `<rect width="300" height="300" fill="#fff"/><rect x="20" y="30" width="260" height="20" fill="#efefef" stroke="#000" stroke-width="2.5"/>${tx(20, 70, 'Tub de PVC, 25 mm', {w: 700, s: 14})}${[0, 1].map(i => `<rect x="20" y="${88 + i * 14}" width="250" height="6" fill="#b7b7b7" stroke="#000" stroke-width="1.5"/>`).join('')}${tx(20, 130, 'Vareta d\'alumini, 4 mm', {w: 700, s: 14})}${[0, 1, 2, 3, 4].map(i => `<rect x="${20 + i * 34}" y="150" width="26" height="34" rx="3" fill="${i ? '#ea9999' : '#ffd966'}" stroke="#000" stroke-width="2"/><circle cx="${33 + i * 34}" cy="167" r="8" fill="#fff" stroke="#000" stroke-width="2"/>`).join('')}<path d="M206 150h40l-6 62h-26z" fill="#cc0000" stroke="#000" stroke-width="2"/>${tx(20, 206, 'Suports i empunyadura', {w: 700, s: 14})}<path d="M24 246q30 -24 60 0t60 0t60 0h40" fill="none" stroke="#222" stroke-width="6"/><rect x="244" y="238" width="22" height="16" fill="#ffd966" stroke="#000" stroke-width="2"/>${tx(20, 284, 'Cable coaxial amb connector', {w: 700, s: 14})}`;
+  if (k === 2) { s += `<path d="M${X(0)} ${Y}H${X(tub)}" stroke="#990000" stroke-width="1.5" stroke-dasharray="6 3"/>`; el.forEach(([, , p], i) => { const d = i % 2; s += `<path d="M${X(p)} ${Y - 14}v28" stroke="${cols[i]}" stroke-width="4"/><path d="M${X(p)} ${d ? Y + 14 : Y - 14}v${d ? 34 : -34}" stroke="#999"/>${tx(X(p), d ? Y + 64 : Y - 54, p, {a: 'middle', w: 700, s: 14, f: cols[i]})}${tx(X(p), d ? Y + 80 : Y - 70, nom[i], {a: 'middle', s: 13})}`; }); return s + tx(19, 262, 'Darrere', {s: 13}) + tx(281, 262, 'Davant', {a: 'end', s: 13}) + `<path d="M76 257h140" stroke="#000" stroke-width="2"/><path d="M226 257l-12 -6v12z"/>`; }
+  s += `<path d="M${X(em) - 8} ${Y + 9}l-6 70h26l4 -70z" fill="#cc0000" stroke="#000" stroke-width="2"/>`;
+  el.forEach(([, l, p], i) => { const x = X(p), h = l * q / 2 * (hz === 868 ? .95 : 1); if (k >= 4) s += i === 1 ? `<path d="M${x} ${Y - h}V${Y - 5}M${x} ${Y + 5}V${Y + h}" stroke="${cols[i]}" stroke-width="5"/>` : `<path d="M${x} ${Y - h}V${Y + h}" stroke="${cols[i]}" stroke-width="5"/>`; s += `<rect x="${x - 7}" y="${Y - 14}" width="14" height="28" fill="${i === 1 ? '#ffd966' : '#ea9999'}" stroke="#000" stroke-width="2"/>`; if (k === 3) s += tx(x, Y - 24 - (i % 2) * 18, i + 2 + 'è', {a: 'middle', w: 700, s: 14}); });
+  if (k === 3) s += tx(X(em), Y + 98, '1r', {a: 'middle', w: 700, s: 14}); if (k === 5) s += tx(20, 262, 'El cable va per dins', {w: 700, s: 15, f: '#b45f06'});
+  return s;
+});
+
+/* 8.1 Dissenyar la carcassa bàsica */
+{
+  let eina = 't'; const T = (t, f) => `<p>${eina === 't' ? t : f}</p>`;
+  const m = {uno: ['Arduino UNO', 68.6, 53.4, 'fa 68,6 x 53,4 mm: només hi cap <b>dreta</b>'], esp: ['ESP32', 55, 28, 'fa uns 55 x 28 mm: hi cap <b>dreta</b> i sobra lloc al costat'], ste: ['ESP32 STEAMakers', 68.6, 53.3, 'fa 68,6 x 53,3 mm: només hi cap <b>dreta</b>']};
+  const G = guia('#guiaDis', () => [
+    ['Mesurau i dibuixau en paper', `<p>El límit és <b>66 x 115 mm</b>. Dissenyau a <b>65,5 x 114,5 mm</b>, perquè la impressora sempre s'equivoca una mica.</p><p>La vostra placa (${m[MAT.p][0]}) ${m[MAT.p][3]}. Mesurau-la amb el peu de rei, <b>amb els cables posats</b>, i també la bateria i la ràdio.</p>`],
+    ['El cilindre', '<p>El cos fa <b>65,5 mm</b> de diàmetre i <b>106,5 mm</b> d\'alçada. Els 8 mm que falten són les dues tapes.</p>' + T('Arrossegau un <b>cilindre</b>. Posau 65,5 a l\'amplada i a la llargada, i 106,5 a l\'alçada. Pujau els costats al màxim, 64.', '<b>Crea un esbós</b> al pla de terra, dibuixau un <b>cercle</b> de 65,5 al centre i feis una <b>extrusió</b> de 106,5.')],
+    ['Buidau-lo', '<p>Un forat de <b>59 mm</b> deixa una paret d\'uns 3 mm: aguanta el cop i encara hi cap la placa.</p>' + T('Un segon cilindre de 59 x 59, més alt que el cos, en mode <b>Forat</b>. Seleccionau els dos, <b>Alinea</b> al centre i <b>Agrupa</b>.', 'A la cara de dalt, un altre cercle de 59 i <b>extrusió</b> cap avall en mode <b>Talla</b>, de tot el cos.')],
+    ['Dues tapes', '<p>Cada tapa són dues peces unides: un disc de <b>65,5 x 4 mm</b> que tanca i un tap de <b>58,4 x 8 mm</b> que entra a dins. Els 0,6 mm de diferència són el <b>joc</b>: 0,3 per banda.</p>' + T('Dos cilindres, un damunt l\'altre, <b>alineats</b> i <b>agrupats</b>. Duplicau la tapa amb Ctrl + D.', 'Un cercle de 65,5 extruït 4 i, damunt, un de 58,4 extruït 8 en mode <b>Uneix</b>. Ho feis en un <b>component nou</b>.')],
+    ['Forats per a l\'aire', '<p>Sense forats, el sensor mesura l\'aire de dins, que és calent. Feis-ne <b>12 o més</b>, de 6 a 8 mm, repartits per tot el voltant. Deixau <b>15 mm</b> sense forats a dalt i a baix.</p>' + T('Un cilindre prim i llarg en mode <b>Forat</b> que travessi el cos fa dos forats alhora. <b>Duplicau-lo</b> i girau-lo 60 graus.', 'Feis un forat i repetiu-lo amb la <b>matriu circular</b> al voltant de l\'eix.')],
+    ['La tapa de baix', '<p>Tres forats: antena de <b>6,6 mm</b>, interruptor de <b>6,6 mm</b> i USB de <b>9 x 5 mm</b>, per carregar el programa sense obrir la llauna.</p><p>Mesurau primer les vostres peces. Si l\'antena us va millor a dalt, també val: <b>mai als costats</b> (R1).</p>'],
+    ['La tapa de dalt', '<p>Dos forats de <b>6 mm</b> separats 12 mm. El tros que queda enmig és el <b>pont</b> on es lliga el paracaigudes, i ha d\'aguantar 50 N (R7).</p><p>Imprimiu la tapa <b>plana</b> i amb més farciment (60 % o més). Els cantells dels forats, arrodonits, perquè no tallin el cordó.</p>'],
+    ['Que no s\'obri', '<p>Feis un forat de <b>3,2 mm</b> que travessi la paret i el tap, a 4 mm de la vora. Hi va un <b>cargol M3</b>.</p><p>Amb dos cargols per tapa ja teniu una carcassa bàsica que <b>pot volar</b>.</p>'],
+    ['Imprimiu primer l\'anella', '<p>No imprimiu el cos sencer. Tallau-ne <b>15 mm</b> i imprimiu aquesta anella i una tapa: en menys d\'una hora sabreu si encaixen.</p><p>Va estret? Pujau el joc de 0,3 a 0,4 per banda. Balla? Baixau-lo. Quan encaixi, exportau en <b>STL</b> o <b>3MF</b> i imprimiu el cos dret.</p>']
+  ], k => {
+    const x0 = 96, y0 = 32, W = 131, H = 213, cx = 150; let s = '<rect width="300" height="300" fill="#fff"/>';
+    const mida = (x1, y1, x2, y2, t) => x1 === x2 ? `<path d="M${x1} ${y1}V${y2}M${x1 - 5} ${y1}h10M${x1 - 5} ${y2}h10" stroke="#990000" stroke-width="2"/>${tx(x1 + 8, (y1 + y2) / 2 + 5, t, {w: 700, s: 15, f: '#990000'})}` : `<path d="M${x1} ${y1}H${x2}M${x1} ${y1 - 5}v10M${x2} ${y1 - 5}v10" stroke="#990000" stroke-width="2"/>${tx((x1 + x2) / 2, y1 + 20, t, {a: 'middle', w: 700, s: 15, f: '#990000'})}`;
+    const X = 40, cil = (y, h, w, f, buit) => { const r = w / 2, c = X + 66, e = r * .26; return `<path d="M${c - r} ${y}V${y + h}A${r} ${e} 0 0 0 ${c + r} ${y + h}V${y}" fill="${f}" stroke="#000" stroke-width="2.5"/><ellipse cx="${c}" cy="${y}" rx="${r}" ry="${e}" fill="${f}" stroke="#000" stroke-width="2.5"/>${buit ? `<ellipse cx="${c}" cy="${y}" rx="${r - 7}" ry="${(r - 7) * .26}" fill="#444" stroke="#000" stroke-width="2"/>` : ''}`; };
+    if (k === 0) { const [n, l, w] = m[MAT.p]; return s + `<rect x="40" y="30" width="132" height="230" rx="4" fill="#f3f9f0" stroke="#38761d" stroke-width="2.5" stroke-dasharray="8 5"/><rect x="${MAT.p === 'esp' ? 54 : 106 - w}" y="58" width="${w * 2}" height="${l * 2}" fill="${MAT.p === 'uno' ? '#0b5394' : '#222'}" stroke="#000" stroke-width="2"/>${tx(MAT.p === 'esp' ? 82 : 106, 128, MAT.p === 'esp' ? 'ESP32' : 'Placa', {a: 'middle', w: 700, f: '#fff', s: 15})}<rect x="${MAT.p === 'esp' ? 122 : 60}" y="${MAT.p === 'esp' ? 80 : 208}" width="${MAT.p === 'esp' ? 36 : 92}" height="${MAT.p === 'esp' ? 130 : 36}" rx="5" fill="#a4c2f4" stroke="#000" stroke-width="2"/>${tx(MAT.p === 'esp' ? 140 : 106, MAT.p === 'esp' ? 150 : 232, MAT.p === 'esp' ? '🔋' : 'Bateria', {a: 'middle', w: 700, s: 14})}${mida(190, 30, 190, 260, '115 mm')}${mida(40, 272, 172, 272, '66 mm')}`; }
+    if (k === 1 || k === 2) return s + cil(44, 200, 132, '#ea9999', k === 2) + mida(192, 44, 192, 244, '106,5') + (k === 1 ? mida(40, 274, 172, 274, '65,5') : tx(192, 40, 'Forat: 59', {w: 700, s: 15, f: '#990000'}) + tx(192, 270, 'Paret: 3', {w: 700, s: 15, f: '#990000'}));
+    if (k === 3) return s + tx(106, 28, 'Tapa, del revés', {a: 'middle', w: 700, s: 14}) + `<g transform="translate(0 30)">${cil(50, 26, 132, '#6fa8dc')}${cil(20, 30, 116, '#9fc5e8')}</g>` + mida(192, 80, 192, 106, '4') + mida(192, 48, 192, 78, '8') + `<g transform="translate(0 184)"><path d="M20 6V96H40V6ZM40 60H120V40H260V96H20" fill="none"/><rect x="60" y="0" width="26" height="70" fill="#ea9999" stroke="#000" stroke-width="2"/><rect x="60" y="70" width="180" height="24" fill="#6fa8dc" stroke="#000" stroke-width="2"/><rect x="94" y="22" width="146" height="48" fill="#9fc5e8" stroke="#000" stroke-width="2"/><path d="M90 12V-4H112" stroke="#990000" stroke-width="2.5" fill="none"/>${tx(118, 2, 'Joc: 0,3 mm', {w: 700, s: 15, f: '#990000'})}${tx(52, 40, 'Cos', {a: 'end', w: 700, s: 14})}${tx(166, 52, 'Tap', {a: 'middle', w: 700, s: 14})}${tx(150, 88, 'Tapa', {a: 'middle', w: 700, s: 14})}</g>`;
+    if (k === 4 || k === 7) { s += cil(44, 200, 132, '#ea9999', 1); if (k === 4) [0, 1, 2, 3].forEach(i => (i % 2 ? [-40, 0, 40] : [-22, 22]).forEach(d => { s += `<ellipse cx="${106 + d}" cy="${106 + i * 34 + Math.sqrt(1 - (d / 66) ** 2) * 17 - 17}" rx="${8 * Math.sqrt(1 - (d / 66) ** 2)}" ry="8" fill="#444" stroke="#000" stroke-width="2"/>`; }));
+      else s += [76, 236].map(y => `<circle cx="106" cy="${y}" r="6" fill="#444" stroke="#000" stroke-width="2"/><path d="M116 ${y}H176" stroke="#990000" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M180 ${y}h50" stroke="#7f7f7f" stroke-width="9"/><path d="M232 ${y - 12}v24" stroke="#000" stroke-width="10"/>${tx(206, y - 16, 'M3', {a: 'middle', w: 700, f: '#990000'})}`).join('');
+      return s + (k === 4 ? mida(192, 48, 192, 78, '15') + mida(192, 224, 192, 254, '15') + tx(190, 156, '6 a 8 mm', {w: 700, s: 15, f: '#990000'}) : ''); }
+    if (k === 5 || k === 6) { s += `<circle cx="150" cy="150" r="118" fill="#6fa8dc" stroke="#000" stroke-width="3"/><circle cx="150" cy="150" r="105" fill="none" stroke="#000" stroke-dasharray="5 5"/>`; const for_ = (x, y, r, t, dy) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#000" stroke-width="3"/>${tx(x, y + dy, t, {a: 'middle', w: 700, s: 15})}`;
+      return s + (k === 5 ? for_(150, 150, 12, 'Antena 6,6', 32) + for_(150, 82, 12, 'Interruptor 6,6', 31) + `<rect x="134" y="206" width="32" height="18" fill="#fff" stroke="#000" stroke-width="3"/>${tx(150, 244, 'USB 9 x 5', {a: 'middle', w: 700, s: 15})}` : for_(128, 150, 11, '', 0) + for_(172, 150, 11, '', 0) + `<path d="M128 150Q150 116 172 150" fill="none" stroke="#cc0000" stroke-width="6"/>${tx(150, 108, 'Cordó', {a: 'middle', w: 700, s: 15, f: '#990000'})}${tx(150, 190, 'Pont', {a: 'middle', w: 700, s: 16})}${tx(150, 212, 'Forats de 6 mm, a 12 mm', {a: 'middle', s: 14})}`); }
+    return s + `<path d="M20 268H280" stroke="#000" stroke-width="6"/><g transform="translate(0 60)">${cil(150, 34, 132, '#ea9999', 1)}</g>` + `<g transform="translate(0 0)">${cil(110, 12, 132, '#6fa8dc')}${cil(88, 20, 116, '#9fc5e8')}</g><path d="M106 146V176" stroke="#990000" stroke-width="5"/><path d="M106 190l-10 -16h20z" fill="#990000"/>${mida(192, 210, 192, 244, '15 mm')}${tx(192, 118, 'Encaixa?', {w: 700, s: 17})}`;
+  });
+  seg('#diE', b => { eina = b.dataset.e; G(); });
+}
+
+/* 8.2 Provar mides */
+{
+  const pinta = () => {
+    const p = +$('#dsP').value, j = +$('#dsJ').value, f = +$('#dsF').value, D = 65.5, di = D - 2 * p, alt = 106.5;
+    $('#dsPo').textContent = num(p) + ' mm'; $('#dsJo').textContent = num(j) + ' mm'; $('#dsFo').textContent = f;
+    const [n, l, w, g] = {uno: ['Arduino UNO', 68.6, 53.4, 15], esp: ['ESP32', 55, 28, 13], ste: ['STEAMakers', 68.6, 53.3, 14]}[MAT.p], cal = Math.hypot(w, g), cap = di >= cal + 1.5, area = Math.PI / 4 * (D * D - di * di);
+    const g0 = (area * alt - f * 38.5 * p) / 1000 * 1.24, tapes = 2 * Math.PI / 4 * (D * D * 4 + ((di - 2 * j) ** 2 - (di - 2 * j - 5) ** 2) * 8) / 1000 * 1.24, mas = Math.round(g0 + tapes);
+    const C = [[p >= 2, p < 2 ? 'Es pot rompre en caure' : 'Paret resistent'], [cap, cap ? 'La placa hi cap dreta' : 'La placa toca la paret'], [j >= .2 && j <= .5, j < .2 ? 'La tapa no entrarà' : j > .5 ? 'La tapa ballarà' : 'La tapa encaixa'], [f >= 12, f < 12 ? 'Falta ventilació' : 'El sensor respira'], [mas <= 120, mas > 120 ? 'Carcassa massa pesada' : `Uns ${mas} g de plàstic`]];
+    const e = 5.2, cx = 190, cy = 205, R = D / 2 * e, r = di / 2 * e, k = (di / 2 - j) * e;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${p < 2 ? '#e06666' : '#ea9999'}" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+    for (let i = 0; i < Math.min(12, Math.ceil(f / 3)); i++) { const a = i / Math.min(12, Math.ceil(f / 3)) * 6.283 + .4; s += `<path d="M${cx + (r - 1) * Math.cos(a)} ${cy + (r - 1) * Math.sin(a)}L${cx + (R + 1) * Math.cos(a)} ${cy + (R + 1) * Math.sin(a)}" stroke="#fff" stroke-width="16"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="${Math.max(10, k)}" fill="none" stroke="${C[2][0] ? '#0b5394' : '#cc0000'}" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <rect x="${cx - w * e / 2}" y="${cy - g * e / 2}" width="${w * e}" height="${g * e}" fill="${cap ? '#38761d' : '#cc0000'}" stroke="#000" stroke-width="2.5"/>${tx(cx, cy + 6, n, {a: 'middle', w: 700, s: 17, f: '#fff'})}
+      ${di > 54 ? `<circle cx="${cx}" cy="${cy + 88}" r="47" fill="#a4c2f4" stroke="#000" stroke-width="2.5"/>${tx(cx, cy + 94, '18650', {a: 'middle', w: 700, s: 15})}` : ''}${tx(cx, 22, 'La llauna, vista des de dalt', {a: 'middle', w: 700, s: 15})}${tx(cx, 400, `Interior: ${num(di)} mm`, {a: 'middle', w: 700, s: 17, f: '#990000'})}`;
+    $('#svgDis').innerHTML = s;
+    $('#dsOut').innerHTML = C.map(c => `<span class="${c[0] ? 'si' : 'no'}">${c[0] ? '✓' : '✗'} ${c[1]}</span>`).join('') + `<b>${C.every(c => c[0]) ? 'Aquestes mides són bones per començar.' : 'Encara no: canvia les mides en vermell.'}</b>`;
+  };
+  ['P', 'J', 'F'].forEach(k => $('#ds' + k).addEventListener('input', pinta)); ambMat(pinta);
+}
+
+/* 8.3 De la bàsica a la vostra */
+{
+  const M = [['1', 'Xassís que llisca', 'Una planxa dreta amb dos anells als extrems. Muntau l\'electrònica a fora i la ficau d\'una peça.', ['Mesurau els forats de la placa i posau-hi quatre separadors per a cargols M3.', 'Els anells, 0,5 mm més petits que l\'interior del cos.', 'Un carril de 4 mm a la paret, i la ranura als anells, perquè no giri.', 'Deixau lloc darrere per a la bateria.'], 'És la millora que més temps estalvia: una avaria s\'arregla en minuts.'],
+    ['2', 'Tapes de baioneta', 'Es tanquen girant, sense rosca. Tres pius a la tapa i tres ranures en forma de L al cos.', ['Pius de 6 mm d\'ample que surtin 1,5 mm del tap.', 'Ranura d\'entrada de 7,6 mm i després horitzontal, uns 35 graus.', 'Mig mil·límetre de joc en vertical.', 'Mantingueu el cargol M3 com a segur.'], 'Imprimiu sempre l\'anella de prova: aquest encaix no surt bé a la primera.'],
+    ['3', 'Forats en gota', 'Un forat rodó gran necessita suports. Una gota amb la punta amunt s\'imprimeix tota sola.', ['Un cercle de 7 mm amb una punta de 45 graus a dalt.', 'Quatre files alternades, 20 forats en total.', 'Cap forat damunt del carril ni de les ranures.', 'Estrelles i hexàgons també van bé si són petits.'], 'Més forats, més aire i menys massa. Però deixau material entre un i l\'altre.'],
+    ['4', 'La finestra de la missió', 'Si mesurau o fotografiau el terra, el sensor ha de mirar cap avall per un forat de la base.', ['Càmera: es pot protegir amb una làmina transparent.', 'Sensor infraroig: forat <b>obert</b>, perquè el plàstic i el vidre el tapen.', 'Sensor de gasos: devora els forats, lluny de la bateria.', 'Llast al voltant, no davant la finestra.'], 'Decidiu-ho abans de fer el xassís: canvia tota la distribució.'],
+    ['5', 'La vostra marca', 'El nom gravat i un color viu ajuden a trobar-lo i fan equip.', ['Text gravat de 0,6 mm de fondària i lletres de 9 mm o més.', 'Lletra gruixada i sense detalls prims.', 'Gravat cap a dins: no augmenta el diàmetre.', 'Taronja, groc o rosa es veuen bé dins l\'herba.'], 'Si el text surt cap enfora, el CanSat pot passar dels 66 mm i no volar.']];
+  $('#miB2').innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><span class="nm">${m[0]}</span>${m[1]}</button>`).join('');
+  const D = [`<rect x="60" y="20" width="180" height="24" fill="#e69138" stroke="#000" stroke-width="3"/><rect x="60" y="256" width="180" height="24" fill="#e69138" stroke="#000" stroke-width="3"/><rect x="92" y="44" width="116" height="212" fill="#f9cb9c" stroke="#000" stroke-width="3"/><rect x="104" y="66" width="92" height="140" fill="#38761d" stroke="#000" stroke-width="3"/>${[[114, 78], [186, 78], [114, 194], [186, 194]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#d9d9d9" stroke="#000" stroke-width="2"/>`).join('')}<path d="M262 14V286" stroke="#990000" stroke-width="7"/><path d="M240 32h22M240 268h22" stroke="#990000" stroke-width="7"/>${tx(150, 142, 'Placa', {a: 'middle', w: 700, f: '#fff', s: 18})}${tx(24, 156, 'Xassís', {w: 700, s: 15})}`,
+    `<path d="M20 120H280V290H20Z" fill="#ea9999" stroke="#000" stroke-width="3"/><path d="M90 118V210H220V170H130V118Z" fill="#fff" stroke="#000" stroke-width="3"/><rect x="20" y="20" width="260" height="34" fill="#6fa8dc" stroke="#000" stroke-width="3"/><rect x="36" y="54" width="228" height="42" fill="#9fc5e8" stroke="#000" stroke-width="3"/><rect x="94" y="66" width="32" height="24" fill="#0b5394" stroke="#000" stroke-width="3"/><path d="M110 100V188H190" fill="none" stroke="#990000" stroke-width="6" stroke-dasharray="10 6"/><path d="M212 188l-22 -12v24z" fill="#990000"/>${tx(150, 256, 'Entra i gira', {a: 'middle', w: 700, s: 18})}`,
+    `<rect x="30" y="14" width="240" height="272" fill="#ea9999" stroke="#000" stroke-width="3"/>${[0, 1, 2, 3].map(i => (i % 2 ? [90, 210] : [60, 150, 240]).map(x => `<path d="M${x} ${32 + i * 64}L${x + 15} ${49 + i * 64}A21 21 0 1 1 ${x - 15} ${49 + i * 64}Z" fill="#fff" stroke="#000" stroke-width="3"/>`).join('')).join('')}`,
+    `<path d="M70 14V170H230V14" fill="#fbe4e4" stroke="#000" stroke-width="3"/><path d="M70 170H112M188 170H230" stroke="#000" stroke-width="14"/><rect x="104" y="112" width="42" height="40" fill="#222" stroke="#000"/><circle cx="125" cy="154" r="11" fill="#6fa8dc" stroke="#000" stroke-width="3"/><rect x="156" y="116" width="34" height="34" fill="#b7b7b7" stroke="#000" stroke-width="2"/><path d="M125 168L60 280H190Z" fill="#a4c2f4" opacity=".6"/><path d="M172 154L150 280H214Z" fill="#cc0000" opacity=".35"/><path d="M20 282H280" stroke="#38761d" stroke-width="10"/>${tx(125, 100, 'Càmera', {a: 'middle', w: 700, s: 14})}${tx(196, 100, 'Infraroig', {a: 'middle', w: 700, s: 14})}`,
+    `<rect x="60" y="14" width="180" height="272" rx="8" fill="#f6b26b" stroke="#000" stroke-width="3"/><path d="M60 40H240M60 260H240" stroke="#000" stroke-width="2"/>${tx(150, 160, EQ, {a: 'middle', w: 700, s: 36, f: '#783f04'})}${tx(150, 192, '4t d\'ESO', {a: 'middle', w: 700, s: 18, f: '#783f04'})}`];
+  const tria = i => { const m = M[i]; $('#miD2').innerHTML = `<svg viewBox="0 0 300 300" role="img" aria-label="${m[1]}">${D[i]}</svg><div><h4>${m[1]}</h4><p>${m[2]}</p><ol class="claus">${liti(m[3])}</ol><p class="passos">${m[4]}</p></div>`; };
+  seg('#miB2', b => tria(+b.dataset.i)); tria(0);
+}
+
+/* 8.4 Muntatge de la carcassa */
 guia('#guiaCar', [
   ['Totes les peces', '<p>Són <b>quatre peces</b>: el cos, dues tapes i un <b>xassís</b> que llisca a dins. L\'electrònica es munta al xassís, fora de la llauna, i això ho fa tot més fàcil.</p>'],
   ['La placa, al xassís', '<p>Cargolau la placa als separadors. Al darrere queda espai per a la <b>bateria</b>. Els cables, curts i fermats amb brides.</p>'],
@@ -1791,7 +2072,7 @@ guia('#guiaCar', [
   return s;
 });
 
-/* ---------- 8.3 Massa i equilibri ---------- */
+/* ---------- 8.5 Massa i equilibri ---------- */
 {
   let pos = 'd'; const Y = {d: 128, m: 200, b: 304};
   const pinta = () => {
