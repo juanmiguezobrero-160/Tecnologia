@@ -118,11 +118,12 @@ const idDe = ruta => ruta.replace(/\.html$/, "");
 let blocs = [];
 async function carrega() {
   const [unitats, recursos] = await Promise.all([llistaDe("../unitats/index.html", "unitats"), llistaDe("../index.html", "recursos")]);
-  const u = unitats.map(x => ({ id: idDe(x.fitxer), nom: x.projecte ? x.curt : `UdP ${x.udp} - ${x.curt}`, p: !!x.projecte }));
+  const u = unitats.map(x => ({ id: idDe(x.fitxer), nom: x.projecte ? x.curt : `UdP ${x.udp} - ${x.curt}`, p: !!x.projecte, taller: !!x.taller }));
   const son = new Set(u.map(x => x.id)), sims = recursos.map(r => ({ id: idDe(r.enllac), nom: r.titol, curs: r.curs })).filter(r => !son.has(r.id));
   blocs = [
     { nom: "Unitats de 4t d'ESO", c: "4t ESO", files: u.filter(x => !x.p) },
-    { nom: "Projectes i desafiaments de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.p) },
+    { nom: "Projectes de taller de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.taller) },
+    { nom: "Projectes i desafiaments de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.p && !x.taller) },
     ...[...new Set(sims.map(s => s.curs))].map(c => ({ nom: "Simuladors de " + c, c, files: sims.filter(s => s.curs === c) })),
     { nom: "Webs senceres", nota: "Tanca la portada. Els enllaços directes a cada unitat o simulador depenen dels seus propis interruptors.", c: "portades", files: [{ id: "unitats", nom: "Portada de les unitats de 4t" }, { id: "index", nom: "Portada del taller de simuladors" }, { id: "pau", nom: "Web de la PAU" }] },
   ];
