@@ -17,6 +17,13 @@
   var portal = opcions.portal ? new URL(opcions.portal, location.href).href
     : scriptSrc ? new URL('../', scriptSrc).href : '../../';
   var nomesInici = 'nomesInici' in opcions;
+  /* Bloqueig des del panell de control */
+  if (scriptSrc) {
+    var bq = doc.createElement('script');
+    bq.src = new URL('lib/bloqueig.js', scriptSrc).href;
+    bq.dataset.inici = portal;
+    doc.head.appendChild(bq);
+  }
   var dinsIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 
   /* Colors per defecte de cada curs (fosc, clar); si la pàgina té la capçalera

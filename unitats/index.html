@@ -59,6 +59,9 @@
   .fila:hover{background:var(--t)}
   .fila:focus-visible{outline-offset:-4px}
   .fila[aria-expanded=true]{background:var(--s);color:#fff;font-weight:700;padding-left:calc(3vw + 12px)}
+  .fila.tancada:not([aria-expanded=true]){background:#ececec;color:var(--soft)}
+  .fila.tancada img{filter:grayscale(1)}
+  .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .escena{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--t)}
   .escena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .4s,transform .8s}
   .escena>img.vista{opacity:1;transform:none}
@@ -301,8 +304,11 @@ const url = u => ARREL + u.fitxer;
 
 unitats.forEach(u => { u.llesta = true; });
 
+/* Unitats bloquejades des del panell de control */
+const tancada = u => !!window.Bloqueig && Bloqueig.es(u.fitxer.replace(/\.html$/, "")) && !Bloqueig.professor();
 const fitxa = u => {
   const h = esc(url(u));
+  if (tancada(u)) return `<span class="udp pre">🔒 ${nomU(u)} - Bloquejada</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>El professor l'obrirà quan toqui a classe.</b></p>`;
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
     <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
@@ -356,6 +362,16 @@ tria(inicial());
 function alFil(u) { if (mobil.matches) boto(u).scrollIntoView({ block: "start" }); else scrollTo(0, 0); }
 if (deHash()) alFil(deHash());
 addEventListener("load", () => { if (!mobil.matches) unitats.forEach((u, i) => carrega(i)); });
+
+/* Bloqueig: el cadenat substitueix la icona de la fila */
+document.addEventListener("bloqueig", () => {
+  unitats.forEach(u => { const b = boto(u), t = tancada(u); b.classList.toggle("tancada", t);
+    const i = b.querySelector(u.projecte ? "i" : ".ico"); i.textContent = t ? "🔒" : u.icona;
+    let s = b.querySelector(".ocult"); if (t && !s) b.querySelector("span").insertAdjacentHTML("beforeend", '<span class="ocult"> (bloquejada)</span>'); else if (!t && s) s.remove(); });
+  if (triada) escena.querySelector(".fitxa").innerHTML = fitxa(triada);
+});
+const bq = document.createElement("script"); bq.src = ARREL + "simuladors/lib/bloqueig.js"; bq.dataset.id = "unitats";
+bq.onload = () => document.dispatchEvent(new Event("bloqueig")); document.head.append(bq);
 
 /* Comprova si cada unitat ja és a la web */
 async function comprova(u) {

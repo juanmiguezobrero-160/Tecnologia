@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panell de control</title>
+<style>
+  :root{color-scheme:only light;--ink:#000;--soft:#595959;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
+  body{margin:0;background:#f3f3f3;color:var(--ink);font:300 16px/1.4 var(--font)}
+  button,input{font:inherit;color:inherit}
+  .amp{max-width:1180px;margin:0 auto;padding:0 max(3vw,16px)}
+  :focus-visible{outline:3px solid #f1c232;outline-offset:2px}
+  .boto{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .boto:active{transform:translate(3px,3px);box-shadow:none}
+  .boto:disabled{opacity:.55;cursor:default}
+  .boto.fort{background:#000;color:#fff}
+
+  /* Entrada */
+  .entrada{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .entrada form{width:min(440px,100%);background:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 #000;padding:28px clamp(20px,5vw,34px) 32px}
+  h1{margin:0;font-size:38px;line-height:1;font-weight:300;letter-spacing:-.03em}
+  h1 b{font-weight:700}
+  .entrada label{display:block;margin:22px 0 6px;font-weight:700}
+  .camp{display:flex}
+  .camp input{flex:1;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-right:0;border-radius:0;background:#fff;font-size:18px}
+  .camp button{min-height:48px;padding:0 12px;border:2px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+  .entrada .rec{display:flex;gap:10px;align-items:center;margin:16px 0 20px;font-weight:300;cursor:pointer}
+  .rec input{width:22px;height:22px;margin:0;accent-color:#000}
+  .error{margin:16px 0 0;padding:10px 12px;border:2px solid #cc0000;background:#f4cccc;font-weight:700}
+
+  /* Panell */
+  .cap{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
+  .cap .amp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-top:12px;padding-bottom:12px}
+  .cap h1{font-size:28px}
+  .estat{margin-right:auto;font-weight:700}
+  .estat.mal{background:#f4cccc;border:2px solid #cc0000;padding:6px 10px}
+  .intro{margin:22px 0 4px;font-size:17px}
+  section{margin:22px 0 30px;border:2px solid var(--ink);background:#fff}
+  section header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;background:var(--t);border-bottom:2px solid var(--ink)}
+  h2{margin:0 auto 0 0;font-size:23px;line-height:1.15;color:var(--c)}
+  h2 small{display:block;font-size:14px;font-weight:300;color:#000}
+  header .boto{min-height:40px;font-size:15px}
+  .files{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .files li{display:flex;border-top:1px solid #d9d9d9;margin-top:-1px}
+  .files li:nth-child(odd){border-right:1px solid #d9d9d9}
+  .fila{flex:1;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px;border:0;background:none;text-align:left;cursor:pointer}
+  .fila:hover{background:#f7f7f7}
+  .fila:focus-visible{outline-offset:-4px}
+  .nom{flex:1;font-size:17px;line-height:1.2}
+  .paraula{flex:none;width:86px;text-align:right;font-size:15px;font-weight:700}
+  .pal{flex:none;position:relative;width:54px;height:30px;border:2px solid var(--ink);background:#fff}
+  .pal::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#000;transition:transform .12s}
+  .fila[aria-checked=true] .pal{background:var(--s)}
+  .fila[aria-checked=true] .pal::after{transform:translateX(24px);background:#fff;outline:2px solid #000}
+  .fila[aria-checked=false]{background:#ececec}
+  .fila[aria-checked=false] .nom{color:var(--soft)}
+  @media (max-width:760px){.cap h1{font-size:21px}.cap .amp{gap:8px 12px}.files{grid-template-columns:minmax(0,1fr)}.files li:nth-child(odd){border-right:0}.fila{padding:8px 12px;gap:10px}h2{flex-basis:100%}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="entrada" id="entrada">
+  <form id="form">
+    <h1><b>Panell</b> de control</h1>
+    <label for="clau">Contrasenya</label>
+    <div class="camp"><input id="clau" type="password" autocomplete="current-password" required><button type="button" id="mostra" aria-pressed="false">Mostra</button></div>
+    <label class="rec"><input type="checkbox" id="recorda"> Recorda'm 30 dies en aquest ordinador</label>
+    <button class="boto fort" id="entra">Entra</button>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+</main>
+
+<div id="panell" hidden>
+  <div class="cap"><div class="amp">
+    <h1><b>Panell</b> de control</h1>
+    <span class="estat" id="estat" role="status"></span>
+    <button class="boto" id="surt" type="button">Surt</button>
+  </div></div>
+  <main class="amp">
+    <p class="intro">Els canvis es desen sols. L'alumnat els veu quan obre o recarrega la pàgina.</p>
+    <div id="blocs"></div>
+  </main>
+</div>
+
+<script src="../simuladors/lib/bloqueig.js" data-nomes-dades></script>
+<script>
+const B = window.Bloqueig, $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const ERRORS = {
+  contrasenya: "La contrasenya no és correcta.",
+  espera: "Massa intents. Espera 10 minuts i torna-ho a provar.",
+  configura: "Falta la contrasenya a l'script de Google: propietat CONTRASENYA, amb 10 caràcters o més.",
+  ocupat: "El servei està ocupat. Torna-ho a provar.",
+  sessio: "La sessió ha caducat. Torna a entrar.",
+};
+const missatge = e => ERRORS[e] || "No s'ha pogut connectar amb el servei. Torna-ho a provar.";
+
+/* text/plain: el servei de Google no respon les consultes prèvies (CORS) d'altres tipus */
+async function demana(dades) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+  try {
+    return await (await fetch(B.servei, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dades), signal: c.signal })).json();
+  } catch (e) { return { error: "connexio" }; } finally { clearTimeout(t); }
+}
+
+/* ---------- Què es pot bloquejar: surt de les llistes de les dues portades ---------- */
+const COLORS = { portades: ["#000", "#d9d9d9", "#000"], "2n ESO": ["#b45f06", "#fce5cd", "#e69138"], "3r ESO": ["#0b5394", "#c9daf8", "#3c78d8"], "4t ESO": ["#990000", "#f4cccc", "#cc0000"], "1r Batx": ["#674ea7", "#d9d2e9", "#8e7cc3"], "2n Batx": ["#134f5c", "#d0e0e3", "#45818e"] };
+async function llistaDe(pagina, nom) {
+  const r = await fetch(pagina, { cache: "no-store" });
+  if (!r.ok) throw new Error(pagina);
+  const m = (await r.text()).match(new RegExp("const " + nom + " = (\\[[\\s\\S]*?\\n\\]);"));
+  return new Function("return " + m[1])();
+}
+const idDe = ruta => ruta.replace(/\.html$/, "");
+let blocs = [];
+async function carrega() {
+  const [unitats, recursos] = await Promise.all([llistaDe("../unitats/index.html", "unitats"), llistaDe("../index.html", "recursos")]);
+  const u = unitats.map(x => ({ id: idDe(x.fitxer), nom: x.projecte ? x.curt : `UdP ${x.udp} - ${x.curt}`, p: !!x.projecte }));
+  const son = new Set(u.map(x => x.id)), sims = recursos.map(r => ({ id: idDe(r.enllac), nom: r.titol, curs: r.curs })).filter(r => !son.has(r.id));
+  blocs = [
+    { nom: "Unitats de 4t d'ESO", c: "4t ESO", files: u.filter(x => !x.p) },
+    { nom: "Projectes i desafiaments de 4t d'ESO", c: "4t ESO", files: u.filter(x => x.p) },
+    ...[...new Set(sims.map(s => s.curs))].map(c => ({ nom: "Simuladors de " + c, c, files: sims.filter(s => s.curs === c) })),
+    { nom: "Webs senceres", nota: "Tanca la portada. Els enllaços directes a cada unitat o simulador depenen dels seus propis interruptors.", c: "portades", files: [{ id: "unitats", nom: "Portada de les unitats de 4t" }, { id: "index", nom: "Portada del taller de simuladors" }, { id: "pau", nom: "Web de la PAU" }] },
+  ];
+  $("blocs").innerHTML = blocs.map((b, i) => { const k = COLORS[b.c] || COLORS.portades;
+    return `<section style="--c:${k[0]};--t:${k[1]};--s:${k[2]}"><header><h2>${esc(b.nom)}${b.nota ? `<small>${esc(b.nota)}</small>` : ""}</h2>
+      <button class="boto" type="button" data-bloc="${i}" data-tanca="">Obre-ho tot</button><button class="boto" type="button" data-bloc="${i}" data-tanca="1">Bloqueja-ho tot</button></header>
+      <ul class="files">${b.files.map(f => `<li><button class="fila" type="button" role="switch" data-id="${esc(f.id)}"><span class="nom">${esc(f.nom)}</span><span class="paraula" aria-hidden="true"></span><span class="pal"></span></button></li>`).join("")}</ul></section>`; }).join("");
+}
+
+/* ---------- Estat i canvis ---------- */
+let pendents = {}, desant = false;
+const tancat = id => id in pendents ? pendents[id] : enviant && id in enviant ? enviant[id] : B.es(id);
+let enviant = null;
+function pinta() {
+  document.querySelectorAll(".fila").forEach(f => { const t = tancat(f.dataset.id); f.setAttribute("aria-checked", !t); f.querySelector(".paraula").textContent = t ? "Bloquejat" : "Obert"; });
+}
+const diu = (text, mal) => { $("estat").textContent = text; $("estat").classList.toggle("mal", !!mal); };
+const resum = () => { const n = document.querySelectorAll('.fila[aria-checked="false"]').length; return n === 0 ? "Tot obert" : n === 1 ? "1 bloquejat" : n + " bloquejats"; };
+function canvia(ids, t) {
+  ids.forEach(id => { pendents[id] = t; });
+  pinta(); desa();
+}
+/* Un enviament darrere l'altre: els canvis fets mentrestant van al següent */
+async function desa() {
+  if (desant) return;
+  desant = true;
+  while (Object.keys(pendents).length) {
+    enviant = pendents; pendents = {};
+    diu("Desant…");
+    const s = B.llegeix(B.SES), r = await demana({ accio: "desa", sessio: s && s.sessio, canvis: enviant });
+    enviant = null;
+    if (!r.ok) {
+      pendents = {}; pinta(); desant = false;
+      if (r.error === "sessio") return tancaSessio(ERRORS.sessio);
+      return diu("No s'ha desat el canvi. " + missatge(r.error), true);
+    }
+    B.posa(r.bloquejats);
+  }
+  desant = false; pinta(); diu("Desat. " + resum());
+}
+addEventListener("beforeunload", e => { if (desant) e.preventDefault(); });
+$("blocs").addEventListener("click", e => {
+  const f = e.target.closest(".fila"), b = e.target.closest("[data-bloc]");
+  if (f) canvia([f.dataset.id], !tancat(f.dataset.id));
+  else if (b) canvia(blocs[b.dataset.bloc].files.map(x => x.id).filter(id => tancat(id) !== !!b.dataset.tanca), !!b.dataset.tanca);
+});
+document.addEventListener("bloqueig", pinta);
+
+/* ---------- Entrada i sortida ---------- */
+const error = t => { $("error").textContent = t; $("error").hidden = !t; };
+function tancaSessio(motiu) { B.escriu(B.SES, null); $("panell").hidden = true; $("entrada").hidden = false; error(motiu || ""); $("clau").focus(); }
+async function obre(fresc) {
+  $("entrada").hidden = true; $("panell").hidden = false; diu("Carregant…");
+  try { await carrega(); } catch (e) { return diu("No s'han pogut llegir les llistes de les portades. Recarrega la pàgina.", true); }
+  if (!fresc && !(await B.actualitza())) { $("blocs").innerHTML = ""; return diu(missatge(), true); }
+  pinta(); diu(resum());
+}
+$("mostra").addEventListener("click", () => { const c = $("clau"), v = c.type === "password"; c.type = v ? "text" : "password"; $("mostra").textContent = v ? "Amaga" : "Mostra"; $("mostra").setAttribute("aria-pressed", v); });
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); error("");
+  $("entra").disabled = true; $("entra").textContent = "Entrant…";
+  const r = await demana({ accio: "entra", contrasenya: $("clau").value, recorda: $("recorda").checked });
+  $("entra").disabled = false; $("entra").textContent = "Entra";
+  if (!r.ok) return error(missatge(r.error));
+  $("clau").value = ""; B.escriu(B.SES, { sessio: r.sessio, fins: r.fins }); B.posa(r.bloquejats); obre(true);
+});
+$("surt").addEventListener("click", () => { const s = B.llegeix(B.SES); if (s) demana({ accio: "surt", sessio: s.sessio }); tancaSessio(); });
+
+if (!B.servei) { $("form").querySelectorAll("input,button").forEach(x => { x.disabled = true; }); error("El panell encara no està connectat amb l'script de Google."); }
+else if (B.professor()) obre(); else $("clau").focus();
+</script>
+</body>
+</html>
