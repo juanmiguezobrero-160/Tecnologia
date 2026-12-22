@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="ca" data-curs="s4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>UdP 8 - Disseny i fabricació digital (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: disseny en 3D, impressió 3D, tipus de filaments, regles de disseny i tall làser.">
+<style>
+:root{color-scheme:only light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:200px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* UdP 4 */
+.cami{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cami::before{left:10%;right:10%}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:26px;right:auto}}
+.tv{border-collapse:collapse;font-size:16px;margin:0 0 10px;background:#fff}
+.tv th,.tv td{border:1.5px solid #000;padding:3px 12px;text-align:center;color:#000}
+.tv th{background:var(--t);color:var(--c)}
+.tv th.so{background:var(--c);color:#fff}
+.tv td.v1{background:var(--ok-t);color:#274e13;font-weight:700}
+.tv td.v0{background:#fff;color:#000}
+.tv tr.cur td{box-shadow:inset 0 3px 0 #cc0000,inset 0 -3px 0 #cc0000;background:#fff2cc;font-weight:700}
+.tv td button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;width:100%;min-width:34px;min-height:26px}
+.tv.pet{font-size:14.5px}.tv.pet th,.tv.pet td{padding:1px 9px}
+.tvs{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start;margin:4px 0 8px}
+.tvs>div>b{display:block;color:var(--c);margin-bottom:3px}
+.ent2{display:flex;flex-wrap:wrap;gap:8px}
+.ent2 .boto{min-width:74px;justify-content:center;font-size:17px}
+.ent2 .boto[aria-pressed=true]{background:var(--s);color:#fff}
+.lab .esc{overflow-x:auto}
+.lab .esc.net{background-image:none}
+.portes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.portes figure{margin:0;border:var(--bt) solid #000;background:#fff;text-align:center}
+.portes svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;padding:8px}
+.portes figcaption{background:var(--t);color:var(--c);font-weight:700;padding:4px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.portes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kreg figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.kreg figure>div{padding:6px;flex:1;display:flex;align-items:center}
+.kreg figcaption{padding:6px 8px;font-size:14px;border-top:var(--bt) solid #000}
+.kreg .si figcaption{background:var(--ok-t);color:#274e13}.kreg .no figcaption{background:var(--ko-t);color:#660000}
+@media(max-width:900px){.kreg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grups{list-style:none;margin:0;padding:0}
+.grups li{border-left:8px solid;padding:3px 0 3px 10px;margin:0 0 6px;font-size:15px}
+.fun{font-size:19px;font-weight:700;color:#000;background:var(--yel);border:var(--bt) solid #000;padding:6px 12px;overflow-wrap:anywhere}
+.fun small{font-size:14px;font-weight:400}
+.circ{border:1.5px solid #999;background:#fff;padding:8px;overflow-x:auto}
+.targ .ifig.cob img{height:170px;object-fit:cover;max-height:none}
+.targ .ifig.sen img{height:210px;object-fit:contain;max-height:none}
+.targ .ifig{margin-top:0;border-width:0 0 var(--bt) 0}
+.credit{font-size:12.5px;color:var(--soft);margin:4px 8px}
+.calc input[type=text]{width:100%;max-width:340px}
+.calc .fila label.camp.ample{flex:1 1 260px}
+#convN{max-width:180px;text-transform:uppercase}
+.gcos .tv{font-size:14px}.gcos .tv td,.gcos .tv th{padding:1px 8px}
+.fam{text-align:center;vertical-align:middle}
+.tauest td:nth-child(2){background:#f4cccc}.tauest td:nth-child(3){background:var(--ok-t)}
+.ex .enun sub{font-weight:400}
+
+.ex .r{max-width:100%;padding:4px 10px;font-style:normal;line-height:1.5}
+.ex .r .tv{font-style:normal;margin-top:4px}
+#ex1-6 .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ex1-6 .figs img{height:190px}
+@media(max-width:600px){#ex1-6 .figs{grid-template-columns:minmax(0,1fr)}.tvs{gap:10px 14px}.tv.pet th,.tv.pet td{padding:1px 6px}.kreg{grid-template-columns:minmax(0,1fr)}}
+.fam svg{max-width:100%;height:auto}
+.nota.ok{color:#274e13}
+@media(max-width:900px){.capapt .dies{flex-wrap:wrap}}
+.fx .katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:600px){.fx>div[data-tex]{font-size:15px;max-width:100%}.fx{min-width:0}}
+.grid2+.lab{margin-top:18px}
+/* UdP Pneumàtica i hidràulica */
+.nav a,.cami b,.cami a,.cami .dsc,.cami .nod{color:#000}
+.cami a:hover .nod{color:#fff}
+.flux.rev{animation-direction:reverse}
+.porta{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;background:#fff;padding:14px}
+.porta svg{width:100%;height:auto;display:block}
+.dies button img{aspect-ratio:4/3;object-fit:cover}
+.avin p{margin:0 0 4px!important}.avin ul.txt{margin:0 0 10px;padding-left:20px}
+.mes{color:#274e13}.menys{color:var(--c)}.blau{color:#1155cc}
+.targ .ifig.cil img{height:120px;object-fit:contain;max-height:none;background:#fff}
+.ctr{text-align:center;min-height:92px;display:flex;align-items:center;justify-content:center}
+.ifig.ample img{max-height:none}
+.convs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.convs div{border:1.5px solid #000;background:var(--yel);padding:8px;text-align:center;overflow-wrap:anywhere}
+.convs b{display:block;font-size:20px}
+@media(max-width:600px){.convs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.galeria figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.galeria figure>div{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:96px}
+.galeria figcaption{background:var(--t);color:var(--c);font-weight:700;font-size:14px;text-align:center;padding:5px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jocs{width:100%;min-height:230px;display:flex;align-items:center;justify-content:center}
+.lab .esc .jocs svg{width:auto;max-width:100%;max-height:230px;height:auto}
+.jocops{display:grid;gap:8px}
+.jocops .boto{justify-content:flex-start;text-align:left;padding:6px 12px}
+.jocops .be{background:var(--ok-t);color:#274e13}.jocops .mal{background:var(--ko-t);text-decoration:line-through}
+.seg.circs{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 -2px}
+.seg.circs button{padding:6px}
+@media(max-width:900px){.seg.circs{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.circs button{border-bottom:1px solid #000}}
+@media(max-width:600px){.seg.circs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab.cirl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.lab.cirl .esc svg{max-height:460px}
+.lab.cirl .pan{min-height:440px}
+@media(max-width:900px){.lab.cirl{grid-template-columns:minmax(0,1fr)}.lab.cirl .pan{min-height:0}}
+#cirE{min-height:104px}
+g.clic:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+g.clic:hover rect{stroke:#cc0000}
+#ex2-1 .figs{grid-template-columns:repeat(4,minmax(0,1fr))}#ex2-1 .figs img{height:110px}
+#ex2-2 .figs{grid-template-columns:repeat(4,minmax(0,1fr))}#ex2-2 .figs img{height:190px}
+@media(max-width:900px){#ex2-1 .figs,#ex2-2 .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{grid-template-columns:44px minmax(0,1fr)}
+ol.sols{list-style:lower-alpha;margin:4px 0;padding-left:26px}ol.sols li{margin:0 0 6px}
+.tvs svg{background:#fff;display:block}
+.vista .kl{margin:4px 0;overflow-x:auto;overflow-y:hidden}
+#potOut .mini,#cilOut .mini{margin:4px 0 0}
+.models{grid-template-columns:repeat(2,minmax(0,300px))}
+.model .mb p{margin:0;font-size:15px}
+.taula{margin-top:0}
+.lab{margin-top:14px}
+.calc label.camp select{min-width:120px}
+#labVal label.camp{flex:1 1 120px}#labVal select{width:100%;font:300 15px var(--font)}
+.ifig.gran > img{height:230px;max-height:none;object-fit:contain;padding:8px}
+.ifig.marge > img{padding:10px}
+sub,sup{font-size:72%;line-height:0}
+.targ .grid2,.grid2:has(>.targ){align-items:stretch}
+.ctr.real{gap:26px;flex-wrap:wrap}.ctr.real img{width:150px;height:auto;border:1.5px solid #000;cursor:zoom-in}
+@media(max-width:600px){.taula{font-size:13px}.taula td,.taula th{padding:5px 5px;overflow-wrap:anywhere}}
+.vista .kl{padding:3px 0}
+.ctr.real{margin:0 0 10px}
+.ex .r:has(ol.sols){font-weight:400}
+
+/* ---------- UdP Intel·ligència artificial ---------- */
+.cami{grid-template-columns:repeat(4,minmax(0,1fr))}.cami::before{left:12.5%;right:12.5%}
+.nav a{font-size:15px}
+.grid2.alt{align-items:center;gap:24px;margin:0 0 16px}.grid2.alt>div>:last-child{margin-bottom:0}
+.vista .txt,.vista .def,.vista .nota{max-width:92ch}
+.cx{stroke:#d9d9d9;stroke-width:2;fill:none;transition:stroke .5s}.cx.on{stroke:#cc0000;stroke-width:3}
+.nu{fill:#fff;stroke:#000;stroke-width:3;transition:fill .5s}.nu.on{fill:#ea9999}
+.ifig.cob>img{height:170px;object-fit:cover;max-height:none;padding:0}
+.ifig.cob2>img{height:230px;object-fit:cover;max-height:none;padding:0}
+.cos ol.claus{margin:6px 0 10px}
+.fila .boto{white-space:nowrap}
+/* Jocs de classificar */
+.jocc{border:3px solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:#fff;margin:0 0 22px}
+.joi{border-right:3px solid #000;background:var(--t2);display:flex;align-items:center;justify-content:center;min-height:250px;font-size:96px;line-height:1;overflow:hidden;position:relative}
+.hii img[src$=".svg"]{object-fit:contain!important;background:#3a3a3a}
+.joi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jod{padding:14px 18px;display:flex;flex-direction:column;gap:12px;min-height:290px}.jod p{margin:0}
+.jon{display:flex;justify-content:space-between;font-weight:700;color:var(--c);font-size:15px}
+.jot{font-size:21px;line-height:1.3;font-weight:400}
+.joo{display:flex;flex-wrap:wrap;gap:8px}.joo .be{background:var(--ok-t);color:#274e13;opacity:1}.joo .mal{background:var(--ko-t);text-decoration:line-through}
+.joe:empty{display:none}.joe{padding:7px 11px;font-weight:700}.joe.ok{background:var(--ok-t);color:#274e13}.joe.ko{background:var(--ko-t);color:var(--c)}
+.seg1{align-self:flex-start;margin-top:auto}
+.jof{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding:26px}.jof .emo{font-size:64px}.jof b{font-size:24px}.jof p{margin:4px 0 12px}
+/* Correu brossa */
+.spw,.gen,.prw{width:100%;display:flex;flex-direction:column;gap:14px;align-self:flex-start}
+.spr{border:var(--bt) solid #000;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:#fff}
+.spr>b{color:var(--c)}.spr code{font:700 14px ui-monospace,Menlo,Consolas,monospace;background:#efefef;padding:6px 8px;grid-column:1/-1;grid-row:2;overflow-wrap:anywhere}
+.spr .vere{grid-column:2;grid-row:1}.spb{grid-column:1/-1;min-height:196px}
+.vere{font-weight:700;padding:4px 10px;border:var(--bt) solid #000;white-space:nowrap}.vere.br{background:var(--s);color:#fff}.vere.no{background:var(--ok-t);color:#274e13}
+.spc{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 4px}
+.spx{position:relative;height:27px;background:linear-gradient(#000,#000) 50% 0/2px 100% no-repeat}
+.spx i{position:absolute;top:4px;height:19px;border:1.5px solid #000}.spx i.br{background:#e06666}.spx i.no{background:#93c47d}
+.spx b{position:absolute;top:3px;font-size:14.5px;font-weight:400}
+.spl{display:grid;gap:6px}.spl button{border:1.5px solid #000;background:#fff;color:#000;text-align:left;font:400 14.5px var(--font);padding:7px 10px;cursor:pointer}
+.spl button:hover{background:var(--t)}.spl button[aria-pressed=true]{background:var(--s);color:#fff;font-weight:700}
+.lab .pan input[type=text]{width:100%;font-weight:400}
+/* Història */
+.hist{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;margin:0 0 22px;background:#fff}
+.hil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:var(--bt) solid #000}
+.hil button{border:0;border-right:var(--bt) solid #000;background:#fff;color:#000;padding:9px 4px;cursor:pointer;font:400 14px var(--font)}.hil button:last-child{border-right:0}
+.hil b{display:block;font-size:19px}.hil button:hover{background:var(--t)}.hil button[aria-pressed=true]{background:var(--s);color:#fff}
+.hid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);min-height:290px}
+.hii{border-right:var(--bt) solid #000;position:relative;background:#efefef}.hii img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hit{padding:20px 24px;align-self:center}.hia{margin:0;font-weight:700;font-size:44px;line-height:1;color:var(--s)}.hit h4{font-size:23px;margin:8px 0;line-height:1.2}.hip{margin:0;font-size:17px;line-height:1.55}
+/* ELIZA */
+.xat{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.xm{height:250px;overflow-y:auto;background:#fdf0f0;border:1.5px solid #000;padding:10px;display:flex;flex-direction:column;gap:8px}
+.xm p{margin:0;padding:7px 11px;max-width:84%;border:1.5px solid #000;overflow-wrap:anywhere}.xm .el{align-self:flex-start;background:#fff}.xm .jo{align-self:flex-end;background:var(--t)}
+.xat form{display:flex;gap:8px}.xat input{flex:1;font-weight:400}.xat .mini{min-height:40px}
+/* Dades, entrenament i model */
+.flux3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:0 0 18px}
+.flux3>div{border:var(--bt) solid #000;padding:12px 14px;position:relative;background:#fff}.flux3 .emo{font-size:34px;float:right}.flux3 b{color:var(--c)}.flux3>div>b{font-size:20px}.flux3 p{margin:6px 0 0}
+.flux3>div+div::before{content:"▶";position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--s)}
+.ent{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 0 20px;background:#fff}
+.entt{grid-column:1/-1;padding:10px 14px;border-bottom:var(--bt) solid #000;background:#fdf0f0}.en1{padding:12px 14px;border-right:var(--bt) solid #000}.en2{padding:12px 14px}.en3{grid-column:1/-1;border-top:var(--bt) solid #000;padding:12px 14px}
+.enh{margin:0 0 8px;font-weight:700}.enh b{color:var(--c)}.enp{gap:8px}.enp .boto{padding:0 10px;font-size:14px}
+.enk{margin:10px 0 5px;font-weight:700;color:var(--k)}.enr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.enr button{padding:0;border:4px solid #bbb;background:#fff;cursor:pointer;line-height:0;position:relative}.enr img{width:100%;aspect-ratio:1;display:block;filter:grayscale(1);opacity:.4}
+.enr button[aria-pressed=true]{border-color:var(--k)}.enr button[aria-pressed=true] img{filter:none;opacity:1}
+#svgEnt{width:100%;height:auto;display:block;max-width:460px;margin:0 auto}
+.ent6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 10px}.ent6 figure{margin:0;border:3px solid #000}.ent6 img{width:100%;aspect-ratio:1;display:block}.ent6 figcaption{font-weight:700;font-size:14.5px;text-align:center;padding:4px 2px}
+.ent6 .be{border-color:#38761d}.ent6 .be figcaption{background:var(--ok-t);color:#274e13}.ent6 .mal{border-color:#cc0000}.ent6 .mal figcaption{background:var(--ko-t);color:var(--c)}
+#roO{min-height:78px}
+/* Paraula següent */
+.genf{margin:0;font-size:25px;line-height:1.3;font-weight:700;min-height:68px;border-bottom:var(--bt) solid #000;padding-bottom:8px}
+.cur{display:inline-block;width:14px;height:26px;background:var(--s);vertical-align:-4px;margin-left:7px;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.genb{display:grid;gap:6px}.genb button{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;border:1.5px solid #000;background:#fff;color:#000;padding:6px 10px;font:700 16px var(--font);text-align:left;cursor:pointer}.genb button:hover{background:var(--t)}
+.genb i,.bh i{display:block;height:16px;background:#efefef;border:1.5px solid #000}.genb u,.bh u{display:block;height:100%;background:var(--m)}
+.gen{min-height:290px}.ge20{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ge20 div{border:var(--bt) solid #000;text-align:center;padding:8px;font-weight:700}.ge20 b{display:block;font-size:40px;line-height:1}.ge20 .be{background:var(--ok-t);color:#274e13}.ge20 .mal{background:var(--ko-t);color:var(--c)}
+.dets summary{cursor:pointer;font-weight:700}.dets ul{margin:8px 0 0}
+/* Instrucció, caça l'error i privacitat */
+.prx{border:var(--bt) solid #000;background:#fff;padding:14px;font-size:18px;line-height:1.6;min-height:190px;overflow-wrap:anywhere}.prw .boto{align-self:flex-start}.pp{background:var(--yel);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 3px}
+.prb{display:flex;flex-wrap:wrap;gap:8px}#prO,#caO,#piO{min-height:76px}
+.cac{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}.cac p{margin:0}#caX{line-height:1.75}
+.fr{display:inline;border:0;border-bottom:2px dotted #777;background:none;color:#000;font:400 16.5px/1.6 var(--font);padding:0 1px;cursor:pointer;text-align:left}.fr:hover{background:var(--t)}.fr.trob{background:var(--ko-t);color:var(--c);font-weight:700;border-bottom:2px solid var(--s)}.fr.res{background:var(--ok-t)}
+#caX .fr{border:1.5px solid #999;padding:3px 8px;margin:0 0 5px;display:block;width:100%;line-height:1.35}#caX .fr.trob{border-color:#cc0000}
+#piX .fr{font-size:18px;border-bottom:0}
+/* Barres */
+.bx{display:grid;gap:9px;padding:14px;box-shadow:4px 4px 0 #000}.bh{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:10px;align-items:center}.bh span{font-size:15px}.bh i{height:26px}.bh b{text-align:right}.bh.prev u{background:repeating-linear-gradient(45deg,#e06666 0 7px,#f4cccc 7px 14px)}
+/* Piràmide */
+.pi{outline:none}.pi path{transition:stroke-width .1s}.pi:hover path,.pi:focus-visible path{stroke-width:6}.pi.sel path{stroke:#f1c232;stroke-width:7}
+#labLlei .pan{min-height:330px}#llD ul{font-size:17px}
+/* Debat */
+.dadesb{margin:0}.dadesb td{font-size:16px}.dadesb td.tip{width:34%}
+.pers{border:var(--bt) solid #000;box-shadow:5px 5px 0 #000;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);margin:0 0 22px;background:#fff}
+.perl{border-right:var(--bt) solid #000;display:flex;flex-direction:column}.perl button{flex:1;display:flex;gap:10px;align-items:center;border:0;border-bottom:1.5px solid #000;background:#fff;color:#000;padding:7px 10px;text-align:left;font:400 13.5px var(--font);cursor:pointer}.perl button:last-child{border-bottom:0}
+.perl i{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}.perl b{display:block;font-size:16px}
+.perl button:hover{background:var(--t2)}.perl button[aria-pressed=true]{background:var(--s);color:#fff}
+.perd{padding:18px 22px;min-height:470px}.perd p{margin:0 0 10px}.peh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.peh h4{margin:0;font-size:27px}.peh span{font-weight:700;border:var(--bt) solid #000;padding:3px 10px}
+.perd .pef{font-size:20px;font-style:italic;color:var(--c);margin:8px 0 12px}.pe2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:0 0 12px}.pec{background:var(--yel);border:var(--bt) solid #000;padding:10px 12px}.pec p{margin:5px 0 0}.pe2 ul{margin:5px 0 0;padding-left:20px}
+.arg{border-right:var(--bt) solid #000}.arg textarea{width:100%;border:var(--bt) solid #000;border-radius:0;font:400 16px/1.35 var(--font);padding:7px 9px;color:#000;background:#fff;resize:vertical}
+#labArg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.argo .prx{flex:1}
+.targ .cos ul.txt{padding-left:20px;margin:0}
+.credits{margin-top:44px;font-size:13px;color:var(--soft)}.credits summary{cursor:pointer;font-weight:700}.credits+.peu{margin-top:12px}
+@media(max-width:900px){.jocc,.hid,.ent,.pers{grid-template-columns:minmax(0,1fr)}.joi,.hii,.en1,.perl,.arg{border-right:0;border-bottom:var(--bt) solid #000}.joi{min-height:190px}.jod{min-height:0}.hii{height:240px}.hid{min-height:0}.grid2.alt,.flux3,#labArg{grid-template-columns:minmax(0,1fr)}.flux3>div+div::before{left:50%;top:-24px;transform:translateX(-50%) rotate(90deg)}.perl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.perl button:nth-child(odd){border-right:1.5px solid #000}.perd{min-height:0}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:29px;right:auto}.hil{grid-template-columns:repeat(4,minmax(0,1fr))}.hil button{border-bottom:1.5px solid #000}.ent6{grid-template-columns:repeat(3,minmax(0,1fr))}.pe2{grid-template-columns:minmax(0,1fr)}.bh{grid-template-columns:104px minmax(0,1fr) 72px;gap:7px}.bh span{font-size:14px}.genb button{grid-template-columns:92px minmax(0,1fr) 48px}.hit{padding:14px 16px}.jot{font-size:19px}.perl button{padding:6px}.perl i{width:32px;height:32px;font-size:13px}.perl b{font-size:14.5px}.grid4.rols{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.jof{padding:16px}}
+@media(max-width:480px){.grid4:not(.rols){grid-template-columns:minmax(0,1fr)}}
+/* Ajustos de la revisió */
+[hidden]{display:none!important}
+.grid2+.txt,.grid2+.def{margin-top:18px}
+.grid2.alt{align-items:start}
+.flux3 p b{color:inherit}
+.jod{min-height:250px}.spb{min-height:0}
+.spx{height:36px}.spx i{top:5px;height:26px}.spx b{top:6px;font-size:16px}.xm{height:205px}
+.enr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2.pila{grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:901px){.pila ol.claus{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#caX{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#caX .fr{margin:0}#caO{min-height:0}}
+#piX .fr{font:inherit;padding:1px 0}.txt a,.hip a{color:#000;font-weight:700}
+@media(max-width:760px){.cami::before{left:24px;bottom:40px}.cami .dsc{padding-left:60px}.bh b{white-space:nowrap}.bh{grid-template-columns:96px minmax(0,1fr) 80px}.figs.dos figcaption{flex:1}.figs.dos .ifig{display:flex;flex-direction:column}}
+/* ===== UdP 8 ===== */
+canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}canvas.c3:active{cursor:grabbing}
+.targ{height:100%}.grid2>.targ,.grid3>.targ,.grid4>.targ{align-self:stretch}
+.ops2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center}.ops2 svg{width:100%;height:auto}
+.orl{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}.orl li{display:grid;grid-template-columns:40px minmax(0,1fr);border:2px dashed #999;min-height:48px;align-items:center;color:#595959}.orl li b{align-self:stretch;display:flex;align-items:center;justify-content:center;background:#efefef;font-size:20px;margin-right:10px}.orl li.ple{border:2px solid #000;color:#000;font-weight:700;background:#fff}.orl li.ple b{background:#cc0000;color:#fff}
+.orb{display:grid;gap:7px}.orb .boto{justify-content:flex-start;text-align:left;padding:6px 12px}#labOrd .orb{align-content:start}#orB:empty{display:none}
+.ve2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}.ve2 figure{margin:0;border:2px solid #000;background:#fff}.ve2 canvas,.lab .esc .ve2 svg{width:100%;height:auto;aspect-ratio:1;display:block;max-height:none}.ve2 figcaption{border-top:2px solid #000;background:var(--t);color:var(--c);font-weight:700;font-size:14.5px;text-align:center;padding:4px}
+.mis{background:var(--yel);border:2px solid #000;padding:8px 12px;font-size:17px}
+.perf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:5px}.perf button{border:2px solid #000;background:#fff;padding:3px;cursor:pointer}.perf button:hover{background:var(--t2)}.perf button[aria-pressed=true]{background:var(--t);outline:3px solid var(--s)}.perf svg{width:100%;height:auto;display:block}
+.bx2{display:grid;gap:7px}.bx2 div{display:grid;grid-template-columns:104px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:15px}.bx2 i{height:20px;border:1.5px solid #000;background:#fff;display:block}.bx2 u{display:block;height:100%}.bx2 b{text-align:right}
+.imb{display:grid;grid-template-columns:1fr 1fr;gap:7px}.imb .boto{justify-content:flex-start;padding:4px 9px;text-align:left;font-size:14.5px}.imb .boto span{flex:none;width:24px;height:24px;border-radius:50%;background:#cc0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}.imb .boto[aria-pressed=true] span{background:#fff;color:#990000}
+.lab .esc svg#imS{max-height:480px}.lab .esc svg#clS,.lab .esc svg#oriS{max-height:400px}
+#imS .num{cursor:pointer}#imS .hl{fill:none;stroke:#f1c232;stroke-width:6;pointer-events:none}
+.ge20 b{font-size:30px}
+.fil h4{display:flex;align-items:center;gap:9px}.fil h4 i{width:20px;height:20px;border-radius:50%;border:2px solid #000;flex:none}
+.ampla{overflow-x:auto}.ampla .taula{min-width:620px}
+.prb2{width:100%;display:grid;gap:14px}.prb2 div{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:10px;align-items:center}.prb2 b{font-size:18px}.prb2 i{display:block;height:34px;border:2px solid #000;background:#f7f7f7}.prb2 u{display:block;height:100%;transition:width .35s}.prb2 span{font-weight:700;font-size:15px}.prb2 .guany b{color:var(--c)}
+.gui{list-style:"- "!important}
+.feines svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.llic h4{font-size:26px;text-align:center}
+.itin td{vertical-align:top}.itin td b{color:var(--c);white-space:nowrap}.itin td.tip{width:18%}
+.llista{list-style:none;padding:0;margin:0 0 8px;max-width:86ch}.llista label{display:flex;gap:12px;align-items:center;padding:8px 10px;border:1.5px solid #000;margin:0 0 -1.5px;cursor:pointer}.llista label:hover{background:var(--t2)}.llista input{width:22px;height:22px;accent-color:#cc0000;flex:none}
+.cur0{border:2px solid #000;padding:10px 14px;margin:20px 0}.cur0 li{margin-bottom:5px}.dets.cur0 ul{padding-left:18px;list-style:"- "}
+.joi svg{width:100%;height:auto;display:block;padding:10px}.joi code{font:700 44px/1 var(--font);color:#990000}
+.joi .fmt{font:700 46px/1 var(--font);color:#990000}
+@media(max-width:600px){.ops2{grid-template-columns:minmax(0,1fr)}.ge20 b{font-size:26px}.prb2 div{grid-template-columns:52px minmax(0,1fr) 84px;gap:7px}}
+.pilac{display:grid;gap:14px}.pilac .targ{height:auto}.pilac ol.txt{padding-left:24px}
+</style>
+<link rel="stylesheet" href="../lib/unitat.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-disseny-fabricacio-digital/logo-s4.png" width="534" height="138" alt="Tecnologia S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 8 - Disseny i fabricació digital</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> De la idea a la peça</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Dissenyar en 3D</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Impressió 3D</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Filaments</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Regles de disseny</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Tall làser</a></li>
+  <li class="sep"><a href="#repte" data-v="repte"><span class="emo ic" aria-hidden="true">🏁</span> Repte</a></li>
+  <li><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+</ul></nav>
+
+<!-- ================= INICI ================= -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Disseny</b> i fabricació digital</h2>
+      <p class="callout">Dibuixes una peça a l'ordinador i una màquina te la fa. <span>En aquesta unitat aprendràs a dissenyar en 3D, a triar el filament i a preparar peces que surtin bé a la impressora 3D i a la talladora làser.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Prova els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">🏁</span><span>Fabrica la teva peça al <b>repte</b></span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img src="unitat-disseny-fabricacio-digital/cap-inici.jpg" alt="Roda dentada vermella a mig imprimir, amb les capes i el farciment a la vista (imatge feta amb Blender)" width="1200" height="760">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#repte"><span class="emo" aria-hidden="true">🏁</span><span><b>Repte: una peça que resolgui un problema</b>Tres encàrrecs i tres itineraris per triar.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>8 exercicis curts amb resposta.</span></a>
+  </div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <h2 class="sec"><span class="num">1.</span> <b>De la idea</b> a la peça</h2>
+  <p class="def">La <b>fabricació digital</b> converteix un disseny fet amb ordinador en un objecte real, amb màquines que segueixen les instruccions d'un fitxer.</p>
+  <h3 class="sub" id="a1-tipus">1.1. Tres maneres de fabricar</h3>
+  <div class="grid3">
+    <div class="targ"><h4>Manual</h4><div class="cos"><p>Tu guies l'eina: serra de marqueteria, llima, tornavís.</p><p><b>Va bé per</b> fer retocs, muntar i acabar les peces.</p></div></div>
+    <div class="targ"><h4>Mecànica</h4><div class="cos"><p>Una màquina hi posa la força i tu la controles: trepant de columna, serra de vogir.</p><p><b>Va bé per</b> fer forats i talls nets.</p></div></div>
+    <div class="targ"><h4>Digital</h4><div class="cos"><p>La màquina segueix un fitxer: impressora 3D, talladora làser, fresadora CNC.</p><p><b>Va bé per</b> repetir peces iguals i fer formes complicades.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">Un projecte de taller sol combinar les tres. També hi ha dues maneres d'arribar a la forma:</p>
+  <div class="grid2">
+    <div class="targ"><h4>Additiva: afegeix material</h4><div class="cos"><p>La peça creix capa a capa. És el cas de la <b>impressió 3D</b>. Gairebé no sobra material.</p></div><figure class="ifig cob2"><img src="unitat-disseny-fabricacio-digital/f-engranatge.jpg" alt="Roda dentada blanca impresa en 3D"></figure></div>
+    <div class="targ"><h4>Subtractiva: en lleva</h4><div class="cos"><p>Es parteix d'una planxa o d'un bloc i se'n treu el que sobra: <b>tall làser</b>, serra, fresadora. Queden retalls.</p></div><figure class="ifig cob2"><img src="unitat-disseny-fabricacio-digital/f-lasercut.jpg" alt="Peces llargues de fusta tallades amb làser, devora un regle"></figure></div>
+  </div>
+
+  <h3 class="sub" id="a1-cami">1.2. El camí d'una peça digital</h3>
+  <p class="txt">Vols un suport per al mòbil. Quin camí segueix, de la idea a la peça acabada?</p>
+  <div class="lab" id="labOrd">
+    <div class="esc net"><ol class="orl" id="orL"></ol></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Què va després?</p>
+      <div class="orb" id="orB" role="group" aria-label="Passos desordenats"></div>
+      <p class="passos" id="orO" aria-live="polite"></p>
+      <button type="button" class="boto" id="orR" style="align-self:flex-start">↺ Torna a començar</button>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-fases">1.3. Les fases de la fabricació</h3>
+  <p class="txt">Quan un producte s'ha de vendre, el camí és més llarg. Mira les fases amb el mateix suport de mòbil.</p>
+  <table class="taula">
+    <tr><th>Fase</th><th>Què s'hi fa?</th><th>Al suport de mòbil</th></tr>
+    <tr><td class="tip">1. Disseny</td><td>Es defineixen la forma, les mides i els requisits.</td><td>Model 3D per a mòbils de fins a 12 mm de gruix</td></tr>
+    <tr><td class="tip">2. Matèries primeres</td><td>Es trien i es compren els materials.</td><td>Una bobina de PLA</td></tr>
+    <tr><td class="tip">3. Processament</td><td>El material pren la forma de la peça.</td><td>Impressió 3D</td></tr>
+    <tr><td class="tip">4. Muntatge</td><td>S'uneixen les parts i es fan els acabats.</td><td>Treure els suports i aferrar les potes de goma</td></tr>
+    <tr><td class="tip">5. Control de qualitat</td><td>Es comprova que compleix els requisits.</td><td>Mesurar la ranura i provar-hi un mòbil</td></tr>
+    <tr><td class="tip">6. Embalatge i transport</td><td>Es protegeix i s'envia.</td><td>Capsa de cartró de la mida justa</td></tr>
+  </table>
+
+  <h3 class="sub" id="a1-form">1.4. Imatges i formats de fitxer</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Mapa de bits</h4><div class="cos"><p>És una quadrícula de punts de colors (<b>píxels</b>). Les fotos ho són: <b>JPG</b> i <b>PNG</b>.</p></div></div>
+    <div class="targ"><h4>Imatge vectorial</h4><div class="cos"><p>Guarda línies i corbes com a formes geomètriques. En són exemples <b>SVG</b> i <b>DXF</b>.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">La talladora ha de resseguir un contorn. Amplia les dues imatges: <b>quina té una línia que es pugui seguir?</b></p>
+  <div class="lab" id="labVec">
+    <div class="esc net"><div class="ve2"><figure><canvas id="veC" width="300" height="300"></canvas><figcaption>Mapa de bits</figcaption></figure><figure><svg id="veS" viewBox="0 0 300 300" role="img" aria-label="La mateixa roda dentada en format vectorial"></svg><figcaption>Vectorial</figcaption></figure></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Amplia la imatge</p>
+      <label class="lliscador">Ampliació<input type="range" id="veZ" min="1" max="12" step="0.5" value="1"><output id="veT"></output></label>
+      <p class="passos" id="veO" aria-live="polite"></p>
+    </div>
+  </div>
+  <table class="taula">
+    <tr><th>Format</th><th>Què guarda?</th><th>Per a què serveix?</th></tr>
+    <tr><td class="tip">STL</td><td>La superfície de la peça feta de triangles. No guarda les unitats ni els colors.</td><td>Compartir i imprimir models 3D</td></tr>
+    <tr><td class="tip">3MF</td><td>El model amb unitats, colors i paràmetres d'impressió.</td><td>Imprimir en 3D. És el recomanat.</td></tr>
+    <tr><td class="tip">STEP</td><td>El sòlid exacte, amb corbes de veritat.</td><td>Passar una peça d'un programa de CAD a un altre</td></tr>
+    <tr><td class="tip">SVG i DXF</td><td>Línies i corbes en 2D.</td><td>Tall i gravat làser</td></tr>
+    <tr><td class="tip">G-code</td><td>Els moviments i les temperatures, ordre a ordre.</td><td>És el que llegeix la impressora</td></tr>
+  </table>
+  <div data-joc="formats"></div>
+
+  <h3 class="sub" id="a1-bib">1.5. Biblioteques de models i llicències</h3>
+  <p class="txt">No sempre has de començar de zero. A <b>MakerWorld</b>, <b>Printables</b> o <b>Thingiverse</b> hi ha persones que comparteixen els seus dissenys, i tu els pots adaptar i millorar. Abans, mira'n la llicència Creative Commons.</p>
+  <div class="grid4 llic">
+    <div class="targ"><h4>BY</h4><div class="cos"><p>Has de dir qui n'és l'<b>autor</b>.</p></div></div>
+    <div class="targ"><h4>SA</h4><div class="cos"><p>Si el modifiques, l'has de compartir amb la <b>mateixa llicència</b>.</p></div></div>
+    <div class="targ"><h4>NC</h4><div class="cos"><p>No en pots fer un ús <b>comercial</b>.</p></div></div>
+    <div class="targ"><h4>ND</h4><div class="cos"><p>No en pots compartir versions <b>modificades</b>.</p></div></div>
+  </div>
+  <div data-exs="a1:1-3" data-apt="1"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <h2 class="sec"><span class="num">2.</span> <b>Dissenyar</b> en 3D</h2>
+  <p class="def">El <b>disseny assistit per ordinador (CAD)</b> permet crear una peça amb mides exactes, girar-la, corregir-la i enviar-la a fabricar.</p>
+  <h3 class="sub" id="a2-mesura">2.1. Primer, mesura</h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="txt">La majoria de peces s'han d'ajustar a alguna cosa: un tub, un cargol, un mòbil. Mesura-la abans d'obrir el programa.</p>
+      <ol class="claus">
+        <li><b>Fes un croquis a mà</b> amb les vistes que calguin.</li>
+        <li><b>Mesura amb el peu de rei</b> i apunta les mides en mil·límetres.</li>
+        <li><b>Decideix què és important:</b> quines mides han d'encaixar i quines són lliures.</li>
+      </ol>
+    </div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-peu.jpg" alt="Peu de rei que mesura un connector rodó" style="max-height:330px;object-fit:cover;object-position:50% 30%"><figcaption>El peu de rei mesura dècimes de mil·límetre</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a2-op">2.2. Del dibuix pla al volum</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Extrusió</h4><div class="cos ops2"><svg viewBox="0 0 200 120" role="img" aria-label="Una forma en L que s'estira"><path d="M30 95V35h16v44h30v16z" fill="#f4cccc" stroke="#990000" stroke-width="3"/><path d="M88 66h30m-9-8l9 8-9 8" fill="none" stroke="#000" stroke-width="3"/><path d="M130 105V52h12v41h22v12z" fill="#e06666" stroke="#000" stroke-width="2"/><path d="M130 52l24-24h12l-24 24zM142 52l24-24v41l-24 24zM142 93l24-24h22l-24 24zM164 93l24-24v12l-24 24z" fill="#ea9999" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg><p>Un perfil pla <b>s'estira</b> en línia recta. Serveix per a plaques, escaires i caixes.</p></div></div>
+    <div class="targ"><h4>Revolució</h4><div class="cos ops2"><svg viewBox="0 0 200 120" role="img" aria-label="Un perfil que gira al voltant d'un eix"><path d="M30 12v98" stroke="#000" stroke-width="2" stroke-dasharray="8 5"/><path d="M30 98h26l10-66h-8l-9 58H30z" fill="#f4cccc" stroke="#990000" stroke-width="3"/><path d="M88 66h26m-9-8l9 8-9 8" fill="none" stroke="#000" stroke-width="3"/><path d="M126 32l10 66a22 7 0 0 0 44 0l10-66z" fill="#e06666" stroke="#000" stroke-width="2"/><ellipse cx="158" cy="32" rx="32" ry="10" fill="#990000" stroke="#000" stroke-width="2"/></svg><p>Un perfil <b>gira</b> al voltant d'un eix. Serveix per a gots, rodes i poms.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">Tria un perfil i una operació fins que surti la peça que et demanen. Pots arrossegar la peça per girar-la.</p>
+  <div class="lab" id="labRev">
+    <div class="esc net"><canvas id="reC" class="c3" width="720" height="520" aria-label="Peça en tres dimensions"></canvas></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Com faries aquesta peça?</p>
+      <p class="mis" id="reM"></p>
+      <div><p class="mini"><b>Perfil</b></p><div class="perf" id="reP" role="group" aria-label="Perfils"></div></div>
+      <div class="seg" id="reO" role="group" aria-label="Operació"><button type="button">Extrusió</button><button type="button">Revolució</button></div>
+      <label class="lliscador"><span id="reL"></span><input type="range" id="reA" min="10" max="100" value="100"><output id="reT"></output></label>
+      <p class="passos" id="reR" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a2-sr">2.3. Sumar o restar volums</h3>
+  <p class="txt">Les peces complicades es fan combinant formes simples. Pots <b>sumar</b> blocs o començar amb un bloc sencer i <b>restar</b> el que sobra. Fes la mateixa cadira de les dues maneres. <b>Si la fessis de veritat, amb quin mètode sobraria més material?</b></p>
+  <div class="lab" id="labCad">
+    <div class="esc net"><canvas id="caC" class="c3" width="720" height="600" aria-label="Cadira en tres dimensions"></canvas></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La cadira</p>
+      <div class="seg" id="caM" role="group" aria-label="Mètode"><button type="button">➕ Sumar</button><button type="button">➖ Restar</button></div>
+      <div class="fila" style="margin:0"><button type="button" class="boto prim" id="caS">Pas següent ▶</button><button type="button" class="boto" id="caR">↺</button></div>
+      <p id="caP" style="min-height:46px"></p>
+      <div class="bx2" id="caB"></div>
+      <p class="passos" id="caO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a2-par">2.4. Disseny paramètric</h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="txt">En un disseny <b>paramètric</b>, les mides importants tenen nom i es poden canviar en qualsevol moment. Si canvies el diàmetre del tub, l'anella, el gruix i els forats s'hi adapten.</p>
+      <p class="txt">Així pots <b>redissenyar</b> després de cada prova sense tornar a dibuixar la peça.</p>
+      <table class="taula"><tr><th>Programa</th><th>Quan va bé?</th></tr>
+        <tr><td class="tip">Tinkercad</td><td>Per començar: sumes i restes blocs des del navegador.</td></tr>
+        <tr><td class="tip">SketchUp</td><td>Per a maquetes, mobles i espais.</td></tr>
+        <tr><td class="tip">Onshape, Fusion i FreeCAD</td><td>Per a peces que han d'encaixar. Són paramètrics.</td></tr></table>
+    </div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-cad.jpg" alt="Suport vermell en forma d'anella dissenyat amb un programa de CAD" style="max-height:380px;object-fit:cover"><figcaption>Suport d'una antena, fet amb Fusion</figcaption></figure>
+  </div>
+  <div data-exs="a2:1-3" data-apt="2"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <h2 class="sec"><span class="num">3.</span> <b>Com imprimeix</b> una impressora 3D?</h2>
+  <p class="def">La impressora de <b>filament</b> fon un fil de plàstic i el diposita en línies molt fines, capa damunt capa. La tècnica es diu <b>FDM</b> (deposició de material fos).</p>
+  <h3 class="sub" id="a3-parts">3.1. Les parts de la impressora</h3>
+  <p class="txt">Toca els números per saber què fa cada part.</p>
+  <div class="lab" id="labImp">
+    <div class="esc net"><svg id="imS" viewBox="0 0 460 470" role="group" aria-label="Impressora 3D tancada amb les parts numerades"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Impressora 3D tancada</p>
+      <div class="imb" id="imB" role="group" aria-label="Parts"></div>
+      <p class="passos" id="imO" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="nota">La impressora del taller és una <b>Bambu Lab P2S</b>. Pot fer peces de fins a 256 x 256 x 256 mm. El broquet arriba a 300 °C i la placa, a 110 °C.</p>
+
+  <h3 class="sub" id="a3-lam">3.2. El laminador</h3>
+  <p class="txt">El <b>laminador</b> (<i>slicer</i>) talla el model en capes i genera les instruccions per a la màquina. Nosaltres feim servir <b>Bambu Studio</b>. Hi decideixes tres coses importants:</p>
+  <div class="grid3">
+    <div class="targ"><h4>Alçada de capa</h4><div class="cos"><p>El gruix de cada capa. Més fina, més detall i més temps. El valor normal és <b>0,2 mm</b>.</p></div></div>
+    <div class="targ"><h4>Parets</h4><div class="cos"><p>Les línies del contorn. Són les que donen <b>més resistència</b> a la peça.</p></div></div>
+    <div class="targ"><h4>Farciment</h4><div class="cos"><p>La trama de l'interior. Amb un <b>15 %</b> basta per a la majoria de peces.</p></div></div>
+  </div>
+  <figure class="ifig" style="margin:14px 0"><img src="unitat-disseny-fabricacio-digital/f-capes.jpg" alt="Quatre granotes blaves impreses amb alçades de capa de 0,34, 0,27, 0,1 i 0,05 mil·límetres"><figcaption>La mateixa granota amb capes de 0,34, 0,27, 0,1 i 0,05 mm</figcaption></figure>
+  <p class="txt">Tria un encàrrec i ajusta el laminador. <b>Has trobat la configuració que hi va bé?</b></p>
+  <div class="lab" id="labLam">
+    <div class="esc net"><div class="ve2"><figure><svg id="laV" viewBox="0 0 300 300" role="img" aria-label="Detall ampliat de les capes en una corba"></svg><figcaption>Una corba, ampliada</figcaption></figure><figure><svg id="laI" viewBox="0 0 300 300" role="img" aria-label="Interior de la peça vist des de dalt"></svg><figcaption>L'interior, des de dalt</figcaption></figure></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - El laminador</p>
+      <div class="seg" id="laM" role="group" aria-label="Encàrrec"></div>
+      <p id="laQ"></p>
+      <label class="lliscador">Alçada de capa<input type="range" id="laH" min="0.08" max="0.28" step="0.04" value="0.2"><output></output></label>
+      <label class="lliscador">Parets<input type="range" id="laW" min="1" max="6" value="2"><output></output></label>
+      <label class="lliscador">Farciment<input type="range" id="laF" min="0" max="100" step="5" value="60"><output></output></label>
+      <div class="ge20"><div>⏱️<b id="laT"></b>temps</div><div>⚖️<b id="laG"></b>de PLA</div></div>
+      <p class="passos" id="laO" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="nota">Temps i massa estimats per a una peça de 40 cm³ i 60 mm d'alçada. El valor de la teva peça el dona el laminador.</p>
+
+  <h3 class="sub" id="a3-pas">3.3. Del model a la impressora del taller</h3>
+  <ol class="claus">
+    <li><b>Importa</b> el fitxer 3MF, STL o STEP a Bambu Studio.</li>
+    <li><b>Recolza</b> la peça sobre la cara més plana.</li>
+    <li><b>Tria</b> la impressora, la placa i el filament que hi ha posats de veritat.</li>
+    <li><b>Lamina</b> i mira el temps, els grams i les capes una a una.</li>
+    <li><b>Comprova</b> que la placa és neta i <b>envia</b> la peça quan el professorat ho autoritzi.</li>
+    <li><b>Vigila la primera capa.</b> Si queda bé, la resta sol anar bé.</li>
+    <li><b>Espera</b> que la placa es refredi, treu-la i doblega-la perquè la peça es desenganxi.</li>
+  </ol>
+  <div class="grid2">
+    <div class="targ"><h4>⚠️ Seguretat</h4><div class="cos"><ul class="txt"><li>El broquet i la placa cremen: no hi posis les mans.</li><li>No obris la porta mentre imprimeix.</li><li>Ventila l'espai i no t'hi quedis devora: la màquina fa partícules i vapors.</li><li>Atura-la i avisa si fa un renou estrany, olor de cremat o el filament s'embulla.</li></ul></div></div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-suports.jpg" alt="Cavall verd imprès en 3D amb columnes de suport davall el cap i la panxa" style="max-height:330px;object-fit:cover;object-position:50% 40%"><figcaption>Els suports aguanten el cap i la panxa. Després es treuen.</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-err">3.4. Què ha fallat?</h3>
+  <p class="txt">Mira cada peça defectuosa. <b>On cercaries primer la causa?</b></p>
+  <div data-joc="errors"></div>
+  <div data-exs="a3:1-3" data-apt="3"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <h2 class="sec"><span class="num">4.</span> <b>Els filaments</b></h2>
+  <p class="def">El <b>filament</b> és un fil de plàstic d'1,75 mm de diàmetre. Tots són <b>termoplàstics</b>: s'estoven amb la calor i es tornen durs quan es refreden, tantes vegades com vulguis.</p>
+  <h3 class="sub" id="a4-tipus">4.1. Els més usats</h3>
+  <div class="grid2">
+    <div class="targ fil"><h4><i style="background:#cc0000"></i>PLA</h4><div class="cos"><p><b>Fàcil d'imprimir, rígid i amb bon acabat.</b> És el del taller. Es fa amb midó de blat de moro o de canya de sucre.</p><p>No li agraden la calor ni els cops.</p></div></div>
+    <div class="targ fil"><h4><i style="background:#1155cc"></i>PETG</h4><div class="cos"><p><b>Resistent, aguanta l'aigua i els cops.</b> És parent del plàstic de les botelles.</p><p>Fa fils amb facilitat. Al taller, només amb permís.</p></div></div>
+    <div class="targ fil"><h4><i style="background:#38761d"></i>TPU</h4><div class="cos"><p><b>Flexible com una goma.</b> Serveix per a fundes, rodes i peus antilliscants.</p><p>S'imprimeix a poc a poc. Al taller, només amb permís.</p></div></div>
+    <div class="targ fil"><h4><i style="background:#434343"></i>ABS i ASA</h4><div class="cos"><p><b>Aguanten la calor.</b> L'ASA, a més, resisteix el sol. L'ABS és el plàstic de moltes peces de construcció de joguina.</p><p>Fan més vapors i s'encullen en refredar-se. Al taller no en feim servir.</p></div></div>
+  </div>
+  <div class="ampla"><table class="taula" style="margin-top:16px">
+    <tr><th>Filament</th><th>Broquet</th><th>Placa</th><th>S'estova a</th><th>Usos</th></tr>
+    <tr><td class="tip">PLA</td><td>190 a 240 °C</td><td>45 a 65 °C</td><td>57 °C</td><td>Maquetes, prototips, decoració</td></tr>
+    <tr><td class="tip">PETG</td><td>240 a 270 °C</td><td>60 a 80 °C</td><td>69 °C</td><td>Peces mecàniques, reg, exterior</td></tr>
+    <tr><td class="tip">TPU</td><td>200 a 250 °C</td><td>35 a 45 °C</td><td>-</td><td>Fundes, juntes, rodes</td></tr>
+    <tr><td class="tip">ABS</td><td>240 a 280 °C</td><td>90 a 100 °C</td><td>87 °C</td><td>Carcasses, recanvis</td></tr>
+    <tr><td class="tip">ASA</td><td>240 a 280 °C</td><td>90 a 100 °C</td><td>100 °C</td><td>Peces al sol i a l'interior del cotxe</td></tr>
+  </table></div>
+  <p class="nota">Dades de Bambu Lab. «S'estova a» és la temperatura en què una peça amb càrrega comença a deformar-se. Cada marca varia una mica: mira sempre l'etiqueta de la bobina.</p>
+  <p class="txt">N'hi ha de més tècnics, com el <b>niló (PA)</b>, el <b>policarbonat (PC)</b> o els que duen <b>fibra de carboni</b>. Demanen més temperatura i broquets més durs, i al taller no en feim servir.</p>
+
+  <div class="figs dos"><figure class="ifig cob2"><img src="unitat-disseny-fabricacio-digital/f-tpu1.jpg" alt="Bloc vermell de filament flexible, recte"><figcaption>Una peça de filament flexible (TPU)...</figcaption></figure><figure class="ifig cob2"><img src="unitat-disseny-fabricacio-digital/f-tpu2.jpg" alt="El mateix bloc vermell retorçat entre els dits"><figcaption>...es pot retorçar sense rompre's</figcaption></figure></div>
+
+  <h3 class="sub" id="a4-prop">4.2. Quin aguanta més?</h3>
+  <p class="txt">Depèn de què ha d'aguantar. Canvia de propietat i mira com canvia el guanyador.</p>
+  <div class="lab" id="labPro">
+    <div class="esc net"><div id="prB" class="prb2"></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Compara els filaments</p>
+      <div class="orb" id="prM" role="group" aria-label="Propietat"></div>
+      <p class="passos" id="prO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-calor">4.3. La prova de la calor</h3>
+  <p class="txt">Quatre barres impreses aguanten el mateix pes. Puja la temperatura. <b>Quines aguantarien a cada lloc?</b></p>
+  <div class="lab" id="labCal">
+    <div class="esc net"><svg id="clS" viewBox="0 0 460 380" role="img" aria-label="Quatre barres de plàstic amb un pes penjat"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - S'estova o aguanta?</p>
+      <div class="orb" id="clB" role="group" aria-label="Llocs"></div>
+      <label class="lliscador">Temperatura<input type="range" id="clT" min="20" max="110" value="25"><output></output></label>
+      <p class="passos" id="clO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-tria">4.4. Quin filament triaries?</h3>
+  <div data-joc="tria"></div>
+
+  <h3 class="sub" id="a4-cura">4.5. Guardar-los bé</h3>
+  <div class="grid2">
+    <div class="targ"><h4>💧 La humitat</h4><div class="cos"><p>El filament agafa aigua de l'aire. En escalfar-se, l'aigua bull dins el broquet: fa espetecs, fils i una superfície rugosa.</p><p><b>Solució:</b> guardar la bobina tancada, amb bosses dessecants, i assecar-la si fa falta.</p></div></div>
+    <div class="targ"><h4>🫁 L'aire</h4><div class="cos"><p>Quan es fon, el plàstic fa <b>partícules molt petites</b> i vapors. L'ABS i l'ASA en fan més que el PLA.</p><p><b>Solució:</b> triar PLA, tenir la màquina tancada i amb filtre, i ventilar.</p></div></div>
+  </div>
+  <h3 class="sub" id="a4-eco">4.6. És ecològic, el PLA?</h3>
+  <div class="grid2">
+    <div class="targ"><h4>El mite</h4><div class="cos"><p>«El PLA és biodegradable: si el tires al camp, desapareix.»</p></div></div>
+    <div class="targ"><h4>La realitat</h4><div class="cos"><p>Ve de plantes, i això és bo. Però per descompondre's necessita una planta de <b>compostatge industrial</b>, prop de 58 °C durant uns tres mesos. Al camp o a la mar hi queda anys.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">Una peça impresa tampoc no és un envàs: no va al contenidor groc. Per això, el millor residu és el que no es fa:</p>
+  <ul class="txt gui"><li><b>Imprimeix només el que fa falta</b> i prova abans un tros petit.</li><li><b>Evita suports</b> i canvis de color: cada canvi purga filament.</li><li><b>Dissenya peces reparables:</b> una part rompuda s'ha de poder canviar sola.</li><li><b>No barregis plàstics</b> en una peça que no es pugui desmuntar.</li></ul>
+  <div data-exs="a4:1-3" data-apt="4"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <h2 class="sec"><span class="num">5.</span> <b>Regles de disseny</b> per imprimir bé</h2>
+  <p class="callout">Una peça pot ser perfecta a la pantalla i sortir malament a la impressora. <span>Amb aquestes cinc regles evitaràs la majoria d'errors.</span></p>
+  <ol class="claus">
+    <li><b>Base plana i ampla</b>, perquè s'aferri bé a la placa.</li>
+    <li><b>Voladissos de fins a 45°.</b> Més inclinats necessiten suports.</li>
+    <li><b>Parets d'1,2 mm o més</b>: són tres línies d'un broquet de 0,4 mm.</li>
+    <li><b>Folgança de 0,2 a 0,3 mm</b> entre peces que han d'encaixar.</li>
+    <li><b>Orientació</b> pensada: la unió entre capes és el punt feble.</li>
+  </ol>
+
+  <h3 class="sub" id="a5-45">5.1. La regla dels 45°</h3>
+  <p class="txt">Cada capa s'ha de recolzar damunt l'anterior. Inclina la paret. <b>A partir de quin angle queda massa plàstic a l'aire?</b></p>
+  <div class="lab" id="labVol">
+    <div class="esc net"><svg id="voS" viewBox="0 0 460 340" role="img" aria-label="Capes d'una paret inclinada"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - El voladís</p>
+      <label class="lliscador">Inclinació respecte de la vertical<input type="range" id="voA" min="0" max="75" step="5" value="20"><output></output></label>
+      <p class="res" id="voR"></p>
+      <p class="passos" id="voO" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="nota">Hi ha un truc: canvia un voladís recte per un <b>xamfrà de 45°</b> i t'estalviaràs els suports. Un <b>pont</b> curt, recolzat pels dos costats, també es pot imprimir sense suports.</p>
+
+  <h3 class="sub" id="a5-or">5.2. L'orientació decideix la resistència</h3>
+  <p class="txt">El mateix ganxo, imprès de dues maneres. Penja-hi el pes. <b>Per què un es romp i l'altre no?</b></p>
+  <div class="lab" id="labOri">
+    <div class="esc net"><svg id="oriS" viewBox="0 0 460 446" role="img" aria-label="Ganxo imprès amb un pes"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Penja el pes</p>
+      <div class="seg" id="oriM" role="group" aria-label="Orientació"><button type="button">Imprès dret</button><button type="button">Imprès ajagut</button></div>
+      <button type="button" class="boto prim" id="oriP" style="align-self:flex-start">🏋️ Penja el pes</button>
+      <p class="passos" id="oriO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a5-fol">5.3. Perquè dues peces encaixin</h3>
+  <p class="txt">Un eix de 8 mm ha d'entrar dins un forat i girar. Els forats impresos solen sortir una mica petits. <b>Quin diàmetre dibuixaries?</b></p>
+  <div class="lab" id="labFol">
+    <div class="esc net"><svg id="foS" viewBox="0 0 460 320" role="img" aria-label="Eix i forat vistos de front"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - L'eix i el forat</p>
+      <label class="lliscador">Diàmetre del forat dibuixat<input type="range" id="foD" min="7.8" max="9" step="0.1" value="8"><output></output></label>
+      <p class="res" id="foR"></p>
+      <p class="passos" id="foO" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="nota">El valor exacte depèn de la màquina i del filament. Imprimeix abans una <b>peça de prova</b> petita amb dos o tres forats diferents.</p>
+
+  <h3 class="sub" id="a5-joc">5.4. S'imprimirà bé?</h3>
+  <p class="txt">Són peces dibuixades tal com anirien damunt la placa, <b>sense suports</b>.</p>
+  <div data-joc="bona"></div>
+  <div data-exs="a5:1-3" data-apt="5"></div>
+  <div data-quiz="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="vista" id="v-a6" data-vista="a6" hidden>
+  <h2 class="sec"><span class="num">6.</span> <b>Tall</b> làser</h2>
+  <p class="def">La <b>talladora làser</b> concentra un feix de llum en un punt molt petit. La calor crema o vaporitza el material i segueix la línia que has dibuixat.</p>
+  <h3 class="sub" id="a6-feines">6.1. Quatre feines diferents</h3>
+  <p class="txt">La màquina del taller és una <b>xTool M1</b>. Té làser i també una fulla de tall. Al programa, cada línia o figura du assignada una feina.</p>
+  <div class="grid4 feines">
+    <div class="targ"><h4>Tall</h4><div class="cos"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M8 34h62v26H8zM90 34h62v26H90z" fill="#e6c48f" stroke="#000" stroke-width="2.5"/><path d="M80 4v60" stroke="#cc0000" stroke-width="4"/></svg><p>Travessa el material i separa la peça.</p></div></div>
+    <div class="targ"><h4>Marcat</h4><div class="cos"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M8 34h67l5 8 5-8h67v26H8z" fill="#e6c48f" stroke="#000" stroke-width="2.5"/><path d="M80 4v34" stroke="#cc0000" stroke-width="4"/></svg><p>Fa una línia fina sense travessar. Va bé per a dibuixos i plecs.</p></div></div>
+    <div class="targ"><h4>Gravat</h4><div class="cos"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M8 34h32v8h80v-8h32v26H8z" fill="#e6c48f" stroke="#000" stroke-width="2.5"/><path d="M50 4v34M65 4v34M80 4v34M95 4v34M110 4v34" stroke="#cc0000" stroke-width="3"/></svg><p>Crema una superfície passada a passada: textos, logos i fotos.</p></div></div>
+    <div class="targ"><h4>Fulla</h4><div class="cos"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M8 44h144v8H8z" fill="#ea9999" stroke="#000" stroke-width="2.5"/><path d="M8 52h144v8H8z" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M72 4h18v22l-14 26-4-14z" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/></svg><p>Talla sense calor. És per al vinil i l'adhesiu.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a6-mat">6.2. Què s'hi pot posar?</h3>
+  <p class="nota av">⚠️ Mai PVC ni vinil al làser: fan gasos tòxics i corrosius. Si no saps quin material és, no el tallis.</p>
+  <div data-joc="mat"></div>
+
+  <h3 class="sub" id="a6-enc">6.3. Encaixar les peces</h3>
+  <div class="grid2 alt">
+    <div>
+      <p class="txt">El làser fa peces planes. Per passar a tres dimensions, les plaques s'uneixen amb <b>pestanyes i ranures</b>. L'amplada de la ranura ha de coincidir amb el <b>gruix real</b> de la planxa, no amb el que diu l'etiqueta.</p>
+      <p class="txt">A més, el làser es menja una mica de material a cada tall. Aquesta amplada es diu <b><i>kerf</i></b> i és d'unes dècimes de mil·límetre.</p>
+      <p class="txt">Programes com <b>boxes.py</b> o <b>MakerCase</b> dibuixen la caixa a partir de les mides i del gruix.</p>
+    </div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-caixa.jpg" alt="Caixa de fusta tallada amb làser amb unions de pestanyes" style="max-height:310px;object-fit:cover"><figcaption>Unió de pestanyes o <i>finger joint</i></figcaption></figure>
+  </div>
+  <p class="txt" style="margin-top:14px">Has comprat contraxapat «de 3 mm». Tria la planxa, llegeix el peu de rei i ajusta la ranura. <b>Encaixa?</b></p>
+  <div class="lab" id="labEnc">
+    <div class="esc net"><svg id="enS" viewBox="0 0 460 330" role="img" aria-label="Pestanya i ranura ampliades"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Pestanya i ranura</p>
+      <div class="seg" id="enP" role="group" aria-label="Planxa"></div>
+      <p class="mis" id="enG"></p>
+      <label class="lliscador">Ranura dibuixada<input type="range" id="enD" min="2.4" max="3.6" step="0.1" value="3"><output></output></label>
+      <p class="res" id="enR"></p>
+      <p class="passos" id="enO" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a6-seg">6.4. Abans de prémer el botó</h3>
+  <div class="grid2 alt">
+    <div class="pilac">
+      <div class="targ"><h4>Passos</h4><div class="cos"><ol class="txt"><li>Dibuixa en 2D i exporta en <b>SVG</b> o <b>DXF</b>.</li><li>Obre'l a xTool Studio i assigna una feina a cada línia.</li><li>Posa el material, tanca la tapa i mesura'n el gruix.</li><li>Fes l'<b>enquadrament</b> (<i>framing</i>) per veure on tallarà.</li><li>Prova-ho en un retall i després fes la peça.</li></ol></div></div>
+      <div class="targ"><h4>⚠️ Seguretat</h4><div class="cos"><ul class="txt"><li>La tapa, <b>sempre tancada</b>: el feix pot fer mal als ulls.</li><li><b>No la deixis mai sola.</b> Pot fer flama.</li><li>Extracció de fums en marxa. En acabar, espera abans d'obrir.</li><li>Si hi ha flama: atura-la, <b>no obris</b> i avisa el professorat.</li></ul></div></div>
+    </div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-laser.jpg" alt="Talladora làser amb la tapa transparent tancada i el tub d'extracció de fums" style="height:380px;object-fit:cover"><figcaption>Una talladora làser amb la tapa tancada i el tub d'extracció</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a6-joc">6.5. Impressora 3D o talladora làser?</h3>
+  <p class="txt">Pensa si la peça és plana o té volum, i quantes n'has de fer.</p>
+  <div data-joc="maq"></div>
+  <div data-exs="a6:1-3" data-apt="6"></div>
+  <div data-quiz="a6"></div>
+  <div class="segapt" data-ant="a5" data-seg="repte"></div>
+</section>
+
+<!-- ================= REPTE ================= -->
+<section class="vista" id="v-repte" data-vista="repte" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🏁</span> <b>Repte</b>: una peça que resolgui un problema</h2>
+  <p class="callout">En grups de dues o tres persones, dissenyau i fabricau una peça útil. <span>Triau un encàrrec i un itinerari. La nota màxima depèn de l'itinerari.</span></p>
+  <h3 class="sub" id="r-enc">Tria l'encàrrec</h3>
+  <div class="grid2 alt">
+    <div class="pilac">
+      <div class="targ"><h4>💧 Estalviar aigua</h4><div class="cos"><p>Una peça que eviti que l'aigua es perdi a casa o a l'institut: un gotejador per a una botella, un adaptador per al reg...</p></div></div>
+      <div class="targ"><h4>♿ Fer la vida més fàcil</h4><div class="cos"><p>Una ajuda per a algú que coneixeu: un obridor de botelles, un gruix per agafar el llapis, un suport...</p></div></div>
+      <div class="targ"><h4>🔧 Reparar en lloc de tirar</h4><div class="cos"><p>El recanvi d'una peça rompuda: un pom, un clip, la tapa d'unes piles...</p></div></div>
+    </div>
+    <figure class="ifig"><img src="unitat-disseny-fabricacio-digital/f-cadira.jpg" alt="Cadira de rodes amb accessoris blancs impresos en 3D" style="height:330px;object-fit:cover;object-position:50% 45%"><figcaption>Accessoris impresos per a una cadira de rodes</figcaption></figure>
+  </div>
+  <h3 class="sub" id="r-it" style="margin-top:20px">Tria l'itinerari</h3>
+  <div class="ampla"><table class="taula itin">
+    <tr><th>Apartat</th><th>Bàsic <b>/6</b></th><th>Intermedi <b>/8</b></th><th>Avançat <b>/10</b></th></tr>
+    <tr><td class="tip">1. Problema i mesures</td><td>Croquis d'una peça amb les mides principals. <b>1 punt</b></td><td>Croquis acotat i dos requisits que es puguin comprovar. <b>1 punt</b></td><td>Croquis acotat, tres requisits i dues idees comparades. <b>1,5 punts</b></td></tr>
+    <tr><td class="tip">2. Disseny en CAD</td><td>Una peça feta sumant i restant formes. <b>2 punts</b></td><td>Una peça que encaixi amb un objecte real, amb folgança. <b>2,5 punts</b></td><td>Dues peces o més que encaixin entre elles, amb disseny paramètric. <b>3 punts</b></td></tr>
+    <tr><td class="tip">3. Material i laminat</td><td>Filament triat i justificat amb una raó. <b>1 punt</b></td><td>Filament i orientació justificats. <b>1,5 punts</b></td><td>Filament, orientació, parets i farciment justificats. <b>2 punts</b></td></tr>
+    <tr><td class="tip">4. Fabricació i prova</td><td>Peça fabricada i comprovada. <b>1 punt</b></td><td>Peça fabricada, provada i una millora proposada. <b>1,5 punts</b></td><td>Prova, redisseny i segona versió fabricada. <b>2 punts</b></td></tr>
+    <tr><td class="tip">5. Fitxa del producte</td><td>Captures, material, temps i grams. <b>1 punt</b></td><td>El mateix, i com s'ha reduït el residu. <b>1,5 punts</b></td><td>El mateix, amb instruccions i llicència per compartir-la. <b>1,5 punts</b></td></tr>
+  </table></div>
+  <h3 class="sub" id="r-abans">Abans d'enviar la peça a la màquina</h3>
+  <ul class="llista" id="reLl"></ul>
+  <p class="nota" id="reLo" aria-live="polite"></p>
+  <details class="dets cur0"><summary>Sabers bàsics i criteris d'avaluació (Decret 42/2025)</summary>
+    <p><b>Sabers bàsics</b></p>
+    <ul>
+      <li>«Eines de disseny assistit per computador en tres dimensions en la representació i fabricació de peces aplicades a projectes.» <b>Apartat 2</b></li>
+      <li>«Fases en la fabricació: disseny, selecció i adquisició de matèries primes, processament i transformació, muntatges i construcció, control i gestió de qualitat, embalatge i transport.» <b>Apartat 1</b></li>
+      <li>«Tècniques de fabricació manual i mecànica.» <b>Apartat 1</b></li>
+      <li>«Tècniques de fabricació digital. Diferents formats d'imatges.» <b>Apartat 1</b></li>
+      <li>«Fases per a la impressió en 3D: biblioteques d'imatges 3D, disseny assistit per ordinador o editor d'imatges 3D i laminador.» <b>Apartats 1, 2 i 3</b></li>
+      <li>«Impressió en tres dimensions. Maquinari (Impressora 3D).» <b>Apartat 3</b></li>
+      <li>«Tècniques de fabricació digital. Impressió en tres dimensions i tall. Aplicacions pràctiques.» <b>Apartats 3, 5 i 6</b></li>
+      <li>«Disseny i fabricació d'objectes amb talladora làser.» <b>Apartat 6</b></li>
+      <li>«Estratègies de selecció de materials en base a les seves propietats o requisits.» <b>Apartat 4</b></li>
+      <li>«Selecció de materials que minimitzin l'impacte ambiental i afavoreixin el reciclatge o la reutilització.» <b>Apartat 4</b></li>
+      <li>«Creació de productes que integrin l'ecodisseny, facilitant-ne la reparació, reutilització i el reciclatge.» <b>Apartat 4 i repte</b></li>
+      <li>«Col·laboració en projectes tecnològics a través de plataformes obertes, on qualsevol persona pot contribuir, compartir coneixements i desenvolupar solucions.» <b>Apartat 1</b></li>
+    </ul>
+    <p><b>Criteris d'avaluació</b></p>
+    <ul>
+      <li><b>2.2</b> «Fabricar productes i solucions tecnològiques, aplicant eines de disseny assistit, tècniques d'elaboració manual, mecànica i digital i utilitzant els materials i recursos mecànics, elèctrics, electrònics i digitals adients.»</li>
+      <li><b>5.1</b> «Resoldre tasques proposades de manera eficient mitjançant l'ús i configuració de diferents aplicacions i eines digitals, aplicant coneixements interdisciplinaris amb autonomia.»</li>
+      <li><b>6.1</b> «Fer un ús responsable de la tecnologia, mitjançant l'anàlisi i aplicació de criteris de sostenibilitat i accessibilitat en la selecció de materials i en el seu disseny, com també en els processos de fabricació de productes tecnològics, minimitzant l'impacte negatiu en la societat i en el planeta.»</li>
+    </ul>
+  </details>
+  <div class="segapt" data-ant="a6" data-seg="repas"></div>
+</section>
+
+<!-- ================= REPÀS ================= -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Justifica les respostes i després compara-les amb la proposta.</span></p>
+  <div data-exs="repas:1-8"></div>
+  <div class="segapt" data-ant="repte" data-seg="inici"></div>
+</section>
+
+<details class="credits"><summary>Crèdits i fonts</summary>
+<p>Fotos amb llicència <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, retallades, de Flickr: Andrew Craigie (<a href="https://www.flickr.com/photos/acraigie/7168212293">1</a>, <a href="https://www.flickr.com/photos/acraigie/7168232293">2</a>); Creative Tools (<a href="https://www.flickr.com/photos/creative_tools/16239467926">1</a>, <a href="https://www.flickr.com/photos/creative_tools/8616820648">2</a>, <a href="https://www.flickr.com/photos/creative_tools/16680258211">3</a>, <a href="https://www.flickr.com/photos/creative_tools/16061662823">4</a>); AaltoFablab (<a href="https://www.flickr.com/photos/aaltofablab/14005949064">1</a>, <a href="https://www.flickr.com/photos/aaltofablab/10691773015">2</a>); Roland Tanglao (<a href="https://www.flickr.com/photos/roland/9186655393">1</a>); Ben-Tommy Eriksen (<a href="https://www.flickr.com/photos/127588438@N03/15586018149">1</a>); Lauri Rantala (<a href="https://www.flickr.com/photos/wstryder/6895824783">1</a>). Roda dentada, bobines i broquet: imatges pròpies fetes amb Blender. Suport i antena: dissenys propis.</p>
+<p>Dades: Bambu Lab (<a href="https://wiki.bambulab.com/en/general/filament-guide-material-table">taula de materials</a>, <a href="https://cdn1.bambulab.com/filament/a5e185aed14e6/filament-guide-en-4.pdf">guia de filaments</a> i <a href="https://wiki.bambulab.com/en/p2s/manual/p2s-faq">P2S</a>), <a href="https://epa.gov/chemical-research/3d-printing-research-epa">EPA</a> (emissions), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9572414/">estudi sobre la biodegradació del PLA</a> i <a href="https://support.xtool.com/article/1912">xTool</a>.</p></details>
+<p class="peu">Tecnologia - 4t ESO - UdP 8 - Disseny i fabricació digital</p>
+</main>
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+
+<script>
+const DIR = 'unitat-disseny-fabricacio-digital/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const premut = (bs, t) => bs.forEach(b => b.setAttribute('aria-pressed', b === t));
+
+/* ---------- Dades: exercicis ---------- */
+const EX = {
+  a1: {nom: 'De la idea a la peça', l: [
+    {n: 1, e: '<p>Digues si cada màquina fa fabricació additiva o subtractiva i explica per què.</p><ol><li>Impressora 3D</li><li>Talladora làser</li><li>Serra de vogir</li></ol>', r: 'a) Additiva: afegeix plàstic capa a capa ; b) Subtractiva: lleva material de la planxa ; c) Subtractiva: la fulla arrenca material'},
+    {n: 2, e: '<p>Un company vol tallar amb làser el logo de l\'institut i només en té una foto JPG. Quin problema tindrà i com el pot resoldre?</p>', r: 'La foto és un mapa de bits: són píxels, no línies. Per tallar-lo, l\'ha de convertir en vectorial, redibuixant o vectoritzant el contorn, i guardar-lo en SVG o DXF.'},
+    {n: 3, e: '<p>Trobes un model amb llicència <b>BY-NC</b>. El pots imprimir per a tu? El pots vendre a la fira del poble?</p>', r: 'Per a tu, sí. Si el comparteixes, has de dir qui n\'és l\'autor. Vendre\'l, no: NC prohibeix l\'ús comercial.'},
+  ]},
+  a2: {nom: 'Dissenyar en 3D', l: [
+    {n: 1, e: '<p>Quina operació, extrusió o revolució, triaries per fer cada peça? Dibuixa el perfil de partida.</p><ol><li>Una clau plana</li><li>Un pom de porta rodó</li><li>Una regla</li><li>Un plat</li></ol>', r: 'a) Extrusió ; b) Revolució ; c) Extrusió ; d) Revolució'},
+    {n: 2, e: '<p>Explica com faries un dau de 20 mm amb un forat de 6 mm que el travessi, amb un programa de sumar i restar formes.</p>', r: 'Es crea un cub de 20 mm, s\'hi posa al centre un cilindre de 6 mm de diàmetre i de més de 20 mm de llarg, i es resta el cilindre del cub.'},
+    {n: 3, e: '<p>Has imprès un suport per a un tub de 25 mm i ara en necessites un per a un tub de 32 mm. Quin avantatge té haver-lo fet amb disseny paramètric?</p>', r: 'Basta canviar el valor del diàmetre. La resta de la peça s\'hi adapta i no s\'ha de tornar a dibuixar.'},
+  ]},
+  a3: {nom: 'Impressió 3D', l: [
+    {n: 1, e: '<p>Una peça fa 40 mm d\'alçada. Quantes capes té si s\'imprimeix amb capes de 0,2 mm? I amb capes de 0,1 mm? Què passa amb el temps?</p>', r: '40 / 0,2 = 200 capes ; 40 / 0,1 = 400 capes ; amb el doble de capes, tarda molt més'},
+    {n: 2, e: '<p>Una alumna vol que un ganxo sigui més fort i puja el farciment del 15 % al 100 %. Què li aconsellaries abans?</p>', r: 'Afegir parets, que donen més resistència, i canviar l\'orientació perquè la força no separi les capes. Així gasta menys plàstic i menys temps.'},
+    {n: 3, e: '<p>Escriu tres comprovacions que faries abans d\'enviar una peça a la impressora.</p>', r: 'Per exemple: la peça es recolza en la cara més plana, el filament del programa és el que hi ha posat, la placa és neta i el temps i els grams són raonables.'},
+  ]},
+  a4: {nom: 'Els filaments', l: [
+    {n: 1, e: '<p>Tria un filament per a cada objecte i dona\'n una raó.</p><ol><li>Un peu de goma per a una cadira</li><li>Una maqueta d\'una casa</li><li>Un suport de mòbil per al cotxe</li></ol>', r: 'a) TPU: és flexible i no rellisca ; b) PLA: és fàcil i té bon acabat ; c) ASA: aguanta la calor i el sol; el PLA s\'hi deformaria'},
+    {n: 2, e: '<p>Una botiga anuncia: «Coberts de PLA biodegradables. Tira\'ls on vulguis!». Què hi ha d\'enganyós?</p>', r: 'El PLA només es descompon bé en compostatge industrial, amb prop de 58 °C. Tirat al camp hi queda anys.'},
+    {n: 3, e: '<p>La impressora fa espetecs i la peça surt plena de fils. La bobina fa un mes que és oberta. Què passa i què hi faries?</p>', r: 'El filament ha agafat humitat. S\'ha d\'assecar i guardar-lo tancat amb dessecant.'},
+  ]},
+  a5: {nom: 'Regles de disseny', l: [
+    {n: 1, e: '<p>Has d\'imprimir la lletra <b>T</b> sense suports. Com la col·locaries damunt la placa?</p>', r: 'Ajaguda, amb la cara gran damunt la placa. Dreta, els dos braços quedarien a l\'aire. També es pot posar cap per avall.'},
+    {n: 2, e: '<p>Vols fer una tapa que entri dins una capsa amb un forat de 50 mm de diàmetre. Quin diàmetre donaries a la tapa? Per què?</p>', r: 'Entre 49,7 i 49,8 mm. Cal deixar una folgança de 0,2 a 0,3 mm perquè entri sense forçar.'},
+    {n: 3, e: '<p>Un disseny té una paret de 0,4 mm. Quantes línies hi caben amb un broquet de 0,4 mm? És una bona idea?</p>', r: 'Només una línia. És massa fràgil: convé que la paret faci 1,2 mm o més, que són tres línies.'},
+  ]},
+  a6: {nom: 'Tall làser', l: [
+    {n: 1, e: '<p>Vols fer un clauer de fusta amb el teu nom. Quina feina assignaries al contorn, al forat de l\'anella i al nom?</p>', r: 'Contorn i forat: tall. Nom: gravat, o marcat si només vols la línia de les lletres. Primer es grava i al final es talla.'},
+    {n: 2, e: '<p>Una planxa «de 4 mm» en fa 3,7 amb el peu de rei. Quina amplada donaries a les ranures? Què faries abans de tallar tota la caixa?</p>', r: '3,7 mm, el gruix real. Abans, tallar una unió de prova en un retall i corregir la mida si fa falta.'},
+    {n: 3, e: '<p>Un company vol tallar amb làser un tros de plàstic blanc que ha trobat i que no sap què és. Què li diries?</p>', r: 'Que no. Podria ser PVC, que fa gasos tòxics i corrosius. Només es tallen materials identificats i permesos.'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, t: 'a1-cami', tt: 'Apartat 1', e: '<p>Ordena els passos: laminar, dissenyar en CAD, provar i redissenyar, tenir la idea, imprimir, exportar el model.</p>', r: 'Tenir la idea, dissenyar en CAD, exportar el model, laminar, imprimir, provar i redissenyar'},
+    {n: 2, t: 'a1-form', tt: 'Apartat 1', e: '<p>Quin format faries servir per a cada cas: gravar un logo amb làser, enviar un model a la impressora, passar una peça a un altre programa de CAD?</p>', r: 'SVG o DXF ; 3MF o STL ; STEP'},
+    {n: 3, t: 'a2-op', tt: 'Apartat 2', e: '<p>Descriu com faries una tassa amb nansa. Quines operacions necessites?</p>', r: 'El cos, amb una revolució del perfil. La nansa, com una peça a part que després se suma al cos.'},
+    {n: 4, t: 'a3-lam', tt: 'Apartat 3', e: '<p>Quins valors d\'alçada de capa i de farciment triaries per a un prototip ràpid? I per a una figura amb molt de detall?</p>', r: 'Prototip: capa gruixada (0,24 o 0,28 mm) i poc farciment. Figura: capa fina (0,08 o 0,12 mm) i poc farciment.'},
+    {n: 5, t: 'a4-prop', tt: 'Apartat 4', e: '<p>«El millor filament és el PLA.» Hi estàs d\'acord? Justifica-ho amb dos exemples.</p>', r: 'Depèn de l\'ús. Per a una maqueta, sí: és fàcil i rígid. Per a una funda de mòbil és millor el TPU, i per a una peça al sol, l\'ASA.'},
+    {n: 6, t: 'a5-45', tt: 'Apartat 5', e: '<p>Un prestatge imprès té una lleixa que surt recta de la paret. Com el pots redissenyar perquè no necessiti suports?</p>', r: 'Posant-hi un xamfrà o un triangle de 45° davall la lleixa, o imprimint la peça de costat.'},
+    {n: 7, t: 'a5-or', tt: 'Apartat 5', e: '<p>Per què un ganxo imprès dret es romp més fàcilment que un d\'imprès ajagut?</p>', r: 'Perquè el pes estira les capes i les separa. La unió entre capes és més feble que la línia de plàstic contínua.'},
+    {n: 8, t: 'a6-joc', tt: 'Apartat 6', e: '<p>Has de fer 25 clauers plans per a una fira i un engranatge gruixat per a un robot. Quina màquina tries per a cada cosa?</p>', r: 'Clauers: talladora làser, perquè són plans i en surten molts en poc temps. Engranatge gruixat: impressora 3D, perquè té volum.'},
+  ]},
+};
+
+/* ---------- Preguntes ràpides: la primera opció és la bona ---------- */
+const QZ = {
+  a1: [
+    ['Què vol dir que la impressió 3D és additiva?', ['Que afegeix material capa a capa', 'Que necessita dos plàstics', 'Que lleva material d\'un bloc'], 'La peça creix capa damunt capa.'],
+    ['Quin format demana la talladora làser per seguir un contorn?', ['SVG', 'JPG', 'STL'], 'Un SVG guarda línies que la màquina pot resseguir.'],
+    ['Què vol dir BY en una llicència Creative Commons?', ['Que has de citar l\'autor', 'Que es pot comprar', 'Que no es pot copiar'], 'Totes les llicències amb BY demanen citar qui ho ha fet.'],
+  ],
+  a2: [
+    ['Quina operació fa un got a partir d\'un perfil?', ['Revolució', 'Extrusió', 'Laminat'], 'El perfil gira al voltant d\'un eix.'],
+    ['Com es fa un forat rodó en un bloc?', ['Restant un cilindre', 'Sumant un cilindre', 'Pintant un cercle'], 'El volum restat deixa el buit.'],
+    ['Què és el primer que has de fer si la peça ha d\'encaixar?', ['Mesurar amb el peu de rei', 'Triar el color', 'Laminar'], 'Sense la mida real, el disseny no encaixarà.'],
+  ],
+  a3: [
+    ['Què fa el laminador?', ['Talla el model en capes i crea les instruccions', 'Dibuixa la peça', 'Fon el plàstic'], 'Converteix el model en ordres per a la impressora.'],
+    ['Si fas les capes més fines, què passa?', ['Més detall i més temps', 'Menys detall i menys temps', 'La peça pesa el doble'], 'Hi ha més capes per a la mateixa alçada.'],
+    ['Quan es treu la peça de la placa?', ['Quan la placa s\'ha refredat', 'Tot d\'una que acaba', 'A mitja impressió'], 'En fred es desenganxa millor i no et cremes.'],
+  ],
+  a4: [
+    ['Quin filament triaries per a una funda de mòbil?', ['TPU', 'PLA', 'ABS'], 'És flexible i absorbeix els cops.'],
+    ['Per què no deixaries una peça de PLA dins un cotxe a l\'estiu?', ['Perquè s\'estova prop dels 57 °C', 'Perquè es rovella', 'Perquè perd pes'], 'Dins un cotxe al sol es poden superar els 60 °C.'],
+    ['On es descompon bé el PLA?', ['En una planta de compostatge industrial', 'A la mar', 'Al camp'], 'Necessita prop de 58 °C durant setmanes.'],
+  ],
+  a5: [
+    ['Fins a quin angle respecte de la vertical es pot imprimir, en general, sense suports?', ['45°', '90°', '10°'], 'A partir de 45°, més de la meitat de la línia queda a l\'aire.'],
+    ['Quin és el punt feble d\'una peça impresa?', ['La unió entre capes', 'El color', 'La cara de baix'], 'Per això l\'orientació és tan important.'],
+    ['Quina folgança deixaries entre un eix i el forat?', ['De 0,2 a 0,3 mm', 'Cap', '3 mm'], 'Així entra i gira sense ballar.'],
+  ],
+  a6: [
+    ['Quin material no es pot posar mai al làser?', ['PVC', 'Cartró', 'Contraxapat'], 'Fa gasos tòxics i corrosius.'],
+    ['Quina amplada ha de tenir la ranura?', ['El gruix real de la planxa', 'El doble del gruix', 'Sempre 3 mm'], 'El gruix real es mesura amb el peu de rei.'],
+    ['Què fas si veus una flama dins la talladora?', ['Aturar-la, no obrir i avisar', 'Obrir la tapa de pressa', 'Esperar que acabi'], 'Si obres, entra aire i el foc creix.'],
+  ],
+};
+
+/* ---------- Jocs de classificar ---------- */
+const fmt = t => `<svg viewBox="0 0 220 220"><path d="M40 14h100l40 40v152H40z" fill="#fff" stroke="#000" stroke-width="4"/><path d="M140 14v40h40" fill="#f4cccc" stroke="#000" stroke-width="4"/><text x="110" y="142" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="${t.length > 5 ? 32 : 42}" font-weight="700" fill="#990000">${t}</text></svg>`;
+const PLA = '<rect x="20" y="180" width="200" height="14" fill="#595959" stroke="#000" stroke-width="2"/>';
+const cap = (y0, y1, x0, x1, c = '#e06666') => { let s = ''; for (let y = y1 - 8; y >= y0; y -= 8) { const a = x0(y), b = x1(y); s += `<rect x="${a}" y="${y}" width="${b - a}" height="8" rx="3.5" fill="${c}" stroke="#990000" stroke-width="1.3"/>`; } return s; };
+const dib = s => `<svg viewBox="0 0 240 210">${s}</svg>`;
+const JOCS = {
+  formats: {t: 'Què guarda aquest fitxer?', ops: ['Píxels', 'Línies en 2D', 'Un model en 3D', 'Ordres per a la màquina'], l: [
+    ['Una foto del taller', fmt('.jpg'), 0, 'És un mapa de bits. No serveix per tallar.'],
+    ['El contorn d\'un clauer, a punt per tallar', fmt('.svg'), 1, 'És vectorial: el làser en pot seguir les línies.'],
+    ['Una peça baixada d\'una biblioteca', fmt('.stl'), 2, 'És una superfície feta de triangles.'],
+    ['El fitxer que surt del laminador', fmt('.gcode'), 3, 'Diu a la impressora on ha d\'anar i a quina temperatura.'],
+    ['El plànol d\'una planxa per tallar', fmt('.dxf'), 1, 'També és vectorial, molt usat a la indústria.'],
+    ['Un model amb unitats i colors', fmt('.3mf'), 2, 'És més complet que l\'STL.'],
+  ]},
+  errors: {t: 'On és la causa?', ops: ['A la placa', 'Al filament', 'Al disseny'], l: [
+    ['Les cantonades s\'han aixecat i la base no és plana.', dib(PLA + `<path d="M40 172Q120 190 200 172V120H40z" fill="#e06666" stroke="#990000" stroke-width="2.5"/>` + [130, 141, 152, 163].map(y => `<path d="M40 ${y}Q120 ${y + (y - 116) * .32} 200 ${y}" fill="none" stroke="#990000" stroke-width="1.3"/>`).join('') + '<path d="M34 166l-9-12M206 166l9-12" stroke="#000" stroke-width="3"/>'), 0, 'No s\'ha aferrat bé. Neteja la placa, comprova\'n la temperatura i posa una vora (brim).'],
+    ['Entre les dues torres hi ha molts de fils prims.', dib(PLA + cap(70, 180, () => 45, () => 85) + cap(70, 180, () => 155, () => 195) + [82, 97, 108, 121, 137, 150].map((y, i) => `<path d="M85 ${y}Q120 ${y + 9 - i % 3 * 6} 155 ${y + 2}" fill="none" stroke="#990000" stroke-width="1.3"/>`).join('')), 1, 'Fa fils perquè té humitat o va massa calent. Asseca\'l i revisa la temperatura.'],
+    ['La part de davall del braç és plena de fils que pengen.', dib(PLA + cap(60, 180, () => 60, () => 100) + cap(60, 84, () => 100, () => 205) + '<path d="M112 84q5 30 12 2 5 44 13 0 6 26 12 2 6 52 15 0 6 34 13 0 6 22 14 0" fill="none" stroke="#990000" stroke-width="3"/>'), 2, 'El voladís és a l\'aire. Hi calen suports, un xamfrà o una altra orientació.'],
+    ['La primera capa es va desenganxar i ara hi ha una bolla de fils.', dib(PLA + '<g fill="none" stroke="#e06666" stroke-width="4"><path d="M70 176c-10-50 60-90 80-40s-70 60-60 10 80-40 84 4-50 40-70 10 10-70 50-60 50 50 20 70-90 0-84-30"/><path d="M90 150c20-60 90-30 70 10s-70 10-50-30 60-20 60 20"/></g>'), 0, 'Sense una bona primera capa, tot el que ve després cau. Neteja la placa i vigila l\'inici.'],
+    ['El ganxo s\'ha romput just entre dues capes.', dib(PLA + cap(120, 180, () => 95, () => 140) + '<g transform="rotate(14 118 90) translate(6 -12)">' + cap(40, 112, () => 95, () => 140) + '</g>'), 2, 'El pes separava les capes. Canvia\'n l\'orientació o reforça-la.'],
+    ['Falten trossos de línia i les capes tenen buits.', dib(PLA + cap(68, 180, () => 60, () => 180) + '<g fill="#fff">' + [[70, 86, 30], [120, 94, 40], [84, 118, 46], [140, 126, 28], [66, 142, 24], [110, 150, 50]].map(([x, y, w]) => `<rect x="${x}" y="${y - 1}" width="${w}" height="8"/>`).join('') + '</g>'), 1, 'No en surt prou. Mira si la bobina està embullada o si el broquet està mig embossat.'],
+  ]},
+  tria: {t: 'Quin filament?', ops: ['PLA', 'PETG', 'TPU', 'ASA'], l: [
+    ['Una maqueta de l\'institut per a la jornada de portes obertes', '🏫', 0, 'Fàcil, barat i amb bon acabat. No ha d\'aguantar res.'],
+    ['Una funda de mòbil que absorbeixi els cops', '📱', 2, 'És l\'únic flexible dels quatre.'],
+    ['Una peça per unir dos tubs de reg, dins una caseta a l\'ombra', '🚰', 1, 'Aguanta l\'aigua i els cops, i és més fàcil d\'imprimir que l\'ASA.'],
+    ['Un suport que anirà damunt el tauler del cotxe, al sol', '🚗', 3, 'Aguanta la calor i el sol. El PLA es doblegaria.'],
+    ['Uns peus perquè un robot no rellisqui', '🤖', 2, 'És com una goma i s\'aferra a terra.'],
+    ['El primer prototip d\'una carcassa, per comprovar la mida', '📏', 0, 'Per provar mides, el més fàcil i ràpid és el PLA.'],
+  ]},
+  bona: {t: 'S\'imprimirà bé?', ops: ['Sí', 'No, cal canviar-la'], l: [
+    ['Una piràmide', dib(PLA + cap(52, 180, y => 50 + (180 - y) * .52, y => 190 - (180 - y) * .52)), 0, 'Cada capa es recolza en una de més gran.'],
+    ['Una lletra T dreta', dib(PLA + cap(84, 180, () => 98, () => 142) + cap(52, 84, () => 36, () => 204)), 1, 'Els braços surten rectes a l\'aire. Ajaguda sortiria perfecta.'],
+    ['Una lletra Y amb els braços a 40° de la vertical', dib(PLA + cap(116, 180, () => 100, () => 140) + cap(52, 116, y => 100 - (116 - y) * .84, y => 122 - (116 - y) * .84) + cap(52, 116, y => 118 + (116 - y) * .84, y => 140 + (116 - y) * .84)), 0, 'Els braços no passen dels 45°: cada capa té prou suport.'],
+    ['Una bolla directament damunt la placa', dib(PLA + cap(68, 180, y => 120 - Math.sqrt(Math.max(16, 3136 - (y + 4 - 124) ** 2)), y => 120 + Math.sqrt(Math.max(16, 3136 - (y + 4 - 124) ** 2)))), 1, 'Només toca la placa en un punt. Es pot tallar en dues meitats i aferrar-les.'],
+    ['Una làmina dreta de 0,3 mm de gruix', dib(PLA + '<rect x="119" y="50" width="3" height="130" fill="#e06666" stroke="#990000"/>'), 1, 'No hi cap ni una línia de 0,4 mm. Fes-la d\'1,2 mm.'],
+    ['Una taula cap per avall', dib(PLA + cap(156, 180, () => 40, () => 200) + cap(76, 156, () => 48, () => 68) + cap(76, 156, () => 172, () => 192)), 0, 'Molt bona idea: la part gran fa de base i no hi ha res a l\'aire.'],
+  ]},
+  mat: {t: 'Com el tallam a la màquina?', ops: ['Amb el làser', 'Amb la fulla', 'No es pot'], l: [
+    ['Contraxapat de 3 mm', '🪵', 0, 'És el material més usat per a caixes i mecanismes.'],
+    ['Vinil adhesiu per a una aferradissa', '🏷️', 1, 'Amb calor faria gasos tòxics. La fulla el talla en fred.'],
+    ['Tub o planxa de PVC', '☠️', 2, 'Fa clor i àcid clorhídric: és perillós per a tu i per a la màquina.'],
+    ['Cartró per a una maqueta', '📦', 0, 'Es talla de pressa, però s\'encén amb facilitat. Vigila-ho.'],
+    ['Metacrilat transparent', '🪟', 2, 'El làser d\'aquesta màquina el travessa sense escalfar-lo. El negre opac sí que es talla.'],
+    ['Un plàstic que ningú no sap què és', '❓', 2, 'Si no està identificat, no es talla.'],
+  ]},
+  maq: {t: 'Quina màquina?', ops: ['Impressora 3D', 'Talladora làser'], l: [
+    ['30 clauers plans de fusta amb un nom gravat', '🔑', 1, 'Són plans, van gravats i surten en pocs minuts.'],
+    ['Una carcassa corba per a un comandament', '🎮', 0, 'Té volum i formes corbes.'],
+    ['Una capsa gran de contraxapat', '🗃️', 1, 'Es fa amb plaques encaixades. Impresa tardaria moltes hores.'],
+    ['Un recanvi per al pom d\'una cuina de joguina', '🎛️', 0, 'És una peça petita, amb volum i única.'],
+    ['Lletres de cartró per a la paret', '🔤', 1, 'Són planes i de cartró: el làser les fa de seguida.'],
+    ['Una bisagra que surti muntada i es mogui', '🚪', 0, 'La impressora pot fer peces mòbils d\'una sola vegada, amb folgança.'],
+  ]},
+};
+
+/* ---------- Vistes ---------- */
+const CAMI = [['a1', 'De la idea a la peça', 'Fases, formats i llicències'], ['a2', 'Dissenyar en 3D', 'Extrusió, revolució, sumar i restar'], ['a3', 'Impressió 3D', 'La màquina, el laminador i els errors'], ['a4', 'Filaments', 'PLA, PETG, TPU, ABS i ASA'], ['a5', 'Regles de disseny', 'Voladissos, orientació i encaixos'], ['a6', 'Tall làser', 'Materials, ranures i seguretat']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repte', 'repas'];
+const TITOL = {inici: 'Portada', a1: '1. De la idea a la peça', a2: '2. Dissenyar en 3D', a3: '3. Impressió 3D', a4: '4. Filaments', a5: '5. Regles de disseny', a6: '6. Tall làser', repte: '🏁 Repte', repas: '🔁 Repàs'};
+
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+$('#dlgFig').addEventListener('click', e => { if (e.target === $('#dlgFig')) $('#dlgFig').close(); });
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra una resposta</button></div><div class="r" hidden><b>R:</b> ${x.r}</div></div></li>`;
+  }).join('');
+  const rtx = R.map(([a, b]) => a === b ? a : `${a} ${b - a === 1 ? 'i' : 'a'} ${b}`).join(', ');
+  const tit = d.dataset.tit || (d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom);
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt && !d.dataset.tit ? B.nom + (/^ex/.test(bloc) ? `: ${rtx}` : '') + ' - ' : ''}${sel.length === 1 ? '1 exercici. Fes-lo' : sel.length + ' exercicis. Fes-los'} a la llibreta i després comprova la resposta.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra una resposta' : '🙈 Amaga la resposta';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible = e => !e.closest('.vista').hidden;
+const tx = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}">${s}</text>`;
+const copia = (b, t) => { const ok = () => { const v = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = '✔ Copiat'; setTimeout(() => b.textContent = v, 1600); };
+  const vell = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, vell); else vell(); };
+
+/* ---------- Jocs de classificar ---------- */
+$$('[data-joc]').forEach(d => {
+  const J = JOCS[d.dataset.joc]; let i = 0, ok = 0, fet = false; d.className = 'jocc';
+  function pinta() {
+    if (i >= J.l.length) {
+      d.innerHTML = `<div class="jof"><span class="emo" aria-hidden="true">${ok === J.l.length ? '🏆' : '👏'}</span><div><b>${ok} de ${J.l.length} a la primera</b><p>${ok === J.l.length ? 'Perfecte!' : 'Torna-ho a provar i intenta fer-les totes bé.'}</p><button type="button" class="boto prim">↺ Torna a començar</button></div></div>`;
+      d.querySelector('button').onclick = () => { i = ok = 0; pinta(); }; return;
+    }
+    const [t, f, r, e] = J.l[i]; fet = false; let primer = true;
+    d.innerHTML = `<div class="joi">${/\.(jpg|svg)$/.test(f) ? `<img src="${DIR}${f}" alt="">` : f.startsWith('<svg') ? f : `<span aria-hidden="true">${f}</span>`}</div><div class="jod"><p class="jon"><span>${J.t}</span><span>${i + 1} de ${J.l.length}</span></p><p class="jot">${t}</p><div class="joo">${J.ops.map((o, k) => `<button type="button" class="boto" data-k="${k}">${o}</button>`).join('')}</div><p class="joe" aria-live="polite"></p><button type="button" class="boto prim seg1" hidden>${i + 1 < J.l.length ? 'Següent ▶' : 'Veure el resultat ▶'}</button></div>`;
+    const E = d.querySelector('.joe');
+    d.querySelectorAll('.joo button').forEach(b => b.onclick = () => {
+      if (fet) return; const be = +b.dataset.k === r; b.classList.add(be ? 'be' : 'mal');
+      if (be) { fet = true; if (primer) ok++; E.className = 'joe ok'; E.textContent = '✔ ' + e; d.querySelectorAll('.joo button').forEach(x => x.disabled = x !== b); d.querySelector('.seg1').hidden = false; }
+      else { primer = false; b.disabled = true; E.className = 'joe ko'; E.textContent = 'No és aquesta. Torna-ho a pensar.'; }
+    });
+    d.querySelector('.seg1').onclick = () => { i++; pinta(); };
+  }
+  pinta();
+});
+
+const nf = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const llisca = (id, f) => { const e = $(id); e.addEventListener('input', f); return e; };
+const sortida = (e, t) => { e.parentNode.querySelector('output').textContent = t; };
+
+/* ---------- Ordena el camí d'una peça ---------- */
+(function () {
+  const P = [['Tenir la idea i mesurar', 'Sense mides, no pots dissenyar res que encaixi.'], ['Dissenyar en CAD', 'Ja tens el model, però encara és dins el programa.'], ['Exportar el model (3MF o STL)', 'Ara el laminador el pot obrir.'], ['Laminar', 'El model ja està tallat en capes i convertit en ordres.'], ['Imprimir', 'La màquina segueix les ordres capa a capa.'], ['Provar i redissenyar', 'Gairebé mai no surt perfecta a la primera: la corregeixes i tornes al CAD.']];
+  let k; const O = $('#orO');
+  const pinta = () => $('#orL').innerHTML = P.map((p, i) => `<li class="${i < k ? 'ple' : ''}"><b>${i + 1}</b><span>${i < k ? p[0] : i === k ? 'Què hi va aquí?' : ''}</span></li>`).join('');
+  function inici() {
+    k = 0; pinta(); O.textContent = 'Toca el primer pas.';
+    $('#orB').innerHTML = [3, 0, 4, 2, 5, 1].map(i => `<button type="button" class="boto" data-i="${i}">${P[i][0]}</button>`).join('');
+    $$('#orB button').forEach(b => b.onclick = () => { const i = +b.dataset.i;
+      if (i !== k) { O.innerHTML = `<b>Encara no.</b> ${i > k ? 'Abans falta un altre pas.' : ''} Què necessites tenir fet per poder «${P[i][0].toLowerCase()}»?`; return; }
+      k++; b.remove(); pinta(); O.innerHTML = `<b>Bé!</b> ${P[i][1]}`; });
+  }
+  $('#orR').onclick = inici; inici();
+})();
+
+/* ---------- Mapa de bits i vectorial ---------- */
+(function () {
+  const pts = []; for (let i = 0; i < 12; i++) [[-.18, 100], [-.12, 128], [.12, 128], [.18, 100]].forEach(([a, r]) => { const t = (i + a * 1.35) * Math.PI / 6; pts.push([150 + r * Math.sin(t), 150 - r * Math.cos(t)]); });
+  const d = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z M190 150a40 40 0 1 0-80 0a40 40 0 1 0 80 0Z';
+  const pet = document.createElement('canvas'); pet.width = pet.height = 60; const q = pet.getContext('2d');
+  q.fillStyle = '#fff'; q.fillRect(0, 0, 60, 60); q.scale(.2, .2); q.fillStyle = '#f4cccc'; q.fill(new Path2D(d), 'evenodd'); q.strokeStyle = '#cc0000'; q.lineWidth = 5; q.stroke(new Path2D(d));
+  const c = $('#veC').getContext('2d'), z = llisca('#veZ', pinta);
+  function pinta() {
+    const v = +z.value, w = 300 / v, fx = 150 + 118 * (1 - 1 / v) * .98 * .42, fy = 150 - 118 * (1 - 1 / v) * .98, x = Math.min(300 - w, Math.max(0, fx - w / 2)), y = Math.min(300 - w, Math.max(0, fy - w / 2));
+    c.imageSmoothingEnabled = false; c.drawImage(pet, x / 5, y / 5, w / 5, w / 5, 0, 0, 300, 300);
+    $('#veS').innerHTML = `<rect width="300" height="300" fill="#fff"/><svg x="0" y="0" width="300" height="300" viewBox="${x} ${y} ${w} ${w}"><path d="${d}" fill="#f4cccc" fill-rule="evenodd" stroke="#cc0000" stroke-width="${v < 2 ? 5 : 5 / Math.sqrt(v)}"/></svg>`;
+    sortida(z, `x ${nf(v, v % 1 ? 1 : 0)}`);
+    $('#veO').innerHTML = v < 3 ? 'De lluny semblen iguals. Mou el control per acostar-t\'hi.' : v < 7 ? 'A l\'esquerra ja es veuen els <b>quadradets</b>. A la dreta, la vora continua neta.' : 'A l\'esquerra només hi ha píxels: <b>no hi ha cap línia per seguir</b>. A la dreta hi ha un contorn exacte, a qualsevol mida. El làser necessita el <b>vectorial</b>.';
+  }
+  pinta();
+})();
+
+/* ---------- Motor 3D petit: cares ordenades de lluny a prop ---------- */
+function vista3d(cv, o) {
+  const c = cv.getContext('2d'); let a = o.a, b = o.b, F = [], px = null;
+  const pinta = () => {
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), W = cv.width, H = cv.height;
+    const P = ([x, y, z]) => { const X = x * ca - y * sa, Y = x * sa + y * ca; return [X, Y * cb - z * sb, Y * sb + z * cb]; };
+    c.clearRect(0, 0, W, H); const L = [];
+    for (const f of F) { const p = f.p.map(P), n = [0, 0, 0]; p.forEach((u, i) => { const v = p[(i + 1) % p.length]; n[0] += (u[1] - v[1]) * (u[2] + v[2]); n[1] += (u[2] - v[2]) * (u[0] + v[0]); n[2] += (u[0] - v[0]) * (u[1] + v[1]); });
+      const m = Math.hypot(...n) || 1; if (n[1] / m > -.001) continue;
+      const l = Math.max(0, (-.35 * n[0] - .55 * n[1] + .76 * n[2]) / m); L.push([f.d !== undefined ? P(f.d)[1] : p.reduce((s, q) => s + q[1], 0) / p.length, p, l, f.c, f.v]); }
+    L.sort((u, v) => v[0] - u[0]);
+    for (const [, p, l, k, viu] of L) { const t = .5 + .55 * l; c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](W / 2 + (q[0]) * o.s, H * o.cy - q[2] * o.s)); c.closePath();
+      c.fillStyle = `rgb(${k.map(v => Math.min(255, Math.round(v * t))).join()})`; c.strokeStyle = viu ? 'rgba(60,0,0,.55)' : c.fillStyle; c.lineWidth = 1.2; c.fill(); c.stroke(); }
+  };
+  cv.addEventListener('pointerdown', e => { px = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!px) return; a += (e.clientX - px[0]) * .01; if (e.pointerType === 'mouse') b = Math.max(-.2, Math.min(1.4, b + (e.clientY - px[1]) * .008)); px = [e.clientX, e.clientY]; pinta(); });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => px = null));
+  return f => { F = f; pinta(); };
+}
+
+/* ---------- Extrusió i revolució ---------- */
+(function () {
+  const arc = (n, f) => [...Array(n + 1)].map((_, i) => f(i / n));
+  /* Perfils [r, z] en sentit antihorari */
+  const PF = [
+    ['L', [[4, 0], [30, 0], [30, 7], [11, 7], [11, 34], [4, 34]]],
+    ['Mig cercle', arc(16, t => [22 * Math.cos((t - .5) * Math.PI) + (t % 1 ? 0 : 0), 20 + 22 * Math.sin((t - .5) * Math.PI)]).map(([r, z]) => [Math.max(0, r), z])],
+    ['Got', [[0, 0], [15, 0], [21, 38], [18, 38], [12.6, 3.5], [0, 3.5]]],
+    ['Quadrat separat', [[15, 0], [27, 0], [27, 12], [15, 12]]],
+  ];
+  const M = [['Fes un <b>got</b>', 2, 1, 'El perfil del got gira al voltant de l\'eix i deixa el buit a dins.'], ['Fes un <b>escaire</b> per aguantar un prestatge', 0, 0, 'La L s\'estira i surt un escaire. L\'amplada és la llargada de l\'extrusió.'], ['Fes una <b>pilota</b>', 1, 1, 'Mig cercle que fa una volta sencera és una esfera.'], ['Fes una <b>anella</b>', 3, 1, 'Com que el perfil està separat de l\'eix, al mig hi queda un forat.']];
+  const pob = V => V.map(([r, z]) => `${r * 1.9 + 10} ${84 - z * 1.75}`).join('L');
+  $('#reP').innerHTML = PF.map(p => `<button type="button" aria-label="${p[0]}"><svg viewBox="0 0 76 92"><path d="M10 4v84" stroke="#000" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M${pob(p[1])}Z" fill="#e06666" stroke="#990000" stroke-width="2.5"/></svg></button>`).join('');
+  const bp = $$('#reP button'), bo = $$('#reO button'), A = llisca('#reA', pinta), mostra3 = vista3d($('#reC'), {a: .6, b: .42, s: 6.6, cy: .53});
+  const K = [235, 105, 105]; let p = 0, op = 1, m = 0;
+  function pinta() {
+    const V = PF[p][1], v = +A.value / 100, F = [];
+    if (op) { const N = Math.max(3, Math.round(48 * v)), T = v * 2 * Math.PI, Q = ([r, z], t) => [r * Math.cos(t), r * Math.sin(t), z - 18];
+      V.forEach((u, i) => { const w = V[(i + 1) % V.length]; if (u[0] === 0 && w[0] === 0) return; for (let k = 0; k < N; k++) { const s = k / N * T, e = (k + 1) / N * T; F.push({p: [Q(u, s), Q(u, e), Q(w, e), Q(w, s)], c: K}); } });
+      if (v < .995) { F.push({p: V.map(u => Q(u, 0)), c: [200, 60, 60], v: 1}); F.push({p: V.map(u => Q(u, T)).reverse(), c: [200, 60, 60], v: 1}); }
+    } else { const D = v * 50, n = Math.max(1, Math.ceil(D / 6)), Q = ([r, z], y) => [r - 15, y - D / 2, z - 18];
+      V.forEach((u, i) => { const w = V[(i + 1) % V.length]; for (let k = 0; k < n; k++) { const s = k / n * D, e = (k + 1) / n * D; F.push({p: [Q(u, s), Q(w, s), Q(w, e), Q(u, e)].reverse(), c: K}); } });
+      F.push({p: V.map(u => Q(u, 0)), c: K, v: 1}); F.push({p: V.map(u => Q(u, D)).reverse(), c: K, v: 1}); }
+    mostra3(F);
+    $('#reL').textContent = op ? 'Angle de gir' : 'Llargada'; sortida(A, op ? Math.round(v * 360) + '°' : Math.round(v * 50) + ' mm');
+    const q = M[m], okP = p === q[1], okO = op === q[2], ok = okP && okO && (!op || v > .99);
+    $('#reM').innerHTML = `🎯 ${q[0]} <span class="mini">(${m + 1} de ${M.length})</span>`;
+    $('#reR').innerHTML = ok ? `<b>✔ Ja la tens!</b> ${q[3]}` + (m < M.length - 1 ? ' <button type="button" class="boto prim" id="reN" style="margin-top:8px">Peça següent ▶</button>' : ' Has fet les quatre peces.') : okP && okO ? 'Gairebé. Falta fer la <b>volta sencera</b>.' : okP ? 'El perfil és bo. Prova l\'altra operació.' : okO ? 'L\'operació va bé, però amb un altre perfil.' : 'Encara no s\'hi assembla. Quin perfil es veuria si tallassis la peça?';
+    if (ok && m < M.length - 1) $('#reN').onclick = () => { m++; pinta(); };
+  }
+  bp.forEach((b, i) => b.onclick = () => { premut(bp, b); p = i; pinta(); }); bo.forEach((b, i) => b.onclick = () => { premut(bo, b); op = i; pinta(); });
+  premut(bp, bp[0]); premut(bo, bo[1]); pinta();
+})();
+
+/* ---------- Cadira: sumar o restar. Cubs de 5 cm: 9 x 9 x 19 ---------- */
+(function () {
+  const N = [9, 9, 19], id = (x, y, z) => x + 9 * y + 81 * z, bs = $$('#caM button'), mostra3 = vista3d($('#caC'), {a: .62, b: .4, s: 25, cy: .53});
+  const caixa = (x0, x1, y0, y1, z0, z1) => { const l = []; for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) for (let z = z0; z < z1; z++) l.push(id(x, y, z)); return l; };
+  const potes = [caixa(0, 1, 0, 1, 0, 8), caixa(8, 9, 0, 1, 0, 8), caixa(0, 1, 8, 9, 0, 8), caixa(8, 9, 8, 9, 0, 8)].flat();
+  const SU = [['Comença amb el seient.', caixa(0, 9, 0, 9, 8, 9)], ['Suma les quatre potes.', potes], ['Suma el respatller. Ja està!', caixa(0, 9, 8, 9, 9, 19)]];
+  const RE = [['Comença amb un bloc sencer.', []], ['Resta el bloc de damunt el seient.', caixa(0, 9, 0, 8, 9, 19)], ['Resta l\'espai entre les potes, de davant a darrere.', caixa(1, 8, 0, 9, 0, 8)], ['Resta l\'espai entre les potes, de costat a costat. Ja està!', caixa(0, 9, 1, 8, 0, 8)]];
+  let m = 0, k = 0; const fets = [0, 0], TOT = 1539;
+  function pinta() {
+    const S = m ? new Set(caixa(0, 9, 0, 9, 0, 19)) : new Set(), P = m ? RE : SU; let nou = new Set();
+    for (let i = 0; i <= k; i++) P[i][1].forEach(v => m ? S.delete(v) : S.add(v)); if (!m) nou = new Set(P[k][1]);
+    const F = [], hi = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < N[0] && y < N[1] && z < N[2] && S.has(id(x, y, z));
+    const C = [[1, 0, 0, [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]], [-1, 0, 0, [[0, 1, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1]]], [0, 1, 0, [[1, 1, 0], [0, 1, 0], [0, 1, 1], [1, 1, 1]]], [0, -1, 0, [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]], [0, 0, 1, [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]], [0, 0, -1, [[0, 1, 0], [1, 1, 0], [1, 0, 0], [0, 0, 0]]]];
+    S.forEach(v => { const x = v % 9, y = Math.floor(v / 9) % 9, z = Math.floor(v / 81); C.forEach(([a, b, c, q]) => { if (!hi(x + a, y + b, z + c)) F.push({p: q.map(([i, j, l]) => [x + i - 4.5, y + j - 4.5, z + l - 9.5]), d: [x - 4, y - 4, z - 9], c: nou.has(v) && k ? [241, 194, 80] : [235, 120, 120], v: 1}); }); });
+    mostra3(F);
+    $('#caP').innerHTML = `<b>Pas ${k + 1} de ${P.length}.</b> ${P[k][0]}`; const fi = k === P.length - 1; if (fi) fets[m] = 1;
+    $('#caS').disabled = fi;
+    const cad = 203, gast = m ? TOT : S.size, sob = m ? TOT - S.size : 0;
+    $('#caB').innerHTML = `<div><span>Material usat</span><i><u style="width:${gast / TOT * 100}%;background:#e06666"></u></i><b>${gast}</b></div><div><span>Material llevat</span><i><u style="width:${sob / TOT * 100}%;background:#999"></u></i><b>${sob}</b></div><p class="mini">En cubs de 5 cm de costat</p>`;
+    $('#caO').innerHTML = fets[0] && fets[1] ? `La peça és <b>la mateixa</b>: ${cad} cubs. A l'ordinador, tria el camí amb menys passos. A la realitat, sumar gasta ${cad} cubs i restar en gasta ${TOT}: <b>se'n llevarien ${Math.round((TOT - cad) / TOT * 100)} de cada 100</b>. Per això la impressió 3D fa menys retalls.` : fi ? 'Cadira acabada. Ara prova <b>l\'altre mètode</b> i compara.' : m ? 'Tot el que lleves són retalls.' : 'En groc, el que acabes de sumar.';
+  }
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); m = i; k = 0; pinta(); }); $('#caS').onclick = () => { k++; pinta(); }; $('#caR').onclick = () => { k = 0; pinta(); };
+  $('#caR').setAttribute('aria-label', 'Torna a començar'); premut(bs, bs[0]); pinta();
+})();
+
+/* ---------- Parts de la impressora ---------- */
+(function () {
+  const P = [
+    ['Bobines', 'El filament va enrotllat en bobines. Amb quatre bobines, la màquina pot canviar de color o de material tota sola.', 140, 42, [48, 14, 364, 84]],
+    ['Capçal i extrusor', 'Uns rodets empenyen el filament cap avall, i una resistència el fon.', 268, 178, [204, 144, 74, 66]],
+    ['Broquet', 'És la punta per on surt el plàstic fos. El forat fa 0,4 mm.', 268, 226, [226, 208, 30, 22]],
+    ['Ventilador', 'Refreda el plàstic tot d\'una que surt perquè mantengui la forma.', 180, 190, [186, 168, 24, 34]],
+    ['Placa calenta', 'Base que s\'escalfa perquè la primera capa s\'hi aferri. Es treu i es doblega per desenganxar la peça.', 366, 304, [96, 292, 268, 26]],
+    ['Eixos', 'El capçal es mou a dreta i esquerra (X) i endavant i enrere (Y). La placa baixa a cada capa (Z).', 100, 172, [84, 158, 292, 22]],
+    ['Cambra tancada', 'Manté la temperatura, protegeix les mans i retén fums. Un filtre de carbó actiu ajuda a netejar l\'aire.', 410, 250, [56, 122, 348, 304]],
+    ['Pantalla', 'S\'hi veuen el temps que falta i els avisos. Des d\'aquí també la pots aturar.', 380, 118, [306, 102, 100, 32]],
+  ];
+  let s = '<rect x="48" y="16" width="364" height="80" rx="8" fill="#efefef" stroke="#000" stroke-width="3"/>';
+  ['#cc0000', '#ffffff', '#1155cc', '#434343'].forEach((c, i) => { const x = 94 + i * 91; s += `<circle cx="${x}" cy="56" r="33" fill="${c}" stroke="#000" stroke-width="3"/><circle cx="${x}" cy="56" r="22" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/><circle cx="${x}" cy="56" r="11" fill="#d9d9d9" stroke="#000" stroke-width="3"/>`; });
+  s += '<path d="M44 98h372v350H44z" fill="#595959" stroke="#000" stroke-width="3"/><path d="M58 448v12h36v-12zM366 448v12h36v-12z" fill="#000"/><rect x="60" y="138" width="340" height="286" fill="#fdf6f6" stroke="#000" stroke-width="3"/><rect x="310" y="105" width="92" height="26" rx="3" fill="#d9ead3" stroke="#000" stroke-width="2.5"/><path d="M320 113h40M320 122h26" stroke="#38761d" stroke-width="3"/>';
+  s += '<path d="M150 98C150 120 238 116 240 150" fill="none" stroke="#cc0000" stroke-width="4"/><rect x="66" y="162" width="328" height="13" fill="#b7b7b7" stroke="#000" stroke-width="2"/><path d="M84 180v236M376 180v236" stroke="#b7b7b7" stroke-width="7"/><path d="M84 180v236M376 180v236" stroke="#000" stroke-width="1" stroke-dasharray="3 4"/>';
+  s += '<rect x="212" y="150" width="58" height="56" rx="4" fill="#434343" stroke="#000" stroke-width="3"/><path d="M190 172h22v26h-22z" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/><path d="M194 178l14 14m0-14l-14 14" stroke="#000" stroke-width="2"/><path d="M230 206h22v9l-8 12h-6l-8-12z" fill="#f1c232" stroke="#000" stroke-width="2.5"/>';
+  for (let y = 292; y > 232; y -= 7) { const w = 34 + Math.sin((292 - y) / 60 * Math.PI) * 26; s += `<rect x="${230 - w}" y="${y - 7}" width="${w * 2}" height="7" rx="3" fill="#e06666" stroke="#990000" stroke-width="1.2"/>`; }
+  s += '<rect x="238" y="226" width="6" height="8" fill="#e06666"/><rect x="100" y="293" width="260" height="10" fill="#7f6000" stroke="#000" stroke-width="2"/><rect x="108" y="303" width="244" height="12" fill="#434343" stroke="#000" stroke-width="2"/><path d="M84 309h24M352 309h24" stroke="#000" stroke-width="6"/><path d="M230 326v52m-10-12l10 12 10-12" fill="none" stroke="#000" stroke-width="3"/><text x="244" y="358" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">Z</text>';
+  s += '<rect class="hl" id="imH" rx="5"/>' + P.map((p, i) => `<g class="num" data-i="${i}"><circle cx="${p[2]}" cy="${p[3]}" r="14" fill="#cc0000" stroke="#fff" stroke-width="2.5"/>${tx(p[2], p[3] + 5.5, i + 1, {c: '#fff', fs: 16})}</g>`).join('');
+  $('#imS').innerHTML = s; $('#imB').innerHTML = P.map((p, i) => `<button type="button" class="boto"><span>${i + 1}</span>${p[0]}</button>`).join('');
+  const bs = $$('#imB button'), tria = i => { premut(bs, bs[i]); const h = $('#imH'), [x, y, w, a] = P[i][4]; Object.entries({x, y, width: w, height: a}).forEach(([k, v]) => h.setAttribute(k, v)); $('#imO').innerHTML = `<b>${P[i][0]}.</b> ${P[i][1]}`; };
+  bs.forEach((b, i) => b.onclick = () => tria(i)); $$('#imS .num').forEach(g => g.addEventListener('click', () => tria(+g.dataset.i))); tria(2);
+})();
+
+/* ---------- Laminador ---------- */
+(function () {
+  const M = [
+    ['Prototip', 'Vols comprovar la mida <b>avui mateix</b>. Ha de ser ràpid i gastar poc.', (h, w, f, t) => t > 45 ? (h < .2 ? 'Tarda massa. Per provar una mida no fan falta capes tan fines.' : 'Encara gasta massa. Lleva farciment o parets: només has de comprovar la mida.') : 'Ràpid i amb poc plàstic. Per comprovar una mida, basta.', (h, w, f, t) => t <= 45],
+    ['Peça forta', 'És un ganxo que ha d\'<b>aguantar pes</b> cada dia.', (h, w, f) => w < 4 ? 'Massa fluixa. Puja primer les <b>parets</b>: fan més que el farciment.' : f < 20 ? 'Les parets van bé, però l\'interior és molt buit. Puja una mica el farciment.' : f > 50 ? 'Aguantaria, però malgastes plàstic i temps. Amb un 20 a 50 % n\'hi ha prou.' : h < .16 ? 'És forta, però amb capes tan fines tarda massa.' : 'Moltes parets i farciment moderat: forta sense malgastar plàstic.', (h, w, f) => w >= 4 && f >= 20 && f <= 50 && h >= .16],
+    ['Figura', 'És un regal: es veurà de prop i <b>no ha d\'aguantar res</b>.', (h, w, f) => h > .12 ? 'Es veuen massa els graons a la corba. Fes les capes més fines.' : f > 20 ? 'Molt bon acabat, però el farciment no es veu. En pots posar menys.' : 'Capes fines i interior gairebé buit: acabat suau sense malgastar plàstic.', (h, w, f) => h <= .12 && f <= 20],
+  ];
+  $('#laM').innerHTML = M.map(m => `<button type="button">${m[0]}</button>`).join(''); const bs = $$('#laM button'); let m = 0;
+  const H = llisca('#laH', pinta), W = llisca('#laW', pinta), F = llisca('#laF', pinta);
+  function pinta() {
+    const h = +H.value, w = +W.value, f = +F.value; sortida(H, nf(h, 2) + ' mm'); sortida(W, w); sortida(F, f + ' %');
+    /* Corba de 6 mm de radi a 50 px per mm */
+    let s = '<rect width="300" height="300" fill="#fff"/>'; for (let z = 0; z < 6; z += h) { const r = Math.sqrt(Math.max(0, 36 - (z + h / 2) ** 2)) * 46; if (r < 4) break; s += `<rect x="-20" y="${(292 - (z + h) * 46).toFixed(1)}" width="${(r + 20).toFixed(1)}" height="${(h * 46).toFixed(1)}" rx="${Math.min(6, h * 23)}" fill="#e06666" stroke="#990000" stroke-width="1"/>`; }
+    $('#laV').innerHTML = s + '<path d="M276 292A276 276 0 0 0 0 16" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 5"/>';
+    /* Secció de 40 mm de costat a 7 px per mm */
+    const g = w * .42 * 7, a = 10, b = 290; s = `<rect width="300" height="300" fill="#fff"/><clipPath id="laC"><rect x="${a}" y="${a}" width="280" height="280"/></clipPath>`;
+    if (f >= 100) s += `<rect x="${a}" y="${a}" width="280" height="280" fill="#ea9999"/>`; else if (f) { const p = 2 * .42 / (f / 100) * 7 * Math.SQRT2; s += '<g clip-path="url(#laC)" stroke="#e06666" stroke-width="2.94">'; for (let x = -280; x < 580; x += p) s += `<path d="M${x + a} ${a}l280 280M${x + a} ${a}l-280 280"/>`; s += '</g>'; }
+    for (let i = 0; i < w; i++) { const e = a + (i + .5) * 2.94; s += `<rect x="${e}" y="${e}" width="${300 - 2 * e}" height="${300 - 2 * e}" fill="none" stroke="${i % 2 ? '#cc0000' : '#990000'}" stroke-width="2.94"/>`; } $('#laI').innerHTML = s;
+    const vp = 3.8 * w, v = vp + (40 - vp) * f / 100, gr = v * 1.24, t = Math.round((v * 1000 / (50 * h) + 60 / h * 4) / 60);
+    $('#laT').textContent = t >= 60 ? `${Math.floor(t / 60)} h ${t % 60} min` : t + ' min'; $('#laG').textContent = Math.round(gr) + ' g';
+    const ok = M[m][3](h, w, f, t); $('#laQ').innerHTML = M[m][1]; $('#laO').innerHTML = (ok ? '<b>✔ Bona configuració.</b> ' : '<b>Encara no.</b> ') + M[m][2](h, w, f, t);
+  }
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); m = i; pinta(); }); bs[0].click();
+})();
+
+/* ---------- Propietats dels filaments (Bambu Lab) ---------- */
+(function () {
+  const K = {PLA: '#cc0000', PETG: '#1155cc', TPU: '#38761d', ABS: '#666666', ASA: '#434343'};
+  const M = [
+    ['🔨 Aguanta els cops', {PLA: 26.6, PETG: 52.7, TPU: 125.2, ABS: 39.3, ASA: 41}, ' kJ/m²', 'Guanya el <b>TPU</b>: com que és flexible, absorbeix el cop en lloc de rompre\'s. Dels rígids, el millor és el <b>PETG</b>.'],
+    ['🏗️ Aguanta la força', {PLA: 76, PETG: 65, TPU: 0, ABS: 62, ASA: 65}, ' MPa', 'Guanya el <b>PLA</b>. A temperatura ambient és el que aguanta més força abans de cedir. El TPU no hi juga: es doblega, i per a això serveix.'],
+    ['🔥 Aguanta la calor', {PLA: 57, PETG: 69, TPU: 0, ABS: 87, ASA: 100}, ' °C', 'Guanya l\'<b>ASA</b>. El <b>PLA</b>, que abans guanyava, ara és el darrer dels rígids.'],
+  ];
+  $('#prM').innerHTML = M.map(m => `<button type="button" class="boto">${m[0]}</button>`).join('');
+  $('#prB').innerHTML = Object.keys(K).map(k => `<div data-k="${k}"><b>${k}</b><i><u style="background:${K[k]}"></u></i><span></span></div>`).join('');
+  const bs = $$('#prM button'); bs.forEach((b, i) => b.onclick = () => { premut(bs, b); const m = M[i], mx = Math.max(...Object.values(m[1])); $$('#prB div').forEach(d => { const v = m[1][d.dataset.k]; d.querySelector('u').style.width = v / mx * 100 + '%'; d.querySelector('span').textContent = v ? String(v).replace('.', ',') + m[2] : 'flexible'; d.className = v === mx ? 'guany' : ''; }); $('#prO').innerHTML = m[3]; }); bs[0].click();
+})();
+
+/* ---------- La prova de la calor ---------- */
+(function () {
+  const F = [['PLA', 57, '#cc0000'], ['PETG', 69, '#1155cc'], ['ABS', 87, '#666666'], ['ASA', 100, '#434343']], L = [['🏫 Aula', 25], ['🚗 Tauler de cotxe al sol', 65], ['🍽️ Rentavaixelles', 70], ['☕ Aigua bullint', 100]];
+  $('#clB').innerHTML = L.map(l => `<button type="button" class="boto">${l[0]}: ${l[1]} °C</button>`).join(''); const bs = $$('#clB button'), T = llisca('#clT', pinta);
+  function pinta() {
+    const t = +T.value; sortida(T, t + ' °C'); bs.forEach((b, i) => b.setAttribute('aria-pressed', L[i][1] === t)); let s = '<rect x="14" y="10" width="40" height="356" fill="#d9d9d9" stroke="#000" stroke-width="3"/>';
+    F.forEach(([n, h, c], i) => { const y = 38 + i * 88, k = Math.max(0, Math.min(1, (t - h + 8) / 14)), d = k * 34, x = 330 - k * 14; s += `<path d="M54 ${y}Q210 ${y} ${x} ${y + d}" fill="none" stroke="#000" stroke-width="19"/><path d="M54 ${y}Q210 ${y} ${x - 2} ${y + d}" fill="none" stroke="${c}" stroke-width="13"/><path d="M${x - 14} ${y + d + 8}v10" stroke="#000" stroke-width="3"/><path d="M${x - 28} ${y + d + 18}h28l5 24h-38z" fill="#f1c232" stroke="#000" stroke-width="2.5"/>${tx(76, y + 32, n, {a: 'start', fs: 18, c})}${tx(360, y + 8, t >= h ? '✘ Cedeix' : t >= h - 8 ? '⚠ Al límit' : '✔ Aguanta', {a: 'start', fs: 15, c: t >= h ? '#990000' : t >= h - 8 ? '#7f6000' : '#38761d'})}`; });
+    $('#clS').innerHTML = s; const b = F.filter(f => t < f[1]).map(f => f[0]);
+    $('#clO').innerHTML = b.length === 4 ? 'A aquesta temperatura <b>les quatre aguanten</b>. Per això el PLA va bé per a gairebé tot el que feim a classe.' : b.length ? `Aguanten: <b>${b.join(' i ').replace(/ i (?=.* i )/g, ', ')}</b>. La resta s'estova i el pes la doblega.` : 'No n\'aguanta cap. Per a l\'aigua bullint calen altres materials, com el metall o la ceràmica.';
+  }
+  bs.forEach((b, i) => b.onclick = () => { T.value = L[i][1]; pinta(); }); pinta();
+})();
+
+/* ---------- Voladís: capes de 0,2 mm i línies de 0,4 mm ---------- */
+(function () {
+  const A = llisca('#voA', pinta);
+  function pinta() {
+    const a = +A.value, d = .2 * Math.tan(a * Math.PI / 180), air = Math.min(1, d / .4), e = 88, n = 9, x0 = 24; let s = '';
+    const amp = Math.min(e, 330 / ((n - 1) * d + .8 + .01)), h = 26, w = h * 2, dx = h * Math.tan(a * Math.PI / 180);
+    const N = Math.max(4, Math.min(9, 1 + Math.floor((400 - w * 2) / Math.max(dx, .01))));
+    s += '<rect x="10" y="308" width="440" height="16" fill="#595959" stroke="#000" stroke-width="2"/>';
+    for (let i = 0; i < N; i++) { const x = x0 + i * dx, y = 308 - (i + 1) * h, cau = air > .75 && i ? Math.min(12, i * 4) : 0; for (let j = 0; j < 2; j++) s += `<rect x="${x + j * w}" y="${y}" width="${w}" height="${h}" rx="12" fill="#e06666" stroke="#990000" stroke-width="2" ${cau && j ? `transform="rotate(${cau} ${x + w} ${y + h / 2})"` : ''}/>`; if (i && dx > 1) s += `<path d="M${x + 2 * w - Math.min(dx, w)} ${y + h}h${Math.min(dx, w)}" stroke="#f1c232" stroke-width="6"/>`; }
+    $('#voS').innerHTML = s; sortida(A, a + '°'); const p = Math.round(air * 100);
+    $('#voR').textContent = `Línia a l'aire: ${p} %`;
+    $('#voO').innerHTML = a === 0 ? 'La paret és vertical: cada capa cau exactament damunt l\'anterior.' : a < 45 ? '<b>✔ Sense suports.</b> Cada línia té més de la meitat recolzada en la capa de davall. En groc, el tros a l\'aire.' : a === 45 ? '<b>⚠ Just al límit.</b> Mitja línia recolzada i mitja a l\'aire. D\'aquí surt la regla dels 45°.' : a < 60 ? '<b>⚠ Hi calen suports.</b> Més de la meitat de la línia és a l\'aire i la part de davall sortirà lletja.' : '<b>✘ Cau.</b> Gairebé no es recolza en res. Posa-hi suports o redissenya la peça.';
+  }
+  pinta();
+})();
+
+/* ---------- Orientació i resistència ---------- */
+(function () {
+  const bs = $$('#oriM button'); let m = 0, k = 0, raf = 0;
+  const g = 'M170 40H230V210A50 50 0 0 0 330 210V190H375V215A98 98 0 0 1 170 215Z';
+  function pinta(t) {
+    k = t; let l = ''; if (m === 0) for (let y = 40; y < 330; y += 9) l += `<path d="M150 ${y}H400"/>`; else for (let i = 5; i < 60; i += 9) { l += `<path d="M${170 + i} 40V212A${98 - i * .8} ${98 - i * .8} 0 0 0 ${375 - i * .75} 212V188"/>`; }
+    const cos = (id, r) => `<clipPath id="${id}"><rect x="100" y="${r[0]}" width="320" height="${r[1]}"/></clipPath>`, tros = (id, tr) => `<g clip-path="url(#${id})" ${tr || ''}><path d="${g}" fill="#e06666" stroke="#000" stroke-width="3.5"/><clipPath id="${id}g"><path d="${g}"/></clipPath><g clip-path="url(#${id}g)" fill="none" stroke="#990000" stroke-width="2">${l}</g></g>`;
+    const romp = m === 0 && t > .3, c = romp ? (t - .3) / .7 : 0, dy = c * c * 60;
+    const pes = `<g transform="translate(0 ${romp ? dy : 0})"><path d="M280 262v72" stroke="#000" stroke-width="4"/><path d="M252 334h56l12 46h-80z" fill="#f1c232" stroke="#000" stroke-width="3"/>${tx(280, 364, '10 kg', {fs: 17})}</g>`;
+    $('#oriS').innerHTML = `<defs>${cos('oa', [30, 103])}${cos('ob', [133, 200])}</defs><rect x="120" y="14" width="160" height="26" fill="#d9d9d9" stroke="#000" stroke-width="3"/>` + (romp ? tros('oa') + tros('ob', `transform="translate(0 ${dy}) rotate(${-c * 6} 200 133)"`) : `<g>${tros('oa')}${tros('ob')}</g>`) + (t ? pes : '') + (t >= 1 ? tx(60, 190, m ? '✔' : '✘', {fs: 60, c: m ? '#38761d' : '#cc0000'}) : '');
+    $('#oriO').innerHTML = t < 1 ? (m ? 'Les línies <b>segueixen la forma</b> del ganxo. Què creus que passarà?' : 'Les capes són <b>horitzontals</b>, una damunt l\'altra. Què creus que passarà?') : m ? '<b>Aguanta.</b> El pes estira les línies de plàstic en el sentit de la llargada, i són contínues. A més, ajagut no necessita suports.' : '<b>Es romp entre dues capes.</b> El pes les estira per separar-les, i la unió entre capes és la part més feble.';
+  }
+  $('#oriP').onclick = () => { cancelAnimationFrame(raf); if (QUIET) return pinta(1); const t0 = performance.now(); const f = n => { const t = Math.min(1, .01 + (n - t0) / 900); pinta(t); if (t < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  bs.forEach((b, i) => b.onclick = () => { cancelAnimationFrame(raf); premut(bs, b); m = i; pinta(0); }); bs[0].click();
+})();
+
+/* ---------- Folgança eix i forat: el forat imprès surt 0,1 mm més petit ---------- */
+(function () {
+  const D = llisca('#foD', pinta);
+  function pinta() {
+    const d = +(+D.value).toFixed(1), f = +(d - 8).toFixed(1), real = d - .1, q = real - 8, e = 9, R = 84, r2 = R + q / 2 * e * 9; sortida(D, nf(d) + ' mm');
+    const st = q < 0 ? 0 : f < .2 ? 1 : f <= .3 ? 2 : f <= .5 ? 3 : 4, C = ['#990000', '#7f6000', '#38761d', '#7f6000', '#990000'][st];
+    const cx = 160, cy = 160, dy = st >= 2 ? Math.max(0, r2 - R) : 0;
+    $('#foS').innerHTML = `<rect x="30" y="30" width="260" height="260" fill="#e06666" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r2.toFixed(1)}" fill="#fff" stroke="#990000" stroke-width="2.5"/>` + (st === 0 ? `<circle cx="378" cy="160" r="${R * .8}" fill="#b7b7b7" stroke="#000" stroke-width="3"/>${tx(378, 166, 'Ø 8 mm', {fs: 17})}${tx(160, 166, 'No hi cap', {fs: 20, c: '#990000'})}` : `<circle cx="${cx}" cy="${cy + dy}" r="${R}" fill="#b7b7b7" stroke="#000" stroke-width="3"/><path d="M${cx - 12} ${cy + dy}h24M${cx} ${cy + dy - 12}v24" stroke="#000" stroke-width="2"/>${tx(378, 130, 'Folgança', {fs: 17})}${tx(378, 172, nf(f) + ' mm', {fs: 32, c: C})}${tx(160, 312, 'Dibuix exagerat', {fs: 14, fw: 400, c: '#595959'})}`);
+    $('#foR').textContent = ['✘ No entra', '⚠ Entra forçat i no gira', '✔ Entra i gira bé', '⚠ Gira, però una mica fluix', '✘ Balla massa'][st]; $('#foR').style.color = C;
+    $('#foO').innerHTML = ['El forat imprès ha sortit una mica més petit que el dibuix. Amb la mateixa mida que l\'eix, no hi cap.', 'Pot servir per a una unió fixa, a pressió. Per girar, li falta espai.', 'Has deixat la folgança que toca: <b>entre 0,2 i 0,3 mm</b>.', 'Funciona per a mecanismes senzills, però perd precisió.', 'L\'eix es mou dins el forat. En un engranatge, les dents no encaixarien.'][st];
+  }
+  pinta();
+})();
+
+/* ---------- Pestanya i ranura: el làser eixampla la ranura 0,1 mm ---------- */
+(function () {
+  const G = [2.8, 3, 3.2], D = llisca('#enD', pinta); $('#enP').innerHTML = ['Planxa A', 'Planxa B', 'Planxa C'].map(t => `<button type="button">${t}</button>`).join(''); const bs = $$('#enP button'); let g = 0;
+  function pinta() {
+    const d = +(+D.value).toFixed(1), t = G[g], q = +(d + .1 - t).toFixed(2), E = 40, w = (d + .1) * E, p = t * E, x = 190; sortida(D, nf(d) + ' mm');
+    const st = q < -.01 ? 0 : q <= .11 ? 1 : q <= .21 ? 2 : 3, C = ['#990000', '#38761d', '#7f6000', '#990000'][st], y = st === 0 ? 22 : 92;
+    $('#enS').innerHTML = `<path d="M20 200H${x - w / 2}V292H${x + w / 2}V200H360V310H20Z" fill="#e6c48f" stroke="#000" stroke-width="3"/><path d="M${x - p / 2} ${y}h${p}v${st === 0 ? 176 : 198}h-${p}z" fill="#c99a56" stroke="#000" stroke-width="3" ${st === 3 ? `transform="rotate(${Math.min(5, q * 9)} ${x} 290)"` : ''}/>${tx(x, y + 44, nf(t) + ' mm', {fs: 20, c: '#fff'})}${tx(82, 262, 'Ranura', {fs: 17})}${tx(x + 82, y + 44, 'Pestanya', {a: 'start', fs: 17})}`;
+    $('#enG').innerHTML = `📏 El peu de rei marca <b>${nf(t)} mm</b>`; $('#enR').style.color = C; $('#enR').textContent = ['✘ No entra', '✔ Encaixa', '⚠ Una mica fluix: caldrà cola', '✘ Balla'][st];
+    $('#enO').innerHTML = [`La ranura és més estreta que la planxa.`, d === t ? 'Has fet servir el <b>gruix real</b>, no el de l\'etiqueta. El kerf hi deixa l\'espai just.' : 'Queda molt ajustat, a pressió. Prova-ho abans en un retall.', 'El làser es menja un poc de fusta i la ranura queda més ampla que el dibuix.', 'La caixa quedaria torta. Mesura la planxa i torna-ho a dibuixar.'][st];
+  }
+  bs.forEach((b, i) => b.onclick = () => { premut(bs, b); g = i; D.value = 3; pinta(); }); bs[0].click();
+})();
+
+/* ---------- Llista de comprovació ---------- */
+(function () {
+  const L = ['La peça té una cara plana per recolzar-se.', 'No hi ha voladissos de més de 45°, o hi he posat suports.', 'Totes les parets fan 1,2 mm o més.', 'He deixat folgança on ha d\'encaixar.', 'El pes no estira les capes per separar-les.', 'He mirat el temps i els grams al laminador.', 'El professorat hi ha donat el vistiplau.'];
+  $('#reLl').innerHTML = L.map(t => `<li><label><input type="checkbox"><span>${t}</span></label></li>`).join('');
+  const f = () => { const n = $$('#reLl input:checked').length; $('#reLo').className = 'nota' + (n === L.length ? ' ok' : ''); $('#reLo').textContent = n === L.length ? '✔ Ja la pots enviar!' : `${n} de ${L.length} comprovacions fetes.`; };
+  $('#reLl').addEventListener('change', f); f();
+})();
+
+mostra();
+</script>
+<script src="../lib/unitat.js" data-fotos="unitat-disseny-fabricacio-digital/" data-sense="repas"></script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>
