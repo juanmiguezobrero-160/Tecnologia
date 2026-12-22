@@ -55,7 +55,7 @@
   .boto.prim:hover{background:var(--c)}
 
   /* ---------- Aparador: llista d'unitats i foto gran ---------- */
-  .aparador{display:grid;grid-template-columns:minmax(340px,31%) minmax(0,1fr);min-height:max(700px,calc(100vh - 262px));border-bottom:var(--bt) solid var(--ink);background:#fff}
+  .aparador{display:grid;grid-template-columns:minmax(340px,31%) minmax(0,1fr);min-height:max(700px,calc(100vh - 82px));border-bottom:var(--bt) solid var(--ink);background:#fff}
   .index{display:flex;flex-direction:column;border-right:var(--bt) solid var(--ink)}
   .titol{padding:20px 20px 14px 3vw}
   h1{margin:0;font-size:46px;line-height:.98;font-weight:300;letter-spacing:-.03em;color:var(--c)}
@@ -157,43 +157,6 @@
   }
   @media (max-width:560px){.explica p{min-height:8.7em}}
 
-  /* ---------- Accés al taller de simuladors ---------- */
-  .taller{display:grid;grid-template-columns:minmax(340px,31%) minmax(0,1fr);min-height:180px;background:#fff;text-decoration:none;border-bottom:var(--bt) solid var(--ink)}
-  .taller:focus-visible{outline-offset:-5px}
-  .porta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:16px 20px 18px 3vw;background:var(--t);border-right:var(--bt) solid var(--ink);line-height:1.35}
-  .porta strong{font-size:29px;line-height:1;letter-spacing:-.025em;color:var(--c)}
-  .porta strong span{font-weight:300}
-  .entra{margin-top:2px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-  .taller:hover .entra{color:var(--s)}
-  .mostres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--bt);background:var(--ink)}
-  .mostres>span{display:grid;place-items:center;background:#fff 0 0/16px 16px;background-image:linear-gradient(#f6e9e9 1px,transparent 1px),linear-gradient(90deg,#f6e9e9 1px,transparent 1px)}
-  .mostres svg{display:block;width:100%;max-width:240px;height:auto;padding:4px 8px;stroke:#000;stroke-width:2.5;stroke-linejoin:round;fill:none}
-  .mostres .f0{fill:#fff}.mostres .f1{fill:var(--t)}.mostres .f2{fill:var(--s)}.mostres .f3{fill:var(--t3);stroke:none}.mostres .f4{fill:#000}.mostres .sense{stroke:none}
-  .mostres .gira{animation:gira 14s linear infinite}
-  .mostres .contra{animation-duration:8s;animation-direction:reverse}
-  .mostres .llum{fill:var(--t3);stroke:none;opacity:0;transition:opacity .3s}
-  .mostres .bombeta{fill:var(--t);transition:fill .3s}
-  .mostres .corrent{stroke:var(--s);stroke-width:4;stroke-dasharray:9 9;opacity:0;animation:corrent .6s linear infinite}
-  .mostres .puja{animation:puja 3.2s ease-in-out infinite alternate}
-  .mostres .prem{animation:prem 3.2s ease-in-out infinite alternate}
-  .mostres .banda{fill:var(--s);animation:banda 4s steps(1) infinite}
-  .mostres .b2{fill:#000;animation-delay:-1s}.mostres .b3{fill:var(--deep);animation-delay:-2s}.mostres .b4{fill:#f1c232;animation:none}
-  .mostres *{animation-play-state:paused!important}
-  .taller:is(:hover,:focus-visible,.viu) .mostres *{animation-play-state:running!important}
-  .taller:is(:hover,:focus-visible,.viu) .llum{opacity:.75}
-  .taller:is(:hover,:focus-visible,.viu) .corrent{opacity:1}
-  .taller:is(:hover,:focus-visible,.viu) .bombeta{fill:var(--s)}
-  @keyframes gira{to{transform:rotate(360deg)}}
-  @keyframes corrent{to{stroke-dashoffset:-18}}
-  @keyframes puja{to{transform:translateY(-26px)}}
-  @keyframes prem{to{transform:translateY(40px)}}
-  @keyframes banda{0%{fill:var(--s)}25%{fill:#000}50%{fill:#f1c232}75%{fill:var(--deep)}}
-  @media (max-width:860px){
-    .taller{display:block;border-top:var(--bt) solid var(--ink)}
-    .porta{border-right:0;border-bottom:var(--bt) solid var(--ink);padding:20px 16px 22px}
-  }
-  @media (max-width:560px){.mostres{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
   footer{margin-top:auto;background:var(--ink);color:#fff}
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
@@ -236,17 +199,6 @@
   <section class="escena" id="escena" aria-live="polite"></section>
 </main>
 
-<!-- Accés al taller de simuladors: els dibuixos es mouen en passar-hi per damunt -->
-<a class="taller" id="taller" href="../index.html">
-  <span class="porta"><strong><span>Taller de</span> simuladors</strong><span>Mou, munta i prova sense por d'espatllar res.</span><span class="entra">Entra al taller</span></span>
-  <span class="mostres" aria-hidden="true">
-    <span><svg viewBox="0 0 240 160"><g transform="translate(88 80)"><g class="gira"><path class="f1" d="M46.9 -5.7L63.5 -4.0L63.5 4.0L46.9 5.7L44.7 15.2L58.9 23.9L55.5 31.1L39.7 25.5L33.7 33.1L42.7 47.1L36.5 52.1L24.8 40.2L16.0 44.4L18.0 61.0L10.2 62.8L4.9 46.9L-4.9 46.9L-10.2 62.8L-18.0 61.0L-16.0 44.4L-24.8 40.2L-36.5 52.1L-42.7 47.1L-33.7 33.1L-39.7 25.5L-55.5 31.1L-58.9 23.9L-44.7 15.2L-46.9 5.7L-63.5 4.0L-63.5 -4.0L-46.9 -5.7L-44.7 -15.2L-58.9 -23.9L-55.5 -31.1L-39.7 -25.5L-33.7 -33.1L-42.7 -47.1L-36.5 -52.1L-24.8 -40.2L-16.0 -44.4L-18.0 -61.0L-10.2 -62.8L-4.9 -46.9L4.9 -46.9L10.2 -62.8L18.0 -61.0L16.0 -44.4L24.8 -40.2L36.5 -52.1L42.7 -47.1L33.7 -33.1L39.7 -25.5L55.5 -31.1L58.9 -23.9L44.7 -15.2Z"/><circle class="f0" r="30"/><path d="M0-30V30M-30 0H30"/><circle class="f2" r="9"/></g></g><g transform="translate(176 80)"><g class="gira contra"><path class="f2" d="M22.8 4.2L38.0 11.0L34.7 19.1L19.1 13.2L13.2 19.1L19.1 34.7L11.0 38.0L4.2 22.8L-4.2 22.8L-11.0 38.0L-19.1 34.7L-13.2 19.1L-19.1 13.2L-34.7 19.1L-38.0 11.0L-22.8 4.2L-22.8 -4.2L-38.0 -11.0L-34.7 -19.1L-19.1 -13.2L-13.2 -19.1L-19.1 -34.7L-11.0 -38.0L-4.2 -22.8L4.2 -22.8L11.0 -38.0L19.1 -34.7L13.2 -19.1L19.1 -13.2L34.7 -19.1L38.0 -11.0L22.8 -4.2Z"/><circle class="f0" r="8"/></g></g></svg></span>
-    <span><svg viewBox="0 0 240 160"><circle class="llum" cx="184" cy="66" r="46"/><path d="M48 70V32H184V52M184 92V130H48V86"/><path class="corrent" d="M48 70V32H184V52M184 92V130H48V86"/><path d="M30 70H66M39 86H57" stroke-width="5"/><rect class="f0" x="88" y="22" width="54" height="20"/><path class="bombeta" d="M168 84V64a16 16 0 0 1 32 0V84Z"/><path class="f0" d="M163 84H205V92H163Z"/></svg></span>
-    <span><svg viewBox="0 0 240 160"><path class="f3" d="M34 66H50V124H142V108H206V146H34Z"/><g class="puja"><path class="f3 sense" d="M143 100H205V145H143Z"/><path class="f4" d="M142 92H206V102H142Z"/><path class="f2" d="M134 84V70L148 66L158 50H190L202 66L216 70V84Z"/><path class="f0" d="M160 64L166 55H174V64ZM179 64V55H187L194 64Z"/><circle class="f4" cx="152" cy="85" r="7"/><circle class="f4" cx="198" cy="85" r="7"/></g><path d="M34 40V146H206V74M50 40V124H142V74" fill="none"/><g class="prem"><path class="f0 sense" d="M35.5 4H48.5V60H35.5Z"/><path class="f4" d="M35 58H49V67H35Z"/><path d="M42 58V24M30 24H54" stroke-width="4"/></g></svg></span>
-    <span><svg viewBox="0 0 240 160"><path d="M8 80H232" stroke-width="5"/><path class="f1" d="M54 58Q54 50 62 50H80Q86 50 90 56H150Q154 50 160 50H178Q186 50 186 58V102Q186 110 178 110H160Q154 110 150 104H90Q86 110 80 110H62Q54 110 54 102Z"/><path class="banda b1" d="M66 50H78V110H66Z"/><path class="banda b2" d="M97 56H109V104H97Z"/><path class="banda b3" d="M121 56H133V104H121Z"/><path class="banda b4" d="M164 50H174V110H164Z"/></svg></span>
-  </span>
-</a>
-
 <dialog class="guia" id="com-funciona" aria-labelledby="guia-titol">
   <header><h2 id="guia-titol"><b>Com funciona</b> una unitat?</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
   <div class="pas"><figure class="cap" id="captura"></figure>
@@ -255,7 +207,7 @@
   <nav class="numeros" id="numeros" aria-label="Passos"></nav>
 </dialog>
 
-<footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span></div></footer>
+<footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span><a id="taller" href="../index.html">Taller de simuladors</a></div></footer>
 
 <script>
 /* =================================================================
@@ -525,9 +477,6 @@ async function comprova(u) {
   } catch (e) { /* sense connexió o obert com a fitxer local: es queda com estava */ }
 }
 unitats.forEach(comprova);
-
-/* Al mòbil i a la tauleta no hi ha ratolí: els dibuixos del taller es mouen quan són a la vista */
-if (!ratoli.matches) new IntersectionObserver(e => { e[e.length - 1].target.classList.toggle("viu", e[e.length - 1].isIntersecting); }, { threshold: .3 }).observe(document.getElementById("taller"));
 
 /* ---------- Tutorial ----------
    img: captura de unitats/img/tutorial/ ; marca: [x, y, amplada, alçada] en % de la imatge */
