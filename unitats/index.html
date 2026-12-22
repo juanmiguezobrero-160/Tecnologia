@@ -265,7 +265,7 @@
    i s'activa sola quan s'hi publica.
    ================================================================= */
 const unitats = [
-  { udp: 1, recordatori: "Recordatori de 3r", titol: "Missió <b>Secure The Egg!</b>", curt: "Missió Secure The Egg!",
+  { udp: 1, recordatori: "Recordatori de 3r", titol: 'Missió <b><em lang="en">Secure The Egg!</em></b>', curt: "Missió Secure The Egg!", angles: "Secure The Egg!",
     text: "Una unitat per recordar com es treballa al taller, amb un repte: que un ou cru arribi intacte a terra des d'un pis d'altura. Repassaràs el procés de disseny, els plànols, el treball en equip, el pressupost, la memòria tècnica i l'exposició oral.",
     icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg" },
   { udp: 2, recordatori: "Recordatori de 3r", titol: "<b>Electricitat</b> i&nbsp;circuits elèctrics", curt: "Electricitat",
@@ -430,8 +430,8 @@ const fitxa = u => {
 /* Llista: primer les unitats del curs i després els projectes */
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
 const foto = u => "img/" + esc(u.foto);
-/* Les paraules amb guionet no es parteixen */
-const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, "")).replace(/\S+-\S+/g, '<em class="junt">$&</em>');
+/* Les paraules amb guionet no es parteixen; el que és en anglès (camp `angles`) va en cursiva */
+const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, "")).replace(/\S+-\S+/g, '<em class="junt">$&</em>').replace(u.angles, '<em lang="en">$&</em>');
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}${u.recordatori ? ` <small>${esc(u.recordatori)}</small>` : ""}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = [
   ["", u => !u.projecte],

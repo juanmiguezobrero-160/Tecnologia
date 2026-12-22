@@ -131,7 +131,7 @@ async function carrega() {
   $("blocs").innerHTML = blocs.map((b, i) => { const k = COLORS[b.c] || COLORS.portades;
     return `<section style="--c:${k[0]};--t:${k[1]};--s:${k[2]}"><header><h2>${esc(b.nom)}${b.nota ? `<small>${esc(b.nota)}</small>` : ""}</h2>
       <button class="boto" type="button" data-bloc="${i}" data-tanca="">Obre-ho tot</button><button class="boto" type="button" data-bloc="${i}" data-tanca="1">Bloqueja-ho tot</button></header>
-      <ul class="files">${b.files.map(f => `<li><button class="fila" type="button" role="switch" data-id="${esc(f.id)}"><span class="nom">${esc(f.nom)}</span><span class="paraula" aria-hidden="true"></span><span class="pal"></span></button></li>`).join("")}</ul></section>`; }).join("");
+      <ul class="files">${b.files.map(f => `<li><button class="fila" type="button" role="switch" data-id="${esc(f.id)}"><span class="nom">${esc(f.nom).replace("Secure The Egg!", '<em lang="en">$&</em>')}</span><span class="paraula" aria-hidden="true"></span><span class="pal"></span></button></li>`).join("")}</ul></section>`; }).join("");
 }
 
 /* ---------- Estat i canvis ---------- */
