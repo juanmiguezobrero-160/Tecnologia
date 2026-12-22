@@ -103,7 +103,17 @@
   .tessela .record{position:absolute;left:0;top:0;z-index:1;background:var(--t);color:var(--c);font-size:14px;line-height:1.2;padding:5px 10px;border:solid var(--ink);border-width:0 var(--bt) var(--bt) 0}
   .tessela .nom{font-weight:700}
   .tessela .nom small{display:block;margin-bottom:1px;font-size:12px;font-weight:300}
-/*VARIANT*/
+  /* En passar-hi, la foto s'encongeix dins un marc blanc i surten el número i el nom */
+  .tessela .num,.tessela .nom{position:absolute;z-index:2;opacity:0;transform:translateY(16px);transition:all .3s cubic-bezier(.2,.7,.3,1)}
+  .tessela .num{left:14px;bottom:70px;z-index:3}
+  .tessela .nom{left:12px;right:6px;top:calc(100% - 66px)}
+  .mosaic:not(.tactil) .tessela:is(:hover,.viva) img{left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 94px)}
+  .tessela:is(:hover,.viva) :is(.num,.nom),.tactil :is(.num,.nom){opacity:1;transform:none}
+  /* Pantalla tàctil: el número i el nom, sempre a la vista al peu de la foto */
+  .tactil .tessela img{height:calc(100% - 66px)}
+  .tactil .num{left:9px;bottom:57px}
+  .tactil .nom{left:0;right:0;top:auto;bottom:0;height:66px;padding:11px 6px 0 9px;background:#fff;border-top:var(--bt) solid var(--ink)}
+  .tactil .nom small{display:none}
   .tessela.tancada img{filter:grayscale(1) brightness(.6)}
   .tessela.tancada::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
   .benvinguda{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;background:var(--t);padding:10px 26px}
@@ -112,7 +122,7 @@
   .benvinguda p{margin:0;font-size:16px;line-height:1.35;text-wrap:pretty}
   @media (max-width:1100px){
     .benvinguda{padding:8px 18px}
-    .mosaic h3{padding:5px 8px 4px;font-size:13px;letter-spacing:-.01em}
+    .mosaic h3{padding:5px 8px 4px;font-size:13px;letter-spacing:-.01em;white-space:normal}
     .tessela{font-size:13px}
     .tessela .junt{white-space:normal}
     .tessela .nom small{display:none}
