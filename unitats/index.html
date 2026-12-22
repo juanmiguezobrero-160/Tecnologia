@@ -23,27 +23,37 @@
   .logos .tecno{width:clamp(140px,15vw,176px)}
   .logos .ies{width:clamp(48px,5vw,62px)}
 
-  /* ---------- Portada: placa de circuit ---------- */
+  /* ---------- Capçalera: bloc vermell i foto del taller ---------- */
   .portada{position:relative;background:var(--s);color:#fff;border-bottom:var(--bt) solid var(--ink);overflow:hidden}
-  .pistes{position:absolute;top:0;right:0;width:32%;height:100%}
-  .pistes path{fill:none;stroke:#e06666;stroke-width:3;stroke-linejoin:round}
-  .pistes circle{fill:var(--s);stroke:#e06666;stroke-width:3}
-  .pistes .pols{stroke:#fff;stroke-linecap:round;stroke-dasharray:26 974;animation:corrent 7s linear infinite}
-  @keyframes corrent{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
-  .portada .amp{position:relative;padding-top:clamp(24px,2.4vw,32px);padding-bottom:clamp(104px,10vw,132px)}
+  .fotocap{position:absolute;top:0;right:0;width:44%;height:100%;object-fit:cover;object-position:50% 45%;border-left:var(--bt) solid var(--ink)}
+  .portada .amp{position:relative;padding-top:clamp(28px,3.4vw,46px);padding-bottom:clamp(30px,3.6vw,50px)}
+  .portada .amp>*{max-width:52%}
   .curs{display:inline-block;background:#fff;color:var(--c);border:var(--bt) solid var(--ink);font-weight:700;font-size:16px;padding:5px 11px}
   .dalt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 12px}
-  h1{margin:0;font-size:clamp(42px,7.2vw,92px);line-height:.94;font-weight:700;letter-spacing:-.035em}
-  h1 span{font-weight:300}
+  h1{margin:0;font-size:clamp(42px,6.3vw,80px);line-height:.94;font-weight:700;letter-spacing:-.035em}
+  h1 span{font-weight:300;display:block}
   .portada p{margin:14px 0 0;font-size:clamp(17px,1.5vw,19px);max-width:800px;font-weight:400}
 
   /* ---------- Selector d'unitats ---------- */
-  .tria{position:relative;margin-top:clamp(-108px,-8.6vw,-78px);padding-bottom:clamp(30px,4vw,52px)}
-  .unitats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:20px;margin-right:6px}
-  .u{position:relative;height:252px;overflow:hidden;background:var(--t);border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .tria{position:relative;padding-bottom:clamp(30px,4vw,52px)}
+  .bloc{margin:clamp(28px,3.4vw,44px) 0 16px;font-size:clamp(28px,3.2vw,40px);line-height:1;letter-spacing:-.02em;color:var(--c)}
+  .bloc span{font-weight:300}
+  .segueix{margin-top:20px}
+  .segueix .boto{color:var(--ink);gap:10px;font-size:17px;line-height:1.2;padding-top:6px;padding-bottom:6px}
+  .segueix .boto span{font-weight:300}
+  .oblida{margin:22px 0 0;font-size:14px;color:var(--soft)}
+  .oblida button{border:0;background:none;padding:10px 4px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink)}
+  .icona{position:absolute;top:12px;left:12px;display:flex;align-items:center;justify-content:center;width:50px;height:50px;background:#fff;border:var(--bt) solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:27px;line-height:1;transition:transform .2s}
+  .u:not(.oberta):hover .icona{transform:rotate(-8deg) scale(1.14)}
+  .avanc{position:absolute;right:0;bottom:60px;left:0;height:12px;background:#fff;border-top:var(--bt) solid var(--ink)}
+  .avanc i{display:block;height:100%;background:#38761d}
+  .vist{position:absolute;top:12px;right:12px;background:#d9ead3;border:var(--bt) solid var(--ink);padding:3px 8px;font-weight:700;font-size:14px}
+  .apartats .fet i{background:#38761d;color:#fff}
+  .unitats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:20px;margin-right:6px}
+  .u{position:relative;height:292px;overflow:hidden;background:var(--t);border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
   .u.ampla{grid-column:span 2}
   .u.oberta{grid-column:1/-1}
-  .u.oberta{height:470px;scroll-margin:20px}
+  .u.oberta{height:480px;scroll-margin:20px}
   .u:not(.oberta):hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
   .foto{position:absolute;inset:0 0 58px}
   .u.oberta .foto{inset:0 440px 0 0}
@@ -126,7 +136,7 @@
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
 
-  @media (max-width:1080px){.pistes{display:none}.info{width:390px}.u.oberta .foto,.u.oberta .tapa{right:390px}.unitats{gap:16px}.tapa .nom{font-size:17px;padding:0 10px}}
+  @media (max-width:1080px){.info{width:390px}.u.oberta .foto,.u.oberta .tapa{right:390px}.unitats{gap:16px}.u{height:250px}}
   /* Mòbil i tauleta: les unitats s'obren cap avall */
   @media (max-width:860px){
     .unitats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -135,6 +145,10 @@
     .u.oberta .foto{position:relative;inset:0;height:clamp(200px,50vw,380px)}
     .tapa .nom{font-size:15px;padding:0 6px 0 9px;overflow-wrap:anywhere}
     .tapa .nom::after{display:none}
+    .icona{top:8px;left:8px;width:38px;height:38px;font-size:20px}
+    .vist{top:8px;right:8px;font-size:12px;padding:2px 6px}
+    .fotocap{position:static;display:block;width:100%;height:190px;border-left:0;border-bottom:var(--bt) solid var(--ink)}
+    .portada .amp>*{max-width:none}
     .num{width:40px;font-size:21px}
     .u.oberta .tapa{right:0;bottom:auto;height:clamp(200px,50vw,380px)}
     .info,.u.oberta .info{padding-right:16px}
@@ -144,7 +158,7 @@
     h2{font-size:26px}
   }
   @media (max-width:400px){.apartats a{font-size:14.5px}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pistes .pols{display:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -153,15 +167,18 @@
   <img class="ies" src="../img/logo-ies.png" alt="IES Joan Alcover">
 </div></div>
 <header class="portada">
-  <svg class="pistes" id="pistes" viewBox="0 0 420 380" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+  <img class="fotocap" src="img/capcalera.jpg" alt="Mans que solden una placa electrònica al taller" width="952" height="615">
   <div class="amp">
     <div class="dalt"><span class="curs">Tecnologia - 4t d'ESO</span><a class="ajuda" href="#com-funciona">És el primer cop? Mira com funciona</a></div>
     <h1>Unitats <span>interactives</span></h1>
     <p>Tria una unitat i treballa-la al teu ritme, amb teoria, simuladors, exercicis i repàs.</p>
+    <div class="segueix" id="segueix" hidden></div>
   </div>
 </header>
 
-<main class="amp tria"><div class="unitats" id="unitats"></div></main>
+<main class="amp tria"><h2 class="bloc">Unitats <span>del curs</span></h2><div class="unitats" id="unitats"></div>
+  <h2 class="bloc">Projectes <span>i desafiaments</span></h2><div class="unitats" id="projectes"></div>
+  <p class="oblida" id="oblida" hidden>El progrés només es desa en aquest dispositiu. <button type="button">Esborra el progrés</button></p></main>
 
 <section class="com" id="com-funciona" tabindex="-1" style="outline:0"><div class="amp">
   <h2><span>Com funciona</span> una unitat?</h2>
@@ -178,6 +195,7 @@
    udp:      número de la unitat
    projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
    curt:     nom que surt a la unitat tancada
+   icona:    emoji del tema
    fitxer:   ruta de la unitat dins la web, des de l'arrel
    foto:     imatge sense text (ruta des de unitats/img/). Si no n'hi ha, posa-hi
              dibuix: "pneumatica" | "microbit"
@@ -189,53 +207,53 @@
 const unitats = [
   { udp: 1, titol: "Missió Secure The Egg!", curt: "Secure The Egg!",
     text: "El procés tecnològic de principi a fi, amb un repte: que un ou cru arribi sencer a terra.",
-    fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg",
+    icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg",
     apartats: ["El repte", "La caiguda", "Plànols", "Acotació", "Treball en equip", "Pressupost", "Memòria tècnica"] },
   { udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
     text: "Repàs de l'electricitat de 3r, amb les lleis de Kirchhoff com a ampliació.",
-    fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg",
+    icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg",
     apartats: ["Circuits elèctrics", "Magnituds elèctriques", "Llei d'Ohm", "Potència i energia", "La factura de la llum", "Efecte Joule", "Resolució de circuits", "Lleis de Kirchhoff"] },
   { udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
     text: "Els components que controlen el corrent i tracten la informació, de la resistència al circuit integrat.",
-    fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg",
+    icona: "🎛️", fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg",
     apartats: ["Introducció", "Resistències", "Díodes i LEDs", "Condensadors", "Relé i transistor", "Circuits integrats"] },
   { udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
     text: "Com un circuit pren decisions amb només dos valors, 0 i 1: de la taula de veritat al circuit de portes lògiques més senzill.",
-    fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg",
+    icona: "💻", fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg",
     apartats: ["Electrònica digital", "Taules de veritat", "Sistemes de numeració", "Àlgebra de Boole", "Mètode de Karnaugh"] },
   { udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
     text: "Com l'aire comprimit i els líquids a pressió transmeten força i moviment.",
-    fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "../../simuladors/s4/unitat-pneumatica-hidraulica/cap-inici.jpg" },
+    icona: "💨", fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "../../simuladors/s4/unitat-pneumatica-hidraulica/cap-inici.jpg" },
   { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
     text: "Com una màquina detecta el que passa al seu entorn, decideix i actua.",
-    fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
+    icona: "🚦", fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
   { udp: 7, titol: "Robòtica", curt: "Robòtica",
     text: "Com és un robot per dins, com es mou, com es programa i quines normes ha de complir.",
-    fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg",
+    icona: "🤖", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg",
     apartats: ["Què és un robot?", "Estructura", "Sensors i motors", "Robots mòbils", "Programació", "Robots i societat"] },
   { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
     text: "Què és la IA, com aprèn de les dades i com fer-la servir amb criteri. Amb un debat de rol.",
-    fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg",
+    icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg",
     apartats: ["Què és la IA?", "Com aprèn?", "Usar-la bé", "Ètica i llei"], extra: ["debat", "Debat"] },
   { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
     text: "Com es mesura i es redueix la petjada del que fabricam, dels edificis i de la manera de moure'ns.",
-    fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg",
+    icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg",
     apartats: ["Impacte de la tecnologia", "Cicle de vida i ecodisseny", "Materials i disseny per a tothom", "Energia neta i estalvi", "Arquitectura bioclimàtica", "Transport sostenible", "Tecnologia i comunitat"] },
   { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
     text: "Fabrica, programa i pilota un robot submarí amb tubs de PVC, motors i Arduino.",
-    fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
+    icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
   { udp: "REedificam", projecte: true, titol: "Projecte REedificam - Rehabilitam el centre", curt: "Projecte REedificam",
     text: "Mesura un espai de l'institut, troba què hi falla i dissenya una rehabilitació sostenible per al concurs de la UIB.",
-    fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
+    icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
   { udp: "MEET Robotics", projecte: true, titol: "Projecte MEET Robotics - Robots amb mBot2", curt: "Projecte MEET Robotics",
     text: "Programa des de zero dos robots mBot2 perquè juguin tots sols, amb sensors, pinça i IA.",
-    fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "../../simuladors/s4/unitat-meet-robotics/cap-inici.jpg", senseRepas: true, extra: [] },
+    icona: "🏆", fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "../../simuladors/s4/unitat-meet-robotics/cap-inici.jpg", senseRepas: true, extra: [] },
   { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "Desafiament CanSat - Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
     text: "Dissenya, construeix, programa i llança un satèl·lit de la mida d'una llauna de refresc.",
-    fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
+    icona: "🛰️", fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
   { udp: "Mecano-electric", projecte: true, titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "Construeix i solda una maqueta amb motor que es mou en els dos sentits i s'atura tota sola.",
-    fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
+    icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
 ];
 const ARREL = "../";
 const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
@@ -262,26 +280,37 @@ const dibuixos = {
 
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const url = u => ARREL + u.fitxer;
-const caixa = document.getElementById("unitats");
+const caixes = { false: document.getElementById("unitats"), true: document.getElementById("projectes") };
+
+/* Progrés: simuladors/lib/unitat.js desa en aquest navegador els apartats oberts de cada unitat */
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("s4-progres")) || {}; } catch (e) { /* sense emmagatzematge */ }
+const clau = u => u.fitxer.replace(/^.*\/|\.html$/g, "");
+const vistos = u => (progres[clau(u)] || { vistos: [] }).vistos;
 unitats.forEach(u => { u.llesta = !!u.apartats; });
 
 const info = u => {
   const h = esc(url(u));
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
-    ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
+    ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a class="${vistos(u).includes("a" + (i + 1)) ? "fet" : ""}" href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
     <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a>`}</div>`;
 };
-caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="${nomU(u)} - ${esc(u.titol)}">
+const targeta = u => `<section class="u" id="udp-${u.udp}" aria-label="${nomU(u)} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="" loading="lazy">` : dibuixos[u.dibuix] || ""}</div>
-  <button class="tapa" type="button" aria-expanded="false" aria-label="${nomU(u)} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.projecte ? (u.tipus || "P")[0] : u.udp}</span></button>
-  <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca: ${nomU(u)}" title="Tanca">✕</button></div></section>`).join("");
+  <button class="tapa" type="button" aria-expanded="false" aria-label="${nomU(u)} - ${esc(u.titol)}">${u.icona ? `<span class="icona" aria-hidden="true">${u.icona}</span>` : ""}<span class="marca"></span><span class="nom">${esc(u.curt)}</span>${u.projecte ? "" : `<span class="num${u.llesta ? "" : " pre"}">${u.udp}</span>`}</button>
+  <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca: ${nomU(u)}" title="Tanca">✕</button></div></section>`;
+for (const p of [false, true]) caixes[p].innerHTML = unitats.filter(u => !!u.projecte === p).map(targeta).join("");
+
 /* La darrera fila sempre queda plena: les últimes targetes tancades ocupen dues columnes */
 const mobil = matchMedia("(max-width:860px)");
 function reparteix() {
-  const cols = mobil.matches ? 2 : 4, tancades = [...caixa.children].filter(s => !s.classList.contains("oberta"));
-  const buit = (cols - tancades.length % cols) % cols;
-  tancades.forEach((s, i) => s.classList.toggle("ampla", i >= tancades.length - buit));
+  const cols = mobil.matches ? 2 : 3;
+  for (const c of Object.values(caixes)) {
+    const tancades = [...c.children].filter(s => !s.classList.contains("oberta"));
+    const buit = (cols - tancades.length % cols) % cols;
+    tancades.forEach((s, i) => s.classList.toggle("ampla", i >= tancades.length - buit));
+  }
 }
 mobil.addEventListener("change", reparteix);
 const seccio = u => document.getElementById("udp-" + u.udp);
@@ -295,7 +324,6 @@ function obre(u, focus) {
     s.classList.toggle("oberta", si); b.setAttribute("aria-expanded", si);
     b.title = si ? "Tanca la unitat" : "";
   });
-  caixa.classList.toggle("recollit", !u);
   reparteix();
   if (!focus) return;
   history.replaceState(null, "", u ? "#udp-" + u.udp : location.pathname + location.search);
@@ -306,7 +334,7 @@ unitats.forEach(u => {
   seccio(u).querySelector(".tapa").addEventListener("click", () => obre(oberta === u ? null : u, true));
   seccio(u).querySelector(".tanca").addEventListener("click", () => obre(null, true));
 });
-caixa.addEventListener("keydown", e => { if (e.key === "Escape" && oberta) obre(null, true); });
+document.querySelector(".tria").addEventListener("keydown", e => { if (e.key === "Escape" && oberta) obre(null, true); });
 const deHash = () => unitats.find(u => "#udp-" + u.udp === location.hash);
 addEventListener("hashchange", () => { const u = deHash(); if (u) obre(u); });
 obre(deHash() || null);
@@ -326,8 +354,27 @@ async function comprova(u) {
       u.llesta = true;
     }
   } catch (e) { /* sense connexió o obert com a fitxer local: es queda com estava */ }
-  seccio(u).querySelector(".num").classList.toggle("pre", !u.llesta);
+  const num = seccio(u).querySelector(".num");
+  if (num) num.classList.toggle("pre", !u.llesta);
+  pintaProgres(u);
   if (u.llesta !== abans) seccio(u).querySelector(".dins").innerHTML = info(u);
+}
+/* Barra de progrés de cada targeta i botó per continuar */
+function pintaProgres(u) {
+  const total = (u.apartats || []).length, n = vistos(u).filter(v => /^a\d+$/.test(v)).length;
+  seccio(u).querySelector(".marca").innerHTML = !n || !total ? "" : `<span class="vist">${n >= total ? "✓ Tots vistos" : `${n} de ${total}`}</span><span class="avanc"><i style="width:${Math.min(100, n / total * 100)}%"></i></span>`;
+}
+const darrera = unitats.filter(u => progres[clau(u)]).sort((a, b) => progres[clau(b)].quan - progres[clau(a)].quan)[0];
+if (darrera) {
+  const { ultim, titol } = progres[clau(darrera)], seg = document.getElementById("segueix"), oblida = document.getElementById("oblida");
+  seg.innerHTML = `<a class="boto" href="${esc(url(darrera))}#${esc(ultim)}">▶ <span>Continua on ho vas deixar:<br><b>${esc(darrera.curt)}, ${esc(titol)}</b></span></a>`;
+  seg.hidden = oblida.hidden = false;
+  oblida.querySelector("button").addEventListener("click", () => {
+    try { localStorage.removeItem("s4-progres"); } catch (e) { /* res a esborrar */ }
+    progres = {};
+    seg.hidden = oblida.hidden = true;
+    unitats.forEach(u => { pintaProgres(u); seccio(u).querySelector(".dins").innerHTML = info(u); });
+  });
 }
 unitats.forEach(comprova);
 
@@ -361,16 +408,9 @@ function vesPas(n, mou) {
 }
 [...passos.children].forEach((li, i) => {
   li.querySelector(".pas").addEventListener("click", () => vesPas(li.classList.contains("actiu") ? -1 : i, true));
-  li.querySelector(".boto").addEventListener("click", () => i < tutorial.length - 1 ? vesPas(i + 1, true) : caixa.scrollIntoView({ block: "center" }));
+  li.querySelector(".boto").addEventListener("click", () => i < tutorial.length - 1 ? vesPas(i + 1, true) : caixes[false].scrollIntoView({ block: "start" }));
 });
 vesPas(0);
-
-/* Pistes de la placa, amb polsos de corrent */
-const pistes = ["M420 40H200l-50 50H40", "M420 88H260l-60 60H70", "M420 136H290l-60 60H130", "M420 184H330l-40 40H200l-40 40H30", "M420 232H360l-50 50H230", "M110 0v20l-20 20", "M300 0v40l48 48", "M420 290H390l-50 50"];
-const finals = [[40, 90], [70, 148], [130, 196], [30, 264], [230, 282], [90, 40]];
-document.getElementById("pistes").innerHTML = pistes.map(d => `<path d="${d}"/>`).join("")
-  + pistes.slice(0, 6).map((d, i) => `<path class="pols" pathLength="1000" d="${d}" style="animation-delay:${-i * 1.9}s;animation-duration:${6 + i}s"/>`).join("")
-  + finals.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join("");
 </script>
 </body>
 </html>
