@@ -36,6 +36,11 @@
   .titol{padding:20px 20px 14px 3vw}
   h1{margin:0;font-size:46px;line-height:.98;font-weight:300;letter-spacing:-.03em;color:var(--c)}
   h1 b{display:block}
+  /* Logo animat (el munta l'script; sense script es veu el títol) */
+  .logo{display:block;width:300px;max-width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .logo svg{display:block;width:100%;overflow:visible}
+  .logo .zona{fill:transparent}
+  .logo span{display:block;margin-top:3px;font-size:41px;line-height:1}
   .titol a{display:inline-block;margin-top:8px;padding:3px 0;font-size:15px;font-weight:700;text-underline-offset:3px}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
@@ -200,6 +205,93 @@ const unitats = [
     text: "Un desafiament per fer cabre un satèl·lit dins una llauna de refresc. En equip, el dissenyareu, el construireu i el programareu. Després caurà amb paracaigudes des de centenars de metres i en rebreu les dades en directe.",
     icona: "🛰️", fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
 ];
+/* ---------- Logo animat ----------
+   Cada lletra d'UNITATS és una màquina: es mou en passar-hi, en tocar-la i en triar una unitat.
+   Amb «reduir moviment» activat queda quiet. A QUI hi ha la lletra de cada unitat nova. */
+const logo = (h1 => {
+  const quiet = matchMedia("(prefers-reduced-motion:reduce)");
+  const K = "#000", R = "#cc0000", D = "#990000", P = "#f4cccc", M = "#ea9999", G = "#f1c232";
+  /* Bucle: crida pas(dt, t) mentre torni true; s'atura sol quan res no es mou */
+  const motor = pas => {
+    let id = 0, abans = 0;
+    const f = t => { const dt = Math.min(.033, (t - abans) / 1000 || .016); abans = t; id = pas(dt, t / 1000) ? requestAnimationFrame(f) : 0; };
+    return { va() { if (!id && !quiet.matches) { abans = performance.now(); id = requestAnimationFrame(f); } } };
+  };
+  /* Un gest de tant en tant, només si el logo es veu */
+  const sovint = (el, min, max, fes) => {
+    let veu = true;
+    const io = new IntersectionObserver(e => { veu = e[e.length - 1].isIntersecting; }); io.observe(el);
+    const cita = () => { setTimeout(() => { if (veu && !document.hidden && !quiet.matches) fes(); cita(); }, (min + Math.random() * (max - min)) * 1000); };
+    cita();
+  };
+
+  h1.innerHTML = `<button type="button" class="logo" aria-label="Unitats interactives"><svg viewBox="-2 -17 342 82" aria-hidden="true">
+    <defs><clipPath id="lgn"><rect class="n1" x="0" width="23.5" height="90"/><rect class="n2" x="23.5" width="24" height="90"/></clipPath></defs>
+    <g data-l="0"><rect class="zona" x="-2" y="-6" width="52" height="72"/>
+      <path d="M11 2V39a12.5 12.5 0 0 0 25 0V2" fill="none" stroke="${K}" stroke-width="20"/>
+      <path d="M11 1V39a12.5 12.5 0 0 0 25 0V1" fill="none" stroke="#fff" stroke-width="15"/>
+      <path clip-path="url(#lgn)" d="M11 1V39a12.5 12.5 0 0 0 25 0V1" fill="none" stroke="${R}" stroke-width="15"/></g>
+    <g data-l="1"><rect class="zona" x="52" y="-6" width="55" height="72"/>
+      <path d="M64 62V2M96 62V2" fill="none" stroke="${K}" stroke-width="18"/>
+      <path d="M64 59.5V4.500M96 59.5V4.500" fill="none" stroke="${D}" stroke-width="13"/>
+      <path d="M56.500 3.200H71L103.500 49.900V60.800H89L56.500 14.100Z" fill="${P}" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>
+      <path d="M71.500 26.200l10.700-7.400M76 32.700l10.700-7.400M80.500 39.200l10.700-7.400" transform="translate(-1.600 3)" stroke-width="3.500" stroke="${R}"/>
+      <g class="el" fill="${G}" stroke="${K}" stroke-width="1.500" opacity="0"><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/></g>
+      <path class="cami-n" d="M64 60V6L96 56V3" fill="none"/></g>
+    <g data-l="2"><rect class="zona" x="108" y="-16" width="30" height="82"/>
+      <g class="raigs" stroke="${G}" stroke-width="3.500" stroke-linecap="round" opacity="0"><path d="M123-6V-14M112-3L107-9M134-3L139-9M108.500 7L101 5M137.500 7L145 5"/></g>
+      <path class="led" d="M113 45V12.500a10 10 0 0 1 20 0V45Z" fill="${M}" stroke="${K}" stroke-width="2.500"/>
+      <path d="M118 50V62M128 50V62" stroke="${K}" stroke-width="4"/><path d="M110.500 43H135.500V51H110.500Z" fill="${R}" stroke="${K}" stroke-width="2.500"/><path d="M118.500 14v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+    <g data-l="3"><rect class="zona" x="141" y="-16" width="46" height="82"/>
+      <g class="embol"><path d="M160 10h9v40h-9z" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M143 2.500h43v13h-43z" fill="${R}" stroke="${K}" stroke-width="2.500"/></g>
+      <path d="M154 28h21v33h-21z" fill="${P}" stroke="${K}" stroke-width="2.500"/><path d="M154 36h21M154 53h21" stroke="${K}" stroke-width="2.500"/></g>
+    <g data-l="4"><rect class="zona" x="189" y="-16" width="50" height="82"/>
+      <g class="coet"><path class="flama" d="M206 51Q205 60 213.500 72Q222 60 221 51Z" fill="${G}" stroke="${K}" stroke-width="2"/>
+      <path d="M213.500 1.500Q220 6 223 16L238 61H223.500L220.500 51H206.500L203.500 61H189L204 16Q207 6 213.500 1.500Z" fill="${D}" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/>
+      <circle cx="213.500" cy="31" r="6" fill="#fff" stroke="${K}" stroke-width="2.500"/></g></g>
+    <g data-l="5"><rect class="zona" x="241" y="-16" width="48" height="82"/>
+      <path d="M261.500 9h7l3 52h-13z" fill="${P}" stroke="${K}" stroke-width="2.500"/>
+      <g class="pales"><path d="M265 2.500H287Q289 12 279 15.500H243Q241 6 251 2.500Z" fill="${M}" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/><circle cx="265" cy="9" r="4" fill="${G}" stroke="${K}" stroke-width="2"/></g></g>
+    <g data-l="6"><rect class="zona" x="291" y="-6" width="48" height="72"/>
+      <g fill="none"><path d="M330 17.500A13 13 0 1 0 316 31.500A13 13 0 1 1 302 45.500" stroke="${K}" stroke-width="17"/>
+      <path d="M328.900 16.500A13 13 0 1 0 316 31.500A13 13 0 1 1 303.100 46.500" stroke="${R}" stroke-width="12"/>
+      <path class="corretja" d="M328.900 16.500A13 13 0 1 0 316 31.500A13 13 0 1 1 303.100 46.500" stroke="#fff" stroke-width="2.500" stroke-dasharray="5 5"/></g>
+      ${[18.5, 44.5].map(y => `<g class="roda" data-y="${y}"><circle cx="316" cy="${y}" r="4.500" fill="${G}" stroke="${K}" stroke-width="2"/><path d="M316 ${y - 4.5}v9" stroke="${K}" stroke-width="2"/></g>`).join("")}</g>
+    </svg><span aria-hidden="true">interactives</span></button>`;
+  const el = h1.firstChild;
+  const q = s => el.querySelector(s), gs = [...el.querySelectorAll("[data-l]")];
+  const nivell = d => { q(".n1").setAttribute("y", 24 + d); q(".n2").setAttribute("y", 24 - d); };
+  nivell(6);
+  const bolles = [...q(".el").children], cam = q(".cami-n"), llarg = cam.getTotalLength();
+  const T = Array(7).fill(9);           /* segons des que cada lletra ha començat el gest */
+  const DUR = [2.6, 1.7, 1.5, 1.1, 1.3, 1.9, 1.6];
+  const surt = x => 1 - (1 - x) ** 3;
+  const pinta = [
+    t => nivell(6 + 15 * Math.exp(-1.7 * t) * Math.sin(8 * t) * Math.max(0, 1 - t / 2.6)),
+    (t, x) => { q(".el").setAttribute("opacity", x > 0 && x < 1 ? 1 : 0);
+      bolles.forEach((b, i) => { const p = cam.getPointAtLength(llarg * ((x * 2 + i / 4) % 1)); b.setAttribute("cx", p.x); b.setAttribute("cy", p.y); }); },
+    (t, x) => { const on = x > 0 && x < 1 && !(t > .12 && t < .2); q(".led").setAttribute("fill", on ? G : M); q(".raigs").setAttribute("opacity", on ? 1 : 0); },
+    (t, x) => { const y = x <= 0 || x >= 1 ? 0 : t < .25 ? 11 * surt(t / .25) : t < .37 ? 11 - 24 * (t - .25) / .12 : -13 * (1 - surt((t - .37) / .73)); q(".embol").setAttribute("transform", `translate(0 ${y})`); },
+    (t, x) => { const viu = x > 0 && x < 1, y = viu ? -14 * Math.sin(Math.PI * x) : 0, tr = viu && x < .8 ? 1.1 * Math.sin(t * 60) : 0;
+      q(".coet").setAttribute("transform", `translate(${tr} ${y})`); q(".flama").setAttribute("transform", `translate(0 51) scale(1 ${viu ? Math.max(0, 1 - x) * (1 + .2 * Math.sin(t * 45)) : 0}) translate(0 -51)`); },
+    (t, x) => q(".pales").setAttribute("transform", `rotate(${900 * surt(Math.min(1, x))} 265 9)`),
+    (t, x) => { const s = surt(Math.min(1, x)); q(".corretja").setAttribute("stroke-dashoffset", -60 * s);
+      el.querySelectorAll(".roda").forEach((r, i) => r.setAttribute("transform", `rotate(${(i ? 1 : -1) * 540 * s} 316 ${r.dataset.y})`)); },
+  ];
+  pinta.forEach((f, i) => f(9, 1));
+  const m = motor(dt => { let viu = false;
+    T.forEach((t, i) => { if (t >= DUR[i]) return; T[i] = t += dt; const x = Math.min(1, t / DUR[i]); if (t > 0) pinta[i](t, x); viu = true; });
+    return viu; });
+  const toca = (i, ret = 0) => { if (quiet.matches || T[i] < DUR[i] * .75) return; T[i] = -ret; m.va(); };
+  const onada = () => T.forEach((_, i) => toca(i, i * .13));
+  gs.forEach((g, i) => g.addEventListener("pointerenter", () => toca(i)));
+  el.addEventListener("click", e => { const g = e.target.closest("[data-l]"); if (g && e.detail) toca(+g.dataset.l); else onada(); });
+  setTimeout(onada, 350); sovint(el, 5, 8, () => toca(Math.floor(Math.random() * 7)));
+  /* Quina lletra respon a cada unitat */
+  const QUI = { 1: 4, 2: 2, 3: 1, 4: 2, 5: 3, 6: 1, 7: 6, 9: 1, 11: 5, "Mecano-electric": 6, RoboSub: 0, REedificam: 5, "MEET Robotics": 6, CanSat: 4 };
+  return { unitat: u => toca(QUI[u.udp] ?? 6) };
+})(document.querySelector("h1"));
+
 const ARREL = "../";
 const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
 
@@ -229,6 +321,7 @@ let triada = null;
 const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) im.src = "img/" + unitats[i].foto; };
 /* Mostra una unitat a l'escena; al mòbil, null la tanca */
 function tria(u) {
+  if (u && u !== triada) logo.unitat(u);
   triada = u;
   unitats.forEach((x, i) => {
     boto(x).setAttribute("aria-expanded", x === u);
