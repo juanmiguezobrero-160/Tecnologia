@@ -10,6 +10,9 @@
   /* Adreça del servei (script de Google de panell/servei/Codi.gs). Buida: tot obert i cap consulta. */
   const SERVEI = 'https://script.google.com/macros/s/AKfycbwGZqPwq88sAoSf6uZIhtId2MBfeMOT8QL3LkXkXnwi3B2pE1vK3AerlwkoTADTJIKy/exec';
 
+  /* Adreça completa: la còpia de la web (tecnologia-4eso) no té panell propi */
+  const PANELL = 'https://juanmiguezobrero-160.github.io/Tecnologia/panell/';
+
   const meu = document.currentScript, op = meu.dataset, arrel = new URL('../../', meu.src);
   const id = op.id || decodeURIComponent(location.href.split(/[?#]/)[0].slice(arrel.href.length)).replace(/\.html$/, '');
   const MEM = 'web-bloqueig', SES = 'web-panell-sessio';
@@ -52,6 +55,8 @@
 .bq-botons>:first-child{background:${col[0]};color:#fff}
 .bq-botons>:active{transform:translate(3px,3px);box-shadow:none}
 .bq-botons>:focus-visible{outline:3px solid #f1c232;outline-offset:2px}
+.bq-caixa .bq-prof{margin-top:22px;font-size:15px}
+.bq-prof a{color:#595959}
 .bq-avis{position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:calc(100vw - 24px);box-sizing:border-box;background:#000;color:#fff;border:2px solid #fff;padding:9px 13px;font:700 14px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}
 @media print{.bq-avis{display:none}.bq-tapa{position:static}}`;
     document.head.append(s);
@@ -64,8 +69,8 @@
       tapa = document.createElement('div'); tapa.className = 'bq-tapa';
       tapa.innerHTML = `<div class="bq-caixa" role="alert"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M7 18h26v17H7zM12 18v-5a8 8 0 0116 0v5M20 24v5"/></svg>
         <h1>Encara no està obert</h1><p>El professor obrirà aquest contingut quan toqui a classe.</p>
-        <div class="bq-botons"><button type="button">Torna-ho a provar</button>${op.inici ? '<a>Inici</a>' : ''}</div></div>`;
-      const b = tapa.querySelector('button'), a = tapa.querySelector('a');
+        <div class="bq-botons"><button type="button">Torna-ho a provar</button>${op.inici ? '<a>Inici</a>' : ''}</div><p class="bq-prof"><a href="${PANELL}">Accés del professor</a></p></div>`;
+      const b = tapa.querySelector('button'), a = tapa.querySelector('.bq-botons a');
       if (a) a.href = op.inici;
       b.addEventListener('click', async () => {
         b.disabled = true; b.textContent = 'Un moment…';
