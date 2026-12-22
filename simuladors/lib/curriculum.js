@@ -55,6 +55,119 @@
         ['Muntatge físic de components analògics a un circuit elèctric.', 'practiques'],
         ['Muntatge amb simulació de components analògics a un circuit elèctric.', 'practiques']
       ]}
+    },
+    'secure-the-egg': {
+      ca: ['1.2', '1.3', '2.1', '2.2', '3.1', '3.2', '6.1'],
+      sb: {
+        A1: [
+          ["Estratègies de gestió de projectes col·laboratius que incentivin la participació, l'aportació d'idees i el repartiment de rols.", 'a4'],
+          ['Tècniques de resolució de problemes iteratives que permetin, en tot moment, revisar i redissenyar qualsevol part del projecte (diagrames de flux, diagrames Gantt, sistemes Kanban, ús d\'aplicacions específiques, etc.).', 'a1 a4 a5'],
+          ['Plantejament de projectes col·laboratius o cooperatius, assignant diferents rols.', 'a4'],
+          ["Tècniques d'ideació clàssiques: pluja d'idees, anàlisi d'objectes, veig-pens-em deman, capells per pensar, debat, role-playing… entre d'altres.", 'a1']
+        ],
+        A2: [["Estratègies clau per a la selecció de materials en el disseny i fabricació d'un producte. Propietats mecàniques, físiques, químiques, tèrmiques i magnètiques. Criteris econòmics, de sostenibilitat, disponibilitat, etc.", 'a2']],
+        A3: [['Fabricació manual i mecànica.', 'a5']],
+        A4: [
+          ['Presentació i difusió del projecte. Elements, tècniques i eines.', 'a8'],
+          ["Comunicació de les idees i els resultats d'un projecte de manera clara i estructurada, utilitzant diferents formats digitals per arribar a diferents públics.", 'a7 a8'],
+          ["Tècniques de presentació per adaptar el discurs al públic de manera eficient com ara el discurs de l'ascensor, l'anunci publicitari o l'storytelling.", 'a8'],
+          ["Habilitats comunicatives com l'ús d'una entonació adequada, gestió del temps, adaptació del discurs a l'audiència, i l'ús d'un llenguatge inclusiu, evitant estereotips sexistes i promovent la igualtat.", 'a8']
+        ],
+        D1: [["Selecció de materials que minimitzin l'impacte ambiental i afavoreixin el reciclatge o la reutilització.", 'a1 a2']]
+      }
+    },
+    'electricitat': {
+      ca: ['3.1'],
+      sb: {B1: [
+        ['Components bàsics, simbologia, anàlisi i muntatge físic i simulat de circuits elementals.', 'a1 a3 a7 a8'],
+        ['Instruments de mesura.', 'a2']
+      ]}
+    },
+    'electronica-digital': {
+      ca: ['3.1', '5.1'],
+      sb: {B2: [
+        ['Sistemes de numeració (sistema binari, hexadecimal, decimal) i conversió entre sistemes.', 'a3'],
+        ["Introducció a l'àlgebra de Boole: operacions lògiques, portes lògiques i propietats.", 'a4'],
+        ['Funcions lògiques, taules de la veritat.', 'a2 a4'],
+        ['Simplificació de funcions (mètode algebraic i de Karnaugh).', 'a4 a5'],
+        ['Implementació de portes lògiques amb circuits físics i simulacions.', 'a4', 'A la unitat es treballa amb simulacions.'],
+        ["Aplicacions quotidianes i industrials de l'electrònica digital.", 'a1']
+      ]}
+    },
+    'pneumatica-hidraulica': {
+      ca: ['3.1', '4.1'],
+      sb: {B3: [
+        ['Principis bàsics: pressió, cabal, equació de continuïtat, principi de Pascal.', 'a2 a3'],
+        ['Simbologia pneumàtica i hidràulica bàsica.', 'a4'],
+        ["Funcionament d'un circuit pneumàtic i hidràulic. Simuladors.", 'a5'],
+        ['Aplicacions dels circuits pneumàtics i hidràulics.', 'a1']
+      ]}
+    },
+    'sistemes-automatics': {
+      ca: ['4.1', '5.1', '6.1'],
+      sb: {
+        C1: [['Identificació i funcionament de components de sistemes de control programat: placa controladora, actuadors, sensors i elements de control (bucle obert, bucle tancat, comparador, planta…).', 'a1 a2 a3 a4']],
+        C3: [
+          ['Telecomunicacions en sistemes de control digital.', 'a6'],
+          ['Internet de les coses (IoT), aparells connectats a Internet. Sensors i recopilació de dades. Elements, comunicacions i control.', 'a6']
+        ]
+      }
+    },
+    'robotica': {
+      ca: ['4.1', '5.1'],
+      sb: {
+        B4: [['Elements mecànics, electrònics i pneumàtics aplicats a la robòtica. Muntatge físic o simulat.', 'a2 a3']],
+        C4: [
+          ["Disseny de robots senzills que puguin obtenir dades de l'entorn proper.", 'a3 a5'],
+          ["Simulació o construcció de robots que puguin interactuar amb l'entorn.", 'a4 a5'],
+          ['Simulació o control de sistemes automàtics que resolguin necessitats detectades.', 'a5']
+        ]
+      }
+    },
+    'disseny-fabricacio-digital': {
+      ca: ['1.1', '1.2', '1.3', '2.2', '6.1', '6.3'],
+      sb: {
+        A3: [
+          ['Eines de disseny assistit per computador (2D i 3D). Representació de figures i diferents peces aplicades a projectes. Fabricació d\'elements dels projectes.', 'a2'],
+          ['Fases en la fabricació: disseny, selecció i adquisició de matèries primes, processament i transformació, muntatges i construcció, control i gestió de qualitat, embalatge i transport.', 'a1'],
+          ['Fabricació manual i mecànica.', 'a1'],
+          ["Tècniques de fabricació digital. Diferents formats d'imatges.", 'a1'],
+          ["Fases per a la impressió en 3D: biblioteques d'imatges 3D, disseny assistit per ordinador o editor d'imatges 3D i laminador.", 'a1 a2 a3'],
+          ['Impressió en tres dimensions. Maquinari (Impressora 3D).', 'a3'],
+          ["Disseny i fabricació d'objectes amb talladora làser.", 'a6'],
+          ['Aplicacions pràctiques de tècniques de fabricació digital.', 'a3 a5 a6']
+        ],
+        A4: [["Comunicació de les idees i els resultats d'un projecte de manera clara i estructurada, utilitzant diferents formats digitals per arribar a diferents públics.", 'repte']],
+        D4: [['Col·laboració en projectes tecnològics a través de plataformes obertes, on qualsevol persona pot contribuir, compartir coneixements i desenvolupar solucions.', 'a1 repte']]
+      }
+    },
+    'intelligencia-artificial': {
+      ca: ['4.1', '4.2'],
+      sb: {C2: [['Introducció a la intel·ligència artificial: aplicacions bàsiques.', 'a1 a2 a3']]}
+    },
+    'tecnologia-sostenible': {
+      ca: ['5.1', '6.2'],
+      sb: {
+        A2: [
+          ["Cicle de vida d'un producte.", 'a2'],
+          ['Etapes del cicle: desenvolupament, introducció, creixement, maduresa i declivi.', 'a2'],
+          ["Objectiu de l'anàlisi del cicle de vida d'un producte.", 'a2'],
+          ["Estratègies clau per a la selecció de materials en el disseny i fabricació d'un producte. Propietats mecàniques, físiques, químiques, tèrmiques i magnètiques. Criteris econòmics, de sostenibilitat, disponibilitat, etc.", 'a3']
+        ],
+        D1: [
+          ["Selecció de materials que minimitzin l'impacte ambiental i afavoreixin el reciclatge o la reutilització.", 'a3'],
+          ['Optimització dels processos tecnològics per reduir el consum de recursos i la generació de residus.', 'a3'],
+          ["Creació de productes que integrin l'ecodisseny, facilitant-ne la reparació, reutilització i el reciclatge.", 'a2']
+        ],
+        D2: [["Aplicació de sistemes i tecnologies eficients que optimitzin l'ús d'energia en la construcció i funcionament dels espais o habitatges.", 'a4']]
+      }
+    },
+    'ciutats-segle-xxi': {
+      ca: ['3.2', '6.2'],
+      sb: {D3: [
+        ["Relació de mobilitat entre el moviment de les persones i els productes d'un lloc a un altre, incloent-hi diferents tipus de vehicles, infraestructures i tecnologies associades, com també l'impacte sobre la societat i l'economia.", 'a2'],
+        ["Ús eficient i responsable de recursos energètics i materials, per minimitzar l'impacte ambiental i promoure solucions com els transports nets (elèctrics, híbrids, etc.) i el foment del transport públic o altres alternatives sostenibles.", 'a2']
+      ]}
     }
   };
   const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
@@ -73,5 +186,7 @@
   const det = caixa.querySelector('details');
   let obert = false;
   addEventListener('beforeprint', () => { obert = det.open; det.open = true; });
-  addEventListener('afterprint', () => { det.open = obert; });
+  addEventListener('afterprint', () => { det.open = obert; document.body.classList.remove('imp-iti'); });
+  /* El botó d'imprimir l'itinerari només treu el full de l'alumnat, sense aquest apartat */
+  document.addEventListener('click', e => { if (e.target.closest('#itiP')) document.body.classList.add('imp-iti'); }, true);
 })();
