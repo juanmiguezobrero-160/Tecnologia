@@ -61,15 +61,12 @@
   h1{margin:0;font-size:46px;line-height:.98;font-weight:300;letter-spacing:-.03em;color:var(--c)}
   h1 b{display:block}
   /* Botó que obre la guia «Com funciona» */
-  .guiat{display:flex;align-items:stretch;width:100%;margin:14px 0 4px;padding:0;border:var(--bt) solid var(--ink);background:var(--t);box-shadow:4px 4px 0 var(--ink);text-align:left;font-size:15px;line-height:1.25;cursor:pointer;transition:transform .1s,box-shadow .1s}
-  .guiat i{flex:none;width:58px;display:grid;place-items:center;background:var(--s);border-right:var(--bt) solid var(--ink)}
-  .guiat i::before{content:"";margin-left:5px;border:solid transparent;border-width:12px 0 12px 19px;border-left-color:#fff;animation:batec 1.8s ease-in-out infinite}
-  .guiat span{padding:8px 14px 9px}
-  .guiat b{display:block;font-size:19px;line-height:1.15;color:var(--c)}
-  .guiat:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
-  .guiat:hover i{background:var(--c)}
-  .guiat:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
-  @keyframes batec{50%{transform:scale(1.25)}}
+  .guiat{display:inline-flex;align-items:stretch;min-height:36px;margin-top:10px;padding:0;border:var(--bt) solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;font-weight:700;cursor:pointer;transition:transform .1s,box-shadow .1s}
+  .guiat i{flex:none;width:32px;display:grid;place-items:center;background:var(--t);border-right:var(--bt) solid var(--ink)}
+  .guiat i::before{content:"";margin-left:3px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--c)}
+  .guiat span{align-self:center;padding:0 12px}
+  .guiat:hover{background:var(--t);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .guiat:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
@@ -179,6 +176,7 @@
     .fila[aria-expanded=true] img{display:none}
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
+    .guiat{min-height:42px}
     .escena{display:block;border-top:var(--bt) solid var(--ink)}
     .escena>img,.mosaic{display:none}
     .escena>img.vista{display:block;position:static;height:clamp(210px,50vw,380px);border-bottom:var(--bt) solid var(--ink)}
@@ -195,7 +193,7 @@
 <main class="aparador" id="aparador">
   <div class="index">
     <div class="titol"><h1><b>Unitats</b> interactives</h1>
-      <button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span><b>Com funciona?</b> Mira-ho en sis passos</span></button></div>
+      <button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button></div>
     <ol class="llista" id="llista"></ol>
   </div>
   <section class="escena" id="escena" aria-live="polite"></section>
