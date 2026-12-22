@@ -60,7 +60,13 @@
   .titol{padding:20px 20px 14px 3vw}
   h1{margin:0;font-size:46px;line-height:.98;font-weight:300;letter-spacing:-.03em;color:var(--c)}
   h1 b{display:block}
-  .titol a{display:inline-block;margin-top:8px;padding:3px 0;font-size:15px;font-weight:700;text-underline-offset:3px}
+  /* Botó que obre la guia «Com funciona» */
+  .guiat{display:inline-flex;align-items:stretch;min-height:36px;margin-top:10px;padding:0;border:var(--bt) solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;font-weight:700;cursor:pointer;transition:transform .1s,box-shadow .1s}
+  .guiat i{flex:none;width:32px;display:grid;place-items:center;background:var(--t);border-right:var(--bt) solid var(--ink)}
+  .guiat i::before{content:"";margin-left:3px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--c)}
+  .guiat span{align-self:center;padding:0 12px}
+  .guiat:hover{background:var(--t);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .guiat:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
@@ -110,40 +116,58 @@
   .botons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
   body>*{flex:none}
-  /* ---------- Com funciona ---------- */
-  
-  .com{background:#fff;border-top:var(--bt) solid var(--ink);padding:clamp(30px,4vw,54px) 0 clamp(36px,5vw,64px);scroll-margin-top:0}
-  .com h2{font-size:clamp(30px,4.2vw,50px);line-height:1;letter-spacing:-.03em;margin:0;color:var(--c)}
-  .com h2 span{font-weight:300}
-  .com .intro{margin:12px 0 26px;font-size:18px;max-width:800px}
-  .guia{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:30px;align-items:start}
-  .passos{list-style:none;margin:0;padding:0;border:var(--bt) solid var(--ink)}
-  .passos li+li{border-top:var(--bt) solid var(--ink)}
-  .pas{display:flex;align-items:center;width:100%;min-height:52px;padding:0;border:0;background:#fff;cursor:pointer;text-align:left;font-weight:700;font-size:17px;line-height:1.2}
-  .pas i{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;width:52px;background:var(--t);color:var(--c);border-right:var(--bt) solid var(--ink);font-style:normal;font-size:20px;margin-right:14px}
-  .pas:hover{background:var(--fons)}
-  .pas:focus-visible{outline-offset:-5px}
-  .actiu .pas i{background:var(--s);color:#fff}
-  .detall{display:none;padding:2px 18px 18px 66px}
-  .actiu .detall{display:block}
-  .detall p{margin:0}
-  .detall .boto{margin-top:14px;min-height:44px;cursor:pointer}
-  .cap{position:relative;margin:0;border:var(--bt) solid var(--ink);box-shadow:7px 7px 0 var(--s);background:#fff;overflow:hidden}
-  .cap img{display:block;width:100%;height:auto}
+  /* ---------- Com funciona: finestra emergent, un pas cada vegada ---------- */
+  .guia{width:min(1120px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:var(--bt) solid var(--ink);background:#fff;color:var(--ink);box-shadow:8px 8px 0 var(--s);overflow:auto;overscroll-behavior:contain}
+  .guia::backdrop{background:rgba(0,0,0,.72)}
+  .guia[open]{animation:entra .22s ease-out}
+  @keyframes entra{from{opacity:0;transform:translateY(18px)}}
+  html:has(.guia[open]){overflow:hidden}
+  .guia header{position:sticky;top:0;z-index:2;display:flex;align-items:stretch;justify-content:space-between;background:var(--s);color:#fff;border-bottom:var(--bt) solid var(--ink)}
+  .guia h2{margin:0;padding:12px 22px;font-size:26px;line-height:1.15;font-weight:300;letter-spacing:-.02em}
+  .tanca{flex:none;width:56px;border:0;border-left:var(--bt) solid var(--ink);background:#fff;color:var(--ink);font-size:32px;font-weight:700;line-height:1;cursor:pointer}
+  .tanca:hover{background:var(--t)}
+  .tanca:focus-visible{outline-offset:-5px}
+  .pas{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+  .cap{position:relative;align-self:start;margin:0;background:#fff;overflow:hidden}
+  .cap img{display:block;width:100%;height:auto;aspect-ratio:1320/810}
   .cap b{position:absolute;border:4px solid #f1c232;box-shadow:0 0 0 2px #000;animation:crida 1.6s ease-in-out infinite}
   @keyframes crida{50%{box-shadow:0 0 0 2px #000,0 0 0 11px rgba(241,194,50,.45)}}
-  .detall .cap{display:none}
+  .explica{display:flex;flex-direction:column;border-left:var(--bt) solid var(--ink);background:var(--t);padding:20px 24px 24px}
+  .explica h3{margin:0 0 10px;font-size:29px;line-height:1.08;letter-spacing:-.02em;color:var(--c);text-wrap:balance}
+  .explica h3 i{display:block;width:max-content;margin-bottom:12px;padding:5px 13px;background:var(--s);color:#fff;font-style:normal;font-size:17px;letter-spacing:0}
+  .explica h3:focus{outline:0}
+  .explica p{margin:0 0 18px;font-size:17px;line-height:1.45;text-wrap:pretty}
+  .explica .botons{margin-top:auto}
+  .explica .boto{cursor:pointer}
+  .explica .boto[hidden]{display:none}
+  .numeros{display:grid;grid-template-columns:repeat(6,1fr);border-top:var(--bt) solid var(--ink)}
+  .numeros button{min-height:46px;border:0;background:#fff;font-weight:700;font-size:17px;color:var(--c);cursor:pointer}
+  .numeros button+button{border-left:var(--bt) solid var(--ink)}
+  .numeros button:hover{background:var(--t)}
+  .numeros button:focus-visible{outline-offset:-5px}
+  .numeros .fet{background:var(--t)}
+  .numeros [aria-current]{background:var(--s)!important;color:#fff}
   @media (max-width:860px){
-    .guia{grid-template-columns:minmax(0,1fr)}
-    .guia>.cap{display:none}
-    .detall{padding:4px 14px 18px}
-    .detall .cap{display:block;margin:0 6px 16px 0;box-shadow:5px 5px 0 var(--s)}
+    .guia{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-shadow:5px 5px 0 var(--s)}
+    .guia h2{padding:11px 16px;font-size:22px}
+    .pas{grid-template-columns:minmax(0,1fr)}
     .cap b{border-width:3px}
+    .explica{border-left:0;border-top:var(--bt) solid var(--ink);padding:16px 16px 20px}
+    .explica h3{font-size:25px}
   }
+  @media (max-width:560px){.explica p{min-height:8.7em}}
 
   footer{margin-top:auto;background:var(--ink);color:#fff}
   footer .amp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px;font-size:15px;font-weight:400}
   footer a{font-weight:700}
+  footer .amp{align-items:center;max-width:none;padding-left:3vw;padding-right:3vw}
+  /* Botó del taller de simuladors: la roda gira en passar-hi */
+  .taller{display:inline-flex;align-items:center;gap:12px;height:36px;padding-right:14px;border:1px solid #6b6b6b;color:#fff;font-weight:400;line-height:1;text-decoration:none;transition:border-color .2s}
+  .taller i{align-self:stretch;width:36px;display:grid;place-items:center;background:var(--s)}
+  .taller svg{width:19px;fill:currentColor;transition:transform .5s}
+  .taller:hover{border-color:#fff}
+  .taller:hover svg{transform:rotate(90deg)}
+  @media (max-width:860px){footer .amp{padding-left:16px;padding-right:16px}.taller{height:42px}}
 
   /* Mòbil i tauleta: la fitxa s'obre davall de la fila triada */
   @media (max-width:860px){
@@ -160,6 +184,7 @@
     .fila[aria-expanded=true] img{display:none}
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
+    .guiat{min-height:42px}
     .escena{display:block;border-top:var(--bt) solid var(--ink)}
     .escena>img,.mosaic{display:none}
     .escena>img.vista{display:block;position:static;height:clamp(210px,50vw,380px);border-bottom:var(--bt) solid var(--ink)}
@@ -175,19 +200,22 @@
 </div></div>
 <main class="aparador" id="aparador">
   <div class="index">
-    <div class="titol"><h1><b>Unitats</b> interactives</h1><a href="#com-funciona">És el primer cop? Mira com funciona</a></div>
+    <div class="titol"><h1><b>Unitats</b> interactives</h1>
+      <button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button></div>
     <ol class="llista" id="llista"></ol>
   </div>
   <section class="escena" id="escena" aria-live="polite"></section>
 </main>
 
-<section class="com" id="com-funciona" tabindex="-1" style="outline:0"><div class="amp">
-  <h2><span>Com funciona</span> una unitat?</h2>
-  <p class="intro">Totes les unitats s'organitzen igual. Segueix aquests sis passos i tingues la <b>llibreta</b> a mà.</p>
-  <div class="guia"><ol class="passos" id="passos"></ol><figure class="cap" id="captura"></figure></div>
-</div></section>
+<dialog class="guia" id="com-funciona" aria-labelledby="guia-titol">
+  <header><h2 id="guia-titol"><b>Com funciona</b> una unitat?</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
+  <div class="pas"><figure class="cap" id="captura"></figure>
+    <div class="explica"><h3 id="pas-titol" tabindex="-1"></h3><p id="pas-text"></p>
+      <div class="botons"><button class="boto" id="pas-enrere" type="button">Anterior</button><button class="boto prim" id="pas-endavant" type="button"></button></div></div></div>
+  <nav class="numeros" id="numeros" aria-label="Passos"></nav>
+</dialog>
 
-<footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span><a id="taller" href="../index.html">Taller de simuladors</a></div></footer>
+<footer><div class="amp"><span>Unitats interactives de Tecnologia de 4t d'ESO</span><a class="taller" id="taller" href="../index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.39 10.23L22.70 10.56L22.70 13.44L19.39 13.77L18.48 15.97L20.59 18.55L18.55 20.59L15.97 18.48L13.77 19.39L13.44 22.70L10.56 22.70L10.23 19.39L8.03 18.48L5.45 20.59L3.41 18.55L5.52 15.97L4.61 13.77L1.30 13.44L1.30 10.56L4.61 10.23L5.52 8.03L3.41 5.45L5.45 3.41L8.03 5.52L10.23 4.61L10.56 1.30L13.44 1.30L13.77 4.61L15.97 5.52L18.55 3.41L20.59 5.45L18.48 8.03ZM15.4 12a3.4 3.4 0 1 0-6.8 0a3.4 3.4 0 1 0 6.8 0Z"/></svg></i><span>Taller de <b>simuladors</b></span></a></div></footer>
 
 <script>
 /* =================================================================
@@ -445,6 +473,7 @@ document.addEventListener("bloqueig", () => {
 });
 const bq = document.createElement("script"); bq.src = ARREL + "simuladors/lib/bloqueig.js"; bq.dataset.id = "unitats";
 bq.onload = () => document.dispatchEvent(new Event("bloqueig")); document.head.append(bq);
+const llic = document.createElement("script"); llic.src = ARREL + "simuladors/lib/llicencia.js"; llic.dataset.dins = "footer .amp"; document.head.append(llic);
 
 /* Comprova si cada unitat ja és a la web */
 async function comprova(u) {
@@ -460,7 +489,7 @@ unitats.forEach(comprova);
 /* ---------- Tutorial ----------
    img: captura de unitats/img/tutorial/ ; marca: [x, y, amplada, alçada] en % de la imatge */
 const tutorial = [
-  { t: "Tria un apartat", d: "Obre una unitat. Amb el menú de dalt passes d'un apartat a l'altre. Fes-los per ordre, perquè cada un prepara el següent. El botó <b>Inici</b> et torna a aquesta pàgina.",
+  { t: "Tria un apartat", d: "Obre una unitat i tingues la <b>llibreta</b> a mà. Amb el menú de dalt passes d'un apartat a l'altre. Fes-los per ordre, perquè cada un prepara el següent. El botó <b>Inici</b> et torna a aquesta pàgina.",
     img: "1.jpg", alt: "Menú d'una unitat amb la portada i els apartats numerats", marca: [3.8, 24.6, 92.6, 13] },
   { t: "Llegeix la teoria", d: "Cada apartat comença amb l'explicació, les fórmules i els dibuixos. Si vols veure les diapositives de classe, clica les miniatures que hi ha sota el títol.",
     img: "2.jpg", alt: "Teoria de l'apartat de la llei d'Ohm, amb la fórmula i una gràfica", marca: [12.6, 38.4, 11, 10.6] },
@@ -473,23 +502,41 @@ const tutorial = [
   { t: "Repassa i entrega", d: "Abans de la prova, fes els exercicis de <b>Repàs</b>. A <b>Lliurables</b> hi ha els models de l'activitat. Fes el que t'assigni el professor i entrega'l a Classroom. Per obrir-lo, inicia la sessió amb el compte del centre.",
     img: "6.jpg", alt: "Menú de la unitat amb les pestanyes Repàs i Lliurables", marca: [77, 25.4, 18.6, 11.6] },
 ];
-const captura = p => `<img src="img/tutorial/${p.img}" alt="${esc(p.alt)}" width="1320" height="810" loading="lazy"><b style="left:${p.marca[0]}%;top:${p.marca[1]}%;width:${p.marca[2]}%;height:${p.marca[3]}%"></b>`;
-const passos = document.getElementById("passos");
-passos.innerHTML = tutorial.map((p, i) => `<li><button class="pas" type="button"><i>${i + 1}</i>${esc(p.t)}</button>
-  <div class="detall"><div class="cap">${captura(p)}</div><p>${p.d}</p><button class="boto" type="button">${i < tutorial.length - 1 ? "Pas següent" : "Tria una unitat"}</button></div></li>`).join("");
-function vesPas(n, mou) {
-  [...passos.children].forEach((li, i) => { li.classList.toggle("actiu", i === n); li.querySelector(".pas").setAttribute("aria-expanded", i === n); });
-  if (n < 0) return;
-  document.getElementById("captura").innerHTML = captura(tutorial[n]);
-  if (!mou) return;
-  const b = passos.children[n].querySelector(".pas"); b.focus({ preventScroll: true });
-  if (matchMedia("(max-width:860px)").matches) b.scrollIntoView({ block: "start" });
+const captura = p => `<img src="img/tutorial/${p.img}" alt="${esc(p.alt)}" width="1320" height="810"><b style="left:${p.marca[0]}%;top:${p.marca[1]}%;width:${p.marca[2]}%;height:${p.marca[3]}%"></b>`;
+const guia = document.getElementById("com-funciona");
+const numeros = document.getElementById("numeros"), endavant = document.getElementById("pas-endavant"), enrere = document.getElementById("pas-enrere");
+numeros.innerHTML = tutorial.map((p, i) => `<button type="button" aria-label="Pas ${i + 1}: ${esc(p.t)}">${i + 1}</button>`).join("");
+let pas = 0;
+function vesPas(n) {
+  if (n < 0 || n >= tutorial.length) return;
+  pas = n;
+  const p = tutorial[n], titol = document.getElementById("pas-titol");
+  document.getElementById("captura").innerHTML = captura(p);
+  titol.innerHTML = `<i>Pas ${n + 1} de ${tutorial.length}</i>${esc(p.t)}`;
+  document.getElementById("pas-text").innerHTML = p.d;
+  enrere.hidden = !n;
+  endavant.textContent = n < tutorial.length - 1 ? "Següent" : "Tria una unitat";
+  [...numeros.children].forEach((b, i) => { b.classList.toggle("fet", i < n); i === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+  guia.scrollTop = 0;
+  if (guia.open) titol.focus({ preventScroll: true });
 }
-[...passos.children].forEach((li, i) => {
-  li.querySelector(".pas").addEventListener("click", () => vesPas(li.classList.contains("actiu") ? -1 : i, true));
-  li.querySelector(".boto").addEventListener("click", () => i < tutorial.length - 1 ? vesPas(i + 1, true) : aparador.scrollIntoView({ block: "start" }));
-});
-vesPas(0);
+function obreGuia() {
+  if (guia.open) return;
+  tutorial.forEach(p => { new Image().src = "img/tutorial/" + p.img; });
+  guia.showModal();
+  vesPas(0);
+}
+document.getElementById("obre-guia").addEventListener("click", obreGuia);
+guia.querySelector(".tanca").addEventListener("click", () => guia.close());
+guia.addEventListener("click", e => { if (e.target === guia) guia.close(); });
+guia.addEventListener("keydown", e => { if (e.key === "ArrowRight") vesPas(pas + 1); if (e.key === "ArrowLeft") vesPas(pas - 1); });
+enrere.addEventListener("click", () => vesPas(pas - 1));
+endavant.addEventListener("click", () => pas < tutorial.length - 1 ? vesPas(pas + 1) : guia.close());
+[...numeros.children].forEach((b, i) => b.addEventListener("click", () => vesPas(i)));
+/* L'enllaç directe .../unitats/#com-funciona també obre la guia */
+const guiaPerEnllac = () => { if (location.hash === "#com-funciona") obreGuia(); };
+addEventListener("hashchange", guiaPerEnllac);
+guiaPerEnllac();
 </script>
 </body>
 </html>
