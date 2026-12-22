@@ -61,18 +61,6 @@
   ul.addEventListener('click', e => { if (e.target.closest('a')) obre(false); });
   nav.addEventListener('keydown', e => { if (e.key === 'Escape') { obre(false); boto.focus(); } });
   document.addEventListener('click', e => { if (!nav.contains(e.target)) obre(false); });
-  /* Progrés: els apartats oberts es desen en aquest navegador; els llegeix unitats/index.html */
-  const desa = () => {
-    const a = nav.querySelector('a[aria-current=page]'), v = a && a.dataset.v;
-    if (!v || v === 'inici') return;
-    try {
-      const tot = JSON.parse(localStorage.getItem('s4-progres')) || {}, clau = base.replace('/', ''), u = tot[clau] || {vistos: []};
-      if (!u.vistos.includes(v)) u.vistos.push(v);
-      tot[clau] = {vistos: u.vistos, ultim: v, titol: boto.querySelector('.on').textContent, quan: Date.now()};
-      localStorage.setItem('s4-progres', JSON.stringify(tot));
-    } catch (e) { /* sense emmagatzematge: la unitat funciona igual */ }
-  };
-  const canvia = () => { posa(); desa(); };
-  addEventListener('hashchange', canvia);
-  canvia();
+  addEventListener('hashchange', posa);
+  posa();
 })();

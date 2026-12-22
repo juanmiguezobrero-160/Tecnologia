@@ -47,8 +47,6 @@
   .fila:focus-visible{outline-offset:-4px}
   .fila[aria-expanded=true]{background:var(--s);color:#fff;font-weight:700;padding-left:calc(3vw + 12px)}
   .fila[aria-expanded=true] i{color:#fff}
-  .fila .vist{margin-left:auto;flex:none;background:#d9ead3;color:#000;font-weight:700;font-size:13px;padding:2px 7px}
-  .fila .vist:empty{display:none}
   .escena{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--t)}
   .escena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .4s,transform .8s}
   .escena>img.vista{opacity:1;transform:none}
@@ -59,8 +57,6 @@
   .fitxa h2{margin:10px 0 8px;font-size:38px;line-height:1.03;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
   .fitxa p{margin:0;font-size:17px;line-height:1.45;text-wrap:pretty}
   .botons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .oblida{margin:0;padding:10px max(3vw,16px);background:#fff;font-size:14px;color:var(--soft);border-bottom:var(--bt) solid var(--ink)}
-  .oblida button{border:0;background:none;padding:6px 4px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink)}
 
   body>*{flex:none}
   /* ---------- Com funciona ---------- */
@@ -106,9 +102,7 @@
     .fila{width:100%;min-height:78px;padding:0 0 0 16px;border-top:var(--bt) solid var(--ink);font-size:19px}
     .fila[aria-expanded=true]{padding:0 16px}
     .fila i{font-size:23px;width:32px}
-    .fila img{display:block;flex:none;width:118px;height:76px;object-fit:cover;border-left:var(--bt) solid var(--ink)}
-    .fila .vist+img{margin-left:0}
-    .fila .vist:empty+img{margin-left:auto}
+    .fila img{display:block;flex:none;margin-left:auto;width:118px;height:76px;object-fit:cover;border-left:var(--bt) solid var(--ink)}
     .fila[aria-expanded=true] img{display:none}
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
@@ -133,7 +127,6 @@
   </div>
   <section class="escena" id="escena" aria-live="polite"></section>
 </main>
-<p class="oblida" id="oblida" hidden>El progrés només es desa en aquest dispositiu. <button type="button">Esborra el progrés</button></p>
 
 <section class="com" id="com-funciona" tabindex="-1" style="outline:0"><div class="amp">
   <h2><span>Com funciona</span> una unitat?</h2>
@@ -154,7 +147,6 @@
    icona:    emoji del tema
    fitxer:   ruta de la unitat dins la web, des de l'arrel
    foto:     imatge sense text (ruta des de unitats/img/)
-   apartats: si no hi són, es llegeixen del menú de la mateixa unitat.
    extra:    [ancora, nom] del tercer botó, si no és "Lliurables".
    Si el fitxer encara no és a la web, la unitat surt "En preparació"
    i s'activa sola quan s'hi publica.
@@ -162,20 +154,16 @@
 const unitats = [
   { udp: 1, titol: "Missió Secure The Egg!", curt: "Secure The Egg!",
     text: "Un ou cru, un pis d'altura i un dispositiu fet pel teu equip: arribarà intacte a terra? Amb aquest repte aprendràs a fer un projecte de tecnologia sencer: investigar, dibuixar i acotar plànols, repartir la feina, fer el pressupost i escriure la memòria.",
-    icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg",
-    apartats: ["El repte", "La caiguda", "Plànols", "Acotació", "Treball en equip", "Pressupost", "Memòria tècnica"] },
+    icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg" },
   { udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
     text: "Com funciona un circuit i què mesuren el voltatge, la intensitat i la resistència. Aplicaràs la llei d'Ohm, calcularàs potència i energia i acabaràs entenent la factura de la llum. Com a ampliació, les lleis de Kirchhoff.",
-    icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg",
-    apartats: ["Circuits elèctrics", "Magnituds elèctriques", "Llei d'Ohm", "Potència i energia", "La factura de la llum", "Efecte Joule", "Resolució de circuits", "Lleis de Kirchhoff"] },
+    icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg" },
   { udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
     text: "Coneixeràs els components que controlen el corrent: resistències, díodes, LEDs, condensadors, relés, transistors i circuits integrats. Els provaràs als simuladors i muntaràs circuits reals a la protoboard amb deu pràctiques de taller.",
-    icona: "🎛️", fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg",
-    apartats: ["Introducció", "Resistències", "Díodes i LEDs", "Condensadors", "Relé i transistor", "Circuits integrats"] },
+    icona: "🎛️", fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg" },
   { udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
     text: "Un ordinador, un semàfor o una alarma prenen decisions amb només dos valors: 0 i 1. Aprendràs a comptar en binari, a descriure un problema amb una taula de veritat i a convertir-lo en el circuit de portes lògiques més senzill.",
-    icona: "💻", fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg",
-    apartats: ["Electrònica digital", "Taules de veritat", "Sistemes de numeració", "Àlgebra de Boole", "Mètode de Karnaugh"] },
+    icona: "💻", fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg" },
   { udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
     text: "L'aire comprimit obre les portes d'un autobús i l'oli a pressió aixeca un cotxe. Calcularàs força, pressió i cabal, reconeixeràs els components pel seu símbol i aprendràs a interpretar i dissenyar circuits.",
     icona: "💨", fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "../../simuladors/s4/unitat-pneumatica-hidraulica/cap-inici.jpg" },
@@ -184,16 +172,13 @@ const unitats = [
     icona: "🚦", fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
   { udp: 7, titol: "Robòtica", curt: "Robòtica",
     text: "Els robots solden cotxes, netegen el terra de casa i exploren Mart. Veuràs com és un robot per dins, com es mou i com es programa, i quines normes ha de complir per treballar al costat de les persones.",
-    icona: "🤖", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg",
-    apartats: ["Què és un robot?", "Estructura", "Sensors i motors", "Robots mòbils", "Programació", "Robots i societat"] },
+    icona: "🤖", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg" },
   { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
     text: "Et recomana cançons, tradueix textos i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
-    icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg",
-    apartats: ["Què és la IA?", "Com aprèn?", "Usar-la bé", "Ètica i llei"], extra: ["debat", "Debat"] },
+    icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg", extra: ["debat", "Debat"] },
   { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
     text: "Tot el que fabricam deixa petjada. Aprendràs a mesurar-la i a reduir-la: triaràs materials, calcularàs l'energia que perd una paret, dissenyaràs l'ombra d'una finestra i compararàs maneres de moure't.",
-    icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg",
-    apartats: ["Impacte de la tecnologia", "Cicle de vida i ecodisseny", "Materials i disseny per a tothom", "Energia neta i estalvi", "Arquitectura bioclimàtica", "Transport sostenible", "Tecnologia i comunitat"] },
+    icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg" },
   { udp: "Mecano-electric", projecte: true, titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "En equip, construireu un ascensor, una cinta o un pont que un motor mou en els dos sentits i que s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que funciona amb càrrega. Sense placa ni programa.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
@@ -216,29 +201,20 @@ const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const url = u => ARREL + u.fitxer;
 
-/* Progrés: simuladors/lib/unitat.js desa en aquest navegador els apartats oberts de cada unitat */
-let progres = {};
-try { progres = JSON.parse(localStorage.getItem("s4-progres")) || {}; } catch (e) { /* sense emmagatzematge */ }
-const clau = u => u.fitxer.replace(/^.*\/|\.html$/g, "");
-const vistos = u => (progres[clau(u)] || { vistos: [] }).vistos;
-const marca = u => {
-  const total = (u.apartats || []).length, n = vistos(u).filter(v => /^a\d+$/.test(v)).length;
-  return !n || !total ? "" : n >= total ? "✓" : `${n} de ${total}`;
-};
-unitats.forEach(u => { u.llesta = !!u.apartats; });
+unitats.forEach(u => { u.llesta = true; });
 
 const fitxa = u => {
-  const h = esc(url(u)), p = progres[clau(u)];
+  const h = esc(url(u));
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
-    <div class="botons">${p ? `<a class="boto prim" href="${h}#${esc(p.ultim)}">Continua: ${esc(p.titol)}</a><a class="boto" href="${h}">Portada</a>` : `<a class="boto prim" href="${h}">Obre la unitat</a>`}${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
 };
 
 /* Llista: primer les unitats del curs i després els projectes */
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
 const foto = u => "img/" + esc(u.foto);
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament) /, ""));
-const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena"><i aria-hidden="true">${u.projecte ? u.icona : u.udp}</i><span>${curt(u)}</span><span class="vist">${marca(u)}</span><img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
+const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena"><i aria-hidden="true">${u.projecte ? u.icona : u.udp}</i><span>${curt(u)}</span><img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = unitats.filter(u => !u.projecte).map(fila).join("") + `<li class="sep">Projectes i desafiaments</li>` + unitats.filter(u => u.projecte).map(fila).join("");
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>`;
 const boto = u => document.getElementById("fila-" + u.udp);
@@ -274,8 +250,7 @@ unitats.forEach(u => {
   boto(u).addEventListener("mouseleave", () => clearTimeout(espera));
 });
 const deHash = () => unitats.find(u => "#udp-" + u.udp === decodeURIComponent(location.hash));
-const darrera = () => unitats.filter(u => progres[clau(u)]).sort((a, b) => progres[clau(b)].quan - progres[clau(a)].quan)[0];
-const inicial = () => deHash() || darrera() || (mobil.matches ? null : unitats[0]);
+const inicial = () => deHash() || (mobil.matches ? null : unitats[0]);
 addEventListener("hashchange", () => { const u = deHash(); if (u) { tria(u); alFil(u); } });
 mobil.addEventListener("change", () => tria(triada || inicial()));
 tria(inicial());
@@ -284,38 +259,14 @@ function alFil(u) { if (mobil.matches) boto(u).scrollIntoView({ block: "start" }
 if (deHash()) alFil(deHash());
 addEventListener("load", () => { if (!mobil.matches) unitats.forEach((u, i) => carrega(i)); });
 
-/* En tornar enrere des d'una unitat, el progrés pot haver canviat */
-addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-
-const oblida = document.getElementById("oblida");
-oblida.hidden = !darrera();
-oblida.querySelector("button").addEventListener("click", () => {
-  try { localStorage.removeItem("s4-progres"); } catch (e) { /* res a esborrar */ }
-  progres = {};
-  oblida.hidden = true;
-  unitats.forEach(pinta);
-});
-
-/* Comprova quines unitats ja són a la web i, si cal, en llegeix els apartats */
-function pinta(u) {
-  boto(u).querySelector(".vist").textContent = marca(u);
-  if (triada === u) escena.querySelector(".fitxa").innerHTML = fitxa(u);
-}
+/* Comprova si cada unitat ja és a la web */
 async function comprova(u) {
-  const abans = u.llesta, calia = !u.apartats;
   try {
-    const r = await fetch(url(u), { method: u.apartats ? "HEAD" : "GET" });
-    if (r.status === 404) u.llesta = false;
-    else if (r.ok) {
-      if (calia) {
-        const doc = new DOMParser().parseFromString(await r.text(), "text/html");
-        u.apartats = [...doc.querySelectorAll(".nav a")].filter(a => /^#a\d+$/.test(a.getAttribute("href")))
-          .map(a => { const b = a.querySelector(".nn"); if (b) b.remove(); return a.textContent.trim(); });
-      }
-      u.llesta = true;
-    }
+    const r = await fetch(url(u), { method: "HEAD" });
+    if (r.status !== 404) return;
+    u.llesta = false;
+    if (triada === u) escena.querySelector(".fitxa").innerHTML = fitxa(u);
   } catch (e) { /* sense connexió o obert com a fitxer local: es queda com estava */ }
-  if (calia || u.llesta !== abans) pinta(u);
 }
 unitats.forEach(comprova);
 
