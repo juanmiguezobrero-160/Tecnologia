@@ -231,13 +231,13 @@ const unitats = [
   { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "<b>Sistema mecano-elèctric</b> Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "Un projecte per construir en equip un ascensor, una cinta o un pont que es mou amb un motor i s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que la maqueta funciona amb càrrega.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
-  { udp: "RoboSub", projecte: true, titol: "<b>RoboSub</b> Robot submarí", curt: "Projecte RoboSub",
+  { udp: "RoboSub", projecte: true, tipus: "Desafiament", titol: "<b>RoboSub</b> Robot submarí", curt: "Desafiament RoboSub",
     text: "Un projecte per construir en equip un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
     icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
-  { udp: "REedificam", projecte: true, titol: "<b>REedificam</b> Rehabilitam el centre", curt: "Projecte REedificam",
+  { udp: "REedificam", projecte: true, tipus: "Concurs", titol: "<b>REedificam</b> Rehabilitam el centre", curt: "Concurs REedificam",
     text: "Un projecte per millorar un espai real del teu institut. En equip, el mesurareu, trobareu què hi falla, dissenyareu una rehabilitació sostenible i la presentareu al concurs REedificam de la UIB.",
     icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
-  { udp: "MEET Robotics", projecte: true, titol: "<b>MEET Robotics</b> Robots amb mBot2", curt: "Projecte MEET Robotics",
+  { udp: "MEET Robotics", projecte: true, tipus: "Concurs", titol: "<b>MEET Robotics</b> Robots amb mBot2", curt: "Concurs MEET Robotics",
     text: "Un projecte per programar dos robots mBot2 perquè juguin tots sols. Començareu des de zero i avançareu repte a repte: moure's amb precisió, llegir sensors, agafar bobines i jugar una partida sencera.",
     icona: "🤖", fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "../../simuladors/s4/unitat-meet-robotics/cap-inici.jpg", senseRepas: true, extra: [] },
   { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "<b>CanSat</b> Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
@@ -360,12 +360,12 @@ const fitxa = u => {
 /* Llista: primer les unitats del curs i després els projectes */
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
 const foto = u => "img/" + esc(u.foto);
-const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament) /, ""));
+const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, ""));
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = [
   ["", u => !u.projecte],
   ["Projectes de taller", u => u.taller],
-  ["Projectes i desafiaments", u => u.projecte && !u.taller],
+  ["Desafiaments i concursos", u => u.projecte && !u.taller],
 ].map(([nom, hiVa]) => (nom && `<li class="sep">${nom}</li>`) + unitats.filter(hiVa).map(fila).join("")).join("");
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>
   <div class="mosaic"><div class="benvinguda"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
