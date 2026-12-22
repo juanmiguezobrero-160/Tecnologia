@@ -584,6 +584,41 @@ button{color:var(--ink)}
 .fx .katex-display{overflow-x:auto;overflow-y:hidden}
 @media(max-width:600px){.fx>div[data-tex]{font-size:15px;max-width:100%}.fx{min-width:0}}
 .grid2+.lab{margin-top:18px}
+.kformes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.kformes figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.kformes figure>div{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px}
+.kformes svg{width:100%;max-width:210px;height:auto}
+.kformes figcaption{border-top:var(--bt) solid #000;background:var(--t);color:#000;padding:7px 9px;font-size:14.5px;line-height:1.4}
+.kformes figcaption b:first-child{color:var(--c);display:block;font-size:16px}
+.kregles{margin:0 0 16px}
+.kregles>div{display:flex;gap:12px;align-items:center;border:var(--bt) solid #000;background:#fff;padding:10px}
+.kregles p{margin:0;font-size:15px;line-height:1.4}
+.kt{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;border:2px solid #000;font-size:20px;font-weight:700;color:#000;background:#fff}
+.kt.si{background:var(--ok-t);color:#274e13}.kt.ng{background:#f4cccc;color:#990000}
+.kt.fo{color:#595959;background:linear-gradient(to top right,transparent 47%,#cc0000 47%,#cc0000 53%,transparent 53%),#eee;border-style:dashed;border-color:#767676}
+.kvar{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.kvar li{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.kvar .kt{width:40px;height:36px;font-size:18px}
+.kgal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.kgal button{margin:0;padding:0;border:var(--bt) solid #000;background:#fff;color:#000;font:inherit;display:flex;flex-direction:column;text-align:center}
+.kgal button{cursor:pointer}
+.kgal button:hover{background:var(--t2,#fdf0f0)}
+.kgal button[aria-pressed=true]{outline:4px solid var(--s);outline-offset:-1px}
+.kgal .im{display:flex;flex:1;align-items:center;padding:8px;width:100%;box-sizing:border-box}
+.kgal .im svg{width:100%}
+.kgal .pr{display:block;box-sizing:border-box;width:100%;border-top:var(--bt) solid #000;background:var(--yel);padding:6px 8px;font-size:19px;font-weight:700;line-height:1.3}
+.kgal .pr[hidden]{display:none}
+.kgal .pr small{display:block;font-size:14px;font-weight:400}
+.kops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.kops .boto{justify-content:center;font-size:18px;min-height:46px}
+.kops .boto:disabled{opacity:1;color:#595959}.kops .boto.be:disabled{color:#274e13}.kops .boto.mal:disabled{color:#990000}
+#kEx{align-items:stretch}
+.kgal .pr span{font-size:inherit}
+.kgal .q{font-size:15px}
+.kops .be{background:var(--ok-t);color:#274e13;border-color:#274e13}.kops .mal{background:#f4cccc;color:#990000}
+#labG .esc svg{max-height:430px}
+@media(max-width:900px){.kformes,.kgal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.kgal .pr{font-size:17px}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -896,16 +931,35 @@ button{color:var(--ink)}
   <h3 class="sub" id="a5-2" style="margin-top:22px">5.2. Pas 2: agrupar els 1</h3>
   <p class="txt">Es fan grups amb els 1 de cel·les contigües. L'objectiu és fer els grups <b>tan grans</b> i <b>tan pocs</b> com sigui possible.</p>
   <ul class="txt"><li>Han de tenir <b>1, 2, 4, 8 o 16 cel·les</b> i ser <b>rectangulars o quadrats</b>.</li><li>No poden incloure <b>cap 0</b> ni anar en <b>diagonal</b>.</li><li><b>Tots els 1</b> han de ser dins algun grup. Un mateix 1 pot ser en més d'un grup.</li><li>Les <b>vores oposades</b> del mapa són contigües: es poden agrupar.</li></ul>
+  <p class="txt"><b>Quines formes pot tenir un grup?</b> Com més gran és el grup, més variables s'eliminen i més curt és el producte.</p>
+  <div class="kformes" id="kFormes"></div>
+  <p class="txt"><b>Quins grups són correctes?</b></p>
   <div class="kreg" id="kReg"></div>
 
-  <h3 class="sub" id="a5-3">5.3. Pas 3: obtenir la funció simplificada</h3>
-  <div class="grid2">
-    <p class="def">Cada grup dona un <b>producte</b>. Les variables que <b>canvien</b> de valor dins el grup <b>s'eliminen</b>. Les que <b>no canvien</b> es mantenen: tal com són si valen 1 i negades si valen 0. La funció és la <b>suma</b> de tots els productes.</p>
-    <table class="taula"><tr><th>Cel·les del grup</th><th>Variables que s'eliminen</th></tr><tr><td>1</td><td>Cap</td></tr><tr><td>2</td><td>1</td></tr><tr><td>4</td><td>2</td></tr><tr><td>8</td><td>3</td></tr></table>
+  <h3 class="sub" id="a5-3">5.3. Pas 3: treure el producte de cada grup</h3>
+  <p class="def">Cada grup dona un <b>producte</b>. Mira les <b>barres</b> del mapa: cada una marca la zona on una variable val 1. Compara el grup amb cada barra:</p>
+  <div class="grid3 kregles">
+    <div><b class="kt si">A</b><p>El grup és <b>tot dins</b> la barra: la variable val sempre 1 i s'escriu <b>tal com és</b>.</p></div>
+    <div><b class="kt ng">A’</b><p>El grup és <b>tot fora</b> de la barra: la variable val sempre 0 i s'escriu <b>negada</b>.</p></div>
+    <div><b class="kt fo">A</b><p>El grup és <b>meitat dins i meitat fora</b>: la variable canvia i <b>s'elimina</b>.</p></div>
   </div>
+  <div class="lab" id="labG">
+    <div class="esc net"><div id="gMapa" style="width:100%"></div></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Del grup al producte</p>
+      <div class="seg" role="group" aria-label="Nombre de variables" id="gN"><button type="button" data-n="3">3 variables</button><button type="button" data-n="4" aria-pressed="true">4 variables</button></div>
+      <div class="ent2"><button type="button" class="boto prim" id="gRepte">🎯 Posa't a prova</button></div>
+      <div id="gOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="txt"><b>Galeria d'agrupacions.</b> Prem un mapa per veure'l al simulador amb l'explicació.</p>
+  <div class="kgal" id="gGal"></div>
 
-  <h3 class="sub" id="a5-ex">5.4. Dos exemples resolts</h3>
+  <h3 class="sub" id="a5-ex">5.4. Mapes sencers: de tots els grups a la funció</h3>
+  <p class="txt">La funció simplificada és la <b>suma</b> dels productes de tots els grups. Cada producte té el color del seu grup.</p>
   <div class="grid2" id="kEx"></div>
+  <p class="txt" style="margin-top:18px"><b>Més exemples.</b> Treu el producte de cada grup i suma'ls. Després, prem el mapa per comprovar la funció.</p>
+  <div class="kgal mes" id="kMes"></div>
   <p class="nota av" style="margin-top:14px">⚠️ <b>Errors habituals:</b> ordenar el mapa 00, 01, 10, 11; fer grups de 3 o de 6; oblidar que les vores es toquen; escriure una variable que canvia dins el grup; deixar algun 1 sense agrupar.</p>
 
   <h3 class="sub" id="a5-sim">5.5. Simulador: comprova els teus mapes</h3>
@@ -1067,17 +1121,26 @@ function mapaK(n, ms, o = {}) {
   F.forEach((f, i) => h += SV.t(x0 - 10, y0 + i * s + s / 2 + 6, bin(f, nf), {fs: 16, a: 'end'}));
   F.forEach((f, i) => C.forEach((c, j) => {
     const m = f << nc | c, u = S.has(m), x = x0 + j * s, y = y0 + i * s;
-    h += `<g${o.clic ? ` class="clic kcel" data-m="${m}" role="button" tabindex="0" aria-label="Cel·la ${bin(m, n)}: ${u ? 1 : 0}"` : ''}><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${u ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="2"/>` + (o.comb ? SV.t(x + s / 2, y + s / 2 + 6, bin(m, n), {fs: 15}) : o.buit ? '' : SV.t(x + s / 2, y + s / 2 + 8, u ? '1' : '0', {fs: 22, fw: u ? 700 : 400, c: u ? '#000' : '#767676'})) + '</g>';
+    h += `<g${o.clic ? ` class="clic kcel" data-m="${m}" role="button" tabindex="0" aria-label="Cel·la ${bin(m, n)}: ${u ? 1 : 0}"` : ''}><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${u && !o.ple ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="2"/>` + (o.comb ? SV.t(x + s / 2, y + s / 2 + 6, bin(m, n), {fs: 15}) : o.buit || (o.sols1 && !u) ? '' : SV.t(x + s / 2, y + s / 2 + 8, u ? '1' : '0', {fs: 22, fw: u ? 700 : 400, c: u ? '#000' : '#767676'})) + '</g>';
   }));
   const trams = (ix, L) => { const t = []; ix.forEach(i => { const u = t[t.length - 1]; if (u && u[1] === i - 1) u[1] = i; else t.push([i, i]); }); return t.length === 2 ? [[-1, t[0][1]], [t[1][0], L]] : t; };
-  const pinta = (a, b, c, d, col, k) => { const q = 4 + (k % 4) * 4; h += `<rect x="${x0 + c * s + q}" y="${y0 + a * s + q}" width="${(d - c + 1) * s - 2 * q}" height="${(b - a + 1) * s - 2 * q}" rx="14" fill="${col}" fill-opacity=".1" stroke="${col}" stroke-width="3.5" clip-path="url(#${id})" pointer-events="none"/>`; };
+  const pinta = (a, b, c, d, col, k) => { const q = 4 + (k % 4) * 4; h += `<rect x="${x0 + c * s + q}" y="${y0 + a * s + q}" width="${(d - c + 1) * s - 2 * q}" height="${(b - a + 1) * s - 2 * q}" rx="14" fill="${col}" fill-opacity="${o.ple || .1}" stroke="${col}" stroke-width="3.5" clip-path="url(#${id})" pointer-events="none"/>`; };
   (o.grups || []).forEach((g, k) => {
     const cs = new Set(cel(g, n)), fi = F.map((f, i) => i).filter(i => C.some(c => cs.has(F[i] << nc | c))), co = C.map((c, j) => j).filter(j => F.some(f => cs.has(f << nc | C[j])));
-    trams(fi, F.length).forEach(([a, b]) => trams(co, C.length).forEach(([c, d]) => pinta(a, b, c, d, COLG[k % 8], k)));
+    trams(fi, F.length).forEach(([a, b]) => trams(co, C.length).forEach(([c, d]) => pinta(a, b, c, d, COLG[((o.k0 || 0) + k) % 8], k)));
   });
   (o.rect || []).forEach(([a, b, c, d]) => pinta(a, b, c, d, o.col || '#cc0000', 0));
   if (o.diag) h += `<ellipse cx="${x0 + s}" cy="${y0 + s}" rx="52" ry="22" transform="rotate(45 ${x0 + s} ${y0 + s})" fill="#cc0000" fill-opacity=".1" stroke="#cc0000" stroke-width="3.5"/>`;
-  return {svg: h, w: W, h: H};
+  if (!o.barres) return {svg: h, w: W, h: H};
+  /* Barres: zona del mapa on cada variable val 1. o.barres = grup que es compara (o null) */
+  const g = o.barres, X = x0 + C.length * s, Y = y0 + F.length * s; let kf = 0, kc = 0;
+  vs.forEach((v, i) => {
+    const b = 1 << (n - 1 - i), fila = i < nf, L = fila ? F.map(f => f << nc) : C, on = L.map((m, j) => m & b ? j : -1).filter(j => j >= 0), p = on[0], q = on[on.length - 1] + 1;
+    const est = !g.vist ? 'x' : g.d & b ? 'fo' : g.v & b ? 'si' : 'ng', [fo, tx] = {x: ['#d9d9d9', '#000'], si: ['#38761d', '#274e13'], ng: ['#f4cccc', '#990000'], fo: ['#eeeeee', '#595959']}[est], tr = est === 'fo' ? ' stroke-dasharray="5 4"' : '';
+    if (fila) { const x = X + 14 + kf++ * 52; h += `<rect x="${x}" y="${y0 + p * s + 3}" width="14" height="${(q - p) * s - 6}" fill="${fo}" stroke="#000" stroke-width="1.5"${tr}/>` + SV.t(x + 18, y0 + (p + q) / 2 * s + 6, v, {fs: 18, a: 'start', c: tx}); }
+    else { const y = Y + 14 + kc++ * 40; h += `<rect x="${x0 + p * s + 3}" y="${y}" width="${(q - p) * s - 6}" height="14" fill="${fo}" stroke="#000" stroke-width="1.5"${tr}/>` + SV.t(x0 + (p + q) / 2 * s, y + 31, v, {fs: 18, c: tx}); }
+  });
+  return {svg: h, w: X + 14 + kf * 52, h: Y + 14 + kc * 40};
 }
 const enSvg = (d, alt, max, extra = '') => `<svg viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${alt}" style="width:100%;max-width:${max || d.w}px;height:auto;display:block;margin:0 auto"${extra}>${d.svg}</svg>`;
 /* Encaixa un dibuix {svg,w,h} dins un altre SVG */
@@ -1359,7 +1422,7 @@ const teclat = root => root.addEventListener('keydown', ev => { if ((ev.key === 
   function pinta() {
     const n = +$('#filN').value, vs = VARS.slice(0, n), N = 1 << n; $('#filNo').textContent = n;
     const tros = (a, b) => `<table class="tv pet"><thead><tr><th class="so">Fila</th>${vs.map(v => `<th>${v}</th>`).join('')}</tr></thead><tbody>${Array.from({length: b - a}, (_, i) => `<tr><td><b>${a + i}</b></td>${[...bin(a + i, n)].map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    $('#filOut').innerHTML = `<div>${K(`2^{${n}}=${N}\\ \\text{files}`)}<p class="mini" style="max-width:280px">La fila 0 és tot zeros i la darrera, tot uns. El número de la fila és la combinació passada a decimal.</p></div><div>${tros(0, Math.min(8, N))}</div>${N > 8 ? `<div>${tros(8, 16)}</div>` : ''}`;
+    $('#filOut').innerHTML = `<div>${K(`2^{${n}}=${N}\\ \\text{files}`)}<p class="mini" style="max-width:280px">La fila 0 és tot zeros i la darrera, tot uns. El número de la fila és la combinació passada a decimal.</p></div><div>${tros(0, N)}</div>`;
   }
   $('#filN').addEventListener('input', pinta); pinta();
 })();
@@ -1490,12 +1553,66 @@ $('#kReg').innerHTML = [
   ['no', '✘ En diagonal, no: són dos grups d\'1', 3, [0, 5], {diag: 1}],
   ['no', '✘ Grup de 3, no: es fan dos grups de 2', 3, [4, 5, 7], {rect: [[1, 1, 0, 2]]}],
 ].map(([c, t, n, ms, o]) => `<figure class="${c}"><div>${enSvg(mapaK(n, ms, o), t)}</div><figcaption><b>${t}</b></figcaption></figure>`).join('');
+const colorS = (cs, vs) => cs.length ? cs.map((c, k) => `<span style="color:${k % 8 === 1 ? '#1d5bb8' : COLG[k % 8]}">${txtCub(c, vs)}</span>`).join(' + ') : '0';
 const explica = (g, k, vs) => { const n = vs.length, fix = [], can = []; vs.forEach((v, i) => { const b = 1 << (n - 1 - i); g.d & b ? can.push(v) : fix.push(`${v} val sempre ${g.v & b ? 1 : 0}`); }); const q = 1 << can.length;
   return `<li style="border-color:${COLG[k % 8]}"><b>Grup ${k + 1}</b> (${q} ${q > 1 ? 'cel·les' : 'cel·la'}): ${fix.length ? fix.join(', ') : 'canvien totes'}.${can.length && fix.length ? ` ${can.join(' i ').replace(/ i (?=.* i )/, ', ')} ${can.length > 1 ? 'canvien i s\'eliminen' : 'canvia i s\'elimina'}.` : ''} Producte: <b>${txtCub(g, vs)}</b></li>`; };
 $('#kEx').innerHTML = [['La taula de l\'apartat 4.4 (3 variables)', 3, [0, 2, 4, 5, 6, 7], 'La funció canònica tenia <b>sis productes de tres variables</b>. Ara basten una porta NOT i una OR.'], ['Un mapa de 4 variables', 4, [1, 3, 4, 5, 7, 9, 11, 13, 15, 8, 10], 'Fixa\'t que la fila AB = 10 dona <b>AB’</b>: A val 1 i B val 0.']].map(([t, n, ms, fi]) => {
   const vs = VARS.slice(0, n), g = minimitza(ms, n)[0];
-  return `<div class="targ"><h4>${t}</h4><div class="cos">${enSvg(mapaK(n, ms, {grups: g}), 'Mapa de Karnaugh resolt', 330)}<ul class="grups" style="margin-top:10px">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${simple(g, vs)}</p><p>${fi}</p></div></div>`;
+  return `<div class="targ"><h4>${t}</h4><div class="cos">${enSvg(mapaK(n, ms, {grups: g, ple: .28, sols1: 1}), 'Mapa de Karnaugh resolt', 330)}<ul class="grups" style="margin-top:10px">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${colorS(g, vs)}</p><p>${fi}</p></div></div>`;
 }).join('');
+
+/* Formes dels grups, sense números */
+$('#kFormes').innerHTML = [
+  [1, [[1, 1]], '1 cel·la', 'No s\'elimina cap variable.', '4 lletres'],
+  [2, [[2, 1], [1, 2]], '2 cel·les', 'S\'elimina <b>1</b> variable.', '3 lletres'],
+  [4, [[4, 1], [1, 4], [2, 2]], '4 cel·les', 'S\'eliminen <b>2</b> variables.', '2 lletres'],
+  [8, [[4, 2], [2, 4]], '8 cel·les', 'S\'eliminen <b>3</b> variables.', '1 lletra'],
+].map(([, fs, t, e, l], k) => {
+  const c = 20, gap = 20, W = fs.reduce((a, f) => a + f[0] * c, 0) + (fs.length - 1) * gap; let x = (212 - W) / 2, h = '';
+  fs.forEach(([w, a]) => { const y = (100 - a * c) / 2; for (let i = 0; i < w; i++) for (let j = 0; j < a; j++) h += `<rect x="${x + i * c}" y="${y + j * c}" width="${c}" height="${c}" fill="${COLG[k]}" fill-opacity=".3" stroke="${COLG[k]}" stroke-width="2.5"/>`; x += w * c + gap; });
+  return `<figure><div><svg viewBox="0 0 212 100" role="img" aria-label="Formes d'un grup de ${t}">${h}</svg></div><figcaption><b>${t}</b>${e}<br>Amb 4 variables queda un producte de <b>${l}</b>.</figcaption></figure>`;
+}).join('');
+
+/* ---------- Simulador: del grup al producte, i galeria ---------- */
+(function () {
+  const GAL = {
+    3: [['Parella en fila', {v: 1, d: 2}], ['Parella en columna', {v: 3, d: 4}], ['Parella a les vores', {v: 4, d: 2}], ['Fila sencera', {v: 4, d: 3}], ['Quadrat', {v: 1, d: 6}], ['Quadrat a les vores', {v: 0, d: 6}], ['Quadrat a la dreta', {v: 2, d: 5}], ['Una sola cel·la', {v: 5, d: 0}]],
+    4: [['Parella en fila', {v: 5, d: 2}], ['Parella en columna', {v: 11, d: 4}], ['Fila sencera', {v: 4, d: 3}], ['Columna sencera', {v: 3, d: 12}], ['Quadrat', {v: 5, d: 10}], ['Quadrat entre dues vores', {v: 4, d: 10}], ['Les quatre cantonades', {v: 0, d: 10}], ['Una sola cel·la', {v: 13, d: 0}], ['Dues files', {v: 8, d: 7}], ['Dues columnes', {v: 1, d: 14}], ['Les columnes de les vores', {v: 0, d: 14}], ['Les files de les vores', {v: 0, d: 11}]],
+  };
+  let n = 4, sel = 0, g = GAL[4][0][1], repte = null, fets = 0, be = 0;
+  const vs = () => VARS.slice(0, n), nomG = () => { const q = cel(g, n).length; return q > 1 ? `Grup de ${q} cel·les` : 'Una sola cel·la'; };
+  const colG = c => { const q = cel(c, n).length; return {1: 0, 2: 1, 4: 2, 8: 3}[q]; };
+  const llista = () => `<ul class="kvar">${vs().map((v, i) => { const b = 1 << (n - 1 - i); return g.d & b ? `<li><span class="kt fo">${v}</span><span>Meitat dins, meitat fora: <b>${v} canvia</b> i s'elimina.</span></li>` : g.v & b ? `<li><span class="kt si">${v}</span><span>Tot dins la barra ${v}: val sempre 1.</span></li>` : `<li><span class="kt ng">${v}’</span><span>Tot fora de la barra ${v}: val sempre 0.</span></li>`; }).join('')}</ul>`;
+  function nouRepte() {
+    const T = (1 << n) - 1; let d, k; do { d = Math.random() * (T + 1) | 0; k = [...bin(d, n)].filter(x => x === '1').length; } while (k < 1 || k === n);
+    const v = (Math.random() * (T + 1) | 0) & ~d; g = {v, d}; const op = new Set([txtCub(g, vs())]);
+    while (op.size < 4) { const b = 1 << (Math.random() * n | 0), c = g.d & b ? (Math.random() < .5 ? {v: g.v | b, d: g.d & ~b} : {v: g.v, d: g.d & ~b}) : Math.random() < .65 ? {v: g.v ^ b, d: g.d} : {v: g.v & ~b, d: g.d | b}; if (c.d !== T) op.add(txtCub(c, vs())); if (op.size === 3 && k === n - 1) { const e = 1 << (Math.random() * n | 0), z = {v: Math.random() < .5 ? e : 0, d: T & ~e}; op.add(txtCub(z, vs())); } }
+    repte = {op: [...op].sort(() => Math.random() - .5), tria: null}; sel = -1; pinta();
+  }
+  function pinta() {
+    const vist = !repte || repte.tria !== null, P = txtCub(g, vs()), ms = cel(g, n);
+    const d = mapaK(n, ms, {grups: [g], buit: 1, ple: .4, k0: colG(g), barres: {...g, vist}});
+    $('#gMapa').innerHTML = enSvg(d, `Mapa de Karnaugh de ${n} variables amb un grup de ${ms.length} cel·les i les barres de cada variable`, n === 4 ? 430 : 440);
+    $('#gRepte').textContent = repte ? '🎲 Un altre grup' : "🎯 Posa't a prova";
+    $('#gOut').innerHTML = (repte ? `<p style="margin:10px 0 0"><b>Quin producte dona aquest grup?</b></p><div class="kops">${repte.op.map(o => `<button type="button" class="boto${repte.tria === null ? '' : o === P ? ' be' : o === repte.tria ? ' mal' : ''}" data-o="${o}"${repte.tria === null ? '' : ' disabled'}>${o}</button>`).join('')}</div>` + (repte.tria === null ? '<p class="mini">Compara el grup amb la barra de cada variable.</p>' : `<p class="nota ${repte.tria === P ? 'ok' : 'ko'}">${repte.tria === P ? '✔ Correcte!' : `✘ El producte és ${P}. Mira per què.`}</p><p class="mini" style="margin:6px 0 0">Encerts: <b>${be} de ${fets}</b></p>`) : `<p style="margin:10px 0 0"><b>${sel >= 0 ? GAL[n][sel][0] : nomG()}</b>${sel >= 0 && ms.length > 1 ? ` (${ms.length} cel·les)` : ''}</p>`)
+      + (vist ? llista() + `<p class="fun">Producte: ${P}</p>` : '');
+    $$('#gGal button').forEach((b, i) => b.setAttribute('aria-pressed', i === sel));
+  }
+  function galeria() {
+    $('#gGal').innerHTML = GAL[n].map(([t, c], i) => `<button type="button" data-i="${i}" aria-pressed="false"><span class="im">${enSvg(mapaK(n, cel(c, n), {grups: [c], buit: 1, ple: .4, k0: colG(c)}), t, 230)}</span><span class="pr"><small>${t}</small>${txtCub(c, vs())}</span></button>`).join('');
+  }
+  $('#gGal').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; sel = +b.dataset.i; g = GAL[n][sel][1]; repte = null; pinta(); $('#labG').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); });
+  $('#gN').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; n = +b.dataset.n; sel = 0; g = GAL[n][0][1]; repte = null; premut($$('#gN button'), b); galeria(); pinta(); });
+  $('#gRepte').addEventListener('click', nouRepte);
+  $('#gOut').addEventListener('click', ev => { const b = ev.target.closest('[data-o]'); if (!b || !repte || repte.tria !== null) return; repte.tria = b.dataset.o; fets++; if (repte.tria === txtCub(g, vs())) be++; pinta(); $('#gRepte').focus(); });
+  galeria(); pinta();
+})();
+
+/* Mapes sencers amb la funció del color dels grups */
+$('#kMes').innerHTML = [[3, [0, 2, 3, 4]], [3, [1, 3, 5, 7, 4]], [4, [2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 9]], [4, [0, 1, 8, 9, 10, 11, 12, 13]], [4, [0, 2, 8, 10, 5, 7, 13, 15]], [4, [0, 2, 4, 6, 8, 10, 12, 14, 5, 13, 11]], [4, [0, 1, 4, 5, 15, 14]], [4, [3, 7, 11, 15, 8, 12]]].map(([n, ms]) => {
+  const v = VARS.slice(0, n), c = minimitza(ms, n)[0]; return `<button type="button" aria-expanded="false"><span class="im">${enSvg(mapaK(n, ms, {grups: c, ple: .28, sols1: 1}), 'Mapa de Karnaugh amb els grups marcats', 240)}</span><span class="pr q">👁 Mostra la funció</span><span class="pr f" hidden>F = ${colorS(c, v)}</span></button>`;
+}).join('');
+$('#kMes').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.querySelector('.q').hidden = o; b.querySelector('.f').hidden = !o; });
 
 /* ---------- Simulador: mapa de Karnaugh ---------- */
 (function () {
@@ -1506,7 +1623,7 @@ $('#kEx').innerHTML = [['La taula de l\'apartat 4.4 (3 variables)', 3, [0, 2, 4,
     $('#kMapa').innerHTML = enSvg(d, 'Mapa de Karnaugh. Prem una cel·la per canviar-la', n === 4 ? 400 : 420).replace('role="img"', 'role="group"');
     $('#kMostra').textContent = vist ? '🙈 Amaga la solució' : '👁 Mostra la solució';
     const f = simple(g, vs), cn = canonica(ms, vs);
-    $('#kOut').innerHTML = `<p style="margin-bottom:8px"><b>Funció canònica:</b> F = ${cn}</p>` + (vist ? `<ul class="grups">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${f}</p>${T.length > 1 ? `<p class="mini" style="margin-top:6px">Hi ha ${T.length - 1 > 1 ? `${T.length - 1} solucions més` : 'una altra solució'} igual de ${T.length - 1 > 1 ? 'curtes' : 'curta'}. Per exemple: F = ${simple(T[1], vs)}</p>` : ''}` : '<p class="nota">Agrupa els 1 a la llibreta i escriu la funció. Després, mostra la solució.</p>');
+    $('#kOut').innerHTML = `<p style="margin-bottom:8px"><b>Funció canònica:</b> F = ${cn}</p>` + (vist ? `<ul class="grups">${g.map((c, k) => explica(c, k, vs)).join('')}</ul><p class="fun">F = ${colorS(g, vs)}</p>${T.length > 1 ? `<p class="mini" style="margin-top:6px">Hi ha ${T.length - 1 > 1 ? `${T.length - 1} solucions més` : 'una altra solució'} igual de ${T.length - 1 > 1 ? 'curtes' : 'curta'}. Per exemple: F = ${simple(T[1], vs)}</p>` : ''}` : '<p class="nota">Agrupa els 1 a la llibreta i escriu la funció. Després, mostra la solució.</p>');
     if (vist && ms.length && f !== '1') { const a = llegeix(f), c = circuit(a, vs); $('#kCirc').innerHTML = `<p class="mini"><b>Circuit de la funció simplificada: F = ${escriu(a)}</b></p><div class="circ" style="margin-bottom:18px">${enSvg(c, 'Circuit de la funció simplificada', Math.min(c.w * 1.1, 640))}</div>`; } else $('#kCirc').innerHTML = '';
   }
   const clica = ev => { const c = ev.target.closest('.kcel'); if (!c) return; const m = +c.dataset.m; S.has(m) ? S.delete(m) : S.add(m); pinta(); const q = $(`#kMapa .kcel[data-m="${m}"]`); if (ev.detail === 0) q.focus(); };
