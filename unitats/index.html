@@ -92,36 +92,37 @@
   .escena>img.vista{opacity:1;transform:none}
   .escena[hidden],.fitxa[hidden]{display:none!important}
   /* Portada inicial: un mosaic amb totes les fotos, quan no hi ha cap unitat triada */
-  .mosaic{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:var(--bt);background:var(--ink);transition:opacity .35s,visibility .35s}
-  /* A dalt les unitats (--f4 i --f3: files amb quatre i amb tres columnes); a baix, els projectes amb el nom de cada bloc */
-  .mosaic .dalt{flex:var(--f4) 1 0;display:grid;grid-template:repeat(var(--f4),minmax(0,1fr))/repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:var(--bt)}
-  .mosaic .baix{flex:1.25 1 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:0 var(--bt)}
-  .baix h3{grid-row:1;margin:0;padding:7px 12px 6px;color:#fff;font-size:15px;line-height:1.2}
-  .baix .tessela{grid-row:2}
+  .mosaic{position:absolute;inset:0;z-index:1;display:grid;gap:var(--bt);background:var(--ink);transition:opacity .35s,visibility .35s}
+  /* Totes les fotos fan el mateix; el text de benvinguda omple el que queda de l'última fila d'unitats */
+  .mosaic h3{margin:0;padding:5px 12px 4px;color:#fff;font-size:15px;line-height:1.2;white-space:nowrap}
   .mosaic.fora{opacity:0;visibility:hidden}
-  .tessela{position:relative;overflow:hidden;border:0;padding:0;background:var(--t);cursor:pointer}
-  .tessela.a4{grid-column:span 2}
-  .tessela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .tessela span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:var(--s);color:#fff;font-weight:700;font-size:15px;line-height:1.15;text-align:left;transform:translateY(101%);transition:transform .2s}
+  .tessela{position:relative;overflow:hidden;border:0;padding:0;background:#fff;color:var(--ink);text-align:left;font-size:15px;line-height:1.15;cursor:pointer}
+  .tessela img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transition:all .3s cubic-bezier(.2,.7,.3,1)}
+  .tessela .num{display:flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border:var(--bt) solid var(--ink);background:#fff;color:var(--c);font-style:normal;font-weight:700;font-size:16px;line-height:1;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+  .tessela .num small{font-size:1em;margin-right:.25em}
+  .tessela .record{position:absolute;left:0;top:0;z-index:1;background:var(--t);color:var(--c);font-size:14px;line-height:1.2;padding:5px 10px;border:solid var(--ink);border-width:0 var(--bt) var(--bt) 0}
+  .tessela .nom{font-weight:700}
+  .tessela .nom small{display:block;margin-bottom:1px;font-size:12px;font-weight:300}
+/*VARIANT*/
   .tessela.tancada img{filter:grayscale(1) brightness(.6)}
   .tessela.tancada::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
-  .tessela:hover img{transform:scale(1.07)}
-  .tessela:hover span{transform:none}
-  .benvinguda{grid-area:-2/-3/-1/-1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;background:var(--t);padding:10px 26px}
+  .benvinguda{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;background:var(--t);padding:10px 26px}
   .benvinguda h2{margin:0;font-size:clamp(28px,2.7vw,44px);line-height:1.02;letter-spacing:-.025em;font-weight:300;color:var(--c);text-wrap:balance}
   .benvinguda h2 b{display:block}
   .benvinguda p{margin:0;font-size:16px;line-height:1.35;text-wrap:pretty}
   @media (max-width:1100px){
-    .mosaic .dalt{flex-grow:var(--f3);grid-template:repeat(var(--f3),minmax(0,1fr))/repeat(3,minmax(0,1fr))}
-    .tessela.a4{grid-column:auto}
-    .tessela.a3{grid-column:span 2}
     .benvinguda{padding:8px 18px}
-    .baix h3{padding:6px 8px 5px;font-size:13px;letter-spacing:-.01em}
+    .mosaic h3{padding:5px 8px 4px;font-size:13px;letter-spacing:-.01em}
+    .tessela{font-size:13px}
+    .tessela .junt{white-space:normal}
+    .tessela .nom small{display:none}
+    .tessela .record{font-size:11px;padding:4px 6px}
+    .benvinguda.curta p{display:none}
+    .benvinguda.curta{padding:8px}
   }
   .fitxa{position:relative;z-index:1;width:min(500px,86%);margin:40px 0 36px;background:var(--t);border:var(--bt) solid var(--ink);border-left:0;padding:22px 28px 26px}
   .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;font-size:19px;line-height:1.2;padding:6px 14px}
   .udp.record{background:#fff;color:var(--c);border:var(--bt) solid var(--ink);padding:4px 12px;margin-left:4px}
-  .tessela .record{position:absolute;left:0;top:0;z-index:1;background:var(--t);color:var(--c);font-size:14px;line-height:1.2;padding:5px 10px;border:solid var(--ink);border-width:0 var(--bt) var(--bt) 0}
   .udp.pre{background:#fff;color:var(--c)}
   .fitxa h2{margin:12px 0 10px;font-size:38px;font-weight:300;line-height:1.05;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
   .fitxa h2 b{font-weight:700}
@@ -428,14 +429,14 @@ llista.innerHTML = [
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>
   <div class="mosaic"></div>`;
 const caixa = escena.querySelector(".fitxa"), mosaic = escena.querySelector(".mosaic");
-/* Mosaic: les primeres unitats ocupen dos quadres si cal per omplir l'última fila, sigui quin sigui el nombre d'unitats */
+/* Mosaic: tantes columnes com projectes (quatre com a mínim), perquè totes les fotos facin la mateixa mida */
 const deCurs = unitats.filter(u => !u.projecte), blocs = [["Projectes de taller", unitats.filter(u => u.taller)], ["Desafiaments i concursos", unitats.filter(u => u.projecte && !u.taller)]].filter(b => b[1].length);
-const files = c => Math.ceil((deCurs.length + 2) / c), sobren = c => files(c) * c - deCurs.length - 2;
-const tessela = (u, cl) => `<button class="tessela${cl}" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt="">${u.recordatori ? `<b class="record">${esc(u.recordatori)}</b>` : ""}<span>${curt(u)}</span></button>`;
-mosaic.style.cssText = `--f4:${files(4)};--f3:${files(3)}`;
-mosaic.innerHTML = `<div class="dalt">${deCurs.map((u, i) => tessela(u, (i < sobren(4) ? " a4" : "") + (i < sobren(3) ? " a3" : ""))).join("")}
-  <div class="benvinguda"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div></div>
-  <div class="baix">${blocs.map(([nom, l]) => `<h3 style="grid-column:span ${l.length}">${nom}</h3>`).join("")}${blocs.map(b => b[1].map(u => tessela(u, "")).join("")).join("")}</div>`;
+const columnes = Math.max(4, unitats.length - deCurs.length), lliures = columnes - deCurs.length % columnes, files = Math.ceil((deCurs.length + 1) / columnes);
+const tessela = u => `<button class="tessela" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt="">${u.recordatori ? `<b class="record">${esc(u.recordatori)}</b>` : ""}<i class="num">${u.projecte ? u.icona : `<small>UdP</small> ${u.udp}`}</i><span class="nom">${u.projecte ? `<small>${nomU(u)}</small>` : ""}${curt(u)}</span></button>`;
+mosaic.style.gridTemplate = `repeat(${files},minmax(0,1fr)) auto minmax(0,1fr)/repeat(${columnes},minmax(0,1fr))`;
+mosaic.innerHTML = `${deCurs.map(tessela).join("")}
+  <div class="benvinguda${lliures < 3 ? " curta" : ""}" style="grid-column:span ${lliures}"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
+  ${blocs.map(([nom, l]) => `<h3 style="grid-column:span ${l.length}">${nom}</h3>`).join("")}${blocs.map(b => b[1].map(tessela).join("")).join("")}`;
 const tesseles = unitats.map((u, i) => mosaic.querySelector(`[data-i="${i}"]`));
 const boto = u => document.getElementById("fila-" + u.udp);
 const mobil = matchMedia("(max-width:860px)");
@@ -472,8 +473,17 @@ unitats.forEach((u, i) => {
   });
   /* Amb el ratolí n'hi ha prou de passar-hi; la pausa evita canvis quan es va cap a la foto */
   boto(u).addEventListener("mouseenter", () => { if (!mobil.matches && ratoli.matches) despres(u, triada === u ? 0 : 160); });
+  /* Amb el teclat, la foto de la unitat enfocada a la llista fa el mateix efecte */
+  boto(u).addEventListener("focus", () => tesseles[i].classList.toggle("viva", boto(u).matches(":focus-visible")));
+  boto(u).addEventListener("blur", () => tesseles[i].classList.remove("viva"));
   tesseles[i].addEventListener("click", () => { clearTimeout(espera); tria(u); desaHash(); });
 });
+/* Amb el dit no es pot passar per damunt: el número i el nom hi són sempre */
+const tactil = si => mosaic.classList.toggle("tactil", si);
+tactil(!ratoli.matches);
+ratoli.addEventListener("change", () => tactil(!ratoli.matches));
+addEventListener("pointerdown", e => tactil(e.pointerType === "touch"), true);
+addEventListener("pointermove", e => { if (ratoli.matches && e.pointerType === "mouse") tactil(false); });
 /* En sortir de la llista i de la foto torna la portada inicial */
 [llista, escena].forEach(zona => {
   zona.addEventListener("mouseleave", () => { if (!mobil.matches && ratoli.matches) despres(null, 300); });
