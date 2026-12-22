@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UdP 7 - Robòtica (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: robòtica, amb teoria, simuladors, exercicis per apartat, repàs i activitat lliurable.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:240px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+.ifig.retall > img{height:190px;width:100%;object-fit:cover}
+#labRC .esc svg{max-height:none}
+#ccM{width:100%;min-width:0}
+.fila{align-items:end}:where(p,li,td,figcaption,div.nota)>a:where(:not([class])){color:#1a4fb5}.grid2+*,.grid3+*{margin-top:22px}.grid2:has(>.targ),.grid3:has(>.targ){align-items:stretch}#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* ---------- UdP 6 ---------- */
+.ifig.igual > img{height:170px;object-fit:contain;padding:8px;background:#fff}
+.ifig.f-obj > img{height:210px;width:100%;object-fit:contain;padding:10px;background:#fff}
+.diag{margin:0 0 16px;border:var(--bt) solid var(--ink);background:#fff;padding:10px}
+.diag svg{width:100%;height:auto;display:block}
+.diag figcaption{margin-top:8px;background:var(--t2);border-left:6px solid var(--s);padding:8px 12px;min-height:44px}
+.diag .bl{cursor:pointer}.diag .bl:focus-visible{outline:3px solid var(--c)}
+.cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.cat.tres{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cat figure{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.cat img{width:100%;height:130px;object-fit:contain;padding:8px;display:block}
+.cat figcaption{border-top:var(--bt) solid var(--ink);padding:7px 9px;font-size:14px;line-height:1.35;flex:1;background:#fdf0f0}
+.cat figcaption b{display:block;color:var(--c);font-size:15px}
+@media(max-width:900px){.cat,.cat.tres{grid-template-columns:repeat(2,minmax(0,1fr))}.cat img{height:105px}}
+.expl{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:6px 0 20px;background:#fff}
+.exi{padding:12px;border-right:var(--bt) solid var(--ink);display:grid;gap:12px;align-content:start}
+.exf{position:relative}.exf img{width:100%;height:auto;display:block}
+.punts button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--s);color:#fff;font:700 15px var(--font);cursor:pointer}
+.punts button[aria-pressed=true]{background:#ffd966;color:#000;border-color:#000;width:38px;height:38px}
+.ext{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ext .passos{min-height:92px}
+.exl{display:flex;flex-wrap:wrap;gap:6px}
+.exl button{border:1.5px solid var(--ink);background:#fff;font:700 13.5px var(--font);padding:6px 9px;cursor:pointer;text-align:left}
+.exl button:hover{background:var(--t)}.exl button[aria-pressed=true]{background:var(--s);color:#fff}
+.eines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.eines div{border-left:12px solid var(--k);background:#f7f7f7;padding:5px 8px;font-size:13.5px;line-height:1.3}.eines b{display:block;font-size:14.5px}
+/* Blocs */
+.prog{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px;line-height:1.25;font-weight:700;color:#fff;margin:6px 0 10px;max-width:100%}
+.bk{background:var(--k);border-radius:5px;padding:6px 9px;max-width:100%}
+.bk.h{border-radius:5px;padding:0 0 9px;min-width:150px}
+.bk .bt{padding:6px 9px;display:block}
+.bk .in{margin-left:14px;background:#fff;border-radius:5px 0 0 5px;padding:3px 0 3px 3px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-height:20px}
+.bk.si{padding:0 0 8px}
+.bk .v{display:inline-block;background:#fff;color:#000;border-radius:10px;padding:0 8px;margin:1px 2px}
+.bk .q{display:inline-block;background:rgba(0,0,0,.24);border-radius:8px;padding:1px 8px;margin:1px 0}
+.bk.act{outline:4px solid #ffc000;outline-offset:-1px}
+.simp{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:6px 0 20px;background:#fff}
+.spc{grid-column:1/-1;padding:12px 14px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fdf0f0}
+.spp{padding:14px;border-right:var(--bt) solid var(--ink)}
+.spb{padding:14px;display:flex;flex-direction:column;gap:10px}
+.spb svg{width:100%;max-width:360px;margin:0 auto;height:auto;display:block}
+.fluxw{border:var(--bt) solid var(--ink);padding:12px;display:grid;gap:10px;background:#fff}
+#svgFlux{width:100%;max-width:420px;margin:0 auto;height:auto;display:block}
+.simbf td:first-child{width:110px}.simbf svg{width:84px;height:38px;display:block;margin:0 auto}
+.simbf svg *{fill:#fff;stroke:#000;stroke-width:2.5}
+#labCon .esc svg,#labLlac .esc svg,#labHis .esc svg{max-height:none}
+.lab .esc{background-image:none}
+.itin{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:16px 0 20px;background:#fff}
+.itin>h3{margin:0;background:var(--s);color:#fff;padding:10px 14px;font-size:21px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+.itin ol{list-style:none;margin:0;padding:0 14px}
+.itin ol.exs>li{display:grid;grid-template-columns:34px minmax(0,1fr) 84px;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--grey)}
+.itin .n{font-weight:700;color:var(--c);font-size:20px}
+.itin .pt{font-weight:700;color:var(--c);background:var(--t);align-self:start;text-align:center;padding:4px 2px;font-size:14.5px}
+.itin ol.abc{list-style:lower-alpha;padding-left:24px;margin:6px 0}.itin ol.abc li{margin:0 0 5px}
+.itin p{margin:0 0 6px}
+.itin .tot{display:flex;justify-content:flex-end;padding:10px 14px;font-weight:700;font-size:18px;color:var(--c)}
+@media(max-width:760px){.expl,.simp{grid-template-columns:minmax(0,1fr)}.exi,.spp{border-right:0;border-bottom:var(--bt) solid var(--ink)}.itin ol.exs>li{grid-template-columns:26px minmax(0,1fr)}.itin .pt{grid-column:2;justify-self:start;padding:3px 10px;margin-top:4px}.eines{grid-template-columns:minmax(0,1fr)}.ext .passos{min-height:0}}
+@media print{.nopr,.callout,.seg,.segapt{display:none!important}.itin{box-shadow:none}}
+@media(max-width:760px){.diag{overflow-x:auto}.diag svg{min-width:640px}}
+[hidden]{display:none!important}
+.nav .nn{flex:none}
+.nav a{padding:0 9px;gap:5px;font-size:14px}
+.cat .ifig figcaption{font-weight:400;color:var(--ink)}
+#guiaUl .gesq,#guiaReg .gesq{background-image:none}
+.exl{display:grid;grid-template-columns:minmax(0,1fr)}.exl.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.exl.dos{grid-template-columns:minmax(0,1fr)}}
+/* ---------- UdP 7 ---------- */
+.cat.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cat.quatre img{height:165px;object-fit:cover;padding:0}
+@media(max-width:900px){.cat.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.quatre img{height:120px}}
+.roimg{width:100%;height:320px;object-fit:contain;background:#fff;border:var(--bt) solid var(--ink)}
+.ro3{flex-direction:column;align-items:stretch}.ro3 .boto{justify-content:center}
+.gens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.gens button{border:0;padding:10px 6px 10px 22px;min-height:64px;background:color-mix(in srgb,#cc0000 calc(35% + var(--n)*10%),#fff);color:#000;font:700 14px var(--font);cursor:pointer;text-align:left;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);margin-right:-8px}
+.gens button:nth-child(n+4){color:#fff}
+.gens button span{display:block;font-size:12.5px;font-weight:400}
+.gens button[aria-pressed=true]{background:#000;color:#fff}
+.gens button:focus-visible{outline:0;background:#000;color:#ffd966}
+@media(max-width:760px){.gens{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 0}}
+.artsvg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 8px}
+#labCfg .esc,#labEnc .esc,#labMom .esc,#labDif .esc,#labSeg .esc,#labAmo .esc,#labRob .esc{background-image:none}
+#labCfg .esc svg,#labEnc .esc svg,#labMom .esc svg,#labDif .esc svg,#labSeg .esc svg,#labAmo .esc svg{max-height:none}
+#guiaPos .gesq,#guiaMom .gesq,#guiaMob .gesq{background-image:none}
+.tipa{display:inline-block;background:var(--t);color:var(--c);padding:0 6px;margin-left:4px}
+#labCfg .passos{min-height:150px}
+#labAsp .spp svg,#labPick .spp svg{width:100%;height:auto;display:block;border:var(--bt) solid var(--ink)}
+#labAsp .spp .mini,#labPick .spp .mini{margin-top:8px}
+#asT{font-size:14px}#asT td,#asT th{padding:3px 7px}
+.punts-l{margin:0;padding:0 0 0 26px;font-size:14.5px;max-height:190px;overflow:auto}
+.punts-l li{padding:2px 6px}.punts-l li.viu{background:#ffd966}.punts-l li.buit{list-style:none;margin-left:-26px;color:var(--soft)}
+.asi{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.boto.seta{background:#cc0000;color:#fff;box-shadow:0 0 0 4px #ffd966}
+.boto.seta:hover{background:#990000}
+.ifig.f-gran>img{padding:10px}
+.curr{border:var(--bt) solid var(--ink);background:#fff;margin:22px 0 0}
+.curr summary{cursor:pointer;font-weight:700;padding:9px 12px;background:var(--t);color:#000}
+.curr[open] summary{border-bottom:var(--bt) solid var(--ink)}
+.curr>p{margin:12px;font-size:14px}
+#labPick .boto:disabled,#labAsp .boto:disabled{opacity:.45}
+@media(max-width:760px){.asi{grid-template-columns:minmax(0,1fr)}.roimg{height:230px}#labCfg .passos{min-height:0}}
+@media(max-width:760px){#a2-pa~.grid2 .diag svg{min-width:0}}
+@media print{.portada,.nota{break-inside:avoid}}
+.grid2+.cat,.duo+.cat{margin-top:18px}
+.gens button:nth-child(4){background:#cc0000}.gens button:nth-child(5){background:#a80000}.gens button:nth-child(6){background:#800000}
+.gens button[aria-pressed=true]:nth-child(n){background:#000}
+</style>
+<link rel="stylesheet" href="../lib/unitat.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-robotica/logo-s4.png" width="534" height="138" alt="Tecnologia, S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 7 - Robòtica</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Què és un robot?</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Estructura</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Sensors i motors</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Robots mòbils</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Programació</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Robots i societat</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
+</ul></nav>
+
+<!-- INICI -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Robòtica</b></h2>
+      <p class="callout">Solden cotxes, netegen el terra de casa, ajuden a operar i exploren Mart. <span>En aquesta unitat descobriràs com és un robot per dins, com es mou, com es programa i quines normes ha de complir per treballar al costat de les persones.</span></p>
+      <div class="ordre">
+        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true">✏️</span><span>Fes els <b>exercicis</b> i comprova el resultat</span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img src="unitat-robotica/portada.jpg" alt="Braços robòtics de color taronja que solden carrosseries en una fàbrica de cotxes" width="1024" height="683">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <ol class="cami" id="cami"></ol>
+  <p class="nota">Abans de començar has de tenir clar què són un sensor, un controlador, un actuador i un llaç tancat. Si no te'n recordes, repassa la <a href="unitat-sistemes-automatics.html">UdP 6 - Sistemes automàtics i programació</a>.</p>
+  <div class="finals">
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>Un rover a Mart: itineraris Bàsic, Intermedi i Avançat.</span></a>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Què és</b> un robot?</h2></div>
+  <p class="def">Un <b>robot</b> és una màquina automàtica <b>programable</b> que <b>capta informació</b> del seu entorn, <b>decideix</b> què ha de fer i <b>actua</b> físicament. La <b>robòtica</b> és la branca de la tecnologia que dissenya, construeix i programa robots.</p>
+  <div class="grid2">
+    <div>
+      <h3 class="sub" id="a1-or" style="margin-top:0">1.1. D'on ve la paraula?</h3>
+      <p class="txt"><b>Robot</b> ve de la paraula txeca <b>robota</b>, que vol dir <b>treball forçat</b>. La va fer popular l'escriptor <b>Karel Čapek</b> amb l'obra de teatre <i>R.U.R. (Robots Universals Rossum)</i>, estrenada el 1921.</p>
+      <p class="txt">La paraula <b>robòtica</b> és d'un altre escriptor, <b>Isaac Asimov</b>, que la va fer servir en els seus relats de ciència-ficció dels anys quaranta.</p>
+      <p class="txt">Feim servir robots per a les feines que en anglès s'anomenen de les <b>tres D</b>: <i>dull</i>, <i>dirty</i> i <i>dangerous</i>. És a dir, <b>monòtones, brutes i perilloses</b>.</p>
+    </div>
+    <div class="figs" style="margin:0;grid-template-columns:minmax(0,1fr)">
+      <figure class="ifig "><img src="unitat-robotica/f-teatre.jpg" alt="Escena en blanc i negre d'una representació teatral de R.U.R. amb tres robots" loading="lazy"><figcaption>Una escena de l'obra de teatre R.U.R.</figcaption></figure>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-ro">1.2. És un robot o no?</h3>
+  <p class="txt">Que una màquina es mogui tota sola no basta. Perquè sigui un robot ha de complir <b>tres condicions</b>: que <b>percebi</b> l'entorn amb sensors, que <b>decideixi</b> amb un programa que es pot canviar i que <b>actuï</b> físicament.</p>
+  <div class="lab" id="labRob">
+    <div class="esc"><img id="roImg" alt="" class="roimg"></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Robot o no robot?</p>
+      <p><b id="roNom"></b><br><span id="roTx"></span></p>
+      <div class="fila ro3" role="group" aria-label="Condicions que compleix"><button type="button" class="boto" data-c="0" aria-pressed="false">Percep</button><button type="button" class="boto" data-c="1" aria-pressed="false">Decideix amb un programa</button><button type="button" class="boto" data-c="2" aria-pressed="false">Actua</button></div>
+      <p class="mini">Marca les condicions que compleix i comprova-ho.</p>
+      <div class="fila"><button type="button" class="boto prim" id="roOk">Comprova</button><button type="button" class="boto" id="roSeg">Màquina següent</button></div>
+      <p class="passos" id="roOut" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-ge">1.3. Les generacions de robots</h3>
+  <p class="txt">Els robots s'acostumen a classificar per <b>generacions</b>. Cada una percep i decideix més que l'anterior. Les dates són aproximades.</p>
+  <figure class="diag"><div class="gens" id="gens" role="group" aria-label="Generacions de robots"></div><figcaption id="gensTx" aria-live="polite"></figcaption></figure>
+
+  <h3 class="sub" id="a1-on">1.4. On treballen?</h3>
+  <div class="cat quatre">
+    <figure><img src="unitat-robotica/f-pala.jpg" alt="Indústria" loading="lazy"><figcaption><b>Indústria</b>Solden, pinten i munten peces. Sempre amb la mateixa precisió.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-cirurgia.jpg" alt="Medicina" loading="lazy"><figcaption><b>Medicina</b>El cirurgià els controla des d'una consola i fan moviments molt petits.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-bombes.jpg" alt="Seguretat" loading="lazy"><figcaption><b>Seguretat</b>S'acosten a un explosiu perquè no ho hagi de fer una persona.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-aspirador.jpg" alt="Llar" loading="lazy"><figcaption><b>Llar</b>Aspiren el terra i tornen sols a la base per carregar-se.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-tubs.jpg" alt="Inspecció" loading="lazy"><figcaption><b>Inspecció</b>Entren dins canonades i envien imatges per trobar-hi avaries.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-assistent.jpg" alt="Assistència" loading="lazy"><figcaption><b>Assistència</b>Ajuden persones amb mobilitat reduïda a agafar objectes.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-estacio.jpg" alt="Espai" loading="lazy"><figcaption><b>Espai</b>El Robonaut 2, a l'Estació Espacial Internacional.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-recepcio.jpg" alt="Atenció al públic" loading="lazy"><figcaption><b>Atenció al públic</b>Informen i guien els visitants d'un edifici.</figcaption></figure>
+  </div>
+  <p class="nota">L'any 2025 hi havia uns <b>5 milions de robots industrials</b> en funcionament a les fàbriques de tot el món. Aquell any se'n van instal·lar més de 600.000, uns 4.300 a Espanya. <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">Font: Federació Internacional de Robòtica</a>.</p>
+  <div data-exs="e1:1-3" data-apt="1"></div>
+  <div data-quiz="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- 2 -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Estructura</b> i moviment d'un braç robòtic</h2></div>
+  <div class="tind"><a href="#a2-pa"><b>2.1</b>Les parts</a><a href="#a2-ar"><b>2.2</b>Articulacions</a><a href="#a2-co"><b>2.3</b>Tipus de braços</a><a href="#a2-po"><b>2.4</b>On és la punta?</a><a href="#a2-g"><b>👣</b>Exemple guiat</a><a href="#a2-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a2-pa">2.1. Les parts</h3>
+  <p class="txt">Un braç robòtic s'assembla molt al nostre. Fins i tot les parts tenen els mateixos noms: <b>espatlla</b>, <b>colze</b> i <b>canell</b>.</p>
+  <div class="grid2">
+    <figure class="diag" style="margin:0"><svg id="svgParts" viewBox="0 0 520 380" role="img" aria-label="Braç robòtic amb la base, l'espatlla, el braç, el colze, l'avantbraç, el canell i l'efector"></svg><figcaption id="partsTx" aria-live="polite"></figcaption></figure>
+    <div>
+      <ul class="txt">
+        <li><b>Base:</b> suporta tot el robot i el fixa a terra.</li>
+        <li><b>Eslavons:</b> les peces rígides, com els nostres ossos.</li>
+        <li><b>Articulacions:</b> uneixen dos eslavons i els permeten moure's. A cada una hi ha un <b>motor</b>.</li>
+        <li><b>Efector final:</b> l'eina de la punta. Pot ser una pinça, una ventosa, un soldador...</li>
+        <li><b>Controlador:</b> l'armari o la placa que executa el programa.</li>
+      </ul>
+      <div class="figs" style="grid-template-columns:minmax(0,1fr)"><figure class="ifig f-obj"><img src="unitat-robotica/f-cobot.jpg" alt="Braç robòtic gris i blau amb sis articulacions rotatives" loading="lazy"><figcaption>Un braç de 6 articulacions. Cada tapa blava amaga un motor</figcaption></figure></div>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a2-ar">2.2. Articulacions i graus de llibertat</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Articulació lineal (L)</h4><div class="cos"><svg id="svgLin" viewBox="0 0 300 120" class="artsvg" role="img" aria-label="Articulació lineal: una barra que surt i entra"></svg><p>L'eslavó <b>es desplaça</b> en línia recta, com un calaix. També se'n diu prismàtica.</p></div></div>
+    <div class="targ"><h4>Articulació rotativa (R)</h4><div class="cos"><svg id="svgRot" viewBox="0 0 300 120" class="artsvg" role="img" aria-label="Articulació rotativa: una barra que gira"></svg><p>L'eslavó <b>gira</b> al voltant d'un eix, com el colze o una frontissa.</p></div></div>
+  </div>
+  <p class="def">Els <b>graus de llibertat</b> (GDL) són el <b>nombre de moviments independents</b> que pot fer un robot. En un braç, normalment n'hi ha un per cada articulació.</p>
+  <p class="txt">Amb <b>3 GDL</b> podem dur la punta a qualsevol lloc de l'espai de treball. Per orientar-la com vulguem, és a dir, posar l'eina de costat o cap per avall, en calen <b>6</b>. Per això molts braços industrials tenen 6 articulacions.</p>
+
+  <h3 class="sub" id="a2-co">2.3. Els cinc tipus de braços</h3>
+  <p class="txt">Segons quines són les tres primeres articulacions, el braç arriba a una zona diferent. Aquesta zona és l'<b>espai de treball</b>.</p>
+  <div class="lab" id="labCfg">
+    <div class="esc"><svg id="svgCfg" viewBox="0 0 540 420" role="img" aria-label="Dibuix en tres dimensions del braç robòtic seleccionat"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Mou cada braç</p>
+      <div class="seg" role="group" aria-label="Tipus de braç"><button type="button" data-k="cart" aria-pressed="true">Cartesià</button><button type="button" data-k="cil">Cilíndric</button><button type="button" data-k="esf">Esfèric</button><button type="button" data-k="scara">SCARA</button><button type="button" data-k="ang">Angular</button></div>
+      <label class="lliscador"><span id="q1l"></span> <input type="range" id="q1"><output id="q1o"></output></label>
+      <label class="lliscador"><span id="q2l"></span> <input type="range" id="q2"><output id="q2o"></output></label>
+      <label class="lliscador"><span id="q3l"></span> <input type="range" id="q3"><output id="q3o"></output></label>
+      <button type="button" class="boto" id="cfgE" aria-pressed="false">Mostra l'espai de treball</button>
+      <div class="passos" id="cfgOut"></div>
+    </div>
+  </div>
+  <div style="overflow-x:auto"><table class="taula">
+    <tr><th>Tipus</th><th>Articulacions</th><th>Espai de treball</th><th>Per a què va bé?</th></tr>
+    <tr><td class="tip">Cartesià</td><td>L - L - L</td><td>Una capsa</td><td>Impressores 3D, talladores làser, magatzems</td></tr>
+    <tr><td class="tip">Cilíndric</td><td>R - L - L</td><td>Un cilindre buit</td><td>Carregar peces a una màquina</td></tr>
+    <tr><td class="tip">Esfèric o polar</td><td>R - R - L</td><td>Part d'una esfera</td><td>Soldadura per punts, maneig de peces de fosa</td></tr>
+    <tr><td class="tip">SCARA</td><td>R - R - L</td><td>Una mitja lluna amb gruix</td><td>Muntar i empaquetar molt ràpid damunt una taula</td></tr>
+    <tr><td class="tip">Angular o antropomòrfic</td><td>R - R - R</td><td>Gairebé tota una esfera</td><td>Soldar, pintar, muntar. És el més versàtil</td></tr>
+  </table></div>
+
+  <h3 class="sub" id="a2-po">2.4. On és la punta del braç?</h3>
+  <p class="txt">El controlador coneix l'<b>angle</b> de cada articulació, però a nosaltres ens interessa la <b>posició</b> de la punta. Es calcula amb trigonometria: cada eslavó és la <b>hipotenusa</b> d'un triangle rectangle.</p>
+  <div class="fx"><div data-tex="\begin{aligned}x&=L_1\cos\alpha+L_2\cos\beta\\ y&=L_1\sin\alpha+L_2\sin\beta\end{aligned}"></div><ul class="llegenda"><li><b>L<sub>1</sub>, L<sub>2</sub></b>: longitud del braç i de l'avantbraç, en cm</li><li><b>α, β</b>: angle de cada eslavó amb l'<b>horitzontal</b></li><li><b>x, y</b>: posició de la punta mesurada des de l'espatlla, en cm</li></ul></div>
+  <p class="nota">Si l'avantbraç apunta cap avall, <b>β és negatiu</b> i el sinus també: la y disminueix. Comprova que tens la calculadora en <b>graus (DEG)</b>.</p>
+  <h3 class="sub" id="a2-g">👣 Exemple guiat pas a pas - La posició de la pinça</h3>
+  <div class="guiat" id="guiaPos"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Braç de dos eslavons amb els triangles que formen"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+  <div data-exs="e2:1-5" data-apt="2" id="a2-exs"></div>
+  <div data-quiz="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<!-- 3 -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>Sensors</b>, motors i efectors</h2></div>
+  <div class="tind"><a href="#a3-se"><b>3.1</b>Sensors</a><a href="#a3-en"><b>3.2</b>Encoder</a><a href="#a3-mo"><b>3.3</b>Actuadors</a><a href="#a3-pa"><b>3.4</b>Aguantarà el pes?</a><a href="#a3-g"><b>👣</b>Exemple guiat</a><a href="#a3-ef"><b>3.5</b>Efectors</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a3-se">3.1. Dues preguntes, dos tipus de sensors</h3>
+  <p class="txt">Els sensors ja els coneixes. En un robot, els podem separar segons la pregunta que responen.</p>
+  <div class="grid2">
+    <div class="targ"><h4>Interns: com estic jo?</h4><div class="cos"><p>Mesuren l'estat del <b>mateix robot</b>: angle de les articulacions, voltes de les rodes, inclinació, nivell de bateria.</p><p class="mini"><b>Exemples:</b> encoder, giroscopi, acceleròmetre, final de carrera.</p></div></div>
+    <div class="targ"><h4>Externs: què hi ha al meu voltant?</h4><div class="cos"><p>Mesuren l'<b>entorn</b>: obstacles, línies a terra, colors, llum, so, contacte amb un objecte.</p><p class="mini"><b>Exemples:</b> ultrasons, infraroig, càmera, làser (LiDAR), sensor de força.</p></div></div>
+  </div>
+  <div class="cat tres">
+    <figure><img src="unitat-robotica/s-ultrasons.jpg" alt="Ultrasons" loading="lazy"><figcaption><b>Ultrasons</b>Extern. Distància fins a un obstacle.</figcaption></figure>
+    <figure><img src="unitat-robotica/s-infraroig.jpg" alt="Infraroig" loading="lazy"><figcaption><b>Infraroig</b>Extern. Obstacles molt propers i línies negres.</figcaption></figure>
+    <figure><img src="unitat-robotica/s-accel.jpg" alt="Giroscopi i acceleròmetre" loading="lazy"><figcaption><b>Giroscopi i acceleròmetre</b>Intern. Gir i inclinació en tres eixos.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-ca.jpg" alt="Càmera i LiDAR" loading="lazy"><figcaption><b>Càmera i LiDAR</b>Externs. Aquest robot de quatre potes en porta al cap i a l'esquena.</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-en">3.2. L'encoder: comptar per saber quant ha girat</h3>
+  <p class="txt">Un <b>encoder</b> òptic és un disc amb <b>ranures</b> que gira amb l'eix del motor. A un costat hi ha un LED i a l'altre, un receptor de llum. Cada ranura que passa dona un <b>pols</b>. El controlador compta els polsos i en treu l'angle.</p>
+  <div class="fx"><div data-tex="\text{angle}=\dfrac{\text{polsos}}{N}\cdot 360^\circ"></div><ul class="llegenda"><li><b>polsos</b>: els que ha comptat el controlador</li><li><b>N</b>: ranures del disc, és a dir, polsos per volta</li><li>El gir més petit que pot detectar és <b>360° / N</b></li></ul></div>
+  <div class="lab" id="labEnc">
+    <div class="esc"><svg id="svgEnc" viewBox="0 0 520 330" role="img" aria-label="Disc d'encoder amb ranures, LED i receptor, i el senyal de polsos"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Compta els polsos</p>
+      <label class="lliscador">Ranures del disc <input type="range" id="enN" min="4" max="36" step="4" value="12"><output id="enNo"></output></label>
+      <label class="lliscador">Gira el disc <input type="range" id="enA" min="0" max="1080" step="1" value="200"><output id="enAo"></output></label>
+      <div class="passos" id="enOut"></div>
+      <p class="mini">Posa el disc a 100° amb 4 ranures i després amb 36. En quin cas l'angle calculat s'acosta més al real?</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-mo">3.3. Els actuadors: qui mou el robot?</h3>
+  <div class="cat tres">
+    <figure><img src="unitat-robotica/a-motor.jpg" alt="Motor de corrent continu" loading="lazy"><figcaption><b>Motor de corrent continu</b>Gira molt ràpid i amb poca força. Quasi sempre porta una reductora.</figcaption></figure>
+    <figure><img src="unitat-robotica/a-servo.jpg" alt="Servomotor" loading="lazy"><figcaption><b>Servomotor</b>Va a l'angle que li demanam i s'hi manté. Braços petits i pinces.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-soldar.jpg" alt="Motor elèctric amb encoder" loading="lazy"><figcaption><b>Motor elèctric amb encoder</b>El de les articulacions dels braços industrials. Ràpid i molt precís.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-cilindre.jpg" alt="Cilindre pneumàtic" loading="lazy"><figcaption><b>Cilindre pneumàtic</b>Aire comprimit. Moviments ràpids entre dues posicions: obrir i tancar.</figcaption></figure>
+  </div>
+  <p class="txt">Si cal moure masses molt grans, es fan servir <b>actuadors hidràulics</b>, amb oli a pressió. Els vas veure a la <a href="unitat-pneumatica-hidraulica.html">UdP 5 - Pneumàtica i hidràulica</a>.</p>
+
+  <h3 class="sub" id="a3-pa">3.4. Aguantarà el pes?</h3>
+  <p class="txt">Agafa una motxilla amb el braç estirat: et cansa molt més que si la tens aferrada al cos. El que ha de vèncer l'articulació no és només el pes, sinó el <b>moment</b>: el pes multiplicat per la <b>distància</b>.</p>
+  <div class="fx"><div data-tex="M=m\cdot g\cdot d"></div><ul class="llegenda"><li><b>M</b>: moment, en N·m</li><li><b>m</b>: massa de la càrrega, en kg</li><li><b>g</b>: gravetat, 9,8 m/s²</li><li><b>d</b>: distància <b>horitzontal</b> de l'articulació a la càrrega, en m</li></ul></div>
+  <div class="lab" id="labMom">
+    <div class="esc"><svg id="svgMom" viewBox="0 0 540 340" role="img" aria-label="Braç horitzontal que aguanta una càrrega amb un motor a l'articulació"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Tria el motor</p>
+      <div class="seg" role="group" aria-label="Motor"><button type="button" data-k="0" aria-pressed="true">Micro servo</button><button type="button" data-k="1">Servo gran</button><button type="button" data-k="2">Motor amb reductora</button></div>
+      <label class="lliscador">Massa de la càrrega <input type="range" id="moM" min="50" max="2000" step="50" value="100"><output id="moMo"></output></label>
+      <label class="lliscador">Distància <input type="range" id="moD" min="5" max="50" step="1" value="15"><output id="moDo"></output></label>
+      <div class="passos" id="moOut"></div>
+      <p class="mini">El pes del mateix braç no hi és comptat. En un robot real també l'hem de sumar.</p>
+    </div>
+  </div>
+  <p class="txt">Un motor petit pot moure molt de pes si hi posam una <b>reductora</b>: un conjunt d'engranatges que <b>divideix la velocitat</b> i <b>multiplica el moment</b>. Aquí no comptam les pèrdues per fregament.</p>
+  <div class="fx"><div data-tex="\begin{aligned}n_{\text{sortida}}&=\dfrac{n_{\text{motor}}}{r}\\[4pt] M_{\text{sortida}}&=M_{\text{motor}}\cdot r\end{aligned}"></div><ul class="llegenda"><li><b>n</b>: velocitat de gir, en rpm</li><li><b>r</b>: reducció. Si és de 50:1, r = 50</li></ul></div>
+  <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - Quina reductora necessita el colze?</h3>
+  <div class="guiat" id="guiaMom"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Braç amb una càrrega i un motor amb reductora"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+
+  <h3 class="sub" id="a3-ef">3.5. Els efectors: l'eina de la punta</h3>
+  <div class="grid2">
+    <table class="taula" style="margin:0">
+      <tr><th>Efector</th><th>Per a què?</th></tr>
+      <tr><td class="tip">Pinça o garra</td><td>Agafar objectes sòlids. Pot ser elèctrica o pneumàtica</td></tr>
+      <tr><td class="tip">Ventosa</td><td>Agafar superfícies llises: vidre, cartró, xapa</td></tr>
+      <tr><td class="tip">Electroimant</td><td>Agafar peces de ferro o d'acer</td></tr>
+      <tr><td class="tip">Eina</td><td>Soldador, pistola de pintura, broca, bisturí</td></tr>
+      <tr><td class="tip">Rodes, erugues o potes</td><td>Desplaçar tot el robot</td></tr>
+      <tr><td class="tip">Pantalla, llums i altaveu</td><td>Comunicar-se amb les persones</td></tr>
+    </table>
+    <figure class="ifig "><img src="unitat-robotica/f-pinces.jpg" alt="Dos braços robòtics de color taronja, cara a cara, amb una pinça cada un" loading="lazy"><figcaption>Dues pinces industrials subjecten una targeta</figcaption></figure>
+  </div>
+  <p class="nota"><b>No confonguis actuador i efector.</b> El motor que tanca la pinça és l'actuador. La pinça que toca l'objecte és l'efector.</p>
+  <div data-exs="e3:1-6" data-apt="3" id="a3-exs"></div>
+  <div data-quiz="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- 4 -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Robots mòbils</b></h2></div>
+  <div class="tind"><a href="#a4-co"><b>4.1</b>Com es desplacen?</a><a href="#a4-ve"><b>4.2</b>Velocitat</a><a href="#a4-di"><b>4.3</b>Dues rodes, tots els girs</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a4-co">4.1. Com es desplacen?</h3>
+  <div class="cat quatre">
+    <figure><img src="unitat-robotica/f-kit.jpg" alt="Rodes" loading="lazy"><figcaption><b>Rodes</b>Ràpides i eficients. Necessiten un terra llis.</figcaption></figure>
+    <figure><img src="unitat-robotica/r-pedres.jpg" alt="Sis rodes amb suspensió" loading="lazy"><figcaption><b>Sis rodes amb suspensió</b>Totes toquen a terra encara que hi hagi pedres. Rèplica d'un rover de la NASA.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-ca.jpg" alt="Quatre potes" loading="lazy"><figcaption><b>Quatre potes</b>Pugen escales i travessen terreny irregular. Són més difícils de controlar.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-futbol.jpg" alt="Dues potes" loading="lazy"><figcaption><b>Dues potes</b>Es mouen per espais fets per a persones. Han de mantenir l'equilibri.</figcaption></figure>
+  </div>
+  <p class="txt">També n'hi ha amb <b>erugues</b>, que no s'enfonsen a l'arena o al fang, amb <b>hèlixs</b> per volar (drons) o per navegar. Si vols construir un robot submarí, mira el <a href="unitat-robosub.html">projecte RoboSub</a>.</p>
+
+  <h3 class="sub" id="a4-ve">4.2. A quina velocitat va?</h3>
+  <p class="txt">Quan una roda fa una volta sense patinar, el robot avança el <b>perímetre</b> de la roda. Si sabem les voltes per minut (rpm), en podem calcular la velocitat.</p>
+  <div class="fx"><div data-tex="v=\dfrac{\pi\cdot D\cdot n}{60}\qquad t=\dfrac{d}{v}"></div><ul class="llegenda"><li><b>v</b>: velocitat, en m/s</li><li><b>D</b>: diàmetre de la roda, en m</li><li><b>n</b>: velocitat de gir, en rpm. Dividim entre 60 per passar de minuts a segons</li></ul></div>
+
+  <h3 class="sub" id="a4-di">4.3. Dues rodes, tots els girs</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">Molts robots no tenen volant. Porten <b>dues rodes motrius</b>, cada una amb el seu motor, i una roda boja que només aguanta. És la <b>direcció diferencial</b>: el robot gira perquè les dues rodes van a <b>velocitat diferent</b>.</p>
+      <ul class="txt">
+        <li><b>Iguals:</b> va recte.</li>
+        <li><b>Diferents:</b> fa una corba cap al costat de la roda <b>lenta</b>.</li>
+        <li><b>Una aturada:</b> gira al voltant d'aquesta roda.</li>
+        <li><b>Oposades:</b> gira damunt ell mateix, sense avançar.</li>
+      </ul>
+    </div>
+    <figure class="ifig f-obj"><img src="unitat-robotica/f-mbot2.jpg" alt="Robot mBot2 blau, vist de costat" loading="lazy"><figcaption>El mBot2, amb dues rodes motrius i una de boja</figcaption></figure>
+  </div>
+  <div class="lab" id="labDif">
+    <div class="esc"><svg id="svgDif" viewBox="0 0 540 420" role="img" aria-label="Trajectòria vista des de dalt d'un robot amb dues rodes motrius"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Condueix amb dues rodes</p>
+      <div class="fila" id="dfP"><button type="button" class="boto" data-v="20,20">Recte</button><button type="button" class="boto" data-v="12,20">Corba</button><button type="button" class="boto" data-v="0,20">Una aturada</button><button type="button" class="boto" data-v="-12,12">Oposades</button></div>
+      <label class="lliscador">Roda esquerra <input type="range" id="dfE" min="-30" max="30" step="1" value="12"><output id="dfEo"></output></label>
+      <label class="lliscador">Roda dreta <input type="range" id="dfD" min="-30" max="30" step="1" value="20"><output id="dfDo"></output></label>
+      <label class="lliscador">Temps <input type="range" id="dfT" min="0" max="10" step="0.1" value="6"><output id="dfTo"></output></label>
+      <button type="button" class="boto prim" id="dfGo">▶ Fes-lo circular</button>
+      <div class="passos" id="dfOut"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <p class="txt"><b>Per saber-ne més.</b> El <b>radi de la corba</b> depèn de la suma i de la diferència de les dues velocitats. L és la <b>via</b>, la distància entre les dues rodes.</p>
+      <p class="txt">Si les velocitats són iguals, el denominador és 0: no hi ha radi, perquè el robot va <b>recte</b>.</p>
+    </div>
+    <div class="fx" style="margin:0"><div data-tex="R=\dfrac{L}{2}\cdot\dfrac{v_{D}+v_{E}}{v_{D}-v_{E}}"></div><ul class="llegenda"><li><b>R positiu</b>: gira a l'esquerra</li><li><b>R negatiu</b>: gira a la dreta</li><li><b>R = 0</b>: gira damunt ell mateix</li></ul></div>
+  </div>
+  <h3 class="sub" id="a4-g">👣 Exemple guiat pas a pas - Avança 1,5 m i gira 90°</h3>
+  <div class="guiat" id="guiaMob"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Recorregut del robot: avança i després gira"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
+  <div data-exs="e4:1-5" data-apt="4" id="a4-exs"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<!-- 5 -->
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>Programació</b> de robots</h2></div>
+  <div class="tind"><a href="#a5-au"><b>5.1</b>Qui decideix?</a><a href="#a5-re"><b>5.2</b>Reaccionar</a><a href="#a5-pu"><b>5.3</b>Per punts</a><a href="#a5-pr"><b>5.4</b>Pràctiques amb el robot</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a5-au">5.1. Qui decideix: tu o el robot?</h3>
+  <div class="grid3">
+    <div class="targ"><h4>Teleoperat</h4><div class="cos"><p>Una persona el <b>condueix a distància</b> amb un comandament i una càmera.</p><p class="mini"><b>Exemple:</b> robot de desactivació d'explosius, robot quirúrgic.</p></div></div>
+    <div class="targ"><h4>Per seqüència</h4><div class="cos"><p>Repeteix uns <b>moviments gravats</b>. Si l'objecte no és al seu lloc, no se n'adona.</p><p class="mini"><b>Exemple:</b> braç que apila capses.</p></div></div>
+    <div class="targ"><h4>Autònom</h4><div class="cos"><p>Els <b>sensors</b> li diuen què passa i <b>decideix tot sol</b> què ha de fer per complir la tasca.</p><p class="mini"><b>Exemple:</b> robot aspirador, rover de Mart.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="a5-re">5.2. Reaccionar: percep, decideix i actua</h3>
+  <p class="txt">El programa d'un robot autònom és un <b>bucle que no s'atura mai</b>. A cada volta llegeix els sensors, comprova les condicions i dona ordres als motors. Prova-ho amb un robot aspirador: tria el llindar, l'angle i el sentit de gir perquè netegi tant com pugui <b>sense xocar</b>.</p>
+  <div class="simp" id="labAsp">
+    <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Programa el robot aspirador</p><div class="fila" style="margin:0"><button type="button" class="boto prim" id="asGo">▶ Neteja 2 minuts</button><button type="button" class="boto" id="asEs">Esborra els intents</button></div></div>
+    <div class="spp">
+      <svg id="svgAsp" viewBox="0 0 480 360" role="img" aria-label="Habitació vista des de dalt amb mobles i el robot aspirador"></svg>
+      <p class="mini">En vermell clar, el terra net. L'habitació fa 4 m x 3 m i el robot va a 30 cm/s. La simulació va deu vegades més ràpid que la realitat.</p>
+    </div>
+    <div class="spb">
+      <div class="prog" id="asProg"></div>
+      <label class="lliscador">Llindar de distància <input type="range" id="asU" min="2" max="60" step="1" value="5"><output id="asUo"></output></label>
+      <label class="lliscador"><span>Angle de gir</span> <input type="range" id="asA" min="30" max="180" step="15" value="180"><output id="asAo"></output></label>
+      <div class="seg" role="group" aria-label="Sentit de gir"><button type="button" data-s="d" aria-pressed="true">Dreta</button><button type="button" data-s="e">Esquerra</button><button type="button" data-s="x">A l'atzar</button></div>
+      <div class="passos" id="asOut" aria-live="polite"></div>
+      <table class="taula" id="asT" style="margin:0"></table>
+    </div>
+  </div>
+  <p class="nota">Observa dues coses. Si el llindar és massa petit, el robot no és a temps de girar. I si sempre gira igual, pot quedar atrapat fent el mateix recorregut.</p>
+
+  <h3 class="sub" id="a5-pu">5.3. Programar per punts: agafa i deixa</h3>
+  <p class="txt">Els braços industrials sovint es programen <b>portant-los a cada posició i gravant-la</b>. Després el robot repeteix tots els punts en ordre. La tasca més habitual és <b>agafar i deixar</b> (en anglès, <i>pick and place</i>).</p>
+  <div class="simp" id="labPick">
+    <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Ensenya el braç</p><div class="fila" style="margin:0"><button type="button" class="boto prim" id="piPlay">▶ Executa el programa</button><button type="button" class="boto" id="piIni">Torna al principi</button></div></div>
+    <div class="spp">
+      <svg id="svgPick" viewBox="0 0 520 400" role="img" aria-label="Braç robòtic, una peça, una paret i la zona on s'ha de deixar la peça"></svg>
+      <p class="mini">Repte: agafa la peça, passa-la per damunt de la paret i deixa-la dins la zona verda. Entre dos punts, el braç mou les dues articulacions alhora.</p>
+    </div>
+    <div class="spb">
+      <label class="lliscador">Angle del braç (α) <input type="range" id="piA" min="0" max="150" step="1" value="100"><output id="piAo"></output></label>
+      <label class="lliscador">Angle de l'avantbraç (β) <input type="range" id="piB" min="-120" max="60" step="1" value="-10"><output id="piBo"></output></label>
+      <div class="fila" style="margin:0"><button type="button" class="boto" id="piG" aria-pressed="false">Tanca la pinça</button><button type="button" class="boto prim" id="piD">Desa el punt</button></div>
+      <p class="passos" id="piOut" aria-live="polite"></p>
+      <ol class="punts-l" id="piL"></ol>
+      <div class="fila" style="margin:0"><button type="button" class="boto" id="piU">Esborra l'últim</button><button type="button" class="boto" id="piT">Esborra'ls tots</button></div>
+    </div>
+  </div>
+  <p class="nota">Aquest programa és de <b>llaç obert</b>: si algú mou la peça uns centímetres, la pinça es tanca en el buit. Què hi afegiries perquè el robot se n'adonàs?</p>
+
+  <h3 class="sub" id="a5-pr">5.4. Pràctiques amb el robot</h3>
+  <p class="txt">Per fer-les amb el <b>mBot2</b> i mBlock, o amb un altre robot que tingui dues rodes motrius, sensor d'ultrasons i sensor de línia. Treballau en equip i provau el programa a terra, no damunt la taula.</p>
+  <p class="nota" data-si="unitat-meet-robotics.html" hidden>Si és el primer cop que programes el mBot2, comença pel <a href="unitat-meet-robotics.html">projecte MEET Robotics</a>: hi trobaràs com es connecta, els primers blocs, la línia recta i els girs.</p>
+  <div data-exs="p5:1-3" data-tit="Pràctiques amb el robot"></div>
+  <div data-exs="e5:1-4" data-apt="5" id="a5-exs"></div>
+  <div data-quiz="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+</section>
+
+<!-- 6 -->
+<section class="vista" id="v-a6" data-vista="a6" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>Robots</b> i societat</h2></div>
+  <div class="tind"><a href="#a6-as"><b>6.1</b>Les lleis d'Asimov</a><a href="#a6-ue"><b>6.2</b>Les normes reals</a><a href="#a6-se"><b>6.3</b>Treballar amb seguretat</a><a href="#a6-fe"><b>6.4</b>Robots i feina</a><a href="#a6-exs"><b>✏️</b>Exercicis</a></div>
+
+  <h3 class="sub" id="a6-as">6.1. Les tres lleis d'Asimov</h3>
+  <div class="grid2 asi">
+    <div>
+      <p class="txt">El 1942, Isaac Asimov va publicar un relat en què els robots obeïen <b>tres lleis</b>. Són ciència-ficció, però encara avui serveixen per discutir com s'han de comportar.</p>
+      <ol class="claus">
+        <li>Un robot no pot <b>fer mal a cap persona</b> ni, per no actuar, permetre que en prengui.</li>
+        <li>Un robot ha d'<b>obeir</b> les persones, excepte si l'ordre va contra la primera llei.</li>
+        <li>Un robot ha de <b>protegir la seva existència</b>, sempre que no vagi contra la primera o la segona llei.</li>
+      </ol>
+    </div>
+    <figure class="ifig "><img src="unitat-robotica/f-asimov.jpg" alt="Retrat en blanc i negre d'Isaac Asimov, amb ulleres i patilles" loading="lazy"><figcaption>Isaac Asimov, escriptor i bioquímic</figcaption></figure>
+  </div>
+  <p class="txt">Es poden programar? No directament. Un robot real no sap què vol dir «fer mal»: només té números que arriben dels sensors. Per això la responsabilitat és de les <b>persones</b> que el dissenyen, el fabriquen i el fan servir.</p>
+
+  <h3 class="sub" id="a6-ue">6.2. Les normes reals a la Unió Europea</h3>
+  <p class="txt">El febrer de <b>2017</b>, el Parlament Europeu va aprovar unes <b>recomanacions</b> sobre robòtica que citen les lleis d'Asimov. No són una llei, però van marcar el camí:</p>
+  <div class="grid2">
+    <ul class="txt" style="margin:0">
+      <li>Les persones han de tenir <b>sempre el control</b> de les màquines intel·ligents.</li>
+      <li>Els dissenyadors hi han d'incloure un <b>mecanisme d'aturada</b>.</li>
+      <li>Alguns robots haurien de tenir una <b>assegurança obligatòria</b>, com els cotxes.</li>
+      <li>La <b>responsabilitat</b> d'un dany és d'una persona, no del robot.</li>
+    </ul>
+    <div class="nota" style="margin:0"><b>I els imposts?</b> Durant el debat es va proposar que les empreses pagassin un impost pels robots, per ajudar les persones que perdessin la feina. El Parlament ho va <b>rebutjar</b>. Tu, què hi hauries votat?</div>
+  </div>
+  <p class="txt" style="margin-top:14px">Avui hi ha dues normes obligatòries que afecten els robots: el <b>Reglament europeu de màquines</b> (2023/1230), que s'aplica des del 20 de gener de 2027, i el <b>Reglament d'intel·ligència artificial</b>, que pots veure a la <a href="unitat-intelligencia-artificial.html">UdP 9 - Intel·ligència artificial</a>.</p>
+
+  <h3 class="sub" id="a6-se">6.3. Treballar amb seguretat al costat d'un robot</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Robot industrial tradicional</h4><div class="cos"><p>És fort i ràpid, i no sap si té una persona devora. Treballa dins una <b>tanca</b>. Si algú obre la porta, <b>s'atura tot</b>.</p></div></div>
+    <div class="targ"><h4>Robot col·laboratiu o cobot</h4><div class="cos"><p>Està pensat per <b>compartir l'espai</b> amb persones. Va més a poc a poc, té formes arrodonides i s'atura quan nota un contacte.</p></div></div>
+  </div>
+  <div class="lab" id="labSeg">
+    <div class="esc"><svg id="svgSeg" viewBox="0 0 540 330" role="img" aria-label="Persona que s'acosta a un braç robòtic amb zones de seguretat"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Zones de seguretat</p>
+      <label class="lliscador">Distància de la persona <input type="range" id="sgD" min="0.2" max="4" step="0.1" value="3.2"><output id="sgDo"></output></label>
+      <div class="fila"><button type="button" class="boto seta" id="sgS">Aturada d'emergència</button><button type="button" class="boto" id="sgR">Rearma</button></div>
+      <div class="passos" id="sgOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="fx"><div data-tex="d_{\text{mín}}=v_{\text{persona}}\cdot t_{\text{aturada}}"></div><ul class="llegenda"><li><b>v</b>: velocitat d'una persona caminant, <b>1,6 m/s</b></li><li><b>t</b>: temps que tarda el robot a aturar-se del tot, en s</li><li><b>d</b>: distància mínima a què hem de detectar la persona, en m</li></ul></div>
+  <p class="nota">El botó d'aturada d'emergència és <b>vermell sobre fons groc</b> i queda enclavat. Quan el deixam anar, el robot <b>no ha d'arrencar tot sol</b>: una persona ho ha d'ordenar.</p>
+
+  <h3 class="sub" id="a6-fe">6.4. Robots i feina</h3>
+  <p class="txt">Els robots <b>substitueixen tasques</b>, sobretot les repetitives, i <b>en creen d'altres</b>: programar-los, instal·lar-los, mantenir-los. Qui hi guanya i qui hi perd depèn de les decisions que es prenguin, per exemple si es forma els treballadors.</p>
+  <p class="txt">Una empresa també mira els números. El <b>temps d'amortització</b> és el que tarda el robot a pagar-se amb el que estalvia.</p>
+  <div class="fx"><div data-tex="t=\dfrac{\text{cost inicial}}{\text{estalvi anual}-\text{manteniment anual}}"></div><ul class="llegenda"><li><b>t</b>: temps d'amortització, en anys</li><li>Costs i estalvis, en €</li></ul></div>
+  <div class="lab" id="labAmo">
+    <div class="esc"><svg id="svgAmo" viewBox="0 0 540 340" role="img" aria-label="Gràfica del balanç acumulat del robot durant deu anys"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Quan es paga el robot?</p>
+      <label class="lliscador">Cost inicial <input type="range" id="amC" min="10000" max="120000" step="1000" value="45000"><output id="amCo"></output></label>
+      <label class="lliscador">Estalvi anual <input type="range" id="amE" min="2000" max="40000" step="500" value="14000"><output id="amEo"></output></label>
+      <label class="lliscador">Manteniment anual <input type="range" id="amM" min="0" max="10000" step="250" value="2000"><output id="amMo"></output></label>
+      <div class="passos" id="amOut"></div>
+    </div>
+  </div>
+  <div data-exs="e6:1-4" data-apt="6" id="a6-exs"></div>
+  <div data-quiz="a6"></div>
+  <div class="segapt" data-ant="a5" data-seg="repas"></div>
+</section>
+
+<!-- REPÀS -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
+  <div data-exs="repas:1-10"></div>
+  <div class="segapt" data-ant="a6" data-seg="lliurables"></div>
+</section>
+
+<!-- LLIURABLE -->
+<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Activitat</b> lliurable</h2>
+  <p class="callout">Un rover a Mart. <span>El Curiosity explora Mart des de l'agost de 2012. És un robot mòbil, té un braç, porta un laboratori dins i ha de decidir moltes coses tot sol. Faràs l'anàlisi tècnica d'aquest robot amb tot el que has après.</span></p>
+  <div class="grid2 nopr">
+    <figure class="ifig f-gran"><img src="unitat-robotica/r-curiosity.jpg" alt="Model en tres dimensions del rover Curiosity amb sis rodes, màstil amb càmeres i braç estès" loading="lazy"><figcaption>Model del Curiosity fet per la NASA</figcaption></figure>
+    <div>
+      <table class="taula" style="margin:0"><tr><th colspan="2">Dades del Curiosity</th></tr>
+        <tr><td class="tip">Massa</td><td>899 kg</td></tr>
+        <tr><td class="tip">Rodes</td><td>6, de 50 cm de diàmetre, cada una amb el seu motor. Les 4 dels extrems també giren per canviar de direcció</td></tr>
+        <tr><td class="tip">Velocitat màxima</td><td>Uns 4 cm/s, en terreny pla i dur</td></tr>
+        <tr><td class="tip">Braç</td><td>2,1 m, amb un trepant, una càmera i altres instruments a la punta</td></tr>
+        <tr><td class="tip">Càmeres</td><td>17. N'hi ha de navegació i de detecció d'obstacles</td></tr>
+        <tr><td class="tip">Altres sensors</td><td>Temperatura, pressió, humitat, vent, radiació ultraviolada i inclinació</td></tr>
+        <tr><td class="tip">Energia</td><td>Generador nuclear d'uns 110 W i bateries</td></tr>
+        <tr><td class="tip">Gravetat a Mart</td><td>3,7 m/s²</td></tr></table>
+      <p class="mini" style="margin-top:8px">Font: <a href="https://www.jpl.nasa.gov/news/press_kits/MSLLanding.pdf" target="_blank" rel="noopener">NASA/JPL</a>. Amb l'aplicació Merge Object Viewer el pots veure en realitat augmentada.</p>
+    </div>
+  </div>
+  <p class="txt">Tria <b>un</b> itinerari. Cada un té una nota màxima diferent. L'activitat és <b>individual</b>. Escriu les fórmules, les operacions i les unitats, i redacta les explicacions amb les teves paraules.</p>
+  <div class="seg" role="group" aria-label="Itinerari" id="itiB"><button type="button" data-i="b" aria-pressed="true">Bàsic (fins a 6)</button><button type="button" data-i="i">Intermedi (fins a 8)</button><button type="button" data-i="a">Avançat (fins a 10)</button></div>
+  <div id="iti"></div>
+  <div class="fila" id="itiF"><button type="button" class="boto" id="itiP">🖨️ Imprimeix l'itinerari</button></div>
+  <div class="grid2 nopr">
+    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Escriu la <b>fórmula</b> abans de substituir.</li><li>Passa les dades a les <b>unitats del SI</b> (cm a m, minuts a s...).</li><li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li><li>Cita les <b>fonts</b> d'on has tret la informació.</li></ol></div></div>
+    <div class="targ"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> pensament computacional, automatització i robòtica. Disseny, construcció i control de robots senzills, de manera física o simulada.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>4.1</b> Dissenyar, construir, controlar i simular sistemes automàtics programables i robots.</li><li><b>4.2</b> Integrar tecnologies digitals emergents amb sentit crític i ètic.</li><li><b>5.1</b> Resoldre tasques amb eines digitals, amb autonomia.</li></ul></div></div>
+  </div>
+  <details class="curr cred nopr"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, reduïdes: <a href="https://www.flickr.com/photos/landrovermena/15572646535" target="_blank" rel="noopener">Land Rover MENA</a>, <a href="https://www.flickr.com/photos/dailylifeofmojo/3463695542" target="_blank" rel="noopener">dailylifeofmojo</a>, <a href="https://www.flickr.com/photos/sparkfun/15158416399" target="_blank" rel="noopener">SparkFun Electronics</a>, <a href="https://www.flickr.com/photos/kevinkrejci/5599403579" target="_blank" rel="noopener">Kevin Krejci</a>, <a href="https://www.flickr.com/photos/leonziegler/7549458512" target="_blank" rel="noopener">Leon Ziegler</a>, <a href="https://www.flickr.com/photos/nasarobonaut/6941654857" target="_blank" rel="noopener">NASA Robonaut</a>, <a href="https://www.flickr.com/photos/123225107@N03/14841128684" target="_blank" rel="noopener">Team B-Human</a>. Rèplica de rover: <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener">JPL Open Source Rover</a>. Model del Curiosity: <a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">NASA 3D Resources</a>. La resta, de la presentació de classe.</p><p>Dades: <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">IFR, World Robotics 2026</a>, <a href="https://www.europarl.europa.eu/doceo/document/TA-8-2017-0051_EN.html" target="_blank" rel="noopener">Resolució del Parlament Europeu de 16 de febrer de 2017</a> i <a href="https://www.jpl.nasa.gov/news/press_kits/MSLLanding.pdf" target="_blank" rel="noopener">NASA/JPL</a>.</p></details>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+</section>
+<p class="peu">Tecnologia - 4t ESO - UdP 7 - Robòtica</p>
+</main>
+
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-robotica/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => { const v = +(+x).toFixed(d); return (v === 0 ? 0 : v).toLocaleString('ca-ES', {maximumFractionDigits: d}); };
+
+/* ---------- Dades: exercicis ---------- */
+const EX = {
+  e1: {nom: 'Exercicis - Què és un robot?', l: [
+    {n: 1, e: '<p>Indica si cada màquina és un robot. Si no ho és, digues quina de les tres condicions li falta.</p><ol><li>Una rentadora que segueix sempre el mateix programa de temps.</li><li>Un cotxe teledirigit de joguina.</li><li>Un robot tallagespa que evita els arbres.</li><li>Un assistent de veu que respon preguntes amb un altaveu.</li></ol>', r: 'a) No: actua, però no percep l\'entorn ni s\'hi adapta. b) No: decideix la persona que el condueix. c) Sí, compleix les tres. d) No: percep i decideix, però no actua físicament sobre l\'entorn'},
+    {n: 2, e: '<p>Relaciona cada robot amb la seva generació: 1a, 2a, 3a, 4a o 5a.</p><ol><li>Aprèn una seqüència de moviments que li ensenya un operari i la repeteix.</li><li>Millora tot sol amb les dades de milers d\'intents.</li><li>Té un ordinador i sensors, i entén programes escrits en un llenguatge de programació.</li><li>Agafa i deixa peces sense cap sensor.</li></ol>', r: 'a) 2a ; b) 5a ; c) 3a ; d) 1a'},
+    {n: 3, e: '<p>Tria una feina de cada tipus: monòtona, bruta i perillosa. Per a cada una, digues quin robot la podria fer i quin avantatge tindria per a les persones.</p>', r: 'Resposta oberta. Per exemple: empaquetar iogurts (braç SCARA, evita lesions per repetició), netejar canonades (robot d\'inspecció, ningú no hi ha d\'entrar) i desactivar explosius (robot teleoperat, l\'especialista és lluny)'},
+  ]},
+  e2: {nom: 'Exercicis - Estructura i moviment', l: [
+    {n: 1, e: '<p>Quin tipus de braç faries servir per a cada feina? Justifica-ho amb el moviment que necessita.</p><ol><li>Posar llibres en una prestatgeria llarga i alta.</li><li>Pintar un cotxe per dins i per fora.</li><li>Ficar pastilles dins envasos de plàstic, molt ràpid.</li><li>Col·locar xips en una placa electrònica.</li><li>Posar el tap a unes botelles.</li></ol>', r: 'a) Cartesià: es mou en línia recta a llarg i a dalt de la prestatgeria. b) Angular: ha d\'arribar a qualsevol lloc amb qualsevol orientació. c) SCARA: treballa damunt un pla i és molt ràpid. d) Cartesià o SCARA: moviments en un pla, amb molta precisió. e) SCARA: s\'hi acosta girant, baixa i gira la punta. Poden ser vàlides altres respostes ben justificades'},
+    {n: 2, e: '<p>Escriu quines articulacions (L o R) tenen i quants graus de llibertat hi ha en cada cas:</p><ol><li>Una impressora 3D cartesiana, sense comptar l\'extrusor.</li><li>Un braç SCARA que, a més, pot girar la pinça.</li><li>Un braç angular de 3 articulacions amb un canell de 3 articulacions més.</li></ol>', r: 'a) L-L-L: 3 GDL ; b) R-R-L i una R a la pinça: 4 GDL ; c) sis R: 6 GDL'},
+    {n: 3, e: '<p>Un braç té L<sub>1</sub> = 30 cm i L<sub>2</sub> = 20 cm. El braç forma un angle α = 60° amb l\'horitzontal i l\'avantbraç està horitzontal (β = 0°).</p><ol><li>Fes-ne un dibuix.</li><li>Calcula la posició (x, y) de la punta respecte de l\'espatlla.</li></ol>', r: 'x = 35 cm ; y = 26 cm', nota: '👣 Mira l\'<a href="#a2-g">exemple guiat</a> de la posició de la pinça.'},
+    {n: 4, e: '<p>El mateix braç (30 cm i 20 cm) canvia de postura: α = 90° i β = -30°. Calcula la nova posició de la punta. Ha pujat o ha baixat?</p>', r: 'x = 17,3 cm ; y = 20 cm. Ha baixat 6 cm'},
+    {n: 5, e: '<p>Amb el mateix braç (30 cm i 20 cm):</p><ol><li>Quina és la distància màxima i la mínima a què pot arribar la punta, mesurada des de l\'espatlla?</li><li>Pot arribar als punts (45, 10), (5, 5) i (40, 35), en cm? Calcula\'n la distància amb Pitàgores.</li></ol>', r: 'a) Màxima 50 cm, amb el braç estirat ; mínima 10 cm, amb el braç plegat. b) (45, 10): 46,1 cm, sí ; (5, 5): 7,1 cm, no, és massa a prop ; (40, 35): 53,2 cm, no, és massa lluny'},
+  ]},
+  e3: {nom: 'Exercicis - Sensors, motors i efectors', l: [
+    {n: 1, e: '<p>Classifica aquests sensors en interns o externs: encoder, càmera, giroscopi, ultrasons, sensor de bateria, sensor de línia i final de carrera d\'una articulació.</p>', r: 'Interns: encoder, giroscopi, sensor de bateria i final de carrera ; externs: càmera, ultrasons i sensor de línia'},
+    {n: 2, e: '<p>L\'encoder d\'un robot té 20 ranures.</p><ol><li>Quin angle ha girat l\'eix si el controlador ha comptat 130 polsos? Quantes voltes són?</li><li>Quants polsos ha de comptar per girar 90°?</li><li>Quin és el gir més petit que pot detectar?</li></ol>', r: 'a) 2340° = 6,5 voltes ; b) 5 polsos ; c) 18°'},
+    {n: 3, e: '<p>Un servomotor ha d\'aguantar una càrrega de 500 g a 20 cm de l\'eix, amb el braç horitzontal.</p><ol><li>Calcula el moment que fa la càrrega.</li><li>El servomotor pot fer 1,5 N·m. L\'aguanta?</li><li>Fins a quina distància podria dur aquesta càrrega?</li></ol>', r: 'a) M = 0,98 N·m ; b) Sí, 0,98 < 1,5 ; c) d = 0,306 m = 30,6 cm', nota: '👣 Mira l\'<a href="#a3-g">exemple guiat</a> de la reductora.'},
+    {n: 4, e: '<p>Un motor gira a 6000 rpm i fa un moment de 0,05 N·m. Hi posam una reductora 50:1. No tenguis en compte les pèrdues.</p><ol><li>Calcula la velocitat i el moment a la sortida.</li><li>Quina massa pot aguantar a 25 cm de l\'eix?</li></ol>', r: 'a) 120 rpm i 2,5 N·m ; b) m = 1,02 kg'},
+    {n: 5, e: '<p>Volem un robot que <b>doni la mà</b> a la gent.</p><ol><li>Quins actuadors hi posaries i per què?</li><li>Quin efector tindria?</li><li>Quin sensor és imprescindible perquè no faci mal?</li></ol>', r: 'a) Servomotors: van a un angle concret i s\'hi mantenen. b) Una mà amb dits articulats, recoberta de material tou. c) Un sensor de força o de pressió als dits, per aturar-se quan nota la mà'},
+    {n: 6, e: '<p>Considera un robot que <b>desactiva explosius</b>.</p><ol><li>Quin tipus de braç i quina base mòbil necessita?</li><li>Quins sensors ha de portar?</li><li>Quins actuadors i quins efectors?</li></ol>', r: 'a) Braç angular de 6 GDL, damunt erugues o rodes grosses. b) Càmeres, micròfon, sensor de distància, sensor de força a la pinça i encoders. c) Motors elèctrics amb reductora ; pinça, talladora de cables i canó d\'aigua'},
+  ]},
+  e4: {nom: 'Exercicis - Robots mòbils', l: [
+    {n: 1, e: '<p>Un robot té rodes de 6,5 cm de diàmetre que giren a 90 rpm.</p><ol><li>Calcula la velocitat en m/s i en cm/s.</li><li>Quant tarda a recórrer 2 m?</li></ol>', r: 'a) v = 0,306 m/s = 30,6 cm/s ; b) t = 6,53 s', nota: '👣 Mira l\'<a href="#a4-g">exemple guiat</a>.'},
+    {n: 2, e: '<p>Digues quin moviment fa el robot amb aquestes velocitats de les rodes esquerra i dreta, en cm/s:</p><ol><li>20 i 20</li><li>10 i 20</li><li>-15 i 15</li><li>20 i 0</li><li>-10 i -10</li></ol>', r: 'a) Recte cap endavant ; b) corba a l\'esquerra ; c) gira damunt ell mateix, a l\'esquerra ; d) gira a la dreta al voltant de la roda dreta, que està aturada ; e) recte cap enrere'},
+    {n: 3, e: '<p>La via d\'un robot, és a dir, la distància entre rodes, és de 12 cm. Les rodes fan 6,5 cm de diàmetre. Ha de fer <b>mitja volta</b> (180°) damunt ell mateix.</p><ol><li>Quina distància ha de recórrer cada roda?</li><li>Quantes voltes ha de fer cada roda?</li></ol>', r: 'a) 18,8 cm, una cap endavant i l\'altra cap enrere ; b) 0,92 voltes'},
+    {n: 4, e: '<p>Amb la mateixa via, 12 cm, la roda esquerra va a 15 cm/s i la dreta, a 25 cm/s. Calcula el radi de la corba. Cap a quin costat gira?</p>', r: 'R = 24 cm, cap a l\'esquerra'},
+    {n: 5, e: '<p>Tria el sistema de locomoció més adequat i justifica-ho:</p><ol><li>Repartir menjar dins un restaurant.</li><li>Buscar persones entre les runes d\'un edifici.</li><li>Fotografiar la teulada d\'una església.</li><li>Netejar el fons d\'una piscina.</li></ol>', r: 'a) Rodes: terra llis i poc consum. b) Erugues o potes: terreny irregular. c) Hèlixs (dron): hi arriba per l\'aire. d) Rodes o erugues estanques, que s\'aferren al fons'},
+  ]},
+  p5: {nom: 'mBot2 o robot semblant', l: [
+    {n: 1, lab: 'P1', e: '<p><b>El robot prudent.</b> Avança fins que troba un obstacle.</p><ol><li>Mentre la distància sigui major que 20 cm, avança a poc a poc.</li><li>Si és menor o igual que 20 cm, s\'atura, fa un so, gira 90° i continua.</li><li>Prova\'l amb llindars de 5, 10, 20 i 40 cm, deu vegades cada un, i apunta en una taula quantes vegades xoca.</li></ol>', r: 'La lectura del sensor ha d\'anar dins un bucle «per sempre». Si la posam fora, el robot només mesura una vegada, a l\'inici.'},
+    {n: 2, lab: 'P2', e: '<p><b>Presoner de la línia.</b> Dibuixa a terra un rectangle amb cinta aïllant negra i posa-hi el robot a dins. Ha de passejar sense sortir-ne mai.</p><ol><li>Fes que avanci fins que el sensor de línia detecti el negre.</li><li>Quan el detecta, ha de recular una mica i girar un angle a l\'atzar entre 90° i 180°.</li><li>Quina velocitat màxima pot dur sense escapar-se?</li></ol>', r: 'Si va massa ràpid, les rodes passen la línia abans que el programa reaccioni. Primer recula i després gira, perquè si gira damunt la línia la pot tornar a trobar.'},
+    {n: 3, lab: 'P3', e: '<p><b>El vigilant.</b> Combina les dues pràctiques: el robot patrulla dins el rectangle i, si troba un intrús a menys de 15 cm, encén els LEDs en vermell i fa sonar una alarma fins que l\'intrús se\'n va.</p><ol><li>Dibuixa\'n primer el diagrama de flux.</li><li>Quina condició has de comprovar abans, la línia o l\'intrús? Per què?</li></ol>', r: 'b) La línia primer: si el robot surt del rectangle, la resta de la missió ja no serveix. L\'ordre dels condicionals marca la prioritat.'},
+  ]},
+  e5: {nom: 'Exercicis - Programació de robots', l: [
+    {n: 1, e: '<p>Digues si cada robot és teleoperat, per seqüència o autònom:</p><ol><li>Un dron que segueix un ciclista tot sol i evita els arbres.</li><li>Un braç que posa etiquetes a les capses, que sempre arriben al mateix lloc.</li><li>Un robot submarí que un pilot condueix des del vaixell.</li></ol>', r: 'a) autònom ; b) per seqüència ; c) teleoperat'},
+    {n: 2, e: '<p>Un robot té aquest programa: «per sempre, si la distància és menor que 20 cm, gira 90° a la dreta. Si no, avança».</p><ol><li>Què fa si el sensor mesura 35 cm? I 20 cm? I 12 cm?</li><li>Què passa si el robot és dins un racó i gira sempre 180°?</li></ol>', r: 'a) 35 cm: avança ; 20 cm: avança, perquè 20 no és menor que 20 ; 12 cm: gira. b) Torna pel mateix camí i acaba anant i venint en línia recta'},
+    {n: 3, e: '<p>Un robot va a 30 cm/s, llegeix el sensor cada 0,2 s i necessita 5 cm per frenar.</p><ol><li>Quina distància recorre entre dues lectures?</li><li>Quin ha de ser el llindar mínim perquè no xoqui mai?</li><li>I si va a 60 cm/s i necessita 12 cm per frenar?</li></ol>', r: 'a) 6 cm ; b) 6 + 5 = 11 cm ; c) 12 + 12 = 24 cm'},
+    {n: 4, e: '<p>Ordena els punts d\'un programa d\'agafar i deixar: <b>obre la pinça</b>, <b>baixa fins a la peça</b>, <b>va damunt la zona de destí</b>, <b>tanca la pinça</b>, <b>puja amb la peça</b>, <b>baixa a la zona de destí</b> i <b>va damunt la peça amb la pinça oberta</b>.</p>', r: 'Va damunt la peça amb la pinça oberta, baixa fins a la peça, tanca la pinça, puja amb la peça, va damunt la zona de destí, baixa a la zona de destí i obre la pinça'},
+  ]},
+  e6: {nom: 'Exercicis - Robots i societat', l: [
+    {n: 1, e: '<p>Aplica les lleis d\'Asimov a cada cas i digues quina llei decideix:</p><ol><li>Una persona ordena al robot que en pegui una altra.</li><li>Una persona ordena al robot que es tiri dins un foc per recuperar un telèfon.</li><li>Un infant és a punt de caure a una piscina i ningú no ha ordenat res al robot.</li></ol>', r: 'a) No obeeix: la primera llei passa davant la segona. b) Obeeix: la segona llei passa davant la tercera, si no hi ha cap persona en perill. c) Ha d\'actuar: la primera llei també prohibeix no fer res'},
+    {n: 2, e: '<p>Un robot tarda 0,5 s a aturar-se del tot. Una persona s\'hi acosta caminant a 1,6 m/s.</p><ol><li>A quina distància mínima l\'ha de detectar el sensor?</li><li>El fabricant millora els frens i ara tarda 0,3 s. Quina és la nova distància?</li></ol>', r: 'a) d = 0,8 m ; b) d = 0,48 m'},
+    {n: 3, e: '<p>Una empresa compra un cobot per 36.000 €. Estalvia 12.000 € cada any i el manteniment en costa 3.000 € anuals.</p><ol><li>Quin és el temps d\'amortització?</li><li>Quin benefici ha donat al cap de 10 anys?</li></ol>', r: 'a) t = 4 anys ; b) 9.000 x 10 - 36.000 = 54.000 €'},
+    {n: 4, e: '<p>Tria un robot que surti en una pel·lícula, una sèrie o un videojoc.</p><ol><li>Fes-ne una fitxa: estructura, sensors, actuadors i efectors.</li><li>Quines parts existeixen avui? Quines podrien existir? Quines són impossibles segons la física?</li><li>Compleix les lleis d\'Asimov?</li></ol>', r: 'Resposta oberta. Per a cada part, justifica per què és possible o impossible: energia que necessita, massa, velocitat...'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, t: 'a1-ro', tt: '1.2 Robot o no?', e: '<p>Un hotel té una màquina que porta tovalloles a les habitacions. Té rodes, agafa l\'ascensor, esquiva la gent i avisa per telèfon quan arriba.</p><ol><li>Demostra que és un robot amb les tres condicions.</li><li>Quins sensors interns i externs necessita? Digues-ne dos de cada.</li></ol>', r: 'a) Percep la gent i les portes, decideix el camí amb un programa i actua movent-se. b) Interns: encoder de les rodes i sensor de bateria. Externs: LiDAR o ultrasons i càmera'},
+    {n: 2, t: 'a2-co', tt: '2.3 Tipus de braços', e: '<p>Escriu el nom del braç que té aquestes tres primeres articulacions i dibuixa la forma de l\'espai de treball: L-L-L, R-L-L i R-R-R.</p>', r: 'L-L-L: cartesià, una capsa ; R-L-L: cilíndric, un cilindre buit ; R-R-R: angular, gairebé una esfera'},
+    {n: 3, t: 'a2-po', tt: '2.4 Posició', e: '<p>Un braç té L<sub>1</sub> = 40 cm i L<sub>2</sub> = 20 cm, amb α = 30° i β = -45°.</p><ol><li>Calcula la posició de la punta.</li><li>L\'espatlla és a 50 cm de terra. A quina altura de terra queda la punta?</li></ol>', r: 'a) x = 48,8 cm ; y = 5,9 cm ; b) 55,9 cm'},
+    {n: 4, t: 'a3-en', tt: '3.2 Encoder', e: '<p>L\'encoder d\'una roda té 12 ranures. La roda fa 8 cm de diàmetre i el controlador ha comptat 45 polsos.</p><ol><li>Quantes voltes ha fet la roda?</li><li>Quina distància ha recorregut el robot?</li></ol>', r: 'a) 3,75 voltes ; b) 94,2 cm'},
+    {n: 5, t: 'a3-pa', tt: '3.4 Moment', e: '<p>El colze d\'un robot ha d\'aguantar 800 g a 25 cm. El motor fa 0,07 N·m i gira a 4200 rpm.</p><ol><li>Quin moment fa la càrrega?</li><li>Quina reducció mínima necessita?</li><li>Si triam una reductora 30:1, a quina velocitat girarà el colze?</li></ol>', r: 'a) M = 1,96 N·m ; b) r = 28 ; c) 140 rpm'},
+    {n: 6, t: 'a4-ve', tt: '4.2 Velocitat', e: '<p>Un robot repartidor té rodes de 10 cm de diàmetre que giren a 75 rpm. El passadís fa 5 m. Quant tarda a recórrer-lo?</p>', r: 'v = 0,393 m/s ; t = 12,7 s'},
+    {n: 7, t: 'a4-di', tt: '4.3 Direcció diferencial', e: '<p>Un robot té una via de 20 cm. La roda esquerra va a 40 cm/s i la dreta, a 20 cm/s.</p><ol><li>Cap a quin costat gira?</li><li>Calcula el radi de la corba.</li><li>Què ha de canviar perquè vagi recte?</li></ol>', r: 'a) A la dreta, el costat de la roda lenta ; b) 30 cm (R = -30 cm) ; c) Les dues rodes han d\'anar a la mateixa velocitat'},
+    {n: 8, t: 'a5-re', tt: '5.2 Reaccionar', e: '<p>Un robot tallagespa ha d\'evitar els arbres i no pot sortir del jardí, que té un cable enterrat al voltant.</p><ol><li>Quins dos sensors necessita?</li><li>Escriu el programa amb «per sempre», «si», «si no, si» i «si no».</li><li>Quina condició va primer i per què?</li></ol>', r: 'a) Sensor de cable (límit) i sensor de distància o de contacte. b) Per sempre: si detecta el cable, recula i gira ; si no, si hi ha un obstacle a prop, gira ; si no, avança i talla. c) El límit del jardí: sortir-ne és més perillós'},
+    {n: 9, t: 'a6-se', tt: '6.3 Seguretat', e: '<p>Un braç industrial tarda 0,8 s a aturar-se.</p><ol><li>A quina distància mínima ha de detectar una persona que camina a 1,6 m/s?</li><li>El sensor està posat a 1 m del robot. És segur? Proposa dues solucions.</li></ol>', r: 'a) d = 1,28 m ; b) No. Es pot posar el sensor més lluny, reduir la velocitat del robot perquè s\'aturi abans, o tancar la zona amb una tanca'},
+    {n: 10, t: 'a6-fe', tt: '6.4 Robots i feina', e: '<p>Un forn vol un robot per ficar el pa dins les bosses. Costa 24.000 €, estalvia 7.500 € l\'any i el manteniment és de 1.500 € anuals.</p><ol><li>En quants anys s\'amortitza?</li><li>El propietari pensa canviar de local d\'aquí a 3 anys. Li surt a compte?</li><li>Què podria fer perquè la persona que feia aquesta tasca conservàs la feina?</li></ol>', r: 'a) 4 anys ; b) No: als 3 anys encara li faltaria recuperar 6.000 €, si no el pot traslladar o vendre. c) Formar-la per manejar i mantenir el robot, o donar-li tasques d\'atenció al client o d\'elaboració'},
+  ]},
+};
+
+/* ---------- Dades: preguntes ràpides ---------- */
+const QZ = {
+  a1: [["Quines tres coses fa un robot?", ["Percep, decideix i actua", "Parla, camina i pensa", "Calcula, imprimeix i desa"], "Percep amb els sensors, decideix amb el programa i actua amb els actuadors."],
+       ["Què vol dir la paraula txeca robota?", ["Treball forçat", "Màquina parlant", "Home de metall"], "La va fer popular l'obra de teatre R.U.R., de Karel Čapek."],
+       ["Per què un cotxe teledirigit de joguina no és un robot?", ["Perquè decideix la persona", "Perquè no té cap motor", "Perquè no té forma humana"], "El cotxe només obeeix el comandament: no percep ni decideix."],
+       ["Quins robots són de primera generació?", ["Els manipuladors sense sensors", "Els que aprenen amb dades", "Els que tenen visió artificial"], "Repeteixen moviments en llaç obert, sense saber què passa al seu voltant."]],
+  a2: [["Què són els graus de llibertat?", ["Els moviments independents que pot fer", "Els graus que gira la base del robot", "Els programes diferents que pot desar"], "En un braç, normalment n'hi ha un per articulació."],
+       ["Quantes articulacions calen per posar l'eina en qualsevol lloc i amb qualsevol orientació?", ["6", "3", "2"], "Tres per a la posició i tres per a l'orientació."],
+       ["Quin braç té tres articulacions lineals?", ["El cartesià", "L'angular", "El SCARA"], "Es mou en línia recta en X, Y i Z, com una impressora 3D."],
+       ["Quin espai de treball té un braç cilíndric?", ["Un cilindre buit", "Una capsa", "Una línia"], "La base gira i els altres dos eixos es mouen en línia recta."],
+       ["Un eslavó de 10 cm està vertical (90°). Quant suma a la x?", ["0 cm", "10 cm", "5 cm"], "cos 90° = 0. Tot el que mesura va a la y, perquè sin 90° = 1."]],
+  a3: [["Quin d'aquests sensors és intern?", ["L'encoder", "La càmera", "L'ultrasons"], "L'encoder mesura el gir d'un motor del mateix robot."],
+       ["Un encoder té 36 ranures. Quin és el gir més petit que detecta?", ["10°", "36°", "1°"], "360° / 36 = 10°."],
+       ["Què passa amb el moment si duplicam la distància de la càrrega?", ["Es duplica", "Es redueix a la meitat", "No canvia"], "M = m x g x d: el moment és proporcional a la distància."],
+       ["Què fa una reductora 20:1?", ["Baixa la velocitat i augmenta el moment", "Augmenta la velocitat i el moment", "Baixa la velocitat i el moment"], "Divideix les rpm entre 20 i multiplica el moment per 20."],
+       ["En una pinça elèctrica, quin és l'efector?", ["Els dits que toquen la peça", "El motor que els tanca", "El sensor de força"], "El motor és l'actuador. L'efector és la part que interactua amb l'objecte."]],
+  a4: [["Les dues rodes van a la mateixa velocitat. Què fa el robot?", ["Va recte", "Fa una corba", "Gira damunt ell mateix"], "Si recorren la mateixa distància, no hi ha gir."],
+       ["La roda esquerra va més lenta que la dreta. Cap on gira?", ["A l'esquerra", "A la dreta", "No gira"], "Gira sempre cap al costat de la roda lenta."],
+       ["Quant avança una roda de 10 cm de diàmetre en una volta?", ["31,4 cm", "10 cm", "62,8 cm"], "Perímetre = π x D = 3,14 x 10 = 31,4 cm."],
+       ["Quin sistema és millor per pujar escales?", ["Potes", "Rodes petites", "Hèlixs de vaixell"], "Les potes poden salvar esglaons i terreny irregular."]],
+  a5: [["Un braç repeteix moviments gravats sense cap sensor. Quin tipus de control té?", ["Llaç obert", "Llaç tancat", "Teleoperat"], "No comprova si la peça és al seu lloc."],
+       ["Per què el programa d'un robot autònom va dins un bucle?", ["Per llegir els sensors contínuament", "Perquè el programa ocupi menys espai", "Perquè els motors gastin menys bateria"], "L'entorn canvia i el robot ha de tornar a mesurar una vegada i una altra."],
+       ["El robot va el doble de ràpid. Què hem de fer amb el llindar de distància?", ["Augmentar-lo", "Reduir-lo", "Posar-lo a zero"], "Entre dues lectures recorre més distància i també necessita més espai per frenar."],
+       ["En agafar i deixar, per què afegim un punt alt entre els dos?", ["Per no xocar amb res pel camí", "Per anar més ràpid a la peça", "Per estalviar un motor del braç"], "El camí entre dos punts pot travessar un obstacle si no el planificam."]],
+  a6: [["Segons Asimov, què ha de fer un robot si li ordenen fer mal a algú?", ["Desobeir l'ordre", "Obeir l'ordre", "Aturar-se per sempre"], "La primera llei passa per davant de la segona."],
+       ["Qui és responsable si un robot causa un dany?", ["Una persona o una empresa", "El mateix robot", "Ningú, és un accident"], "Un robot no és una persona: en responen qui el fabrica o qui el fa servir."],
+       ["Què caracteritza un cobot?", ["Pot compartir l'espai amb persones", "És més gros i més ràpid que els altres", "Treballa sempre dins una tanca"], "Va més a poc a poc i s'atura quan nota un contacte."],
+       ["Un robot costa 20.000 € i estalvia 5.000 € nets l'any. Quan s'amortitza?", ["Als 4 anys", "Als 5 anys", "Als 15 anys"], "20.000 / 5.000 = 4 anys."]],
+};
+
+/* ---------- Dades: activitat lliurable ---------- */
+const ITI = {
+  b: ['Itinerari Bàsic', 6, [
+    [1, 'Copia la taula i completa-la amb <b>sensor</b>, <b>controlador</b>, <b>actuador</b> o <b>efector</b>: càmera de detecció d\'obstacles, ordinador de bord, motor d\'una roda, trepant del braç, termòmetre i motor del colze.'],
+    [1, 'El rover ha d\'esquivar una roca. Explica-ho amb tres frases que comencin per <b>percep</b>, <b>decideix</b> i <b>actua</b>.'],
+    [1.5, 'Les rodes fan 50 cm de diàmetre. <ol class="abc"><li>Quina distància avança el rover amb una volta de roda?</li><li>Quantes voltes ha de fer cada roda per recórrer 100 m?</li></ol>'],
+    [1.5, 'El dia de l\'aterratge, Mart era a 248 milions de quilòmetres. El senyal de ràdio va a 300.000 km/s. <ol class="abc"><li>Quants minuts tardava un senyal a arribar?</li><li>Per què no podem conduir el rover amb un comandament, com un cotxe teledirigit?</li></ol>'],
+    [1, 'Busca un altre robot que faci una feina semblant. Digues com es diu, on treballa i una cosa que tenen en comú.']]],
+  i: ['Itinerari Intermedi', 8, [
+    [1, 'Dibuixa el diagrama de blocs en llaç tancat del sistema que manté el rover en el seu camí. Escriu quin component real fa de sensor, de controlador i d\'actuador.'],
+    [1.5, 'El rover va a la velocitat màxima, 4 cm/s, i les rodes fan 50 cm de diàmetre. <ol class="abc"><li>Quants minuts tarda a recórrer 100 m?</li><li>A quantes rpm giren les rodes?</li></ol>'],
+    [1.5, 'El dia de l\'aterratge, Mart era a 248 milions de quilòmetres. El senyal va a 300.000 km/s. <ol class="abc"><li>Quants minuts tardava un senyal a arribar?</li><li>Si el rover envia una foto i espera la resposta, quant de temps passa com a mínim?</li></ol>'],
+    [2, 'Suposa que el braç, de 2,1 m, està estirat en horitzontal i que a la punta hi ha 30 kg d\'instruments. <ol class="abc"><li>Calcula el moment que ha d\'aguantar l\'espatlla a la Terra (9,8 m/s²).</li><li>Calcula\'l a Mart (3,7 m/s²). Per què és diferent?</li></ol>'],
+    [1, 'Escriu amb «si», «si no, si» i «si no» un programa que esquivi roques i s\'aturi si el terreny està massa inclinat.'],
+    [1, 'Compara el Curiosity amb un altre robot d\'exploració: any, sistema de locomoció, energia i missió.']]],
+  a: ['Itinerari Avançat', 10, [
+    [1, 'Dibuixa el diagrama de blocs en llaç tancat del sistema que manté el rover en el seu camí i explica què passa, bloc a bloc, quan una roda patina a l\'arena.'],
+    [1.5, 'El rover va a la velocitat màxima, 4 cm/s, i les rodes fan 50 cm de diàmetre. <ol class="abc"><li>A quantes rpm giren les rodes?</li><li>L\'encoder dona 1000 polsos per volta de roda. Quants polsos compta en 10 m?</li><li>Si n\'ha comptat 6600, però les càmeres indiquen que només ha avançat 10 m, quin percentatge de les voltes ha estat patinar?</li></ol>'],
+    [1.5, 'El dia de l\'aterratge, Mart era a 248 milions de quilòmetres. El senyal va a 300.000 km/s. <ol class="abc"><li>Quant de temps passa entre que el rover envia una foto i rep la resposta?</li><li>Quants metres recorreria mentrestant, a 4 cm/s? Què en dedueixes sobre l\'autonomia del robot?</li></ol>'],
+    [2, 'El braç, de 2,1 m, està estirat en horitzontal amb 30 kg d\'instruments a la punta. El motor de l\'espatlla fa 0,5 N·m. No tenguis en compte el pes del braç ni les pèrdues. <ol class="abc"><li>Calcula el moment a Mart (3,7 m/s²) i a la Terra (9,8 m/s²).</li><li>Quina reducció mínima necessita per funcionar a tots dos llocs?</li><li>Quin inconvenient té una reducció tan gran?</li></ol>'],
+    [2, 'Fes el <b>diagrama de flux</b> d\'un programa que dugui el rover fins a un objectiu, esquivi roques, s\'aturi si la inclinació passa de 30° i avisi la Terra si queda bloquejat. Justifica l\'ordre de les condicions.'],
+    [2, 'Hem d\'enviar robots o persones a Mart? Escriu un text d\'unes 200 paraules amb dos arguments tècnics, un d\'econòmic i un d\'ètic. Cita les fonts.']]],
+};
+
+const CAMI = [['a1', 'Què és un robot?', 'Condicions, generacions i on treballen'], ['a2', 'Estructura', 'Articulacions, graus de llibertat i tipus de braços'], ['a3', 'Sensors i motors', 'Encoder, moment, reductora i efectors'], ['a4', 'Robots mòbils', 'Locomoció, velocitat i direcció diferencial'], ['a5', 'Programació', 'Reaccionar, programar per punts i pràctiques'], ['a6', 'Robots i societat', 'Asimov, normes, seguretat i feina']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Què és un robot?', a2: '2. Estructura', a3: '3. Sensors i motors', a4: '4. Robots mòbils', a5: '5. Programació', a6: '6. Robots i societat', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+
+/* ---------- Navegació ---------- */
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
+  }).join('');
+  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt || d.dataset.tit ? B.nom + '' + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+/* ---------- Preguntes ràpides ---------- */
+$$('[data-quiz]').forEach(d => {
+  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
+  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+  }).join('') + '</ol>';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
+  const li = b.closest('li'), ok = b.dataset.ok === '1';
+  b.classList.add(ok ? 'ok' : 'ko');
+  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
+  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+});
+
+
+/* ---------- KaTeX als resultats dels simuladors ---------- */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+const tx = s => '\\text{' + s + '}';
+const ohm = r => r >= 1e6 ? num(r / 1e6, 2) + ' MΩ' : r >= 1000 ? num(r / 1000, 2) + ' kΩ' : num(r, 1) + ' Ω';
+const ohmT = r => r >= 1e6 ? nT(r / 1e6, 2) + '\\ \\text{M}\\Omega' : r >= 1000 ? nT(r / 1000, 2) + '\\ \\text{k}\\Omega' : nT(r, 1) + '\\ \\Omega';
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  batV: (x, y, lab, inv) => `<rect x="${x - 16}" y="${y - 14}" width="32" height="28" fill="#fff"/><path d="M${x - 18} ${inv ? y + 6 : y - 6}h36" stroke="#000" stroke-width="3"/><path d="M${x - 10} ${inv ? y - 6 : y + 6}h20" stroke="#000" stroke-width="7"/>` + SV.t(x - 26, inv ? y + 14 : y - 4, '+', {fs: 18}) + (lab ? SV.t(x - 24, y + 24, lab, {a: 'end'}) : ''),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  lamp: (x, y, on) => `${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".75"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x - 12},${y - 12}l24,24M${x + 12},${y - 12}l-24,24" stroke="#000" stroke-width="3"/>`,
+  diode: (x, y, dir, c = '#000', led) => { const s = dir === 'r' ? 1 : -1; return `<path d="M${x - 14 * s} ${y - 13}L${x + 12 * s} ${y}L${x - 14 * s} ${y + 13}Z" fill="${c === '#000' ? '#fff' : c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12 * s} ${y - 14}v28" stroke="#000" stroke-width="3.5"/>` + (led ? SV.w(`M${x} ${y - 18}l10 -14M${x + 8} ${y - 20}l10 -14`, '#cc0000', 2.5) : ''); },
+  fl: (x, y, dir, lab, c = '#cc0000') => {
+    const [dx, dy] = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir];
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(dy ? x + 12 : x, dy ? y + 5 : y + 24, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+  cap: (x, y, lab, hl, lc) => `<rect x="${x - 8}" y="${y - 18}" width="16" height="36" fill="${hl ? '#f4cccc' : '#fff'}" stroke="none"/><path d="M${x - 6} ${y - 18}v36M${x + 6} ${y - 18}v36" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="4.5"/>` + (lab ? SV.t(x, y - 25, lab, {c: lc || (hl ? '#cc0000' : '#000'), fs: 14}) : ''),
+};
+
+
+/* ---------- Ajudes comunes dels simuladors ---------- */
+const V = '#cc0000', VF = '#990000', GR = '#595959', OK = '#38761d', PI = Math.PI, rad = g => g * PI / 180;
+const caixa = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${o.f || '#fff'}" stroke="${o.s || '#000'}" stroke-width="${o.sw === undefined ? 2.5 : o.sw}"/>`;
+const cerc = (x, y, r, f = '#fff', sw = 2.5, s = '#000') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const fletxa = (x1, y1, x2, y2, c = '#000', sw = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), p = d => `${(x2 - 12 * Math.cos(a + d)).toFixed(1)} ${(y2 - 12 * Math.sin(a + d)).toFixed(1)}`; return SV.w(`M${x1} ${y1}L${x2} ${y2}`, c, sw) + `<path d="M${x2} ${y2}L${p(.45)}L${p(-.45)}Z" fill="${c}"/>`; };
+const tria = (sel, attr, f) => $$(sel).forEach(b => b.addEventListener('click', () => { $$(sel).forEach(x => x.setAttribute('aria-pressed', x === b)); f(b.dataset[attr]); }));
+const val = s => +$(s).value, posa = (s, v) => { $(s).value = v; }, out = (s, t) => { $(s + 'o').textContent = t; };
+const quan = (l, f) => l.forEach(s => $(s).addEventListener('input', f));
+/* Eslavó: barra amb contorn entre dos punts */
+const eslavo = (a, b, g = 22, c = V) => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#000" stroke-width="${g + 5}" stroke-linecap="round"/><path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${g}" stroke-linecap="round"/>`;
+/* Arc d'angle: g en graus, positiu cap amunt */
+const arc = (x, y, r, g0, g1, c = '#000') => { const P = g => `${(x + r * Math.cos(rad(g))).toFixed(1)} ${(y - r * Math.sin(rad(g))).toFixed(1)}`; return `<path d="M${P(g0)}A${r} ${r} 0 ${Math.abs(g1 - g0) > 180 ? 1 : 0} ${g1 > g0 ? 0 : 1} ${P(g1)}" fill="none" stroke="${c}" stroke-width="2.5"/>`; };
+
+/* ---------- 1. Robot o no robot ---------- */
+(() => {
+  const M = [
+    ['f-aspirador', 'Robot aspirador', 'Dibuixa un mapa de casa, evita els mobles i torna a la base quan té poca bateria.', [1, 1, 1], 'Percep amb un làser i sensors de contacte, decideix el camí i es mou i aspira.'],
+    ['a-motor', 'Motor d\'un ventilador', 'Quan premem l\'interruptor, gira. Quan el tornam a prémer, s\'atura.', [0, 0, 1], 'Només actua. No té sensors ni programa.'],
+    ['r-osr', 'Rover amb comandament', 'Una persona el condueix a distància. No té cap sensor ni decideix res.', [0, 0, 1], 'Actua, però les decisions són de la persona. Amb càmeres i un programa de navegació sí que seria un robot.'],
+    ['f-futbol', 'Robots que juguen a futbol', 'Troben la pilota amb una càmera i decideixen tots sols si corren o xuten.', [1, 1, 1], 'Veuen la pilota, trien la jugada i mouen les cames. Ningú no els condueix durant el partit.'],
+    ['s-ultrasons', 'Sensor d\'ultrasons', 'Mesura la distància fins a un objecte i envia el valor a una placa.', [1, 0, 0], 'Només percep. És una peça que pot formar part d\'un robot.'],
+    ['f-cobot', 'Braç col·laboratiu', 'Munta peces, mesura la força que fa i s\'atura si toca una persona.', [1, 1, 1], 'Percep la força i la posició, decideix segons el programa i mou sis motors.'],
+  ];
+  let i = 0, bien = 0, C = [0, 0, 0], fets = new Set();
+  const bs = $$('#labRob [data-c]');
+  function mostraM() {
+    const [f, n, t] = M[i]; C = [0, 0, 0]; bs.forEach(b => b.setAttribute('aria-pressed', false));
+    $('#roImg').src = DIR + f + '.jpg'; $('#roImg').alt = n; $('#roNom').textContent = `${i + 1} de ${M.length} - ${n}`; $('#roTx').textContent = t; $('#roOut').textContent = 'Quines condicions compleix?';
+  }
+  bs.forEach(b => b.addEventListener('click', () => { const c = +b.dataset.c; C[c] = 1 - C[c]; b.setAttribute('aria-pressed', !!C[c]); }));
+  $('#roOk').addEventListener('click', () => {
+    const [, , , s, e] = M[i], ok = s.every((x, j) => x === C[j]);
+    if (ok) { fets.add(i); const r = s.every(x => x); $('#roOut').innerHTML = `<b style="color:${OK}">✔ Correcte. ${r ? 'És un robot.' : 'No és un robot.'}</b><br>${e}<br>Encerts: ${fets.size} de ${M.length}.`; }
+    else { const n = s.filter((x, j) => x !== C[j]).length; $('#roOut').innerHTML = `<b style="color:${VF}">✘ Encara no.</b><br>Hi ha ${n} ${n === 1 ? 'condició mal marcada' : 'condicions mal marcades'}. Torna a llegir la descripció.`; }
+  });
+  $('#roSeg').addEventListener('click', () => { i = (i + 1) % M.length; mostraM(); });
+  mostraM();
+})();
+
+/* ---------- 1. Generacions ---------- */
+(() => {
+  const G = [
+    ['Antecedents', 'Autòmats', 'Des de l\'antiguitat', 'Figures mecàniques que es movien amb molles, engranatges o aigua. L\'ànec de Vaucanson, del segle XVIII, semblava que menjava. No es podien programar com un robot.'],
+    ['1a generació', 'Manipuladors', 'Anys 50 i 60', 'Repeteixen moviments per agafar i deixar peces. Treballen en llaç obert, sense sensors. L\'Unimate va ser el primer en una fàbrica, el 1961.'],
+    ['2a generació', 'Aprenentatge', 'Anys 70 i 80', 'Un operari els mou, ells memoritzen la seqüència i la repeteixen. Ja mesuren la posició de les articulacions.'],
+    ['3a generació', 'Control amb sensors', 'Anys 80 i 90', 'Un ordinador executa un programa i corregeix els moviments amb el que mesuren els sensors. Apareix la visió artificial.'],
+    ['4a generació', 'Intel·ligents', 'Des del 2000', 'Porten sensors més complets i s\'adapten als canvis en temps real. Els robots aspiradors i els rovers en són exemples.'],
+    ['5a generació', 'Aprenen amb IA', 'Avui', 'Milloren amb dades i amb l\'experiència. Poden entendre ordres amb la veu i fer tasques per a les quals no s\'havien programat pas a pas.'],
+  ];
+  $('#gens').innerHTML = G.map(([a, b], i) => `<button type="button" data-g="${i}" aria-pressed="false" style="--n:${i}"><span>${a}</span><b>${b}</b></button>`).join('');
+  const p = i => { const [a, b, d, t] = G[i]; $('#gensTx').innerHTML = `<b>${a} - ${b}.</b> <i>${d}.</i> ${t}`; };
+  tria('#gens [data-g]', 'g', p); $('#gens [data-g="1"]').setAttribute('aria-pressed', true); p(1);
+})();
+
+/* ---------- 2. Les parts del braç ---------- */
+(() => {
+  const E = [170, 262], C = [205, 118], K = [372, 92], F = [410, 140], S = $('#svgParts');
+  const T = {
+    base: 'La <b>base</b> suporta tot el robot i gira cap als dos costats, com la nostra cintura.',
+    espatlla: 'L\'<b>espatlla</b> és una articulació rotativa. És la que fa més força, perquè aguanta tot el braç.',
+    brac: 'El <b>braç</b> és l\'eslavó que va de l\'espatlla al colze.',
+    colze: 'El <b>colze</b> és una articulació rotativa que acosta o allunya l\'avantbraç.',
+    avantbrac: 'L\'<b>avantbraç</b> és l\'eslavó que va del colze al canell.',
+    canell: 'El <b>canell</b> orienta l\'eina. En els robots de 6 GDL té tres articulacions.',
+    efector: 'L\'<b>efector final</b> és l\'eina que toca els objectes. Aquí és una pinça.',
+  };
+  function pinta(k) {
+    const c = (x, n = '#fff') => x === k ? '#ffd966' : n, g = (id, s) => `<g class="bl" data-k="${id}" tabindex="0" role="button" aria-label="${id === 'brac' ? 'braç' : id === 'avantbrac' ? 'avantbraç' : id}">${s}</g>`;
+    const et = (x, y, s, x2, y2, a = 'start') => SV.w(`M${x} ${y - 5}L${x2} ${y2}`, '#7f7f7f', 1.5) + SV.t(a === 'start' ? x + 5 : x - 5, y, s, {a, fs: 16, c: VF});
+    S.innerHTML = SV.w('M20 352H500', '#000', 3) +
+      g('base', `<path d="M110 350L128 292H212L230 350Z" fill="${c('base', '#d9d9d9')}" stroke="#000" stroke-width="3"/>`) +
+      g('brac', eslavo(E, C, 34, c('brac', V))) + g('avantbrac', eslavo(C, K, 28, c('avantbrac', '#e06666'))) +
+      g('efector', eslavo(K, F, 14, '#7f7f7f') + `<path d="M396 146L424 134M396 146L404 184L416 178M424 134L444 162L436 172" fill="none" stroke="#000" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M396 146L424 134M396 146L404 184L416 178M424 134L444 162L436 172" fill="none" stroke="${c('efector', '#d9d9d9')}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`) +
+      g('espatlla', cerc(E[0], E[1], 32, c('espatlla')) + cerc(E[0], E[1], 7, '#000', 0)) + g('colze', cerc(C[0], C[1], 25, c('colze')) + cerc(C[0], C[1], 6, '#000', 0)) + g('canell', cerc(K[0], K[1], 18, c('canell')) + cerc(K[0], K[1], 5, '#000', 0)) +
+      et(290, 334, 'Base', 222, 326) + et(290, 268, 'Espatlla', 203, 263) + et(116, 184, 'Braç', 171, 188, 'end') + et(120, 84, 'Colze', 184, 106, 'end') + et(236, 52, 'Avantbraç', 285, 90) + et(404, 60, 'Canell', 384, 78) + et(418, 226, 'Efector final', 416, 186);
+    $('#partsTx').innerHTML = k ? T[k] : 'Prem cada part del braç per veure què fa.';
+  }
+  const act = e => { const g = e.target.closest('.bl'); if (g) { pinta(g.dataset.k); S.querySelector(`[data-k=${g.dataset.k}]`).focus({preventScroll: true}); } };
+  S.addEventListener('click', act); S.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
+  pinta();
+  const an = matchMedia('(prefers-reduced-motion:reduce)').matches ? () => '' : s => s;
+  $('#svgLin').innerHTML = `<g>${an('<animateTransform attributeName="transform" type="translate" values="0 0;70 0;0 0" dur="4s" repeatCount="indefinite"/>')}${caixa(90, 49, 110, 22, {f: '#e06666'})}</g>` + caixa(20, 36, 110, 48, {f: V}) + fletxa(190, 98, 268, 98) + fletxa(190, 98, 150, 98);
+  $('#svgRot').innerHTML = `<g transform="translate(100 88)"><g transform="rotate(-20)">${an('<animateTransform attributeName="transform" type="rotate" values="-10;-70;-10" dur="4s" repeatCount="indefinite"/>')}${eslavo([0, 0], [80, 0], 20, '#e06666')}</g></g>` + caixa(20, 74, 80, 28, {f: V}) + cerc(100, 88, 19) + cerc(100, 88, 5, '#000', 0) + arc(100, 88, 118, 8, 40) + fletxa(191, 14, 187, 9);
+})();
+
+/* ---------- 2. Els cinc braços ---------- */
+(() => {
+  const X0 = 270, Y0 = 318, e = 1.5, cx = Math.cos(PI / 6), sx = .5;
+  const iso = ([x, y, z]) => [+(X0 + (x - y) * cx * e).toFixed(1), +(Y0 + (x + y) * sx * e * .72 - z * e).toFixed(1)];
+  const polar = (r, t, z) => [r * Math.cos(rad(t)), r * Math.sin(rad(t)), z];
+  const L = (n, a, b, d) => ({t: 'L', n, a, b, d, u: ' cm'}), R = (n, a, b, d) => ({t: 'R', n, a, b, d, u: '°'});
+  const B = {
+    cart: {n: 'Cartesià', q: [L('Eix X', 0, 100, 60), L('Eix Y', 0, 80, 60), L('Eix Z', 10, 100, 70)], o: [-50, -40, 0], tx: 'Es mou en línia recta en tres direccions perpendiculars. Es programa amb coordenades X, Y i Z, com una impressora 3D.',
+      p: (x, y, z) => [[x - 50, -40, 0], [x - 50, -40, z], [x - 50, y - 40, z]], tip: (x, y, z) => [x, y, z], rail: 1},
+    cil: {n: 'Cilíndric', q: [R('Gir de la base', -150, 150, -20), L('Altura', 20, 100, 70), L('Abast', 40, 90, 70)], tx: 'La base gira, el braç puja i baixa per la columna i s\'allarga. No pot arribar al centre: per això el cilindre és buit.',
+      p: (t, z, r) => [[0, 0, 0], [0, 0, z], polar(r, t, z)], col: 110},
+    esf: {n: 'Esfèric o polar', q: [R('Gir de la base', -150, 150, -30), R('Elevació', -20, 60, 25), L('Abast', 40, 90, 75)], tx: 'La base gira, el braç s\'inclina i s\'allarga, com el canó d\'un tanc.',
+      p: (t, f, r) => [[0, 0, 0], [0, 0, 50], polar(r * Math.cos(rad(f)), t, 50 + r * Math.sin(rad(f)))]},
+    scara: {n: 'SCARA', q: [R('Espatlla', -120, 120, -50), R('Colze', -130, 130, 60), L('Baixada de l\'eina', 0, 45, 20)], tx: 'Les dues articulacions giren en un pla horitzontal i l\'eina puja i baixa. És molt ràpid i rígid en vertical.',
+      p: (a, b, d) => { const c = polar(50, a, 70), w = polar(40, a + b, 0), f = [c[0] + w[0], c[1] + w[1], 70]; return [[0, 0, 0], [0, 0, 70], c, f, [f[0], f[1], 55 - d]]; }},
+    ang: {n: 'Angular o antropomòrfic', q: [R('Gir de la base', -150, 150, -25), R('Espatlla', 10, 130, 75), R('Colze', -130, 0, -85)], tx: 'Tres articulacions rotatives, com el tronc, l\'espatlla i el colze d\'una persona. Arriba a gairebé qualsevol lloc i pot esquivar obstacles.',
+      p: (t, a, b) => { const r1 = 55 * Math.cos(rad(a)), z1 = 40 + 55 * Math.sin(rad(a)); return [[0, 0, 0], [0, 0, 40], polar(r1, t, z1), polar(r1 + 45 * Math.cos(rad(a + b)), t, z1 + 45 * Math.sin(rad(a + b)))]; }},
+  };
+  let k = 'cart', vol = false; const cau = {};
+  const Q = ['#q1', '#q2', '#q3'];
+  function nuvol() {
+    if (cau[k]) return cau[k];
+    const b = B[k], N = [k === 'cart' ? 9 : 19, 9, 7]; let d = '';
+    for (let i = 0; i < N[0]; i++) for (let j = 0; j < N[1]; j++) for (let m = 0; m < N[2]; m++) {
+      const v = [i, j, m].map((x, h) => b.q[h].a + (b.q[h].b - b.q[h].a) * x / (N[h] - 1)), p = b.p(...v).at(-1); if (p[2] < 0) continue;
+      const [x, y] = iso(p); d += `M${x - 1.5} ${y - 1.5}h3v3h-3z`;
+    }
+    return cau[k] = `<path d="${d}" fill="${V}" opacity=".45"/>`;
+  }
+  function pinta() {
+    const b = B[k], q = Q.map(val), P = b.p(...q), S = P.map(iso), tip = P.at(-1);
+    b.q.forEach((x, i) => { $(`${Q[i]}l`).innerHTML = `${x.n} <span class="tipa">${x.t}</span>`; out(Q[i], num(q[i], 0) + x.u); });
+    let h = ''; for (let i = -100; i <= 100; i += 25) { const [a, c] = [iso([i, -100, 0]), iso([i, 100, 0])], [d, f] = [iso([-100, i, 0]), iso([100, i, 0])]; h += `<path d="M${a}L${c}M${d}L${f}" stroke="#d0d0d0" stroke-width="1"/>`; }
+    if (vol) h += nuvol();
+    const s = iso([tip[0], tip[1], 0]); h += `<ellipse cx="${s[0]}" cy="${s[1]}" rx="9" ry="5" fill="#000" opacity=".25"/><path d="M${s}L${S.at(-1)}" stroke="#7f7f7f" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    if (b.rail) h += eslavo(iso([-55, -40, 0]), iso([58, -40, 0]), 12, '#7f7f7f'); else h += `<ellipse cx="${X0}" cy="${Y0}" rx="34" ry="19" fill="#7f7f7f" stroke="#000" stroke-width="2.5"/>`;
+    if (b.col) h += eslavo(iso([0, 0, 0]), iso([0, 0, b.col]), 9, '#d9d9d9');
+    for (let i = 1; i < S.length; i++) h += eslavo(S[i - 1], S[i], i === 1 ? 19 : i === S.length - 1 && k === 'scara' ? 8 : 13, i === 1 ? '#b7b7b7' : i === 2 ? V : '#e06666');
+    S.slice(1, -1).forEach(p => h += cerc(...p, 8)); h += cerc(...S.at(-1), 7, '#ffd966');
+    h += SV.t(14, 26, b.n, {a: 'start', fs: 19, c: VF}) + SV.t(14, 48, b.q.map(x => x.t).join(' - ') + ', 3 GDL', {a: 'start', fs: 15});
+    $('#svgCfg').innerHTML = h;
+    const o = b.o ? [tip[0] + 50, tip[1] + 40, tip[2]] : tip;
+    $('#cfgOut').innerHTML = `<b>Punta:</b> x = ${num(o[0], 0)} cm, y = ${num(o[1], 0)} cm, z = ${num(o[2], 0)} cm<br>${b.tx}`;
+  }
+  function carrega(x) { k = x; B[k].q.forEach((q, i) => { const r = $(Q[i]); r.min = q.a; r.max = q.b; r.step = 1; r.value = q.d; }); pinta(); }
+  tria('#labCfg [data-k]', 'k', carrega); quan(Q, pinta);
+  $('#cfgE').addEventListener('click', () => { vol = !vol; $('#cfgE').setAttribute('aria-pressed', vol); $('#cfgE').textContent = vol ? 'Amaga l\'espai de treball' : 'Mostra l\'espai de treball'; pinta(); });
+  carrega('cart'); window.__cfg = {B};
+})();
+
+/* ---------- Exemples guiats (motor) ---------- */
+function guiat(root, P, dib) {
+  const R = $(root); let k = 0;
+  const pts = R.querySelector('.gpunts');
+  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, cos] = P[k];
+    R.querySelector('svg').innerHTML = dib(c);
+    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
+    renderTex(R.querySelector('.gcos'));
+    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
+  }
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
+  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+}
+
+
+
+/* Exemple guiat: posició de la pinça */
+guiat('#guiaPos', [
+  ['Dades', 'Què sabem?', {}, '<p>Un braç té <b>L<sub>1</sub> = 40 cm</b> i <b>L<sub>2</sub> = 30 cm</b>. El braç forma un angle <b>α = 60°</b> amb l\'horitzontal. L\'avantbraç apunta cap avall: <b>β = -30°</b>.</p><p>On és la pinça, mesurada des de l\'espatlla?</p>'],
+  ['Fórmula', 'Triam les fórmules', {}, '<div data-tex="\\begin{aligned}x&=L_1\\cos\\alpha+L_2\\cos\\beta\\\\ y&=L_1\\sin\\alpha+L_2\\sin\\beta\\end{aligned}"></div><p>Cada eslavó és la hipotenusa d\'un triangle. El cosinus dona el costat horitzontal i el sinus, el vertical.</p>'],
+  ['Primer eslavó', 'On és el colze?', {t1: 1}, '<div data-tex="x_1=40\\cdot\\cos 60^\\circ=20\\ \\text{cm}"></div><div data-tex="y_1=40\\cdot\\sin 60^\\circ=34{,}6\\ \\text{cm}"></div>'],
+  ['Segon eslavó', 'Què hi suma l\'avantbraç?', {t1: 1, t2: 1}, '<div data-tex="x_2=30\\cdot\\cos(-30^\\circ)=26{,}0\\ \\text{cm}"></div><div data-tex="y_2=30\\cdot\\sin(-30^\\circ)=-15\\ \\text{cm}"></div><p>La y és negativa: del colze a la pinça, <b>baixam</b> 15 cm.</p>'],
+  ['Resultat', 'Sumam les dues parts', {t1: 1, t2: 1, r: 1}, '<div data-tex="x=20+26{,}0=\\boxed{46{,}0\\ \\text{cm}}"></div><div data-tex="y=34{,}6-15=\\boxed{19{,}6\\ \\text{cm}}"></div>'],
+  ['Comprovació', 'Té sentit?', {r: 1}, '<p>La distància de l\'espatlla a la pinça és:</p><div data-tex="\\sqrt{46{,}0^2+19{,}6^2}=50\\ \\text{cm}"></div><p>És menor que l\'abast màxim, 40 + 30 = 70 cm. <b>És possible.</b></p>'],
+], ({t1, t2, r}) => {
+  const e = 4.2, O = [38, 232], p = (x, y) => [+(O[0] + x * e).toFixed(1), +(O[1] - y * e).toFixed(1)], C = p(20, 34.64), P = p(45.98, 19.64);
+  let h = SV.w(`M${O}H292M${O}V46`, '#000', 2) + SV.t(290, 252, 'x', {fs: 16}) + SV.t(24, 54, 'y', {fs: 16});
+  if (t1) h += `<path d="M${O}H${C[0]}V${C[1]}Z" fill="#fff2cc" stroke="#7f6000" stroke-width="1.5"/>` + SV.t((O[0] + C[0]) / 2, 252, '20 cm', {fs: 14, c: '#7f6000'}) + SV.t(C[0] + 5, 186, '34,6 cm', {fs: 14, c: '#7f6000', a: 'start'});
+  if (t2) h += `<path d="M${C}H${P[0]}V${P[1]}Z" fill="#d9ead3" stroke="${OK}" stroke-width="1.5"/>` + SV.t((C[0] + P[0]) / 2 + 6, C[1] - 16, '26,0 cm', {fs: 14, c: OK}) + SV.t(P[0] + 5, 118, '-15 cm', {fs: 14, c: OK, a: 'start'});
+  h += eslavo(O, C, 13) + eslavo(C, P, 11, '#e06666') + cerc(...O, 10) + cerc(...C, 9) + cerc(...P, 7, '#ffd966');
+  if (!t1) h += arc(...O, 44, 0, 60) + SV.t(94, 214, '60°', {fs: 15}) + SV.t(94, 178, 'L₁ = 40', {fs: 14, c: V, a: 'start'});
+  if (!t2) h += `<path d="M${C}H${C[0] + 74}" stroke="#7f7f7f" stroke-width="2" stroke-dasharray="5 4"/>` + arc(...C, 50, 0, -30) + SV.t(C[0] + 78, C[1] + 20, '-30°', {fs: 15, a: 'start'}) + SV.t(176, 160, 'L₂ = 30', {fs: 14, c: V});
+  if (r) h += `<path d="M${P[0]} ${P[1]}V${O[1]}M${P[0]} ${P[1]}H${O[0]}" stroke="${V}" stroke-width="2" stroke-dasharray="6 5"/>` + SV.t(P[0], P[1] + 32, '', {}) + SV.t(228, 284, 'Pinça: (46,0 ; 19,6) cm', {fs: 16, c: V}).replace('x="228"', 'x="150"');
+  return h;
+});
+
+/* ---------- 3. Encoder ---------- */
+(() => {
+  function pinta() {
+    const N = val('#enN'), a = val('#enA'), pol = Math.floor(a * N / 360 + 1e-9), mes = pol * 360 / N, cxx = 170, cy = 150, R = 118;
+    out('#enN', N); out('#enA', a + '°');
+    let h = `<g transform="rotate(${-a} ${cxx} ${cy})">` + cerc(cxx, cy, R, '#404040', 3) + `<circle cx="${cxx}" cy="${cy}" r="30" fill="#d9d9d9" stroke="#000" stroke-width="2.5"/>`;
+    const w = Math.min(14, 2 * PI * 95 / N / 2);
+    for (let i = 0; i < N; i++) h += `<rect x="${cxx + 76}" y="${cy - w / 2}" width="34" height="${w}" fill="#fff" transform="rotate(${(360 / N * (i + .5)).toFixed(2)} ${cxx} ${cy})"/>`;
+    h += `<path d="M${cxx} ${cy}h28" stroke="${V}" stroke-width="5"/></g>` + cerc(cxx, cy, 8, '#000', 0);
+    const f = ((a * N / 360) % 1 + 1) % 1, amp = w / (2 * PI * 95 / N), llum = Math.abs(f - .5) < amp / 2 + .03;
+    h += caixa(cxx + 72, cy - 13, 42, 26, {f: 'none', s: '#ffc000', sw: 4}) + (llum ? `<circle cx="${cxx + 93}" cy="${cy}" r="9" fill="#ff5050"/>` : '');
+    h += SV.w(`M${cxx + 116} ${cy}H344`, '#7f7f7f', 2) + caixa(344, cy - 38, 158, 76, {f: llum ? '#ffe5e5' : '#fff'}) + SV.t(423, cy - 12, 'Receptor de llum', {fs: 15}) + SV.t(423, cy + 16, llum ? 'passa llum: 1' : 'no passa llum: 0', {fs: 15, c: llum ? V : GR});
+    h += SV.t(423, 40, 'Polsos comptats', {fs: 15}) + SV.t(423, 82, pol, {fs: 36, c: V});
+    /* Senyal: 6 polsos fins ara */
+    const u = 40, xf = 440, n = a * N / 360; let d = `M20 316`; const m = x => { const g = ((x % 1) + 1) % 1; return x > 0 && Math.abs(g - .5) < .25; };
+    for (let x = 20; x <= xf; x += 1) d += `L${x} ${m(n - (xf - x) / u) ? 292 : 316}`;
+    h += SV.w(d, V, 3) + `<path d="M${xf} 284V322" stroke="#000" stroke-width="2.5"/>` + SV.t(xf + 8, 308, 'ara', {a: 'start', fs: 14}) + SV.t(20, 284, 'Senyal', {a: 'start', fs: 14});
+    $('#svgEnc').innerHTML = h;
+    $('#enOut').innerHTML = K(tx('angle = ') + `\\dfrac{${pol}}{${N}}\\cdot 360^\\circ=${nT(mes, 1)}^\\circ`) + `<b>Angle real:</b> ${a}°<br><b>Diferència:</b> ${num(a - mes, 1)}°<br><b>Gir més petit que detecta:</b> ${num(360 / N, 1)}°`;
+  }
+  quan(['#enN', '#enA'], pinta); pinta();
+})();
+
+/* ---------- 3. Aguantarà el pes? ---------- */
+(() => {
+  const M = [['Micro servo', .18, 'el que feim servir amb la micro:bit'], ['Servo gran', .92, 'd\'engranatges metàl·lics'], ['Motor amb reductora', 3, 'de corrent continu']];
+  let k = 0;
+  function pinta() {
+    const m = val('#moM') / 1000, d = val('#moD') / 100, mo = m * 9.8 * d, mx = M[k][1], ok = mo <= mx, x0 = 70, x1 = x0 + 60 + d * 100 * 7, y = 130, cau = ok ? 0 : 20;
+    out('#moM', num(m * 1000, 0) + ' g'); out('#moD', num(d * 100, 0) + ' cm');
+    const r = 12 + Math.sqrt(m) * 14, a = rad(cau), L = x1 - x0, q = [x0 + L * Math.cos(a), y + L * Math.sin(a)];
+    let h = caixa(12, 158, 116, 150, {f: '#d9d9d9'}) + SV.w('M4 308H536', '#000', 3) + eslavo([x0, y], q, 18, ok ? '#e06666' : '#b7b7b7') + cerc(x0, y, 30, ok ? '#d9ead3' : '#f4cccc', 3) + SV.t(x0, y + 6, 'M', {fs: 18});
+    h += SV.w(`M${q[0]} ${q[1] + 9}v14`, '#000', 3) + caixa(q[0] - r, q[1] + 23, 2 * r, 2 * r, {f: V}) + SV.t(q[0], q[1] + 23 + r + 5, num(m, 2), {c: '#fff', fs: 14}); const yb = q[1] + 23 + 2 * r, dre = q[0] > 440;
+    h += (yb + 36 < 304 ? fletxa(q[0], yb + 2, q[0], yb + 36) : '') + SV.t(q[0] + (dre ? -r - 8 : r + 8), yb - r + 5, num(m * 9.8, 1) + ' N', {a: dre ? 'end' : 'start', fs: 15});
+    h += SV.w(`M${x0} 80V60M${x1} 80V60`, '#000', 2) + fletxa((x0 + x1) / 2, 70, x0 + 1, 70, '#000', 2) + fletxa((x0 + x1) / 2, 70, x1 - 1, 70, '#000', 2) + SV.t((x0 + x1) / 2, 56, `d = ${num(d * 100, 0)} cm`, {fs: 16});
+    h += SV.t(270, 26, ok ? 'El motor aguanta la càrrega' : 'El motor no pot: el braç cau', {fs: 18, c: ok ? OK : V});
+    const W = 330, z = Math.min(1, mo / mx); h += SV.t(150, 326, '', {}) + caixa(150, 318, W, 14, {sw: 2}) + `<rect x="151" y="319" width="${(W - 2) * z}" height="12" fill="${ok ? '#6aa84f' : V}"/>` + SV.t(488, 330, num(mo / mx * 100, 0) + ' %', {a: 'start', fs: 14});
+    $('#svgMom').innerHTML = h;
+    $('#moOut').innerHTML = K(`M=${nT(m, 2)}\\cdot 9{,}8\\cdot ${nT(d, 2)}=${nT(mo, 2)}\\ \\text{N}\\cdot\\text{m}`) + `<b>${M[k][0]}</b> (${M[k][2]}): fins a ${num(mx, 2)} N·m.<br>${ok ? `Aguanta. Amb aquesta massa podria arribar fins a <b>${num(mx / (m * 9.8) * 100, 0)} cm</b>.` : 'No aguanta. <b>Acosta la càrrega</b>, redueix-la o tria un altre motor.'}`;
+  }
+  tria('#labMom [data-k]', 'k', x => { k = +x; pinta(); }); quan(['#moM', '#moD'], pinta); pinta();
+})();
+
+/* Exemple guiat: reductora */
+guiat('#guiaMom', [
+  ['Dades', 'Què sabem?', {}, '<p>El colze d\'un robot ha d\'aguantar <b>1 kg</b> a <b>30 cm</b>, amb l\'avantbraç horitzontal.</p><p>El motor fa un moment de <b>0,1 N·m</b> i gira a <b>3000 rpm</b>. Quina reductora hi posam? A quina velocitat es mourà el colze?</p>'],
+  ['Moment de la càrrega', 'Quin moment ha de vèncer?', {m: 1}, '<div data-tex="M=m\\cdot g\\cdot d"></div><p>Passam la distància a metres: 30 cm = 0,3 m.</p><div data-tex="M=1\\cdot 9{,}8\\cdot 0{,}3=\\boxed{2{,}94\\ \\text{N}\\cdot\\text{m}}"></div>'],
+  ['Comparació', 'El motor sol pot?', {m: 1, no: 1}, '<div data-tex="0{,}1\\ \\text{N}\\cdot\\text{m}<2{,}94\\ \\text{N}\\cdot\\text{m}"></div><p>No. Li falta moment, però li sobra velocitat: cap colze no gira 50 voltes per segon. Ho canviam amb una <b>reductora</b>.</p>'],
+  ['Reducció', 'Quina reducció necessitam?', {m: 1, r: 1}, '<div data-tex="r=\\dfrac{M_{\\text{sortida}}}{M_{\\text{motor}}}=\\dfrac{2{,}94}{0{,}1}=29{,}4"></div><p>Triam la primera que sigui <b>més gran</b>: 30:1.</p>'],
+  ['Velocitat', 'A quina velocitat gira el colze?', {m: 1, r: 1, v: 1}, '<div data-tex="n_{\\text{sortida}}=\\dfrac{3000}{30}=\\boxed{100\\ \\text{rpm}}"></div>'],
+  ['Comprovació', 'Aguanta?', {m: 1, r: 1, v: 1, ok: 1}, '<div data-tex="M_{\\text{sortida}}=0{,}1\\cdot 30=3\\ \\text{N}\\cdot\\text{m}\\ \\geq\\ 2{,}94\\ \\text{N}\\cdot\\text{m}"></div><p>Aguanta <b>molt just</b>. En un robot real hi ha fregament i el braç també pesa: triaríem una reductora més gran, per exemple 50:1.</p>'],
+], ({m, no, r, v, ok}) => {
+  let h = eslavo([64, 110], [250, 110], 16, no ? '#b7b7b7' : '#e06666') + cerc(64, 110, 26, no ? '#f4cccc' : '#fff') + SV.t(64, 116, 'colze', {fs: 13}) + SV.w('M250 118v14', '#000', 3) + caixa(226, 132, 48, 42, {f: V}) + SV.t(250, 158, '1 kg', {c: '#fff', fs: 16});
+  h += SV.w('M64 74V54M250 74V54', '#000', 2) + fletxa(157, 64, 65, 64, '#000', 2) + fletxa(157, 64, 249, 64, '#000', 2) + SV.t(157, 50, '30 cm', {fs: 16});
+  if (m) h += SV.t(157, 28, 'càrrega: 2,94 N·m', {fs: 16, c: V});
+  h += caixa(10, 206, 92, 66, {f: '#d9d9d9'}) + SV.t(56, 226, 'Motor', {fs: 15}) + SV.t(56, 245, '0,1 N·m', {fs: 13, fw: 400}) + SV.t(56, 262, '3000 rpm', {fs: 13, fw: 400});
+  if (r) h += fletxa(102, 239, 124, 239) + caixa(126, 206, 66, 66, {f: '#fff2cc'}) + SV.t(159, 226, 'Reductora', {fs: 12.5}) + SV.t(159, 254, '30:1', {fs: 20, c: V}) + fletxa(192, 239, 212, 239) + caixa(214, 206, 78, 66, {f: ok ? '#d9ead3' : '#fff'}) + SV.t(253, 226, 'Sortida', {fs: 15}) + (v ? SV.t(253, 245, '100 rpm', {fs: 13}) : '') + (ok ? SV.t(253, 262, '3 N·m', {fs: 13}) : '');
+  return h;
+});
+
+/* ---------- 4. Direcció diferencial ---------- */
+const robotDalt = (x, y, g, s = 1) => `<g transform="translate(${x} ${y}) rotate(${g}) scale(${s})"><rect x="-16" y="-31" width="26" height="9" fill="#000"/><rect x="-16" y="22" width="26" height="9" fill="#000"/><path d="M-22 -20H12Q30 -20 30 0T12 20H-22Z" fill="${V}" stroke="#000" stroke-width="2.5"/><circle cx="17" cy="-8" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="17" cy="8" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/></g>`;
+(() => {
+  const L = 12; let raf = 0;
+  const pos = (vE, vD, t) => { const v = (vE + vD) / 2, w = (vD - vE) / L; return Math.abs(w) < 1e-9 ? [v * t, 0, 0] : [v / w * Math.sin(w * t), v / w * (1 - Math.cos(w * t)), w * t]; };
+  function pinta(tA) {
+    const a = val('#dfE'), b = val('#dfD'), T = val('#dfT'), t = tA === undefined ? T : tA;
+    out('#dfE', a + ' cm/s'); out('#dfD', b + ' cm/s'); out('#dfT', num(t, 1) + ' s');
+    const P = []; for (let i = 0; i <= 200; i++) P.push(pos(a, b, T * i / 200));
+    let [x0, x1, y0, y1] = [-20, 20, -20, 20]; P.forEach(([x, y]) => { x0 = Math.min(x0, x - 14); x1 = Math.max(x1, x + 14); y0 = Math.min(y0, y - 14); y1 = Math.max(y1, y + 14); });
+    /* endavant és cap amunt: x del robot -> -y pantalla ; esquerra -> -x pantalla */
+    const e = Math.min(500 / (y1 - y0), 380 / (x1 - x0), 5), cx = 270 + (y0 + y1) / 2 * e, cy = 210 + (x0 + x1) / 2 * e, S = ([x, y]) => [+(cx - y * e).toFixed(1), +(cy - x * e).toFixed(1)];
+    const pas = e > 2.6 ? 10 : e > 1.1 ? 25 : 50; let h = '';
+    for (let q = Math.ceil((cx - 540) / e / pas) * pas; cx - q * e >= 0; q += pas) h += `<path d="M${(cx - q * e).toFixed(1)} 0V420" stroke="#e3e3e3"/>`;
+    for (let q = Math.ceil((cy - 420) / e / pas) * pas; cy - q * e >= 0; q += pas) h += `<path d="M0 ${(cy - q * e).toFixed(1)}H540" stroke="#e3e3e3"/>`;
+    const n = Math.round(200 * (T ? t / T : 0));
+    h += SV.w('M' + P.map(S).join('L'), '#ea9999', 3).replace('<path', '<path stroke-dasharray="3 8"') + SV.w('M' + P.slice(0, n + 1).map(S).join('L'), V, 5);
+    const R = a === b ? null : L / 2 * (b + a) / (b - a);
+    if (R !== null && Math.abs(R) < 400) { const c = S([0, R]); if (c[0] > 0 && c[0] < 540 && c[1] > 0 && c[1] < 420) h += SV.w(`M${c[0] - 6} ${c[1]}h12M${c[0]} ${c[1] - 6}v12`, '#000', 2.5) + (Math.abs(R) * e > 46 ? `<path d="M${c}L${S([0, 0])}" stroke="#000" stroke-width="2" stroke-dasharray="6 5"/>` + SV.t((c[0] + S([0, 0])[0]) / 2, c[1] + 20, `R = ${num(Math.abs(R), 1)} cm`, {fs: 15}) : ''); }
+    const p = pos(a, b, t), s = S(p); h += cerc(...S([0, 0]), 5, '#fff') + robotDalt(s[0], s[1], -90 - p[2] * 180 / PI, Math.max(.55, Math.min(1, e / 4.3)));
+    h += SV.t(12, 408, `quadrícula: ${pas} cm`, {a: 'start', fs: 14, fw: 400});
+    $('#svgDif').innerHTML = h;
+    const w = (b - a) / L * 180 / PI, q = !a && !b ? 'Les dues rodes estan aturades.' : a === b ? `Va <b>recte</b> cap ${a > 0 ? 'endavant' : 'enrere'}.` : a === -b ? `<b>Gira damunt ell mateix</b>, a ${b > 0 ? 'l\'esquerra' : 'la dreta'}. R = 0.` : !a || !b ? `Gira al voltant de la roda <b>${!a ? 'esquerra' : 'dreta'}</b>, que està aturada.` : `Fa una <b>corba</b>. El centre queda a ${R > 0 ? 'l\'esquerra' : 'la dreta'}.`;
+    $('#dfOut').innerHTML = q + (R !== null && R !== 0 ? K(`R=\\dfrac{12}{2}\\cdot\\dfrac{${b}${a < 0 ? '-' : '+'}${Math.abs(a)}}{${b}${a < 0 ? '+' : '-'}${Math.abs(a)}}=${nT(R, 1)}\\ \\text{cm}`) : '<br>') + `<b>Velocitat del centre:</b> ${num((a + b) / 2, 1)} cm/s<br><b>Gir total:</b> ${num(Math.abs(w * t), 0)}°`;
+  }
+  const atura = () => { cancelAnimationFrame(raf); raf = 0; $('#dfGo').textContent = '▶ Fes-lo circular'; };
+  $('#dfGo').addEventListener('click', () => {
+    if (raf) { atura(); pinta(); return; }
+    const T = val('#dfT') || 6; posa('#dfT', T); let t0 = null; $('#dfGo').textContent = '■ Atura';
+    const pas = n => { t0 = t0 === null ? n : t0; const t = Math.min(T, (n - t0) / 1000); pinta(t); if (t < T) raf = requestAnimationFrame(pas); else atura(); }; raf = requestAnimationFrame(pas);
+  });
+  $$('#dfP [data-v]').forEach(b => b.addEventListener('click', () => { atura(); const [x, y] = b.dataset.v.split(','); posa('#dfE', x); posa('#dfD', y); pinta(); }));
+  quan(['#dfE', '#dfD', '#dfT'], () => { atura(); pinta(); }); pinta(); window.__dif = pos;
+})();
+
+/* Exemple guiat: avança i gira */
+guiat('#guiaMob', [
+  ['Dades', 'Què sabem?', {}, '<p>Un robot té rodes de <b>6,5 cm</b> de diàmetre i una via de <b>12 cm</b>. Els motors giren a <b>120 rpm</b>.</p><p>Quant tarda a avançar <b>1,5 m</b>? I a girar <b>90°</b> damunt ell mateix?</p>'],
+  ['Velocitat', 'Calculam la velocitat', {a: 1}, '<p>D = 6,5 cm = 0,065 m</p><div data-tex="v=\\dfrac{\\pi\\cdot D\\cdot n}{60}=\\dfrac{\\pi\\cdot 0{,}065\\cdot 120}{60}"></div><div data-tex="v=0{,}408\\ \\text{m/s}"></div>'],
+  ['Temps d\'avançar', 'Quant tarda a fer 1,5 m?', {a: 1, b: 1}, '<div data-tex="t=\\dfrac{d}{v}=\\dfrac{1{,}5}{0{,}408}=\\boxed{3{,}67\\ \\text{s}}"></div>'],
+  ['Recorregut del gir', 'Quant recorre cada roda en girar?', {a: 1, b: 1, g: 1}, '<p>Cada roda dibuixa un arc d\'una circumferència de <b>12 cm de diàmetre</b>, la via. 90° són la quarta part de la volta.</p><div data-tex="\\text{arc}=\\pi\\cdot 12\\cdot\\dfrac{90}{360}=9{,}42\\ \\text{cm}"></div>'],
+  ['Temps de girar', 'Quant tarda a girar?', {a: 1, b: 1, g: 1, t: 1}, '<div data-tex="t=\\dfrac{0{,}0942}{0{,}408}=\\boxed{0{,}23\\ \\text{s}}"></div><p>És molt poc. Si els motors s\'aturen una dècima de segon tard, el robot gira gairebé 40° de més. Per això <b>giram a poc a poc</b> i, si podem, amb encoders o giroscopi.</p>'],
+], ({a, b, g, t}) => {
+  let h = caixa(8, 8, 284, 284, {f: '#fff', sw: 1.5, s: '#999'}) + `<path d="M80 244V96" stroke="${b ? V : '#ea9999'}" stroke-width="5" stroke-dasharray="${b ? '0' : '4 9'}" stroke-linecap="round"/>`;
+  h += robotDalt(80, 250, -90, g ? .5 : .9) + SV.w('M22 250h14M22 90h14', '#000', 2) + fletxa(29, 170, 29, 249, '#000', 2) + fletxa(29, 170, 29, 91, '#000', 2) + `<g transform="rotate(-90 50 170)">${SV.t(50, 175, '1,5 m', {fs: 15})}</g>`;
+  if (!g) h += robotDalt(80, 84, -90, .9).replace('<g ', '<g opacity=".45" ') + SV.t(130, 90, 'gira 90°', {fs: 15, a: 'start'}) + arc(80, 84, 44, 60, 5) + fletxa(123, 76, 124, 82);
+  if (a && !g) h += SV.t(130, 200, 'v = 0,408 m/s', {fs: 16, a: 'start', c: V}); if (b && !g) h += SV.t(130, 226, 't = 3,67 s', {fs: 16, a: 'start', c: V});
+  if (g) h += `<circle cx="198" cy="130" r="66" fill="none" stroke="#7f7f7f" stroke-width="2" stroke-dasharray="6 5"/>` + arc(198, 130, 66, 180, 90, V).replace('2.5"', '7"') + arc(198, 130, 66, 0, -90, V).replace('2.5"', '7"') + robotDalt(198, 130, -90, 1.75).replace('<g ', '<g opacity=".8" ') + SV.w('M132 214v14M264 214v14', '#000', 2) + fletxa(198, 221, 133, 221, '#000', 2) + fletxa(198, 221, 263, 221, '#000', 2) + SV.t(198, 244, 'via: 12 cm', {fs: 15}) + SV.t(198, 40, 'arc = 9,42 cm', {fs: 16, c: V});
+  if (t) h += SV.t(198, 274, 't = 0,23 s', {fs: 18, c: V});
+  return h;
+});
+
+/* ---------- 5. Robot aspirador ---------- */
+(() => {
+  const W = 400, H = 300, r = 16, v = 30, dt = .1, TT = 120, E = 1.2;
+  const O = [[0, 0, 120, 62, 'sofà'], [170, 120, 90, 55, 'taula'], [330, 215, 70, 85, 'armari'], [40, 215, 45, 45, 'puf']];
+  const dins = (x, y, m) => x < m || y < m || x > W - m || y > H - m || O.some(([a, b, w, h]) => { const dx = x - Math.max(a, Math.min(x, a + w)), dy = y - Math.max(b, Math.min(y, b + h)); return dx * dx + dy * dy < m * m; });
+  const dist = (x, y, g) => { let m = 200; for (const d of [-25, 0, 25]) { const c = Math.cos(rad(g + d)), s = Math.sin(rad(g + d)); let l = 0; while (l < m + r && !dins(x + c * l, y + s * l, .01)) l += 1; m = Math.min(m, l - r); } return Math.max(0, m); };
+  const lliures = (() => { let n = 0; for (let i = 0; i < W / 10; i++) for (let j = 0; j < H / 10; j++) if (!dins(i * 10 + 5, j * 10 + 5, .01)) n++; return n; })();
+  let sent = 'd', st = null, raf = 0, nT_ = 0, hist = [];
+  const nou = () => ({x: 60, y: 130, g: 0, t: 0, xocs: 0, gir: 0, net: new Set(), acc: 'av', d: 0, tr: [[60, 130]], s: 7 + nT_ * 13, rec: 0});
+  const atzar = s => { s.s = (s.s * 16807) % 2147483647; return s.s / 2147483647; };
+  function pas(s, U, A) {
+    s.t += dt; s.d = dist(s.x, s.y, s.g);
+    if (s.rec > 0) { s.rec -= dt; s.acc = 'gi'; const nx = s.x - Math.cos(rad(s.g)) * v * dt, ny = s.y - Math.sin(rad(s.g)) * v * dt; if (!dins(nx, ny, r)) { s.x = nx; s.y = ny; } if (s.rec <= 0) comenca(s, A); }
+    else if (Math.abs(s.gir) > .01) { const q = Math.sign(s.gir) * Math.min(Math.abs(s.gir), 180 * dt); s.g += q; s.gir -= q; s.acc = 'gi'; }
+    else if (s.d < U) { comenca(s, A); s.acc = 'gi'; }
+    else { s.acc = 'av'; const nx = s.x + Math.cos(rad(s.g)) * v * dt, ny = s.y + Math.sin(rad(s.g)) * v * dt; if (dins(nx, ny, r)) { s.xocs++; s.rec = .3; } else { s.x = nx; s.y = ny; } }
+    for (let i = Math.floor((s.x - r) / 10); i <= (s.x + r) / 10; i++) for (let j = Math.floor((s.y - r) / 10); j <= (s.y + r) / 10; j++) { const a = i * 10 + 5, b = j * 10 + 5; if (Math.hypot(a - s.x, b - s.y) <= r && !dins(a, b, .01)) s.net.add(i * 100 + j); }
+    s.tr.push([s.x, s.y]);
+  }
+  const comenca = (s, A) => { s.gir = A * (sent === 'd' ? 1 : sent === 'e' ? -1 : atzar(s) < .5 ? 1 : -1); };
+  function dibuixa(s) {
+    let h = caixa(0, 0, 480, 360, {f: '#fdfaf3', sw: 0}); s.net.forEach(c => h += `<rect x="${(c / 100 | 0) * 12}" y="${c % 100 * 12}" width="12.3" height="12.3" fill="#f4b6b6"/>`);
+    h += SV.w('M' + s.tr.filter((_, i) => i % 3 === 0 || i === s.tr.length - 1).map(([x, y]) => `${(x * E).toFixed(1)} ${(y * E).toFixed(1)}`).join('L'), '#990000', 1.5);
+    O.forEach(([a, b, w, q, n]) => h += caixa(a * E, b * E, w * E, q * E, {f: '#d9d2c5'}) + SV.t((a + w / 2) * E, (b + q / 2) * E + 5, n, {fs: 14, fw: 400}));
+    [-25, 0, 25].forEach(d => { const l = Math.min(60, s.d) + r; h += `<path d="M${s.x * E} ${s.y * E}l${Math.cos(rad(s.g + d)) * l * E} ${Math.sin(rad(s.g + d)) * l * E}" stroke="#ff9900" stroke-width="1.5" stroke-dasharray="4 3"/>`; });
+    h += cerc(s.x * E, s.y * E, r * E, '#404040') + SV.w(`M${s.x * E} ${s.y * E}l${Math.cos(rad(s.g)) * r * E * .8} ${Math.sin(rad(s.g)) * r * E * .8}`, '#fff', 4) + caixa(1.5, 1.5, 477, 357, {f: 'none', sw: 3});
+    $('#svgAsp').innerHTML = h;
+  }
+  function pinta(s) {
+    const U = val('#asU'), A = val('#asA'); out('#asU', U + ' cm'); out('#asA', A + '°');
+    const n = x => `<span class="v">${x}</span>`, act = x => s.t && s.t < TT && s.acc === x ? ' act' : '';
+    $('#asProg').innerHTML = `<div class="bk h" style="--k:#7f6000"><span class="bt">per sempre</span><div class="in"><div class="bk si" style="--k:#0b7285"><span class="bt">si <span class="q">distància &lt; ${n(U + ' cm')}</span> llavors</span><div class="in"><div class="bk${act('gi')}" style="--k:#1c4587">gira ${n(A + '°')} ${sent === 'x' ? 'a l\'atzar' : 'a ' + (sent === 'd' ? 'la dreta' : 'l\'esquerra')}</div></div><span class="bt">si no</span><div class="in"><div class="bk${act('av')}" style="--k:#1c4587">avança</div></div></div></div></div>`;
+    const c = Math.round(s.net.size / lliures * 100);
+    $('#asOut').innerHTML = `<b>Temps:</b> ${num(s.t, 0)} s<br><b>Terra net:</b> ${s.t ? c : 0} %<br><b>Xocs:</b> ${s.xocs}`;
+    dibuixa(s); return c;
+  }
+  const taula = () => { $('#asT').innerHTML = hist.length ? '<tr><th>Intent</th><th>Programa</th><th>Net</th><th>Xocs</th></tr>' + hist.slice(-5).map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]} %</b></td><td>${x[3]}</td></tr>`).join('') : ''; };
+  function fi() { const c = pinta(st); hist.push([hist.length + 1, `${val('#asU')} cm, ${val('#asA')}°, ${sent === 'x' ? 'atzar' : sent === 'd' ? 'dreta' : 'esquerra'}`, c, st.xocs]); taula(); $('#asOut').innerHTML += '<br>' + (st.xocs ? 'Ha xocat. Prova un llindar més gran.' : c < 40 ? 'No xoca, però repeteix el camí. Canvia l\'angle o el sentit.' : c < 60 ? 'Bé. Pots netejar més terra?' : '<b>Molt bé!</b> Neteja molt i no xoca.'); }
+  const atura = () => { cancelAnimationFrame(raf); raf = 0; $('#asGo').textContent = '▶ Neteja 2 minuts'; };
+  $('#asGo').addEventListener('click', () => {
+    if (raf) { atura(); st = nou(); pinta(st); return; }
+    nT_++; st = nou(); $('#asGo').textContent = '■ Atura'; let t0 = null; const U = val('#asU'), A = val('#asA');
+    const f = n => { t0 = t0 === null ? n : t0; const ob = Math.min(TT, (n - t0) / 100); while (st.t < ob - 1e-6) pas(st, U, A); pinta(st); if (st.t < TT - .05) raf = requestAnimationFrame(f); else { atura(); fi(); } }; raf = requestAnimationFrame(f);
+  });
+  const canvi = () => { if (raf) atura(); st = nou(); st.d = 60; pinta(st); };
+  tria('#labAsp [data-s]', 's', x => { sent = x; canvi(); }); quan(['#asU', '#asA'], canvi);
+  $('#asEs').addEventListener('click', () => { hist = []; taula(); canvi(); });
+  st = nou(); st.d = 60; pinta(st);
+  window.__asp = (U, A, s, k) => { const a = sent, b = nT_; sent = s; nT_ = k; const q = nou(); while (q.t < TT - .05) pas(q, U, A); sent = a; nT_ = b; return [Math.round(q.net.size / lliures * 100), q.xocs]; };
+})();
+
+/* ---------- 5. Agafa i deixa ---------- */
+(() => {
+  const e = 9, X0 = 130, Y0 = 350, H0 = 12, L1 = 20, L2 = 18, PA = 15, PARET = [21.5, 24.5, 9], DEST = [28, 34], c = 4;
+  const S = (x, y) => [+(X0 + x * e).toFixed(1), +(Y0 - y * e).toFixed(1)];
+  const fk = (a, b) => { const C = [L1 * Math.cos(rad(a)), H0 + L1 * Math.sin(rad(a))]; return [C, [C[0] + L2 * Math.cos(rad(b)), C[1] + L2 * Math.sin(rad(b))]]; };
+  let P = [], obj, ag, dins_, est, raf = 0, viu = -1, msg = '';
+  const reset = () => { obj = [PA, 0]; ag = false; est = {a: 100, b: -10, g: 0}; msg = ''; };
+  /* xoc: l'avantbraç o la peça toquen la paret o la taula */
+  function xoca(s) {
+    const [C, T] = fk(s.a, s.b);
+    for (let i = 0; i <= 24; i++) { const x = C[0] + (T[0] - C[0]) * i / 24, y = C[1] + (T[1] - C[1]) * i / 24; if (y < .4) return 'la taula'; if (x > PARET[0] - .6 && x < PARET[1] + .6 && y < PARET[2]) return 'la paret'; }
+    if (C[1] < 1) return 'la taula';
+    if (ag) { const x = T[0], y = T[1] - c; if (y < -.6) return 'la taula'; if (x + c / 2 > PARET[0] && x - c / 2 < PARET[1] && y < PARET[2]) return 'la paret'; }
+    return '';
+  }
+  function pinca(g) {
+    if (g === est.g) return; est.g = g; const [, T] = fk(est.a, est.b);
+    if (g) { ag = Math.abs(T[0] - obj[0]) <= 1.6 && Math.abs(T[1] - (obj[1] + c)) <= 1.6; msg = ag ? 'Peça agafada.' : 'La pinça s\'ha tancat en el buit.'; }
+    else if (ag) { ag = false; const x = T[0], sobre = x + c / 2 > PARET[0] && x - c / 2 < PARET[1]; obj = [x, sobre ? PARET[2] : 0]; msg = x >= DEST[0] + .5 && x <= DEST[1] - .5 ? 'ok' : sobre ? 'La peça ha quedat damunt la paret.' : 'Has deixat la peça fora de la zona verda.'; }
+  }
+  function pinta() {
+    const [C, T] = fk(est.a, est.b), o = ag ? [T[0], T[1] - c] : obj, p = S(...T), t = S(...C), E0 = S(0, H0);
+    let h = caixa(0, Y0, 520, 50, {f: '#d9d2c5', sw: 0}) + SV.w(`M0 ${Y0}H520`, '#000', 3) + `<rect x="${S(DEST[0], 0)[0]}" y="${Y0 - 3}" width="${(DEST[1] - DEST[0]) * e}" height="12" fill="#6aa84f" stroke="#000" stroke-width="2"/>` + SV.t(S(31, 0)[0], Y0 + 30, 'destí', {fs: 15}) + SV.t(S(PA, 0)[0], Y0 + 30, 'origen', {fs: 15});
+    h += `<path d="M${S(PA - 2.6, 0)}h${5.2 * e}" stroke="#ff9900" stroke-width="7"/>`;
+    const w = S(PARET[0], PARET[2]); h += caixa(w[0], w[1], (PARET[1] - PARET[0]) * e, PARET[2] * e, {f: '#b7b7b7'}) + `<path d="M${E0[0] - 34} ${Y0}L${E0[0] - 20} ${E0[1]}H${E0[0] + 20}L${E0[0] + 34} ${Y0}Z" fill="#7f7f7f" stroke="#000" stroke-width="2.5"/>`;
+    P.forEach((q, i) => { const s = S(...fk(q.a, q.b)[1]); h += cerc(...s, 11, i === viu ? '#ffd966' : '#fff', 2, VF) + SV.t(s[0], s[1] + 5, i + 1, {fs: 13, c: VF}); });
+    const q = S(o[0] - c / 2, o[1] + c); h += caixa(q[0], q[1], c * e, c * e, {f: '#3d85c6'});
+    const ob = est.g ? c / 2 * e + 2 : c / 2 * e + 11; h += eslavo(E0, t, 20) + eslavo(t, p, 15, '#e06666') + SV.w(`M${p[0] - ob} ${p[1] + 18}V${p[1] - 1}H${p[0] + ob}V${p[1] + 18}`, '#000', 6) + cerc(...E0, 14) + cerc(...t, 11) + cerc(...p, 6, '#ffd966');
+    $('#svgPick').innerHTML = h;
+    posa('#piA', est.a); posa('#piB', est.b); out('#piA', num(est.a, 0) + '°'); out('#piB', num(est.b, 0) + '°');
+    $('#piG').textContent = est.g ? 'Obre la pinça' : 'Tanca la pinça'; $('#piG').setAttribute('aria-pressed', !!est.g);
+    const xo = xoca(est);
+    $('#piOut').innerHTML = `<b>Pinça:</b> x = ${num(T[0], 1)} cm, altura = ${num(T[1], 1)} cm<br>` + (msg === 'ok' ? `<b style="color:${OK}">✔ Peça a la zona de destí!</b>${P.length ? ` Programa de ${P.length} punts.` : ''}` : msg || (xo ? `<b style="color:${V}">Atenció: toca ${xo}.</b>` : 'La peça és a x = 15 cm i s\'agafa a 4 cm d\'altura.'));
+    $('#piL').innerHTML = P.map((q, i) => `<li${i === viu ? ' class="viu"' : ''}>α = ${num(q.a, 0)}°, β = ${num(q.b, 0)}°, pinça ${q.g ? 'tancada' : 'oberta'}</li>`).join('') || '<li class="buit">Encara no hi ha cap punt desat.</li>';
+    ['#piPlay', '#piU', '#piT'].forEach(s => $(s).disabled = !P.length && !raf);
+  }
+  const lliure = f => () => { if (raf) return; f(); pinta(); };
+  quan(['#piA', '#piB'], () => { if (raf) return pinta(); const ab = {...est}; est.a = val('#piA'); est.b = val('#piB'); msg = ''; const x = xoca(est); if (x && !xoca(ab)) { est = ab; msg = `<b style="color:${V}">El braç no pot continuar: toca ${x}.</b>`; } pinta(); });
+  $('#piG').addEventListener('click', lliure(() => pinca(est.g ? 0 : 1)));
+  $('#piD').addEventListener('click', lliure(() => { P.push({...est}); if (msg !== 'ok') msg = `Punt ${P.length} desat.`; }));
+  $('#piU').addEventListener('click', lliure(() => P.pop())); $('#piT').addEventListener('click', lliure(() => { P = []; reset(); }));
+  $('#piIni').addEventListener('click', () => { cancelAnimationFrame(raf); raf = 0; viu = -1; $('#piPlay').textContent = '▶ Executa el programa'; reset(); pinta(); });
+  /* Execució: interpola les dues articulacions alhora; la pinça canvia en arribar al punt */
+  function* recorre(l) {
+    for (let i = 0; i < l.length; i++) { const o = {...est}, d = l[i], n = Math.max(1, Math.ceil(Math.max(Math.abs(d.a - o.a), Math.abs(d.b - o.b)) / 1.5)); viu = i;
+      for (let j = 1; j <= n; j++) { est.a = o.a + (d.a - o.a) * j / n; est.b = o.b + (d.b - o.b) * j / n; const x = xoca(est); if (x) { msg = `<b style="color:${V}">✘ El braç xoca amb ${x} quan va al punt ${i + 1}.</b> Afegeix-hi un punt més alt.`; return false; } yield; }
+      pinca(d.g); for (let j = 0; j < 12; j++) yield; }
+    return msg === 'ok';
+  }
+  $('#piPlay').addEventListener('click', () => {
+    if (raf) return $('#piIni').click();
+    reset(); const it = recorre(P); $('#piPlay').textContent = '■ Atura';
+    const f = () => { const x = it.next(); if (x.done) { raf = 0; viu = -1; $('#piPlay').textContent = '▶ Executa el programa'; if (!msg || msg === 'Peça agafada.') msg = 'Programa acabat. La peça encara no és al destí.'; } else raf = requestAnimationFrame(f); pinta(); }; raf = requestAnimationFrame(f);
+  });
+  reset(); pinta();
+  window.__pick = l => { reset(); const it = recorre(l); let x; do x = it.next(); while (!x.done); const r = [x.value, msg]; viu = -1; reset(); pinta(); return r; };
+  window.__ik = (x, y) => { for (let a = 0; a <= 150; a++) for (let b = -120; b <= 60; b++) { const [C, T] = fk(a, b); if (Math.hypot(T[0] - x, T[1] - y) < .6 && C[1] > T[1]) return [a, b]; } };
+})();
+
+/* ---------- 6. Zones de seguretat ---------- */
+(() => {
+  let em = false, bloc = false;
+  function pinta() {
+    const d = val('#sgD'); out('#sgD', num(d, 1) + ' m');
+    if (d < .8) bloc = true;
+    const est = em ? 0 : bloc ? 1 : d < 2 ? 2 : 3, vel = [0, 0, 30, 100][est], x0 = 120, e = 100, px = x0 + d * e;
+    let h = `<rect x="${x0}" y="60" width="${.8 * e}" height="220" fill="#f4cccc"/><rect x="${x0 + .8 * e}" y="60" width="${1.2 * e}" height="220" fill="#fff2cc"/><rect x="${x0 + 2 * e}" y="60" width="${540 - x0 - 2 * e}" height="220" fill="#d9ead3"/>`;
+    h += [[.4, 'Aturada'], [1.4, 'Lent'], [3.1, 'Normal']].map(([a, s]) => SV.t(x0 + a * e, 82, s, {fs: 15})).join('') + SV.w('M0 280H540', '#000', 3);
+    [0, .8, 2, 3, 4].forEach(m => h += SV.w(`M${x0 + m * e} 280v8`, '#000', 2) + SV.t(x0 + m * e, 304, num(m, 1) + (m ? '' : ' m'), {fs: 14, fw: 400}));
+    h += `<path d="M22 280L36 232H84L98 280Z" fill="#7f7f7f" stroke="#000" stroke-width="2.5"/><g transform="translate(60 226)"><g transform="rotate(${vel ? -78 : -66})">${vel ? `<animateTransform attributeName="transform" type="rotate" values="-105;-62;-105" dur="${vel === 100 ? 1.2 : 4}s" repeatCount="indefinite"/>` : ''}${eslavo([0, 0], [86, 0], 20)}<g transform="translate(86 0) rotate(95)">${eslavo([0, 0], [52, 0], 14, '#e06666')}${SV.w('M52 -13v26M52 -13h12M52 13h12', '#000', 5)}</g>${cerc(86, 0, 11)}</g></g>` + cerc(60, 226, 15);
+    h += `<g transform="translate(${Math.min(px, 520)} 0)"><circle cy="152" r="16" fill="#000"/><path d="M-17 173h34v50h-6v56h-9v-48h-4v48h-9v-56h-6Z" fill="${VF}"/></g>`;
+    h += caixa(8, 8, 164, 38, {f: ['#cc0000', '#f4cccc', '#fff2cc', '#d9ead3'][est]}) + SV.t(90, 33, `Velocitat: ${vel} %`, {fs: 16, c: est ? '#000' : '#fff'});
+    $('#svgSeg').innerHTML = h;
+    $('#sgOut').innerHTML = [`<b>Aturada d'emergència activada.</b> El robot continua aturat encara que la persona se'n vagi. Quan no hi hagi perill, rearma'l.`,
+      d < .8 ? '<b>Persona massa a prop:</b> el robot s\'atura.' : '<b>La persona ja s\'ha allunyat</b>, però el robot no arrenca tot sol. Prem Rearma.',
+      '<b>Persona a la zona groga:</b> el robot va al 30 % de la velocitat, perquè es pugui aturar en menys temps.', '<b>Ningú a prop:</b> el robot treballa a velocitat normal.'][est];
+  }
+  $('#sgS').addEventListener('click', () => { em = true; pinta(); });
+  $('#sgR').addEventListener('click', () => { if (val('#sgD') < .8) { $('#sgOut').innerHTML = '<b>No es pot rearmar:</b> hi ha una persona a la zona vermella.'; return; } em = bloc = false; pinta(); });
+  quan(['#sgD'], pinta); pinta();
+})();
+
+/* ---------- 6. Amortització ---------- */
+(() => {
+  const eu = x => num(x, 0).replace('-', '- ') + ' €';
+  function pinta() {
+    const C = val('#amC'), E = val('#amE'), M = val('#amM'), n = E - M, t = n > 0 ? C / n : Infinity, B = a => -C + n * a;
+    out('#amC', eu(C)); out('#amE', eu(E)); out('#amM', eu(M));
+    const mx = Math.max(B(10), 0), mn = Math.min(-C, B(10)), pas = [5e3, 1e4, 2e4, 5e4, 1e5].find(p => (mx - mn) / p <= 8) || 2e5, hi = Math.ceil(mx / pas) * pas, lo = Math.floor(mn / pas) * pas, X = a => 92 + a * 41, Y = b => 306 - (b - lo) / (hi - lo) * 270;
+    let h = '<rect width="540" height="340" fill="#fff"/>';
+    for (let b = lo; b <= hi; b += pas) h += `<path d="M72 ${Y(b)}H526" stroke="#ddd"/>` + SV.t(66, Y(b) + 5, num(b / 1000, 0), {a: 'end', fs: 13, fw: 400});
+    for (let a = 0; a <= 10; a++) { const y = B(a), y0 = Y(0); h += `<rect x="${X(a) - 13}" y="${Math.min(Y(y), y0)}" width="26" height="${Math.max(1.5, Math.abs(Y(y) - y0))}" fill="${y < 0 ? '#e06666' : '#6aa84f'}" stroke="#000" stroke-width="1.5"/>` + SV.t(X(a), 326, a, {fs: 13, fw: 400}); }
+    h += SV.w(`M72 ${Y(0)}H526`, '#000', 2.5) + SV.t(84, 22, 'Balanç acumulat (en milers d\'€)', {a: 'start', fs: 15}) + SV.t(66, 326, 'Any', {a: 'end', fs: 13});
+    if (t <= 10) h += `<path d="M${X(t)} 40V306" stroke="#000" stroke-width="2.5" stroke-dasharray="6 5"/>` + SV.t(X(t) + (t > 7.5 ? -6 : 6), 50, num(t, 1) + ' anys', {a: t > 7.5 ? 'end' : 'start', fs: 15});
+    $('#svgAmo').innerHTML = h;
+    $('#amOut').innerHTML = n > 0 ? K(`t=\\dfrac{${nT(C, 0)}}{${nT(E, 0)}-${nT(M, 0)}}=${nT(t, 1)}\\ ${tx('anys')}`) + (t > 10 ? 'Tarda més de 10 anys: probablement el robot serà vell abans de pagar-se.' : `<b>Balanç als 10 anys:</b> ${eu(B(10))}.`) : 'El manteniment costa tant o més que el que estalvia. <b>No s\'amortitza mai.</b>';
+  }
+  quan(['#amC', '#amE', '#amM'], pinta); pinta();
+})();
+
+/* ---------- Lliurable ---------- */
+(() => {
+  const pinta = k => {
+    const [t, m, q] = ITI[k];
+    $('#iti').innerHTML = `<article class="itin"><h3><span>Un rover a Mart - ${t}</span><span>Nota màxima: ${m}</span></h3><ol class="exs">${q.map(([p, e], i) => `<li><span class="n">${i + 1}.</span><div>${e}</div><span class="pt">${num(p, 1)} ${p === 1 ? 'punt' : 'punts'}</span></li>`).join('')}</ol><div class="tot">Total: ${num(q.reduce((s, x) => s + x[0], 0), 1)} punts</div></article>`;
+  };
+  tria('#itiB [data-i]', 'i', pinta); $('#itiP') && $('#itiP').addEventListener('click', () => print()); pinta('b');
+})();
+
+/* Enllaços a unitats que potser encara no són publicades */
+$$('[data-si]').forEach(p => { if (location.protocol.startsWith('http')) fetch(p.dataset.si, {method: 'HEAD'}).then(r => { if (r.ok) p.hidden = false; }).catch(() => {}); });
+
+/* Les pràctiques es fan amb el robot, no a la llibreta */
+$$('[data-exs^="p5"] *').forEach(p => { if (!p.children.length && /llibreta/.test(p.textContent)) p.textContent = 'mBot2 o robot semblant - 3 pràctiques. Programau, provau i apuntau què passa.'; });
+
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+</script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>
