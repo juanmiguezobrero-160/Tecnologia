@@ -95,9 +95,11 @@
     .benvinguda{grid-area:5/1/span 2/span 2;padding:16px 20px}
   }
   .fitxa{position:relative;z-index:1;width:min(500px,86%);margin:40px 0 36px;background:var(--t);border:var(--bt) solid var(--ink);border-left:0;padding:22px 28px 26px}
-  .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;padding:3px 10px}
+  .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;font-size:19px;line-height:1.2;padding:6px 14px}
   .udp.pre{background:#fff;color:var(--c)}
-  .fitxa h2{margin:10px 0 8px;font-size:38px;line-height:1.03;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
+  .fitxa h2{margin:12px 0 10px;font-size:38px;font-weight:300;line-height:1.05;letter-spacing:-.025em;color:var(--c);text-wrap:balance}
+  .fitxa h2 b{font-weight:700}
+  .fitxa .dos b{display:block}
   .fitxa p{margin:0;font-size:17px;line-height:1.45;text-wrap:pretty}
   .botons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
@@ -189,6 +191,7 @@
    projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
    taller:   true, a més de projecte, si va al bloc «Projectes de taller»
    text:     descripció de la unitat, de dues o tres frases
+   titol:    títol de la fitxa: entre <b> i </b>, la part en negreta; la resta surt en lleugera
    curt:     nom que surt a la unitat tancada
    icona:    emoji del tema
    fitxer:   ruta de la unitat dins la web, des de l'arrel
@@ -198,46 +201,46 @@
    i s'activa sola quan s'hi publica.
    ================================================================= */
 const unitats = [
-  { udp: 1, titol: "Missió Secure The Egg!", curt: "Secure The Egg!",
+  { udp: 1, titol: "Missió <b>Secure The Egg!</b>", curt: "Secure The Egg!",
     text: "Una unitat per recordar com es fa un projecte de tecnologia, amb un repte: que un ou cru arribi intacte a terra des d'un pis d'altura. Repassaràs com investigar, dibuixar i acotar plànols, repartir la feina, fer el pressupost i escriure la memòria.",
     icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg" },
-  { udp: 2, titol: "Electricitat i circuits elèctrics", curt: "Electricitat",
+  { udp: 2, titol: "<b>Electricitat</b> i&nbsp;circuits elèctrics", curt: "Electricitat",
     text: "Una unitat per recordar l'electricitat que ja coneixes i començar el curs amb bona base. Repassaràs les magnituds elèctriques, la llei d'Ohm i els circuits en sèrie, en paral·lel i mixts abans de passar a l'electrònica.",
     icona: "💡", fitxer: "simuladors/s4/unitat-electricitat.html", foto: "../../simuladors/s4/unitat-electricitat/cap-inici.jpg" },
-  { udp: 3, titol: "Electrònica analògica", curt: "Electrònica analògica",
+  { udp: 3, titol: "<b>Electrònica</b> analògica", curt: "Electrònica analògica",
     text: "Una unitat per conèixer els components que controlen el corrent dins dels aparells electrònics. Aprendràs què fan les resistències, els díodes, els condensadors, els relés i els transistors, i muntaràs circuits reals amb deu pràctiques de taller.",
     icona: "🎛️", fitxer: "simuladors/s4/unitat-electronica-analogica.html", foto: "../../simuladors/s4/unitat-electronica-analogica/cap-inici.jpg" },
-  { udp: 4, titol: "Electrònica digital", curt: "Electrònica digital",
+  { udp: 4, titol: "<b>Electrònica</b> digital", curt: "Electrònica digital",
     text: "Una unitat per entendre com un ordinador o una alarma prenen decisions amb només dos valors: 0 i 1. Aprendràs a comptar en binari, a omplir taules de veritat i a dissenyar el circuit de portes lògiques més senzill.",
     icona: "💻", fitxer: "simuladors/s4/unitat-electronica-digital.html", foto: "../../simuladors/s4/unitat-electronica-digital/cap-inici.jpg" },
-  { udp: 5, titol: "Pneumàtica i hidràulica", curt: "Pneumàtica i hidràulica",
+  { udp: 5, titol: "<b>Pneumàtica</b> i&nbsp;hidràulica", curt: "Pneumàtica i hidràulica",
     text: "Una unitat per descobrir com l'aire comprimit obre les portes d'un autobús i l'oli a pressió aixeca un cotxe. Aprendràs a calcular força, pressió i cabal, a reconèixer els components pel seu símbol i a dissenyar circuits.",
     icona: "💨", fitxer: "simuladors/s4/unitat-pneumatica-hidraulica.html", foto: "../../simuladors/s4/unitat-pneumatica-hidraulica/cap-inici.jpg" },
-  { udp: 6, titol: "Sistemes automàtics i programació", curt: "Sistemes automàtics",
+  { udp: 6, titol: "<b>Sistemes automàtics</b> i&nbsp;programació", curt: "Sistemes automàtics",
     text: "Una unitat per entendre com una màquina mesura el que passa, decideix i actua tota sola. Aprendràs com treballen junts els sensors, el controlador i els actuadors, i programaràs els teus sistemes de control amb la placa micro:bit.",
     icona: "🚦", fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
-  { udp: 7, titol: "Robòtica", curt: "Robòtica",
+  { udp: 7, titol: "<b>Robòtica</b>", curt: "Robòtica",
     text: "Una unitat per conèixer els robots per dins, dels que solden cotxes als que exploren Mart. Aprendràs com es mouen, quins sensors i motors duen, com es programen i quines normes han de complir al costat de les persones.",
     icona: "🦾", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg" },
-  { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
+  { udp: 9, titol: "<b>Intel·ligència</b> artificial", curt: "Intel·ligència artificial",
     text: "Una unitat per entendre la intel·ligència artificial que et recomana cançons i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
     icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg", extra: ["debat", "Debat"] },
-  { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
+  { udp: 11, titol: "<b>Tecnologia</b> sostenible", curt: "Tecnologia sostenible",
     text: "Una unitat per mesurar i reduir la petjada del que fabricam. Aprendràs a triar materials, a calcular l'energia que perd una paret, a dissenyar l'ombra d'una finestra i a comparar maneres de moure't.",
     icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg" },
-  { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
+  { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "<b>Sistema mecano-elèctric</b> Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "Un projecte per construir en equip un ascensor, una cinta o un pont que es mou amb un motor i s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que la maqueta funciona amb càrrega.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
-  { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
+  { udp: "RoboSub", projecte: true, titol: "<b>RoboSub</b> Robot submarí", curt: "Projecte RoboSub",
     text: "Un projecte per construir en equip un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
     icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
-  { udp: "REedificam", projecte: true, titol: "Projecte REedificam - Rehabilitam el centre", curt: "Projecte REedificam",
+  { udp: "REedificam", projecte: true, titol: "<b>REedificam</b> Rehabilitam el centre", curt: "Projecte REedificam",
     text: "Un projecte per millorar un espai real del teu institut. En equip, el mesurareu, trobareu què hi falla, dissenyareu una rehabilitació sostenible i la presentareu al concurs REedificam de la UIB.",
     icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
-  { udp: "MEET Robotics", projecte: true, titol: "Projecte MEET Robotics - Robots amb mBot2", curt: "Projecte MEET Robotics",
+  { udp: "MEET Robotics", projecte: true, titol: "<b>MEET Robotics</b> Robots amb mBot2", curt: "Projecte MEET Robotics",
     text: "Un projecte per programar dos robots mBot2 perquè juguin tots sols. Començareu des de zero i avançareu repte a repte: moure's amb precisió, llegir sensors, agafar bobines i jugar una partida sencera.",
     icona: "🤖", fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "../../simuladors/s4/unitat-meet-robotics/cap-inici.jpg", senseRepas: true, extra: [] },
-  { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "Desafiament CanSat - Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
+  { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "<b>CanSat</b> Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
     text: "Un desafiament per fer cabre un satèl·lit dins una llauna de refresc. En equip, el dissenyareu, el construireu i el programareu. Després caurà amb paracaigudes des de centenars de metres i en rebreu les dades en directe.",
     icona: "🛰️", fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
 ];
@@ -348,9 +351,9 @@ unitats.forEach(u => { u.llesta = true; });
 const tancada = u => !!window.Bloqueig && Bloqueig.es(u.fitxer.replace(/\.html$/, "")) && !Bloqueig.professor();
 const fitxa = u => {
   const h = esc(url(u));
-  if (tancada(u)) return `<span class="udp pre">🔒 ${nomU(u)} - Bloquejada</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>El professor l'obrirà quan toqui a classe.</b></p>`;
-  if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
-  return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
+  if (tancada(u)) return `<span class="udp pre">🔒 ${nomU(u)} - Bloquejada</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>El professor l'obrirà quan toqui a classe.</b></p>`;
+  if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
+  return `<span class="udp">${nomU(u)}</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p>
     <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
 };
 
