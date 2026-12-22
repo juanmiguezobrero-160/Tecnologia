@@ -9,10 +9,11 @@
   /* Un simulador obert dins d'una altra pàgina d'aquesta web no repeteix el logo */
   try { if (window.self !== window.top && window.parent.location.origin === location.origin) return; } catch (e) {}
   const HTML = `<span class="logo-jm" role="img" aria-label="Juan Míguez, Tecnologia"><svg viewBox="0 0 116 88" aria-hidden="true"><path class="j" d="M27 35V64C27 74 21 80 11 80H6"/><path class="m" d="M44 88V35L64 35C74 35 79 37 82 41.5C85 37 90 35 97 35C110 35 116 42 116 54V88H100V56C100 51.5 98 49.5 94 49.5S88 51.5 88 56V88H72V56C72 51.5 70 49.5 66 49.5S60 51.5 60 56V88Z"/><g class="cua"><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/></g><g class="femella" transform="translate(27 18.74)"><circle class="agafa" r="19"/><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/></g></svg><span aria-hidden="true"><b>Juan Míguez</b><em>Tecnologia</em></span></span>`;
-  const CSS = `.logo-jm{--h:62px;position:relative;left:calc(var(--h)*-.024);top:calc(var(--h)*-.078);display:inline-flex;align-items:flex-end;gap:calc(var(--h)*.2);margin:0;padding:0;border:0;background:none;color:#000;text-align:left;font:inherit;font-weight:300;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.logo-jm svg{position:relative;z-index:1;display:block;height:var(--h);width:auto;flex:none;overflow:visible;pointer-events:none}.logo-jm .j{fill:none;stroke:currentColor;stroke-width:16}.logo-jm .m{fill:currentColor}.logo-jm .femella path,.logo-jm .cua path{fill:#cc0000;fill-rule:evenodd}.logo-jm .agafa{fill:transparent;pointer-events:auto;touch-action:none;cursor:grab}.logo-jm .agafa:active{cursor:grabbing}.logo-jm .cua path{opacity:0}.logo-jm span{display:flex;flex-direction:column;gap:calc(var(--h)*.081);line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-bottom:calc(var(--h)*-.039)}.logo-jm b,.logo-jm em{position:relative}.logo-jm b{display:block;font-size:calc(var(--h)*.335)}.logo-jm em{font-style:normal;font-size:calc(var(--h)*.27);letter-spacing:-.01em}.logo-jm b i{display:inline-block;font-style:normal;white-space:pre;transform-origin:50% 85%}
+  const CSS = `.logo-jm{--h:62px;position:relative;left:calc(var(--h)*.13);top:calc(var(--h)*-.078);display:inline-flex;align-items:flex-end;gap:calc(var(--h)*.2);margin:0;padding:0;border:0;background:none;color:#000;text-align:left;font:inherit;font-weight:300;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.logo-jm svg{position:relative;z-index:1;display:block;height:var(--h);width:auto;flex:none;overflow:visible;pointer-events:none}.logo-jm .j{fill:none;stroke:currentColor;stroke-width:16}.logo-jm .m{fill:currentColor}.logo-jm .femella path,.logo-jm .cua path{fill:#cc0000;fill-rule:evenodd}.logo-jm .agafa{fill:transparent;pointer-events:auto;touch-action:none;cursor:grab}.logo-jm .agafa:active{cursor:grabbing}.logo-jm .cua path{opacity:0}.logo-jm span{display:flex;flex-direction:column;gap:calc(var(--h)*.081);line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-bottom:calc(var(--h)*-.039)}.logo-jm b,.logo-jm em{position:relative}.logo-jm b{display:block;font-size:calc(var(--h)*.335)}.logo-jm em{font-style:normal;font-size:calc(var(--h)*.27);letter-spacing:-.01em}.logo-jm b i{display:inline-block;font-style:normal;white-space:pre;transform-origin:50% 85%}
 .logo-jm{--h:46px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;flex:none;cursor:default}
 .logo-jm b{font-weight:700}
-@media(min-width:701px){.pc-fila:has(>.logo-jm),.pc-sola:has(>.logo-jm){display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.pc-fila>:first-child{justify-self:start}.pc-fila>.logo-jm,.pc-sola>.logo-jm{grid-column:2}.pc-fila>.pc-barra,.pc-sola>.pc-barra{grid-column:3;flex-wrap:nowrap}}
+@media(min-width:701px){.pc-fila:has(>.logo-jm):not(.logo-dalt),.pc-sola:has(>.logo-jm):not(.logo-dalt){display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.pc-fila>:first-child{justify-self:start}.pc-fila>.logo-jm,.pc-sola>.logo-jm{grid-column:2}.pc-fila>.pc-barra,.pc-sola>.pc-barra{grid-column:3;flex-wrap:nowrap}}
+.logo-dalt{flex-wrap:wrap}.logo-dalt>.logo-jm{order:-1;flex:1 0 100%;justify-content:center;margin:0 0 6px}
 .marca-peu{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:26px clamp(18px,3vw,40px) 0}
 .marca-peu+.llic-peu{padding-top:14px}
 @media(max-width:700px){.logo-jm{--h:42px}.pc-fila:has(>.logo-jm),.pc-sola:has(>.logo-jm){flex-wrap:wrap}.pc-fila>.logo-jm,.pc-sola>.logo-jm{order:-1;flex:1 0 100%;justify-content:center;margin:0 0 6px}}
@@ -119,6 +120,15 @@
       peu.append(logo);
       ll ? ll.before(peu) : document.body.append(peu);
     }
+    /* Si els botons no deixen lloc per tenir-lo al mig, el logo va sol en una fila a dalt */
+    const fila = logo.closest('.pc-fila,.pc-sola');
+    const centra = () => {
+      fila.classList.remove('logo-dalt');
+      const f = fila.getBoundingClientRect(), l = logo.getBoundingClientRect();
+      const desv = (l.left + l.right - f.left - f.right) / 2 - parseFloat(getComputedStyle(logo).left);
+      fila.classList.toggle('logo-dalt', Math.abs(desv) > 2);
+    };
+    if (fila) { centra(); addEventListener('resize', centra); document.fonts?.ready.then(centra); }
     anima(logo);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', posa); else posa();
