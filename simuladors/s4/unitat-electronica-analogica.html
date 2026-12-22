@@ -521,12 +521,17 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
 button{color:var(--ink)}
 
 .ifig.peq > img{max-height:240px}
-@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
 .ifig.retall > img{height:190px;width:100%;object-fit:cover}
 #labRC .esc svg{max-height:none}
 #ccM{width:100%;min-width:0}
 .fila{align-items:end}:where(p,li,td,figcaption,div.nota)>a:where(:not([class])){color:#1a4fb5}.grid2+*,.grid3+*{margin-top:22px}.grid2:has(>.targ),.grid3:has(>.targ){align-items:stretch}#svgAss{width:100%;height:auto;display:block;background:#fff}
 #calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+.pracl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:8px 0 22px}
+.prac{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #ccc}
+.prac .pn{display:grid;place-items:center;width:40px;height:40px;background:var(--c);color:#fff;font-weight:700;font-size:18px;border:var(--bt) solid var(--ink)}
+.prac b{color:var(--c);font-size:16px}.prac p{margin:3px 0 0;font-size:15px}
+@media(max-width:760px){.pracl{grid-template-columns:minmax(0,1fr)}}
+#labPB svg rect.pbh:hover{fill:#cc0000}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -546,6 +551,7 @@ button{color:var(--ink)}
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Condensadors</a></li>
   <li><a href="#a5" data-v="a5"><b class="nn">5</b> Relé i transistor</a></li>
   <li><a href="#a6" data-v="a6"><b class="nn">6</b> Circuits integrats</a></li>
+  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Pràctiques</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
 </ul></nav>
@@ -555,7 +561,7 @@ button{color:var(--ink)}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Electrònica</b> analògica</h2>
-      <p class="callout">Fins ara has fet servir l'electricitat per encendre bombetes i moure motors. <span>Ara descobriràs l'electrònica: els components que permeten controlar el corrent i tractar informació. Veuràs les resistències fixes i variables, els díodes i els LEDs, els condensadors, el relé, el transistor i els circuits integrats.</span></p>
+      <p class="callout">Fins ara has fet servir l'electricitat per encendre bombetes i moure motors. <span>Ara descobriràs l'electrònica: els components que permeten controlar el corrent i tractar informació. Veuràs les resistències fixes i variables, els díodes i els LEDs, els condensadors, el relé, el transistor i els circuits integrats, i ho posaràs en pràctica muntant circuits reals a la protoboard i mesurant-los amb el multímetre.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -961,7 +967,129 @@ button{color:var(--ink)}
   </div>
   <div data-exs="ci:1-2" data-apt="6"></div>
   <div data-quiz="a6"></div>
-  <div class="segapt" data-ant="a5" data-seg="repas"></div>
+  <div class="segapt" data-ant="a5" data-seg="a7"></div>
+</section>
+
+<!-- ================= 7 PRÀCTIQUES AL TALLER ================= -->
+<section class="vista" id="v-a7" data-vista="a7" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">7.</span> <b>Pràctiques</b> al taller</h2><div class="dies" data-dies="24,25,26,27,28,29,30,31"></div></div>
+  <div class="tind"><a href="#a7-pb"><b>7.1</b>Protoboard</a><a href="#a7-mm"><b>7.2</b>Multímetre</a><a href="#a7-tk"><b>7.3</b>Tinkercad</a><a href="#a7-ab"><b>7.4</b>Abans de muntar</a><a href="#a7-pr"><b>7.5</b>Les pràctiques</a><a href="#a7-ex"><span class="emo" aria-hidden="true">✏️</span>Exercicis</a></div>
+  <p class="def">A les pràctiques passam de la teoria als <b>circuits reals</b>: els muntam a la <b>protoboard</b>, els alimentam amb els <b>5 V de la placa Arduino</b>, comprovam les mesures amb el <b>multímetre</b> i, abans de muntar-los, els podem provar a <b>Tinkercad</b>.</p>
+
+  <h3 class="sub" id="a7-pb">7.1. La protoboard o placa de proves</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">La <b>protoboard</b> permet <b>connectar components sense soldar-los</b>. Així podem provar un circuit, canviar-hi una peça i tornar-lo a provar de manera ràpida i segura.</p>
+      <ul class="txt">
+        <li><b>Zona central:</b> els forats estan <b>connectats en grups de cinc</b> (de la a a la e i de la f a la j de cada columna). La <b>separació central</b> talla la connexió entre els dos costats.</li>
+        <li><b>Carrils laterals (+ i −):</b> tots els forats d'una mateixa filera estan connectats. Serveixen per <b>distribuir l'alimentació</b>. El carril + i el carril − són independents.</li>
+      </ul>
+      <p class="txt">A classe, la placa <b>Arduino</b> fa de pila: connectam el terminal <b>5 V</b> al carril + i un terminal <b>GND</b> (0 V) al carril −.</p>
+      <p class="avis">⚠️ Mai no connectis 5 V directament amb GND: és un curtcircuit. Revisa les connexions, la polaritat i les resistències dels LEDs abans de connectar el cable USB.</p>
+    </div>
+    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-arduino-5v.jpg" alt="Placa Arduino que alimenta un circuit a la protoboard pels terminals 5 V i GND" width="800" height="568"><figcaption>L'Arduino alimenta la protoboard amb 5 V i GND</figcaption></figure>
+  </div>
+  <div class="lab" id="labPB">
+    <div class="esc"><svg id="svgPB" viewBox="0 0 560 362" role="img" aria-label="Protoboard interactiva"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Quins forats estan connectats?</p>
+      <p class="mini" style="margin:0 0 10px">Toca qualsevol forat i mira quins altres hi estan connectats. Després prova el muntatge del LED de la pràctica 1.</p>
+      <div class="seg" role="group" aria-label="Muntatge"><button type="button" data-pb="0" aria-pressed="true">Placa buida</button><button type="button" data-pb="1">Muntatge correcte</button><button type="button" data-pb="2">Error 1</button><button type="button" data-pb="3">Error 2</button></div>
+      <p class="passos" id="pbOut"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a7-mm">7.2. El multímetre</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">El <b>multímetre</b> o <b>polímetre</b> mesura les magnituds elèctriques bàsiques d'un circuit: <b>tensió</b>, <b>intensitat</b> i <b>resistència</b>.</p>
+      <ul class="txt">
+        <li><b>Sonda negra:</b> sempre al borne <b>COM</b>.</li>
+        <li><b>Sonda vermella:</b> al borne <b>V Ω mA</b> (per a corrents grans, al de <b>10 A</b>).</li>
+        <li><b>Selector:</b> la roda que gira. Té una zona per a cada magnitud (V, A i Ω) i, dins cada zona, diverses <b>escales</b>.</li>
+      </ul>
+      <figure class="ifig peq"><img src="unitat-electronica-analogica/f-selector.jpg" alt="Selector d'un multímetre amb les zones de tensió, intensitat i resistència" width="493" height="471"><figcaption>El selector: zones V, A i Ω</figcaption></figure>
+    </div>
+    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-multimetre.jpg" alt="Multímetre digital amb les sondes vermella i negra" width="600" height="738"><figcaption>Multímetre digital amb les dues sondes</figcaption></figure>
+  </div>
+  <div style="overflow-x:auto"><table class="taula">
+    <tr><th>Magnitud</th><th>Com es connecta?</th><th>Selector</th><th>Compte!</th></tr>
+    <tr><td class="tip">Tensió (V)</td><td>En <b>paral·lel</b>: una sonda a cada extrem del component.</td><td>V ⎓ (corrent continu)</td><td>El circuit ha d'estar <b>alimentat</b>.</td></tr>
+    <tr><td class="tip">Intensitat (A)</td><td>En <b>sèrie</b>: s'obre el circuit i el multímetre en forma part.</td><td>A ⎓ (sonda vermella a mA)</td><td>Mai en paral·lel: fa un curtcircuit i es fon el fusible.</td></tr>
+    <tr><td class="tip">Resistència (Ω)</td><td>Als <b>extrems del component</b>.</td><td>Ω</td><td>Sempre <b>sense alimentació</b> i, millor, amb el component fora del circuit.</td></tr>
+  </table></div>
+  <p class="avis">⚠️ <b>Quina escala?</b> Si no saps quant valdrà la mesura, comença per l'<b>escala més gran</b> i baixa fins a la més petita que encara pugui mostrar el valor. Si a la pantalla només surt un <b>1</b> a l'esquerra, el valor és més gran que l'escala: puja d'escala.</p>
+  <div class="lab" id="labMM">
+    <div class="esc"><svg id="svgMM" viewBox="0 0 560 340" role="img" aria-label="Circuit d'un LED amb un multímetre"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Mesura amb el multímetre</p>
+      <p class="mini" style="margin:0 0 10px">Circuit de la pràctica 1: Arduino a 5 V, resistència de 220 Ω i LED vermell (2 V). Tria què mesures, on connectes les sondes i l'escala.</p>
+      <div class="seg" role="group" aria-label="Magnitud"><button type="button" data-mg="V" aria-pressed="true">Tensió V</button><button type="button" data-mg="A">Intensitat A</button><button type="button" data-mg="O">Resistència Ω</button></div>
+      <label class="camp">On connectes les sondes?<select id="mmLloc"><option value="led">Als extrems del LED</option><option value="res">Als extrems de la resistència</option><option value="serie">Obrint el circuit (en sèrie)</option><option value="fora">A la resistència, fora del circuit i sense alimentació</option></select></label>
+      <div class="seg" role="group" aria-label="Escala" id="mmEsc"></div>
+      <p class="passos" id="mmOut"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a7-tk">7.3. Simular abans de muntar: Tinkercad</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt"><b>Tinkercad</b> és una eina gratuïta en línia per <b>dissenyar, muntar i simular circuits</b> sense tenir els components. Permet detectar errors abans de muntar el circuit de veritat i també programar plaques com l'Arduino.</p>
+      <p class="txt"><b>Com s'utilitza el multímetre a Tinkercad?</b></p>
+      <ol class="txt">
+        <li>Cerca el component <b>Multimeter</b> i arrossega'l a l'àrea de treball.</li>
+        <li>Tria la magnitud: <b>Voltage</b>, <b>Amperage</b> o <b>Resistance</b>.</li>
+        <li>Connecta les sondes vermella (+) i negra (−) als punts del circuit.</li>
+        <li>Clica <b>Start Simulation</b> i llegeix la mesura.</li>
+      </ol>
+      <table class="taula">
+        <tr><th>A Tinkercad</th><th>En català</th></tr>
+        <tr><td>resistor</td><td>resistència</td></tr><tr><td>push button</td><td>polsador</td></tr><tr><td>potentiometer</td><td>potenciòmetre</td></tr><tr><td>slideswitch</td><td>interruptor</td></tr><tr><td>breadboard</td><td>protoboard</td></tr><tr><td>multimeter</td><td>multímetre</td></tr><tr><td>piezo</td><td>brunzidor</td></tr>
+      </table>
+    </div>
+    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-tinkercad.jpg" alt="Circuit a Tinkercad amb tres multímetres que mesuren tensió, intensitat i resistència" width="730" height="525"><figcaption>A Tinkercad: tensió del LED (en paral·lel), corrent (en sèrie) i resistència (fora del circuit)</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a7-ab">7.4. Abans de muntar: LEDs en sèrie i en paral·lel</h3>
+  <p class="txt">A les pràctiques 2, 3 i 5 associam LEDs. Abans de muntar-los, calcula el corrent: en <b>sèrie</b> les tensions dels LEDs se sumen i han de cabre dins els 5 V; en <b>paral·lel</b> cada LED duu <b>la seva resistència</b>.</p>
+  <div class="lab" id="labAS">
+    <div class="esc"><svg id="svgAS" viewBox="0 0 520 330" role="img" aria-label="LEDs associats alimentats a 5 V"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - S'encendran els LEDs?</p>
+      <div class="seg" role="group" aria-label="Associació"><button type="button" data-as="s" aria-pressed="true">En sèrie</button><button type="button" data-as="p">En paral·lel</button></div>
+      <div class="fila">
+        <label class="camp">LED 1<select class="asLed"><option value="2">Vermell (2,0 V)</option><option value="2.2">Verd (2,2 V)</option><option value="2.1">Groc (2,1 V)</option><option value="3.2">Blau (3,2 V)</option></select></label>
+        <label class="camp">LED 2<select class="asLed"><option value="0">Cap</option><option value="2" selected>Vermell (2,0 V)</option><option value="2.2">Verd (2,2 V)</option><option value="2.1">Groc (2,1 V)</option><option value="3.2">Blau (3,2 V)</option></select></label>
+        <label class="camp">LED 3<select class="asLed"><option value="0" selected>Cap</option><option value="2">Vermell (2,0 V)</option><option value="2.2">Verd (2,2 V)</option><option value="2.1">Groc (2,1 V)</option><option value="3.2">Blau (3,2 V)</option></select></label>
+        <label class="camp">Resistència<select id="asR"><option>100</option><option>150</option><option selected>220</option><option>330</option><option>1000</option></select></label>
+      </div>
+      <p class="passos" id="asOut"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a7-pr">7.5. Les pràctiques del dossier</h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">Treballam en <b>grups</b> amb el <b>dossier de pràctiques</b>. Tots els membres han de participar en el muntatge i saber explicar com funciona el circuit.</p>
+      <ol class="txt">
+        <li>Llegeix l'objectiu i prepara el material.</li>
+        <li>Quan el dossier ho demana, dibuixa l'<b>esquema</b> i ensenya'l al professor <b>abans de començar</b>.</li>
+        <li>Munta el circuit <b>amb l'Arduino desconnectat</b> i revisa'l.</li>
+        <li>Si no funciona, intenta trobar l'error abans de demanar ajuda.</li>
+        <li>El professor el comprova, pot fer una pregunta a qualsevol membre del grup i el <b>signa</b>. Si cal corregir-lo, hi posa una <b>R</b> (revisar).</li>
+        <li>No el desmuntis fins que estigui validat. En acabar, desconnecta l'Arduino i deixa el material recollit.</li>
+      </ol>
+      <p class="mini">Cada incidència (no participar, copiar, començar sense permís, fer un mal ús del material...) resta 1 punt sobre 10 de la nota del dossier a tot el grup.</p>
+      <div class="fila"><a class="boto prim" href="https://docs.google.com/document/d/1AhPPkNMtnREwmWdoItTkaIhcYcTb8tzj7qR25PQnyiU/edit" target="_blank" rel="noopener">📄 Obre el dossier</a><a class="boto" href="https://docs.google.com/document/d/1AhPPkNMtnREwmWdoItTkaIhcYcTb8tzj7qR25PQnyiU/export?format=pdf" target="_blank" rel="noopener">⬇️ Descarrega en PDF</a></div>
+      <p class="mini">🔑 Per obrir el dossier has d'haver iniciat la sessió amb el teu compte del centre.</p>
+    </div>
+    <figure class="ifig" style="align-self:start"><img src="unitat-electronica-analogica/f-protoboard.jpg" alt="Circuit de LEDs i resistències muntat en una protoboard" width="640" height="480"><figcaption>Un muntatge de LEDs a la protoboard</figcaption></figure>
+  </div>
+  <div class="practs" id="practs"></div>
+
+  <div data-exs="pr:1-6" data-apt="7" id="a7-ex"></div>
+  <div data-quiz="a7"></div>
+  <div class="segapt" data-ant="a6" data-seg="repas"></div>
 </section>
 
 <!-- ================= REPÀS ================= -->
@@ -969,7 +1097,7 @@ button{color:var(--ink)}
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
   <div data-exs="repas:1-10"></div>
-  <div class="segapt" data-ant="a6" data-seg="lliurables"></div>
+  <div class="segapt" data-ant="a7" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLES ================= -->
@@ -1054,6 +1182,14 @@ const EX = {
     {n: 1, nou: 1, e: '<p>Indica si el 555 ha de funcionar en mode monoestable o astable en cada cas:</p><ol><li>El llum d\'una escala que roman encès 30 s després de prémer el polsador.</li><li>El pilot intermitent d\'una bicicleta.</li><li>Un raspall de dents elèctric que s\'atura sol al cap de 2 minuts.</li><li>Una alarma que fa sonar un brunzidor a cops (pip, pip, pip...).</li></ol>', r: 'a) monoestable ; b) astable ; c) monoestable ; d) astable'},
     {n: 2, nou: 1, e: '<p>Un LM35 dona 10 mV per cada °C.</p><ol><li>Quina tensió dona a 22 °C? Expressa-la en mV i en V.</li><li>Si dona 0,37 V, quina temperatura mesura?</li><li>Quin sensor triaries per a una estació meteorològica que també ha de mesurar la humitat?</li></ol>', r: 'a) 220 mV = 0,22 V ; b) 37 °C ; c) el DHT11'},
   ]},
+  pr: {nom: 'Exercicis nous de les pràctiques', l: [
+    {n: 1, nou: 1, e: '<p>En una protoboard com la del simulador de l\'apartat 7.1, indica si aquests forats estan connectats entre si:</p><ol><li>a3 i e3.</li><li>e3 i f3.</li><li>a3 i a4.</li><li>Dos forats de la mateixa filera del carril +.</li><li>Un forat del carril + i un del carril −.</li></ol>', r: 'a) sí, és el mateix grup de cinc ; b) no, la separació central els separa ; c) no, són columnes diferents ; d) sí ; e) no, els carrils + i − són independents'},
+    {n: 2, nou: 1, e: '<p>Indica la magnitud del selector, com connectes el multímetre i en quines condicions mesures:</p><ol><li>La tensió als extrems d\'un LED encès.</li><li>El corrent que passa pel LED.</li><li>El valor real d\'una resistència de 330 Ω.</li><li>Mesures la tensió d\'una pila de 9 V amb l\'escala de 2 V i a la pantalla només surt un 1. Què passa i què has de fer?</li></ol>', r: 'a) V, en paral·lel, amb el circuit alimentat ; b) A, en sèrie (obrint el circuit), sonda vermella a mA ; c) Ω, als extrems de la resistència, sense alimentació i fora del circuit ; d) el valor supera l\'escala: has de pujar a l\'escala de 20 V'},
+    {n: 3, nou: 1, e: '<p>A la pràctica 1 alimentam un LED vermell (2 V) amb els 5 V de l\'Arduino.</p><ol><li>Calcula el corrent pel LED amb una resistència de 220 Ω, de 330 Ω i d\'1 kΩ.</li><li>Amb quina resistència farà menys llum? Per què?</li><li>Quina potència dissipa la resistència de 220 Ω? N\'hi ha prou amb una de 0,25 W?</li></ol>', r: 'a) 13,6 mA ; 9,1 mA ; 3 mA ; b) amb 1 kΩ: passa menys corrent ; c) P = 3 V × 0,0136 A = 0,041 W: sí, n\'hi ha prou'},
+    {n: 4, nou: 1, e: '<p>A la pràctica 2 connectam en sèrie dos LEDs vermells (2 V cadascun) amb una sola resistència de 220 Ω a 5 V.</p><ol><li>Calcula el corrent del circuit.</li><li>Quina tensió hi ha a cada LED i a la resistència? Què mesurarà el multímetre?</li><li>Hi afegim en sèrie un LED verd (2,2 V). Què passarà? Justifica-ho.</li></ol>', r: 'a) I = (5 − 4) / 220 = 4,5 mA ; b) 2 V a cada LED i 1 V a la resistència ; c) 2 + 2 + 2,2 = 6,2 V, més que els 5 V de l\'Arduino: no s\'encendrà cap LED'},
+    {n: 5, nou: 1, e: '<p>A la pràctica 3 connectam en paral·lel a 5 V un LED vermell (2 V) i un LED verd (2,2 V), cadascun amb la seva resistència de 220 Ω.</p><ol><li>Calcula el corrent de cada branca.</li><li>Quin corrent dona l\'Arduino?</li><li>Quina tensió mesuraràs als extrems de cada branca?</li></ol>', r: 'a) vermell 13,6 mA ; verd 12,7 mA ; b) 26,4 mA ; c) 5 V a cada branca'},
+    {n: 6, nou: 1, e: '<p>Al circuit de la pràctica 9, la LDR va entre el positiu i la base del transistor, i el potenciòmetre de 10 kΩ, entre la base i GND. El LED, amb la seva resistència de 220 Ω, va al col·lector.</p><ol><li>Amb molta llum, què fa la LDR? En quin estat queda el transistor i què fa el LED?</li><li>I a les fosques?</li><li>Per a què serveix el potenciòmetre?</li><li>Com el convertiries en un sensor de foscor?</li></ol>', r: 'a) la LDR té poca resistència, puja la tensió de la base, el transistor condueix i el LED s\'encén ; b) la LDR té molta resistència, la base queda a prop de 0 V, el transistor està en tall i el LED s\'apaga ; c) per regular la llum a la qual s\'encén ; d) intercanviant la LDR i el potenciòmetre'},
+  ]},
   repas: {nom: 'Exercicis de repàs', l: [
     {n: 1, t: 'a2-fix', tt: '2.2 Codi de colors', e: '<p>Al taller trobam una resistència amb les bandes verd - blau - vermell - daurat.</p><ol><li>Determina\'n el valor nominal, la tolerància i els valors mínim i màxim.</li><li>Desconnectada del circuit, mesuram 5,92 kΩ. És compatible amb la tolerància indicada? Justifica-ho.</li><li>Indica les quatre bandes d\'una resistència de 8,2 kΩ ± 2 % i dibuixa els símbols d\'una resistència fixa, una LDR i un termistor NTC.</li></ol>', r: '5,6 kΩ ± 5 % ; 5,32 - 5,88 kΩ ; no ; gris - vermell - vermell - vermell'},
     {n: 2, t: 'a3-led', tt: '3.2 LED', e: '<p>Un LED blanc té una caiguda de tensió de 3 V i no ha de superar 20 mA. El volem connectar a una font de 12 V.</p><ol><li>Calcula la resistència mínima teòrica. Entre 470 Ω, 510 Ω i 560 Ω, tria la que permeti més corrent sense superar el límit, amb els valors nominals.</li><li>Les tres resistències tenen una tolerància de ± 5 %. Comprova si la tria anterior garanteix el límit de corrent en el cas més desfavorable. Si no, escull-ne una altra de les tres.</li><li>Amb la resistència definitiva, calcula el corrent màxim i la potència màxima que dissipa. Tria entre 0,125 W i 0,25 W.</li></ol>', r: '450 Ω ; nominalment, 470 Ω. Amb tolerància: 510 Ω ; I<sub>màx</sub> ≈ 18,58 mA ; P<sub>màx</sub> ≈ 0,167 W ; tria 0,25 W'},
@@ -1092,6 +1228,11 @@ const QZ = {
        ["Com actua un transistor en tall?", ["Com un interruptor obert", "Com un interruptor tancat", "Com un amplificador"], "En tall no passa corrent per la base i tampoc entre col·lector i emissor."],
        ["Un transistor amb β = 200 té un corrent de base de 0,05 mA en zona activa. Quin és el corrent de col·lector?", ["10 mA", "4 mA", "0,25 mA"], "I<sub>C</sub> = β × I<sub>B</sub> = 200 × 0,05 mA = 10 mA."],
        ["Quin és l'avantatge principal d'un relé?", ["Un circuit petit en controla un de més potència", "Amplifica els senyals de so d'un altaveu", "Emmagatzema energia com un condensador"], "El circuit activador i el de commutació estan separats: amb poca energia controlam un circuit de més potència."]],
+  a7: [["Quins forats d'una protoboard estan connectats entre si?", ["Els cinc d'una mateixa columna, a cada costat de la separació", "Tots els forats d'una mateixa columna, de la a a la j", "Els forats que estan un al costat de l'altre"], "A la zona central, cada columna té dos grups de cinc forats connectats (a-e i f-j). La separació central els separa."],
+       ["Com connectes el multímetre per mesurar la intensitat?", ["En sèrie, obrint el circuit", "En paral·lel amb el component", "Amb el circuit sense alimentació"], "L'amperímetre forma part del circuit: va en sèrie. En paral·lel faria un curtcircuit."],
+       ["Com mesures el valor d'una resistència?", ["Sense alimentació, als seus extrems", "En sèrie, amb el circuit encès", "En paral·lel, amb el circuit encès"], "Les resistències es mesuren sense alimentació i, millor, fora del circuit."],
+       ["Mesures una tensió i a la pantalla només surt un 1. Què has de fer?", ["Pujar d'escala", "Baixar d'escala", "Canviar les sondes de borne"], "El 1 indica que el valor supera l'escala triada."],
+       ["Dos LEDs vermells (2 V) en sèrie amb una resistència de 220 Ω a 5 V. Quin corrent hi passa?", ["4,5 mA", "13,6 mA", "22,7 mA"], "I = (5 − 2 − 2) / 220 = 0,0045 A = 4,5 mA."]],
   a6: [["En quin mode ha de funcionar un 555 per fer parpellejar un LED contínuament?", ["Astable", "Monoestable", "En tall"], "En mode astable el 555 dona impulsos un darrere l'altre sense aturar-se."],
        ["Què mesura un DHT11?", ["La temperatura i la humitat relativa", "La intensitat de la llum ambiental", "El corrent que passa per un circuit"], "El DHT11 és un sensor de temperatura i humitat."],
        ["Un LM35 dona 0,25 V a la sortida. Quina temperatura mesura?", ["25 °C", "2,5 °C", "250 °C"], "L'LM35 dona 10 mV per cada °C: 250 mV / 10 mV = 25 °C."],
@@ -1102,12 +1243,12 @@ const QZ = {
 const MODELS = [['A', '1cvLZkeQKpIcKMSJlSKOVvHer5hHhcDWcvQXFI--c0jk'], ['B', '1qpm7YRN8PaQ2bCOAkpwZZ-ww67yktlx4Ayy1dgDzBQo'], ['C', '1HGQXHleuf2mVY4m3v0rv3-L8yo0rsZ3n3n9e-ZSWCVU'], ['D', '1OIxPJ804jdaJfVtWOQAFFl02ALR4bN7kavb6LrLDIVU'], ['E', '1u8hz0sG_fM1yM_lOaPUzOz3mClDQqcUo6pfjMYDWqHc'], ['F', '11hOmHTZNy2JEdhvP_fT0NDynHItLEjMkLdKyjKjsgHk', 'en anglès']];
 
 /* ---------- Camí de la unitat (inici) ---------- */
-const CAMI = [['a1', 'Introducció a l\'electrònica', 'Electricitat i electrònica, analògica i digital, passius i actius'], ['a2', 'Resistències', 'Funcions, codi de colors, resistències variables i divisors'], ['a3', 'Díodes i LEDs', 'Polarització, resistència de protecció i LED RGB'], ['a4', 'Condensadors', 'Capacitat, temporitzadors i associacions'], ['a5', 'Relé i transistor', 'Interruptors controlats i amplificació'], ['a6', 'Circuits integrats', 'El 555, l\'LM35 i el DHT11']];
+const CAMI = [['a1', 'Introducció a l\'electrònica', 'Electricitat i electrònica, analògica i digital, passius i actius'], ['a2', 'Resistències', 'Funcions, codi de colors, resistències variables i divisors'], ['a3', 'Díodes i LEDs', 'Polarització, resistència de protecció i LED RGB'], ['a4', 'Condensadors', 'Capacitat, temporitzadors i associacions'], ['a5', 'Relé i transistor', 'Interruptors controlats i amplificació'], ['a6', 'Circuits integrats', 'El 555, l\'LM35 i el DHT11'], ['a7', 'Pràctiques al taller', 'Protoboard, multímetre, Tinkercad i les deu pràctiques']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 /* ---------- Navegació ---------- */
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Introducció', a2: '2. Resistències', a3: '3. Díodes i LEDs', a4: '4. Condensadors', a5: '5. Relé i transistor', a6: '6. Circuits integrats', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Introducció', a2: '2. Resistències', a3: '3. Díodes i LEDs', a4: '4. Condensadors', a5: '5. Relé i transistor', a6: '6. Circuits integrats', a7: '7. Pràctiques al taller', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1663,6 +1804,184 @@ function renderTex(root) {
 }
 renderTex(document);
 mostra();
+
+/* ---------- Apartat 7: les deu pràctiques ---------- */
+(function () {
+  const P = [
+    ['1', 'Introducció a la protoboard', 'LED amb resistència de protecció i un polsador. Què passa amb la brillantor si canviam 330 Ω per 1 kΩ?', ''],
+    ['2', 'LEDs en sèrie', 'Dos LEDs vermells i una sola resistència. Mesura amb el multímetre la tensió i la intensitat de cada LED.', ''],
+    ['3', 'LEDs en paral·lel', 'Cada LED amb la seva resistència. Compara les intensitats i les tensions de cada branca.', ''],
+    ['4', 'Elements de control', 'Tres LEDs en sèrie amb un polsador comú, i tres LEDs en paral·lel amb un polsador cadascun.', ''],
+    ['5', 'Circuits mixtes', 'Dissenya un circuit mixt de 3 LEDs i, després, un de 4 LEDs amb dos polsadors com a mínim.', ''],
+    ['6', 'LED RGB', 'Tres polsadors encenen el vermell, el verd i el blau. Combinant-los surten colors nous.', 'f-p6-rgb.png'],
+    ['7', 'Potenciòmetres', 'Un potenciòmetre regula la llum d\'un LED i, després, la de tres LEDs en sèrie.', ''],
+    ['8', 'LDR i potenciòmetre', 'Un LED que canvia amb la llum gràcies a una LDR. Amb un potenciòmetre en regulam la sensibilitat.', ''],
+    ['9', 'Transistor: sensor de llum', 'LDR, potenciòmetre de 10 kΩ, transistor BD137 i LED amb 220 Ω. Després, el transformam en sensor de foscor.', 'f-p9-transistor.png'],
+    ['10', 'Nivell d\'aigua d\'un tassó', 'Uns cables dins l\'aigua encenen LEDs i un brunzidor segons el nivell, primer sense i després amb transistors NPN.', 'f-p10-aigua.jpg'],
+  ];
+  const apt = {'1': ['a3-led', 'El díode LED'], '2': ['a7-ab', 'Abans de muntar'], '3': ['a7-ab', 'Abans de muntar'], '4': ['a7-ab', 'Abans de muntar'], '5': ['a7-ab', 'Abans de muntar'], '6': ['a3-rgb', 'El LED RGB'], '7': ['a2-var', 'Resistències variables'], '8': ['a2-sim', 'Divisor amb sensors'], '9': ['a5-t', 'El transistor'], '10': ['a5-t', 'El transistor']};
+  $('#practs').innerHTML = '<div class="pracl">' + P.map(([n, t, d]) => `<div class="prac"><span class="pn">${n}</span><div><b>${t}</b><p>${d}</p><p class="mini">📘 Teoria: <a href="#${apt[n][0]}">${apt[n][1]}</a></p></div></div>`).join('') + '</div>' +
+    '<div class="grid3">' + P.filter(p => p[3]).map(([n, t, , img]) => `<figure class="ifig"><img src="${DIR}${img}" alt="Esquema de la pràctica ${n}: ${t}" loading="lazy" style="height:230px;object-fit:contain;padding:6px"><figcaption>Pràctica ${n} - ${t}</figcaption></figure>`).join('') + '</div>';
+})();
+
+/* ---------- Simulador: la protoboard ---------- */
+(function () {
+  const NC = 20, X0 = 70, DX = 23, ROWS = 'abcdefghij';
+  const yRow = r => r < 5 ? 104 + r * 18 : 104 + r * 18 + 26;
+  const yRail = k => [42, 60, 318, 336][k];
+  let sel = null, mode = 0;
+  const xc = c => X0 + c * DX;
+  const grup = h => h.t === 'r' ? `r${h.k}` : `c${h.c}${h.r < 5 ? 'a' : 'f'}`;
+  // muntatges: [elements] amb forats ocupats
+  const M = {
+    1: {R: [{t: 'r', k: 1, c: 3}, {t: 'c', c: 3, r: 0}], LED: [{t: 'c', c: 3, r: 2}, {t: 'c', c: 5, r: 2}], W: [{t: 'c', c: 5, r: 0}, {t: 'r', k: 0, c: 5}], ok: true,
+      msg: 'El LED s\'encén. Recorregut: <b>5 V → resistència → ànode del LED → càtode → GND</b>. Cada pota del LED és en un grup diferent.'},
+    2: {R: [{t: 'r', k: 1, c: 3}, {t: 'c', c: 3, r: 0}], LED: [{t: 'c', c: 3, r: 2}, {t: 'c', c: 3, r: 4}], W: [{t: 'c', c: 5, r: 0}, {t: 'r', k: 0, c: 5}], ok: false,
+      msg: '❌ <b>No s\'encén.</b> Les dues potes del LED són a la mateixa columna (mateix grup de cinc): el LED queda curtcircuitat i el corrent no hi passa.'},
+    3: {R: [{t: 'r', k: 1, c: 3}, {t: 'c', c: 3, r: 0}], LED: [{t: 'c', c: 5, r: 2}, {t: 'c', c: 3, r: 2}], W: [{t: 'c', c: 5, r: 0}, {t: 'r', k: 0, c: 5}], ok: false,
+      msg: '❌ <b>No s\'encén.</b> El LED està <b>girat</b>: l\'ànode (pota llarga) ha d\'anar cap al positiu, i aquí és el càtode.'},
+  };
+  // el carril de dalt: k=0 és −, k=1 és +
+  function pos(h) { return h.t === 'r' ? [xc(h.c), yRail(h.k)] : [xc(h.c), yRow(h.r)]; }
+  function pinta() {
+    const m = M[mode];
+    const g = sel ? grup(sel) : null;
+    let s = '<rect x="20" y="18" width="520" height="336" rx="10" fill="#f4f4f0" stroke="#999" stroke-width="2"/>';
+    s += '<rect x="30" y="185" width="500" height="14" fill="#e2e2dc"/>';
+    s += SV.w('M50 31H520', '#3c78d8', 2) + SV.w('M50 71H520', '#cc0000', 2) + SV.t(40, 47, '−', {c: '#3c78d8', fs: 18}) + SV.t(40, 66, '+', {c: '#cc0000', fs: 18});
+    s += SV.w('M50 307H520', '#3c78d8', 2) + SV.w('M50 347H520', '#cc0000', 2) + SV.t(40, 323, '−', {c: '#3c78d8', fs: 18}) + SV.t(40, 342, '+', {c: '#cc0000', fs: 18});
+    for (let r = 0; r < 10; r++) s += SV.t(52, yRow(r) + 5, ROWS[r], {fs: 12, fw: 400, c: '#666'});
+    for (let c = 0; c < NC; c++) if (c % 5 === 0 || c === NC - 1) s += SV.t(xc(c), 88, c + 1, {fs: 11, fw: 400, c: '#666'});
+    const forat = h => { const [x, y] = pos(h); const on = g && grup(h) === g; return `<rect class="pbh" data-h='${JSON.stringify(h)}' x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${on ? '#cc0000' : '#555'}" style="cursor:pointer"/>`; };
+    for (let k = 0; k < 4; k++) for (let c = 0; c < NC; c++) s += forat({t: 'r', k, c});
+    for (let r = 0; r < 10; r++) for (let c = 0; c < NC; c++) s += forat({t: 'c', c, r});
+    if (m) {
+      const [ra, rb] = m.R.map(pos), [la, lb] = m.LED.map(pos), [wa, wb] = m.W.map(pos);
+      s += SV.w(`M${ra[0]} ${ra[1]}V${rb[1]}`, '#888', 3) + `<rect x="${ra[0] - 7}" y="${(ra[1] + rb[1]) / 2 - 16}" width="14" height="32" rx="5" fill="#e8c27a" stroke="#000"/><path d="M${ra[0] - 7} ${(ra[1] + rb[1]) / 2 - 8}h14M${ra[0] - 7} ${(ra[1] + rb[1]) / 2 - 2}h14M${ra[0] - 7} ${(ra[1] + rb[1]) / 2 + 4}h14" stroke="#cc0000" stroke-width="3"/>`;
+      s += SV.w(`M${wa[0]} ${wa[1]}C${wa[0] + 40} ${wa[1] - 20} ${wb[0] + 40} ${wb[1] + 4} ${wb[0]} ${wb[1]}`, '#222', 4);
+      const cx = (la[0] + lb[0]) / 2, cy = Math.min(la[1], lb[1]) - 26;
+      s += SV.w(`M${la[0]} ${la[1]}L${cx - 4} ${cy + 10}M${lb[0]} ${lb[1]}L${cx + 4} ${cy + 10}`, '#888', 3);
+      if (m.ok) s += `<circle cx="${cx}" cy="${cy}" r="18" fill="#ff4d4d" opacity=".35"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="9" fill="${m.ok ? '#ff3030' : '#a33'}" stroke="#000" stroke-width="1.5"/>`;
+    }
+    $('#svgPB').innerHTML = s;
+    let txt = m ? m.msg : 'Toca un forat de la placa.';
+    if (sel) txt = (sel.t === 'r' ? `Tota la filera del carril <b>${sel.k % 2 ? '+' : '−'}</b> està connectada.` : `Els forats <b>${sel.r < 5 ? 'a, b, c, d i e' : 'f, g, h, i i j'}</b> de la columna <b>${sel.c + 1}</b> estan connectats entre si.`) + (m ? '<br>' + m.msg : '');
+    $('#pbOut').innerHTML = txt;
+  }
+  $('#svgPB').addEventListener('click', e => { const r = e.target.closest('.pbh'); if (!r) return; sel = JSON.parse(r.dataset.h); pinta(); });
+  $$('#labPB [data-pb]').forEach(b => b.addEventListener('click', () => { mode = +b.dataset.pb; sel = null; $$('#labPB [data-pb]').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); }));
+  pinta();
+})();
+
+/* ---------- Simulador: el multímetre ---------- */
+(function () {
+  const V = 5, VL = 2, R = 220, I = (V - VL) / R; // 13,64 mA
+  const ESC = {V: [['200m', 0.2], ['2', 2], ['20', 20], ['200', 200]], A: [['2m', 0.002], ['20m', 0.02], ['200m', 0.2], ['10', 10]], O: [['200', 200], ['2k', 2000], ['20k', 20000], ['200k', 200000]]};
+  const UN = {V: 'V', A: 'A', O: 'Ω'};
+  let mg = 'V', esc = 2;
+  function lcd(val, full) {
+    // format d'un multímetre de 3½ dígits
+    if (Math.abs(val) >= full) return '1.';
+    const dec = full <= 0.2 || full === 2 || full === 0.002 || full === 2000 || full === 200 && mg === 'O' ? 3 : full === 20 || full === 0.02 || full === 20000 ? 2 : 1;
+    let v = val, d = dec;
+    if (mg === 'V' && full === 0.2) { v = val * 1000; d = 1; }
+    if (mg === 'A') { v = full >= 10 ? val : val * 1000; d = full === 0.002 ? 3 : full === 0.02 ? 2 : full === 0.2 ? 1 : 2; }
+    if (mg === 'O') { v = full === 200 ? val : val / 1000; d = full === 200 ? 1 : full === 2000 ? 3 : full === 20000 ? 2 : 1; }
+    return v.toFixed(d);
+  }
+  function unitat(full) {
+    if (mg === 'V') return full === 0.2 ? 'mV' : 'V';
+    if (mg === 'A') return full >= 10 ? 'A' : 'mA';
+    return full === 200 ? 'Ω' : 'kΩ';
+  }
+  function escales() {
+    $('#mmEsc').innerHTML = ESC[mg].map(([n], k) => `<button type="button" data-e="${k}" aria-pressed="${k === esc}">${n}${UN[mg] === 'Ω' ? ' Ω' : ' ' + UN[mg]}</button>`).join('');
+    $$('#mmEsc button').forEach(b => b.addEventListener('click', () => { esc = +b.dataset.e; escales(); pinta(); }));
+  }
+  function pinta() {
+    const lloc = $('#mmLloc').value, full = ESC[mg][esc][1];
+    let val = null, ledOn = true, msg = '', mal = false, fum = false;
+    if (lloc === 'fora') {
+      ledOn = false;
+      if (mg === 'O') { val = R; msg = 'Correcte: la resistència es mesura <b>sense alimentació</b> i fora del circuit.'; }
+      else { val = 0; msg = 'La resistència està desconnectada: no hi ha tensió ni corrent per mesurar.'; }
+    } else if (mg === 'V') {
+      if (lloc === 'led') { val = VL; msg = 'Correcte: el voltímetre va <b>en paral·lel</b> amb el LED.'; }
+      else if (lloc === 'res') { val = V - VL; msg = 'Correcte: en paral·lel amb la resistència. 2 V del LED + 3 V de la resistència = 5 V de la font.'; }
+      else { val = V - 1.6; ledOn = false; mal = true; msg = '❌ El voltímetre <b>en sèrie</b> té una resistència enorme: talla el corrent i el LED s\'apaga. La tensió es mesura en paral·lel.'; }
+    } else if (mg === 'A') {
+      if (lloc === 'serie') { val = I; msg = 'Correcte: l\'amperímetre va <b>en sèrie</b>. I = (5 − 2) / 220 = 13,6 mA.'; }
+      else { fum = true; mal = true; ledOn = false; msg = '💥 <b>Curtcircuit!</b> L\'amperímetre té una resistència gairebé nul·la: en paral·lel deixa passar molt de corrent i es fon el fusible del multímetre. La intensitat sempre es mesura en sèrie.'; }
+    } else {
+      mal = true; val = null; msg = '❌ No mesuris resistències amb el circuit <b>alimentat</b>: la mesura surt falsa i pots espatllar el multímetre. Desconnecta l\'alimentació i treu el component.';
+    }
+    let pant = fum ? 'FUSE' : val === null ? 'Err' : lcd(val, full);
+    if (!fum && val !== null && pant === '1.') msg += '<br>La pantalla mostra <b>1</b>: el valor supera l\'escala. <b>Puja d\'escala.</b>';
+    else if (!fum && val !== null && !mal && esc < ESC[mg].length - 1 && Math.abs(val) < ESC[mg][esc][1] / 10 && val !== 0) msg += '<br>Pots baixar d\'escala per tenir més decimals.';
+    // dibuix
+    let s = '';
+    const on = ledOn && !mal || (ledOn && mg !== 'A' && lloc !== 'serie' && !mal);
+    // circuit: font a l'esquerra, R a dalt, LED a la dreta
+    s += SV.w('M60 150V60H150M210 60H300V115M300 145V250H60V180') + SV.batV(60, 165, '5 V') + SV.res(180, 60, '220 Ω', lloc === 'res');
+    if (lloc === 'serie') s += `<rect x="282" y="${lloc === 'serie' ? 190 : 0}" width="36" height="20" fill="#fff"/>`;
+    s += `<g transform="rotate(90 300 130)">${SV.diode(300, 130, 'r', '#000', true)}</g>`;
+    if (on) s += `<circle cx="300" cy="130" r="26" fill="#ff4d4d" opacity=".3"/>`;
+    s += SV.t(330, 135, 'LED', {a: 'start'}) + SV.t(70, 215, '(Arduino)', {fs: 12, c: '#666', a: 'start'});
+    if (lloc === 'fora') s += `<rect x="146" y="46" width="68" height="28" fill="#fff"/>` + SV.w('M150 60H210', '#000', 3).replace('d="', 'stroke-dasharray="4 4" d="') + SV.res(180, 300, '220 Ω', true);
+    // multímetre
+    s += `<rect x="400" y="40" width="130" height="190" rx="14" fill="#f1c232" stroke="#000" stroke-width="2"/><rect x="412" y="54" width="106" height="44" rx="4" fill="#d9ead3" stroke="#000"/>`;
+    s += `<text x="510" y="86" text-anchor="end" font-size="26" font-family="'Courier New',monospace" font-weight="700" fill="${fum ? '#cc0000' : '#000'}">${pant}</text>`;
+    s += SV.t(465, 118, mg === 'O' ? 'Ω' : mg === 'V' ? 'V ⎓' : 'A ⎓', {fs: 15}) + SV.t(465, 136, `escala ${ESC[mg][esc][0]}`, {fs: 12, fw: 400});
+    s += `<circle cx="440" cy="200" r="9" fill="#000"/><circle cx="490" cy="200" r="9" fill="#cc0000"/>` + SV.t(440, 222, 'COM', {fs: 10}) + SV.t(490, 222, mg === 'A' ? 'mA' : 'VΩ', {fs: 10});
+    if (val !== null && !fum) s += SV.t(465, 160, unitat(full), {fs: 13, c: '#444'});
+    // sondes
+    const P = {led: [[300, 105], [300, 160]], res: [[150, 60], [210, 60]], serie: [[300, 190], [300, 210]], fora: [[150, 300], [210, 300]]}[lloc];
+    s += SV.w(`M490 200C470 280 ${P[0][0] + 60} ${P[0][1] - 40} ${P[0][0]} ${P[0][1]}`, '#cc0000', 3) + SV.w(`M440 200C420 300 ${P[1][0] + 40} ${P[1][1] + 60} ${P[1][0]} ${P[1][1]}`, '#222', 3);
+    s += `<circle cx="${P[0][0]}" cy="${P[0][1]}" r="5" fill="#cc0000"/><circle cx="${P[1][0]}" cy="${P[1][1]}" r="5" fill="#222"/>`;
+    $('#svgMM').innerHTML = s;
+    $('#mmOut').innerHTML = `Pantalla: <b>${pant}</b>${val !== null && !fum && pant !== '1.' ? ' ' + unitat(full) : ''}<br>${msg}`;
+  }
+  $$('#labMM [data-mg]').forEach(b => b.addEventListener('click', () => { mg = b.dataset.mg; esc = mg === 'O' ? 1 : mg === 'A' ? 1 : 2; $$('#labMM [data-mg]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#mmLloc').value = mg === 'V' ? 'led' : mg === 'A' ? 'serie' : 'fora'; escales(); pinta(); }));
+  $('#mmLloc').addEventListener('input', pinta);
+  escales(); pinta();
+})();
+
+/* ---------- Simulador: LEDs en sèrie i en paral·lel ---------- */
+(function () {
+  let as = 's';
+  const COL = {'2': '#ff3030', '2.2': '#2fbf3f', '2.1': '#ffd400', '3.2': '#3c78d8'};
+  const NOM = {'2': 'vermell', '2.2': 'verd', '2.1': 'groc', '3.2': 'blau'};
+  function led(x, y, v, I) {
+    const b = Math.max(0, Math.min(1, I / 0.015));
+    return (b > 0 ? `<circle cx="${x}" cy="${y}" r="${12 + 16 * b}" fill="${COL[v]}" opacity="${0.15 + 0.35 * b}"/>` : '') + `<g transform="rotate(90 ${x} ${y})">${SV.diode(x, y, 'r', b > 0 ? COL[v] : '#000', true)}</g>`;
+  }
+  function pinta() {
+    const L = $$('#labAS .asLed').map(s => s.value).filter(v => v !== '0');
+    const R = +$('#asR').value, V = 5;
+    let s = SV.batV(50, 175, '5 V'), out = '';
+    const n = L.length;
+    if (as === 's') {
+      const sum = L.reduce((a, v) => a + +v, 0), I = Math.max(0, (V - sum) / R);
+      s += SV.w('M50 160V40H200M260 40H400V' + (70) + 'M400 ' + (70 + n * 70 - 40) + 'V300H50V190') + SV.res(230, 40, num(R, 0) + ' Ω');
+      L.forEach((v, k) => { const y = 85 + k * 70; s += SV.w(`M400 ${y - 15}V${y + 15}`) + led(400, y, v, I) + SV.t(430, y + 5, NOM[v], {a: 'start', fs: 13}); if (k < n - 1) s += SV.w(`M400 ${y + 15}V${y + 55}`); });
+      out = `Tensions dels LEDs en sèrie: ${L.map(v => num(+v, 1)).join(' + ')} = <b>${num(sum, 1)} V</b>.<br>`;
+      out += sum >= V ? `❌ <b>No s'encén cap LED</b>: la suma de tensions (${num(sum, 1)} V) supera els 5 V de l'Arduino.` : `I = (5 − ${num(sum, 1)}) / ${num(R, 0)} = <b>${num(I * 1000, 1)} mA</b> per tots els LEDs (el mateix corrent).<br>La resistència suporta ${num(V - sum, 1)} V.` + (I < 0.005 ? ' Fan <b>poca llum</b>.' : '');
+    } else {
+      const xs = L.map((_, k) => 200 + k * 110);
+      s += SV.w(`M50 160V40H${xs[n - 1]}M50 190V300H${xs[n - 1]}`);
+      let tot = 0;
+      out = '';
+      L.forEach((v, k) => { const x = xs[k], I = Math.max(0, (V - +v) / R); tot += I; s += SV.w(`M${x} 40V95M${x} 155V185M${x} 215V300`) + SV.res(x, 125, '', false, true) + SV.t(x + 16, 130, num(R, 0) + ' Ω', {a: 'start', fs: 12}) + led(x, 200, v, I) + SV.nod(x, 40) + SV.nod(x, 300); out += `LED ${NOM[v]}: I = (5 − ${num(+v, 1)}) / ${num(R, 0)} = <b>${num(I * 1000, 1)} mA</b><br>`; });
+      out += `Cada branca té <b>5 V</b> i la seva resistència. L'Arduino dona en total <b>${num(tot * 1000, 1)} mA</b>.`;
+    }
+    $('#svgAS').innerHTML = s;
+    $('#asOut').innerHTML = out;
+  }
+  $$('#labAS [data-as]').forEach(b => b.addEventListener('click', () => { as = b.dataset.as; $$('#labAS [data-as]').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); }));
+  $$('#labAS select').forEach(s => s.addEventListener('input', pinta));
+  pinta();
+})();
 </script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
