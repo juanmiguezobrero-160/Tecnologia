@@ -1,7 +1,7 @@
 /* Bloqueig de pàgines des del panell de control (panell/).
    El carrega pantalla-completa.js a cada unitat i simulador; les portades el carreguen soles amb data-id.
    Identificador d'una pàgina: la seva ruta dins la web sense «.html» (p. ex. simuladors/s4/unitat-robotica).
-   Portades: «index» (taller), «unitats» i «pau».
+   Portades: «index» (taller) i «unitats».
    Opcions de l'etiqueta: data-id, data-inici (on torna «Inici») i data-nomes-dades (no tapa la pàgina).
 
    Tapa la pàgina, però no xifra res: qui en sàpiga pot llegir el codi. No hi poseu solucions ni notes. */
