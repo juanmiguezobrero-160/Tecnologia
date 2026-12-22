@@ -43,7 +43,7 @@
   .boto.prim:hover{background:var(--c)}
 
   /* ---------- Aparador: llista d'unitats i foto gran ---------- */
-  .aparador{display:grid;grid-template-columns:minmax(340px,31%) minmax(0,1fr);min-height:max(700px,calc(100vh - 77px));border-bottom:var(--bt) solid var(--ink);background:#fff}
+  .aparador{display:grid;grid-template-columns:minmax(340px,31%) minmax(0,1fr);min-height:max(700px,calc(100vh - 82px));border-bottom:var(--bt) solid var(--ink);background:#fff}
   .index{display:flex;flex-direction:column;border-right:var(--bt) solid var(--ink)}
   .titol{padding:20px 20px 14px 3vw}
   h1{margin:0;font-size:46px;line-height:.98;font-weight:300;letter-spacing:-.03em;color:var(--c)}
@@ -52,7 +52,7 @@
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
-  .fila{flex:1;display:flex;align-items:center;gap:16px;min-height:37px;border:0;border-top:1px solid #d9d9d9;background:#fff;padding:0 18px 0 3vw;text-align:left;font-size:18px;line-height:1.15;cursor:pointer;transition:padding .15s}
+  .fila{flex:1;display:flex;align-items:center;gap:16px;min-height:34px;border:0;border-top:1px solid #d9d9d9;background:#fff;padding:0 18px 0 3vw;text-align:left;font-size:18px;line-height:1.15;cursor:pointer;transition:padding .15s}
   .fila i{flex:none;width:30px;height:28px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
   /* Número: un botonet amb ombra, com els del menú de les unitats */
   .fila .num{border:var(--bt) solid var(--ink);background:#fff;color:var(--c);font-weight:700;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
@@ -181,6 +181,7 @@
    -----------------------------------------------------------------
    udp:      número de la unitat
    projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
+   taller:   true, a més de projecte, si va al bloc «Projectes de taller»
    text:     descripció de la unitat, de dues o tres frases
    curt:     nom que surt a la unitat tancada
    icona:    emoji del tema
@@ -218,7 +219,7 @@ const unitats = [
   { udp: 11, titol: "Tecnologia sostenible", curt: "Tecnologia sostenible",
     text: "Una unitat per mesurar i reduir la petjada del que fabricam. Aprendràs a triar materials, a calcular l'energia que perd una paret, a dissenyar l'ombra d'una finestra i a comparar maneres de moure't.",
     icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg" },
-  { udp: "Mecano-electric", projecte: true, titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
+  { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "Un projecte per construir en equip un ascensor, una cinta o un pont que es mou amb un motor i s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que la maqueta funciona amb càrrega.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
   { udp: "RoboSub", projecte: true, titol: "Projecte RoboSub - Robot submarí", curt: "Projecte RoboSub",
@@ -348,7 +349,11 @@ const llista = document.getElementById("llista"), escena = document.getElementBy
 const foto = u => "img/" + esc(u.foto);
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament) /, ""));
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
-llista.innerHTML = unitats.filter(u => !u.projecte).map(fila).join("") + `<li class="sep">Projectes i desafiaments</li>` + unitats.filter(u => u.projecte).map(fila).join("");
+llista.innerHTML = [
+  ["", u => !u.projecte],
+  ["Projectes de taller", u => u.taller],
+  ["Projectes i desafiaments", u => u.projecte && !u.taller],
+].map(([nom, hiVa]) => (nom && `<li class="sep">${nom}</li>`) + unitats.filter(hiVa).map(fila).join("")).join("");
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>
   <div class="mosaic"><div class="benvinguda"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
   ${unitats.map((u, i) => `<button class="tessela${i === 0 || i === 6 ? " ampla" : ""}" type="button" tabindex="-1" aria-hidden="true"><img alt=""><span>${curt(u)}</span></button>`).join("")}</div>`;
