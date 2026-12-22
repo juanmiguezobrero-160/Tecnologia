@@ -75,6 +75,8 @@
   .tessela.ampla{grid-column:span 2}
   .tessela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .tessela span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:var(--s);color:#fff;font-weight:700;font-size:15px;line-height:1.15;text-align:left;transform:translateY(101%);transition:transform .2s}
+  .tessela.tancada img{filter:grayscale(1) brightness(.6)}
+  .tessela.tancada::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
   .tessela:hover img{transform:scale(1.07)}
   .tessela:hover span{transform:none}
   .benvinguda{grid-area:4/1/span 2/span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:var(--t);padding:18px 28px}
@@ -411,8 +413,8 @@ addEventListener("load", () => { if (!mobil.matches) unitats.forEach((u, i) => c
 
 /* Bloqueig: el cadenat substitueix la icona de la fila */
 document.addEventListener("bloqueig", () => {
-  unitats.forEach(u => { const b = boto(u), t = tancada(u); b.classList.toggle("tancada", t);
-    const i = b.querySelector(u.projecte ? "i" : ".ico"); i.textContent = t ? "🔒" : u.icona;
+  unitats.forEach((u, i) => { const b = boto(u), t = tancada(u); b.classList.toggle("tancada", t); tesseles[i].classList.toggle("tancada", t);
+    b.querySelector(u.projecte ? "i" : ".ico").textContent = t ? "🔒" : u.icona;
     let s = b.querySelector(".ocult"); if (t && !s) b.querySelector("span").insertAdjacentHTML("beforeend", '<span class="ocult"> (bloquejada)</span>'); else if (!t && s) s.remove(); });
   if (triada) escena.querySelector(".fitxa").innerHTML = fitxa(triada);
 });
