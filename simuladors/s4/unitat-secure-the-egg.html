@@ -624,6 +624,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 .plant{margin:0 0 18px}.plant>img{padding:14px;background:#d9d9d9}
 .dia{display:block;width:100%;border-bottom:var(--bt) solid var(--ink)}
 .finals.un{grid-template-columns:minmax(0,1fr)}.callout a,.taula .tip a{color:var(--c)}.taula.prv .tip{width:auto;text-align:center}
+.dues{margin:0 0 18px}.dues .targ>svg{display:block;width:100%;background:#fff}.dues .targ>h4+svg+.cos{border-top:var(--bt) solid var(--ink)}
 .exl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.exq{display:grid;gap:2px;font-weight:700;font-size:14px}.exq select{font:inherit;font-size:16px;min-height:36px;padding:2px 8px;border:var(--bt) solid var(--ink);background:#fff;color:#000}
 .exper{display:grid;gap:6px}.exper div{display:grid;grid-template-columns:22px minmax(0,1fr) 52px;gap:8px;align-items:center}.exper span{display:block;height:20px;border:1.5px solid #000;background:#fff}.exper i{display:block;height:100%;background:var(--m)}.exper em{font-style:normal;font-weight:700;text-align:right}
 @media(max-width:760px){.feina>div,ol.claus.dues{grid-template-columns:minmax(0,1fr)}}
@@ -733,7 +734,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 <!-- 2 -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Investigar</b> la caiguda i els materials</h2></div>
-  <div class="tind"><a href="#a2-fi"><b>2.1</b>Què passa quan cau?</a><a href="#a2-g"><b>👣</b>Exemple explicat</a><a href="#a2-si"><b>2.2</b>Simulador</a><a href="#a2-ma"><b>2.3</b>Materials</a><a href="#a2-fo"><b>2.4</b>Fonts d'informació</a></div>
+  <div class="tind"><a href="#a2-fi"><b>2.1</b>Què passa quan cau?</a><a href="#a2-si"><b>2.2</b>Simulador</a><a href="#a2-ma"><b>2.3</b>Materials</a><a href="#a2-fo"><b>2.4</b>Fonts d'informació</a></div>
   <p class="def">Abans de dissenyar cal <b>investigar</b>. La pregunta clau és: <b>per què es trenca un ou quan arriba a terra, i com ho podem evitar?</b></p>
   <h3 class="sub" id="a2-fi">2.1. Què passa quan cau?</h3>
   <div class="grid3">
@@ -744,13 +745,12 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <p class="nota">La <b>distància de frenada</b> és el que es mou l'ou des que comença el xoc fins que s'atura. No heu de fer aquests càlculs al projecte: serveixen per entendre <b>què s'ha de canviar al disseny</b>.</p>
   <p class="callout">La clau del disseny: augmentar la distància de frenada. <span>Gomes que s'estiren, estructures que es deformen, farciments que s'aixafen. Tot serveix per aturar l'ou més a poc a poc i per repartir la força.</span></p>
 
-  <h3 class="sub" id="a2-g">👣 Exemple explicat pas a pas - Quina força rep l'ou?</h3>
-  <div class="guiat" id="guiaCai">
-    <div class="gesq blanc"><svg viewBox="0 0 440 330" role="img" aria-label="Ou que cau de 3 metres i distància de frenada"></svg></div>
-    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
-      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  <div class="grid2 dues">
+    <div class="targ"><h4>❌ L'ou va aferrat a una peça dura</h4><svg id="frRig" viewBox="0 0 440 330" role="img" aria-label="Subjecció rígida: l'ou s'atura en 5 mm i es romp"></svg><div class="cos"><p>S'atura en <b>5 mm</b>. Des de 3 m, rep uns <b>350 N</b>: deu vegades el que aguanta la closca.</p></div></div>
+    <div class="targ"><h4>✅ L'ou penja de gomes</h4><svg id="frEla" viewBox="0 0 440 330" role="img" aria-label="Subjecció elàstica: l'ou s'atura en 8 cm i arriba sencer"></svg><div class="cos"><p>S'atura en <b>8 cm</b>. Des de la mateixa altura, només rep uns <b>22 N</b>: arriba sencer.</p></div></div>
   </div>
-  <h3 class="sub" id="a2-si">2.2. Prova-ho sense rompre cap ou</h3>
+
+  <h3 class="sub" id="a2-si">2.2. Com canvia el cop?</h3>
   <div class="lab" id="labCai">
     <div class="esc"><svg id="svgCai" viewBox="0 0 520 440" role="img" aria-label="Caiguda del dispositiu des de l'altura triada"></svg></div>
     <div class="pan">
@@ -764,7 +764,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     </div>
   </div>
   <p class="nota">Model simplificat: un ou de 60 g i una resistència orientativa de la closca de 35 N. En la realitat depèn de l'ou i de com rep el cop, per això cal fer <b>proves</b>.</p>
-  <p class="nota av">Si l'equip posa paracaigudes, un cop obert <b>no compta</b> dins el límit de 30 × 30 × 30 cm. Compara al simulador quant frena un de 30 cm i un de 80 cm.</p>
+  <p class="nota av">Si l'equip posa paracaigudes, un cop obert <b>no compta</b> dins el límit de 30 × 30 × 30 cm. Un de 80 cm frena molt més que un de 30 cm.</p>
 
   <h3 class="sub" id="a2-ma">2.3. Triar els materials</h3>
   <p class="txt">Es tria un material per les seves <b>propietats</b> i per la <b>funció</b> que ha de fer, no perquè és el que tenim més a prop.</p>
@@ -790,7 +790,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 <!-- 3 -->
 <section class="vista" id="v-a3" data-vista="a3" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>Dibuixar</b> i acotar els plànols</h2></div>
-  <div class="tind"><a href="#a3-ti"><b>3.1</b>Esbós, croquis i plànol</a><a href="#a3-vi"><b>3.2</b>Vistes</a><a href="#a3-es"><b>3.3</b>Escala</a><a href="#a3-ca"><b>3.4</b>Full i caixetí</a><a href="#a3-el"><b>3.5</b>Elements d'una cota</a><a href="#a3-tc"><b>3.6</b>Sèrie i paral·lel</a><a href="#a3-no"><b>3.7</b>Normes</a><a href="#a3-g"><b>👣</b>Exemple guiat</a><a href="#a3-er"><b>3.8</b>Revisar un plànol</a></div>
+  <div class="tind"><a href="#a3-ti"><b>3.1</b>Esbós, croquis i plànol</a><a href="#a3-vi"><b>3.2</b>Vistes</a><a href="#a3-es"><b>3.3</b>Escala</a><a href="#a3-ca"><b>3.4</b>Full i caixetí</a><a href="#a3-el"><b>3.5</b>Elements d'una cota</a><a href="#a3-tc"><b>3.6</b>Sèrie i paral·lel</a><a href="#a3-no"><b>3.7</b>Normes</a><a href="#a3-g"><b>👣</b>Pas a pas</a><a href="#a3-er"><b>3.8</b>Errors habituals</a></div>
   <p class="def">Un bon plànol permet que <b>una altra persona construeixi la peça</b> sense haver-nos de demanar res.</p>
   <div class="figs">
     <figure class="ifig retall"><img src="unitat-secure-the-egg/f-leonardo.jpg" alt="Dibuixos de màquines de Leonardo da Vinci" width="480" height="348"><figcaption>Màquines de Leonardo da Vinci</figcaption></figure>
@@ -831,20 +831,8 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <h3 class="sub" id="a3-es">3.3. L'escala</h3>
   <p class="def">L'<b>escala</b> és la relació entre la mida del <b>dibuix</b> i la mida <b>real</b> de l'objecte.</p>
   <div class="grid2">
-    <div class="targ"><h4>Com es llegeix?</h4><div class="cos escl"><p class="gros"><b style="color:#cc0000">1</b> : <b style="color:#0b5394">5</b></p><p>El <b style="color:#cc0000">primer</b> número és el <b>dibuix</b> i el <b style="color:#0b5394">segon</b>, la <b>realitat</b>. Cada <b>1 mm del dibuix</b> representa <b>5 mm reals</b>: un costat de 300 mm es dibuixa de 60 mm.</p></div></div>
+    <div class="targ"><h4>Com es llegeix?</h4><div class="cos escl"><p class="gros"><b style="color:#cc0000">1</b> : <b style="color:#0b5394">5</b></p><p>El <b style="color:#cc0000">primer</b> número és el <b>dibuix</b> i el <b style="color:#0b5394">segon</b>, la <b>realitat</b>. Cada <b>1 mm del dibuix</b> representa <b>5 mm reals</b>: un costat de 300 mm es dibuixa de 60 mm. Va bé per al vostre dispositiu en un A4.</p></div></div>
     <div class="targ"><h4>Tres tipus</h4><div class="cos"><ul class="txt"><li><b>Reducció</b> (1:2, 1:5, 1:10...): el dibuix és més petit que la peça. És la que fareu servir.</li><li><b>Natural</b> (1:1): la mateixa mida.</li><li><b>Ampliació</b> (2:1, 5:1...): el dibuix és més gros que la peça.</li></ul></div></div>
-  </div>
-  <div class="lab" id="labEsc">
-    <div class="esc"><svg id="svgEsc" viewBox="0 0 420 560" role="img" aria-label="Full A4 amb les vistes del dispositiu a l'escala triada"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Eina - Quina escala ens va bé?</p>
-      <label class="lliscador">Amplada real <input type="range" id="esA" min="20" max="300" step="10" value="300"><output id="esAo"></output></label>
-      <label class="lliscador">Fondària real <input type="range" id="esF" min="20" max="300" step="10" value="300"><output id="esFo"></output></label>
-      <label class="lliscador">Altura real <input type="range" id="esH" min="20" max="300" step="10" value="300"><output id="esHo"></output></label>
-      <div><b style="font-size:14px">Escala</b><div class="seg" role="group" aria-label="Escala" id="esE"><button type="button" data-e="2">2:1</button><button type="button" data-e="1" aria-pressed="true">1:1</button><button type="button" data-e="0.5">1:2</button><button type="button" data-e="0.2">1:5</button><button type="button" data-e="0.1">1:10</button></div></div>
-      <div class="passos" id="esOut" aria-live="polite"></div>
-      <p class="mini">Posau-hi les mides del vostre dispositiu i triau l'escala més gran que hi càpiga.</p>
-    </div>
   </div>
   <p class="nota av">Les cotes sempre porten la mesura <b>real</b>, encara que el dibuix estigui a escala. Si la peça fa 300 mm i el dibuix 60 mm, s'escriu 300.</p>
 
@@ -873,25 +861,20 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <h3 class="sub" id="a3-no">3.7. Les normes, amb exemples</h3>
   <div class="normes" id="normes"></div>
 
-  <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - Acotam una peça</h3>
+  <h3 class="sub" id="a3-g">👣 Com s'acota una peça, pas a pas</h3>
   <div class="guiat" id="guiaAco">
     <div class="gesq blanc"><svg viewBox="0 0 440 340" role="img" aria-label="Placa lateral que s'acota pas a pas"></svg></div>
     <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
       <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
   </div>
 
-  <h3 class="sub" id="a3-er">3.8. Revisar un plànol: caça els errors</h3>
-  <p class="txt">Abans d'entregar un plànol, s'ha de revisar. Aquest de la base del dispositiu té <b>5 errors d'acotació</b>. Clica les cotes que estan malament.</p>
-  <div class="lab" id="labErr">
-    <div class="esc blanc"><svg id="svgErr" viewBox="0 0 560 420" role="group" aria-label="Plànol d'una base amb errors d'acotació"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Joc - Caça els errors</p>
-      <p class="res" id="erN"></p>
-      <ol class="claus" id="erL" style="margin:0"></ol>
-      <p class="passos" id="erOut" aria-live="polite"></p>
-      <div class="fila" style="margin:0"><button type="button" class="boto" id="erC" aria-pressed="false">Mostra el plànol corregit</button><button type="button" class="boto" id="erR">Torna a començar</button></div>
-    </div>
+  <h3 class="sub" id="a3-er">3.8. Els cinc errors més habituals</h3>
+  <p class="txt">La mateixa base, amb els cinc errors marcats i ben acotada. Repassau-los abans d'entregar el vostre plànol.</p>
+  <div class="grid2 dues">
+    <div class="targ"><h4>❌ Amb errors</h4><svg id="svgErr" viewBox="0 0 560 420" role="img" aria-label="Plànol d'una base amb cinc errors d'acotació numerats"></svg></div>
+    <div class="targ"><h4>✅ Corregit</h4><svg id="svgBe" viewBox="0 0 560 420" role="img" aria-label="El mateix plànol ben acotat"></svg></div>
   </div>
+  <ol class="claus dues"><li><b>Cota repetida.</b> El 120 ja hi és a la part de baix. Cada mesura es posa una sola vegada.</li><li><b>Unitat escrita.</b> En dibuix tècnic ja se sap que són mil·límetres: s'escriu 80.</li><li><b>Falta el símbol Ø.</b> Amb 16 tot sol no se sap si és el radi o el diàmetre: s'escriu Ø16.</li><li><b>Falta la R.</b> És el radi de la cantonada: s'escriu R15.</li><li><b>Línies creuades.</b> La cota curta (40) va més a prop de la peça i la llarga (120), més enfora.</li></ol>
   <div data-feina="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
@@ -928,10 +911,10 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <h3 class="sub" id="a4-ga">4.3. El diagrama de Gantt</h3>
   <p class="txt">Mostra <b>quan comença i quant dura</b> cada tasca. Hi ha tasques que <b>depenen</b> d'unes altres: no es pot construir abans de tenir el disseny. D'altres es poden fer <b>en paral·lel</b>.</p>
   <div class="full1" id="labGan">
-    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Planifica les 7 sessions</p>
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Exemple - Les 7 sessions del projecte</p>
     <div class="desb"><table class="gantt" id="gaT"></table></div>
     <div class="passos" id="gaOut" aria-live="polite"></div>
-    <p class="mini">Mou cada tasca amb ◀ i ▶ fins que tot encaixi dins les 7 sessions.</p>
+    <p class="mini">Amb ◀ i ▶ podeu moure cada tasca: si una comença abans d'hora, el diagrama us avisa.</p>
   </div>
 
   <h3 class="sub" id="a4-ka">4.4. El tauler Kanban</h3>
@@ -985,7 +968,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 <!-- 6 -->
 <section class="vista" id="v-a6" data-vista="a6" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>Pressupostar</b> els materials i les eines</h2></div>
-  <div class="tind"><a href="#a6-co"><b>6.1</b>Què hi ha d'haver</a><a href="#a6-pu"><b>6.2</b>Preu unitari</a><a href="#a6-g"><b>👣</b>Exemple explicat</a><a href="#a6-fu"><b>6.3</b>Full de càlcul</a><a href="#a6-ch"><b>6.4</b>Errors habituals</a></div>
+  <div class="tind"><a href="#a6-co"><b>6.1</b>Què hi ha d'haver</a><a href="#a6-pu"><b>6.2</b>Com es calcula</a><a href="#a6-fu"><b>6.3</b>Full de càlcul</a><a href="#a6-ch"><b>6.4</b>Errors habituals</a></div>
   <p class="def">El <b>pressupost</b> és el càlcul de <b>quant costa</b> el projecte. Es fa amb un <b>full de càlcul</b>, i ha d'incloure tots els <b>materials</b> i totes les <b>eines</b>.</p>
   <h3 class="sub" id="a6-co">6.1. Què hi ha d'haver?</h3>
   <table class="taula">
@@ -999,31 +982,19 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     <tr><td class="tip">Preu de l'ítem</td><td>El calcula una <b>fórmula</b></td></tr>
     <tr><td class="tip">Observacions</td><td>Enllaç de compra, o «reutilitzat d'una capsa»</td></tr>
   </table>
-  <div class="grid2">
-    <div class="targ fpar"><h4>Preu de cada ítem</h4><p class="par1">Preu de l'ítem = <b>quantitat</b> × <b>preu unitari</b></p><div class="cos"><p>Si gastam 2,88 m de llistó i cada metre val 0,80 €:</p><p class="exbo">2,88 × 0,80 = <b>2,30 €</b></p></div></div>
-    <div class="targ fpar"><h4>Cost total</h4><p class="par1">Total = <b>suma</b> dels preus de tots els ítems</p><div class="cos"><p>Si els llistons valen 2,30 €, les gomes 0,20 € i la cola 0,28 €:</p><p class="exbo">2,30 + 0,20 + 0,28 = <b>2,78 €</b></p></div></div>
-  </div>
 
-  <h3 class="sub" id="a6-pu">6.2. I si es ven per paquets?</h3>
-  <p class="txt">Al pressupost es posa el que <b>es gasta</b>. Si una bossa té moltes unitats, primer es calcula quant val <b>una</b>:</p>
-  <div class="grid2">
-    <div class="targ fpar"><h4>Preu d'una unitat</h4><p class="par1">Preu unitari = <b>preu del paquet</b> ÷ <b>unitats que duu</b></p><div class="cos"><p>Una bossa de 100 gomes val 2,50 €:</p><p class="exbo">2,50 ÷ 100 = <b>0,025 €</b> cada goma</p><p>Si en gastam 8, al pressupost hi posam 8 × 0,025 = <b>0,20 €</b>, no els 2,50 € de la bossa.</p></div></div>
-    <div class="calc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Calculadora - Preu unitari</p>
-      <div class="fila" style="margin:0"><label class="camp">Preu del paquet (€)<input type="number" id="puP" min="0" step="0.01" value="2.5"></label><label class="camp">Unitats del paquet<input type="number" id="puN" min="1" value="100"></label><label class="camp">Unitats gastades<input type="number" id="puG" min="0" value="8"></label></div>
-      <div class="passos" id="puOut" aria-live="polite"></div></div>
-  </div>
-
-  <h3 class="sub" id="a6-g">👣 Exemple explicat pas a pas - El pressupost d'un cub amb gomes</h3>
-  <div class="guiat" id="guiaPre">
-    <div class="gesq blanc"><svg viewBox="0 0 440 320" role="img" aria-label="Full de càlcul que s'omple pas a pas"></svg></div>
-    <div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div>
-      <div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>
+  <h3 class="sub" id="a6-pu">6.2. Com es calcula?</h3>
+  <p class="txt">Al pressupost es posa el que <b>es gasta</b>, no el paquet sencer. Són tres operacions, i les fa el full de càlcul:</p>
+  <div class="grid3">
+    <div class="targ fpar"><h4>1. Quant val una unitat</h4><p class="par1">preu del <b>paquet</b> ÷ <b>unitats</b> que duu</p><div class="cos"><p>Una bossa de 100 gomes val 2,50 €. Cada goma surt a <b>0,025 €</b>.</p></div></div>
+    <div class="targ fpar"><h4>2. Quant val cada ítem</h4><p class="par1"><b>quantitat</b> × <b>preu unitari</b></p><div class="cos"><p>Si es gasten 8 gomes de 0,025 €, al pressupost hi van <b>0,20 €</b>.</p></div></div>
+    <div class="targ fpar"><h4>3. Quant val tot</h4><p class="par1"><b>suma</b> de tots els ítems</p><div class="cos"><p>Llistons, 2,30 €; gomes, 0,20 €; cola, 0,28 €. En total, <b>2,78 €</b>.</p></div></div>
   </div>
 
   <h3 class="sub" id="a6-fu">6.3. El full de càlcul</h3>
-  <p class="txt">Té les columnes de la nostra plantilla, sense la imatge. Canvia quantitats i preus, afegeix files i clica una cel·la rosa per veure'n la <b>fórmula</b>.</p>
+  <p class="txt">Té les columnes de la nostra plantilla, sense la imatge. Clicau una cel·la rosa per veure'n la <b>fórmula</b>. També el podeu fer servir amb els vostres preus.</p>
   <div class="full1" id="labFull">
-    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Full de càlcul del pressupost</p>
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Exemple - Full de càlcul del pressupost</p>
     <div class="barraf"><b>fx</b><code id="fuF"></code></div>
     <div class="desb"><table class="fullc" id="fuT"></table></div>
     <div class="fila" style="margin:0"><button type="button" class="boto" id="fuA">+ Afegeix una fila</button><button type="button" class="boto" id="fuR">Torna a l'exemple</button></div>
@@ -1377,10 +1348,8 @@ function guiat(root, P, dib) {
     $('#svgCai').innerHTML = h;
   }
   function text(s, R, fi) {
-    const k = nT(R.v, 2), dT = nT(s.d, 3);
-    $('#caOut').innerHTML = !fi ? 'Fes una predicció: l\'ou arribarà sencer? Després, deixa\'l caure.'
-      : (s.p ? K(`v=${k}\\ ${tx('m/s (frenat per l\'aire)')}`) : K(`v=\\sqrt{2\\cdot 9{,}8\\cdot ${nT(s.h)}}=${k}\\ ${tx('m/s')}`)) + K(`E=\\tfrac{1}{2}\\cdot 0{,}06\\cdot ${k}^2=${nT(R.E, 2)}\\ ${tx('J')}`, `F\\approx\\dfrac{${nT(R.E, 2)}}{${dT}}=${nT(R.E / s.d, R.F < 100 ? 1 : 0)}\\ ${tx('N')}`)
-      + `<b style="color:${R.F > LIM ? V : OK}">${R.F > LIM ? '✘ Supera els 35 N: la closca es romp.' : '✔ No arriba als 35 N: l\'ou se salva.'}</b>`;
+    $('#caOut').innerHTML = !fi ? 'Mou els controls i deixa\'l caure: veuràs què canvia el cop.'
+      : `Arriba a terra a <b>${num(R.v * 3.6, 0)} km/h</b>${s.p ? ', frenat pel paracaigudes' : ''}. L'ou rep uns <b>${num(R.F, R.F < 100 ? 1 : 0)} N</b> i la closca n'aguanta uns ${LIM}.<br><b style="color:${R.F > LIM ? V : OK}">${R.F > LIM ? '✘ La closca es romp.' : '✔ L\'ou se salva.'}</b>`;
   }
   function pinta() {
     cancelAnimationFrame(anim); const s = st(), R = model(s);
@@ -1396,27 +1365,17 @@ function guiat(root, P, dib) {
   ['H', 'M', 'P', 'D'].forEach(k => $('#ca' + k).addEventListener('input', pinta)); pinta();
 })();
 
-guiat('#guiaCai', [
-  ['Dades', 'Què sabem?', {}, '<p>Un ou de <b>60 g</b> cau des de <b>3 m</b> d\'altura. Volem saber quina força rep amb dues subjeccions diferents.</p><ul class="txt"><li>m = 60 g = 0,06 kg</li><li>h = 3 m</li><li>g = 9,8 m/s²</li></ul><p class="mini">Primer es passen totes les dades a kg i m.</p>'],
-  ['Velocitat', 'Com de ràpid arriba a terra?', {v: 1}, '<div data-tex="v=\\sqrt{2\\cdot g\\cdot h}"></div><div data-tex="v=\\sqrt{2\\cdot 9{,}8\\cdot 3}=\\boxed{7{,}67\\ \\text{m/s}}"></div><p>Són uns <b>27,6 km/h</b>, com una bicicleta que va de pressa.</p>'],
-  ['Energia', 'Quina energia s\'ha de «gastar»?', {v: 1, e: 1}, '<div data-tex="E=m\\cdot g\\cdot h"></div><div data-tex="E=0{,}06\\cdot 9{,}8\\cdot 3=\\boxed{1{,}76\\ \\text{J}}"></div><p>Aquesta energia és la mateixa sigui quin sigui el nostre disseny. El que podem canviar és <b>com s\'atura</b>.</p>'],
-  ['Subjecció rígida', 'L\'ou s\'atura en 5 mm', {d: 5}, '<p>L\'ou va aferrat a una estructura dura. d = 5 mm = 0,005 m.</p><div data-tex="F\\approx\\dfrac{E}{d}=\\dfrac{1{,}76\\ \\text{J}}{0{,}005\\ \\text{m}}=\\boxed{352\\ \\text{N}}"></div><p>És <b>10 vegades</b> el que resisteix la closca: es romp.</p>'],
-  ['Subjecció elàstica', 'L\'ou s\'atura en 8 cm', {d: 80}, '<p>L\'ou penja de gomes que s\'estiren. d = 8 cm = 0,08 m.</p><div data-tex="F\\approx\\dfrac{E}{d}=\\dfrac{1{,}76\\ \\text{J}}{0{,}08\\ \\text{m}}=\\boxed{22\\ \\text{N}}"></div><p>És menor que 35 N: <b>l\'ou se salva</b>. A més, cal deixar espai perquè l\'ou no toqui en terra quan les gomes s\'estiren.</p>'],
-], o => {
+/* ---------- 2.1 Subjecció rígida i elàstica ---------- */
+function frenada(d) {
   const T = 292; let h = '<rect width="440" height="330" fill="#fff"/>' + `<rect y="${T}" width="440" height="38" fill="#d9d9d9"/>` + linia(0, T, 440, T, '#000', 3);
-  if (!o.d) {
-    h += ou(250, 44, 1.3) + linia(120, 44, 120, T - 2, '#000', 2) + punta(120, 44, -Math.PI / 2, '#000', 12, 5) + punta(120, T - 2, Math.PI / 2, '#000', 12, 5) + linia(110, 44, 226, 44, GR, 1.5, '6 4') + SV.t(108, 172, 'h = 3 m', {a: 'end', fs: 17}) + SV.t(280, 50, 'm = 60 g', {a: 'start', fs: 17});
-    if (o.v) h += ou(250, 218, 1.3) + fletxa(250, 246, 250, 286, V) + SV.t(280, 262, 'v = 7,67 m/s', {a: 'start', c: V, fs: 17});
-    if (o.e) h += SV.t(280, 226, 'E = 1,76 J', {a: 'start', c: OK, fs: 17});
-    return h;
-  }
-  const rig = o.d === 5, y0 = 150, y1 = y0 + (rig ? 7 : 78), cx = 160;
+  const rig = d === 5, y0 = 150, y1 = y0 + (rig ? 7 : 78), cx = 160;
   h += `<rect x="70" y="72" width="180" height="${T - 74}" fill="none" stroke="#7a5230" stroke-width="8"/>`;
   h += rig ? SV.w(`M74 ${y1 + 26}H246`, '#7a5230', 8) + ou(cx, y1, 1.3, {trencat: true}) : SV.w(`M76 78L${cx} ${y1}L244 78M76 ${T - 8}L${cx} ${y1}L244 ${T - 8}`, '#3d85c6', 3) + `<g opacity=".3">${ou(cx, y0, 1.3)}</g>` + ou(cx, y1, 1.3);
   h += linia(cx, y0, 300, y0, GR, 1.5, '6 4') + linia(cx, y1, 300, y1, GR, 1.5, '6 4');
   h += rig ? SV.t(306, y0 + 9, 'd = 5 mm', {a: 'start', fs: 17}) : linia(286, y0, 286, y1, '#000', 2) + punta(286, y0, -Math.PI / 2, '#000', 11, 4.5) + punta(286, y1, Math.PI / 2, '#000', 11, 4.5) + SV.t(306, (y0 + y1) / 2 + 6, 'd = 8 cm', {a: 'start', fs: 17});
-  return h + SV.t(160, 40, rig ? 'Subjecció rígida' : 'Subjecció elàstica', {fs: 18}) + SV.t(345, 270, rig ? 'F ≈ 352 N' : 'F ≈ 22 N', {fs: 21, c: rig ? V : OK});
-});
+  return h + SV.t(160, 40, rig ? 'Subjecció rígida' : 'Subjecció elàstica', {fs: 18}) + SV.t(345, 270, rig ? 'F ≈ 350 N' : 'F ≈ 22 N', {fs: 21, c: rig ? V : OK});
+}
+$('#frRig').innerHTML = frenada(5); $('#frEla').innerHTML = frenada(80);
 
 /* ---------- 3.2 Vistes ---------- */
 (() => {
@@ -1467,23 +1426,6 @@ guiat('#guiaCai', [
   tria('#viP button', 'k', i => { k = +i; on.a = on.p = on.l = false; pinta(); });
   $$('#viB button').forEach(b => b.addEventListener('click', () => { on[b.dataset.w] = !on[b.dataset.w]; pinta(); }));
   pinta();
-})();
-
-/* ---------- 3.3 Escales ---------- */
-(() => {
-  let e = 1; const NE = {2: '2:1', 1: '1:1', .5: '1:2', .2: '1:5', .1: '1:10'}, u = 1.8, X = 21, Y = 12, GAP = 20;
-  function pinta() {
-    const A = +$('#esA').value, F = +$('#esF').value, H = +$('#esH').value, a = A * e, f = F * e, h = H * e, W = a + GAP + f, T = h + GAP + f, ok = W <= 190 && T <= 247;
-    $('#esAo').textContent = A + ' mm'; $('#esFo').textContent = F + ' mm'; $('#esHo').textContent = H + ' mm';
-    const x0 = X + (10 + (ok ? (190 - W) / 2 : 6)) * u, y0 = Y + (10 + (ok ? (247 - T) / 2 : 6)) * u, c = ok ? null : V;
-    const r = (x, y, w, h2, col, fons, n) => `<rect x="${x}" y="${y}" width="${w * u}" height="${h2 * u}" fill="${fons}" fill-opacity=".75" stroke="${c || col}" stroke-width="2.5"/>` + (w * u > 52 && h2 * u > 22 ? SV.t(x + Math.min(w * u, 300) / 2, y + Math.min(h2 * u, 300) / 2 + 5, n, {c: c || col, fs: 15}) : '');
-    $('#svgEsc').innerHTML = `<rect width="420" height="560" fill="#efefef"/><clipPath id="cpE"><rect x="${X}" y="${Y}" width="${210 * u}" height="${297 * u}"/></clipPath><rect x="${X}" y="${Y}" width="${210 * u}" height="${297 * u}" fill="#fff" stroke="#000" stroke-width="1.5"/>`
-      + `<g clip-path="url(#cpE)">${r(x0, y0, a, h, V, '#f4cccc', 'Alçat')}${r(x0 + (a + GAP) * u, y0, f, h, BL, '#cfe2f3', 'Perfil')}${r(x0, y0 + (h + GAP) * u, a, f, '#7f6000', '#fff2cc', 'Planta')}</g>`
-      + caixa(X + 10 * u, Y + 10 * u, 190 * u, 277 * u, {f: 'none', sw: 2}).replace('fill="none"', 'fill="none" pointer-events="none"') + caixa(X + 10 * u, Y + 257 * u, 190 * u, 30 * u, {f: '#fff', sw: 2}) + SV.t(X + 105 * u, Y + 275 * u, `Caixetí - Escala ${NE[e]}`, {fs: 16});
-    const m = {2: 'el doble', 1: 'la mida real', .5: 'la meitat', .2: '5 vegades menys', .1: '10 vegades menys'}[e];
-    $('#esOut').innerHTML = `Amplada: ${A} mm reals, <b>${num(a, 1)} mm</b> al dibuix (${m}).<br>Les tres vistes ocupen <b>${num(W, 1)} × ${num(T, 1)} mm</b>. Al full queden lliures 190 × 247 mm.<br><b style="color:${ok ? OK : V}">${ok ? '✔ Hi cap.' : '✘ No hi cap: cal una escala més petita.'}</b>`;
-  }
-  tria('#esE button', 'e', v => { e = +v; pinta(); }); ['A', 'F', 'H'].forEach(k => $('#es' + k).addEventListener('input', pinta)); pinta();
 })();
 
 /* ---------- 3.4 Full i caixetí ---------- */
@@ -1553,11 +1495,11 @@ guiat('#guiaCai', [
 
 /* ---------- Exemple guiat: acotar una placa ---------- */
 guiat('#guiaAco', [
-  ['Observam', 'Quines mesures calen?', 0, '<p>És una placa de fusta amb un <b>esglaó</b> i un <b>forat</b>. Abans d\'acotar, pensam: què ha de saber qui la fabrica?</p><ul class="txt"><li>La mida total.</li><li>La mida de l\'esglaó.</li><li>El diàmetre del forat i on és.</li></ul><p>Dibuixam els <b>eixos</b> del forat amb línia de punt i ratlla.</p>'],
+  ['Observam', 'Primer es pensa què s\'ha de mesurar', 0, '<p>És una placa de fusta amb un <b>esglaó</b> i un <b>forat</b>. Qui la fabrica ha de saber:</p><ul class="txt"><li>La mida total.</li><li>La mida de l\'esglaó.</li><li>El diàmetre del forat i on és.</li></ul><p>Dibuixam els <b>eixos</b> del forat amb línia de punt i ratlla.</p>'],
   ['Totals', 'Mides totals: les més allunyades', 1, '<p>Posam l\'<b>amplada total</b> (120) davall i l\'<b>altura total</b> (80) a l\'esquerra. Deixam lloc per a les cotes més curtes.</p>'],
   ['Parcials', 'La mida de l\'esglaó', 2, '<p>La part alta fa <b>50</b> d\'amplada i la part baixa, <b>40</b> d\'altura.</p><p class="mini">No escrivim 70 (120 - 50) ni l\'altre 40 (80 - 40): ja es poden calcular i seria repetir.</p>'],
   ['El forat', 'Diàmetre i posició del centre', 3, '<p>El diàmetre s\'indica amb <b>Ø20</b>. La posició es dona sempre fins al <b>centre</b>: <b>85</b> des de l\'esquerra i <b>20</b> des de baix.</p>'],
-  ['Revisió', 'Es pot fabricar sense demanar res?', 4, '<p>Hi ha <b>7 cotes</b>: 120, 80, 50, 40, Ø20, 85 i 20. No en falta ni en sobra cap.</p><ul class="txt"><li>Cap mesura repetida?</li><li>Cap línia de cota creuada?</li><li>Xifres sense unitat?</li></ul><p>Falta només el <b>gruix</b>, que s\'acota a una altra vista.</p>'],
+  ['Revisió', 'Es repassa abans d\'entregar-lo', 4, '<p>Hi ha <b>7 cotes</b>: 120, 80, 50, 40, Ø20, 85 i 20. No en falta ni en sobra cap.</p><ul class="txt"><li>Cap mesura repetida.</li><li>Cap línia de cota creuada.</li><li>Xifres sense unitat.</li></ul><p>Falta només el <b>gruix</b>, que s\'acota a una altra vista.</p>'],
 ], k => {
   const x = v => 96 + v * 2, y = v => 226 - v * 2, c = n => k === n ? {c: V} : {};
   let h = '<rect width="440" height="340" fill="#fff"/>' + `<path d="M${x(0)} ${y(0)}H${x(120)}V${y(40)}H${x(50)}V${y(80)}H${x(0)}Z" fill="#f7f0e4" stroke="#000" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(85)}" cy="${y(20)}" r="20" fill="#fff" stroke="#000" stroke-width="3"/>` + eixos(x(85), y(20), 28);
@@ -1567,49 +1509,27 @@ guiat('#guiaAco', [
   return h;
 });
 
-/* ---------- 3.8 Caça els errors ---------- */
+/* ---------- 3.8 Errors habituals d'acotació ---------- */
 (() => {
   const X = 130, Y = 100, u = 2.5, x = v => X + v * u, y = v => Y + (80 - v) * u;
-  const E = {
-    rep: ['La cota 120 és repetida', 'Ja hi és a la part de baix. Cada mesura es posa una sola vegada.'],
-    mm: ['80 mm porta la unitat', 'En dibuix tècnic ja se sap que són mil·límetres: només s\'escriu 80.'],
-    dia: ['Al forat li falta el símbol Ø', 'Amb 16 tot sol no se sap si és el radi o el diàmetre. S\'escriu Ø16.'],
-    rad: ['A la cantonada li falta la R', 'És un radi: s\'escriu R15.'],
-    creu: ['Les línies de cota es creuen', 'La cota curta (40) ha d\'anar més a prop de la peça i la llarga (120), més enfora.'],
-  };
-  const B = {alt: 'La cota 40 de la dreta és correcta: va des de la vora fins al centre del forat.', tot: 'Aquest 120 és correcte: és la mesura total i només hauria de sortir aquí.'};
-  let trob = new Set(), corr = false;
-  function dib() {
-    const c = k => corr ? '#000' : trob.has(k) ? V : '#000';
-    const zona = (k, bx, by, w, h, t) => `<g class="err" tabindex="0" role="button" aria-label="${t}" data-k="${k}"><rect x="${bx}" y="${by}" width="${w}" height="${h}" fill="${!corr && trob.has(k) ? '#f4cccc' : '#fff'}" fill-opacity="${!corr && trob.has(k) ? .6 : 0}"/>`;
-    const y40 = corr ? 334 : 384, y120 = corr ? 384 : 334;
+  function dib(be) {
+    const c = be ? '#000' : V, y40 = be ? 334 : 384, y120 = be ? 384 : 334, px = x(105) + 15 * u * .707, py = y(65) - 15 * u * .707;
+    const n = (cx, cy, k) => be ? '' : `<circle cx="${cx}" cy="${cy}" r="15" fill="${V}"/>` + SV.t(cx, cy + 6, k, {fs: 18, c: '#fff'});
     let h = '<rect width="560" height="420" fill="#fff"/>' + `<path d="M${x(0)} ${y(0)}H${x(120)}V${y(65)}A${15 * u} ${15 * u} 0 0 0 ${x(105)} ${y(80)}H${x(0)}Z" fill="#f7f0e4" stroke="#000" stroke-width="3"/><circle cx="${x(40)}" cy="${y(40)}" r="${8 * u}" fill="#fff" stroke="#000" stroke-width="3"/>` + eixos(x(40), y(40), 32);
-    if (!corr) h += zona('rep', x(0), 38, 300, 42, 'Cota 120 de dalt') + cH(x(0), x(120), 62, y(80), '120', {c: c('rep'), ref2: y(65)}) + '</g>';
-    h += zona('mm', 60, y(80), 44, 200, 'Cota 80 de l\'esquerra') + cV(y(80), y(0), 88, x(0), corr ? '80' : '80 mm', {c: c('mm')}) + '</g>';
-    h += zona('tot', x(0) + 104, y120 - 22, 196, 34, 'Cota 120 de baix') + cH(x(0), x(120), y120, y(0), '120', corr ? {} : {tx: x(70)}) + '</g>';
-    h += zona('creu', x(0) - 4, y40 - 24, 108, 36, 'Cota 40 de baix') + linia(x(40), y(40) + 32, x(40), y(0) + 3, c('creu'), 1.2) + cH(x(0), x(40), y40, y(0), '40', {c: c('creu')}) + '</g>';
-    const d = c('dia'), r = c('rad');
-    h += zona('dia', 238, 134, 110, 58, 'Cota del forat') + linia(x(40) + 14, y(40) - 14, 288, 158, d, 1.2) + linia(288, 158, 332, 158, d, 1.2) + punta(x(40) + 14, y(40) - 14, Math.atan2(28, x(40) + 14 - 288), d) + SV.t(310, 152, corr ? 'Ø16' : '16', {c: d, fs: 17}) + '</g>';
-    const px = x(105) + 15 * u * .707, py = y(65) - 15 * u * .707;
-    h += zona('rad', 418, 76, 90, 42, 'Cota de la cantonada') + linia(px, py, 446, 100, r, 1.2) + linia(446, 100, 486, 100, r, 1.2) + punta(px, py, Math.atan2(py - 100, px - 446), r) + SV.t(468, 94, corr ? 'R15' : '15', {c: r, fs: 17}) + '</g>';
-    h += zona('alt', 462, y(40), 44, 100, 'Cota 40 de la dreta') + linia(x(40) + 32, y(40), x(120) + 3, y(40), '#000', 1, '9 3 2 3') + cV(y(40), y(0), 486, x(120), '40', {}) + '</g>';
-    $('#svgErr').innerHTML = h;
-    $$('#svgErr .err').forEach(g => { g.addEventListener('click', () => clic(g.dataset.k)); teclat(g); });
+    if (!be) h += cH(x(0), x(120), 62, y(80), '120', {c, ref2: y(65)});
+    h += cV(y(80), y(0), 88, x(0), be ? '80' : '80 mm', {c}) + cH(x(0), x(120), y120, y(0), '120', be ? {} : {tx: x(70)});
+    h += linia(x(40), y(40) + 32, x(40), y(0) + 3, c, 1.2) + cH(x(0), x(40), y40, y(0), '40', {c});
+    h += linia(x(40) + 14, y(40) - 14, 288, 158, c, 1.2) + linia(288, 158, 332, 158, c, 1.2) + punta(x(40) + 14, y(40) - 14, Math.atan2(28, x(40) + 14 - 288), c) + SV.t(310, 152, be ? 'Ø16' : '16', {c, fs: 17});
+    h += linia(px, py, 446, 100, c, 1.2) + linia(446, 100, 486, 100, c, 1.2) + punta(px, py, Math.atan2(py - 100, px - 446), c) + SV.t(468, 94, be ? 'R15' : '15', {c, fs: 17});
+    h += linia(x(40) + 32, y(40), x(120) + 3, y(40), '#000', 1, '9 3 2 3') + cV(y(40), y(0), 486, x(120), '40', {});
+    return h + n(330, 38, 1) + n(48, 200, 2) + n(352, 152, 3) + n(508, 94, 4) + n(258, 380, 5);
   }
-  function llista() { $('#erN').textContent = `Errors trobats: ${trob.size} de 5`; $('#erL').innerHTML = [...trob].map(k => `<li>${E[k][0]}.</li>`).join(''); }
-  function clic(k) {
-    if (corr) return;
-    if (E[k]) { trob.add(k); $('#erOut').innerHTML = `<b style="color:${OK}">✔ Error trobat.</b> ${E[k][1]}` + (trob.size === 5 ? ' <b>Els has trobat tots!</b>' : ''); } else $('#erOut').innerHTML = `<b>✘ Aquesta està bé.</b> ${B[k]}`;
-    dib(); llista(); const g = $(`#svgErr [data-k="${k}"]`); if (g) g.focus({preventScroll: true});
-  }
-  const ini = () => { trob = new Set(); corr = false; $('#erC').setAttribute('aria-pressed', false); $('#erOut').textContent = 'Clica una cota que et sembli incorrecta.'; dib(); llista(); };
-  $('#erC').addEventListener('click', () => { corr = !corr; $('#erC').setAttribute('aria-pressed', corr); $('#erOut').textContent = corr ? 'Així queda el plànol sense errors: 6 cotes i cap de repetida.' : 'Clica una cota que et sembli incorrecta.'; dib(); });
-  $('#erR').addEventListener('click', ini); ini();
+  $('#svgErr').innerHTML = dib(false); $('#svgBe').innerHTML = dib(true);
 })();
 
 /* ---------- 4.3 Gantt ---------- */
 (() => {
-  const T = [['Investigació', 1, 0], ['Disseny i plànols', 1, 0, 0], ['Construcció', 2, 2, 1], ['Proves i millores', 1, 3, 2], ['Prova final', 1, 6, 3], ['Anàlisi i exposició', 1, 5, 4], ['Diari i memòria', 7, 0]];
+  const T = [['Investigació', 1, 0], ['Disseny i plànols', 1, 1, 0], ['Construcció', 2, 2, 1], ['Proves i millores', 1, 4, 2], ['Prova final', 1, 5, 3], ['Anàlisi i exposició', 1, 6, 4], ['Diari i memòria', 7, 0]];
   function pinta(foc) {
     const err = [];
     T.forEach(([n, d, s, dep], i) => { T[i].mal = false; if (dep !== undefined) { const fi = T[dep][2] + T[dep][1]; if (s < fi) { T[i].mal = true; err.push(`«${n}» no pot començar fins que acabi «${T[dep][0]}».`); } } });
@@ -1624,7 +1544,7 @@ guiat('#guiaAco', [
 /* ---------- 4.4 Kanban ---------- */
 (() => {
   const T = [['Serrar els 12 llistons', 1], ['Fer els escaires de cartó', 1], ['Encolar l\'estructura', 0], ['Posar les gomes', 0], ['Cercar els preus', 0], ['Acabar el plànol', 2]];
-  let msg = 'Prova de començar una tercera tasca.';
+  let msg = 'Aquest equip té dues tasques en curs: fins que no n\'acabi una, no en pot començar cap més.';
   function pinta(foc) {
     $('#kan').innerHTML = ['Per fer', 'En curs (màx. 2)', 'Fet'].map((n, c) => `<div${c === 2 ? ' class="fet"' : ''}><h4>${n}</h4>${T.map((t, i) => t[1] === c ? `<button type="button" data-i="${i}">${t[0]}</button>` : '').join('')}</div>`).join('');
     $('#kaOut').innerHTML = msg;
@@ -1640,31 +1560,6 @@ guiat('#guiaAco', [
 /* ---------- 5.1 Croquis del full de processos ---------- */
 $('#pcA').innerHTML = caixa(34, 42, 146, 12, {f: FU, sw: 1.8}) + cH(34, 180, 22, 42, '240', {fs: 13, L: 8, w: 2.6}) + linia(31, 42, 14, 42, '#000', 1) + linia(31, 54, 14, 54, '#000', 1) + linia(20, 32, 20, 64, '#000', 1) + punta(20, 42, Math.PI / 2, '#000', 7, 2.4) + punta(20, 54, -Math.PI / 2, '#000', 7, 2.4) + SV.t(28, 70, '10', {fs: 12, a: 'start'});
 $('#pcB').innerHTML = `<path d="M70 20V74H124Z" fill="${FU}" stroke="#000" stroke-width="1.8"/>` + cV(20, 74, 50, 70, '40', {fs: 13, L: 8, w: 2.6}) + cH(70, 124, 95, 74, '40', {fs: 13, L: 8, w: 2.6});
-
-/* ---------- 6.2 Preu unitari ---------- */
-(() => {
-  function pinta() {
-    const p = +$('#puP').value, n = +$('#puN').value, g = +$('#puG').value;
-    if (!(p >= 0 && n > 0 && g >= 0)) { $('#puOut').textContent = 'Escriu un preu i un nombre d\'unitats més gran que 0.'; return; }
-    $('#puOut').innerHTML = K(`${tx('Preu unitari')}=\\dfrac{${nT(p, 2)}}{${nT(n)}}=${nT(p / n, 4)}\\ ${tx('€')}`, `${tx('Preu de l\'ítem')}=${nT(g)}\\cdot ${nT(p / n, 4)}=\\boxed{${(p / n * g).toFixed(2).replace('.', '{,}')}\\ ${tx('€')}}`);
-  }
-  ['P', 'N', 'G'].forEach(k => $('#pu' + k).addEventListener('input', pinta)); pinta();
-})();
-
-guiat('#guiaPre', [
-  ['Llista', 'Feim la llista d\'ítems', 1, '<p>Repassam el <b>full de processos</b> i apuntam tots els materials i les eines, amb el nom tècnic i la mida. El cartó és reutilitzat, però també hi va.</p>'],
-  ['Quantitats', 'Quant se\'n gasta?', 2, '<p>12 llistons de 24 cm:</p><div data-tex="12\\cdot 0{,}24\\ \\text{m}=2{,}88\\ \\text{m}"></div><p>I també 8 gomes, 20 g de cola, 1 capsa de cartó i 1 serra.</p>'],
-  ['Preus', 'Cercam els preus unitaris', 3, '<p>Han de ser preus <b>reals</b>, amb l\'enllaç. Si es ven per paquets, es divideix:</p><div data-tex="\\dfrac{2{,}50\\ €}{100\\ \\text{gomes}}=0{,}025\\ €"></div><div data-tex="\\dfrac{3{,}50\\ €}{250\\ \\text{g}}=0{,}014\\ €/\\text{g}"></div>'],
-  ['Preu de cada ítem', 'Quantitat per preu unitari', 4, '<p>S\'escriu la fórmula una vegada, <b>=B2*C2</b>, i s\'arrossega cap avall.</p><div data-tex="2{,}88\\cdot 0{,}80=2{,}304\\rightarrow 2{,}30\\ €"></div><div data-tex="8\\cdot 0{,}025=0{,}20\\ €"></div>'],
-  ['Total', 'Sumam amb una fórmula', 5, '<p><b>=SUMA(D2:D6)</b></p><div data-tex="2{,}30+0{,}20+0{,}28+0+9{,}50=\\boxed{12{,}28\\ €}"></div><p>Els materials valen <b>2,78 €</b>. La serra s\'ha de posar, però es pot indicar a les observacions que <b>ja és al taller</b>.</p>'],
-], k => {
-  const C = [10, 196, 262, 346, 430], R = [['Llistó de pi 10 × 10', '2,88', '0,80 €', '2,30 €'], ['Goma elàstica', '8', '0,025 €', '0,20 €'], ['Cola blanca', '20', '0,014 €', '0,28 €'], ['Capsa de cartó', '1', '0 €', '0 €'], ['Serra de costelles', '1', '9,50 €', '9,50 €']];
-  let h = '<rect width="440" height="320" fill="#fff"/>'; const y0 = 44, H = 36, col = n => k === n ? '#fff2cc' : '#fff';
-  ['A', 'B', 'C', 'D'].forEach((l, i) => { h += SV.t((C[i] + C[i + 1]) / 2, 36, l, {fs: 14, fw: 400, c: GR}) + `<rect x="${C[i]}" y="${y0}" width="${C[i + 1] - C[i]}" height="${H}" fill="${V}" stroke="#000"/>` + SV.t((C[i] + C[i + 1]) / 2, y0 + 24, ['Ítem', 'Quant.', 'Preu un.', 'Preu'][i], {fs: 15, c: '#fff'}); });
-  R.forEach((r, j) => r.forEach((t, i) => { const y = y0 + H * (j + 1); h += `<rect x="${C[i]}" y="${y}" width="${C[i + 1] - C[i]}" height="${H}" fill="${col(i + 1)}" stroke="#666"/>`; if (k > i) h += SV.t(i ? C[i + 1] - 8 : C[0] + 8, y + 24, t, {a: i ? 'end' : 'start', fs: 15, fw: i ? 700 : 400}); }));
-  const y = y0 + H * 6; h += `<rect x="${C[0]}" y="${y}" width="${C[3] - C[0]}" height="${H}" fill="#fbe4e4" stroke="#000"/><rect x="${C[3]}" y="${y}" width="${C[4] - C[3]}" height="${H}" fill="${k === 5 ? '#ffd966' : '#fbe4e4'}" stroke="#000"/>` + SV.t(C[3] - 8, y + 24, 'Total', {a: 'end', fs: 16}); if (k === 5) h += SV.t(C[4] - 8, y + 24, '12,28 €', {a: 'end', fs: 16, c: V});
-  return h;
-});
 
 /* ---------- 6.3 Full de càlcul ---------- */
 (() => {
