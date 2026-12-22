@@ -40,13 +40,15 @@
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
-  .fila{flex:1;display:flex;align-items:center;gap:13px;min-height:37px;border:0;border-top:1px solid #d9d9d9;background:#fff;padding:0 18px 0 3vw;text-align:left;font-size:18px;line-height:1.15;cursor:pointer;transition:padding .15s}
-  .fila i{flex:none;width:28px;font-style:normal;font-weight:700;font-size:19px;color:var(--s);text-align:center}
+  .fila{flex:1;display:flex;align-items:center;gap:16px;min-height:37px;border:0;border-top:1px solid #d9d9d9;background:#fff;padding:0 18px 0 3vw;text-align:left;font-size:18px;line-height:1.15;cursor:pointer;transition:padding .15s}
+  .fila i{flex:none;width:30px;height:28px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+  /* Número: un botonet amb ombra, com els del menú de les unitats */
+  .fila .num{border:var(--bt) solid var(--ink);background:#fff;color:var(--c);font-weight:700;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+  .fila .ico{margin-left:auto}
   .fila img{display:none}
   .fila:hover{background:var(--t)}
   .fila:focus-visible{outline-offset:-4px}
   .fila[aria-expanded=true]{background:var(--s);color:#fff;font-weight:700;padding-left:calc(3vw + 12px)}
-  .fila[aria-expanded=true] i{color:#fff}
   .escena{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--t)}
   .escena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .4s,transform .8s}
   .escena>img.vista{opacity:1;transform:none}
@@ -101,8 +103,11 @@
     .llista,.llista li{display:block}
     .fila{width:100%;min-height:78px;padding:0 0 0 16px;border-top:var(--bt) solid var(--ink);font-size:19px}
     .fila[aria-expanded=true]{padding:0 16px}
-    .fila i{font-size:23px;width:32px}
+    .fila i{width:42px;height:40px;font-size:27px}
+    .fila .num{font-size:21px;box-shadow:3px 3px 0 var(--ink)}
+    .fila .ico{width:30px;font-size:25px}
     .fila img{display:block;flex:none;margin-left:auto;width:118px;height:76px;object-fit:cover;border-left:var(--bt) solid var(--ink)}
+    .fila .ico+img{margin-left:0}
     .fila[aria-expanded=true] img{display:none}
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
@@ -172,7 +177,7 @@ const unitats = [
     icona: "🚦", fitxer: "simuladors/s4/unitat-sistemes-automatics.html", foto: "../../simuladors/s4/unitat-sistemes-automatics/cap-inici.jpg" },
   { udp: 7, titol: "Robòtica", curt: "Robòtica",
     text: "Els robots solden cotxes, netegen el terra de casa i exploren Mart. Veuràs com és un robot per dins, com es mou i com es programa, i quines normes ha de complir per treballar al costat de les persones.",
-    icona: "🤖", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg" },
+    icona: "🦾", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg" },
   { udp: 9, titol: "Intel·ligència artificial", curt: "Intel·ligència artificial",
     text: "Et recomana cançons, tradueix textos i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
     icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg", extra: ["debat", "Debat"] },
@@ -214,7 +219,7 @@ const fitxa = u => {
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
 const foto = u => "img/" + esc(u.foto);
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament) /, ""));
-const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena"><i aria-hidden="true">${u.projecte ? u.icona : u.udp}</i><span>${curt(u)}</span><img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
+const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = unitats.filter(u => !u.projecte).map(fila).join("") + `<li class="sep">Projectes i desafiaments</li>` + unitats.filter(u => u.projecte).map(fila).join("");
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>`;
 const boto = u => document.getElementById("fila-" + u.udp);
