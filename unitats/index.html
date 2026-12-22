@@ -231,13 +231,16 @@ const unitats = [
     fitxer: "simuladors/s4/unitat-reedificam.html", foto: "foto-reedificam.jpg" },
   { udp: "MEET Robotics", projecte: true, titol: "Projecte MEET Robotics - Robots amb mBot2", curt: "Projecte MEET Robotics",
     text: "Programa des de zero dos robots mBot2 perquè juguin tots sols, amb sensors, pinça i IA.",
-    fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "foto-meet-robotics.jpg" },
+    fitxer: "simuladors/s4/unitat-meet-robotics.html", foto: "foto-meet-robotics.jpg", senseRepas: true, extra: [] },
+  { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "Desafiament CanSat - Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
+    text: "Dissenya, construeix, programa i llança un satèl·lit de la mida d'una llauna de refresc.",
+    fitxer: "simuladors/s4/unitat-cansat.html", foto: "foto-cansat.jpg", senseRepas: true, extra: ["informes", "Informes"] },
   { udp: "Mecano-electric", projecte: true, titol: "Projecte Sistema mecano-elèctric - Ascensor, cinta o pont", curt: "Projecte Mecano-elèctric",
     text: "Construeix i solda una maqueta amb motor que es mou en els dos sentits i s'atura tota sola.",
     fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "foto-mecano-electric.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
 ];
 const ARREL = "../";
-const nomU = u => u.projecte ? "Projecte" : "UdP " + u.udp;
+const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
 
 const cor = [0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0];
 const dibuixos = {
@@ -269,11 +272,11 @@ const info = u => {
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span><h2>${esc(u.titol)}</h2><p>${esc(u.text)}</p>
     ${(u.apartats || []).length ? `<ol class="apartats">${u.apartats.map((a, i) => `<li><a href="${h}#a${i + 1}"><i>${i + 1}</i>${esc(a)}</a></li>`).join("")}</ol>` : ""}
-    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a></div>`;
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${(u.extra || ["", "Lliurables"])[1]}</a>`}</div>`;
 };
 caixa.innerHTML = unitats.map(u => `<section class="u" id="udp-${u.udp}" aria-label="${nomU(u)} - ${esc(u.titol)}">
   <div class="foto">${u.foto ? `<img src="img/${esc(u.foto)}" alt="">` : dibuixos[u.dibuix] || ""}</div>
-  <button class="tapa" type="button" aria-expanded="false" aria-label="${nomU(u)} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.projecte ? "P" : u.udp}</span></button>
+  <button class="tapa" type="button" aria-expanded="false" aria-label="${nomU(u)} - ${esc(u.titol)}"><span class="nom">${esc(u.curt)}</span><span class="num${u.llesta ? "" : " pre"}">${u.projecte ? (u.tipus || "P")[0] : u.udp}</span></button>
   <div class="info"><div class="dins">${info(u)}</div><button class="tanca" type="button" aria-label="Tanca: ${nomU(u)}" title="Tanca">✕</button></div></section>`).join("");
 const seccio = u => document.getElementById("udp-" + u.udp);
 
