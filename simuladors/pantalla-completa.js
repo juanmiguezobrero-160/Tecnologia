@@ -23,6 +23,10 @@
     bq.src = new URL('lib/bloqueig.js', scriptSrc).href;
     bq.dataset.inici = portal;
     doc.head.appendChild(bq);
+    /* Peu amb la llicència */
+    var ll = doc.createElement('script');
+    ll.src = new URL('lib/llicencia.js', scriptSrc).href;
+    doc.head.appendChild(ll);
   }
   var dinsIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 
