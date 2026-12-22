@@ -13,10 +13,13 @@ def un(s, a, b):
 
 for o in ('lib/unitat.css', 'lib/unitat.js', 'pantalla-completa.js'):
     shutil.copy(S + o, LF + 'lib/')
-# El progrés d'aquesta web no s'ha de barrejar amb el de la web estàndard
+# En aquesta web no es desa el punt on s'ha deixat la unitat
 u = open(LF + 'lib/unitat.js', encoding='utf-8').read()
-assert "'s4-progres'" in u
-open(LF + 'lib/unitat.js', 'w', encoding='utf-8').write(u.replace("'s4-progres'", "'facil-progres'"))
+if 's4-progres' in u:
+    i = u.index('  /* Progrés:')
+    u = un(u[:i] + u[u.index('  const canvia = ', i):], 'posa(); desa();', 'posa();')
+assert 'localStorage' not in u
+open(LF + 'lib/unitat.js', 'w', encoding='utf-8').write(u)
 for t in sorted(glob.glob(LF + 'textos/unitat-*.js')):
     n = os.path.basename(t)[:-3]
     s = open(S + f's4/{n}.html', encoding='utf-8').read()
