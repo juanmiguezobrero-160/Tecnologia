@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>UdP 11 - Tecnologia sostenible (S4)</title>
-<meta name="description" content="Unitat interactiva de 4t d'ESO: tecnologia sostenible amb teoria, simuladors, exercicis per apartat, exercicis de repàs i una activitat lliurable.">
+<title>UdP 11 - Energia i sostenibilitat (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: impacte, cicle de vida, materials i energia, amb teoria, simuladors, exercicis per apartat, exercicis de repàs i una activitat lliurable.">
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
 <script src="../lib/katex/katex.min.js"></script>
+<script>
+/* Els apartats 5, 6 i 7 d'aquesta unitat ara són a la UdP 12: els enllaços antics hi porten */
+(function () {
+  function vell() {
+    const h = location.hash.slice(1), m = /^([ae])([567])(-.*)?$/.exec(h);
+    if (h === 'a3-acc') location.replace('unitat-ciutats-segle-xxi.html#a3-acc');
+    else if (m) location.replace('unitat-ciutats-segle-xxi.html#a' + (m[2] - 4) + (m[1] === 'a' && m[3] || ''));
+  }
+  vell(); addEventListener('hashchange', vell);
+})();
+</script>
 <style>
 :root{color-scheme:only light;
   --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
@@ -672,17 +683,14 @@ sub,sup{font-size:72%;line-height:0}
 </svg>
 <main class="full">
 <img class="logo" src="unitat-tecnologia-sostenible/logo-s4.png" width="534" height="138" alt="Tecnologia S4">
-<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 11 - Tecnologia sostenible</td></tr></table>
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 11 - Energia i sostenibilitat</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Impacte</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Cicle de vida</a></li>
-  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Materials i disseny</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Materials</a></li>
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Energia</a></li>
-  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Bioclimàtica</a></li>
-  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Transport</a></li>
-  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Comunitat</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
 </ul></nav>
@@ -691,8 +699,8 @@ sub,sup{font-size:72%;line-height:0}
 <section class="vista" id="v-inici" data-vista="inici">
   <div class="portada">
     <div>
-      <h2 class="sec"><b>Tecnologia</b> sostenible</h2>
-      <p class="callout">Tot el que fabricam deixa petjada. <span>En aquesta unitat aprendràs a mesurar-la i a reduir-la: triaràs materials, calcularàs l'energia que perd una paret, dissenyaràs l'ombra d'una finestra i compararàs maneres de moure't.</span></p>
+      <h2 class="sec"><b>Energia</b> i sostenibilitat</h2>
+      <p class="callout">Tot el que fabricam deixa petjada. <span>En aquesta unitat aprendràs a mesurar-la i a reduir-la: seguiràs la vida d'un producte, triaràs materials, aprofitaràs bé un tauler i calcularàs quantes plaques solars necessita una casa.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -705,16 +713,14 @@ sub,sup{font-size:72%;line-height:0}
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
-    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>6 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>El racó de reparació, amb tres itineraris.</span></a>
   </div>
   <details class="curr"><summary>Sabers bàsics i criteris d'avaluació de la unitat (LOMLOE, Illes Balears)</summary>
     <table class="taula"><tr><th>Saber bàsic</th><th>Apartats</th><th>Criteris</th></tr>
       <tr><td><b>A.</b> Cicle de vida d'un producte i les seves fases. Selecció de materials segons les propietats o els requisits</td><td>2 i 3</td><td>2.1</td></tr>
-      <tr><td><b>D.</b> Sostenibilitat i accessibilitat en la selecció de materials i en el disseny de processos, productes i sistemes</td><td>1, 2 i 3</td><td>2.1 i 6.1</td></tr>
-      <tr><td><b>D.</b> Arquitectura bioclimàtica i sostenible. Estalvi energètic en edificis</td><td>4 i 5</td><td>6.2</td></tr>
-      <tr><td><b>D.</b> Transport i sostenibilitat</td><td>6</td><td>6.2</td></tr>
-      <tr><td><b>D.</b> Comunitats obertes, voluntariat tecnològic i projectes de servei a la comunitat</td><td>7</td><td>6.3</td></tr>
+      <tr><td><b>D.</b> Sostenibilitat en la selecció de materials i en el disseny de processos, productes i sistemes</td><td>1, 2 i 3</td><td>2.1 i 6.1</td></tr>
+      <tr><td><b>D.</b> Estalvi energètic en edificis</td><td>4</td><td>6.2</td></tr>
     </table>
     <p class="mini">El criteri 5.1 (resoldre tasques amb eines digitals) es treballa amb els simuladors de tota la unitat.</p>
   </details>
@@ -749,8 +755,8 @@ sub,sup{font-size:72%;line-height:0}
     <svg class="venn" viewBox="0 0 440 332" role="img" aria-label="Tres cercles que se superposen: ambiental, social i econòmic. La zona comuna és la sostenibilitat"><g stroke="#000" stroke-width="3"><circle cx="220" cy="118" r="108" fill="#b6d7a8" fill-opacity=".75"/><circle cx="160" cy="216" r="108" fill="#f4cccc" fill-opacity=".75"/><circle cx="280" cy="216" r="108" fill="#fff2cc" fill-opacity=".75"/></g><g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" font-weight="700" font-size="19"><text x="220" y="66">Ambiental</text><text x="112" y="250">Social</text><text x="330" y="250">Econòmic</text><g font-size="13" font-weight="400"><text x="153" y="154">habitable</text><text x="287" y="154">viable</text><text x="220" y="272">equitatiu</text></g><text x="220" y="194" fill="#990000" font-size="14.5">Sostenible</text></g></svg>
     <table class="taula"><tr><th>Pilar</th><th>Pregunta que ens hem de fer</th></tr><tr><td class="tip">Ambiental</td><td>Quins recursos gasta i què contamina?</td></tr><tr><td class="tip">Social</td><td>Qui ho fabrica, en quines condicions, i qui ho pot utilitzar?</td></tr><tr><td class="tip">Econòmic</td><td>És rendible i crea feina a llarg termini?</td></tr></table>
   </div>
-  <p class="txt" style="margin-top:14px">L'ONU ho concreta en els 17 <b>Objectius de Desenvolupament Sostenible</b> (ODS) de l'Agenda 2030. Aquesta unitat en treballa sobretot quatre:</p>
-  <div class="ods"><div style="--o:#8a6100"><b>7</b><span>Energia neta i assequible</span></div><div style="--o:#a34e00"><b>11</b><span>Ciutats i comunitats sostenibles</span></div><div style="--o:#7f5a1c"><b>12</b><span>Consum i producció responsables</span></div><div style="--o:#3f7e44"><b>13</b><span>Acció pel clima</span></div></div>
+  <p class="txt" style="margin-top:14px">L'ONU ho concreta en els 17 <b>Objectius de Desenvolupament Sostenible</b> (ODS) de l'Agenda 2030. Aquesta unitat en treballa sobretot tres:</p>
+  <div class="ods" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div style="--o:#8a6100"><b>7</b><span>Energia neta i assequible</span></div><div style="--o:#7f5a1c"><b>12</b><span>Consum i producció responsables</span></div><div style="--o:#3f7e44"><b>13</b><span>Acció pel clima</span></div></div>
 
   <h3 class="sub" id="a1-pet">1.3. La petjada de carboni</h3>
   <p class="def">La <b>petjada de carboni</b> és la quantitat de gasos d'efecte hivernacle que provoca una activitat o un producte. Es mesura en <b>kg de CO₂ equivalent</b> (kg CO₂e), que suma tots els gasos en una sola unitat.</p>
@@ -829,7 +835,7 @@ sub,sup{font-size:72%;line-height:0}
 
 <!-- ================= 3 ================= -->
 <section class="vista" id="v-a3" data-vista="a3" hidden>
-  <h2 class="sec"><span class="num">3.</span> <b>Materials</b> i disseny per a tothom</h2>
+  <h2 class="sec"><span class="num">3.</span> <b>Materials</b> sostenibles</h2>
   <h3 class="sub" id="a3-mat">3.1. Quan és sostenible un material?</h3>
   <p class="txt">Primer ha de servir per a la seva funció: resistència, pes, aïllament... Entre els que compleixen, triam el que té menys impacte en els <b>tres pilars</b>.</p>
   <table class="taula"><tr><th>Punt de vista</th><th>Un material sostenible...</th></tr><tr><td class="tip">Ambiental</td><td>És natural, reciclat o reciclable, no és tòxic, ve de prop i es produeix amb poca aigua i energia.</td></tr><tr><td class="tip">Social</td><td>S'obté respectant els drets de les persones que hi treballen: sou just i condicions segures.</td></tr><tr><td class="tip">Econòmic</td><td>És assequible, encara que sigui a llarg termini, i crea feina a la zona.</td></tr></table>
@@ -869,24 +875,7 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <h3 class="sub" id="a3-acc">3.4. Accessibilitat: dissenyar per a tothom</h3>
-  <p class="def">Un producte o un espai és <b>accessible</b> si el pot utilitzar <b>tothom</b>, també les persones amb una discapacitat física, sensorial o cognitiva. Es pensa <b>des del principi</b>: adaptar-lo després és més car.</p>
-  <div class="grid2">
-    <ul class="txt"><li><b>Mobilitat</b>: rampes, portes amples, botons a una altura còmoda.</li><li><b>Visió</b>: bon contrast, lletra gran, relleu o braille, avisos sonors.</li><li><b>Audició</b>: subtítols, avisos amb llum o vibració.</li><li><b>Comprensió</b>: instruccions curtes, icones clares, una acció a cada pas.</li></ul>
-    <div class="fx"><div data-tex="\text{pendent}\,(\%)=\dfrac{h}{L}\times 100"></div><ul class="llegenda"><li><b>h</b>: altura que ha de pujar la rampa</li><li><b>L</b>: llargada en horitzontal, en la mateixa unitat</li></ul></div>
-  </div>
-  <div class="lab" id="labRam">
-    <div class="esc net"><svg id="svgRam" viewBox="0 0 480 250" role="img" aria-label="Rampa amb una persona en cadira de rodes"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La rampa accessible</p>
-      <label class="lliscador">Altura, h <input type="range" id="ramH" min="10" max="60" step="1" value="24"><output id="ramHo"></output></label>
-      <label class="lliscador">Llargada, L <input type="range" id="ramL" min="1" max="9" step="0.1" value="2.5"><output id="ramLo"></output></label>
-      <table class="taula petita"><tr><th>Llargada de la rampa</th><th>Pendent màxim</th></tr><tr id="ramT0"><td>Menys de 3 m</td><td>10 %</td></tr><tr id="ramT1"><td>De 3 m a menys de 6 m</td><td>8 %</td></tr><tr id="ramT2"><td>6 m o més</td><td>6 %</td></tr></table>
-      <div class="passos" id="ramOut"></div>
-      <p class="mini">Límits dels itineraris accessibles segons el Codi Tècnic de l'Edificació (DB-SUA). Cap tram pot passar de 9 m.</p>
-    </div>
-  </div>
-  <div data-exs="e3:1-5" data-apt="3"></div>
+  <div data-exs="e3:1-3" data-apt="3"></div>
   <div data-quiz="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
@@ -938,195 +927,33 @@ sub,sup{font-size:72%;line-height:0}
   <div class="guiat" id="guiaFV" data-guia="Resolució d'una instal·lació fotovoltaica d'autoconsum"></div>
   <div data-exs="e4:1-6" data-apt="4"></div>
   <div data-quiz="a4"></div>
-  <div class="segapt" data-ant="a3" data-seg="a5"></div>
-</section>
-
-<!-- ================= 5 ================= -->
-<section class="vista" id="v-a5" data-vista="a5" hidden>
-  <h2 class="sec"><span class="num">5.</span> <b>Arquitectura</b> bioclimàtica</h2>
-  <p class="def">L'<b>arquitectura bioclimàtica</b> dissenya els edificis segons el <b>clima i l'entorn</b> per aconseguir confort gastant el <b>mínim d'energia</b>. Abans d'afegir màquines, aprofita el sol, l'ombra, l'aire i la inèrcia dels murs.</p>
-  <h3 class="sub" id="a5-casa">5.1. Una casa bioclimàtica a Mallorca</h3>
-  <p class="txt">Toca els números del dibuix, o els botons, per veure què fa cada element.</p>
-  <div class="lab" id="labCasa">
-    <div class="esc net"><svg id="svgCasa" viewBox="0 0 520 360" role="group" aria-label="Secció d'una casa bioclimàtica amb set elements numerats"></svg></div>
-    <div class="pan" aria-live="polite">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora - Els set recursos</p>
-      <div class="casb" id="casB"></div>
-      <h4 class="vidt" id="casT"></h4><p id="casD"></p><p class="nota" id="casE" style="margin:0"></p>
-    </div>
-  </div>
-  <div class="grid4">
-    <div class="targ"><h4>Pèrgola amb plantes</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-pergola.jpg" alt="Planta enfiladissa amb flors damunt una pèrgola blanca" width="900" height="600"></figure><div class="cos"><p>Si és de <b>fulla caduca</b>, dona ombra a l'estiu i deixa passar el sol a l'hivern.</p></div></div>
-    <div class="targ"><h4>Lames i persianes</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-lames.jpg" alt="Lames horitzontals d'una persiana" width="900" height="600"></figure><div class="cos"><p>La <b>persiana mallorquina</b> atura el sol i deixa passar l'aire.</p></div></div>
-    <div class="targ"><h4>Aïllament</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-paret.jpg" alt="Parets de fusta en construcció, amb l'aïllament col·locat entre els muntants" width="900" height="600"></figure><div class="cos"><p>Omple els murs i la coberta de materials que <b>frenen la calor</b>.</p></div></div>
-    <div class="targ"><h4>Coberta verda</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-coberta.jpg" alt="Edifici amb la coberta plena de vegetació i plaques solars" width="900" height="600"></figure><div class="cos"><p>La terra i les plantes <b>aïllen</b>, retenen la pluja i refresquen.</p></div></div>
-  </div>
-
-  <h3 class="sub" id="a5-sol" style="margin-top:22px">5.2. L'orientació sud i el ràfec</h3>
-  <p class="txt">A migdia el sol és al sud: <b>molt alt a l'estiu</b> i <b>baix a l'hivern</b>. Un sortint damunt la finestra (un <b>ràfec</b>) ho aprofita: fa ombra a l'estiu i deixa entrar el sol a l'hivern, sense gastar gens d'energia.</p>
-  <div class="lab" id="labSol">
-    <div class="esc net"><svg id="svgSol" viewBox="0 0 480 360" role="img" aria-label="Secció d'una finestra al sud amb un ràfec i els raigs del sol a migdia"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - L'ombra a Palma, a migdia</p>
-      <label class="lliscador">Dia 21 de... <input type="range" id="solM" min="0" max="11" value="5"><output id="solMo"></output></label>
-      <label class="lliscador">Ràfec, d <input type="range" id="solD" min="0" max="150" step="5" value="60"><output id="solDo"></output></label>
-      <label class="lliscador">Altura de la finestra <input type="range" id="solV" min="80" max="220" step="10" value="150"><output id="solVo"></output></label>
-      <div class="passos" id="solOut"></div>
-      <p class="mini">El ràfec és just damunt la finestra. Migdia solar, latitud 39,6° N.</p>
-    </div>
-  </div>
-  <div class="fx"><div data-tex="s=d\,\tan\alpha"></div><ul class="llegenda"><li><b>s</b>: altura d'ombra sota el ràfec</li><li><b>d</b>: sortint del ràfec</li><li><b>α</b>: altura del sol, en graus</li></ul></div>
-
-  <h3 class="sub" id="a5-mur">5.3. Quanta calor perd una paret?</h3>
-  <p class="txt">La calor passa sempre del costat calent al fred. La <b>transmitància tèrmica</b> (U) diu amb quina facilitat ho fa: <b>com més petita, millor aïlla</b> la paret.</p>
-  <div class="grid2">
-    <div class="fx"><div data-tex="\dot Q=U\,S\,\Delta T"></div><ul class="llegenda"><li><b>Q̇</b>: calor que es perd cada segon, en W</li><li><b>U</b>: transmitància, en W/(m² K)</li><li><b>S</b>: superfície, en m²</li><li><b>ΔT</b>: diferència de temperatura, en °C o K</li></ul></div>
-    <div class="fx"><div data-tex="U=\dfrac{1}{0{,}17+\dfrac{e_1}{\lambda_1}+\dfrac{e_2}{\lambda_2}}"></div><ul class="llegenda"><li><b>e</b>: gruix de cada capa, en m</li><li><b>λ</b>: conductivitat, en W/(m K)</li><li><b>0,17</b>: resistència de l'aire als dos costats</li></ul></div>
-  </div>
-  <div class="lab" id="labMur">
-    <div class="esc net"><svg id="svgMur" viewBox="0 0 480 320" role="img" aria-label="Secció d'una paret amb l'aïllament i la calor que hi passa"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Aïlla la paret</p>
-      <div class="fila" style="margin:0"><label class="camp">Paret<select id="murP"><option value="0.24|0.5">Totxo, 24 cm</option><option value="0.2|0.85">Marès, 20 cm</option><option value="0.2|2">Formigó, 20 cm</option></select></label><label class="camp">Aïllant<select id="murA"><option value="0.036">Llana de roca</option><option value="0.04">Suro</option><option value="0.037">Poliestirè (EPS)</option></select></label></div>
-      <label class="lliscador">Gruix de l'aïllant <input type="range" id="murE" min="0" max="15" value="0"><output id="murEo"></output></label>
-      <label class="lliscador">Temperatura exterior <input type="range" id="murT" min="0" max="40" value="8"><output id="murTo"></output></label>
-      <div class="passos" id="murOut"></div>
-      <p class="mini">12 m² de paret i 20 °C a dins. Conductivitats orientatives. Límit de U per a murs d'edificis nous a Palma (zona climàtica B3): 0,56 W/(m² K).</p>
-    </div>
-  </div>
-  <h3 class="sub" id="a5-g">5.4. Exemple guiat: aïllar una habitació</h3>
-  <div class="guiat" id="guiaMur" data-guia="Resolució de les pèrdues de calor d'una paret"></div>
-  <h3 class="sub" id="a5-cert">5.5. El certificat energètic</h3>
-  <p class="txt">Per vendre o llogar un habitatge cal un <b>certificat d'eficiència energètica</b>. El fa un tècnic i classifica l'edifici de la <b>A</b> a la <b>G</b> segons el consum i les emissions. Un edifici de <b>consum gairebé nul</b> necessita molt poca energia i en produeix bona part ell mateix.</p>
-  <p class="nota"><b>Bioclimàtica i autosuficient no són el mateix.</b> La casa bioclimàtica <b>necessita poca energia</b>; l'autosuficient <b>produeix tota la que consumeix</b>. Primer es redueix la demanda i després s'hi posen les plaques.</p>
-  <div data-exs="e5:1-6" data-apt="5"></div>
-  <div data-quiz="a5"></div>
-  <div class="segapt" data-ant="a4" data-seg="a6"></div>
-</section>
-
-<!-- ================= 6 ================= -->
-<section class="vista" id="v-a6" data-vista="a6" hidden>
-  <h2 class="sec"><span class="num">6.</span> <b>Transport</b> sostenible</h2>
-  <p class="def">Un <b>transport sostenible</b> permet moure persones i mercaderies amb <b>poques emissions</b>, poc renou i poc espai, i a un preu que <b>tothom</b> pugui pagar.</p>
-  <div class="grid4">
-    <div class="targ"><h4>Tren</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-tren.jpg" alt="Tren d'alta velocitat a l'estació" width="900" height="600"></figure><div class="cos"><p>Mou molta gent alhora i sol ser <b>elèctric</b>.</p></div></div>
-    <div class="targ"><h4>Tramvia</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-tramvia.jpg" alt="Tramvia i ciclista en un carrer amb arbres" width="900" height="600"></figure><div class="cos"><p>Elèctric, sense fums al carrer i amb <b>via pròpia</b>.</p></div></div>
-    <div class="targ"><h4>Autobús</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-autobus.jpg" alt="Autobús interurbà blanc" width="900" height="600"></figure><div class="cos"><p>Un de ple pot llevar uns <b>30 cotxes</b> de la carretera.</p></div></div>
-    <div class="targ"><h4>Bicicleta</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-bici.jpg" alt="Bicicleta amb un remolc carregat de fustes" width="900" height="600"></figure><div class="cos"><p>Zero emissions durant l'ús. Amb un remolc, també serveix per <b>transportar càrrega</b>.</p></div></div>
-  </div>
-  <h3 class="sub" id="a6-pkm" style="margin-top:22px">6.1. Comparar bé: grams per passatger i quilòmetre</h3>
-  <p class="txt">Un autobús contamina més que un cotxe, però hi van moltes més persones. Per comparar, dividim les emissions entre els passatgers. La unitat és el <b>gram de CO₂e per passatger-quilòmetre</b>.</p>
-  <div class="fx"><div data-tex="\text{per persona}=\dfrac{\text{emissions}}{\text{ocupants}}\times\text{distància}"></div></div>
-  <div class="lab" id="labTr">
-    <div class="esc net"><svg id="svgTr" viewBox="0 0 480 340" role="img" aria-label="Barres amb les emissions per persona de cada transport"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Compara el teu trajecte</p>
-      <label class="lliscador">Distància <input type="range" id="trD" min="1" max="600" value="30"><output id="trDo"></output></label>
-      <label class="lliscador">Persones dins el cotxe <input type="range" id="trO" min="1" max="5" value="1"><output id="trOo"></output></label>
-      <div class="passos" id="trOut"></div>
-      <p class="mini">Mitjanes de la Unió Europea el 2018 (Agència Europea de Medi Ambient): tren 33, autobús 80, avió 160 i cotxe 229 g CO₂e/km per vehicle (143 per passatger, amb 1,6 ocupants). Inclouen produir el combustible o l'electricitat.</p>
-    </div>
-  </div>
-
-  <h3 class="sub" id="a6-ev">6.2. Vehicles amb menys emissions</h3>
-  <table class="taula"><tr><th>Tecnologia</th><th>A favor</th><th>En contra</th></tr>
-    <tr><td class="tip">Elèctric de bateria</td><td>No treu fums i aprofita molt bé l'energia</td><td>Extreure liti i altres metalls té impacte; cal temps per carregar</td></tr>
-    <tr><td class="tip">Hidrogen</td><td>Només treu aigua i es reposta de pressa</td><td>Produir-lo i guardar-lo gasta molta energia</td></tr>
-    <tr><td class="tip">Biocombustible</td><td>Aprofita residus i serveix per a motors actuals</td><td>Si surt de cultius, ocupa terra i gasta aigua</td></tr>
-    <tr><td class="tip">Combustible sintètic</td><td>Pot anar bé per a avions i vaixells</td><td>Encara és molt car i poc eficient</td></tr></table>
-  <div class="grid2">
-    <div class="calc" id="calcEV">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Elèctric o gasolina?</p>
-      <label class="lliscador">Quilòmetres cada any <input type="range" id="evK" min="2000" max="30000" step="500" value="10000"><output id="evKo"></output></label>
-      <label class="lliscador">Consum del de gasolina <input type="range" id="evG" min="4" max="10" step="0.5" value="6"><output id="evGo"></output></label>
-      <label class="lliscador">Consum de l'elèctric <input type="range" id="evE" min="12" max="25" step="1" value="16"><output id="evEo"></output></label>
-      <div class="seg" role="group" aria-label="Origen de l'electricitat"><button type="button" data-f="0.374" aria-pressed="true">Xarxa de les Balears</button><button type="button" data-f="0" aria-pressed="false">Plaques pròpies</button></div>
-      <div class="passos" id="evOut"></div>
-      <p class="mini">Només es compta l'ús. Fabricar la bateria també emet CO₂.</p>
-    </div>
-    <figure class="ifig cob gr"><img src="unitat-tecnologia-sostenible/f-electric.jpg" alt="Petit vehicle elèctric urbà de dues places" width="900" height="600"><figcaption>Vehicle elèctric urbà: petit, lleuger i per a dues persones</figcaption></figure>
-  </div>
-
-  <h3 class="sub" id="a6-ciu" style="margin-top:24px">6.3. La ciutat també es dissenya</h3>
-  <div class="grid3">
-    <div class="targ"><h4>Zones de baixes emissions</h4><div class="cos"><p>Limiten l'entrada dels vehicles més contaminants. La de <b>Palma</b> ocupa el centre, dins les Avingudes. A partir de l'<b>1 de gener de 2027</b> tampoc no hi poden entrar, en general, els cotxes amb etiqueta B.</p></div></div>
-    <div class="targ"><h4>Mobilitat compartida</h4><div class="cos"><p>Un cotxe particular passa més del <b>90 % del temps aparcat</b>. Compartir cotxe, bicicleta o trajecte aprofita millor cada vehicle.</p></div></div>
-    <div class="targ"><h4>Ciutat dels 15 minuts</h4><div class="cos"><p>Escola, botigues, salut i parcs a <b>15 minuts</b> caminant o en bicicleta. El viatge més net és el que no cal fer.</p></div></div>
-  </div>
-  <h3 class="sub" id="a6-g" style="margin-top:22px">6.4. Exemple guiat: anar a l'institut</h3>
-  <div class="guiat" id="guiaTr" data-guia="Resolució de la petjada d'anar a l'institut"></div>
-  <div data-exs="e6:1-5" data-apt="6"></div>
-  <div data-quiz="a6"></div>
-  <div class="segapt" data-ant="a5" data-seg="a7"></div>
-</section>
-
-<!-- ================= 7 ================= -->
-<section class="vista" id="v-a7" data-vista="a7" hidden>
-  <h2 class="sec"><span class="num">7.</span> <b>Tecnologia</b> al servei de la comunitat</h2>
-  <h3 class="sub" id="a7-co">7.1. Comunitats obertes</h3>
-  <p class="def">Una <b>comunitat oberta</b> és un grup de persones que crea coneixement o tecnologia i el <b>comparteix</b>, perquè qualsevol el pugui utilitzar, estudiar i millorar.</p>
-  <div class="grid3 fotos3">
-    <div class="targ"><h4>Programari lliure</h4><img src="unitat-tecnologia-sostenible/f-oberta.jpg" alt="Ordinador petit alimentat amb plaques solars damunt una taula" width="900" height="600"><div class="cos"><p>El codi és públic. Exemples: <b>Linux</b>, <b>LibreOffice</b> i l'editor <b>MakeCode</b> de la micro:bit. A la foto, un ordinador de baix consum que funciona amb plaques solars.</p></div></div>
-    <div class="targ"><h4>Maquinari per aprendre</h4><img src="unitat-tecnologia-sostenible/f-raspberry.jpg" alt="Placa Raspberry Pi" width="900" height="600"><div class="cos"><p>En el <b>maquinari obert</b> els plànols són públics, com a <b>Arduino</b>. Altres plaques, com la <b>Raspberry Pi</b> de la foto, no ho són del tot, però tenen una gran comunitat que comparteix projectes.</p></div></div>
-    <div class="targ"><h4>Coneixement obert</h4><img src="unitat-tecnologia-sostenible/f-contenidors.jpg" alt="Contenidors de reciclatge de vidre i de paper" width="900" height="600"><div class="cos"><p>La <b>Viquipèdia</b> i l'<b>OpenStreetMap</b> els fan persones voluntàries. Al mapa pots afegir contenidors, fonts o rampes del teu barri.</p></div></div>
-  </div>
-  <h3 class="sub" id="a7-ll">7.2. Compartir amb una llicència</h3>
-  <p class="txt">Si publiques un disseny sense dir res, tens <b>tots els drets reservats</b> i ningú no el pot reutilitzar. Amb una llicència <b>Creative Commons</b> dius què hi deixes fer.</p>
-  <div class="lab" id="labLic">
-    <div class="esc net"><svg id="svgLic" viewBox="0 0 480 230" role="img" aria-label="Llicència Creative Commons resultant"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Tria la llicència del teu disseny</p>
-      <p><b>Poden guanyar-hi doblers?</b></p><div class="seg" data-l="nc" role="group" aria-label="Ús comercial"><button type="button" data-v="0" aria-pressed="true">Sí</button><button type="button" data-v="1" aria-pressed="false">No</button></div>
-      <p><b>El poden modificar?</b></p><div class="seg" data-l="m" role="group" aria-label="Modificacions"><button type="button" data-v="0" aria-pressed="true">Sí</button><button type="button" data-v="sa" aria-pressed="false">Sí, i ho comparteixen igual</button><button type="button" data-v="nd" aria-pressed="false">No</button></div>
-      <p class="passos" id="licOut"></p>
-    </div>
-  </div>
-
-  <h3 class="sub" id="a7-vol">7.3. Voluntariat tecnològic</h3>
-  <p class="def">El <b>voluntariat tecnològic</b> consisteix a oferir temps i coneixements tècnics, sense cobrar, per resoldre una <b>necessitat real</b> de la comunitat.</p>
-  <table class="taula"><tr><th>Projecte</th><th>Què fan?</th><th>Repercussió</th></tr>
-    <tr><td class="tip">e-NABLE</td><td>Voluntaris de tot el món imprimeixen en 3D mans protètiques amb dissenys oberts</td><td>Pròtesis molt barates, sobretot per a infants que creixen</td></tr>
-    <tr><td class="tip">Repair Café</td><td>Trobades on gent que en sap ajuda els veïns a reparar aparells i roba</td><td>Menys residus i persones que aprenen a reparar</td></tr>
-    <tr><td class="tip">Coronavirus Makers</td><td>El 2020, milers de persones fabricaren viseres per als hospitals</td><td>Resposta ràpida quan faltava material</td></tr>
-    <tr><td class="tip">Fundació Deixalles</td><td>Recull i recupera mobles, roba i aparells a les Illes</td><td>Reutilització i feina per a persones amb dificultats</td></tr></table>
-
-  <h3 class="sub" id="a7-aps">7.4. Un projecte de servei, pas a pas</h3>
-  <p class="txt">En un <b>projecte de servei a la comunitat</b> aprens fent una cosa útil per als altres. Tria una necessitat i completa'n el pla.</p>
-  <div class="plan" id="plan">
-    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Planificador - El teu projecte de servei</p>
-    <div class="seg" id="planS" role="group" aria-label="Necessitat"></div>
-    <ol class="plp" id="planP"></ol>
-  </div>
-  <p class="nota av">Error habitual: començar per la solució («farem una app»). Primer <b>parla amb les persones</b> que tenen la necessitat i després decideix.</p>
-  <div data-exs="e7:1-4" data-apt="7"></div>
-  <div data-quiz="a7"></div>
-  <div class="segapt" data-ant="a6" data-seg="repas"></div>
+  <div class="segapt" data-ant="a3" data-seg="repas"></div>
 </section>
 
 <!-- ================= REPÀS ================= -->
 <section class="vista" id="v-repas" data-vista="repas" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Escriu les dades, la fórmula, la substitució amb unitats i el resultat. Després comprova'l amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
-  <div data-exs="repas:1-10"></div>
-  <div class="segapt" data-ant="a7" data-seg="lliurables"></div>
+  <div data-exs="repas:1-6"></div>
+  <div class="segapt" data-ant="a4" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLE ================= -->
 <section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Activitat</b> lliurable</h2>
-  <p class="callout">El racó de reparació. <span>L'institut vol convertir una caseta vella del pati en un espai on alumnes i veïns reparin aparells. Ha de ser accessible, gastar poca energia i funcionar amb plaques solars. L'equip tècnic sou vosaltres.</span></p>
+  <p class="callout">El racó de reparació. <span>L'institut vol convertir una caseta vella del pati en un espai on alumnes i veïns reparin aparells. Ha de fer servir materials sostenibles, gastar poca energia i funcionar amb plaques solars. L'equip tècnic sou vosaltres.</span></p>
   <p class="txt">Tria <b>un</b> itinerari. Cada un té una nota màxima diferent. Escriu les dades, la fórmula, la substitució amb unitats i el resultat.</p>
   <div class="seg" role="group" aria-label="Itinerari" id="itiB"><button type="button" data-i="b" aria-pressed="true">Bàsic (fins a 6)</button><button type="button" data-i="i" aria-pressed="false">Intermedi (fins a 8)</button><button type="button" data-i="a" aria-pressed="false">Avançat (fins a 10)</button></div>
   <div id="iti"></div>
   <div class="fila nopr"><button type="button" class="boto" id="itiP">🖨️ Imprimeix l'itinerari</button></div>
   <div class="grid2 nopr">
-    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Has escrit la <b>fórmula</b> abans de substituir?</li><li>Els gruixos són en <b>metres</b> i les potències en <b>kW</b>?</li><li>Cada resultat té la seva <b>unitat</b>?</li><li>Has <b>justificat</b> les decisions amb dades?</li></ol></div></div>
-    <div class="targ"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> cicle de vida, selecció de materials, accessibilitat, arquitectura bioclimàtica, estalvi energètic, transport i projectes de servei a la comunitat.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>2.1</b> Analitzar el disseny d'un producte i el seu cicle de vida.</li><li><b>6.1</b> Aplicar criteris de sostenibilitat i accessibilitat.</li><li><b>6.2</b> Analitzar els beneficis de l'arquitectura bioclimàtica i del transport ecològic.</li><li><b>6.3</b> Valorar els projectes tecnològics de caràcter social.</li></ul></div></div>
+    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Has escrit la <b>fórmula</b> abans de substituir?</li><li>Les potències són en <b>kW</b> i els temps en <b>hores</b>?</li><li>Cada resultat té la seva <b>unitat</b>?</li><li>Has <b>justificat</b> les decisions amb dades?</li></ol></div></div>
+    <div class="targ"><h4>Què es treballa i com s'avalua?</h4><div class="cos"><p><b>Sabers bàsics:</b> cicle de vida, selecció de materials, sostenibilitat en el disseny i estalvi energètic.</p><p><b>Criteris d'avaluació:</b></p><ul class="txt"><li><b>2.1</b> Analitzar el disseny d'un producte i el seu cicle de vida.</li><li><b>6.1</b> Aplicar criteris de sostenibilitat en la selecció de materials i en el disseny.</li></ul></div></div>
   </div>
   <div class="segapt" data-ant="repas" data-seg="inici"></div>
 </section>
-<details class="curr cred"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, retallades: <a href="https://www.flickr.com/photos/pv411/6625164653" target="_blank" rel="noopener">Darin Dingler</a>, <a href="https://www.flickr.com/photos/jamtkraft/5758021817" target="_blank" rel="noopener">Jämtkraft</a>, <a href="https://www.flickr.com/photos/kiwinz/5014019262" target="_blank" rel="noopener">kiwinz</a>, <a href="https://www.flickr.com/photos/bcballard/525274669" target="_blank" rel="noopener">asdfawev</a>, <a href="https://www.flickr.com/photos/22746515@N02/3065276903" target="_blank" rel="noopener">Bert Kaufmann</a>, <a href="https://www.flickr.com/photos/davidwilson1949/6133695226" target="_blank" rel="noopener">David Wilson</a>, <a href="https://www.flickr.com/photos/liferfe/3617059809" target="_blank" rel="noopener">Jose Mesa</a>, <a href="https://www.flickr.com/photos/karismafilms/4122006838" target="_blank" rel="noopener">Alexander Savin</a>, <a href="https://www.flickr.com/photos/pjbeardsley/1386545313" target="_blank" rel="noopener">Peter Beardsley</a>, <a href="https://www.flickr.com/photos/fukami/43061442" target="_blank" rel="noopener">fukami</a>, <a href="https://www.flickr.com/photos/dandeluca/2588051228/" target="_blank" rel="noopener">Dan DeLuca</a>, <a href="https://www.flickr.com/photos/lenore-m/857276352" target="_blank" rel="noopener">Lenore Edman</a>, <a href="https://www.flickr.com/photos/akras/11194132694" target="_blank" rel="noopener">Andrey</a>, <a href="https://www.flickr.com/photos/eager/16565029420" target="_blank" rel="noopener">準建築人手札網站 Forgemind ArchiMedia</a>, <a href="https://www.flickr.com/photos/visit_cape_may/8702071825" target="_blank" rel="noopener">Mid-Atlantic Center for the Arts &amp; Humanities (MAC)</a>, <a href="https://www.flickr.com/photos/migulski/2775757906" target="_blank" rel="noopener">Bogdan Migulski</a>, <a href="https://www.flickr.com/photos/chazoid/8526668314/" target="_blank" rel="noopener">c_ambler</a>, <a href="https://www.flickr.com/photos/enmoto/2290734455" target="_blank" rel="noopener">Ellie</a>, <a href="https://www.flickr.com/photos/79157069@N03/11618649046" target="_blank" rel="noopener">Matthew Paul  Argall</a>, <a href="https://www.flickr.com/photos/54808174@N04/17026285228" target="_blank" rel="noopener">Marco 56</a>, <a href="https://www.flickr.com/photos/chris_j_b/14909465226" target="_blank" rel="noopener">Chris Baird</a>, <a href="https://www.flickr.com/photos/adrianmorgan00/12759852064" target="_blank" rel="noopener">Adrian&#x27;s Paintings</a>, <a href="https://www.flickr.com/photos/46071764@N03/7466211766" target="_blank" rel="noopener">ericarthurblair</a>, <a href="https://www.flickr.com/photos/aleutia/6417418279" target="_blank" rel="noopener">Mike Rosenberg</a>, <a href="https://www.flickr.com/photos/calu777/2908485414" target="_blank" rel="noopener">Carlos Correa Loyola</a>.</p><p>Dades: <a href="https://www.eea.europa.eu/en/analysis/publications/rail-and-waterborne-best-for-low-carbon-motorised-transport" target="_blank" rel="noopener">Agència Europea de Medi Ambient</a> (transport), <a href="https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-baleares.pdf" target="_blank" rel="noopener">Red Eléctrica</a> (renovables), <a href="https://www.caib.es/sites/atmosfera/f/510289" target="_blank" rel="noopener">Govern de les Illes Balears</a> (factors d'emissió), <a href="https://www.itu.int/en/mediacentre/Pages/PR-2024-03-20-e-waste-recycling.aspx" target="_blank" rel="noopener">ONU i UIT</a> (residus electrònics) i Codi Tècnic de l'Edificació (murs i rampes).</p></details>
-<p class="peu">Tecnologia - 4t ESO - UdP 11 - Tecnologia sostenible</p>
+<details class="curr cred"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, retallades: <a href="https://www.flickr.com/photos/22746515@N02/3065276903" target="_blank" rel="noopener">Bert Kaufmann</a>, <a href="https://www.flickr.com/photos/liferfe/3617059809" target="_blank" rel="noopener">Jose Mesa</a>, <a href="https://www.flickr.com/photos/davidwilson1949/6133695226" target="_blank" rel="noopener">David Wilson</a>, <a href="https://www.flickr.com/photos/lenore-m/857276352" target="_blank" rel="noopener">Lenore Edman</a>, <a href="https://www.flickr.com/photos/pjbeardsley/1386545313" target="_blank" rel="noopener">Peter Beardsley</a>, <a href="https://www.flickr.com/photos/karismafilms/4122006838" target="_blank" rel="noopener">Alexander Savin</a>, <a href="https://www.flickr.com/photos/dandeluca/2588051228/" target="_blank" rel="noopener">Dan DeLuca</a>, <a href="https://www.flickr.com/photos/fukami/43061442" target="_blank" rel="noopener">fukami</a>, <a href="https://www.flickr.com/photos/akras/11194132694" target="_blank" rel="noopener">Andrey</a>, <a href="https://www.flickr.com/photos/jamtkraft/5758021817" target="_blank" rel="noopener">Jämtkraft</a>, <a href="https://www.flickr.com/photos/kiwinz/5014019262" target="_blank" rel="noopener">kiwinz</a>, <a href="https://www.flickr.com/photos/bcballard/525274669" target="_blank" rel="noopener">asdfawev</a>, <a href="https://www.flickr.com/photos/pv411/6625164653" target="_blank" rel="noopener">Darin Dingler</a>.</p><p>Dades: <a href="https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-baleares.pdf" target="_blank" rel="noopener">Red Eléctrica</a> (renovables), <a href="https://www.caib.es/sites/atmosfera/f/510289" target="_blank" rel="noopener">Govern de les Illes Balears</a> (factors d'emissió) i <a href="https://www.itu.int/en/mediacentre/Pages/PR-2024-03-20-e-waste-recycling.aspx" target="_blank" rel="noopener">ONU i UIT</a> (residus electrònics).</p></p></details>
+<p class="peu">Tecnologia - 4t ESO - UdP 11 - Energia i sostenibilitat</p>
 </main>
 <dialog class="caixa" id="dlgFig"><img id="imgFig" src="" alt=""><div class="barra"><span></span><button type="button" class="boto" id="figTanca">✕ Tanca</button></div></dialog>
 
@@ -1172,12 +999,10 @@ const EX = {
     {n: 4, e: "<p>Uns auriculars sense fil tenen la bateria aferrada amb cola, la carcassa de tres plàstics mesclats i un estoig que no es ven per separat. Proposa tres millores d'ecodisseny.</p>", r: "resposta oberta. Per exemple: bateria que es pugui canviar, carcassa d'un sol plàstic reciclat i amb cargols, i peces de recanvi a la venda"},
     {n: 5, e: '<p>Digues en quina etapa del cicle de vida <b>comercial</b> es troba cada producte.</p><ol><li>Un aparell que ha sortit fa un mes i que gairebé ningú coneix.</li><li>Un producte que es ven molt, però que ja no augmenta vendes.</li><li>Un reproductor de DVD.</li><li>Un prototip que encara es prova.</li></ol>', r: 'a) introducció ; b) maduresa ; c) declivi ; d) desenvolupament'},
   ]},
-  e3: {nom: 'Materials i accessibilitat', l: [
+  e3: {nom: 'Materials i aprofitament', l: [
     {n: 1, e: '<p>Tria el material d\'un banc per al pati amb una matriu de decisió. Pesos: ambiental 0,5; resistència 0,3; preu 0,2.</p><table class="taula petita"><tr><th>Material</th><th>Ambiental</th><th>Resistència</th><th>Preu</th></tr><tr><td>Fusta certificada</td><td>9</td><td>6</td><td>7</td></tr><tr><td>Plàstic nou</td><td>3</td><td>7</td><td>9</td></tr></table>', r: 'fusta certificada: 7,7 ; plàstic nou: 5,4. Triam la fusta certificada'},
     {n: 2, e: "<p>D'un tauler de 100 × 50 cm volem treure peces de 30 × 20 cm, totes en la mateixa posició.</p><ol><li>Quantes en surten amb el costat de 30 cm al llarg del tauler? I girades?</li><li>Quin percentatge del tauler s'aprofita en el millor cas?</li></ol>", r: 'a) 6 peces ; girades, 5 ; b) 72 %'},
-    {n: 3, e: '<p>Una rampa de 4 m de llargada puja 0,30 m. Calcula\'n el pendent i digues si compleix la norma.</p>', r: '7,5 %. Compleix: entre 3 i 6 m el màxim és el 8 %'},
-    {n: 4, e: "<p>Per entrar a una biblioteca s'han de pujar 45 cm. Quina és la llargada mínima d'una rampa accessible d'un sol tram?</p>", r: '5,63 m, amb un pendent del 8 %'},
-    {n: 5, e: "<p>Una màquina de bitllets té la pantalla a 1,60 m d'altura, lletra petita grisa damunt fons blanc i cap so. Diu «Error 47» quan falla. Proposa una millora per a cada barrera: mobilitat, visió i comprensió.</p>", r: 'resposta oberta. Per exemple: pantalla més baixa ; lletra gran amb contrast, àudio i relleu ; missatges clars que diguin què s\'ha de fer'},
+    {n: 3, e: '<p>Digues un avantatge i un inconvenient ambiental de cada material: bambú, alumini reciclat i cotó.</p>', r: 'bambú: creix molt de pressa, però sol venir de lluny ; alumini reciclat: estalvia al voltant del 95 % de l\'energia, però fondre\'l encara en gasta ; cotó: és natural, però necessita molta aigua'},
   ]},
   e4: {nom: 'Energia i estalvi', l: [
     {n: 1, e: "<p>Classifica aquestes fonts en renovables i no renovables: gas natural, vent, urani, biomassa, carbó, sol, calor del subsol, petroli.</p>", r: 'renovables: vent, biomassa, sol i calor del subsol ; no renovables: gas natural, urani, carbó i petroli'},
@@ -1187,38 +1012,13 @@ const EX = {
     {n: 5, e: '<p>Una casa consumeix 9 kWh cada dia. Quantes plaques de 0,45 kW necessita per produir-los, amb 5 h de sol pic i un rendiment de 0,8?</p>', r: '5 plaques'},
     {n: 6, e: "<p>Un frigorífic vell gasta 400 kWh l'any. Un de nou en gasta 150 i costa 500 €. El kWh costa 0,20 €. En quants anys es recupera la inversió?</p>", r: '10 anys, perquè s\'estalvien 50 € cada any'},
   ]},
-  e5: {nom: 'Arquitectura bioclimàtica', l: [
-    {n: 1, e: '<p>Digues quin problema resol cada recurs i en quina estació ajuda més.</p><ol><li>Arbre de fulla caduca davant la façana sud.</li><li>Finestres a dues façanes oposades.</li><li>Aïllament a la coberta.</li><li>Finestral orientat al sud.</li></ol>', r: "a) fa ombra a l'estiu i deixa passar el sol a l'hivern ; b) ventilació creuada, per refrescar a l'estiu ; c) frena la calor tot l'any ; d) escalfa amb el sol a l'hivern"},
-    {n: 2, e: "<p>Una finestra al sud fa 1,5 m d'altura i té un ràfec de 0,5 m just damunt.</p><ol><li>Quina altura d'ombra fa a migdia el 21 de juny, si el sol és a 73,9°? Queda tapada tota la finestra?</li><li>I el 21 de desembre, amb el sol a 27°?</li></ol>", r: 'a) 1,73 m: sí, queda tota a l\'ombra ; b) 0,25 m: hi entra gairebé tot el sol'},
-    {n: 3, e: "<p>Una paret de 15 m² té U = 1,8 W/(m² K). A dins hi ha 20 °C i a fora, 8 °C.</p><ol><li>Quina calor es perd cada segon?</li><li>Quants kWh es perden en 10 hores?</li></ol>", r: 'a) 324 W ; b) 3,24 kWh'},
-    {n: 4, e: "<p>Una paret té 24 cm de totxo (λ = 0,5 W/(m K)) i 4 cm de suro (λ = 0,04 W/(m K)). Calcula'n la U i digues si compleix el límit de Palma, 0,56 W/(m² K).</p>", r: '0,61 W/(m² K). No compleix: cal més aïllant'},
-    {n: 5, e: "<p>Quin gruix mínim d'EPS (λ = 0,037 W/(m K)) cal posar en una paret de marès de 20 cm (λ = 0,85 W/(m K)) perquè la U no passi de 0,56 W/(m² K)?</p>", r: '5,1 cm. Si les planxes són de centímetre en centímetre, triam la de 6 cm'},
-    {n: 6, e: '<p>Una casa té 20 plaques solars, però les parets no tenen aïllament i les finestres no tanquen bé. És autosuficient, és bioclimàtica o les dues coses? Què hi canviaries primer?</p>', r: "pot ser autosuficient si produeix tot el que gasta, però no és bioclimàtica perquè necessita molta energia. Primer s'han d'aïllar les parets i canviar les finestres"},
-  ]},
-  e6: {nom: 'Transport', l: [
-    {n: 1, e: "<p>Un autobús emet 1200 g de CO₂ per quilòmetre. Quants grams corresponen a cada passatger si hi van 15 persones? I si n'hi van 40?</p>", r: '80 g/km i 30 g/km'},
-    {n: 2, e: '<p>Quatre companys fan 25 km cada dia per anar a la feina. Cada cotxe emet 229 g de CO₂e per quilòmetre.</p><ol><li>Quant emet cadascun si hi va tot sol?</li><li>I si comparteixen un sol cotxe?</li></ol>', r: 'a) 5,73 kg cada dia ; b) 1,43 kg cada dia per persona'},
-    {n: 3, e: '<p>Un trajecte de 30 km es pot fer amb tren (33 g/km per passatger) o tot sol en cotxe (229 g/km). Quant s\'estalvia amb el tren en cada viatge?</p>', r: '5,88 kg de CO₂e: 0,99 kg en lloc de 6,87 kg'},
-    {n: 4, e: "<p>Una persona fa 12 000 km l'any. Compara un cotxe de gasolina que gasta 6,5 L cada 100 km amb un d'elèctric que gasta 18 kWh cada 100 km i es carrega a la xarxa de les Balears. Factors: 2,237 kg/L i 0,374 kg/kWh.</p>", r: 'gasolina: 1744,9 kg ; elèctric: 807,8 kg ; diferència: 937 kg de CO₂ cada any'},
-    {n: 5, e: "<p>A l'entrada de l'institut hi ha embossos cada matí. Proposa tres mesures: una que canviï l'espai, una que ofereixi una alternativa al cotxe i una que redueixi viatges.</p>", r: 'resposta oberta. Per exemple: carrer tancat al trànsit a l\'hora d\'entrada ; aparcament segur per a bicicletes o un bus a peu ; compartir cotxe entre famílies'},
-  ]},
-  e7: {nom: 'Comunitat', l: [
-    {n: 1, e: '<p>Una alumna ha dissenyat un suport per al mòbil. Quina llicència Creative Commons ha de triar en cada cas?</p><ol><li>Qualsevol el pot usar, vendre i modificar si diu qui n\'és l\'autora.</li><li>El poden modificar, però no hi poden guanyar doblers.</li><li>El poden modificar i vendre, però han de compartir el resultat amb la mateixa llicència.</li></ol>', r: 'a) CC BY ; b) CC BY-NC ; c) CC BY-SA'},
-    {n: 2, e: "<p>Digues si cada activitat és voluntariat tecnològic i per què.</p><ol><li>Un grup ensenya a persones grans a demanar cita mèdica amb el mòbil, sense cobrar.</li><li>Una botiga repara ordinadors i en cobra la feina.</li><li>Unes veïnes dibuixen a l'OpenStreetMap les rampes del barri.</li></ol>", r: 'a) sí: resol una necessitat real sense cobrar ; b) no: és una feina pagada ; c) sí: aporten coneixement tècnic a una comunitat oberta'},
-    {n: 3, e: "<p>La classe imprimirà en 3D 25 obridors de pots per a una residència. Cada peça pesa 40 g i tarda 2 hores. El plàstic val 20 €/kg, la impressora consumeix 0,12 kW i el kWh costa 0,20 €. Quant costa tot el projecte?</p>", r: '21,20 €: 20 € de plàstic i 1,20 € d\'electricitat'},
-    {n: 4, e: "<p>Escriu el pla d'un projecte de servei per a una necessitat del teu barri: necessitat, persones amb qui parlaràs, solució tècnica, materials i com sabràs si ha funcionat.</p>", r: 'resposta oberta. Comprova que la necessitat és real, que la solució es pot fer amb els mitjans que tens i que mesures el resultat amb una dada'},
-  ]},
   repas: {nom: 'Exercicis de repàs', l: [
     {n: 1, t: 'a1-pet', tt: 'Petjada de carboni', e: "<p>Una casa de Mallorca gasta 280 kWh cada mes. Quina és la petjada de l'electricitat en un any? Factor: 0,374 kg de CO₂/kWh.</p>", r: '1256,6 kg de CO₂'},
     {n: 2, t: 'a2-fases', tt: 'Cicle de vida', e: "<p>Escriu les cinc fases del cicle de vida d'un assecador de cabells i digues en quina creus que hi ha més emissions. Proposa una millora de disseny per a aquesta fase.</p>", r: "matèries primeres, fabricació, distribució, ús i fi de vida. L'ús, perquè té una potència molt alta. Millora: un motor més eficient que assequi abans"},
     {n: 3, t: 'a2-sim', tt: "Punt d'equilibri", e: "<p>Fabricar una bossa de tela emet 1500 g de CO₂ i rentar-la, 5 g cada ús. Una bossa de plàstic d'un sol ús n'emet 30 g. Calcula el punt d'equilibri.</p>", r: '60 usos'},
     {n: 4, t: 'a3-mtz', tt: 'Matriu de decisió', e: '<p>Tria el material d\'una fruitera. Pesos: ambiental 0,4; resistència 0,4; preu 0,2.</p><table class="taula petita"><tr><th>Material</th><th>Ambiental</th><th>Resistència</th><th>Preu</th></tr><tr><td>Acer reciclat</td><td>8</td><td>9</td><td>5</td></tr><tr><td>Fusta</td><td>9</td><td>6</td><td>8</td></tr><tr><td>Plàstic nou</td><td>3</td><td>5</td><td>9</td></tr></table>', r: 'acer reciclat: 7,8 ; fusta: 7,6 ; plàstic nou: 5. Triam l\'acer reciclat'},
-    {n: 5, t: 'a3-acc', tt: 'Accessibilitat', e: "<p>Una botiga té un graó de 18 cm. Hi volen posar una rampa de 1,5 m.</p><ol><li>Quin pendent tindria? Compleix el màxim del 10 %?</li><li>Quina llargada mínima hauria de tenir amb aquest pendent màxim?</li></ol>", r: 'a) 12 %: no compleix ; b) 1,8 m'},
+    {n: 5, t: 'a4-r', tt: 'Eficiència', e: "<p>El motor d'una bomba consumeix 1,2 kWh cada dia i en dona 0,9 kWh d'energia útil. El kWh costa 0,20 €.</p><ol><li>Quin rendiment té?</li><li>Quant costa l'energia que es perd en 300 dies?</li></ol>", r: 'a) 0,75 (75 %) ; b) 18 €, perquè es perden 90 kWh'},
     {n: 6, t: 'a4-fv', tt: 'Autoconsum', e: '<p>Un taller consumeix 12 kWh cada dia. Quantes plaques de 0,45 kW necessita, amb 5 h de sol pic i un rendiment de 0,8?</p>', r: '7 plaques (surt 6,67 i arrodonim cap amunt)'},
-    {n: 7, t: 'a5-mur', tt: 'Pèrdues de calor', e: "<p>Unes finestres de 4 m² tenen vidre simple, amb U = 5,7 W/(m² K). Se'n posen de vidre doble, amb U = 2,3 W/(m² K). A dins hi ha 20 °C i a fora, 5 °C.</p><ol><li>Quina calor es perd abans i després?</li><li>Quin percentatge s'estalvia?</li></ol>", r: 'a) 342 W i 138 W ; b) 59,6 %'},
-    {n: 8, t: 'a5-mur', tt: 'Transmitància', e: "<p>Una paret té 24 cm de totxo (λ = 0,5 W/(m K)) i 5 cm de llana de roca (λ = 0,036 W/(m K)). Calcula'n la U. Compleix el límit de 0,56 W/(m² K)?</p>", r: '0,49 W/(m² K). Sí que compleix'},
-    {n: 9, t: 'a6-pkm', tt: 'Transport', e: '<p>Quatre amics fan un viatge de 180 km. Calcula les emissions per persona si hi van amb un sol cotxe (229 g/km) i si hi van amb tren (33 g/km per passatger). Què convé més?</p>', r: 'cotxe: 10,3 kg per persona ; tren: 5,94 kg per persona. Convé més el tren'},
-    {n: 10, t: 'a7-ll', tt: 'Comunitat', e: "<p>La classe dissenya una peça perquè un company amb poca força pugui obrir la botella i la vol publicar perquè altres centres la millorin i en comparteixin els canvis, sense fer-ne negoci. Quina llicència ha de triar? Per què és un projecte de servei?</p>", r: 'CC BY-NC-SA. És de servei perquè resol la necessitat real d\'una persona i el resultat queda obert a tota la comunitat'},
   ]},
 };
 Object.values(EX).forEach(b => b.l.forEach(x => { x.e = x.e.replace(/(\d) (kWh|kW|kg|km|cm|m|g|L|W|h|°C|%|€)(?![\wàèéíòóú])/g, '$1\u00a0$2'); }));
@@ -1240,32 +1040,14 @@ const QZ = {
   a3: [
     ['El suro és sostenible perquè...', ['es treu sense tallar l\'arbre', 'és el material més resistent', 'es fabrica a partir de petroli'], "L'escorça de l'alzina surera torna a créixer."],
     ['En una matriu de decisió, els pesos...', ['han de sumar 1', 'han de ser iguals', 'han de sumar 10'], 'Sumen 1, és a dir, el 100 % de la decisió.'],
-    ['Una rampa puja 20 cm en 2,5 m. Quin pendent té?', ['8 %', '12,5 %', '5 %'], '0,20 m entre 2,5 m i per 100 dona 8 %.'],
-    ['Quan convé pensar en l\'accessibilitat?', ["Des de l'inici del disseny", 'Quan algú ho reclama', 'Quan el producte ja es ven'], 'Adaptar-lo després surt més car i sol quedar pitjor.'],
+    ['Quantes peces de 30 × 20 cm surten d\'un tauler de 120 × 60 cm?', ['12', '10', '6'], 'Horitzontals en caben 4 × 3 i girades, 6 × 2: són 12 en els dos casos.'],
+    ['Per què el cotó no és sempre un material sostenible?', ['Necessita molta aigua', 'Es fabrica amb petroli', 'No es pot reutilitzar'], 'Fer uns texans pot gastar uns 7500 L d\'aigua.'],
   ],
   a4: [
     ['Quina font NO és renovable?', ['El gas natural', 'La biomassa', 'La geotèrmica'], 'El gas natural és un combustible fòssil i les reserves són limitades.'],
     ['Un aparell consumeix 10 kWh i n\'aprofita 7. Quin rendiment té?', ['70 %', '30 %', '143 %'], '7 entre 10 són 0,7. El rendiment mai pot passar del 100 %.'],
     ['Què són 5 hores de sol pic?', ["L'energia de 5 h a plena potència", 'Cinc hores de sol al cel cada dia', 'Les 5 h centrals de cada dia'], "El sol és al cel moltes més hores, però no sempre a plena potència."],
     ['Quina mesura estalvia més energia en una rentadora?', ["Rentar amb aigua freda", 'Canviar-la de lloc', 'Fer rentades més curtes i calentes'], "La major part de l'energia s'usa per escalfar l'aigua."],
-  ],
-  a5: [
-    ['Cap on convé orientar el finestral principal a Mallorca?', ['Cap al sud', 'Cap al nord', "Cap a l'oest"], "A l'hivern hi entra el sol i a l'estiu és fàcil fer-hi ombra."],
-    ['Quina paret aïlla millor?', ['La que té U = 0,3', 'La que té U = 1,2', 'La que té U = 2,4'], 'Com més petita és la U, menys calor passa.'],
-    ["Per què el ràfec no tapa el sol a l'hivern?", ['El sol és més baix', 'El sol és més alt', 'El dia és més curt'], 'A migdia, a Palma, passa de 73,9° al juny a 27° al desembre.'],
-    ['Quina és la primera passa per gastar menys?', ['Reduir la demanda', 'Posar més plaques', 'Comprar una bateria'], "Primer s'aïlla i s'aprofita el clima; després es produeix energia."],
-  ],
-  a6: [
-    ['Quina unitat serveix per comparar transports?', ['g de CO₂e per passatger i km', 'kg de CO₂e per vehicle', 'litres de gasolina per hora'], 'Té en compte la distància i quanta gent hi va.'],
-    ['Quin emet menys per persona de mitjana?', ['El tren', "L'autobús", 'El cotxe'], 'Tren 33, autobús 80 i cotxe 143 g per passatger i quilòmetre.'],
-    ['Com es redueix a la meitat la petjada per persona en un cotxe?', ['Hi van dues persones i no una', 'Es condueix el doble de temps', 'Es canvien els pneumàtics'], 'Les mateixes emissions es reparteixen entre dues persones.'],
-    ['Un cotxe elèctric té emissions?', ["Sí, en fabricar-lo i en produir l'electricitat", 'No, mai, en cap fase del seu cicle de vida', 'Sí, en surten del tub d\'escapament'], "Amb electricitat renovable, les de l'ús gairebé desapareixen."],
-  ],
-  a7: [
-    ['Què caracteritza una comunitat oberta?', ['Comparteix el que crea', 'Ven el que fabrica', 'Guarda els plànols'], 'Qualsevol ho pot utilitzar, estudiar i millorar.'],
-    ['Què vol dir NC en una llicència Creative Commons?', ['Sense ús comercial', 'Sense modificacions', 'Sense dir l\'autor'], 'NC ve de «NonCommercial».'],
-    ['Publiques un disseny sense indicar llicència. Què hi poden fer?', ['Res sense el teu permís', 'Usar-lo si et citen', 'Modificar-lo lliurement'], 'Per defecte, tots els drets són reservats.'],
-    ['Com comença un bon projecte de servei?', ['Parlant amb qui té la necessitat', 'Triant la tecnologia més nova', 'Comprant tots els materials'], "Si no coneixes la necessitat, és fàcil fer una cosa que ningú no usarà."],
   ],
 };
 
@@ -1275,31 +1057,31 @@ const ITI = {
   b: ['Itinerari bàsic', 6, [
     [1, "<p>Un veí duu un bullidor d'aigua elèctric. Ordena les cinc fases del seu cicle de vida: ús, matèries primeres, fi de vida, distribució i fabricació. Després proposa <b>una millora</b> perquè sigui més fàcil de reparar.</p>"],
     [1, "<p>Per aïllar la caseta podem triar <b>suro</b> o <b>poliestirè (EPS)</b>. Tria'n un i justifica-ho amb una raó ambiental, una de social i una d'econòmica.</p>"],
-    [1.5, "<p>L'entrada té un graó de <b>0,24 m</b>. Hi volem posar una rampa de <b>3 m</b> de llargada. El màxim permès és el 8 %.</p><ol class=\"abc\"><li>Calcula el pendent.</li><li>Compleix la norma?</li></ol>"],
+    [1.5, "<p>La caseta gasta <b>6 kWh</b> d'electricitat cada dia i obre <b>175 dies</b> cada curs. El factor de les Balears és 0,374 kg de CO₂/kWh.</p><ol class=\"abc\"><li>Quina energia gasta en un curs?</li><li>Quina petjada té?</li></ol>"],
     [1.5, "<p>Posarem <b>4 plaques</b> de 0,45 kW. Hi ha 5 h de sol pic i el rendiment és 0,8. La caseta consumeix 6 kWh cada dia.</p><ol class=\"abc\"><li>Quina energia produeixen cada dia?</li><li>N'hi ha prou?</li></ol>"],
-    [1, "<p>Una veïna viu a <b>5 km</b>. Quants grams de CO₂e emet si ve tota sola en cotxe (229 g/km)? I si ve amb autobús (80 g/km)?</p>"],
+    [1, "<p>Un soldador consumeix <b>0,05 kWh</b> i n'aprofita <b>0,03 kWh</b> per fondre l'estany. Quin rendiment té? On va la resta de l'energia?</p>"],
   ]],
   i: ['Itinerari intermedi', 8, [
     [1.5, `<p>Tria l'aïllant de la caseta amb una matriu de decisió. Pesos: ambiental 0,5; aïllament 0,2; preu 0,3. Justifica la tria.</p>${mtz(['Material', 'Ambiental', 'Aïllament', 'Preu'], [['Suro', 9, 8, 5], ['Llana de roca', 6, 6, 8], ['EPS', 3, 5, 9]])}`],
-    [2, "<p>Una paret de <b>15 m²</b> té U = 2,1 W/(m² K). Amb l'aïllament, la U baixa a 0,5 W/(m² K). A dins hi ha 20 °C i a fora, 6 °C.</p><ol class=\"abc\"><li>Calcula la calor que es perd abans i després.</li><li>Quin percentatge s'estalvia?</li></ol>"],
-    [1.5, "<p>S'han de pujar <b>36 cm</b> per entrar a la caseta. Calcula la llargada mínima de la rampa si el pendent màxim és el 8 % i fes-ne un croquis acotat.</p>"],
+    [2, "<p>Per guardar les peces petites podem comprar una <b>capsa metàl·lica</b> (900 g de CO₂e i 2 g cada vegada que es neteja) o fer servir una <b>bossa de plàstic</b> nova cada vegada (20 g).</p><ol class=\"abc\"><li>A partir de quants usos surt a compte la capsa?</li><li>Quants grams s'estalvien amb 105 usos?</li></ol>"],
+    [1.5, "<p>D'un tauler de <b>120 × 60 cm</b> volem treure prestatges de <b>40 × 25 cm</b>, tots en la mateixa posició. Dibuixa les dues maneres de col·locar-los, tria la millor i calcula quin percentatge del tauler s'aprofita.</p>"],
     [1.5, "<p>La caseta consumirà <b>9 kWh</b> cada dia. Quantes plaques de 0,45 kW calen, amb 5 h de sol pic i un rendiment de 0,8?</p>"],
-    [1.5, "<p><b>20 alumnes</b> fan 6 km cada dia (anada i tornada) durant 175 dies. Compara les emissions totals si hi van en cotxe de dos en dos (229 g/km per cotxe) o amb autobús (80 g/km per passatger). Quant s'estalvia?</p>"],
+    [1.5, "<p>Canviam <b>6 tubs</b> fluorescents de 36 W per LED de 16 W. Estan encesos 4 h al dia durant 175 dies. Quants kWh s'estalvien? I quants quilograms de CO₂, amb 0,374 kg/kWh?</p>"],
   ]],
   a: ['Itinerari avançat', 10, [
     [2, "<p>Un portàtil espatllat es pot <b>reparar</b> (40 kg de CO₂e) o canviar per un de <b>nou</b> (250 kg de CO₂e). El reparat gasta 60 kWh l'any i el nou, 30 kWh. Factor de les Balears: 0,374 kg/kWh.</p><ol class=\"abc\"><li>Al cap de quants anys el nou compensaria les emissions de fabricar-lo?</li><li>Què recomanes? Raona-ho.</li></ol>"],
-    [2.5, "<p>Les parets són de bloc de <b>20 cm</b> (λ = 0,8 W/(m K)). Hi volem posar suro (λ = 0,04 W/(m K)), en planxes d'1 cm de gruix, fins que la U no passi de 0,56 W/(m² K).</p><ol class=\"abc\"><li>Quants centímetres de suro calen?</li><li>Quina calor es perd per 18 m² de paret amb 20 °C a dins i 8 °C a fora?</li></ol>"],
-    [1.5, "<p>La finestra sud fa <b>1,2 m</b> d'altura. Dissenya un ràfec que la deixi tota a l'ombra a migdia del 21 de juny (sol a 73,9°).</p><ol class=\"abc\"><li>Quin sortint ha de tenir?</li><li>Quin percentatge de la finestra tapa el 21 de desembre (sol a 27°)?</li></ol>"],
+    [2.5, `<p>Tria el material del banc de feina amb aquestes notes.</p>${mtz(['Material', 'Ambiental', 'Resistència', 'Preu'], [['Tauler reciclat', 9, 5, 8], ['Fusta massissa', 8, 8, 5], ['Acer', 5, 10, 4]])}<ol class="abc"><li>Quin guanya amb els pesos 0,4; 0,4 i 0,2?</li><li>I amb els pesos 0,5; 0,3 i 0,2?</li><li>Què n'aprens? Quins pesos triaries per a un banc on es colpeja cada dia?</li></ol>`],
+    [1.5, "<p>El motor del trepant de columna consumeix <b>0,8 kW</b>, té un rendiment del <b>75 %</b> i funciona 2 h al dia durant 175 dies. Un de nou té un rendiment del <b>90 %</b> i ha de donar la mateixa energia útil. Quants kWh s'estalvien en un curs? I quants quilograms de CO₂?</p>"],
     [2, "<p>Posam <b>8 plaques</b> de 0,45 kW (5 h de sol pic, rendiment 0,8). El 60 % de l'energia es consumeix a la caseta i estalvia 0,20 €/kWh. La resta es ven a 0,06 €/kWh. La instal·lació costa 5400 €. En quants anys es recupera?</p>"],
-    [2, "<p>Fes la proposta del racó de reparació en una pàgina: necessitat del barri, persones implicades, com hi arribarà la gent sense cotxe, llicència de les peces que dissenyeu i <b>dos indicadors</b> per saber si ha funcionat.</p>"],
+    [2, "<p>Tria un aparell petit espatllat i fes-ne el <b>redisseny</b> en una pàgina: fase del cicle de vida amb més impacte, tres canvis d'ecodisseny, un esbós de com es desmunta i <b>dos indicadors</b> per saber si el nou disseny té menys petjada.</p>"],
   ]],
 };
 
 /* ---------- Dades: navegació ---------- */
-const CAMI = [['a1', 'Impacte', 'Clima, tres pilars i petjada'], ['a2', 'Cicle de vida', 'Fases i ecodisseny'], ['a3', 'Materials i disseny', 'Triar, aprofitar i fer accessible'], ['a4', 'Energia', 'Fonts, estalvi i autoconsum'], ['a5', 'Bioclimàtica', 'Sol, ombra i aïllament'], ['a6', 'Transport', 'Comparar i reduir emissions'], ['a7', 'Comunitat', 'Llicències i servei']];
+const CAMI = [["a1", "Impacte", "Clima, tres pilars i petjada"], ["a2", "Cicle de vida", "Fases i ecodisseny"], ["a3", "Materials", "Triar bé i aprofitar"], ["a4", "Energia", "Fonts, estalvi i autoconsum"]];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Impacte', a2: '2. Cicle de vida', a3: '3. Materials i disseny', a4: '4. Energia', a5: '5. Bioclimàtica', a6: '6. Transport', a7: '7. Comunitat', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Impacte', a2: '2. Cicle de vida', a3: '3. Materials', a4: '4. Energia', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
@@ -1493,23 +1275,6 @@ llisca(['#botF', '#botR', '#botU', '#botN'], () => {
   tria('#labTall [data-g]', 'g', x => { g = +x; pinta(); }); llisca(['#talA', '#talB'], pinta);
 })();
 
-/* ---------- 3. Rampa ---------- */
-llisca(['#ramH', '#ramL'], () => {
-  const H = val('#ramH'), L = val('#ramL'), p = H / L, t = L < 3 ? 0 : L < 6 ? 1 : 2, mx = [10, 8, 6][t], ok = p <= mx + 1e-9;
-  surt('#ramH', H + ' cm'); surt('#ramL', num(L, 1) + ' m');
-  [0, 1, 2].forEach(i => $('#ramT' + i).className = i === t ? 'cur' : '');
-  const kk = L > 5 ? 330 / L : 66, w = L * kk, x1 = 400, x0 = x1 - w, y0 = 196, hh = H / 100 * kk, a = Math.atan2(hh, w), c = ok ? '#b6d7a8' : '#f4cccc';
-  let h = `<path d="M10 ${y0}H470" stroke="#000" stroke-width="3"/>` + `<path d="M${x0} ${y0}L${x1} ${y0 - hh}H462V${y0}Z" fill="${c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;
-  /* cadira de rodes damunt la rampa */
-  const m = .45, px = x0 + w * m, py = y0 - hh * m;
-  h += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(-a * 180 / Math.PI).toFixed(1)}) scale(.8)"><circle cx="0" cy="-23" r="21" fill="none" stroke="#000" stroke-width="5"/><circle cx="33" cy="-7" r="6" fill="#000"/><path d="M-13 -62L-7 -32H19L30 -12H40M-13 -50H12" fill="none" stroke="#000" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -78L-3 -40H20L27 -16" fill="none" stroke="${V}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-9" cy="-94" r="11" fill="${V}"/></g>`;
-  h += SV.w(`M${x0} 216H${x1}M${x0} 210v12M${x1} 210v12`, '#000', 2) + SV.t((x0 + x1) / 2, 238, `L = ${num(L, 1)} m`, {fs: 16});
-  h += SV.t(431, y0 - hh - 12, `h = ${H} cm`, {fs: 15}) + SV.t(20, 32, `pendent ${num(p, 1)} %`, {fs: 24, a: 'start', c: ok ? '#274e13' : '#990000'}) + SV.t(20, 54, `màxim ${mx} %`, {fs: 15, a: 'start'});
-  $('#svgRam').innerHTML = h;
-  const lim = [[10, 0, 3], [8, 3, 6], [6, 6, 9.001]].map(([q, a, b]) => { const l = Math.max(H / q, a); return l < b ? l : null; }).find(x => x !== null);
-  $('#ramOut').innerHTML = K(`\\dfrac{${nT(H / 100, 2)}\\ \\text{m}}{${nT(L, 1)}\\ \\text{m}}\\times 100=${nT(p, 1)}\\ \\%`) + (ok ? '<b class="mes">✔ Compleix la norma.</b>' : `<b class="menys">✘ Massa inclinada.</b> ${lim ? `Per pujar ${H} cm calen almenys ${num(Math.ceil(lim * 100 - 1e-6) / 100, 2)} m.` : 'Per pujar aquesta altura calen dos trams amb un replà.'}`);
-});
-
 /* ---------- 4. Renovables i etiqueta ---------- */
 $('#svgRen').innerHTML = [0, 20, 40, 60, 80, 100].map(v => `<path d="M${130 + v * 3.2} 22V158" stroke="#d9d9d9" stroke-width="1.5"/>` + SV.t(130 + v * 3.2, 178, v + ' %', {fs: 13, fw: 400})).join('') + [['Espanya', 55.5], ['Illes Balears', 13.6]].map(([n, v], i) => SV.t(120, 64 + i * 64, n, {fs: 15, a: 'end'}) + rc(130, 38 + i * 64, v * 3.2, 40, i ? V : '#6aa84f') + SV.t(138 + v * 3.2, 65 + i * 64, num(v, 1) + ' %', {fs: 18, a: 'start'})).join('') + SV.w('M130 18V158H458', '#000', 3);
 $('#svgEtq').innerHTML = ['#00a651', '#50b848', '#bfd730', '#fff200', '#fdb913', '#f37021', '#ed1c24'].map((c, i) => { const w = 90 + i * 32, y = 14 + i * 32; return `<path d="M20 ${y}H${w}L${w + 14} ${y + 13}L${w} ${y + 26}H20Z" fill="${c}" stroke="#000" stroke-width="1.500"/>` + SV.t(34, y + 20, 'ABCDEFG'[i], {fs: 19, a: 'start'}); }).join('') + SV.t(330, 34, 'Gasta menys', {fs: 16, a: 'start', c: '#274e13'}) + SV.t(330, 226, 'Gasta més', {fs: 16, a: 'start', c: '#990000'}) + fl(380, 200, 380, 50, '#000', 4);
@@ -1537,141 +1302,6 @@ llisca(['#fvN', '#fvH', '#fvC'], () => {
   $('#svgFV').innerHTML = h + '<path d="M10 290H270" stroke="#000" stroke-width="3"/>';
   $('#fvOut').innerHTML = K(`E=${N}\\times 0{,}45\\ \\text{kW}\\times ${nT(H, 1)}\\ \\text{h}\\times 0{,}8=\\mathbf{${nT(E, 1)}}\\ \\textbf{kWh}`) + (E >= C - 1e-9 ? '<b class="mes">Cobreix tot el consum del dia.</b> La resta es pot guardar o vendre.' : `Cobreix el <b>${num(E / C * 100, 0)} %</b> del consum. Calen <b>${Math.ceil(C / (.36 * H) - 1e-9)} plaques</b> per cobrir-lo tot.`);
 });
-
-/* ---------- 5. Casa bioclimàtica ---------- */
-(function () {
-  const R = [
-    ['Finestral al sud', "El sol d'hivern és baix i entra fins al fons de la sala: escalfa de franc.", 'Cap al nord, finestres petites: no hi toca el sol i s\'hi perd calor.', 238, 212],
-    ['Ràfec', "Atura el sol alt de l'estiu i deixa passar el sol baix de l'hivern.", 'La mida es calcula segons l\'altura del sol.', 196, 118],
-    ['Aïllament', "Envolta la casa per fora i frena la calor: no surt a l'hivern ni entra a l'estiu.", 'La coberta és la part que més s\'escalfa: s\'ha d\'aïllar bé.', 330, 92],
-    ['Murs i terra gruixats', "Tenen molta inèrcia tèrmica: s'escalfen a poc a poc durant el dia i amollen la calor al vespre.", 'Les cases de pedra i de marès de Mallorca ja ho aprofiten.', 330, 268],
-    ['Ventilació creuada', "Amb finestres a dues façanes oposades, l'aire travessa la casa i la refresca.", "A l'estiu, obre-les al vespre, quan a fora fa més fresca.", 316, 168],
-    ['Arbre de fulla caduca', "A l'estiu fa ombra. A l'hivern perd les fulles i deixa passar el sol.", 'Davant la façana sud van bé una parra, un lledoner o una morera.', 78, 176],
-    ['Aljub', "Guarda l'aigua de pluja que cau a la coberta per regar o per als vàters.", 'És un recurs tradicional de les Illes, on plou poc.', 446, 306],
-  ];
-  let k = 0;
-  $('#casB').innerHTML = R.map(([t], i) => `<button type="button" data-i="${i}" aria-label="${i + 1}. ${t}">${i + 1}</button>`).join('');
-  const base = '<rect width="520" height="282" fill="#eaf3fb"/><rect y="282" width="520" height="78" fill="#e6d3b3"/>'
-    + sol(44, 44, 20)
-    /* arbre */
-    + '<path d="M78 282V206" stroke="#7f4f24" stroke-width="12"/><circle cx="78" cy="176" r="42" fill="#93c47d" stroke="#000" stroke-width="2.500"/>'
-    /* interior i terra */
-    + '<path d="M214 118H424V282H214Z" fill="#fff"/><path d="M214 256H424V282H214Z" fill="#c9a77c" stroke="#000" stroke-width="2.500"/>'
-    /* raig d'hivern */
-    + '<path d="M222 150L400 256H222Z" fill="#ffd966" fill-opacity=".55"/>'
-    /* mur nord, amb aïllament a fora */
-    + '<path d="M400 118H424V176H400ZM400 212H424V282H400Z" fill="#c9a77c" stroke="#000" stroke-width="2.500"/><path d="M424 104H438V176H424ZM424 212H438V282H424Z" fill="#f1c232" stroke="#000" stroke-width="2.500"/><path d="M412 176V212" stroke="#6fa8dc" stroke-width="6"/>'
-    /* coberta */
-    + '<path d="M166 106L438 82V104L214 122V128H166Z" fill="#cc4125" stroke="#000" stroke-width="2.500" stroke-linejoin="round"/><path d="M226 121L424 105V118H226Z" fill="#f1c232" stroke="#000" stroke-width="2"/>'
-    /* finestral sud */
-    + '<path d="M214 128V146H226V128ZM214 256V282H226V256Z" fill="#c9a77c" stroke="#000" stroke-width="2.500"/><path d="M220 146V256" stroke="#6fa8dc" stroke-width="8"/>'
-    /* aljub i baixant */
-    + '<path d="M438 92H452V300" fill="none" stroke="#666" stroke-width="6"/><rect x="396" y="296" width="100" height="50" fill="#fff" stroke="#000" stroke-width="3"/><rect x="398" y="314" width="96" height="30" fill="#6fa8dc"/>'
-    + fl(266, 190, 384, 190, '#3d85c6', 5) + SV.t(140, 304, 'SUD', {fs: 15}) + SV.t(510, 270, 'NORD', {fs: 14, a: 'end'});
-  function pinta() {
-    $('#svgCasa').innerHTML = base + R.map(([t, , , x, y], i) => `<g class="clic punt" data-i="${i}"><circle cx="${x}" cy="${y}" r="${i === k ? 19 : 15}" fill="${i === k ? '#ffd966' : V}" stroke="#000" stroke-width="2.500"/>${SV.t(x, y + 6, i + 1, {fs: 17, c: i === k ? '#000' : '#fff'})}</g>`).join('');
-    $$('#casB button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
-    $('#casT').textContent = `${k + 1}. ${R[k][0]}`; $('#casD').textContent = R[k][1]; $('#casE').textContent = R[k][2];
-  }
-  $('#labCasa').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { k = +b.dataset.i; pinta(); } }); pinta();
-})();
-
-/* ---------- 5. Ràfec ---------- */
-(function () {
-  const MES = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'], AC = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  llisca(['#solM', '#solD', '#solV'], () => {
-    const m = val('#solM'), D = val('#solD'), Vf = val('#solV'), del = 23.45 * Math.sin(rad(360 * (284 + AC[m] + 21) / 365)), al = 90 - 39.57 + del, tg = Math.tan(rad(al)), s = Math.min(D * tg, Vf), k = .9;
-    surt('#solM', MES[m]); surt('#solD', D + ' cm'); surt('#solV', Vf + ' cm');
-    const X = 290, Y = 100, T = 326, tip = X - D * k, y1 = Y + s * k, y2 = Y + Vf * k, far = 400;
-    let h = `<rect x="${X}" y="0" width="190" height="${T}" fill="#fff"/><rect width="${X}" height="${T}" fill="#eaf3fb"/><rect y="${T}" width="480" height="34" fill="#d9c7a3"/><clipPath id="cS"><rect x="0" y="0" width="466" height="${T}"/></clipPath>`;
-    /* llum que entra per la part assolellada de la finestra */
-    if (s < Vf) h += `<path clip-path="url(#cS)" d="M${X} ${y1}L${X + far} ${y1 + far * tg}L${X + far} ${y2 + far * tg}L${X} ${y2}L${X - far} ${y2 - far * tg}L${X - far} ${y1 - far * tg}Z" fill="#ffd966" fill-opacity=".6"/>`;
-    /* raig que toca la punta del ràfec */
-    h += `<path clip-path="url(#cS)" d="M${tip - far} ${Y - far * tg}L${X} ${Y + (X - tip) * tg}" stroke="#e69138" stroke-width="3" stroke-dasharray="9 6"/>`;
-    h += rc(X, 70, 20, Y - 70, '#c9a77c') + rc(X, y2, 20, T - y2, '#c9a77c') + rc(X + 6, Y, 8, Vf * k, '#9fc5e8', '#000', 1.5) + rc(X, 58, 178, 14, '#cc4125') + rc(456, 70, 12, T - 70, '#c9a77c');
-    if (D) h += rc(tip, Y - 13, X - tip, 13, '#990000');
-    if (s > 0) h += rc(X - 9, Y, 9, s * k, '#444', '#000', 1);
-    /* sol, en la direcció dels raigs */
-    const q = Math.min((X - 40) / 1, (Y + Vf * k / 2 - 42) / tg), sx = X - q, sy = Y + Vf * k / 2 - q * tg;
-    h += sol(Math.max(40, sx), Math.max(38, sy), 18);
-    h += SV.t(tip - 12, Math.min(Y + s * k / 2 + 5, T - 12), D ? `ombra ${num(s, 0)} cm` : '', {fs: 15, a: 'end'}) + SV.t(12, T + 23, `α = ${num(al, 1)}°`, {fs: 17, a: 'start', c: '#990000'}) + SV.t(140, T + 23, 'sud', {fs: 14, fw: 400}) + SV.t(386, T + 23, 'interior', {fs: 14, fw: 400});
-    $('#svgSol').innerHTML = h;
-    const pc = s / Vf * 100, es = m >= 4 && m <= 8, hi = m <= 1 || m >= 10;
-    $('#solOut').innerHTML = K(`s=${nT(D / 100, 2)}\\ \\text{m}\\times\\tan ${nT(al, 1)}°=${nT(D / 100 * tg, 2)}\\ \\text{m}`) + `L'ombra tapa el <b>${num(pc, 0)} %</b> de la finestra. ` + (es ? (pc >= 99.5 ? '<b class="mes">Perfecte per a l\'estiu.</b>' : '<b class="menys">Encara hi entra sol d\'estiu.</b>') : hi ? (pc <= 40 ? '<b class="mes">Bé: a l\'hivern interessa que hi entri sol.</b>' : '<b class="menys">Massa ombra per a l\'hivern.</b>') : 'És una estació intermèdia.');
-  });
-})();
-
-/* ---------- 5. Aïlla la paret ---------- */
-/* Secció de paret: e1 i e2 en cm, Q en W */
-function paret(e1, e2, Ti, Te, Q, o = {}) {
-  const k = 4.6, xi = 316, w1 = e1 * k, w2 = e2 * k, x1 = xi - w1, x0 = x1 - w2, fr = Te < 10 ? '#dbe9f6' : Te > 24 ? '#fce5cd' : '#f3f3f3', H = 290;
-  let h = `<rect width="${x0}" height="${H}" fill="${fr}"/><rect x="${xi}" width="${(o.w || 480) - xi}" height="${H}" fill="#fff2cc"/>` + rc(x1, 0, w1, H, '#c9a77c', '#000', 3);
-  for (let y = 34; y < H - 12; y += 36) h += `<path d="M${x1} ${y}h${w1}" stroke="#7f5f3a" stroke-width="2"/>`;
-  if (w2) { h += rc(x0, 0, w2, H, '#ffe599', '#000', 3); for (let y = 12; y < H - 6; y += 18) h += `<path d="M${x0 + 4} ${y}q${(w2 - 8) / 4} -9 ${(w2 - 8) / 2} 0t${(w2 - 8) / 2} 0" fill="none" stroke="#bf9000" stroke-width="2"/>`; }
-  h += SV.t(x0 / 2, 40, 'A fora', {fs: 17}) + SV.t(x0 / 2, 72, Te + ' °C', {fs: 26, c: Te < Ti ? '#1155cc' : '#990000'}) + SV.t((xi + (o.w || 480)) / 2, 40, 'A dins', {fs: 17}) + SV.t((xi + (o.w || 480)) / 2, 72, Ti + ' °C', {fs: 26, c: '#990000'});
-  const g = Math.min(34, 5 + Math.abs(Q) / 14), L = (o.w || 480) - 26;
-  if (o.q !== 0 && Math.abs(Q) > .5) h += Q > 0 ? fl(L, 170, 22, 170, V, g) : fl(22, 170, L, 170, '#e69138', g);
-  if (o.q !== 0) h += SV.t((xi + (o.w || 480)) / 2, 262, num(Math.abs(Q), 0) + ' W', {fs: 24, c: '#990000'});
-  return h + SV.t(x1 + w1 / 2, H + 20, e1 + ' cm', {fs: 14}) + (w2 ? SV.t(Math.min(x0 + w2 / 2, x1 - 22), H + 20, e2 + ' cm', {fs: 14, a: 'middle', c: '#7f6000'}) : '');
-}
-llisca(['#murP', '#murA', '#murE', '#murT'], () => {
-  const [e1, l1] = $('#murP').value.split('|').map(Number), l2 = val('#murA'), e = val('#murE'), T = val('#murT'), R0 = .17 + e1 / l1, R = R0 + e / 100 / l2, U = 1 / R, Q = U * 12 * (20 - T), Q0 = 12 * (20 - T) / R0;
-  surt('#murE', e + ' cm'); surt('#murT', T + ' °C');
-  $('#svgMur').innerHTML = paret(e1 * 100, e, 20, T, Q);
-  $('#murOut').innerHTML = K(`U=${nT(U, 2)}\\ \\tfrac{\\text{W}}{\\text{m}^2\\,\\text{K}}`, `\\dot Q=${nT(U, 2)}\\times 12\\times ${T > 20 ? `(${T}-20)` : `(20-${T})`}=\\mathbf{${nT(Math.abs(Q), 0)}}\\ \\textbf{W}`) + (T > 20 ? 'La calor <b>entra</b> a la casa. ' : T < 20 ? 'La calor <b>surt</b> de la casa. ' : 'Sense diferència de temperatura no passa calor. ') + (e && T !== 20 ? `Es redueix un <b>${num((1 - Q / Q0) * 100, 0)} %</b>.<br>` : '<br>') + (U <= .56 ? '<b class="mes">✔ Compleix el límit de 0,56.</b>' : '<b class="menys">✘ Passa del límit de 0,56.</b>');
-});
-
-/* ---------- 6. Compara el trajecte ---------- */
-llisca(['#trD', '#trO'], () => {
-  const D = val('#trD'), O = val('#trO'), T = [['🚲', 'Bicicleta', 0], ['🚆', 'Tren', 33], ['🚌', 'Autobús', 80], ['🚗', `Cotxe (${O})`, 229 / O], ['✈️', 'Avió', 160]], X0 = 136, k = 1.1;
-  surt('#trD', D + ' km'); surt('#trO', O);
-  let h = '';
-  [0, 50, 100, 150, 200].forEach(v => h += `<path d="M${X0 + v * k} 14V296" stroke="#d9d9d9" stroke-width="1.5"/>` + SV.t(X0 + v * k, 314, v, {fs: 13, fw: 400}));
-  T.forEach(([e, n, g], i) => { const y = 20 + i * 56, no = i === 4 && D < 150; h += emo(20, y + 28, e, 24) + SV.t(38, y + 26, n, {fs: 14.5, a: 'start'}) + (no ? SV.t(X0 + 8, y + 26, 'no té sentit en un trajecte curt', {fs: 14, a: 'start', fw: 400, c: GR}) : rc(X0, y + 2, g * k, 36, i === 3 ? V : '#ea9999') + SV.t(X0 + (g > 150 ? g * k - 8 : g * k + 8), y + 26, massa(g * D), {fs: 16, a: g > 150 ? 'end' : 'start', c: g > 150 && i === 3 ? '#fff' : '#000'})); });
-  $('#svgTr').innerHTML = h + SV.w(`M${X0} 10V296H470`, '#000', 3) + SV.t(X0 + 165, 334, 'g de CO₂e per passatger i km', {fs: 14});
-  const c = 229 / O;
-  $('#trOut').innerHTML = `En cotxe: <b>${massa(c * D)}</b> per persona. En tren: <b>${massa(33 * D)}</b>.<br>` + (O === 1 ? 'Tot sol en cotxe és l\'opció pitjor. Puja-hi algú més i mira què passa.' : c < 80 ? `Amb ${O} persones, el cotxe ja emet menys per persona que un autobús d'ocupació mitjana.` : `Compartir el cotxe entre ${O} redueix la petjada un <b>${num(100 - 100 / O, 0)} %</b>.`);
-});
-
-/* ---------- 6. Elèctric o gasolina ---------- */
-(function () {
-  let f = .374;
-  const pinta = () => {
-    const k = val('#evK'), g = val('#evG'), e = val('#evE'), a = k / 100 * g * 2.237, b = k / 100 * e * f, m = Math.max(a, b);
-    surt('#evK', num(k) + ' km'); surt('#evG', num(g, 1) + ' L/100 km'); surt('#evE', e + ' kWh/100 km');
-    $('#evOut').innerHTML = `<div class="evb"><span>Gasolina</span><i style="width:${a / m * 100}%"></i><b>${num(a, 0)} kg</b><span>Elèctric</span><i class="v" style="width:${b / m * 100}%"></i><b>${num(b, 0)} kg</b></div>` + (b < a ? `L'elèctric emet un <b>${num((1 - b / a) * 100, 0)} %</b> menys de CO₂ cada any.` : 'Amb aquests consums, l\'elèctric no redueix emissions.');
-  };
-  tria('#calcEV [data-f]', 'f', x => { f = +x; pinta(); }); llisca(['#evK', '#evG', '#evE'], pinta);
-})();
-
-/* ---------- 7. Llicències ---------- */
-(function () {
-  let nc = '0', m = '0';
-  const cer = (x, s, t, fs = 34) => `<circle cx="${x}" cy="96" r="38" fill="#fff" stroke="#000" stroke-width="6"/>` + s + SV.t(x, 158, t, {fs: 12.5});
-  const S = {
-    cc: x => cer(x, SV.t(x, 108, 'cc', {fs: 36}), 'Creative Commons'), by: x => cer(x, `<circle cx="${x}" cy="77" r="7"/><path d="M${x - 11} 88h22v20h-5v16h-12v-16h-5z"/>`, 'Autoria'),
-    nc: x => cer(x, SV.t(x, 110, '€', {fs: 38}) + SV.w(`M${x - 25} 72L${x + 25} 120`, V, 6), 'No comercial'), sa: x => cer(x, `<path d="M${x - 17} 96a17 17 0 1 0 6 -13" fill="none" stroke="#000" stroke-width="6"/><path d="M${x - 24} 87l20 2l-9 -17z"/>`, 'Compartir igual'), nd: x => cer(x, SV.w(`M${x - 15} 88h30M${x - 15} 104h30`, '#000', 7), 'Sense derivades'),
-  };
-  function pinta() {
-    const p = ['cc', 'by', ...(nc === '1' ? ['nc'] : []), ...(m !== '0' ? [m] : [])], n = 'CC ' + p.slice(1).join('-').toUpperCase(), d = 118, x = 240 - (p.length - 1) * d / 2;
-    $('#svgLic').innerHTML = p.map((k, i) => S[k](x + i * d)).join('') + `<rect x="110" y="178" width="260" height="42" fill="${V}" stroke="#000" stroke-width="3"/>` + SV.t(240, 207, n, {fs: 24, c: '#fff'});
-    $('#licOut').innerHTML = `<b>${n}</b>: han de dir sempre que n'ets l'autor o l'autora` + (nc === '1' ? ', no hi poden guanyar doblers' : ', en poden fer un ús comercial') + (m === '0' ? ' i el poden modificar.' : m === 'sa' ? ' i, si el modifiquen, han de publicar el resultat amb la mateixa llicència.' : ' i no en poden publicar versions modificades.') + (n === 'CC BY-SA' ? ' És la llicència de la Viquipèdia.' : '');
-  }
-  tria('#labLic [data-l=nc] button', 'v', v => { nc = v; pinta(); }); tria('#labLic [data-l=m] button', 'v', v => { m = v; pinta(); }); pinta();
-})();
-
-/* ---------- 7. Planificador ---------- */
-(function () {
-  const P = {
-    'Gent gran i mòbils': ["Parlam amb un centre de dia: què els costa més de fer amb el mòbil?", 'Tallers curts, en parelles, i una guia de lletra gran amb captures.', 'Mòbils de cadascú, projector i guies impreses.', 'Quantes persones demanen cita tot soles un mes després?'],
-    'Aparells espatllats': ["Demanam al barri quins aparells es llencen i per què no es reparen.", "Un dia de reparació al taller de l'institut, amb gent que en sàpiga.", 'Tornavisos, multímetre, soldador i peces recuperades.', 'Quants aparells tornen a funcionar i quants quilograms de residu evitam?'],
-    'Una ajuda tècnica': ["Parlam amb una persona que no pot obrir pots o agafar bé una cullera.", 'Un adaptador fet a mida: prototip de cartó, prova i peça final.', 'Impressora 3D o talladora làser i materials suaus al tacte.', 'La persona el fa servir cada dia? Què hi canviaria?'],
-    'Calor a l\'aula': ["Mesuram la temperatura de tres aules durant una setmana i demanam opinió.", 'Tendals, plantes i un avís amb la micro:bit que digui quan s\'ha de ventilar.', 'micro:bit, sensor, tela i estructura de fusta.', 'Quants graus baixa la temperatura respecte d\'una aula sense canvis?'],
-  }, ks = Object.keys(P), T = ['Necessitat i persones', 'Solució tècnica', 'Materials i eines', 'Com sabrem si ha funcionat?'];
-  $('#planS').innerHTML = ks.map((k, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${k}</button>`).join('');
-  const pinta = i => { $('#planP').innerHTML = P[ks[i]].map((x, j) => `<li><b>${T[j]}</b><span>${x}</span></li>`).join('') + '<li><b>Compartir</b><span>Publicam els plànols o la guia amb una llicència oberta perquè altres centres ho repeteixin.</span></li>'; };
-  tria('#planS [data-i]', 'i', pinta); pinta(0);
-})();
 
 /* ---------- Lliurable ---------- */
 (function () {
@@ -1717,23 +1347,6 @@ guiat('#guiaFV', [
   ['Conclusió', 'N\'hi ha prou?', 3, T_('10{,}8\\ \\text{kWh}>9\\ \\text{kWh}\\ \\checkmark') + '<p>De mitjana, <b>sí</b>, i en sobren 1,8 kWh. Però al vespre no hi ha sol: cal una bateria o la xarxa. A l\'hivern les plaques produeixen menys.</p>'],
 ], k => sol(48, 46, 18) + casaFV(6, 0, 0, 10) + '<path d="M16 290H290" stroke="#000" stroke-width="3"/>' + SV.t(150, 320, k ? '6 plaques: 2,7 kW' : '6 plaques de 0,45 kW', {fs: 16}) + (k > 1 ? rc(312, 290 - 10.8 * 18, 46, 10.8 * 18, '#f1c232') + SV.t(335, 84, '10,8', {fs: 17}) + SV.t(335, 310, 'produeix', {fs: 13}) : '') + (k > 2 ? rc(376, 290 - 9 * 18, 46, 9 * 18, '#ea9999') + SV.t(399, 117, '9', {fs: 17}) + SV.t(399, 310, 'gasta', {fs: 13}) : '') + (k > 1 ? SV.w('M302 60V290H432', '#000', 3) + SV.t(302, 48, 'kWh al dia', {fs: 14, a: 'start'}) : ''));
 
-guiat('#guiaMur', [
-  ['Les dades', 'Què sabem?', 0, '<ul class="txt"><li>Paret de totxo: <b>24 cm</b>, λ = 0,5 W/(m K)</li><li>Superfície: S = <b>12 m²</b></li><li>A dins <b>20 °C</b> i a fora <b>8 °C</b></li><li>Hi posarem <b>6 cm</b> de llana de roca, λ = 0,036 W/(m K)</li></ul><p>Quina calor s\'estalvia?</p>'],
-  ['U inicial', 'Paret sense aïllar', 1, T_('U_1=\\dfrac{1}{0{,}17+\\dfrac{0{,}24}{0{,}5}}=\\dfrac{1}{0{,}65}=1{,}54\\ \\tfrac{\\text{W}}{\\text{m}^2\\,\\text{K}}')],
-  ['Pèrdua inicial', 'Calculam la calor', 1, T_('\\dot Q_1=U_1\\,S\\,\\Delta T', '\\dot Q_1=1{,}54\\times 12\\ \\text{m}^2\\times 12\\ \\text{K}', '\\boxed{\\dot Q_1\\approx 222\\ \\text{W}}')],
-  ['U amb aïllament', 'Hi afegim la segona capa', 2, T_('U_2=\\dfrac{1}{0{,}65+\\dfrac{0{,}06}{0{,}036}}=\\dfrac{1}{2{,}32}=0{,}43\\ \\tfrac{\\text{W}}{\\text{m}^2\\,\\text{K}}') + '<p>Compte: els gruixos, en <b>metres</b>.</p>'],
-  ['Pèrdua final', 'Tornam a calcular la calor', 2, T_('\\dot Q_2=0{,}43\\times 12\\ \\text{m}^2\\times 12\\ \\text{K}', '\\boxed{\\dot Q_2\\approx 62\\ \\text{W}}')],
-  ['L\'estalvi', 'Comparam', 2, T_('\\dfrac{222-62}{222}\\times 100=72\\ \\%') + '<p>Amb 6 cm d\'aïllant es perd <b>gairebé quatre vegades menys</b> calor i es compleix el límit de Palma (0,56).</p>'],
-], k => paret(24, k > 1 ? 6 : 0, 20, 8, k > 1 ? 62.2 : 221.5, {w: 440, q: k ? 1 : 0}));
-
-guiat('#guiaTr', [
-  ['Les dades', 'Què sabem?', 0, '<ul class="txt"><li>Distància a l\'institut: <b>4 km</b></li><li>Anada i tornada, <b>175 dies</b> de classe</li><li>Cotxe: <b>229 g/km</b>, fa el viatge per a un sol alumne</li><li>Autobús: <b>80 g/km</b> per passatger</li></ul><p>Quant s\'estalvia en un curs amb l\'autobús?</p>'],
-  ['La distància', 'Quilòmetres en tot el curs', 1, T_('d=2\\times 4\\ \\text{km}\\times 175=1400\\ \\text{km}')],
-  ['En cotxe', 'Emissions del cotxe', 2, T_('229\\ \\tfrac{\\text{g}}{\\text{km}}\\times 1400\\ \\text{km}=320\\,600\\ \\text{g}', '\\boxed{320{,}6\\ \\text{kg CO}_2\\text{e}}')],
-  ['En autobús', 'Emissions per passatger', 3, T_('80\\ \\tfrac{\\text{g}}{\\text{km}}\\times 1400\\ \\text{km}=112\\,000\\ \\text{g}', '\\boxed{112\\ \\text{kg CO}_2\\text{e}}')],
-  ['Conclusió', 'Quant s\'estalvia?', 3, T_('320{,}6-112=\\mathbf{208{,}6}\\ \\textbf{kg CO}_2\\textbf{e}') + '<p>I amb bicicleta s\'estalviarien els 320,6 kg sencers. Són 4 km: uns <b>16 minuts</b> pedalant.</p>'],
-], k => `<path d="M20 120Q120 60 220 112T420 84" fill="none" stroke="#999" stroke-width="20"/><path d="M20 120Q120 60 220 112T420 84" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="12 9"/>` + emo(40, 78, '🏠', 38) + emo(400, 58, '🏫', 38) + SV.t(220, 74, k ? '1400 km en un curs' : '4 km', {fs: 19}) + ((x0, m) => [['🚗', 320.6, V, 2], ['🚌', 112, '#ea9999', 3], ['🚲', 0, '#6aa84f', 3]].map(([e, v, c, n], i) => emo(38, 194 + i * 52, e, 30) + (k >= n ? rc(x0, 168 + i * 52, v * m, 34, c) + SV.t(x0 + v * m + 8, 191 + i * 52, num(v, 1) + ' kg', {fs: 17, a: 'start'}) : SV.t(x0 + 10, 191 + i * 52, '?', {fs: 20, a: 'start'}))).join('') + SV.w(`M${x0} 160V316`, '#000', 3))(66, .85));
-
 /* ---------- Fórmules (KaTeX) ---------- */
 function renderTex(root) {
   if (!window.katex) return;
@@ -1741,8 +1354,6 @@ function renderTex(root) {
 }
 renderTex(document);
 mostra();
-</script>
-<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici>
 </script>
 <script src="../lib/unitat.js" data-fotos="unitat-tecnologia-sostenible/"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
