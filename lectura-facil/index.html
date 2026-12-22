@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnologia 4t d'ESO - Lectura fàcil</title>
+<meta name="description" content="Unitats de Tecnologia de 4t d'ESO en lectura fàcil: frases curtes, imatges, pistes i text per escoltar.">
+<style>
+  :root{color-scheme:only light;--ink:#000;--c:#990000;--t:#f4cccc;--s:#cc0000;--bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:#fff;color:var(--ink);font:400 20px/1.6 var(--font);min-height:100vh;display:flex;flex-direction:column}
+  :focus-visible{outline:3px solid #f1c232;outline-offset:3px}
+  .amp{width:100%;max-width:1180px;margin:0 auto;padding:0 max(3vw,16px)}
+  .logos{border-bottom:var(--bt) solid var(--ink)}
+  .logos .amp{max-width:none;display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px}
+  .logos img{display:block;height:auto}
+  .cap{background:var(--t);border-bottom:var(--bt) solid var(--ink)}
+  .cap .amp{padding-top:34px;padding-bottom:34px}
+  h1{margin:0 0 10px;font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:300;color:var(--c)}
+  h1 b{display:block}
+  .cap p{margin:0}
+  h2{margin:34px 0 14px;font-size:30px;line-height:1.2;color:var(--c)}
+  .units{list-style:none;margin:0 6px 0 0;padding:0;display:grid;gap:26px}
+  .units a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;color:inherit;text-decoration:none;background:#fff}
+  .units a:hover{background:#fff2cc}
+  .units img{display:block;width:100%;height:100%;min-height:290px;max-height:380px;object-fit:cover;border-right:var(--bt) solid var(--ink)}
+  .units .tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 28px}
+  .units h3{margin:0 0 10px;font-size:32px;line-height:1.12;color:var(--c)}
+  .units p{margin:0 0 6px}
+  .obre{margin-top:14px;padding:11px 20px;border:var(--bt) solid var(--ink);background:var(--s);color:#fff;font-weight:700;box-shadow:3px 3px 0 #000}
+  ol{list-style:none;counter-reset:p;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  ol li{counter-increment:p;border:var(--bt) solid var(--ink);padding:14px 16px 16px;line-height:1.45}
+  ol li::before{content:counter(p);display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border:var(--bt) solid var(--ink);background:var(--s);color:#fff;font-weight:700;font-size:22px}
+  footer{margin-top:auto;background:#000;color:#fff;font-size:17px}
+  footer .amp{padding-top:16px;padding-bottom:16px}
+  @media(max-width:820px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.units a{grid-template-columns:minmax(0,1fr)}.units img{min-height:0;height:210px;border-right:0;border-bottom:var(--bt) solid var(--ink)}.units .tx{padding:18px}.units h3{font-size:27px}}
+  @media(max-width:460px){body{font-size:18px}ol{grid-template-columns:minmax(0,1fr)}ol li{display:flex;gap:14px;align-items:center}ol li::before{flex:none;margin:0}}
+</style>
+</head>
+<body>
+<header class="logos"><div class="amp"><img src="img/logo-tecnologia.png" width="140" alt="Tecnologia - IES Joan Alcover"><img src="img/logo-ies.png" width="48" alt="IES Joan Alcover"></div></header>
+<main>
+  <div class="cap"><div class="amp"><h1><b>Tecnologia</b> Lectura fàcil</h1><p>Aquí tens les unitats de 4t d'ESO.</p><p>Els textos són curts i tenen imatges.</p></div></div>
+  <div class="amp">
+    <h2>Tria una unitat</h2>
+    <ul class="units" id="units"></ul>
+    <h2>Com funciona?</h2>
+    <ol><li><span>Obre la unitat.</span></li><li><span>Fes els apartats en ordre.</span></li><li><span>Prem 🔊 per escoltar el text.</span></li><li><span>Prem 💡 si vols una pista.</span></li></ol>
+  </div>
+</main>
+<footer><div class="amp">Tecnologia de 4t d'ESO</div></footer>
+<script>
+/* Una unitat nova: textos/unitat-nom.js, passar eines/genera.py i afegir-la aquí */
+const unitats = [
+  {fitxer: 'unitat-mecano-electric', nom: 'Sistema mecano-elèctric', frases: ['Construeix una maqueta amb motor.', 'Pots fer un ascensor, una cinta o un pont.', 'La maqueta s\'atura tota sola.']}
+];
+document.getElementById('units').innerHTML = unitats.map(u => `<li><a href="${u.fitxer}.html"><img src="${u.fitxer}/cap-inici.jpg" alt="" width="1200" height="760"><div class="tx"><h3>${u.nom}</h3>${u.frases.map(f => `<p>${f}</p>`).join('')}<span class="obre">Obre la unitat</span></div></a></li>`).join('');
+</script>
+</body>
+</html>

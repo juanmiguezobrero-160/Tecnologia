@@ -1,8 +1,8 @@
-/* Versió «Lectura fàcil» de la unitat del projecte Sistema mecano-elèctric.
+/* Textos de lectura fàcil de la unitat del projecte Sistema mecano-elèctric.
    Frases curtes, una idea per frase, paraules difícils explicades amb imatge i pistes als passos.
-   Fa servir les peces de ../../lib/versions.js i els simuladors de la unitat. */
+   Fa servir les peces de ../lib/lectura.js i els simuladors de la unitat. */
 {
-  const {bloc, passos, mots, sim, tria, frases} = Versions;
+  const {bloc, passos, mots, sim, tria, frases} = Lectura;
   const p = o => o[MAT.p];
   const im = (f, a, c = '') => `<img src="${DIR}${f}.jpg" alt="${a}"${c ? ` class="${c}"` : ''} loading="lazy">`;
   const ic = e => `<span class="emo" aria-hidden="true">${e}</span>`;
@@ -11,7 +11,6 @@
   const peca = i => $$('#pecC figure')[i].querySelector('svg').outerHTML;
   const alerta = t => `<p class="valerta">⚠️ ${t}</p>`, clau = t => `<p class="vclau">${t}</p>`;
   const llista = l => `<ul class="vsi">${l.map(t => `<li>${t}</li>`).join('')}</ul>`;
-  const mes = (a, t) => `<p class="vmes"><a class="boto" href="#${a}" data-estandard>${t || 'Vull saber-ne més: versió estàndard'}</a></p>`;
 
   /* Dibuixos que ja fa la unitat: es copien un pic, sense tornar-los a dibuixar */
   const copia = (botons, dib) => { const b = $$(botons), l = b.map(x => { x.click(); return $(dib).innerHTML; }); b[0].click(); return l; };
@@ -31,7 +30,7 @@
   };
   for (const k in FEINA) if (FET[k].length !== FEINA[k].length) console.error('Lectura fàcil: revisa les feines de ' + k);
   const feines = k => bloc('✅', 'Abans de continuar', `<p>Marca el que ja has fet.</p><div class="vfet">${FET[k].map((t, i) => `<label class="chk"><input type="checkbox" data-k="${k}-${i}"${fet[`${k}-${i}`] ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`);
-  /* Les caselles de les dues versions són la mateixa feina */
+  /* Les caselles de les dues llistes són la mateixa feina */
   document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) $$(`input[data-k="${k}"]`).forEach(x => { x.checked = e.target.checked; }); });
 
   const vistes = {
@@ -63,7 +62,7 @@
           cin: ['Fa 30 cm de llarg o més.', 'La banda és tancada. Fa tota la volta.', 'Té dos rodets. El motor en fa girar un.', 'Porta un objecte d\'un extrem a l\'altre.', 'L\'objecte no cau ni se\'n va cap a un costat.'],
           pon: ['El tauler fa 30 cm o més. El tauler és la part que s\'aixeca.', 'S\'aixeca 70 graus o més. Queda quasi dret.', 'Quan baixa, toca l\'altre moll.', 'Baixat, aguanta un pes.', 'El tauler no cau quan el motor s\'atura.']}))
         + '<h4>Tots els projectes</h4>' + llista(['Un motor amb reductora.', 'Un interruptor general.', 'Un commutador doble.', 'Dos finals de carrera.', 'Cables ordenats i amb etiqueta.']))
-      + feines('a1') + mes('a1'),
+      + feines('a1'),
 
     a2: () => bloc('🎯', 'Què has de fer?', '<p>Has de cercar informació abans de dibuixar.</p><p>Mira com són les màquines reals.</p><p>Mira també maquetes d\'altres estudiants.</p>')
       + bloc('📚', 'Paraules importants', mots([
@@ -79,7 +78,7 @@
       + bloc('🌐', 'Apunta les fonts', passos([
           ['Cerca <b>tres maquetes</b> d\'altres estudiants.', ['Escriu aquestes paraules al cercador:', p({asc: '<b>maqueta ascensor motor ESO</b>', cin: '<b>maqueta cinta transportadora ESO</b>', pon: '<b>maqueta pont llevadís motor ESO</b>'}), p({asc: 'En castellà: maqueta ascensor motor ESO.', cin: 'En castellà: maqueta cinta transportadora ESO.', pon: 'En castellà: maqueta puente levadizo motor ESO.'})]],
           'Escriu a la taula què hi has trobat.', ['Copia l\'enllaç de cada pàgina.', ['Prem damunt l\'adreça de la pàgina, a dalt de tot.', 'Prem les tecles <b>Ctrl i C</b> alhora.', 'Torna aquí, prem la casella i prem <b>Ctrl i V</b>.']]]) + sim('#labFon'))
-      + feines('a2') + mes('a2'),
+      + feines('a2'),
 
     a3: () => bloc('🎯', 'Què és un mecanisme?', `<div class="vfila"><div><p>El motor només sap <b>girar</b>.</p><p>${p({asc: 'La cabina ha de <b>pujar i baixar</b>.', cin: 'La banda ha d\'<b>avançar</b>.', pon: 'El tauler s\'ha d\'<b>aixecar</b>.'})}</p><p>El mecanisme transforma el gir en aquest moviment.</p></div>${mq(4)}</div>`)
       + bloc('📚', 'Paraules importants', mots([
@@ -92,7 +91,7 @@
         + clau(p({cin: 'Un consell: «Politges i corretja» és senzill de fer.', asc: 'Un consell: «Tambor i fil» és senzill de fer.', pon: 'Un consell: «Tambor i fil» és senzill de fer.'})))
       + bloc('🐢', 'Ni massa ràpid ni massa lent', `<p>Les <b>rpm</b> són les voltes que fa el motor en un minut.</p><p>El <b>diàmetre</b> és l'amplada del ${p({cin: 'rodet', asc: 'tambor', pon: 'tambor'})}.</p>` + passos(['Prem <b>Prova-ho</b> i mira la velocitat.', ['Mou les barres fins que surti <b>Bona velocitat</b>.', ['Si diu «Massa ràpid», mou les barres cap a l\'esquerra.', 'Si diu «Massa lent», mou les barres cap a la dreta.']], ['Mira les rpm del motor del taller.', ['Cerca l\'etiqueta del motor. Hi ha un número i les lletres rpm.', 'Si no la trobes, demana-ho al professor.']]]) + sim('#labVel'))
       + bloc('✍️', 'Escriu la teva tria', frases('mecano-mecanisme', [['Hem triat el mecanisme...', p({cin: 'de politges i corretja.', asc: 'de tambor i fil.', pon: 'de tambor i fil.'})], ['L\'hem triat perquè...', 'és senzill i el podem fer al taller.']]))
-      + feines('a3') + mes('a3'),
+      + feines('a3'),
 
     a4: () => bloc('🎯', 'Què has de fer?', passos(['Dibuixa la teva idea.', 'Ensenya-la al teu equip.', 'Triau una idea entre tots.', 'Feis el plànol amb les mides.', 'Ensenyau el plànol i l\'esquema elèctric al professor.']) + alerta('No comencis a construir fins que el professor digui que sí.'))
       + bloc('📚', 'Paraules importants', mots([
@@ -110,7 +109,7 @@
       + bloc('🗳️', 'Triau una idea', passos(['Escriviu el nom de cada esbós.', 'Llegiu cada pregunta en veu alta.', 'Posau un número a cada esbós: <b>1</b> fluix, <b>2</b> bé, <b>3</b> molt bé.', 'Guanya l\'esbós amb més punts.']) + sim('#labDec'))
       + bloc('✍️', 'Explica per què', '<p>Dir «m\'agrada més» no basta. Has de donar un motiu.</p>' + frases('mecano-tria', [['Hem triat aquest esbós perquè...', 'el podem fer amb les eines del taller.'], ['No hem triat els altres perquè...', 'eren massa difícils i no tenim temps.']]))
       + bloc('📐', 'Com ha de ser el plànol?', passos(['Marca una casella.', 'Mira què surt al dibuix.', 'Fes-ho amb les cinc caselles.', 'Mira si el vostre plànol té les mateixes coses.']) + sim('#labPla'))
-      + feines('a4') + mes('a4'),
+      + feines('a4'),
 
     a5: () => bloc('🎯', 'Què ha de fer el circuit?', '<p>El circuit és el camí del corrent.</p><p>El nostre circuit fa <b>tres coses</b>:</p>' + llista(['Encén i apaga el motor.', 'Canvia el sentit del motor.', 'Atura el motor als extrems.']))
       + bloc('📚', 'Les peces', mots([
@@ -128,7 +127,7 @@
           'Prem <b>Cable següent</b>. Fes-ho nou vegades.', ['Prova el circuit. Va bé?', ['Si no va, no passa res. Torna al cable 1.', 'Mira els cables d\'un en un.', 'Demana a una persona de l\'equip que miri amb tu.'], 'Una pista si no va bé']]) + sim('#labCab')
         + clau('El dibuix mostra el commutador per darrere. Ho veuràs així quan soldis.'))
       + bloc('🔔', 'Troba les potes COM i NC', passos(['Prem <b>COM i NC</b>. El multímetre xiula.', 'Prem la palanca. El multímetre calla.', ['Ara fes-ho amb un final de carrera de veritat.', ['Posa el multímetre al símbol del so.', 'Posa una punta a cada pota.', 'Si xiula i calla quan prems la palanca, són COM i NC.']]]) + sim('#labMul') + alerta('Abans de posar la pila, crida el professor perquè miri el circuit.'))
-      + feines('a5') + mes('a5'),
+      + feines('a5'),
 
     a6: () => bloc('🎯', 'Què és soldar?', `<div class="vfila"><div><p>Soldar és unir dos metalls.</p><p>Els unim amb un altre metall: l'<b>estany</b>.</p><p>El soldador s'escalfa molt i fon l'estany.</p><p>Quan l'estany es refreda, torna dur. La unió queda feta.</p></div>${im('f-tercera', 'Dues mans solden un cable')}</div>`)
       + bloc('⚠️', 'Seguretat: llegeix-ho abans', llista(['Agafa el soldador només pel <b>mànec</b>. La punta passa de 300 graus.', 'Posa\'t les <b>ulleres</b>. Recull-te els cabells.', 'Obre la finestra. No respiris el fum.', 'Deixa sempre el soldador al seu <b>suport</b>.', 'Desconnecta la <b>pila</b> abans de soldar.', 'Quan acabis, desendolla el soldador i renta\'t les mans.']) + alerta('T\'has cremat? Posa la mà davall l\'aigua fresca de seguida, 20 minuts. Avisa el professor.'))
@@ -147,7 +146,7 @@
       + bloc('🔍', 'És bona o dolenta?', `<div class="vtargs">${[['Bona', 'Brilla i té forma de con.', 'No la toquis més.'], ['Freda', 'És grisa i té grumolls.', 'Torna-la a escalfar i posa-hi un poc d\'estany.'], ['Amb poc estany', 'L\'estany no tapa la unió.', 'Escalfa-la i posa-hi més estany.'], ['Amb massa estany', 'Sembla una bola.', 'Lleva estany. Demana ajuda al professor.'], ['Amb un pont', 'L\'estany toca dues potes. És perillós.', 'Lleva l\'estany del mig. Demana ajuda al professor.']].map((x, i) => `<div class="${i ? 'mal' : 'be'}">${sv(BONES[i], '0 0 300 260')}<h4>${i ? '✗' : '✓'} ${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p></div>`).join('')}</div>`)
       + bloc('🪜', 'Primer, una peça de pràctica', '<p>Fes una figura amb fil de coure. Així aprens a soldar abans de tocar el motor.</p>' + passos(['Tria una figura. L\'<b>escala</b> és la més senzilla.', 'Talla els fils de coure.', 'Solda on hi ha un cercle gris.', 'Estira un poc. Si aguanta, està ben feta.']) + sim('#labPra'))
       + bloc('🧩', 'Què heu de soldar al projecte?', llista(['<b>Motor:</b> dues potes.', '<b>Commutador doble:</b> les sis potes.', '<b>Finals de carrera:</b> només COM i NC, a cada un.', '<b>Interruptor general:</b> dues potes.']) + clau('Posa el tub al cable ABANS de soldar. Després ja no hi entra.'.replace('ABANS', 'abans')))
-      + feines('a6') + mes('a6'),
+      + feines('a6'),
 
     a7: () => {
       const M = p({
@@ -164,7 +163,7 @@
         + bloc('👣', 'Munta la maqueta en sis passos', `<div class="vtargs">${M.map((x, i) => `<div>${mq(i + 1)}<h4>${i + 1}. ${x[0]}</h4><p>${x[1]}</p><p><b>Prova:</b> ${x[2]}</p></div>`).join('')}</div>`)
         + bloc('🖥️', 'On va el final de carrera?', `<p>El motor no s'atura de cop. Encara avança un poc.</p><p>Per això el final de carrera va <b>un poc abans</b> de l'extrem.</p>` + passos(['Prem <b>Prova</b>. La peça pica contra el topall?', ['Canvia la distància i torna a provar.', ['Si pica, mou la barra de la distància cap a la dreta.', 'Si s\'atura massa prest, mou-la cap a l\'esquerra.']], 'Repeteix fins que surti <b>S\'atura bé</b>.']) + sim('#labFc'))
         + bloc('⚠️', 'Normes del taller', llista(['Demana permís per fer servir la serra, el trepant, la làser i la impressora 3D.', 'Posa\'t les ulleres. Recull-te els cabells.', 'Desconnecta la pila abans de tocar els cables.', 'No aguantis mai una peça amb la mà quan trepes.']))
-        + feines('a7') + mes('a7');
+        + feines('a7');
     },
 
     a8: () => bloc('🎯', 'Què has de fer?', '<p>Has de provar la maqueta.</p><p>És <b>normal</b> que falli. Totes les maquetes fallen al principi.</p><p>Si falla, cerca la causa, arregla-la i escriu-ho.</p>')
@@ -180,7 +179,7 @@
       + bloc('🏁', 'La prova final', '<p>Feis la prova davant el professor. La maqueta ha de fer això:</p>' + llista(p({
           asc: ['S\'encén amb l\'interruptor general.', 'Puja la càrrega i s\'atura sola a dalt.', 'La cabina no cau.', 'Baixa la càrrega i s\'atura sola a baix.'], cin: ['S\'encén amb l\'interruptor general.', 'Porta l\'objecte a un extrem i s\'atura sola.', 'Torna a l\'altre extrem i s\'atura sola.', 'La banda va recta.'], pon: ['S\'encén amb l\'interruptor general.', 'S\'aixeca 70 graus o més i s\'atura sol.', 'El tauler no cau.', 'Baixa, toca l\'altre moll i s\'atura sol.']})))
       + bloc('🗣️', 'Explica el circuit', '<p>El professor et demanarà com funciona. Prepara la resposta aquí.</p>' + frases('mecano-explica', [['El corrent surt de...', 'la pila.'], ['El commutador serveix per...', 'canviar el sentit del motor.'], ['La maqueta s\'atura sola perquè...', `${Q().mob} toca el final de carrera i talla el corrent.`]]))
-      + feines('a8') + mes('a8'),
+      + feines('a8'),
 
     memoria: () => bloc('🎯', 'Com es posa la nota?', sim('#v-memoria .aval') + '<p>La nota de <b>construcció</b> és de tot l\'equip.</p><p>La nota de <b>memòria</b> i la de <b>participació</b> són només teves.</p>')
       + bloc('📚', 'Paraules importants', mots([['Memòria tècnica', ic('📘'), 'Document que explica tot el projecte. Cada persona fa la seva.'], ['Diari de projecte', ic('📓'), 'Quadern on escrius què has fet cada dia.'], ['Pressupost', ic('🧮'), 'Taula amb els preus de les peces.'], ['Rúbrica', ic('📊'), 'Taula que diu com es posa la nota.']]))
@@ -196,7 +195,7 @@
       + bloc('🧮', 'El pressupost', passos(['Cerca el preu de cada peça a Internet.', 'Escriu el preu a la taula.', 'Guarda l\'enllaç de la botiga.', 'La taula suma els preus tota sola.']) + sim('#labPre'))
       + bloc('📊', 'Què mirarà el professor?', llista(['La maqueta és forta i no es mou.', p({asc: 'La cabina va recta.', cin: 'La banda va recta i està tibant.', pon: 'El tauler gira bé i toca l\'altre moll.'}), 'El motor està ben subjectat.', 'El circuit s\'atura als dos extrems.', 'Els cables estan ordenats.', 'Heu fet les proves i heu arreglat els errors.', 'La maqueta està neta i ben acabada.', 'Hi ha idees vostres.']))
       + bloc('📎', 'Documents', `<p>S'obren amb el compte del centre.</p>${sim('#v-memoria .docs3')}`)
-      + feines('memoria') + mes('memoria')
+      + feines('memoria')
   };
 
   /* Missatges dels simuladors, amb frases més senzilles. A l'esquerra, el text exacte de la versió estàndard */
@@ -231,10 +230,10 @@
     ['Ja podeu demanar la prova final.', 'Ja podeu fer la prova final.'], ['Ara arreglau:', 'Ara, arregla això:'], ['Escriviu la causa i què heu canviat: també va al diari.', 'Escriu què has canviat.'], ['Tornau a fer la prova després del canvi.', 'Després, torna a fer la prova.'], ['Començau per les que es fan sense càrrega.', 'Comença per la primera.'],
     ['Cercau-los en una botiga i guardau l\'enllaç.', 'Cerca\'ls en una botiga.'], ['A la plantilla hi van també la imatge i l\'enllaç de cada ítem.', 'Ara, copia\'ls a la plantilla.']];
 
-  Versions.registra('facil', {nom: 'Lectura fàcil', vistes, despres: pintaAvanc,
+  Lectura.registra({vistes, despres: pintaAvanc,
     textos: ['#mqOut,#reOut,#meOut,#veOut,#deOut,#plOut,#ciT,#ciOut,#caOut,#muOut,#soOut,#fcOut,#poOut,#prOut', TEXTOS],
     /* Com s'han de llegir en veu alta algunes abreviatures */
     pronuncia: [[/\bNC\b/g, 'ena ce'], [/\bNA\b/g, 'ena a'], [/\brpm\b/g, 'erra pe ema'], [/(\d) mm\b/g, '$1 mil·límetres'], [/(\d) cm\b/g, '$1 centímetres'], [/\(\+\)|\(-\)/g, ''], [/\b3D\b/g, 'tres de'], [/https/g, 'hac te te pe esse'], [/[✓✗⚠️🔊💡]/gu, '']]});
   /* Quan canvia el projecte de l'equip, els textos també */
-  escolta.push(() => { if (Versions.actual() === 'facil') Versions.repinta(); });
+  escolta.push(() => Lectura.repinta());
 }

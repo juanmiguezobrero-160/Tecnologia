@@ -1,18 +1,10 @@
-/* Botó «Versió» i peces de les versions adaptades. Va amb versions.js, després d'unitat.css */
-.vbarra{display:inline-flex;align-items:stretch;flex-wrap:wrap;border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000;font:700 15px/1.1 var(--font)}
-.vbarra>b{display:flex;align-items:center;padding:0 11px;background:var(--t);color:var(--c)}
-.vbarra button{min-height:36px;padding:0 12px;border:0;border-left:2px solid #000;background:#fff;color:#000;font:inherit;cursor:pointer}
-.vbarra button:hover{background:var(--yel,#fff2cc)}
-.vbarra button[aria-pressed=true]{background:var(--s);color:#fff}
-.vbarra button:focus-visible{outline:3px solid #000;outline-offset:2px}
-main>.vbarra{margin:0 0 14px}
+/* Peces de les unitats de lectura fàcil. Va amb lectura.js, després d'unitat.css */
+/* De la unitat estàndard només queda la capçalera, la navegació i els simuladors que s'hi mouen */
+.vista>:not(.capfoto,.vlect,.segapt,.portada,[data-mat=p]){display:none!important}
+.portada .callout{display:none}
 
-/* Quan hi ha una versió adaptada, del contingut estàndard només queda la capçalera i la navegació */
-body[data-versio]:not([data-versio=estandard]) .vista>:not(.capfoto,.vversio,.segapt,.portada,[data-mat=p]){display:none!important}
-body[data-versio]:not([data-versio=estandard]) .portada .callout{display:none}
-
-.vversio{font-size:19px;line-height:1.6;font-weight:400}
-.vversio p,.vversio li{hyphens:none;text-align:left}
+.vlect{font-size:19px;line-height:1.6;font-weight:400}
+.vlect p,.vlect li{hyphens:none;text-align:left}
 .veines{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 .veines .boto{min-height:46px;font-size:16px}
 .vavis{flex-basis:100%;margin:0;padding:8px 12px;background:var(--yel);color:var(--yel-i);font-size:17px;font-weight:700}
@@ -87,11 +79,8 @@ body[data-versio]:not([data-versio=estandard]) .portada .callout{display:none}
 .vfet .chk:last-child{border-bottom:0}
 .vfet .chk input{width:30px;height:30px}
 .vfet .chk input:checked+span{text-decoration:none;color:var(--ok);font-weight:700}
-.vmes{margin:0 0 20px}
-.vmes .boto{font-size:16px}
 @media(max-width:760px){
-  .vversio{font-size:18px}
-  .vbarra button{padding:0 10px}
+  .vlect{font-size:18px}
   .vtit{font-size:20px;padding:8px 10px}
   .vcos{padding:13px 12px 15px}
   .vfila{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -102,6 +91,4 @@ body[data-versio]:not([data-versio=estandard]) .portada .callout{display:none}
   .vim{flex:none;width:118px;height:auto;min-height:118px;border-bottom:0;border-right:var(--bt) solid var(--ink)}
   .vim .emo{font-size:54px}
 }
-@media print{.veines,.vpetit,.vbarra,.vcopia{display:none!important}.vbloc{box-shadow:none;break-inside:avoid-page}}
-/* Al mòbil, «Inici» es queda al costat del logo i el botó «Versió» va a sota */
-@media(max-width:600px){.pc-barra:has(.vbarra){display:contents}.pc-barra .vbarra{order:1}}
+@media print{.veines,.vpetit,.vcopia{display:none!important}.vbloc{box-shadow:none;break-inside:avoid-page}}
