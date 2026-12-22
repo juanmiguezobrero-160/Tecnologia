@@ -62,7 +62,25 @@
   .escena{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--t)}
   .escena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .4s,transform .8s}
   .escena>img.vista{opacity:1;transform:none}
-  .escena[hidden]{display:none!important}
+  .escena[hidden],.fitxa[hidden]{display:none!important}
+  /* Portada inicial: un mosaic amb totes les fotos, quan no hi ha cap unitat triada */
+  .mosaic{position:absolute;inset:0;z-index:1;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:var(--bt);background:var(--ink);transition:opacity .35s,visibility .35s}
+  .mosaic.fora{opacity:0;visibility:hidden}
+  .tessela{position:relative;overflow:hidden;border:0;padding:0;background:var(--t);cursor:pointer}
+  .tessela.ampla{grid-column:span 2}
+  .tessela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tessela span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:var(--s);color:#fff;font-weight:700;font-size:15px;line-height:1.15;text-align:left;transform:translateY(101%);transition:transform .2s}
+  .tessela:hover img{transform:scale(1.07)}
+  .tessela:hover span{transform:none}
+  .benvinguda{grid-area:4/1/span 2/span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:var(--t);padding:18px 28px}
+  .benvinguda h2{margin:0;font-size:clamp(30px,3vw,46px);line-height:1.02;letter-spacing:-.025em;font-weight:300;color:var(--c);text-wrap:balance}
+  .benvinguda h2 b{display:block}
+  .benvinguda p{margin:0;font-size:17px;line-height:1.4;text-wrap:pretty}
+  @media (max-width:1100px){
+    .mosaic{grid-template:repeat(6,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+    .tessela.ampla{grid-column:auto}
+    .benvinguda{grid-area:5/1/span 2/span 2;padding:16px 20px}
+  }
   .fitxa{position:relative;z-index:1;width:min(500px,86%);margin:40px 0 36px;background:var(--t);border:var(--bt) solid var(--ink);border-left:0;padding:22px 28px 26px}
   .udp{display:inline-block;background:var(--s);color:#fff;font-weight:700;padding:3px 10px}
   .udp.pre{background:#fff;color:var(--c)}
@@ -122,7 +140,7 @@
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
     .escena{display:block;border-top:var(--bt) solid var(--ink)}
-    .escena>img{display:none}
+    .escena>img,.mosaic{display:none}
     .escena>img.vista{display:block;position:static;height:clamp(210px,50vw,380px);border-bottom:var(--bt) solid var(--ink)}
     .fitxa{width:auto;margin:0;border:0;padding:18px 16px 22px}
     .fitxa h2{font-size:31px}
@@ -314,13 +332,16 @@ const foto = u => "img/" + esc(u.foto);
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament) /, ""));
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
 llista.innerHTML = unitats.filter(u => !u.projecte).map(fila).join("") + `<li class="sep">Projectes i desafiaments</li>` + unitats.filter(u => u.projecte).map(fila).join("");
-escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>`;
+escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>
+  <div class="mosaic"><div class="benvinguda"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
+  ${unitats.map((u, i) => `<button class="tessela${i === 0 || i === 6 ? " ampla" : ""}" type="button" tabindex="-1" aria-hidden="true"><img alt=""><span>${curt(u)}</span></button>`).join("")}</div>`;
+const caixa = escena.querySelector(".fitxa"), mosaic = escena.querySelector(".mosaic"), tesseles = [...mosaic.querySelectorAll(".tessela")];
 const boto = u => document.getElementById("fila-" + u.udp);
 const mobil = matchMedia("(max-width:860px)");
 let triada = null;
 
 const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) im.src = "img/" + unitats[i].foto; };
-/* Mostra una unitat a l'escena; al mòbil, null la tanca */
+/* Mostra una unitat a l'escena; amb null torna la portada inicial (al mòbil, només la llista) */
 function tria(u) {
   triada = u;
   unitats.forEach((x, i) => {
@@ -328,33 +349,49 @@ function tria(u) {
     escena.children[i].classList.toggle("vista", x === u);
     if (x === u) carrega(i);
   });
-  escena.hidden = !u;
-  if (u) escena.querySelector(".fitxa").innerHTML = fitxa(u);
+  escena.hidden = !u && mobil.matches;
+  caixa.hidden = !u;
+  mosaic.classList.toggle("fora", !!u);
+  if (u) caixa.innerHTML = fitxa(u);
   if (mobil.matches && u) boto(u).parentNode.append(escena); else aparador.append(escena);
 }
+const ratoli = matchMedia("(hover:hover)");
+const desaHash = () => history.replaceState(null, "", triada ? "#udp-" + encodeURIComponent(triada.udp) : location.pathname + location.search);
 let espera;
-unitats.forEach(u => {
-  boto(u).addEventListener("click", () => {
+const despres = (u, ms) => { clearTimeout(espera); espera = setTimeout(() => { tria(u); if (!u) desaHash(); }, ms); };
+const tanca = () => { clearTimeout(espera); if (triada) { tria(null); desaHash(); } };
+unitats.forEach((u, i) => {
+  boto(u).addEventListener("click", e => {
     clearTimeout(espera);
-    tria(mobil.matches && triada === u ? null : u);
-    history.replaceState(null, "", triada ? "#udp-" + encodeURIComponent(u.udp) : location.pathname + location.search);
+    /* Amb el dit o el teclat, tornar a prémer la unitat oberta la tanca */
+    const tancar = triada === u && (mobil.matches || !ratoli.matches || !e.detail);
+    tria(tancar ? null : u);
+    desaHash();
     if (mobil.matches && triada) boto(u).scrollIntoView({ block: "start" });
   });
   /* Amb el ratolí n'hi ha prou de passar-hi; la pausa evita canvis quan es va cap a la foto */
-  boto(u).addEventListener("mouseenter", () => {
-    clearTimeout(espera);
-    if (!mobil.matches && matchMedia("(hover:hover)").matches && triada !== u) espera = setTimeout(() => tria(u), 160);
-  });
-  boto(u).addEventListener("mouseleave", () => clearTimeout(espera));
+  boto(u).addEventListener("mouseenter", () => { if (!mobil.matches && ratoli.matches) despres(u, triada === u ? 0 : 160); });
+  tesseles[i].addEventListener("click", () => { clearTimeout(espera); tria(u); desaHash(); });
 });
+/* En sortir de la llista i de la foto torna la portada inicial */
+[llista, escena].forEach(zona => {
+  zona.addEventListener("mouseleave", () => { if (!mobil.matches && ratoli.matches) despres(null, 300); });
+});
+escena.addEventListener("mouseenter", () => clearTimeout(espera));
+document.addEventListener("click", e => { if (!mobil.matches && !e.target.closest("#llista,#escena")) tanca(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") tanca(); });
 const deHash = () => unitats.find(u => "#udp-" + u.udp === decodeURIComponent(location.hash));
-const inicial = () => deHash() || (mobil.matches ? null : unitats[0]);
 addEventListener("hashchange", () => { const u = deHash(); if (u) { tria(u); alFil(u); } });
-mobil.addEventListener("change", () => tria(triada || inicial()));
-tria(inicial());
+mobil.addEventListener("change", () => { fotos(); tria(triada); });
+tria(deHash() || null);
 /* Enllaç directe (#udp-7): al mòbil baixa fins a la fila; a l'ordinador ja es veu tot */
 function alFil(u) { if (mobil.matches) boto(u).scrollIntoView({ block: "start" }); else scrollTo(0, 0); }
 if (deHash()) alFil(deHash());
+function fotos() {
+  if (mobil.matches) return;
+  tesseles.forEach((t, i) => { const im = t.firstChild; if (!im.getAttribute("src")) im.src = "img/" + unitats[i].foto; });
+}
+fotos();
 addEventListener("load", () => { if (!mobil.matches) unitats.forEach((u, i) => carrega(i)); });
 
 /* Comprova si cada unitat ja és a la web */
