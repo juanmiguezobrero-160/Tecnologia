@@ -27,6 +27,10 @@
     var ll = doc.createElement('script');
     ll.src = new URL('lib/llicencia.js', scriptSrc).href;
     doc.head.appendChild(ll);
+    /* Logo de Juan Míguez */
+    var mr = doc.createElement('script');
+    mr.src = new URL('lib/marca.js', scriptSrc).href;
+    doc.head.appendChild(mr);
   }
   var dinsIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
 
