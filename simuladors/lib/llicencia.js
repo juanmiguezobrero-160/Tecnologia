@@ -1,6 +1,6 @@
 /* Peu amb la llicència, igual a totes les webs. Per canviar de llicència o de text,
    n'hi ha prou de tocar NOM, URL_LLICENCIA, AUTOR o EXCLOS (i els fitxers LICENSE i LLICENCIA.md).
-   El carrega pantalla-completa.js a totes les unitats i simuladors; les portades, la PAU i el
+   El carrega pantalla-completa.js a totes les unitats i simuladors; les portades i el
    panell el carreguen directament. Opció a l'etiqueta <script>: data-dins="selector", per posar
    el text dins d'un peu que ja existeix; si no, va al final de la pàgina. */
 (function () {
