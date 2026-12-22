@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>UdP 12 - Ciutats del segle XXI (S4)</title>
-<meta name="description" content="Unitat interactiva de 4t d'ESO: edificis bioclimàtics, mobilitat, accessibilitat i comunitat, amb teoria, simuladors, exercicis per apartat, exercicis de repàs i una activitat lliurable.">
+<meta name="description" content="Unitat interactiva de 4t d'ESO: edificis bioclimàtics, mobilitat, accessibilitat, comunitat, domòtica i dades, amb teoria, simuladors, exercicis per apartat, exercicis de repàs i una activitat lliurable.">
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
 <script src="../lib/katex/katex.min.js"></script>
 <style>
@@ -662,6 +662,7 @@ sub,sup{font-size:72%;line-height:0}
 .grid2:has(>.venn){align-items:center}
 .fluxe{gap:4px}.fluxe span{padding:4px 7px;font-size:14.5px}
 #calcAm{margin-top:18px}
+#bdT tr.si td{background:#fff2cc;font-weight:700}#bdT tr.no td{color:#767676}#labPer .seg{width:100%}#labPer .seg button{flex:1 1 auto}#domB button{flex:1 1 40%;border-bottom:1px solid #000}
 @media(max-width:600px){.taula td.tip{width:32%;font-size:13px;hyphens:auto;overflow-wrap:break-word}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
@@ -679,6 +680,7 @@ sub,sup{font-size:72%;line-height:0}
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Edificis</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Mobilitat</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Ciutat per a tothom</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Ciutat connectada</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
 </ul></nav>
@@ -688,7 +690,7 @@ sub,sup{font-size:72%;line-height:0}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Ciutats</b> del segle&nbsp;XXI</h2>
-      <p class="callout">Una ciutat també es dissenya. <span>En aquesta unitat aprendràs a fer-la més sostenible i més justa: dissenyaràs l'ombra d'una finestra, calcularàs la calor que perd una paret, compararàs maneres de moure't i faràs una rampa que pugui usar tothom.</span></p>
+      <p class="callout">Una ciutat també es dissenya. <span>En aquesta unitat aprendràs a fer-la més sostenible i més justa: dissenyaràs l'ombra d'una finestra, calcularàs la calor que perd una paret, compararàs maneres de moure't, faràs una rampa que pugui usar tothom i veuràs què fa una casa connectada amb les dades que recull.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -701,7 +703,7 @@ sub,sup{font-size:72%;line-height:0}
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
-    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>6 exercicis amb resultat per preparar la prova.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>7 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>El casal del barri, amb tres itineraris.</span></a>
   </div>
   <details class="curr"><summary>Sabers bàsics i criteris d'avaluació de la unitat (LOMLOE, Illes Balears)</summary>
@@ -710,6 +712,8 @@ sub,sup{font-size:72%;line-height:0}
       <tr><td><b>D.</b> Transport i sostenibilitat</td><td>2</td><td>6.2</td></tr>
       <tr><td><b>D.</b> Accessibilitat en el disseny de processos, productes i sistemes</td><td>3</td><td>6.1</td></tr>
       <tr><td><b>D.</b> Comunitats obertes, voluntariat tecnològic i projectes de servei a la comunitat</td><td>3</td><td>6.3</td></tr>
+      <tr><td><b>C.</b> Telecomunicacions en sistemes de control digital: domòtica i internet de les coses</td><td>4</td><td>4.2</td></tr>
+      <tr><td><b>C.</b> Iniciació al big data. Espais compartits i discs virtuals</td><td>4</td><td>3.1 i 4.2</td></tr>
     </table>
     <p class="mini">El criteri 5.1 (resoldre tasques amb eines digitals) es treballa amb els simuladors de tota la unitat.</p>
   </details>
@@ -894,15 +898,82 @@ sub,sup{font-size:72%;line-height:0}
   <p class="nota av">Error habitual: començar per la solució («farem una app»). Primer <b>parla amb les persones</b> que tenen la necessitat i després decideix.</p>
   <div data-exs="e3:1-7" data-apt="3"></div>
   <div data-quiz="a3"></div>
-  <div class="segapt" data-ant="a2" data-seg="repas"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <h2 class="sec"><span class="num">4.</span> <b>Ciutat</b> connectada</h2>
+  <h3 class="sub" id="a4-dom">4.1. La casa domòtica</h3>
+  <p class="def">La <b>domòtica</b> és el conjunt de sistemes que <b>automatitzen un habitatge</b> per gastar menys energia, viure-hi amb més comoditat i tenir més seguretat.</p>
+  <div class="grid2">
+    <div><ul class="txt"><li><b>Sensors</b>: mesuren què passa (presència, temperatura, llum, aigua).</li><li><b>Central de control</b>: rep les dades i decideix segons unes <b>regles</b>.</li><li><b>Actuadors</b>: fan la feina (llums, persianes, vàlvules, calefacció).</li><li><b>Comandament</b>: polsadors, mòbil o veu, per donar ordres i canviar les regles.</li></ul>
+    <p class="txt">Una regla sempre té la mateixa forma: <b>SI</b> passa una cosa, <b>ALESHORES</b> fes-ne una altra. Així s'automatitzen tasques, també amb les aplicacions del mòbil.</p></div>
+    <figure class="ifig cob"><img src="unitat-ciutats-segle-xxi/f-alarma.jpg" alt="Central d'alarma a la paret i sensor a la porta d'una casa (imatge creada amb IA)" width="900" height="600"><figcaption>La central de la paret rep l'avís del sensor que hi ha damunt la porta</figcaption></figure>
+  </div>
+  <div class="lab" id="labDom">
+    <div class="esc net"><svg id="svgDom" viewBox="0 0 520 318" role="img" aria-label="Casa domòtica amb sensors, central i actuadors"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg> Simulador - Què fa la casa?</p>
+      <p><b>Tria què passa:</b></p>
+      <div class="seg" id="domB" role="group" aria-label="Situació"></div>
+      <div class="passos" id="domR" aria-live="polite"></div>
+      <p id="domP"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a4-pro">4.2. Com es comuniquen els aparells?</h3>
+  <p class="txt">Perquè dos aparells s'entenguin han de parlar el mateix <b>protocol</b>: unes normes comunes per enviar i rebre dades. Es pot fer <b>amb fils</b> o <b>sense fils</b>.</p>
+  <table class="taula"><tr><th>Protocol</th><th>Com va?</th><th>Quan convé?</th></tr>
+    <tr><td class="tip">KNX</td><td><b>Amb fils</b>: un cable de dades uneix tots els aparells</td><td>Edificis nous o reformes grans. És molt fiable, però s'ha d'instal·lar durant l'obra</td></tr>
+    <tr><td class="tip">Wi-Fi</td><td>Sense fils, amb l'encaminador de casa</td><td>Aparells endollats que envien moltes dades, com una càmera. Gasta massa per a una pila petita</td></tr>
+    <tr><td class="tip">Zigbee</td><td>Sense fils. Els aparells endollats es passen els missatges d'un a l'altre</td><td>Sensors amb pila: gasten molt poc. Necessita una central compatible</td></tr>
+    <tr><td class="tip">Bluetooth</td><td>Sense fils, a poca distància</td><td>Connectar el mòbil amb un aparell que és a prop, com un pany</td></tr></table>
+  <p class="nota">Per evitar que cada marca vagi pel seu compte hi ha <b>Matter</b>, un estàndard comú perquè aparells de marques diferents puguin funcionar junts.</p>
+
+  <h3 class="sub" id="a4-bd">4.3. De les dades a les decisions</h3>
+  <p class="def">Una <b>base de dades</b> guarda informació ordenada en <b>taules</b>. Cada fila és un <b>registre</b> i cada columna, un <b>camp</b>. Amb una <b>consulta</b> en treim només el que necessitam.</p>
+  <div class="lab" id="labBd">
+    <div class="esc net" style="align-items:flex-start"><table class="taula petita" id="bdT" style="margin:0"></table></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg> Simulador - Consulta els sensors del barri</p>
+      <p><b>On?</b></p><div class="seg" id="bdL" role="group" aria-label="Lloc"><button type="button" data-l="" aria-pressed="true">Tots</button><button type="button" data-l="Institut" aria-pressed="false">Institut</button><button type="button" data-l="Plaça" aria-pressed="false">Plaça</button><button type="button" data-l="Parc" aria-pressed="false">Parc</button></div>
+      <p><b>A quina hora?</b></p><div class="seg" id="bdH" role="group" aria-label="Hora"><button type="button" data-h="" aria-pressed="true">Totes</button><button type="button" data-h="8" aria-pressed="false">8 h</button><button type="button" data-h="13" aria-pressed="false">13 h</button><button type="button" data-h="20" aria-pressed="false">20 h</button></div>
+      <div class="passos" id="bdO" aria-live="polite"></div>
+      <p class="mini">Dades inventades per practicar.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div><p class="def">Parlam de <b>big data</b> o <b>macrodades</b> quan n'hi ha tantes, arriben tan de pressa i són tan diferents que una base de dades normal no basta.</p>
+      <ul class="txt"><li><b>Volum</b>: milions de registres.</li><li><b>Velocitat</b>: arriben a cada moment.</li><li><b>Varietat</b>: números, textos, imatges, sons...</li></ul>
+      <p class="txt">Serveixen per trobar <b>patrons</b>: on hi ha fuites d'aigua, quin bus va ple o a quina hora s'ha de reforçar el tren. Es guarden i es calculen en <b>centres de dades</b>, que també gasten energia.</p></div>
+    <figure class="ifig cob"><img src="unitat-ciutats-segle-xxi/f-servidors.jpg" alt="Fila d'armaris amb servidors en un centre de dades" width="900" height="600"><figcaption>El «núvol» són ordinadors com aquests, en un centre de dades</figcaption></figure>
+  </div>
+  <div class="calc" id="calcBig">
+    <p class="tsim">🧮 Calculadora - Quants registres fa una ciutat?</p>
+    <label class="lliscador">Comptadors d'aigua <input type="range" id="bigN" min="1000" max="50000" step="1000" value="20000"><output id="bigNo"></output></label>
+    <label class="lliscador">Una lectura cada <input type="range" id="bigT" min="0" max="4" step="1" value="3"><output id="bigTo"></output></label>
+    <div class="passos" id="bigO"></div>
+  </div>
+
+  <h3 class="sub" id="a4-nuv" style="margin-top:22px">4.4. Compartir fitxers al núvol</h3>
+  <p class="def">Un <b>disc virtual</b> guarda els fitxers en un servidor d'internet i no només al teu ordinador. En un <b>espai compartit</b>, tot l'equip hi treballa alhora i veu sempre la mateixa versió.</p>
+  <div class="grid2">
+    <div class="targ" id="labPer"><h4>🔑 Quin permís li dones?</h4><div class="cos"><div class="seg" role="group" aria-label="Permís"><button type="button" data-p="0" aria-pressed="true">Lector</button><button type="button" data-p="1" aria-pressed="false">Comentarista</button><button type="button" data-p="2" aria-pressed="false">Editor</button></div><table class="taula petita" id="perT" style="margin:10px 0"></table><p id="perO"></p></div></div>
+    <div class="targ"><h4>📁 Un espai d'equip que funciona</h4><div class="cos"><ol class="claus"><li><b>Una carpeta per projecte</b>, amb subcarpetes: plànols, fotos, memòria.</li><li><b>Noms clars</b>: «planol-rampa-v2» i no «definitiu bo 3».</li><li><b>El permís just</b>: editor per a l'equip, lector per a la resta.</li><li>L'<b>historial de versions</b> permet tornar enrere si algú esborra una cosa.</li></ol></div></div>
+  </div>
+  <p class="nota av">Les dades també parlen de tu: si la casa sap quan hi ha gent, també sap quan és buida. Abans de connectar un aparell mira quines dades envia, canvia la contrasenya de fàbrica i activa les actualitzacions.</p>
+  <div data-exs="e4:1-6" data-apt="4"></div>
+  <div data-quiz="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="repas"></div>
 </section>
 
 <!-- ================= REPÀS ================= -->
 <section class="vista" id="v-repas" data-vista="repas" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Escriu les dades, la fórmula, la substitució amb unitats i el resultat. Després comprova'l amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
-  <div data-exs="repas:1-6"></div>
-  <div class="segapt" data-ant="a3" data-seg="lliurables"></div>
+  <div data-exs="repas:1-7"></div>
+  <div class="segapt" data-ant="a4" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLE ================= -->
@@ -919,7 +990,7 @@ sub,sup{font-size:72%;line-height:0}
   </div>
   <div class="segapt" data-ant="repas" data-seg="inici"></div>
 </section>
-<details class="curr cred"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, retallades: <a href="https://www.flickr.com/photos/migulski/2775757906" target="_blank" rel="noopener">Bogdan Migulski</a>, <a href="https://www.flickr.com/photos/chazoid/8526668314/" target="_blank" rel="noopener">c_ambler</a>, <a href="https://www.flickr.com/photos/visit_cape_may/8702071825" target="_blank" rel="noopener">Mid-Atlantic Center for the Arts &amp;amp; Humanities (MAC)</a>, <a href="https://www.flickr.com/photos/eager/16565029420" target="_blank" rel="noopener">準建築人手札網站 Forgemind ArchiMedia</a>, <a href="https://www.flickr.com/photos/enmoto/2290734455" target="_blank" rel="noopener">Ellie</a>, <a href="https://www.flickr.com/photos/79157069@N03/11618649046" target="_blank" rel="noopener">Matthew Paul Argall</a>, <a href="https://www.flickr.com/photos/54808174@N04/17026285228" target="_blank" rel="noopener">Marco 56</a>, <a href="https://www.flickr.com/photos/adrianmorgan00/12759852064" target="_blank" rel="noopener">Adrian&amp;#x27;s Paintings</a>, <a href="https://www.flickr.com/photos/chris_j_b/14909465226" target="_blank" rel="noopener">Chris Baird</a>, <a href="https://www.flickr.com/photos/ctheiss/2346970764" target="_blank" rel="noopener">Corey Theiss</a>, <a href="https://www.flickr.com/photos/aleutia/6417418279" target="_blank" rel="noopener">Mike Rosenberg</a>, <a href="https://www.flickr.com/photos/46071764@N03/7466211766" target="_blank" rel="noopener">ericarthurblair</a>, <a href="https://www.flickr.com/photos/calu777/2908485414" target="_blank" rel="noopener">Carlos Correa Loyola</a>, <a href="https://www.flickr.com/photos/zeevveez/7175511144" target="_blank" rel="noopener">zeevveez</a>.</p><p>Dades: <a href="https://www.eea.europa.eu/en/analysis/publications/rail-and-waterborne-best-for-low-carbon-motorised-transport" target="_blank" rel="noopener">Agència Europea de Medi Ambient</a> (transport), <a href="https://www.caib.es/sites/atmosfera/f/510289" target="_blank" rel="noopener">Govern de les Illes Balears</a> (factors d'emissió) i Codi Tècnic de l'Edificació (murs i rampes).</p></p></details>
+<details class="curr cred"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, retallades: <a href="https://www.flickr.com/photos/migulski/2775757906" target="_blank" rel="noopener">Bogdan Migulski</a>, <a href="https://www.flickr.com/photos/chazoid/8526668314/" target="_blank" rel="noopener">c_ambler</a>, <a href="https://www.flickr.com/photos/visit_cape_may/8702071825" target="_blank" rel="noopener">Mid-Atlantic Center for the Arts &amp;amp; Humanities (MAC)</a>, <a href="https://www.flickr.com/photos/eager/16565029420" target="_blank" rel="noopener">準建築人手札網站 Forgemind ArchiMedia</a>, <a href="https://www.flickr.com/photos/enmoto/2290734455" target="_blank" rel="noopener">Ellie</a>, <a href="https://www.flickr.com/photos/79157069@N03/11618649046" target="_blank" rel="noopener">Matthew Paul Argall</a>, <a href="https://www.flickr.com/photos/54808174@N04/17026285228" target="_blank" rel="noopener">Marco 56</a>, <a href="https://www.flickr.com/photos/adrianmorgan00/12759852064" target="_blank" rel="noopener">Adrian&amp;#x27;s Paintings</a>, <a href="https://www.flickr.com/photos/chris_j_b/14909465226" target="_blank" rel="noopener">Chris Baird</a>, <a href="https://www.flickr.com/photos/ctheiss/2346970764" target="_blank" rel="noopener">Corey Theiss</a>, <a href="https://www.flickr.com/photos/aleutia/6417418279" target="_blank" rel="noopener">Mike Rosenberg</a>, <a href="https://www.flickr.com/photos/46071764@N03/7466211766" target="_blank" rel="noopener">ericarthurblair</a>, <a href="https://www.flickr.com/photos/calu777/2908485414" target="_blank" rel="noopener">Carlos Correa Loyola</a>, <a href="https://www.flickr.com/photos/zeevveez/7175511144" target="_blank" rel="noopener">zeevveez</a>, <a href="https://www.flickr.com/photos/anakbrunei/11727050494" target="_blank" rel="noopener">Reedz Malik</a>. Les imatges de l'altaveu intel·ligent i de l'alarma són creades amb IA.</p><p>Dades: <a href="https://www.eea.europa.eu/en/analysis/publications/rail-and-waterborne-best-for-low-carbon-motorised-transport" target="_blank" rel="noopener">Agència Europea de Medi Ambient</a> (transport), <a href="https://www.caib.es/sites/atmosfera/f/510289" target="_blank" rel="noopener">Govern de les Illes Balears</a> (factors d'emissió) i Codi Tècnic de l'Edificació (murs i rampes).</p></p></details>
 <p class="peu">Tecnologia - 4t ESO - UdP 12 - Ciutats del segle XXI</p>
 </main>
 <dialog class="caixa" id="dlgFig"><img id="imgFig" src="" alt=""><div class="barra"><span></span><button type="button" class="boto" id="figTanca">✕ Tanca</button></div></dialog>
@@ -977,6 +1048,14 @@ const EX = {
     {n: 6, e: "<p>La classe imprimirà en 3D 25 obridors de pots per a una residència. Cada peça pesa 40 g i tarda 2 hores. El plàstic val 20 €/kg, la impressora consumeix 0,12 kW i el kWh costa 0,20 €. Quant costa tot el projecte?</p>", r: '21,20 €: 20 € de plàstic i 1,20 € d\'electricitat'},
     {n: 7, e: "<p>Escriu el pla d'un projecte de servei per a una necessitat del teu barri: necessitat, persones amb qui parlaràs, solució tècnica, materials i com sabràs si ha funcionat.</p>", r: 'resposta oberta. Comprova que la necessitat és real, que la solució es pot fer amb els mitjans que tens i que mesures el resultat amb una dada'},
   ]},
+  e4: {nom: 'Domòtica, dades i núvol', l: [
+    {n: 1, e: '<p>Digues si cada element d\'una casa domòtica és un sensor, un actuador o la central de control.</p><ol><li>Detector de fum.</li><li>Motor de la persiana.</li><li>Aparell que rep les dades i aplica les regles.</li><li>Electrovàlvula de l\'aigua.</li></ol>', r: 'a) sensor ; b) actuador ; c) central de control ; d) actuador'},
+    {n: 2, e: "<p>Escriu una regla «SI... ALESHORES...» per a cada situació i digues quin sensor i quin actuador necessites.</p><ol><li>Els llums del passadís queden encesos encara que no hi hagi ningú.</li><li>A l'estiu, el sol del migdia escalfa massa la sala.</li></ol>", r: "resposta oberta. Per exemple: a) SI fa 2 minuts que no es detecta moviment, ALESHORES apaga el llum (sensor de presència i relé del llum) ; b) SI a dins hi ha més de 26 °C i fa molt de sol, ALESHORES baixa la persiana (sensors de temperatura i de llum, i motor de la persiana)"},
+    {n: 3, e: "<p>Tria la connexió més adequada, KNX, Wi-Fi o Zigbee, i justifica-ho.</p><ol><li>Un institut nou que encara s'està construint.</li><li>Un sensor de finestra que ha de durar dos anys amb una pila de botó.</li><li>Una càmera endollada que envia vídeo.</li></ol>", r: "a) KNX: el cable es pot posar durant l'obra i és molt fiable ; b) Zigbee: gasta molt poc ; c) Wi-Fi: envia moltes dades i, com que està endollada, el consum no és un problema"},
+    {n: 4, e: "<p>Un poble instal·la 2000 comptadors d'aigua que envien una lectura cada 15 minuts.</p><ol><li>Quantes lectures fa cada comptador en un dia?</li><li>Quants registres es guarden cada dia? I en un any de 365 dies?</li></ol>", r: 'a) 96 lectures ; b) 192 000 registres cada dia i 70 080 000 cada any'},
+    {n: 5, e: '<p>Mira aquesta taula d\'una base de dades.</p><table class="taula petita"><tr><th>Lloc</th><th>Hora</th><th>Soroll (dB)</th></tr><tr><td>Mercat</td><td>9</td><td>70</td></tr><tr><td>Biblioteca</td><td>9</td><td>42</td></tr><tr><td>Mercat</td><td>18</td><td>58</td></tr><tr><td>Biblioteca</td><td>18</td><td>46</td></tr></table><ol><li>Quants registres i quants camps té?</li><li>Quins registres surten si consultes Lloc = Biblioteca?</li><li>Quins surten si consultes Soroll &gt; 50 dB?</li></ol>', r: 'a) 4 registres i 3 camps ; b) els dos de la biblioteca, amb 42 dB i 46 dB ; c) els dos del mercat, amb 70 dB i 58 dB'},
+    {n: 6, e: "<p>L'equip comparteix la memòria del projecte al núvol. Quin permís donaries a cada persona i per què?</p><ol><li>Una companya de l'equip que ha d'escriure un apartat.</li><li>El professor, que hi vol deixar suggeriments sense canviar el text.</li><li>Les famílies, que només l'han de veure.</li></ol>", r: 'a) editor ; b) comentarista ; c) lector'},
+  ]},
   repas: {nom: 'Exercicis de repàs', l: [
     {n: 1, t: 'a1-mur', tt: 'Pèrdues de calor', e: "<p>Unes finestres de 4 m² tenen vidre simple, amb U = 5,7 W/(m² K). Se'n posen de vidre doble, amb U = 2,3 W/(m² K). A dins hi ha 20 °C i a fora, 5 °C.</p><ol><li>Quina calor es perd abans i després?</li><li>Quin percentatge s'estalvia?</li></ol>", r: 'a) 342 W i 138 W ; b) 59,6 %'},
     {n: 2, t: 'a1-mur', tt: 'Transmitància', e: "<p>Una paret té 24 cm de totxo (λ = 0,5 W/(m K)) i 5 cm de llana de roca (λ = 0,036 W/(m K)). Calcula'n la U. Compleix el límit de 0,56 W/(m² K)?</p>", r: '0,49 W/(m² K). Sí que compleix'},
@@ -984,6 +1063,7 @@ const EX = {
     {n: 4, t: 'a2-pkm', tt: 'Transport', e: '<p>Quatre amics fan un viatge de 180 km. Calcula les emissions per persona si hi van amb un sol cotxe (229 g/km) i si hi van amb tren (33 g/km per passatger). Què convé més?</p>', r: 'cotxe: 10,3 kg per persona ; tren: 5,94 kg per persona. Convé més el tren'},
     {n: 5, t: 'a3-acc', tt: 'Accessibilitat', e: "<p>Una botiga té un graó de 18 cm. Hi volen posar una rampa de 1,5 m.</p><ol><li>Quin pendent tindria? Compleix el màxim del 10 %?</li><li>Quina llargada mínima hauria de tenir amb aquest pendent màxim?</li></ol>", r: 'a) 12 %: no compleix ; b) 1,8 m'},
     {n: 6, t: 'a3-ll', tt: 'Comunitat', e: "<p>La classe dissenya una peça perquè un company amb poca força pugui obrir la botella i la vol publicar perquè altres centres la millorin i en comparteixin els canvis, sense fer-ne negoci. Quina llicència ha de triar? Per què és un projecte de servei?</p>", r: 'CC BY-NC-SA. És de servei perquè resol la necessitat real d\'una persona i el resultat queda obert a tota la comunitat'},
+    {n: 7, t: 'a4-dom', tt: 'Domòtica', e: "<p>Una casa gasta 2400 kWh l'any en calefacció elèctrica. Un sistema domòtic que l'apaga quan no hi ha ningú en redueix el consum un 15 %. El sistema costa 180 € i el kWh, 0,20 €.</p><ol><li>Quants kWh i quants euros s'estalvien cada any?</li><li>En quants anys es recuperen els doblers?</li></ol>", r: 'a) 360 kWh i 72 € ; b) 2,5 anys'},
   ]},
 };
 Object.values(EX).forEach(b => b.l.forEach(x => { x.e = x.e.replace(/(\d) (kWh|kW|kg|km|cm|m|g|L|W|h|°C|%|€)(?![\wàèéíòóú])/g, '$1\u00a0$2'); }));
@@ -1008,6 +1088,13 @@ const QZ = {
     ['Què vol dir NC en una llicència Creative Commons?', ['Sense ús comercial', 'Sense modificacions', 'Sense dir l\'autor'], 'NC ve de «NonCommercial».'],
     ['Publiques un disseny sense indicar llicència. Què hi poden fer?', ['Res sense el teu permís', 'Usar-lo si et citen', 'Modificar-lo lliurement'], 'Per defecte, tots els drets són reservats.'],
     ['Com comença un bon projecte de servei?', ['Parlant amb qui té la necessitat', 'Triant la tecnologia més nova', 'Comprant tots els materials'], "Si no coneixes la necessitat, és fàcil fer una cosa que ningú no usarà."],
+  ],
+  a4: [
+    ["En una casa domòtica, què fa la central de control?", ['Rep les dades i decideix', 'Mesura la temperatura', 'Mou les persianes'], 'Els sensors mesuren, la central decideix i els actuadors fan la feina.'],
+    ['Què és un protocol de comunicació?', ["Unes normes comunes per enviar i rebre dades", "Un cable que porta corrent als aparells", "Una contrasenya per entrar a la xarxa"], "Si dos aparells no parlen el mateix protocol, no s'entenen."],
+    ["En una taula d'una base de dades, què és un registre?", ['Una fila', 'Una columna', 'La taula sencera'], 'Cada fila és un registre i cada columna, un camp.'],
+    ['Quines tres V descriuen el big data?', ['Volum, velocitat i varietat', 'Volum, voltatge i valor', 'Velocitat, visió i vídeo'], 'Moltes dades, que arriben de pressa i de tipus diferents.'],
+    ['Vols que algú llegeixi un document i hi deixi suggeriments, però que no el canviï. Quin permís li dones?', ['Comentarista', 'Editor', 'Lector'], "El lector només el veu i l'editor el pot canviar."],
   ],
 };
 
@@ -1038,10 +1125,10 @@ const ITI = {
 };
 
 /* ---------- Dades: navegació ---------- */
-const CAMI = [["a1", "Edificis", "Sol, ombra i aïllament"], ["a2", "Mobilitat", "Comparar i reduir emissions"], ["a3", "Ciutat per a tothom", "Accessibilitat, llicències i servei"]];
+const CAMI = [["a1", "Edificis", "Sol, ombra i aïllament"], ["a2", "Mobilitat", "Comparar i reduir emissions"], ["a3", "Ciutat per a tothom", "Accessibilitat, llicències i servei"], ["a4", "Ciutat connectada", "Domòtica, dades i núvol"]];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Edificis', a2: '2. Mobilitat', a3: '3. Ciutat per a tothom', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'repas', 'lliurables'];
+const TITOL = {inici: 'Portada', a1: '1. Edificis', a2: '2. Mobilitat', a3: '3. Ciutat per a tothom', a4: '4. Ciutat connectada', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
@@ -1125,6 +1212,77 @@ const surt = (i, t) => { $(i + 'o').textContent = t; };
 const plural = (n, a, b) => `${num(n)} ${n === 1 ? a : b}`;
 /* Pes en g o kg segons la mida */
 const massa = g => g >= 1000 ? num(g / 1000, 2) + ' kg' : num(g, 0) + ' g';
+
+/* ---------- 4. Casa domòtica ---------- */
+(function () {
+  /* situació: nom, valors dels sensors (null = en repòs), sensors i actuadors actius, regla, per què, estat del dibuix */
+  const S = [
+    ['No hi ha ningú', 'SI fa 10 minuts que no hi ha moviment', 'apaga els llums i baixa la calefacció a 16 °C', "Estalvia energia sense que ningú se n'hagi de recordar.", [0], [0, 2], {p: 0, t: '20 °C', l: 'nit', a: 'sec', llum: 0, per: .12, cal: 0, val: 1, nit: 1}],
+    ['Sol de migdia, estiu', "SI a dins hi ha més de 26 °C i a fora fa molt de sol", 'baixa la persiana', "Atura el sol abans que entri. És més eficient que engegar l'aire condicionat.", [1, 2], [1], {p: 1, t: '28 °C', l: 'molta', a: 'sec', llum: 0, per: .85, cal: 0, val: 1, nit: 0}],
+    ["Vespre d'hivern", 'SI hi ha algú, fa fosca i la temperatura és de menys de 19 °C', 'encén els llums, baixa la persiana i engega la calefacció', "La persiana baixada també ajuda a conservar la calor.", [0, 1, 2], [0, 1, 2], {p: 1, t: '17 °C', l: 'poca', a: 'sec', llum: 1, per: 1, cal: 1, val: 1, nit: 1}],
+    ["Fuita d'aigua", "SI hi ha aigua en terra", 'tanca la clau de pas i envia un avís al mòbil', "Evita danys i no es malbarata aigua, encara que no hi hagi ningú a casa.", [3], [3, 4], {p: 0, t: '20 °C', l: 'molta', a: 'aigua!', llum: 0, per: .12, cal: 0, val: 0, nit: 0}],
+  ];
+  const SE = [['Presència', 66], ['Temperatura', 134], ['Llum', 202], ['Aigua', 270]], AC = [['Llums', 52], ['Persiana', 108], ['Calefacció', 164], ['Clau de pas', 220], ['Mòbil', 276]];
+  $('#domB').innerHTML = S.map(([n], i) => `<button type="button" data-d="${i}" aria-pressed="${!i}">${n}</button>`).join('');
+  const cap = (x, y, w, n, v, on, c) => rc(x, y, w, 44, on ? c : '#fff', '#000', on ? 3.5 : 1.5) + SV.t(x + w / 2, y + 18, n, {fs: 13.5}) + SV.t(x + w / 2, y + 36, v, {fs: 13.5, fw: on ? 700 : 400, c: on ? '#990000' : '#444'});
+  function pinta(k) {
+    const [, si, al, pq, se, ac, e] = S[k];
+    const vS = [e.p ? 'hi ha algú' : 'ningú', e.t, {nit: 'poca', poca: 'poca', molta: 'molta'}[e.l], e.a], vA = [e.llum ? 'encesos' : 'apagats', e.per > .5 ? 'baixada' : 'pujada', e.cal ? 'engegada' : k ? 'aturada' : '16 °C', e.val ? 'oberta' : 'tancada', ac.includes(4) ? 'avís!' : 'sense avisos'];
+    let h = SV.t(62, 24, 'SENSORS', {fs: 14, c: '#0b5394'}) + SV.t(458, 24, 'ACTUADORS', {fs: 14, c: '#990000'});
+    /* casa */
+    h += `<path d="M150 118L260 44L370 118" fill="#cc4125" stroke="#000" stroke-width="3" stroke-linejoin="round"/>` + rc(164, 118, 192, 192, e.llum ? '#fff2cc' : e.nit ? '#b7b7b7' : '#fff', '#000', 3);
+    h += `<path d="M130 310H390" stroke="#000" stroke-width="4"/>`;
+    /* llum del sostre */
+    h += `<path d="M206 118v16" stroke="#000" stroke-width="3"/>` + (e.llum ? '<circle cx="206" cy="146" r="22" fill="#ffd966" opacity=".8"/>' : '') + `<circle cx="206" cy="144" r="10" fill="${e.llum ? '#ffe599' : '#fff'}" stroke="#000" stroke-width="2.500"/>`;
+    /* finestra i persiana */
+    h += rc(288, 134, 52, 62, e.nit ? '#1c4587' : '#9fc5e8', '#000', 3) + (e.nit ? '<circle cx="326" cy="152" r="7" fill="#fff"/>' : '<circle cx="326" cy="152" r="9" fill="#ffd966" stroke="#000" stroke-width="1.500"/>') + rc(288, 134, 52, 62 * e.per, '#d9d9d9', '#000', 2);
+    for (let y = 141; y < 134 + 62 * e.per - 2; y += 8) h += `<path d="M289 ${y}h50" stroke="#666" stroke-width="1.500"/>`;
+    /* radiador */
+    h += [0, 1, 2, 3].map(i => rc(290 + i * 12, 262, 10, 34, e.cal ? '#e06666' : '#efefef', '#000', 2)).join('') + (e.cal ? [296, 312, 328].map(x => `<path d="M${x} 256q-5 -6 0 -12t0 -12" fill="none" stroke="${V}" stroke-width="2.500"/>`).join('') : '');
+    /* aixeta i fuita */
+    h += `<path d="M164 268H190V280" fill="none" stroke="#666" stroke-width="7"/><path d="M176 268v-12M168 256h16" stroke="${e.val ? '#38761d' : V}" stroke-width="5"/>` + (e.a !== 'sec' ? '<ellipse cx="200" cy="304" rx="32" ry="5" fill="#6fa8dc" stroke="#0b5394" stroke-width="1.500"/><path d="M190 284v14" stroke="#3d85c6" stroke-width="3" stroke-dasharray="4 4"/>' : '');
+    /* persona */
+    if (e.p) h += `<circle cx="244" cy="238" r="9" fill="${V}"/><path d="M244 248v30M244 278l-8 28M244 278l8 28M230 260h28" stroke="${V}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+    /* connexions */
+    SE.forEach(([, y], i) => { const on = se.includes(i), d = `M118 ${y}H141V204H224`; h += SV.w(d, on ? '#0b5394' : '#ccc', on ? 4 : 1.5); });
+    AC.forEach(([, y], i) => { const on = ac.includes(i), d = `M296 204H379V${y}H402`; h += SV.w(d, on ? V : '#ccc', on ? 4 : 1.5); });
+    se.forEach(i => h += `<path class="flux" d="M118 ${SE[i][1]}H141V204H224"/>`); ac.forEach(i => h += `<path class="flux" d="M296 204H379V${AC[i][1]}H402"/>`);
+    h += rc(222, 184, 76, 40, '#ffd966', '#000', 3) + SV.t(260, 209, 'Central', {fs: 15});
+    SE.forEach(([n, y], i) => h += cap(6, y - 22, 112, n, vS[i], se.includes(i), '#cfe2f3')); AC.forEach(([n, y], i) => h += cap(402, y - 22, 112, n, vA[i], ac.includes(i), '#f4cccc'));
+    $('#svgDom').innerHTML = h;
+    $('#domR').innerHTML = `<b>${si.slice(0, 2)}</b>${si.slice(2)},<br><b>ALESHORES</b> ${al}.`; $('#domP').textContent = pq;
+  }
+  tria('#domB [data-d]', 'd', i => pinta(+i)); pinta(0);
+})();
+
+/* ---------- 4. Consulta a la base de dades ---------- */
+(function () {
+  /* lloc, hora, cotxes per hora, soroll en dB */
+  const T = [['Institut', 8, 640, 71], ['Institut', 13, 410, 66], ['Institut', 20, 120, 55], ['Plaça', 8, 380, 64], ['Plaça', 13, 520, 68], ['Plaça', 20, 450, 69], ['Parc', 8, 60, 48], ['Parc', 13, 90, 52], ['Parc', 20, 70, 50]];
+  let l = '', h = '';
+  const mit = (v, i) => v.reduce((t, r) => t + r[i], 0) / v.length;
+  function pinta() {
+    const ok = r => (!l || r[0] === l) && (!h || r[1] === +h), v = T.filter(ok);
+    $('#bdT').innerHTML = '<tr><th>Lloc</th><th>Hora</th><th>Cotxes/h</th><th>Soroll (dB)</th></tr>' + T.map(r => `<tr class="${ok(r) ? 'si' : 'no'}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+    const c = [l && `Lloc = ${l}`, h && `Hora = ${h}`].filter(Boolean).join(' i ');
+    $('#bdO').innerHTML = `Consulta: <b>${c || 'tots els registres'}</b><br>${plural(v.length, 'registre', 'registres')}. ` + (v.length > 1 ? `Mitjana: <b>${num(mit(v, 2), 0)} cotxes/h</b> i <b>${num(mit(v, 3), 1)} dB</b>.` : `<b>${v[0][2]} cotxes/h</b> i <b>${v[0][3]} dB</b>.`) + (l === 'Institut' && h === '8' ? '<br>És el registre amb més cotxes: convendria tancar el carrer a l\'hora d\'entrada.' : '');
+  }
+  tria('#bdL [data-l]', 'l', x => { l = x; pinta(); }); tria('#bdH [data-h]', 'h', x => { h = x; pinta(); }); pinta();
+})();
+
+/* ---------- 4. Quants registres? ---------- */
+llisca(['#bigN', '#bigT'], () => {
+  const N = val('#bigN'), m = [1, 5, 15, 60, 1440][val('#bigT')], d = 1440 / m;
+  surt('#bigN', num(N)); surt('#bigT', ['minut', '5 minuts', '15 minuts', 'hora', 'dia'][val('#bigT')]);
+  $('#bigO').innerHTML = `Cada comptador fa <b>${plural(d, 'lectura', 'lectures')}</b> al dia.<br>${num(N)} × ${num(d)} = <b>${num(N * d)} registres cada dia</b>.<br>En un any: <b>${num(N * d * 365 / 1e6, 1)} milions</b>.`;
+});
+
+/* ---------- 4. Permisos ---------- */
+(function () {
+  const A = [['Obrir i llegir', 0], ['Deixar comentaris', 1], ['Canviar el text', 2], ['Esborrar un apartat', 2]], T = ["Per a qui només l'ha de consultar.", 'Per a qui revisa la feina sense tocar-la.', "Per a l'equip que hi escriu. No donis aquest permís a tothom que tengui l'enllaç."];
+  const pinta = p => { $('#perT').innerHTML = A.map(([t, n]) => `<tr><td>${t}</td><td style="width:70px;text-align:center"><b class="${p >= n ? 'mes' : 'menys'}">${p >= n ? '✔ Sí' : '✘ No'}</b></td></tr>`).join(''); $('#perO').textContent = T[p]; };
+  tria('#labPer [data-p]', 'p', x => pinta(+x)); pinta(0);
+})();
 
 /* ---------- 3. Rampa ---------- */
 llisca(['#ramH', '#ramL'], () => {

@@ -673,6 +673,7 @@ sub,sup{font-size:72%;line-height:0}
 .grid2:has(>.venn){align-items:center}
 .fluxe{gap:4px}.fluxe span{padding:4px 7px;font-size:14.5px}
 #calcAm{margin-top:18px}
+#proT tr.si td{background:#fff2cc;font-weight:700}#proT tr.no td{color:#767676}.prof{display:grid;gap:2px}.prof label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}.prof input{width:22px;height:22px;flex:none;accent-color:var(--c)}
 @media(max-width:600px){.taula td.tip{width:32%;font-size:13px;hyphens:auto;overflow-wrap:break-word}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
@@ -846,7 +847,26 @@ sub,sup{font-size:72%;line-height:0}
     <div class="targ"><h4>Tèxtil</h4><figure class="ifig cob"><img src="unitat-tecnologia-sostenible/f-teler.jpg" alt="Fils de colors en un teler" width="900" height="600"></figure><div class="cos"><p>El cotó és natural, però fer uns texans pot gastar uns <b>7500 L</b> d'aigua. Natural no vol dir sempre sostenible.</p></div></div>
   </div>
 
-  <h3 class="sub" id="a3-mtz" style="margin-top:22px">3.2. Com es tria? La matriu de decisió</h3>
+  <h3 class="sub" id="a3-pro" style="margin-top:22px">3.2. Les propietats dels materials</h3>
+  <p class="txt">Per saber si un material serveix, comparam les seves <b>propietats</b> amb els <b>requisits</b> de l'objecte: què ha d'aguantar, on estarà i qui l'ha d'usar.</p>
+  <table class="taula"><tr><th>Propietats</th><th>Què ens diuen?</th><th>Exemple</th></tr>
+    <tr><td class="tip">Mecàniques</td><td>Com respon a les forces: <b>resistència</b>, <b>duresa</b>, <b>elasticitat</b>, <b>tenacitat</b> (aguanta cops) o <b>fragilitat</b></td><td>El vidre és dur, però fràgil</td></tr>
+    <tr><td class="tip">Físiques</td><td><b>Densitat</b>, <b>transparència</b>, <b>conductivitat elèctrica</b></td><td>L'alumini pesa unes tres vegades menys que l'acer</td></tr>
+    <tr><td class="tip">Tèrmiques</td><td><b>Conductivitat tèrmica</b>, <b>dilatació</b>, temperatura que aguanta</td><td>El suro és aïllant; el coure condueix molt bé la calor</td></tr>
+    <tr><td class="tip">Químiques</td><td>Com reacciona amb l'aire, l'aigua o els àcids: <b>oxidació</b> i <b>corrosió</b></td><td>L'acer sense protegir es rovella</td></tr>
+    <tr><td class="tip">Magnètiques</td><td>Si un <b>imant</b> l'atreu</td><td>El ferro i la majoria d'acers, sí; l'alumini i el coure, no</td></tr></table>
+  <div class="lab" id="labPro">
+    <div class="esc net" style="align-items:flex-start"><table class="taula petita" id="proT" style="margin:0"></table></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg> Simulador - Cerca el material</p>
+      <p><b>Marca els requisits de l'objecte:</b></p>
+      <div id="proF" class="prof"></div>
+      <div class="passos" id="proO" aria-live="polite"></div>
+      <p class="mini">Valors aproximats: canvien segons el tipus de material.</p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a3-mtz" style="margin-top:22px">3.3. Com es tria? La matriu de decisió</h3>
   <p class="txt">Cada material rep una <b>nota de 0 a 10</b> en cada criteri i cada criteri té un <b>pes</b> segons la importància que li donam. La puntuació és la suma de nota per pes.</p>
   <div class="fx"><div data-tex="P=n_1\,w_1+n_2\,w_2+n_3\,w_3"></div><ul class="llegenda"><li><b>n</b>: nota del material en cada criteri</li><li><b>w</b>: pes del criteri (tots sumen 1, el 100 %)</li></ul></div>
   <div class="lab" id="labMat">
@@ -862,7 +882,7 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <h3 class="sub" id="a3-tall">3.3. Aprofitar el material: el pla de tall</h3>
+  <h3 class="sub" id="a3-tall">3.4. Aprofitar el material: el pla de tall</h3>
   <p class="txt">Al taller, la decisió més senzilla és <b>no malbaratar</b>. Abans de tallar un tauler o d'enviar un fitxer a la talladora làser, col·loca les peces juntes i prova de girar-les.</p>
   <div class="lab" id="labTall">
     <div class="esc net"><svg id="svgTall" viewBox="0 0 480 290" role="img" aria-label="Tauler de 120 per 60 centímetres amb les peces col·locades"></svg></div>
@@ -875,7 +895,7 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <div data-exs="e3:1-3" data-apt="3"></div>
+  <div data-exs="e3:1-4" data-apt="3"></div>
   <div data-quiz="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
@@ -1003,6 +1023,7 @@ const EX = {
     {n: 1, e: '<p>Tria el material d\'un banc per al pati amb una matriu de decisió. Pesos: ambiental 0,5; resistència 0,3; preu 0,2.</p><table class="taula petita"><tr><th>Material</th><th>Ambiental</th><th>Resistència</th><th>Preu</th></tr><tr><td>Fusta certificada</td><td>9</td><td>6</td><td>7</td></tr><tr><td>Plàstic nou</td><td>3</td><td>7</td><td>9</td></tr></table>', r: 'fusta certificada: 7,7 ; plàstic nou: 5,4. Triam la fusta certificada'},
     {n: 2, e: "<p>D'un tauler de 100 × 50 cm volem treure peces de 30 × 20 cm, totes en la mateixa posició.</p><ol><li>Quantes en surten amb el costat de 30 cm al llarg del tauler? I girades?</li><li>Quin percentatge del tauler s'aprofita en el millor cas?</li></ol>", r: 'a) 6 peces ; girades, 5 ; b) 72 %'},
     {n: 3, e: '<p>Digues un avantatge i un inconvenient ambiental de cada material: bambú, alumini reciclat i cotó.</p>', r: 'bambú: creix molt de pressa, però sol venir de lluny ; alumini reciclat: estalvia al voltant del 95 % de l\'energia, però fondre\'l encara en gasta ; cotó: és natural, però necessita molta aigua'},
+    {n: 4, e: "<p>Digues quina propietat és la més important en cada objecte, de quin tipus és i quin material triaries.</p><ol><li>El mànec d'una paella.</li><li>El cable d'un carregador.</li><li>El quadre d'una bicicleta lleugera.</li><li>La barana d'una terrassa davant la mar.</li></ol>", r: 'resposta oberta. Per exemple: a) conductivitat tèrmica baixa (tèrmica): fusta ; b) conductivitat elèctrica alta (física): coure ; c) densitat baixa (física) i bona resistència (mecànica): alumini ; d) resistència a la corrosió (química): acer inoxidable o alumini'},
   ]},
   e4: {nom: 'Energia i estalvi', l: [
     {n: 1, e: "<p>Classifica aquestes fonts en renovables i no renovables: gas natural, vent, urani, biomassa, carbó, sol, calor del subsol, petroli.</p>", r: 'renovables: vent, biomassa, sol i calor del subsol ; no renovables: gas natural, urani, carbó i petroli'},
@@ -1042,6 +1063,7 @@ const QZ = {
     ['En una matriu de decisió, els pesos...', ['han de sumar 1', 'han de ser iguals', 'han de sumar 10'], 'Sumen 1, és a dir, el 100 % de la decisió.'],
     ['Quantes peces de 30 × 20 cm surten d\'un tauler de 120 × 60 cm?', ['12', '10', '6'], 'Horitzontals en caben 4 × 3 i girades, 6 × 2: són 12 en els dos casos.'],
     ['Per què el cotó no és sempre un material sostenible?', ['Necessita molta aigua', 'Es fabrica amb petroli', 'No es pot reutilitzar'], 'Fer uns texans pot gastar uns 7500 L d\'aigua.'],
+    ['Que un material es rovelli, quin tipus de propietat és?', ['Química', 'Mecànica', 'Magnètica'], "És una reacció amb l'oxigen i la humitat de l'aire: el material canvia."],
   ],
   a4: [
     ['Quina font NO és renovable?', ['El gas natural', 'La biomassa', 'La geotèrmica'], 'El gas natural és un combustible fòssil i les reserves són limitades.'],
@@ -1240,6 +1262,20 @@ llisca(['#botF', '#botR', '#botU', '#botN'], () => {
   $('#svgBot').innerHTML = grafBot(F, R, U, N, {w: 480, h: 330, xM: 100});
   $('#botOut').innerHTML = `Amb ${plural(N, 'ús', 'usos')}: reutilitzable <b>${massa(a)}</b>, d'un sol ús <b>${massa(b)}</b>.<br>` + (e > 100 ? `Punt d'equilibri: <b>${num(Math.ceil(e))} usos</b>, fora de la gràfica.` : `Punt d'equilibri: <b>${num(Math.ceil(e - 1e-9))} usos</b>.`) + (a < b ? ' <b class="mes">La reutilitzable ja guanya.</b>' : a > b ? ' <b class="menys">Encara no surt a compte.</b>' : ' Estan empatades.');
 });
+
+/* ---------- 3. Cerca el material ---------- */
+(function () {
+  /* nom, densitat kg/m3, conductivitat tèrmica W/(m K), condueix l'electricitat, magnètic, transparent, no s'oxida ni es podreix a la intempèrie sense protecció */
+  const M = [['Acer', 7850, 50, 1, 1, 0, 0], ['Alumini', 2700, 200, 1, 0, 0, 1], ['Coure', 8960, 390, 1, 0, 0, 1], ['Vidre', 2500, 1, 0, 0, 1, 1], ['PET (plàstic)', 1380, .2, 0, 0, 1, 0], ['Fusta de pi', 500, .13, 0, 0, 0, 0], ['Suro', 150, .04, 0, 0, 0, 1]];
+  const R = [['Lleuger (menys de 3000 kg/m³)', m => m[1] < 3000], ["Condueix l'electricitat", m => m[3]], ['Aïlla de la calor', m => m[2] < .3], ['Transparent', m => m[5]], ["L'atreu un imant", m => m[4]], ['Aguanta a la intempèrie sense tractament', m => m[6]]];
+  $('#proF').innerHTML = R.map(([t], i) => `<label><input type="checkbox" data-i="${i}"${i === 0 || i === 1 ? ' checked' : ''}> ${t}</label>`).join('');
+  function pinta() {
+    const f = $$('#proF input').filter(x => x.checked).map(x => R[x.dataset.i][1]), ok = m => f.every(g => g(m)), v = M.filter(ok);
+    $('#proT').innerHTML = '<tr><th>Material</th><th>Densitat (kg/m³)</th><th>Conductivitat tèrmica (W/(m K))</th></tr>' + M.map(m => `<tr class="${ok(m) ? 'si' : 'no'}"><td>${f.length && ok(m) ? '✔ ' : ''}${m[0]}</td><td>${num(m[1])}</td><td>${num(m[2], 2)}</td></tr>`).join('');
+    $('#proO').innerHTML = !f.length ? 'Marca almenys un requisit.' : v.length ? `${v.length === 1 ? 'Compleix' : 'Compleixen'}: <b>${v.map(m => m[0]).join(', ')}</b>.` + (v.length > 1 ? ' Ara tria el que té menys impacte.' : '') : '<b>Cap material ho compleix tot.</b> Canvia un requisit o combina dos materials.';
+  }
+  $('#proF').addEventListener('change', pinta); pinta();
+})();
 
 /* ---------- 3. Matriu de decisió ---------- */
 (function () {
