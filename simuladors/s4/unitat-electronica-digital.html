@@ -619,6 +619,7 @@ button{color:var(--ink)}
 #labG .esc svg{max-height:430px}
 @media(max-width:900px){.kformes,.kgal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.kgal .pr{font-size:17px}}
+@media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -647,7 +648,7 @@ button{color:var(--ink)}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Electrònica</b> digital</h2>
-      <p class="callout">Un ordinador, un semàfor o una alarma prenen decisions amb només dos valors: 0 i 1. <span>En aquesta unitat aprendràs a comptar en binari, a descriure un problema amb una taula de veritat i a convertir-lo en el circuit de portes lògiques més senzill possible.</span></p>
+      <p class="callout">Un ordinador, un semàfor i una alarma prenen decisions amb només dos valors: el 0 i l'1. <span>En aquesta unitat aprendràs a comptar en binari i a descriure un problema amb una taula de veritat. Després convertiràs la taula en un circuit de portes lògiques, amb tan poques portes com sigui possible.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -670,11 +671,11 @@ button{color:var(--ink)}
 <!-- ================= 1 ================= -->
 <section class="vista" id="v-a1" data-vista="a1" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">1.</span> Introducció a l'<b>electrònica digital</b></h2><div class="dies" data-dies="2,3,4,5"></div></div>
-  <p class="def">L'<b>electrònica digital</b> treballa amb senyals que representen <b>dos estats lògics</b>: <b>0</b> i <b>1</b>. Aquests estats es materialitzen amb dos nivells de tensió: <b>baix (0 V)</b> i <b>alt (5 V)</b>.</p>
+  <p class="def">L'<b>electrònica digital</b> treballa amb senyals que representen <b>dos estats lògics</b>: <b>0</b> i <b>1</b>. Dins el circuit, cada estat és un nivell de tensió: el 0 és el nivell <b>baix (0 V)</b> i l'1 és el nivell <b>alt</b>, que en molts de circuits val <b>5 V</b>.</p>
   <div class="grid2">
     <div>
-      <p class="txt">Cada dígit binari s'anomena <b>bit</b>. Combinant bits podem representar informació i definir el comportament dels circuits.</p>
-      <p class="txt">El significat del 0 i de l'1 <b>depèn del sistema</b>:</p>
+      <p class="txt">Cada un d'aquests zeros i uns s'anomena <b>bit</b>. Un sol bit dona molt poca informació, com ara si un llum està encès o apagat. En canvi, si n'ajuntam molts, podem representar nombres, textos, imatges o sons.</p>
+      <p class="txt">Qui dissenya el circuit decideix què vol dir el 0 i què vol dir l'1. Per això el significat <b>canvia d'un sistema a un altre</b>:</p>
       <table class="taula tauest"><tr><th>Element</th><th>Estat 0</th><th>Estat 1</th></tr><tr><td>Interruptor</td><td>Obert</td><td>Tancat</td></tr><tr><td>Llum</td><td>Apagat</td><td>Encès</td></tr><tr><td>Sensor de porta</td><td>Porta tancada</td><td>Porta oberta</td></tr></table>
     </div>
     <figure class="ifig"><img src="unitat-electronica-digital/t-bits.jpg" alt="Pantalla plena de zeros i uns" width="700" height="467" style="max-height:260px;object-fit:cover"><figcaption>Tota la informació digital són zeros i uns</figcaption></figure>
@@ -682,31 +683,34 @@ button{color:var(--ink)}
 
   <h3 class="sub" id="a1-ex">1.1. Exemples d'aplicacions de l'electrònica digital</h3>
   <div class="grid4">
-    <div class="targ"><h4>Alarma</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-alarma.jpg" alt="Teclat d'una alarma i sensor d'obertura a la porta (imatge creada amb IA)" width="1200" height="797"></figure><div class="cos"><p>S'activa (1) quan algun sensor de portes o finestres detecta una <b>obertura</b> (1) mentre el sistema està <b>connectat</b> (1).</p></div></div>
-    <div class="targ"><h4>Ordinador i mòbil</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-ordinador.jpg" alt="Persona que escriu en un ordinador portàtil" width="760" height="507"></figure><div class="cos"><p>Emmagatzemen i processen text, imatges, so i vídeo en forma de <b>milions de bits</b>.</p></div></div>
-    <div class="targ"><h4>Semàfor</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-semafor.jpg" alt="Semàfor amb el llum verd encès (imatge creada amb IA)" width="1200" height="797"></figure><div class="cos"><p>Com els ascensors o les rentadores, segueix una <b>seqüència d'estats</b>: un llum encès o apagat, un motor en marxa o aturat.</p></div></div>
-    <div class="targ"><h4>Plaques de control</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-placa.jpg" alt="Placa electrònica amb un xip" width="700" height="703"></figure><div class="cos"><p>La micro:bit o l'Arduino llegeixen <b>entrades</b> digitals (polsadors, sensors) i activen <b>sortides</b> (LEDs, brunzidors, relés).</p></div></div>
+    <div class="targ"><h4>Alarma</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-alarma.jpg" alt="Teclat d'una alarma i sensor d'obertura a la porta (imatge creada amb IA)" width="1200" height="797"></figure><div class="cos"><p>Cada sensor envia un 1 quan s'obre una porta o una finestra. L'alarma sona (1) si rep algun d'aquests senyals i, a més, el sistema està <b>connectat</b> (1).</p></div></div>
+    <div class="targ"><h4>Ordinador i mòbil</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-ordinador.jpg" alt="Persona que escriu en un ordinador portàtil" width="760" height="507"></figure><div class="cos"><p>Guarden i processen textos, imatges, sons i vídeos. Cada un d'aquests arxius està format per <b>milers o milions de bits</b>.</p></div></div>
+    <div class="targ"><h4>Semàfor</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-semafor.jpg" alt="Semàfor amb el llum verd encès (imatge creada amb IA)" width="1200" height="797"></figure><div class="cos"><p>Encén i apaga els llums seguint sempre el mateix ordre. Aquest ordre s'anomena <b>seqüència d'estats</b>. Una rentadora fa el mateix amb el motor i l'entrada d'aigua.</p></div></div>
+    <div class="targ"><h4>Plaques de control</h4><figure class="ifig cob"><img src="unitat-electronica-digital/t-placa.jpg" alt="Placa electrònica amb un xip" width="700" height="703"></figure><div class="cos"><p>Una placa micro:bit o Arduino llegeix les <b>entrades</b> digitals, com els polsadors i els sensors. Segons el programa, activa les <b>sortides</b>, com els LEDs, els brunzidors i els relés.</p></div></div>
   </div>
-  <p class="txt" style="margin-top:14px"><b>Un cas complet: la porta automàtica d'un garatge.</b> El circuit de control decideix si el motor funciona (1) o està aturat (0) a partir d'altres senyals que també tenen només dos estats.</p>
+  <p class="txt" style="margin-top:14px"><b>Un cas complet: la porta automàtica d'un garatge.</b> El circuit de control rep tres senyals que només poden valer 0 o 1: si hem premut el comandament, si hi ha un obstacle i si la porta ha arribat al final. Amb aquesta informació decideix si el motor funciona (1) o està aturat (0).</p>
   <div class="circ" style="max-width:760px;margin:0 0 18px"><svg id="svgPorta" viewBox="0 0 700 190" role="img" aria-label="Entrades i sortida del control d'una porta automàtica" style="width:100%;height:auto;display:block"></svg></div>
 
+  <p class="txt"><b>Com es guarda la informació amb zeros i uns?</b> Es fa amb un <b>codi</b>, és a dir, un acord que diu quin nombre correspon a cada cosa. Després, aquest nombre s'escriu en binari. Tots els aparells segueixen els mateixos codis i, per això, poden intercanviar arxius.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Què guardam?</th><th scope="col">Com es converteix en nombres?</th><th scope="col">Exemple</th></tr></thead><tbody><tr><td class="tip">Un text</td><td data-c="Com es converteix en nombres?">Cada lletra té un nombre assignat.</td><td data-c="Exemple">La lletra A és el nombre 65, que en binari és 01000001.</td></tr><tr><td class="tip">Una imatge</td><td data-c="Com es converteix en nombres?">Es divideix en punts molt petits, els <b>píxels</b>. De cada píxel es guarda la quantitat de vermell, de verd i de blau.</td><td data-c="Exemple">Un píxel vermell pur té 255 de vermell, 0 de verd i 0 de blau.</td></tr><tr><td class="tip">Un so</td><td data-c="Com es converteix en nombres?">Es mesura el senyal del micròfon moltes vegades per segon i es guarda cada mesura.</td><td data-c="Exemple">Un CD guarda 44 100 mesures per segon de cada canal.</td></tr></tbody></table>
   <h3 class="sub" id="a1-ad">1.2. Senyals analògics i digitals</h3>
-  <p class="txt">Un <b>senyal</b> és la variació d'una magnitud elèctrica (la tensió o la intensitat) al llarg del temps que permet <b>transmetre informació</b>.</p>
-  <table class="taula">
-    <tr><th></th><th>Senyal analògic</th><th>Senyal digital</th></tr>
-    <tr><td class="tip">Gràfica</td><td class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 45C40 5 54 8 68 30S96 56 116 35S146 6 160 22S180 44 190 32" fill="none" stroke="#cc0000" stroke-width="3"/></svg></td><td class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 50H44V14H72V50H96V14H120V50H140V14H174V50H192" fill="none" stroke="#2a6fd6" stroke-width="3"/></svg></td></tr>
-    <tr><td class="tip">Valors possibles</td><td><b>Infinits</b>, entre un mínim i un màxim</td><td><b>Finits</b>: en sistemes binaris, només 0 i 1</td></tr>
-    <tr><td class="tip">Variació</td><td>Contínua</td><td>A salts, sense valors intermedis</td></tr>
-    <tr><td class="tip">Exemples</td><td>Temperatura, so captat per un micròfon, velocitat</td><td>Polsador premut o no, LED encès o apagat, dades d'un ordinador</td></tr>
-  </table>
+  <p class="txt">Un <b>senyal</b> elèctric és una tensió o una intensitat que canvia al llarg del temps i que <b>porta informació</b>. Segons els valors que pot tenir, el senyal és analògic o digital.</p>
+  <table class="taula apila">
+    <thead><tr><th scope="col"></th><th scope="col">Senyal analògic</th><th scope="col">Senyal digital</th></tr></thead><tbody>
+    <tr><td class="tip">Gràfica</td><td data-c="Senyal analògic" class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 45C40 5 54 8 68 30S96 56 116 35S146 6 160 22S180 44 190 32" fill="none" stroke="#cc0000" stroke-width="3"/></svg></td><td data-c="Senyal digital" class="fam"><svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true"><path d="M15 5V60H195" fill="none" stroke="#000" stroke-width="2"/><path d="M24 50H44V14H72V50H96V14H120V50H140V14H174V50H192" fill="none" stroke="#2a6fd6" stroke-width="3"/></svg></td></tr>
+    <tr><td class="tip">Valors possibles</td><td data-c="Senyal analògic"><b>Infinits</b>, entre un mínim i un màxim</td><td data-c="Senyal digital"><b>Finits</b>: en sistemes binaris, només 0 i 1</td></tr>
+    <tr><td class="tip">Variació</td><td data-c="Senyal analògic">El valor canvia de manera contínua, sense salts</td><td data-c="Senyal digital">El valor passa de cop de 0 a 1 o de 1 a 0</td></tr>
+    <tr><td class="tip">Exemples</td><td data-c="Senyal analògic">Temperatura, so captat per un micròfon, velocitat</td><td data-c="Senyal digital">Polsador premut o no, LED encès o apagat, dades d'un ordinador</td></tr>
+  </tbody></table>
 
+  <p class="txt" style="margin-top:16px"><b>Què passa si la tensió no és exactament de 0 V o de 5 V?</b> En un circuit real, les tensions mai no són perfectes. Per això cada nivell admet un marge. En els xips de la família <b>TTL</b>, que funcionen a 5 V, una entrada de menys de 0,8 V compta com un 0 i una de més de 2 V compta com un 1. Entre 0,8 V i 2 V, el resultat no és segur i el circuit pot fallar.</p>
   <h3 class="sub" id="a1-av">1.3. Avantatges dels sistemes digitals</h3>
   <div class="grid2">
     <ul class="txt">
-      <li><b>Més precisió i fiabilitat</b>: només s'han de distingir dos valors. És molt difícil confondre un 0 amb un 1, encara que el senyal arribi amb soroll.</li>
-      <li><b>Emmagatzematge més econòmic</b>: guardar milions de bits és barat i ocupa molt poc espai.</li>
-      <li><b>Còpia sense pèrdues</b>: una còpia digital és idèntica a l'original.</li>
-      <li><b>Processament més fàcil</b>: els microcontroladors poden calcular, comparar i prendre decisions.</li>
+      <li><b>Són més fiables.</b> El <b>soroll</b> o renou elèctric són petites variacions de tensió que s'afegeixen al senyal i el deformen. Com que el receptor només ha de distingir dos valors, és difícil que confongui un 0 amb un 1.</li>
+      <li><b>Guardar la informació és barat.</b> Una targeta de memòria més petita que una ungla pot contenir milers de fotografies.</li>
+      <li><b>Les còpies són idèntiques a l'original.</b> Copiar un arxiu és tornar a escriure els mateixos zeros i uns, i no se'n perd qualitat.</li>
+      <li><b>La informació és fàcil de processar.</b> Un microcontrolador pot calcular, comparar valors i prendre decisions segons el programa.</li>
     </ul>
     <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-mobil.jpg" alt="Mans amb un telèfon mòbil" width="760" height="406"><figcaption>Un mòbil envia i rep bits sense perdre qualitat</figcaption></figure>
   </div>
@@ -714,13 +718,17 @@ button{color:var(--ink)}
     <div class="esc"><svg id="svgSor" viewBox="0 0 460 330" role="img" aria-label="Senyal enviat, senyal rebut amb soroll i senyal recuperat"></svg></div>
     <div class="pan">
       <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Qui resisteix millor el soroll?</p>
-      <p>Enviam un senyal per un cable i pel camí s'hi afegeix <b>soroll</b>. El receptor digital només mira si la tensió supera <b>2,5 V</b>.</p>
+      <p>Enviam un senyal per un cable i pel camí s'hi afegeix <b>soroll</b>. El receptor digital només mira si la tensió supera <b>2,5 V</b>: si la supera, entén un 1, i si no, un 0.</p>
       <div class="seg" role="group" aria-label="Tipus de senyal"><button type="button" data-s="dig" aria-pressed="true">Digital</button><button type="button" data-s="ana" aria-pressed="false">Analògic</button></div>
       <label class="lliscador">Soroll <input type="range" id="sorN" min="0" max="100" value="45"><output id="sorNo"></output></label>
       <p class="passos" id="sorOut"></p>
     </div>
   </div>
-  <p class="nota"><b>El món real és analògic.</b> Per això calen convertidors. L'<b>ADC</b> (analògic-digital) transforma en bits el que mesura un sensor de temperatura, llum o so. El <b>DAC</b> (digital-analògic) fa el procés invers, per exemple per escoltar música pels altaveus.</p>
+  <h3 class="sub" id="a1-adc">1.4. Del món analògic al digital</h3>
+  <p class="txt">La temperatura, la llum i el so són magnituds analògiques, però un ordinador només entén bits. Per connectar els dos mons necessitam <b>convertidors</b>. L'<b>ADC</b> (convertidor analògic-digital) transforma en bits el senyal d'un sensor. El <b>DAC</b> (convertidor digital-analògic) fa el camí invers. Quan escoltes música al mòbil, un DAC converteix els bits de la cançó en el senyal que mou els auriculars.</p>
+  <p class="txt">L'ADC fa la conversió en tres passos:</p>
+  <ol class="claus"><li><b>Mostreig:</b> mesura la tensió del senyal cada cert temps. Cada mesura s'anomena mostra.</li><li><b>Quantificació:</b> arrodoneix cada mostra al valor més proper d'una escala.</li><li><b>Codificació:</b> escriu aquest valor en binari.</li></ol>
+  <p class="txt">Com més mostres per segon prenem i més bits té cada mostra, més s'assembla el resultat al senyal original. A canvi, l'arxiu ocupa més. Per exemple, l'ADC d'un <b>Arduino UNO</b> és de 10 bits. Això vol dir que divideix la tensió, d'entre 0 V i 5 V, en 2<sup>10</sup> = 1024 nivells. Entre un nivell i el següent hi ha 5 / 1024 = 0,0049 V, és a dir, <b>4,9 mV</b>. La placa no pot detectar canvis més petits que aquest.</p>
   <div data-exs="d1:1-2" data-apt="1"></div>
   <div data-quiz="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
@@ -729,20 +737,20 @@ button{color:var(--ink)}
 <!-- ================= 2 ================= -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> Estats lògics i <b>taules de veritat</b></h2><div class="dies" data-dies="6,7,9,10"></div></div>
-  <p class="def">En electrònica digital, el 0 i l'1 <b>no són quantitats: representen estats</b>. El 0 pot significar aturat, obert, apagat o fals; l'1, actiu, tancat, encès o cert. Un element que només pot estar en un d'aquests dos estats és una <b>variable lògica</b> o binària.</p>
+  <p class="def">En electrònica digital, el 0 i l'1 <b>no són quantitats: representen estats</b>. Normalment, el 0 vol dir aturat, obert, apagat o fals, i l'1 vol dir actiu, tancat, encès o cert. Un element que només pot tenir un d'aquests dos estats és una <b>variable lògica</b> o binària.</p>
   <div class="grid2">
-    <div class="targ"><h4>Interruptor obert (0): bombeta apagada (0)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-apagada.jpg" alt="Circuit amb pila, interruptor obert i bombeta apagada" width="340" height="500"></figure><div class="cos"><p>No circula corrent.</p></div></div>
-    <div class="targ"><h4>Interruptor tancat (1): bombeta encesa (1)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-encesa.jpg" alt="Circuit amb pila, interruptor tancat i bombeta encesa" width="340" height="500"></figure><div class="cos"><p>Circula corrent.</p></div></div>
+    <div class="targ"><h4>Interruptor obert (0): bombeta apagada (0)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-apagada.jpg" alt="Circuit amb pila, interruptor obert i bombeta apagada" width="340" height="500"></figure><div class="cos"><p>L'interruptor obert talla el circuit. No hi circula corrent i la bombeta no fa llum.</p></div></div>
+    <div class="targ"><h4>Interruptor tancat (1): bombeta encesa (1)</h4><figure class="ifig sen"><img src="unitat-electronica-digital/t-encesa.jpg" alt="Circuit amb pila, interruptor tancat i bombeta encesa" width="340" height="500"></figure><div class="cos"><p>L'interruptor tancat completa el circuit. Hi circula corrent i la bombeta fa llum.</p></div></div>
   </div>
-  <p class="txt" style="margin-top:14px">L'interruptor és l'<b>entrada</b> (la variable que controlam) i la bombeta és la <b>sortida</b> (el resultat).</p>
+  <p class="txt" style="margin-top:14px">En aquest circuit, l'interruptor és l'<b>entrada</b>, perquè és la variable que controlam. La bombeta és la <b>sortida</b>, perquè el seu estat depèn de l'interruptor.</p>
 
   <h3 class="sub" id="a2-tv">2.1. La taula de veritat</h3>
-  <p class="def">La <b>taula de veritat</b> mostra el valor de la sortida per a <b>totes les combinacions possibles</b> de les entrades.</p>
+  <p class="def">Una <b>taula de veritat</b> és una taula que mostra quant val la sortida per a <b>cada combinació possible</b> de les entrades. Descriu tot el que pot passar en un circuit.</p>
   <div class="grid2">
     <ul class="txt">
       <li>Hi ha una <b>columna per a cada entrada</b> i una per a cada sortida.</li>
       <li>Amb <i>n</i> entrades, la taula té <b>2<sup>n</sup> files</b>.</li>
-      <li>Les combinacions s'ordenen <b>comptant en binari</b> (00, 01, 10, 11...). Així no se n'oblida ni se'n repeteix cap.</li>
+      <li>Les combinacions s'escriuen <b>comptant en binari</b>: 00, 01, 10, 11... Amb aquest ordre no n'oblidam ni en repetim cap.</li>
     </ul>
     <div class="fx"><div data-tex="\text{files}=2^{\,n}"></div><ul class="llegenda"><li><b>n</b>: nombre d'entrades</li></ul></div>
   </div>
@@ -752,9 +760,11 @@ button{color:var(--ink)}
     <div class="tvs" id="filOut"></div>
   </div>
 
+  <p class="txt" style="margin-top:16px"><b>Per què són 2<sup>n</sup> files?</b> Amb una entrada només hi ha dos casos: 0 i 1. Quan hi afegim una altra entrada, cada un d'aquests casos es divideix en dos, perquè la nova entrada pot valer 0 o 1. Per tant, cada entrada nova <b>duplica</b> el nombre de files: 2, 4, 8, 16...</p>
+  <p class="txt">Hi ha un truc per escriure les combinacions sense comptar. A la columna de la dreta, els zeros i els uns s'alternen d'un en un. A la següent, de dos en dos. A la següent, de quatre en quatre.</p>
   <h3 class="sub" id="a2-hab" style="margin-top:24px">2.2. Exemple: els dos interruptors de l'habitació</h3>
   <div class="grid2">
-    <p class="txt">En una habitació hi ha dos interruptors: <b>A</b>, a l'entrada, i <b>B</b>, al costat del llit. El llum (<b>L</b>) s'encén quan s'activa <b>qualsevol</b> dels dos. Com que hi ha 2 entrades, la taula té 2<sup>2</sup> = 4 files. Prem els interruptors i mira quina fila s'està complint.</p>
+    <p class="txt">En una habitació hi ha dos interruptors: <b>A</b>, a l'entrada, i <b>B</b>, al costat del llit. Els dos estan connectats en paral·lel i, per això, el llum (<b>L</b>) s'encén quan se'n tanca <b>qualsevol</b>. Com que hi ha 2 entrades, la taula té 2<sup>2</sup> = 4 files. Prem els interruptors i mira quina fila de la taula correspon a cada situació.</p>
     <figure class="ifig" style="max-width:340px"><img src="unitat-electronica-digital/t-interruptor.jpg" alt="Mà que prem l'interruptor d'una habitació amb el llum encès (imatge creada amb IA)" width="846" height="423" style="max-height:170px;object-fit:cover"></figure>
   </div>
   <div class="lab" id="labHab">
@@ -768,6 +778,13 @@ button{color:var(--ink)}
     </div>
   </div>
   <p class="nota">El llum només està apagat quan <b>els dos</b> interruptors estan oberts. És la funció lògica <b>OR</b>, que estudiaràs a l'<a href="#a4-op">apartat 4</a>.</p>
+  <h3 class="sub" id="a2-pas">2.3. Com es passa d'un enunciat a la taula?</h3>
+  <p class="txt">Quan el problema és una situació real, convé seguir sempre els mateixos passos. Ho veurem amb una alarma que té un interruptor de connexió, un sensor a la porta i un sensor a la finestra. L'alarma ha de sonar si està connectada i s'obre la porta o la finestra.</p>
+  <div class="grid2">
+    <ol class="claus"><li><b>Identifica les entrades i la sortida.</b> Les entrades són la connexió (A), la porta (P) i la finestra (F). La sortida és la sirena (S).</li><li><b>Decideix què vol dir cada valor.</b> A = 1 vol dir alarma connectada; P = 1 i F = 1, que estan obertes; S = 1, que la sirena sona.</li><li><b>Escriu totes les combinacions.</b> Amb 3 entrades hi ha 2<sup>3</sup> = 8 files.</li><li><b>Omple la sortida fila per fila.</b> Llegeix cada combinació com una frase i pensa què ha de passar.</li></ol>
+    <table class="taula petita" style="max-width:380px;text-align:center"><tr><th>A</th><th>P</th><th>F</th><th>S</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr><tr><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr></table>
+  </div>
+  <p class="txt">Per exemple, la fila 011 vol dir que la porta i la finestra estan obertes, però l'alarma no està connectada. Per tant, la sirena no sona i S val 0. A la fila 101, l'alarma està connectada i s'obre la finestra: la sirena sona i S val 1.</p>
   <div data-exs="d2:1-3" data-apt="2"></div>
   <div data-quiz="a2"></div>
   <div class="segapt" data-ant="a1" data-seg="a3"></div>
@@ -779,43 +796,49 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a3-base"><b>3.1</b>Base</a><a href="#a3-bd"><b>3.2</b>Binari a decimal</a><a href="#a3-db"><b>3.3</b>Decimal a binari</a><a href="#a3-oh"><b>3.4</b>Octal i hexadecimal</a><a href="#a3-calc"><b>🧮</b>Conversions</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a3-base">3.1. Base d'un sistema de numeració</h3>
-  <p class="def">Un <b>sistema de numeració</b> és un conjunt de símbols i de regles per representar quantitats. La <b>base</b> és el nombre de símbols (dígits) diferents que utilitza, i s'escriu com a subíndex: 1101<sub>2</sub> és binari i 1101<sub>10</sub> és decimal.</p>
-  <table class="taula">
-    <tr><th>Sistema</th><th>Base</th><th>Dígits que utilitza</th></tr>
-    <tr><td class="tip">Decimal</td><td>10</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8 i 9</td></tr>
-    <tr><td class="tip">Binari</td><td>2</td><td>0 i 1</td></tr>
-    <tr><td class="tip">Octal</td><td>8</td><td>0, 1, 2, 3, 4, 5, 6 i 7</td></tr>
-    <tr><td class="tip">Hexadecimal</td><td>16</td><td>0 a 9 i A, B, C, D, E i F <b>(A = 10, B = 11, C = 12, D = 13, E = 14, F = 15)</b></td></tr>
-  </table>
+  <p class="def">Un <b>sistema de numeració</b> és un conjunt de símbols i de regles per escriure quantitats. La <b>base</b> és el nombre de símbols (dígits) diferents que utilitza. S'escriu en petit a la dreta del nombre: 1101<sub>2</sub> està en binari i val 13, mentre que 1101<sub>10</sub> està en decimal i val mil cent u.</p>
+  <table class="taula apila">
+    <thead><tr><th scope="col">Sistema</th><th scope="col">Base</th><th scope="col">Dígits que utilitza</th></tr></thead><tbody>
+    <tr><td class="tip">Decimal</td><td data-c="Base">10</td><td data-c="Dígits que utilitza">0, 1, 2, 3, 4, 5, 6, 7, 8 i 9</td></tr>
+    <tr><td class="tip">Binari</td><td data-c="Base">2</td><td data-c="Dígits que utilitza">0 i 1</td></tr>
+    <tr><td class="tip">Octal</td><td data-c="Base">8</td><td data-c="Dígits que utilitza">0, 1, 2, 3, 4, 5, 6 i 7</td></tr>
+    <tr><td class="tip">Hexadecimal</td><td data-c="Base">16</td><td data-c="Dígits que utilitza">0 a 9 i A, B, C, D, E i F <b>(A = 10, B = 11, C = 12, D = 13, E = 14, F = 15)</b></td></tr>
+  </tbody></table>
   <div class="grid2">
     <div>
-      <p class="txt">Tots són <b>posicionals</b>: cada posició val una <b>potència de la base</b>, començant per la potència 0 a la dreta. En decimal:</p>
+      <p class="txt">Tots quatre són <b>posicionals</b>, és a dir, el valor d'un dígit depèn del lloc que ocupa. Cada posició val una <b>potència de la base</b>. La de la dreta és la potència 0 i l'exponent augmenta cap a l'esquerra. Per exemple, en decimal:</p>
       <div class="fx"><div data-tex="2165_{10}=2\times 10^3+1\times 10^2+6\times 10^1+5\times 10^0"></div></div>
-      <p class="txt">Cada dígit binari és un <b>bit</b>. El de la dreta és el de <b>menys pes</b> (LSB) i el de l'esquerra, el de <b>més pes</b> (MSB). Per això 10011<sub>2</sub> i 11001<sub>2</sub> no són iguals: valen 19 i 25.</p>
-      <p class="txt">Amb <b>n bits</b> es poden formar <b>2<sup>n</sup> combinacions</b>. Un grup de 8 bits és un <b>byte</b>: 2<sup>8</sup> = 256 combinacions, del 0 al 255.</p>
+      <p class="txt">En binari, el bit de la dreta és el que val menys i s'anomena <b>bit de menys pes</b> (LSB). El de l'esquerra és el que val més i s'anomena <b>bit de més pes</b> (MSB). Per això l'ordre és important: 10011<sub>2</sub> val 19 i, si el llegim al revés, 11001<sub>2</sub> val 25.</p>
+      <p class="txt">Amb <b>n bits</b> es poden formar <b>2<sup>n</sup> combinacions</b>. Un grup de 8 bits s'anomena <b>byte</b>. Té 2<sup>8</sup> = 256 combinacions i, per tant, pot representar els nombres del 0 al 255.</p>
     </div>
     <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-mans.jpg" alt="Dues mans obertes amb deu dits" width="602" height="360"><figcaption>Comptam en base 10 perquè tenim deu dits</figcaption></figure>
   </div>
 
+  <p class="txt" style="margin-top:16px"><b>Quant ocupa un arxiu?</b> La mida d'un arxiu es mesura en bytes (<b>B</b>) i en els seus múltiples. No s'han de confondre amb els bits, que s'escriuen amb una <b>b</b> minúscula. Una connexió de 100 Mb/s transmet 100 milions de bits per segon. Com que cada byte té 8 bits, equival a 100 / 8 = 12,5 MB per segon.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Unitat</th><th scope="col">Equivalència</th><th scope="col">Què hi cap, aproximadament?</th></tr></thead><tbody><tr><td class="tip">1 kilobyte (kB)</td><td data-c="Equivalència">1000 bytes</td><td data-c="Què hi cap, aproximadament?">Mitja pàgina de text sense format</td></tr><tr><td class="tip">1 megabyte (MB)</td><td data-c="Equivalència">1000 kB, un milió de bytes</td><td data-c="Què hi cap, aproximadament?">Sis segons de música amb qualitat de CD</td></tr><tr><td class="tip">1 gigabyte (GB)</td><td data-c="Equivalència">1000 MB, mil milions de bytes</td><td data-c="Què hi cap, aproximadament?">Una hora i mitja de música amb qualitat de CD</td></tr></tbody></table>
+  <p class="mini">Alguns programes compten de 1024 en 1024, perquè 2<sup>10</sup> = 1024. El nom correcte d'aquestes unitats és kibibyte (KiB), mebibyte (MiB) i gibibyte (GiB).</p>
   <h3 class="sub" id="a3-bd">3.2. De binari a decimal</h3>
-  <p class="txt">Es multiplica cada bit per la potència de 2 de la seva posició i se sumen els resultats. Les posicions es compten <b>de dreta a esquerra, començant per 0</b>.</p>
-  <table class="taula" style="max-width:640px;text-align:center"><tr><th>Posició</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="tip">Valor</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td class="tip">Bits de 110101</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td></tr></table>
+  <p class="txt">Per saber quant val un nombre binari, multiplicam cada bit per la potència de 2 de la seva posició i sumam els resultats. Les posicions es compten <b>de dreta a esquerra i comencen pel 0</b>. Ho feim amb el nombre 110101<sub>2</sub>:</p>
+  <table class="taula petita" style="max-width:640px;text-align:center"><tr><th>Posició</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="tip">Valor</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td class="tip">Bits de 110101</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td></tr></table>
   <div class="fx"><div data-tex="\begin{aligned}110101_2&=1\times 2^5+1\times 2^4+0\times 2^3+1\times 2^2+0\times 2^1+1\times 2^0\\&=32+16+4+1=\boxed{53_{10}}\end{aligned}"></div></div>
-  <p class="nota">💡 <b>Truc:</b> només cal sumar els valors de les posicions on hi ha un 1.</p>
+  <p class="nota">💡 <b>Truc:</b> els zeros no sumen res. Per tant, només has de sumar els valors de les posicions on hi ha un 1.</p>
   <figure class="ifig" style="max-width:640px;margin:14px 0 18px"><img src="unitat-electronica-digital/t-binari.jpg" alt="Quatre pilots de valors 8, 4, 2 i 1. Estan encesos el 8, el 2 i l'1: 1011 en binari és 11 en decimal (imatge creada amb IA)" width="1200" height="688" loading="lazy"><figcaption>Cada pilot encès és un 1: 1011 en binari és 11 en decimal</figcaption></figure>
 
   <h3 class="sub" id="a3-db">3.3. De decimal a binari</h3>
-  <p class="txt">Es divideix entre 2, i cada quocient es torna a dividir entre 2, <b>fins que el quocient és 1</b>. Aquest darrer quocient és el bit de més pes. A continuació s'escriuen els <b>residus, des de l'últim fins al primer</b>.</p>
+  <p class="txt">Dividim el nombre entre 2 i anotam el quocient i el residu. Després tornam a dividir el quocient entre 2, i ho repetim <b>fins que el quocient és 1</b>. Aquest darrer quocient és el bit de més pes i s'escriu a l'esquerra. A continuació s'escriuen els <b>residus, des de l'últim fins al primer</b>.</p>
+  <p class="txt"><b>Per què funciona?</b> El residu de dividir entre 2 ens diu si el nombre és parell (0) o senar (1). Això és exactament el que indica el bit de la dreta, perquè és l'únic que val 1 i la resta de posicions valen quantitats parelles. En dividir entre 2, tots els bits es desplacen un lloc cap a la dreta i podem trobar el bit següent.</p>
   <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - Exercicis, exercici 2 b)</h3>
   <div class="guiat" id="guiaBin" data-guia="Divisions successives de 29 entre 2"></div>
 
   <h3 class="sub" id="a3-oh">3.4. Sistemes octal i hexadecimal</h3>
-  <p class="txt">Els nombres binaris llargs són difícils de llegir. Amb l'<b>octal</b> i, sobretot, amb l'<b>hexadecimal</b>, la mateixa informació s'escriu amb menys xifres. Per exemple, els colors de les pàgines web: <b style="color:#990000">#FF0000</b> és el vermell.</p>
+  <p class="txt">Els nombres binaris llargs són difícils de llegir i és fàcil equivocar-se quan els copiam. Amb l'<b>octal</b> i, sobretot, amb l'<b>hexadecimal</b>, la mateixa quantitat s'escriu amb menys xifres. Per exemple, els colors de les pàgines web s'escriuen en hexadecimal. El vermell és <b style="color:#990000">#FF0000</b>: les dues primeres xifres indiquen el vermell, les dues següents el verd i les dues darreres el blau.</p>
   <div class="grid3">
     <div class="targ"><h4>De decimal a octal o hexadecimal</h4><div class="cos"><p>Igual que amb el binari, però dividint <b>entre 8</b> o <b>entre 16</b>. En hexadecimal, un residu més gran que 9 s'escriu amb la seva lletra.</p><div data-tex="53:8=6,\ \text{residu }5\ \Rightarrow\ 65_8"></div><div data-tex="175:16=10,\ \text{residu }15\ \Rightarrow\ \text{AF}_{16}"></div></div></div>
     <div class="targ"><h4>De binari a octal o hexadecimal</h4><div class="cos"><p>S'agrupen els bits <b>de 3 en 3</b> (octal) o <b>de 4 en 4</b> (hexadecimal), començant <b>per la dreta</b>. Si falten bits, s'afegeixen zeros a l'esquerra.</p><div data-tex="\underbrace{110}_{6}\ \underbrace{101}_{5}\ \Rightarrow\ 65_8"></div><div data-tex="\underbrace{0011}_{3}\ \underbrace{0101}_{5}\ \Rightarrow\ 35_{16}"></div></div></div>
     <div class="targ"><h4>D'octal o hexadecimal a binari</h4><div class="cos"><p>És el camí invers: cada xifra es converteix en un grup de <b>3 bits</b> (octal) o de <b>4 bits</b> (hexadecimal).</p><div data-tex="\text{C5}_{16}\ \Rightarrow\ \underbrace{1100}_{\text{C}=12}\ \underbrace{0101}_{5}\ \Rightarrow\ 11000101_2"></div></div></div>
   </div>
+  <p class="txt" style="margin-top:16px"><b>Per què s'agrupen de 3 en 3 o de 4 en 4?</b> Perquè 8 = 2<sup>3</sup> i 16 = 2<sup>4</sup>. Amb 3 bits es poden escriure exactament els nombres del 0 al 7, que són els dígits de l'octal. Amb 4 bits s'escriuen els nombres del 0 al 15, que són els de l'hexadecimal. Aquesta taula et servirà per fer les conversions:</p>
+  <table class="taula petita" style="max-width:640px;text-align:center"><tr><th>Decimal</th><th>Binari</th><th>Octal</th><th>Hexadecimal</th></tr><tr><td>0</td><td>0000</td><td>0</td><td><b>0</b></td></tr><tr><td>1</td><td>0001</td><td>1</td><td><b>1</b></td></tr><tr><td>2</td><td>0010</td><td>2</td><td><b>2</b></td></tr><tr><td>3</td><td>0011</td><td>3</td><td><b>3</b></td></tr><tr><td>4</td><td>0100</td><td>4</td><td><b>4</b></td></tr><tr><td>5</td><td>0101</td><td>5</td><td><b>5</b></td></tr><tr><td>6</td><td>0110</td><td>6</td><td><b>6</b></td></tr><tr><td>7</td><td>0111</td><td>7</td><td><b>7</b></td></tr><tr><td>8</td><td>1000</td><td>10</td><td><b>8</b></td></tr><tr><td>9</td><td>1001</td><td>11</td><td><b>9</b></td></tr><tr><td>10</td><td>1010</td><td>12</td><td><b>A</b></td></tr><tr><td>11</td><td>1011</td><td>13</td><td><b>B</b></td></tr><tr><td>12</td><td>1100</td><td>14</td><td><b>C</b></td></tr><tr><td>13</td><td>1101</td><td>15</td><td><b>D</b></td></tr><tr><td>14</td><td>1110</td><td>16</td><td><b>E</b></td></tr><tr><td>15</td><td>1111</td><td>17</td><td><b>F</b></td></tr></table>
   <div class="calc" id="a3-calc" style="margin-top:18px">
     <p class="tsim">🧮 Calculadora - Conversions amb el procediment</p>
     <div class="fila">
@@ -837,23 +860,30 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a4-fun"><b>4.1</b>Funcions lògiques</a><a href="#a4-op"><b>4.2</b>Portes lògiques</a><a href="#a4-g"><b>👣</b>Analitzar un circuit</a><a href="#a4-prop"><b>4.3</b>Propietats</a><a href="#a4-tf"><b>4.4</b>De la taula a la funció</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
   <div class="grid2 retrat">
     <div>
-      <p class="def">L'<b>àlgebra de Boole</b>, creada pel matemàtic anglès George Boole a mitjan segle XIX, permet descriure qualsevol raonament lògic amb només dos valors, el 0 i l'1. És la <b>matemàtica dels circuits digitals</b>.</p>
+      <p class="def">L'<b>àlgebra de Boole</b>, creada pel matemàtic anglès George Boole a mitjan segle XIX, és una manera de fer càlculs amb només dos valors: el 0 (fals) i l'1 (cert). Avui és la <b>matemàtica dels circuits digitals</b>.</p>
       <h3 class="sub" id="a4-fun">4.1. Funcions lògiques</h3>
-      <p class="txt">Una <b>funció lògica</b> uneix variables binàries (les entrades) amb operacions lògiques. El resultat (la sortida) també és 0 o 1. La mateixa funció es pot representar de diverses maneres equivalents:</p>
+      <p class="txt">L'any <b>1937</b>, l'enginyer Claude Shannon va demostrar que aquesta àlgebra servia per dissenyar circuits amb interruptors i relés. Des d'aleshores s'empra per fer circuits digitals.</p>
+      <p class="txt">Una <b>funció lògica</b> és una expressió que ens diu quant val la sortida segons els valors de les entrades. El resultat només pot ser 0 o 1. La mateixa funció es pot representar de tres maneres equivalents:</p>
       <ul class="txt"><li>Amb una <b>expressió algebraica</b>: S = A + BC.</li><li>Amb una <b>taula de veritat</b>.</li><li>Amb un <b>circuit de portes lògiques</b> o amb un <b>circuit d'interruptors</b> equivalent.</li></ul>
-      <p class="nota">✍️ <b>Com s'escriu?</b> El producte, sense cap signe: <b>AB</b> es llegeix «A i B». La negació, amb un apòstrof (<b>A’</b>) o amb una ratlla a sobre (<b>Ā</b>): es llegeix «A negada».</p>
+      <p class="nota">✍️ <b>Com s'escriu?</b> El producte s'escriu sense cap signe: <b>AB</b> es llegeix «A i B». La negació s'escriu amb un apòstrof (<b>A’</b>) o amb una ratlla a sobre (<b>Ā</b>), i es llegeix «A negada».</p>
     </div>
     <figure class="ifig"><img src="unitat-electronica-digital/t-boole.jpg" alt="Retrat de George Boole" width="420" height="560" style="max-height:none"><figcaption>George Boole (1815-1864)</figcaption></figure>
   </div>
 
+  <p class="txt"><b>En quin ordre es fan les operacions?</b> Primer es resolen els parèntesis, després les negacions, després els productes i, al final, les sumes. Per exemple, a la funció S = A + BC, si A = 0, B = 1 i C = 1, calculam primer BC = 1 × 1 = 1. Després sumam: S = 0 + 1 = <b>1</b>.</p>
+  <p class="nota av">⚠️ La suma lògica no és la suma de sempre: 1 + 1 = 1. El resultat no pot ser 2, perquè només hi ha dos valors possibles. Vol dir que, si les dues condicions són certes, el resultat és cert.</p>
   <h3 class="sub" id="a4-op">4.2. Operacions i portes lògiques</h3>
-  <p class="txt">Cada operació té la seva <b>porta lògica</b>, que és el component electrònic que la realitza. Les tres operacions bàsiques són la <b>suma (OR)</b>, el <b>producte (AND)</b> i la <b>negació (NOT)</b>. Si negam una OR o una AND obtenim la <b>NOR</b> i la <b>NAND</b>.</p>
+  <p class="txt">Una <b>porta lògica</b> és un circuit electrònic que fa una operació lògica. Rep una o més entrades i dona una sola sortida. Les tres operacions bàsiques són la <b>suma (OR)</b>, el <b>producte (AND)</b> i la <b>negació (NOT)</b>. Si negam la sortida d'una OR, obtenim una <b>NOR</b>. Si negam la d'una AND, obtenim una <b>NAND</b>.</p>
   <div class="portes" id="portes"></div>
   <div class="grid2">
     <div id="taulaPortes"></div>
     <figure class="ifig" style="max-width:420px"><img src="unitat-electronica-digital/t-sn7400.jpg" alt="Circuit integrat SN7400N de catorze pins" width="800" height="445"><figcaption>El xip SN7400N té quatre portes NAND</figcaption><p class="credit">Foto: Stefan506, Wikimedia Commons (CC BY-SA 3.0)</p></figure>
   </div>
-  <p class="nota">Les portes <b>NAND</b> i <b>NOR</b> s'anomenen <b>portes universals</b>: qualsevol circuit digital es pot construir només amb NAND o només amb NOR.</p>
+  <p class="txt">Les paraules «o», «i» i «no» d'un enunciat ens donen pistes sobre quina porta necessitam:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Porta</th><th scope="col">Quan val 1 la sortida?</th><th scope="col">Exemple</th></tr></thead><tbody><tr><td class="tip">OR</td><td data-c="Quan val 1 la sortida?">Quan almenys una entrada val 1.</td><td data-c="Exemple">Un timbre sona si premem el botó del carrer <b>o</b> el del replà.</td></tr><tr><td class="tip">AND</td><td data-c="Quan val 1 la sortida?">Només quan totes les entrades valen 1.</td><td data-c="Exemple">Un microones funciona si la porta està tancada <b>i</b> hem premut el botó.</td></tr><tr><td class="tip">NOT</td><td data-c="Quan val 1 la sortida?">Quan l'entrada val 0.</td><td data-c="Exemple">El llum del frigorífic s'encén quan la porta <b>no</b> està tancada.</td></tr><tr><td class="tip">NOR</td><td data-c="Quan val 1 la sortida?">Només quan totes les entrades valen 0.</td><td data-c="Exemple">Un pilot indica que tot està tancat si <b>no</b> hi ha cap porta oberta <b>ni</b> cap finestra oberta.</td></tr><tr><td class="tip">NAND</td><td data-c="Quan val 1 la sortida?">Sempre, excepte quan totes les entrades valen 1.</td><td data-c="Exemple">Una màquina té dues proteccions. L'avís de perill només s'apaga quan totes dues estan posades.</td></tr></tbody></table>
+  <p class="txt"><b>I si volem que només en valgui una?</b> Hi ha una altra porta, la <b>XOR</b> o «o exclusiva». Amb dues entrades, val 1 quan les entrades són <b>diferents</b>: S = A’B + AB’. És el cas del llum d'una escala amb un commutador a baix i un altre a dalt. Cada vegada que en canviam un, el llum canvia d'estat.</p>
+  <p class="txt"><b>Portes universals.</b> Amb portes <b>NAND</b> es pot construir qualsevol circuit digital, i amb portes <b>NOR</b> també. Per això s'anomenen portes universals. Per exemple, si connectam el mateix senyal A a les dues entrades d'una NAND, la sortida és (AA)’ = A’. Hem fet una NOT amb una NAND. L'avantatge és que es pot muntar tot un circuit amb un sol tipus de xip.</p>
+  <p class="nota">A la pràctica, les portes venen dins <b>xips</b>. A més de les entrades i les sortides, cada xip té dos pins d'alimentació, que s'han de connectar a 5 V i a 0 V. Si no els connectam, cap porta no funciona.</p>
   <div class="lab" id="labPorta">
     <div class="esc"><svg id="svgPor" viewBox="0 0 440 380" style="max-height:420px" role="img" aria-label="Porta lògica i circuit d'interruptors equivalent"></svg></div>
     <div class="pan">
@@ -867,31 +897,33 @@ button{color:var(--ink)}
   <div data-sims="laboratori-portes-logiques"></div>
 
   <h3 class="sub" id="a4-g">👣 Exemple guiat: analitzar un circuit - Exercicis, exercici 6 f)</h3>
-  <p class="txt">Per obtenir la funció i la taula de veritat d'un circuit, escriu <b>què surt de cada porta</b>, d'esquerra a dreta, fins a arribar a la sortida.</p>
+  <p class="txt">Per trobar la funció d'un circuit, començam per les portes que reben les entrades i escrivim <b>què surt de cada una</b>. Avançam d'esquerra a dreta fins que arribam a la sortida. Amb la funció ja podem omplir la taula de veritat.</p>
   <div class="guiat" id="guiaCir" data-guia="Circuit de l'exercici 6 f"></div>
 
   <h3 class="sub" id="a4-prop">4.3. Propietats i teoremes</h3>
-  <p class="txt">Les funcions es poden <b>simplificar</b> per obtenir circuits amb menys portes, que són més barats i més ràpids.</p>
-  <table class="taula">
-    <tr><th>Propietat</th><th>Suma (OR)</th><th>Producte (AND)</th></tr>
-    <tr><td class="tip">Element neutre</td><td>A + 0 = A</td><td>A × 1 = A</td></tr>
-    <tr><td class="tip">Element absorbent</td><td>A + 1 = 1</td><td>A × 0 = 0</td></tr>
-    <tr><td class="tip">Idempotència</td><td>A + A = A</td><td>AA = A</td></tr>
-    <tr><td class="tip">Complementació</td><td>A + A’ = 1</td><td>AA’ = 0</td></tr>
-    <tr><td class="tip">Commutativa</td><td>A + B = B + A</td><td>AB = BA</td></tr>
-    <tr><td class="tip">Associativa</td><td>A + (B + C) = (A + B) + C</td><td>A(BC) = (AB)C</td></tr>
-    <tr><td class="tip">Distributiva</td><td>A + BC = (A + B)(A + C)</td><td>A(B + C) = AB + AC</td></tr>
-    <tr><td class="tip">Absorció</td><td>A + AB = A</td><td>A(A + B) = A</td></tr>
-    <tr><td class="tip">Lleis de De Morgan</td><td>(A + B)’ = A’B’</td><td>(AB)’ = A’ + B’</td></tr>
-    <tr><td class="tip">Altres</td><td>A + A’B = A + B</td><td>(A’)’ = A</td></tr>
-  </table>
+  <p class="txt">Dues funcions diferents poden tenir la mateixa taula de veritat. Quan passa això, ens interessa la més curta, perquè el seu circuit té menys portes: és més barat, gasta menys i respon més aviat. Trobar-la és <b>simplificar</b> la funció. Per fer-ho, aplicam aquestes propietats:</p>
+  <table class="taula apila">
+    <thead><tr><th scope="col">Propietat</th><th scope="col">Suma (OR)</th><th scope="col">Producte (AND)</th></tr></thead><tbody>
+    <tr><td class="tip">Element neutre</td><td data-c="Suma (OR)">A + 0 = A</td><td data-c="Producte (AND)">A × 1 = A</td></tr>
+    <tr><td class="tip">Element absorbent</td><td data-c="Suma (OR)">A + 1 = 1</td><td data-c="Producte (AND)">A × 0 = 0</td></tr>
+    <tr><td class="tip">Idempotència</td><td data-c="Suma (OR)">A + A = A</td><td data-c="Producte (AND)">AA = A</td></tr>
+    <tr><td class="tip">Complementació</td><td data-c="Suma (OR)">A + A’ = 1</td><td data-c="Producte (AND)">AA’ = 0</td></tr>
+    <tr><td class="tip">Commutativa</td><td data-c="Suma (OR)">A + B = B + A</td><td data-c="Producte (AND)">AB = BA</td></tr>
+    <tr><td class="tip">Associativa</td><td data-c="Suma (OR)">A + (B + C) = (A + B) + C</td><td data-c="Producte (AND)">A(BC) = (AB)C</td></tr>
+    <tr><td class="tip">Distributiva</td><td data-c="Suma (OR)">A + BC = (A + B)(A + C)</td><td data-c="Producte (AND)">A(B + C) = AB + AC</td></tr>
+    <tr><td class="tip">Absorció</td><td data-c="Suma (OR)">A + AB = A</td><td data-c="Producte (AND)">A(A + B) = A</td></tr>
+    <tr><td class="tip">Lleis de De Morgan</td><td data-c="Suma (OR)">(A + B)’ = A’B’</td><td data-c="Producte (AND)">(AB)’ = A’ + B’</td></tr>
+    <tr><td class="tip">Altres</td><td data-c="Suma (OR)">A + A’B = A + B</td><td data-c="Producte (AND)">(A’)’ = A</td></tr>
+  </tbody></table>
+  <p class="txt"><b>Com es poden entendre aquestes propietats?</b> Algunes es veuen clares si pensam en interruptors. A + 1 = 1 vol dir que, si en paral·lel amb un interruptor hi ha un cable, el corrent passa sempre. AA’ = 0 vol dir que una cosa no pot ser certa i falsa al mateix temps.</p>
+  <p class="txt">Les <b>lleis de De Morgan</b> també s'entenen amb frases. «No és cert que plogui <b>o</b> faci vent» vol dir el mateix que «no plou <b>i</b> no fa vent»: (A + B)’ = A’B’. En negar tota l'expressió, es nega cada variable i la suma es converteix en producte, o al revés.</p>
   <div class="grid2">
     <div class="factor"><p class="ct">Exemple: F = AB + AB’</p>
       <div data-tex="\begin{aligned}F&=AB+AB'&&\\&=A\,(B+B')&&\text{distributiva}\\&=A\times 1&&\text{complementació}\\&=\boxed{A}&&\text{element neutre}\end{aligned}"></div>
-      <p>El circuit, que necessitava dues AND, una OR i una NOT, queda reduït a <b>un simple cable</b>.</p></div>
+      <p>El circuit original necessitava dues AND, una OR i una NOT. Com que F és igual a A, basta <b>un cable</b> que uneixi l'entrada A amb la sortida.</p></div>
     <div class="factor"><p class="ct">Exemple: F = AB + A’B + BC (exercici 4 g)</p>
       <div data-tex="\begin{aligned}F&=AB+A'B+BC&&\\&=B\,(A+A')+BC&&\text{distributiva}\\&=B+BC&&\text{complementació}\\&=\boxed{B}&&\text{absorció}\end{aligned}"></div>
-      <p>La sortida <b>només depèn de B</b>: A i C no hi influeixen.</p></div>
+      <p>La sortida <b>només depèn de B</b>. Els valors d'A i de C no la canvien i, per tant, no fa falta connectar-los.</p></div>
   </div>
   <div class="calc" id="calcFun" style="margin-top:18px">
     <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Has simplificat bé?</p>
@@ -905,8 +937,9 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a4-tf" style="margin-top:26px">4.4. De la taula de veritat a la funció</h3>
-  <p class="txt">A partir de la taula de veritat, la funció s'escriu com una <b>suma de productes</b>, la <b>funció canònica</b>:</p>
-  <ol class="claus"><li>Es busquen les files on la sortida val <b>1</b>.</li><li>Per a cada una s'escriu un <b>producte amb totes les variables</b>: tal com és si val 1 (A) i negada si val 0 (A’).</li><li>Se <b>sumen</b> tots els productes.</li></ol>
+  <p class="txt">Quan tenim la taula de veritat d'un problema, podem escriure la funció que li correspon. El resultat és una <b>suma de productes</b> que s'anomena <b>funció canònica</b>. Es fa en tres passos:</p>
+  <ol class="claus"><li>Cercam les files on la sortida val <b>1</b>.</li><li>Per a cada una d'aquestes files escrivim un <b>producte amb totes les variables</b>. Si la variable val 1, l'escrivim tal com és (A). Si val 0, l'escrivim negada (A’).</li><li><b>Sumam</b> tots els productes.</li></ol>
+  <p class="txt"><b>Per què funciona?</b> Cada producte només val 1 a la seva fila. Per exemple, AB’C només val 1 quan A = 1, B = 0 i C = 1, és a dir, a la fila 101. En sumar els productes, la funció val 1 a totes les files que hem triat i 0 a la resta.</p>
   <div class="lab" id="labTF">
     <div class="esc net" style="align-items:flex-start"><div id="tfT"></div></div>
     <div class="pan">
@@ -925,23 +958,25 @@ button{color:var(--ink)}
 <!-- ================= 5 ================= -->
 <section class="vista" id="v-a5" data-vista="a5" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">5.</span> Mètode de <b>Karnaugh</b></h2><div class="dies" data-dies="27,28,29"></div></div>
-  <div class="tind"><a href="#a5-1"><b>5.1</b>El mapa</a><a href="#a5-2"><b>5.2</b>Els grups</a><a href="#a5-3"><b>5.3</b>La funció</a><a href="#a5-ex"><b>5.4</b>Exemples</a><a href="#a5-sim"><b>5.5</b>Simulador</a><a href="#a5-g"><b>👣</b>Problema guiat</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
-  <p class="def">El <b>mètode de Karnaugh</b> és un procediment gràfic per <b>simplificar funcions lògiques</b> a partir de la taula de veritat, sense aplicar un per un els teoremes de l'àlgebra de Boole.</p>
+  <div class="tind"><a href="#a5-1"><b>5.1</b>El mapa</a><a href="#a5-2"><b>5.2</b>Els grups</a><a href="#a5-3"><b>5.3</b>La funció</a><a href="#a5-ex"><b>5.4</b>Exemples</a><a href="#a5-sim"><b>5.5</b>Simulador</a><a href="#a5-disseny"><b>5.6</b>Tot el procés</a><a href="#a5-g"><b>👣</b>Problema guiat</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
+  <p class="def">El <b>mètode de Karnaugh</b> és un procediment gràfic per <b>simplificar funcions lògiques</b>. Passam la taula de veritat a un mapa, agrupam els 1 i obtenim directament la funció simplificada. Així no hem d'aplicar una per una les propietats de l'àlgebra de Boole.</p>
 
+  <p class="txt"><b>En què es basa?</b> A l'apartat 4.3 hem vist que AB + AB’ = A. Quan dos productes només es diferencien en una variable, aquesta variable desapareix. El problema és que en una funció llarga costa veure quins productes es poden ajuntar. El mapa col·loca aquestes parelles una al costat de l'altra i es veuen a simple vista.</p>
   <h3 class="sub" id="a5-1">5.1. Pas 1: construir el mapa</h3>
-  <p class="txt">El mapa té <b>una cel·la per a cada fila</b> de la taula de veritat: 4 cel·les amb 2 variables, 8 amb 3 i 16 amb 4. En passar d'una fila o d'una columna a la següent, <b>només pot canviar una variable</b>. Per això l'ordre és <b>00, 01, 11, 10</b>. Dins cada cel·la s'indica quina combinació li correspon:</p>
+  <p class="txt">El mapa té <b>una cel·la per a cada fila</b> de la taula de veritat: 4 cel·les amb 2 variables, 8 amb 3 i 16 amb 4. A cada cel·la hi copiam el valor de la sortida.</p>
+  <p class="txt">L'ordre de les columnes i de les files és <b>00, 01, 11, 10</b>, i no el de comptar en binari. El motiu és que, entre dues cel·les veïnes, <b>només pot canviar una variable</b>. De 01 a 10 canviarien totes dues, i per això hi posam l'11 enmig. Dins cada cel·la d'aquests mapes hi ha la combinació que li correspon:</p>
   <div class="grid3" id="kMides"></div>
 
   <h3 class="sub" id="a5-2" style="margin-top:22px">5.2. Pas 2: agrupar els 1</h3>
-  <p class="txt">Es fan grups amb els 1 de cel·les contigües. L'objectiu és fer els grups <b>tan grans</b> i <b>tan pocs</b> com sigui possible.</p>
-  <ul class="txt"><li>Han de tenir <b>1, 2, 4, 8 o 16 cel·les</b> i ser <b>rectangulars o quadrats</b>.</li><li>No poden incloure <b>cap 0</b> ni anar en <b>diagonal</b>.</li><li><b>Tots els 1</b> han de ser dins algun grup. Un mateix 1 pot ser en més d'un grup.</li><li>Les <b>vores oposades</b> del mapa són contigües: es poden agrupar.</li></ul>
-  <p class="txt"><b>Quines formes pot tenir un grup?</b> Com més gran és el grup, més variables s'eliminen i més curt és el producte.</p>
+  <p class="txt">Feim grups amb els 1 que es toquen. Hem de fer els grups <b>tan grans</b> com puguem i, alhora, fer-ne <b>tan pocs</b> com sigui possible. Cada grup s'ha de fer amb aquestes regles:</p>
+  <ul class="txt"><li>Han de tenir <b>1, 2, 4, 8 o 16 cel·les</b> i ser <b>rectangulars o quadrats</b>.</li><li>No poden incloure <b>cap 0</b> ni anar en <b>diagonal</b>.</li><li><b>Tots els 1</b> han de ser dins algun grup. Un mateix 1 pot ser en més d'un grup.</li><li>Les <b>vores oposades</b> del mapa també són veïnes. És com si enrotllàssim el paper i la primera columna tocàs la darrera.</li></ul>
+  <p class="txt"><b>Quines formes pot tenir un grup?</b> Cada vegada que duplicam la mida del grup, s'elimina una variable. Per això, com més gran és el grup, més curt és el producte.</p>
   <div class="kformes" id="kFormes"></div>
   <p class="txt"><b>Quins grups són correctes?</b></p>
   <div class="kreg" id="kReg"></div>
 
   <h3 class="sub" id="a5-3">5.3. Pas 3: treure el producte de cada grup</h3>
-  <p class="def">Cada grup dona un <b>producte</b>. Mira les <b>barres</b> del mapa: cada una marca la zona on una variable val 1. Compara el grup amb cada barra:</p>
+  <p class="def">De cada grup s'obté un <b>producte</b>. Per trobar-lo, mira les <b>barres</b> que hi ha a les vores del mapa. Cada barra marca la zona on una variable val 1. Compara el grup amb cada barra:</p>
   <div class="grid3 kregles">
     <div><b class="kt si">A</b><p>El grup és <b>tot dins</b> la barra: la variable val sempre 1 i s'escriu <b>tal com és</b>.</p></div>
     <div><b class="kt ng">A’</b><p>El grup és <b>tot fora</b> de la barra: la variable val sempre 0 i s'escriu <b>negada</b>.</p></div>
@@ -960,11 +995,11 @@ button{color:var(--ink)}
   <div class="kgal" id="gGal"></div>
 
   <h3 class="sub" id="a5-ex">5.4. Mapes sencers: de tots els grups a la funció</h3>
-  <p class="txt">La funció simplificada és la <b>suma</b> dels productes de tots els grups. Cada producte té el color del seu grup.</p>
+  <p class="txt">Quan ja tenim el producte de cada grup, els <b>sumam</b> tots i obtenim la funció simplificada. En aquests exemples, cada producte té el mateix color que el seu grup.</p>
   <div class="grid2" id="kEx"></div>
   <p class="txt" style="margin-top:18px"><b>Més exemples.</b> Treu el producte de cada grup i suma'ls. Després, prem el mapa per comprovar la funció.</p>
   <div class="kgal mes" id="kMes"></div>
-  <p class="nota av" style="margin-top:14px">⚠️ <b>Errors habituals:</b> ordenar el mapa 00, 01, 10, 11; fer grups de 3 o de 6; oblidar que les vores es toquen; escriure una variable que canvia dins el grup; deixar algun 1 sense agrupar.</p>
+  <p class="nota av" style="margin-top:14px">⚠️ <b>Errors habituals:</b> ordenar el mapa com 00, 01, 10, 11; fer grups de 3 o de 6 cel·les; no recordar que les vores es toquen; escriure al producte una variable que canvia dins el grup, i deixar algun 1 sense agrupar.</p>
 
   <h3 class="sub" id="a5-sim">5.5. Simulador: comprova els teus mapes</h3>
   <p class="txt">Fes primer el mapa a la llibreta. Després, copia'l aquí prement les cel·les i compara els teus grups i la teva funció.</p>
@@ -980,6 +1015,10 @@ button{color:var(--ink)}
   <div id="kCirc"></div>
   <div data-sims="mapes-karnaugh"></div>
 
+  <h3 class="sub" id="a5-disseny">5.6. Tot el procés: del problema al circuit</h3>
+  <p class="txt">Ara ja tens totes les peces per dissenyar un circuit digital. Aquests són els passos, des de l'enunciat fins al muntatge:</p>
+  <ol class="claus"><li><b>Llegeix el problema</b> i decideix quines són les entrades i les sortides. Escriu què vol dir el 0 i què vol dir l'1 de cada una.</li><li><b>Fes la taula de veritat</b> amb totes les combinacions.</li><li><b>Passa la taula al mapa de Karnaugh</b> i agrupa els 1. Si hi ha més d'una sortida, has de fer un mapa per a cada una.</li><li><b>Escriu la funció simplificada</b>: un producte per a cada grup i, després, la suma de tots.</li><li><b>Dibuixa el circuit.</b> Posa una NOT per a cada variable negada, una AND per a cada producte i una OR per sumar-los.</li><li><b>Comprova el resultat.</b> Prova algunes files de la taula al circuit, al simulador o a la protoboard.</li></ol>
+  <p class="txt"><b>Quan convé emprar Karnaugh?</b> És molt pràctic amb 3 o 4 variables. Amb 2 variables sol ser més ràpid aplicar les propietats. Amb més de 4, el mapa és difícil de llegir i es fa amb un programa d'ordinador.</p>
   <h3 class="sub" id="a5-g">👣 Problema guiat: de l'enunciat al circuit - Exercicis, exercici 9</h3>
   <div class="guiat" id="guiaLab" data-guia="Resolució del problema d'accés al laboratori"></div>
   <div data-exs="ex1:8-17" data-apt="5" id="a5-exs"></div>
@@ -1256,21 +1295,21 @@ const EX = {
 
 /* ---------- Dades: preguntes ràpides ---------- */
 const QZ = {
-  a1: [["Quin avantatge té un senyal digital quan hi ha soroll?", ["El receptor només ha de distingir dos valors", "Té més tensió que un d'analògic", "El soroll no l'afecta mai"], "Encara que arribi deformat, és fàcil decidir si és un 0 o un 1. Però amb massa soroll també falla."],
-       ["Com s'anomena un dígit binari?", ["Bit", "Byte", "Base"], "Bit ve de l'anglès binary digit. Un byte són 8 bits."],
+  a1: [["Quin avantatge té un senyal digital quan hi ha soroll?", ["El receptor només ha de distingir dos valors", "Té més tensió que un d'analògic", "El soroll no l'afecta mai"], "Encara que el senyal arribi deformat, el receptor pot decidir fàcilment si és un 0 o un 1. Si el soroll és massa gran, però, també s'equivoca."],
+       ["Com s'anomena un dígit binari?", ["Bit", "Byte", "Base"], "La paraula «bit» ve de l'anglès <i>binary digit</i>, que vol dir dígit binari. Un byte és un grup de 8 bits."],
        ["Què fa un ADC?", ["Converteix un senyal analògic en bits", "Converteix bits en un senyal analògic", "Amplifica un senyal"], "ADC vol dir convertidor analògic-digital. El procés invers el fa un DAC."]],
-  a2: [["Quantes files té una taula de veritat amb 3 entrades?", ["8", "6", "9"], "2 × 2 × 2 = 8 files, de la 000 a la 111."],
+  a2: [["Quantes files té una taula de veritat amb 3 entrades?", ["8", "6", "9"], "Cada entrada duplica el nombre de files: 2 × 2 × 2 = 8. La primera fila és 000 i la darrera, 111."],
        ["En electrònica digital, què representa un 1?", ["Un estat: actiu, tancat, encès o cert", "Sempre una tensió d'1 V", "Una quantitat més gran que 0"], "El 0 i l'1 són estats. Un 1 sol correspondre a 5 V, no a 1 V."],
-       ["Quina combinació va després de 011?", ["100", "110", "012"], "Comptam en binari: 011 és 3 i el següent, 4, és 100."]],
-  a3: [["Quin nombre decimal és 1010 en binari?", ["10", "5", "12"], "8 + 2 = 10."],
-       ["En decimal a binari, en quin ordre s'escriuen els residus?", ["De l'últim al primer", "Del primer a l'últim", "De més gran a més petit"], "El primer residu és el bit de menys pes: va a la dreta de tot."],
-       ["Quina xifra hexadecimal representa el grup 1101?", ["D", "B", "13"], "1101 = 8 + 4 + 1 = 13, i en hexadecimal 13 s'escriu D."]],
-  a4: [["Quina porta només dona 1 quan totes les entrades valen 1?", ["AND", "OR", "NOR"], "La AND és com dos interruptors en sèrie."],
+       ["Quina combinació va després de 011?", ["100", "110", "012"], "Les files s'ordenen comptant en binari. 011 és el nombre 3 i el següent és el 4, que s'escriu 100."]],
+  a3: [["Quin nombre decimal és 1010 en binari?", ["10", "5", "12"], "Hi ha un 1 a la posició que val 8 i un altre a la que val 2: 8 + 2 = 10."],
+       ["En decimal a binari, en quin ordre s'escriuen els residus?", ["De l'últim al primer", "Del primer a l'últim", "De més gran a més petit"], "El primer residu que obtenim és el bit de menys pes i ha d'anar a la dreta de tot. Per això els llegim al revés."],
+       ["Quina xifra hexadecimal representa el grup 1101?", ["D", "B", "13"], "El grup 1101 val 8 + 4 + 1 = 13. En hexadecimal, el 13 s'escriu amb la lletra D."]],
+  a4: [["Quina porta només dona 1 quan totes les entrades valen 1?", ["AND", "OR", "NOR"], "La porta AND és com dos interruptors en sèrie: el corrent només passa si tots dos estan tancats."],
        ["Quant val A + 1?", ["1", "A", "0"], "En una suma lògica, si un terme és 1, el resultat sempre és 1."],
-       ["Segons De Morgan, a què és igual (A + B)’?", ["A’B’", "A’ + B’", "AB"], "Es nega cada variable i la suma es converteix en producte."]],
-  a5: [["Quin és l'ordre correcte de les columnes del mapa?", ["00, 01, 11, 10", "00, 01, 10, 11", "11, 10, 01, 00"], "Entre dues columnes seguides només pot canviar una variable."],
-       ["Es pot fer un grup de 6 cel·les?", ["No, han de ser potències de 2", "Sí, si totes valen 1", "Sí, si és un rectangle"], "Només hi ha grups d'1, 2, 4, 8 o 16. En aquest cas, es fan dos grups de 4 que comparteixen cel·les."],
-       ["Dins un grup, B val 0 a una cel·la i 1 a una altra. Què feim amb B?", ["L'eliminam", "L'escrivim negada", "L'escrivim sense negar"], "Les variables que canvien de valor dins el grup desapareixen del producte."]],
+       ["Segons De Morgan, a què és igual (A + B)’?", ["A’B’", "A’ + B’", "AB"], "Segons la llei de De Morgan, quan negam una suma hem de negar cada variable i convertir la suma en producte."]],
+  a5: [["Quin és l'ordre correcte de les columnes del mapa?", ["00, 01, 11, 10", "00, 01, 10, 11", "11, 10, 01, 00"], "Entre dues columnes seguides només pot canviar una variable. De 01 a 10 en canviarien dues i, per això, l'11 va enmig."],
+       ["Es pot fer un grup de 6 cel·les?", ["No, han de ser potències de 2", "Sí, si totes valen 1", "Sí, si és un rectangle"], "Els grups només poden tenir 1, 2, 4, 8 o 16 cel·les. Si hi ha sis 1 que formen un rectangle, es fan dos grups de 4 que comparteixen dues cel·les."],
+       ["Dins un grup, B val 0 a una cel·la i 1 a una altra. Què feim amb B?", ["L'eliminam", "L'escrivim negada", "L'escrivim sense negar"], "Si una variable canvia de valor dins el grup, el resultat no depèn d'ella. Per això no s'escriu al producte."]],
 };
 
 /* ---------- Dades: models lliurables ---------- */
