@@ -632,6 +632,7 @@ button{color:var(--ink)}
 .grid2+.cat,.duo+.cat{margin-top:18px}
 .gens button:nth-child(4){background:#cc0000}.gens button:nth-child(5){background:#a80000}.gens button:nth-child(6){background:#800000}
 .gens button[aria-pressed=true]:nth-child(n){background:#000}
+@media(max-width:600px){.taula.apila thead{display:none}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -661,7 +662,7 @@ button{color:var(--ink)}
   <div class="portada">
     <div>
       <h2 class="sec">Fonaments de <b>robòtica</b></h2>
-      <p class="callout">Solden cotxes, netegen el terra de casa, ajuden a operar i exploren Mart. <span>En aquesta unitat descobriràs com és un robot per dins, com es mou, com es programa i quines normes ha de complir per treballar al costat de les persones.</span></p>
+      <p class="callout">Hi ha robots que solden cotxes, que netegen el terra de casa, que ajuden a operar malalts i que exploren Mart. <span>En aquesta unitat descobriràs com és un robot per dins, com es mou, com es programa i quines normes ha de complir per treballar al costat de les persones.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -689,9 +690,9 @@ button{color:var(--ink)}
   <div class="grid2">
     <div>
       <h3 class="sub" id="a1-or" style="margin-top:0">1.1. D'on ve la paraula?</h3>
-      <p class="txt"><b>Robot</b> ve de la paraula txeca <b>robota</b>, que vol dir <b>treball forçat</b>. La va fer popular l'escriptor <b>Karel Čapek</b> amb l'obra de teatre <i>R.U.R. (Robots Universals Rossum)</i>, estrenada el 1921.</p>
+      <p class="txt">La paraula <b>robot</b> ve del txec <b>robota</b>, que vol dir <b>treball forçat</b>. La va fer popular l'escriptor <b>Karel Čapek</b> amb l'obra de teatre <i>R.U.R. (Robots Universals Rossum)</i>, estrenada el 1921. En aquella obra, els robots eren treballadors artificials que es feien en una fàbrica.</p>
       <p class="txt">La paraula <b>robòtica</b> és d'un altre escriptor, <b>Isaac Asimov</b>, que la va fer servir en els seus relats de ciència-ficció dels anys quaranta.</p>
-      <p class="txt">Feim servir robots per a les feines que en anglès s'anomenen de les <b>tres D</b>: <i>dull</i>, <i>dirty</i> i <i>dangerous</i>. És a dir, <b>monòtones, brutes i perilloses</b>.</p>
+      <p class="txt">Per què feim servir robots? Sobretot per a les feines que en anglès s'anomenen de les <b>tres D</b>: <i>dull</i>, <i>dirty</i> i <i>dangerous</i>, és a dir, <b>monòtones, brutes i perilloses</b>. Per exemple, un robot pot soldar la mateixa peça mil vegades sense cansar-se, o entrar en un lloc amb gasos tòxics sense que ningú no hi posi en perill la salut.</p>
     </div>
     <div class="figs" style="margin:0;grid-template-columns:minmax(0,1fr)">
       <figure class="ifig "><img src="unitat-robotica/f-teatre.jpg" alt="Escena en blanc i negre d'una representació teatral de R.U.R. amb tres robots" loading="lazy"><figcaption>Una escena de l'obra de teatre R.U.R.</figcaption></figure>
@@ -699,7 +700,7 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a1-ro">1.2. És un robot o no?</h3>
-  <p class="txt">Que una màquina es mogui tota sola no basta. Perquè sigui un robot ha de complir <b>tres condicions</b>: que <b>percebi</b> l'entorn amb sensors, que <b>decideixi</b> amb un programa que es pot canviar i que <b>actuï</b> físicament.</p>
+  <p class="txt">Un ventilador es mou tot sol, però no és un robot. Perquè una màquina sigui un robot ha de complir <b>tres condicions</b> alhora: ha de <b>percebre</b> l'entorn amb sensors, ha de <b>decidir</b> què fa amb un programa que es pot canviar i ha d'<b>actuar</b> físicament, és a dir, moure's o moure alguna cosa.</p>
   <div class="lab" id="labRob">
     <div class="esc"><img id="roImg" alt="" class="roimg"></div>
     <div class="pan">
@@ -712,19 +713,24 @@ button{color:var(--ink)}
     </div>
   </div>
 
+  <p class="txt" style="margin-top:16px">Moltes màquines compleixen només una part de les condicions. La taula en compara quatre que coneixes:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Màquina</th><th scope="col">Percep?</th><th scope="col">Decideix?</th><th scope="col">Actua?</th></tr></thead><tbody><tr><td class="tip">Torradora</td><td data-c="Percep?">No. Només compta el temps.</td><td data-c="Decideix?">No. Sempre fa el mateix.</td><td data-c="Actua?">Sí. Escalfa el pa i el fa pujar.</td></tr><tr><td class="tip">Porta automàtica</td><td data-c="Percep?">Sí. Detecta que hi ha algú.</td><td data-c="Decideix?">Molt poc. Només pot obrir o tancar.</td><td data-c="Actua?">Sí. Mou la porta.</td></tr><tr><td class="tip">Assistent de veu</td><td data-c="Percep?">Sí. Sent la veu amb un micròfon.</td><td data-c="Decideix?">Sí. Un programa tria la resposta.</td><td data-c="Actua?">No mou res. Només parla.</td></tr><tr><td class="tip">Robot aspirador</td><td data-c="Percep?">Sí. Detecta parets i mobles.</td><td data-c="Decideix?">Sí. Tria per on ha de passar.</td><td data-c="Actua?">Sí. Es desplaça i aspira.</td></tr></tbody></table>
+  <p class="txt" style="margin-top:14px">La porta automàtica és un cas dubtós: és un <b>sistema automàtic</b>, però la majoria de persones no en dirien robot, perquè només sap fer una cosa. Un robot es pot <b>tornar a programar</b> perquè faci una tasca diferent.</p>
+
   <h3 class="sub" id="a1-ge">1.3. Les generacions de robots</h3>
-  <p class="txt">Els robots s'acostumen a classificar per <b>generacions</b>. Cada una percep i decideix més que l'anterior. Les dates són aproximades.</p>
+  <p class="txt">Els robots han canviat molt en poques dècades. Per ordenar aquesta evolució, se solen classificar per <b>generacions</b>: els de cada generació perceben més coses i prenen més decisions que els de l'anterior. Les dates són aproximades, perquè no tothom fa la mateixa classificació. Prem cada generació per saber-ne més.</p>
   <figure class="diag"><div class="gens" id="gens" role="group" aria-label="Generacions de robots"></div><figcaption id="gensTx" aria-live="polite"></figcaption></figure>
 
   <h3 class="sub" id="a1-on">1.4. On treballen?</h3>
+  <p class="txt">Al principi, gairebé tots els robots eren a les fàbriques. Avui en podem distingir dos grans grups: els <b>robots industrials</b>, que fabriquen i mouen productes, i els <b>robots de servei</b>, que ajuden les persones a casa, a l'hospital, al camp o en llocs on és perillós anar-hi.</p>
   <div class="cat quatre">
-    <figure><img src="unitat-robotica/f-pala.jpg" alt="Indústria" loading="lazy"><figcaption><b>Indústria</b>Solden, pinten i munten peces. Sempre amb la mateixa precisió.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-cirurgia.jpg" alt="Medicina" loading="lazy"><figcaption><b>Medicina</b>El cirurgià els controla des d'una consola i fan moviments molt petits.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-pala.jpg" alt="Indústria" loading="lazy"><figcaption><b>Indústria</b>Solden, pinten i munten peces, i ho fan sempre amb la mateixa precisió.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-cirurgia.jpg" alt="Medicina" loading="lazy"><figcaption><b>Medicina</b>El personal de cirurgia els controla des d'una consola. Permeten fer moviments molt petits i precisos.</figcaption></figure>
     <figure><img src="unitat-robotica/f-bombes.jpg" alt="Seguretat" loading="lazy"><figcaption><b>Seguretat</b>S'acosten a un explosiu perquè no ho hagi de fer una persona.</figcaption></figure>
     <figure><img src="unitat-robotica/f-aspirador.jpg" alt="Llar" loading="lazy"><figcaption><b>Llar</b>Aspiren el terra i tornen sols a la base per carregar-se.</figcaption></figure>
     <figure><img src="unitat-robotica/f-tubs.jpg" alt="Inspecció" loading="lazy"><figcaption><b>Inspecció</b>Entren dins canonades i envien imatges per trobar-hi avaries.</figcaption></figure>
     <figure><img src="unitat-robotica/f-assistent.jpg" alt="Assistència" loading="lazy"><figcaption><b>Assistència</b>Ajuden persones amb mobilitat reduïda a agafar objectes.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-estacio.jpg" alt="Espai" loading="lazy"><figcaption><b>Espai</b>El Robonaut 2, a l'Estació Espacial Internacional.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-estacio.jpg" alt="Espai" loading="lazy"><figcaption><b>Espai</b>Ajuden els astronautes o exploren planetes. A la foto, el Robonaut 2 a l'Estació Espacial Internacional.</figcaption></figure>
     <figure><img src="unitat-robotica/f-recepcio.jpg" alt="Atenció al públic" loading="lazy"><figcaption><b>Atenció al públic</b>Informen i guien els visitants d'un edifici.</figcaption></figure>
   </div>
   <p class="nota">L'any 2025 hi havia uns <b>5 milions de robots industrials</b> en funcionament a les fàbriques de tot el món. Aquell any se'n van instal·lar més de 600.000, uns 4.300 a Espanya. <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">Font: Federació Internacional de Robòtica</a>.</p>
@@ -739,31 +745,32 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a2-pa"><b>2.1</b>Les parts</a><a href="#a2-ar"><b>2.2</b>Articulacions</a><a href="#a2-co"><b>2.3</b>Tipus de braços</a><a href="#a2-po"><b>2.4</b>On és la punta?</a><a href="#a2-g"><b>👣</b>Exemple guiat</a><a href="#a2-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a2-pa">2.1. Les parts</h3>
-  <p class="txt">Un braç robòtic s'assembla molt al nostre. Fins i tot les parts tenen els mateixos noms: <b>espatlla</b>, <b>colze</b> i <b>canell</b>.</p>
+  <p class="txt">Un braç robòtic s'assembla molt a un braç humà: té peces rígides, com els ossos, unides per articulacions que es dobleguen o giren. Per això les seves parts tenen els mateixos noms: <b>espatlla</b>, <b>colze</b> i <b>canell</b>.</p>
   <div class="grid2">
     <figure class="diag" style="margin:0"><svg id="svgParts" viewBox="0 0 520 380" role="img" aria-label="Braç robòtic amb la base, l'espatlla, el braç, el colze, l'avantbraç, el canell i l'efector"></svg><figcaption id="partsTx" aria-live="polite"></figcaption></figure>
     <div>
       <ul class="txt">
         <li><b>Base:</b> suporta tot el robot i el fixa a terra.</li>
-        <li><b>Eslavons:</b> les peces rígides, com els nostres ossos.</li>
+        <li><b>Eslavons:</b> són les peces rígides del braç. Fan la funció dels nostres ossos.</li>
         <li><b>Articulacions:</b> uneixen dos eslavons i els permeten moure's. A cada una hi ha un <b>motor</b>.</li>
-        <li><b>Efector final:</b> l'eina de la punta. Pot ser una pinça, una ventosa, un soldador...</li>
-        <li><b>Controlador:</b> l'armari o la placa que executa el programa.</li>
+        <li><b>Efector final:</b> és l'eina que hi ha a la punta. Pot ser una pinça, una ventosa o un soldador, segons la feina.</li>
+        <li><b>Controlador:</b> és l'ordinador que executa el programa, llegeix els sensors i dona ordres als motors. En un robot industrial és dins un armari i en un de petit és una placa.</li>
       </ul>
       <div class="figs" style="grid-template-columns:minmax(0,1fr)"><figure class="ifig f-obj"><img src="unitat-robotica/f-cobot.jpg" alt="Braç robòtic gris i blau amb articulacions rotatives i una pinça (imatge creada amb IA)" loading="lazy" style="object-fit:cover;padding:0;height:auto;max-height:none"><figcaption>Un braç de 6 articulacions. Cada tapa blava amaga un motor</figcaption></figure></div>
     </div>
   </div>
 
   <h3 class="sub" id="a2-ar">2.2. Articulacions i graus de llibertat</h3>
+  <p class="txt">Els eslavons es poden moure de dues maneres, segons el tipus d'articulació que els uneix:</p>
   <div class="grid2">
     <div class="targ"><h4>Articulació lineal (L)</h4><div class="cos"><svg id="svgLin" viewBox="0 0 300 120" class="artsvg" role="img" aria-label="Articulació lineal: una barra que surt i entra"></svg><p>L'eslavó <b>es desplaça</b> en línia recta, com un calaix. També se'n diu prismàtica.</p></div></div>
     <div class="targ"><h4>Articulació rotativa (R)</h4><div class="cos"><svg id="svgRot" viewBox="0 0 300 120" class="artsvg" role="img" aria-label="Articulació rotativa: una barra que gira"></svg><p>L'eslavó <b>gira</b> al voltant d'un eix, com el colze o una frontissa.</p></div></div>
   </div>
   <p class="def">Els <b>graus de llibertat</b> (GDL) són el <b>nombre de moviments independents</b> que pot fer un robot. En un braç, normalment n'hi ha un per cada articulació.</p>
-  <p class="txt">Amb <b>3 GDL</b> podem dur la punta a qualsevol lloc de l'espai de treball. Per orientar-la com vulguem, és a dir, posar l'eina de costat o cap per avall, en calen <b>6</b>. Per això molts braços industrials tenen 6 articulacions.</p>
+  <p class="txt">Per dur la punta a un lloc qualsevol de l'espai de treball basten <b>3 GDL</b>. Ara bé, moltes vegades també importa cap on apunta l'eina. Pensa en com agafes un tassó d'aigua: no basta que la mà hi arribi, també l'has de mantenir dret perquè no vessi. Per controlar l'orientació calen 3 GDL més, i en total en són <b>6</b>. Per això molts braços industrials tenen 6 articulacions.</p>
 
   <h3 class="sub" id="a2-co">2.3. Els cinc tipus de braços</h3>
-  <p class="txt">Segons quines són les tres primeres articulacions, el braç arriba a una zona diferent. Aquesta zona és l'<b>espai de treball</b>.</p>
+  <p class="txt">L'<b>espai de treball</b> és la zona on pot arribar la punta del braç. La seva forma depèn de les tres primeres articulacions, que poden ser lineals o rotatives. Segons com es combinen, distingim cinc tipus de braços. Tria'n un al simulador, mou-lo i mostra'n l'espai de treball.</p>
   <div class="lab" id="labCfg">
     <div class="esc"><svg id="svgCfg" viewBox="0 0 540 420" role="img" aria-label="Dibuix en tres dimensions del braç robòtic seleccionat"></svg></div>
     <div class="pan">
@@ -776,19 +783,23 @@ button{color:var(--ink)}
       <div class="passos" id="cfgOut"></div>
     </div>
   </div>
-  <div style="overflow-x:auto"><table class="taula">
-    <tr><th>Tipus</th><th>Articulacions</th><th>Espai de treball</th><th>Per a què va bé?</th></tr>
-    <tr><td class="tip">Cartesià</td><td>L - L - L</td><td>Una capsa</td><td>Impressores 3D, talladores làser, magatzems</td></tr>
-    <tr><td class="tip">Cilíndric</td><td>R - L - L</td><td>Un cilindre buit</td><td>Carregar peces a una màquina</td></tr>
-    <tr><td class="tip">Esfèric o polar</td><td>R - R - L</td><td>Part d'una esfera</td><td>Soldadura per punts, maneig de peces de fosa</td></tr>
-    <tr><td class="tip">SCARA</td><td>R - R - L</td><td>Una mitja lluna amb gruix</td><td>Muntar i empaquetar molt ràpid damunt una taula</td></tr>
-    <tr><td class="tip">Angular o antropomòrfic</td><td>R - R - R</td><td>Gairebé tota una esfera</td><td>Soldar, pintar, muntar. És el més versàtil</td></tr>
-  </table></div>
+  <div style="overflow-x:auto"><table class="taula apila">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Articulacions</th><th scope="col">Espai de treball</th><th scope="col">Per a què va bé?</th></tr></thead><tbody>
+    <tr><td class="tip">Cartesià</td><td data-c="Articulacions">L - L - L</td><td data-c="Espai de treball">Una capsa</td><td data-c="Per a què va bé?">Impressores 3D, talladores làser, magatzems</td></tr>
+    <tr><td class="tip">Cilíndric</td><td data-c="Articulacions">R - L - L</td><td data-c="Espai de treball">Un cilindre buit</td><td data-c="Per a què va bé?">Carregar peces a una màquina</td></tr>
+    <tr><td class="tip">Esfèric o polar</td><td data-c="Articulacions">R - R - L</td><td data-c="Espai de treball">Part d'una esfera</td><td data-c="Per a què va bé?">Soldadura per punts, maneig de peces de fosa</td></tr>
+    <tr><td class="tip">SCARA</td><td data-c="Articulacions">R - R - L</td><td data-c="Espai de treball">Una mitja lluna amb gruix</td><td data-c="Per a què va bé?">Muntar i empaquetar molt ràpid damunt una taula</td></tr>
+    <tr><td class="tip">Angular o antropomòrfic</td><td data-c="Articulacions">R - R - R</td><td data-c="Espai de treball">Gairebé tota una esfera</td><td data-c="Per a què va bé?">Soldar, pintar, muntar. És el més versàtil</td></tr>
+  </tbody></table></div>
+
+  <p class="txt" style="margin-top:16px">Per triar un braç, no basta mirar-ne el tipus. A la fitxa tècnica també hem de comprovar aquestes dades:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Dada</th><th scope="col">Què vol dir?</th><th scope="col">Per què importa?</th></tr></thead><tbody><tr><td class="tip">Càrrega útil</td><td data-c="Què vol dir?">La massa màxima que pot moure, comptant-hi l'eina.</td><td data-c="Per què importa?">Si la pinça pesa 1 kg i la càrrega útil és de 5 kg, la peça no pot passar de 4 kg.</td></tr><tr><td class="tip">Abast</td><td data-c="Què vol dir?">La distància màxima a què arriba la punta.</td><td data-c="Per què importa?">Tots els punts de la feina han de quedar dins aquesta distància.</td></tr><tr><td class="tip">Repetibilitat</td><td data-c="Què vol dir?">La diferència que hi ha entre una vegada i una altra quan torna al mateix punt.</td><td data-c="Per què importa?">Si és petita, totes les peces queden iguals.</td></tr><tr><td class="tip">Velocitat</td><td data-c="Què vol dir?">La rapidesa amb què es mouen les articulacions.</td><td data-c="Per què importa?">Marca quantes peces pot fer cada hora.</td></tr></tbody></table>
 
   <h3 class="sub" id="a2-po">2.4. On és la punta del braç?</h3>
-  <p class="txt">El controlador coneix l'<b>angle</b> de cada articulació, però a nosaltres ens interessa la <b>posició</b> de la punta. Es calcula amb trigonometria: cada eslavó és la <b>hipotenusa</b> d'un triangle rectangle.</p>
+  <p class="txt">Els sensors de les articulacions diuen al controlador quin <b>angle</b> té cada una. Però per agafar una peça necessitam saber una altra cosa: en quina <b>posició</b> és la punta. Aquest càlcul s'anomena <b>cinemàtica directa</b> i es fa amb trigonometria, perquè cada eslavó és la <b>hipotenusa</b> d'un triangle rectangle.</p>
   <div class="fx"><div data-tex="\begin{aligned}x&=L_1\cos\alpha+L_2\cos\beta\\ y&=L_1\sin\alpha+L_2\sin\beta\end{aligned}"></div><ul class="llegenda"><li><b>L<sub>1</sub>, L<sub>2</sub></b>: longitud del braç i de l'avantbraç, en cm</li><li><b>α, β</b>: angle de cada eslavó amb l'<b>horitzontal</b></li><li><b>x, y</b>: posició de la punta mesurada des de l'espatlla, en cm</li></ul></div>
-  <p class="nota">Si l'avantbraç apunta cap avall, <b>β és negatiu</b> i el sinus també: la y disminueix. Comprova que tens la calculadora en <b>graus (DEG)</b>.</p>
+  <p class="nota">Si l'avantbraç apunta cap avall, <b>β és negatiu</b>. El seu sinus també ho és i, per tant, la y disminueix. Abans de començar, comprova que tens la calculadora en <b>graus (DEG)</b>.</p>
+  <p class="txt">Quan el robot treballa, sovint ha de resoldre el problema contrari: sap on és la peça i ha de trobar quins angles l'hi duen. És la <b>cinemàtica inversa</b>. És més difícil, perquè un mateix punt es pot aconseguir amb postures diferents. Ho pots comprovar amb el teu braç: posa un dit damunt la taula i, sense aixecar-lo, mou el colze.</p>
   <h3 class="sub" id="a2-g">👣 Exemple guiat pas a pas - La posició de la pinça</h3>
   <div class="guiat" id="guiaPos"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Braç de dos eslavons amb els triangles que formen"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
   <div data-exs="e2:1-5" data-apt="2" id="a2-exs"></div>
@@ -802,22 +813,26 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a3-se"><b>3.1</b>Sensors</a><a href="#a3-en"><b>3.2</b>Encoder</a><a href="#a3-mo"><b>3.3</b>Actuadors</a><a href="#a3-pa"><b>3.4</b>Aguantarà el pes?</a><a href="#a3-g"><b>👣</b>Exemple guiat</a><a href="#a3-ef"><b>3.5</b>Efectors</a><a href="#a3-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a3-se">3.1. Dues preguntes, dos tipus de sensors</h3>
-  <p class="txt">Els sensors ja els coneixes. En un robot, els podem separar segons la pregunta que responen.</p>
+  <p class="txt">A la UdP 6 vas veure què és un sensor i com envia informació al controlador. Un robot en necessita de dos tipus, perquè ha de respondre dues preguntes diferents: com està ell i què té al voltant.</p>
   <div class="grid2">
-    <div class="targ"><h4>Interns: com estic jo?</h4><div class="cos"><p>Mesuren l'estat del <b>mateix robot</b>: angle de les articulacions, voltes de les rodes, inclinació, nivell de bateria.</p><p class="mini"><b>Exemples:</b> encoder, giroscopi, acceleròmetre, final de carrera.</p></div></div>
-    <div class="targ"><h4>Externs: què hi ha al meu voltant?</h4><div class="cos"><p>Mesuren l'<b>entorn</b>: obstacles, línies a terra, colors, llum, so, contacte amb un objecte.</p><p class="mini"><b>Exemples:</b> ultrasons, infraroig, càmera, làser (LiDAR), sensor de força.</p></div></div>
+    <div class="targ"><h4>Interns: com estic jo?</h4><div class="cos"><p>Mesuren l'estat del <b>mateix robot</b>, com ara l'angle de les articulacions, les voltes de les rodes, la inclinació o el nivell de bateria.</p><p class="mini"><b>Exemples:</b> encoder, giroscopi, acceleròmetre, final de carrera.</p></div></div>
+    <div class="targ"><h4>Externs: què hi ha al meu voltant?</h4><div class="cos"><p>Mesuren què passa a l'<b>entorn</b>: si hi ha un obstacle, una línia a terra, un color, llum, renou o contacte amb un objecte.</p><p class="mini"><b>Exemples:</b> ultrasons, infraroig, càmera, làser (LiDAR), sensor de força.</p></div></div>
   </div>
   <div class="cat tres">
-    <figure><img src="unitat-robotica/s-ultrasons.jpg" alt="Ultrasons" loading="lazy"><figcaption><b>Ultrasons</b>Extern. Distància fins a un obstacle.</figcaption></figure>
-    <figure><img src="unitat-robotica/s-infraroig.jpg" alt="Infraroig" loading="lazy"><figcaption><b>Infraroig</b>Extern. Obstacles molt propers i línies negres.</figcaption></figure>
-    <figure><img src="unitat-robotica/s-accel.jpg" alt="Giroscopi i acceleròmetre" loading="lazy"><figcaption><b>Giroscopi i acceleròmetre</b>Intern. Gir i inclinació en tres eixos.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-ca.jpg" alt="Càmera i LiDAR" loading="lazy"><figcaption><b>Càmera i LiDAR</b>Externs. Aquest robot de quatre potes en porta al cap i a l'esquena.</figcaption></figure>
+    <figure><img src="unitat-robotica/s-ultrasons.jpg" alt="Ultrasons" loading="lazy"><figcaption><b>Ultrasons</b>És extern. Mesura la distància fins a un obstacle.</figcaption></figure>
+    <figure><img src="unitat-robotica/s-infraroig.jpg" alt="Infraroig" loading="lazy"><figcaption><b>Infraroig</b>És extern. Detecta obstacles molt propers i línies negres.</figcaption></figure>
+    <figure><img src="unitat-robotica/s-accel.jpg" alt="Giroscopi i acceleròmetre" loading="lazy"><figcaption><b>Giroscopi i acceleròmetre</b>Són interns. Mesuren el gir i la inclinació en tres eixos.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-ca.jpg" alt="Càmera i LiDAR" loading="lazy"><figcaption><b>Càmera i LiDAR</b>Són externs. Aquest robot de quatre potes en porta al cap i a l'esquena.</figcaption></figure>
   </div>
+
+  <p class="txt" style="margin-top:16px">El <b>sensor d'ultrasons</b> funciona com l'eco. Emet un so tan agut que no el podem sentir, el so rebota en l'obstacle i torna. El controlador mesura quant ha tardat i, com que sap que el so va a uns 340 m/s, en calcula la distància. El resultat s'ha de <b>dividir entre 2</b>, perquè el so ha fet el camí d'anada i el de tornada.</p>
+  <p class="txt">El <b>LiDAR</b> segueix la mateixa idea, però amb llum làser. Com que fa moltes mesures en direccions diferents, permet dibuixar un mapa de l'habitació.</p>
+  <p class="nota"><b>Cap sensor no és perfecte.</b> El d'ultrasons pot fallar amb els objectes tous, com un coixí, perquè absorbeixen el so. Una càmera hi veu malament si no hi ha llum. Per això molts robots combinen sensors de tipus diferents.</p>
 
   <h3 class="sub" id="a3-en">3.2. L'encoder: comptar per saber quant ha girat</h3>
   <div class="grid2">
     <div>
-  <p class="txt">Un <b>encoder</b> òptic és un disc amb <b>ranures</b> que gira amb l'eix del motor. A un costat hi ha un LED i a l'altre, un receptor de llum. Cada ranura que passa dona un <b>pols</b>. El controlador compta els polsos i en treu l'angle.</p>
+  <p class="txt">Un <b>encoder</b> òptic serveix per saber quant ha girat un motor. És un disc amb <b>ranures</b> que gira amb l'eix. A un costat del disc hi ha un LED i a l'altre, un receptor de llum. Quan una ranura passa per davant, la llum travessa el disc i el receptor envia un senyal elèctric curt, que s'anomena <b>pols</b>. El controlador compta els polsos i, amb aquest nombre, calcula l'angle.</p>
   <div class="fx"><div data-tex="\text{angle}=\dfrac{\text{polsos}}{N}\cdot 360^\circ"></div><ul class="llegenda"><li><b>polsos</b>: els que ha comptat el controlador</li><li><b>N</b>: ranures del disc, és a dir, polsos per volta</li><li>El gir més petit que pot detectar és <b>360° / N</b></li></ul></div>
     </div>
     <figure class="ifig f-obj"><img src="unitat-robotica/f-encoder.jpg" alt="Disc negre amb ranures a l'eix d'un motor, que passa per dins un sensor en forma d'U (imatge creada amb IA)" loading="lazy" style="object-fit:cover;padding:0;height:auto;max-height:none"><figcaption>El disc gira amb l'eix. Les ranures passen per dins el sensor</figcaption></figure>
@@ -834,16 +849,19 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a3-mo">3.3. Els actuadors: qui mou el robot?</h3>
+  <p class="txt">Un <b>actuador</b> transforma energia en moviment. L'energia pot ser elèctrica, com en els motors, o d'un fluid a pressió, com en els cilindres. Per triar-ne un, hem de pensar si necessitam velocitat, força o precisió.</p>
   <div class="cat tres">
-    <figure><img src="unitat-robotica/a-motor.jpg" alt="Motor de corrent continu" loading="lazy"><figcaption><b>Motor de corrent continu</b>Gira molt ràpid i amb poca força. Quasi sempre porta una reductora.</figcaption></figure>
-    <figure><img src="unitat-robotica/a-servo.jpg" alt="Servomotor" loading="lazy"><figcaption><b>Servomotor</b>Va a l'angle que li demanam i s'hi manté. Braços petits i pinces.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-soldar.jpg" alt="Motor elèctric amb encoder" loading="lazy"><figcaption><b>Motor elèctric amb encoder</b>El de les articulacions dels braços industrials. Ràpid i molt precís.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-cilindre.jpg" alt="Cilindre pneumàtic" loading="lazy"><figcaption><b>Cilindre pneumàtic</b>Aire comprimit. Moviments ràpids entre dues posicions: obrir i tancar.</figcaption></figure>
+    <figure><img src="unitat-robotica/a-motor.jpg" alt="Motor de corrent continu" loading="lazy"><figcaption><b>Motor de corrent continu</b>Gira molt ràpid, però fa poca força. Per això quasi sempre porta una reductora.</figcaption></figure>
+    <figure><img src="unitat-robotica/a-servo.jpg" alt="Servomotor" loading="lazy"><figcaption><b>Servomotor</b>Va a l'angle que li demanam i s'hi manté. Es fa servir en braços petits i pinces.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-soldar.jpg" alt="Motor elèctric amb encoder" loading="lazy"><figcaption><b>Motor elèctric amb encoder</b>És el que mou les articulacions dels braços industrials, perquè és ràpid i molt precís.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-cilindre.jpg" alt="Cilindre pneumàtic" loading="lazy"><figcaption><b>Cilindre pneumàtic</b>Funciona amb aire comprimit. Fa moviments ràpids entre dues posicions, com obrir i tancar.</figcaption></figure>
   </div>
-  <p class="txt">Si cal moure masses molt grans, es fan servir <b>actuadors hidràulics</b>, amb oli a pressió. Els veuràs a la <a href="unitat-pneumatica-hidraulica.html">UdP 10 - Introducció a la pneumàtica i hidràulica</a>.</p>
+  <p class="txt">Un <b>servomotor</b> és més que un motor. A dins hi ha un motor petit, una reductora, un sensor que mesura l'angle de l'eix i un circuit que compara aquest angle amb el que hem demanat. Si no coincideixen, el circuit torna a moure el motor. És, per tant, un exemple de <b>llaç tancat</b>.</p>
+  <p class="txt">Una placa com la micro:bit no pot donar prou corrent per moure un motor. Entre la placa i el motor hi posam un <b>controlador de motors</b>, un circuit que rep l'ordre de la placa i deixa passar el corrent de la bateria.</p>
+  <p class="txt">Quan s'han de moure masses molt grans, es fan servir <b>actuadors hidràulics</b>, amb oli a pressió. Els veuràs a la <a href="unitat-pneumatica-hidraulica.html">UdP 10 - Introducció a la pneumàtica i hidràulica</a>.</p>
 
   <h3 class="sub" id="a3-pa">3.4. Aguantarà el pes?</h3>
-  <p class="txt">Agafa una motxilla amb el braç estirat: et cansa molt més que si la tens aferrada al cos. El que ha de vèncer l'articulació no és només el pes, sinó el <b>moment</b>: el pes multiplicat per la <b>distància</b>.</p>
+  <p class="txt">Si aguantes una motxilla amb el braç estirat, et canses molt més que si la tens aferrada al cos. La motxilla pesa el mateix, però és més lluny de l'espatlla. A un robot li passa igual: el motor de l'articulació ha de vèncer el <b>moment</b>, que és el pes de la càrrega multiplicat per la <b>distància</b> fins a l'articulació.</p>
   <div class="fx"><div data-tex="M=m\cdot g\cdot d"></div><ul class="llegenda"><li><b>M</b>: moment, en N·m</li><li><b>m</b>: massa de la càrrega, en kg</li><li><b>g</b>: gravetat, 9,8 m/s²</li><li><b>d</b>: distància <b>horitzontal</b> de l'articulació a la càrrega, en m</li></ul></div>
   <div class="lab" id="labMom">
     <div class="esc"><svg id="svgMom" viewBox="0 0 540 340" role="img" aria-label="Braç horitzontal que aguanta una càrrega amb un motor a l'articulació"></svg></div>
@@ -853,19 +871,20 @@ button{color:var(--ink)}
       <label class="lliscador">Massa de la càrrega <input type="range" id="moM" min="50" max="2000" step="50" value="100"><output id="moMo"></output></label>
       <label class="lliscador">Distància <input type="range" id="moD" min="5" max="50" step="1" value="15"><output id="moDo"></output></label>
       <div class="passos" id="moOut"></div>
-      <p class="mini">El pes del mateix braç no hi és comptat. En un robot real també l'hem de sumar.</p>
+      <p class="mini">En aquest simulador no comptam el pes del braç. En un robot real també l'hem de sumar.</p>
     </div>
   </div>
-  <p class="txt">Un motor petit pot moure molt de pes si hi posam una <b>reductora</b>: un conjunt d'engranatges que <b>divideix la velocitat</b> i <b>multiplica el moment</b>. Aquí no comptam les pèrdues per fregament.</p>
+  <p class="txt">Un motor petit pot moure molt de pes si hi afegim una <b>reductora</b>, que és un conjunt d'engranatges que <b>divideix la velocitat</b> i <b>multiplica el moment</b>. Passa el mateix amb els canvis d'una bicicleta: amb una marxa curta puges una costa amb menys esforç, però vas més a poc a poc. En aquestes fórmules no comptam les pèrdues per fregament.</p>
   <div class="fx"><div data-tex="\begin{aligned}n_{\text{sortida}}&=\dfrac{n_{\text{motor}}}{r}\\[4pt] M_{\text{sortida}}&=M_{\text{motor}}\cdot r\end{aligned}"></div><ul class="llegenda"><li><b>n</b>: velocitat de gir, en rpm</li><li><b>r</b>: reducció. Si és de 50:1, r = 50</li></ul></div>
   <h3 class="sub" id="a3-g">👣 Exemple guiat pas a pas - Quina reductora necessita el colze?</h3>
   <div class="guiat" id="guiaMom"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Braç amb una càrrega i un motor amb reductora"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
 
   <h3 class="sub" id="a3-ef">3.5. Els efectors: l'eina de la punta</h3>
+  <p class="txt">L'<b>efector</b> és la part del robot que fa la feina sobre l'objecte o l'entorn. Un mateix braç pot fer feines molt diferents si li canviam l'efector. Per triar-lo, hem de mirar com és l'objecte: la forma, la massa, el material i si és fràgil. Una ventosa va bé per a un vidre pla, però no aguantaria una pedra rugosa, perquè hi entraria aire.</p>
   <div class="grid2">
     <table class="taula" style="margin:0">
       <tr><th>Efector</th><th>Per a què?</th></tr>
-      <tr><td class="tip">Pinça o garra</td><td>Agafar objectes sòlids. Pot ser elèctrica o pneumàtica</td></tr>
+      <tr><td class="tip">Pinça o garra</td><td>Agafar objectes sòlids. La pot moure un motor elèctric o un cilindre pneumàtic.</td></tr>
       <tr><td class="tip">Ventosa</td><td>Agafar superfícies llises: vidre, cartró, xapa</td></tr>
       <tr><td class="tip">Electroimant</td><td>Agafar peces de ferro o d'acer</td></tr>
       <tr><td class="tip">Eina</td><td>Soldador, pistola de pintura, broca, bisturí</td></tr>
@@ -883,28 +902,29 @@ button{color:var(--ink)}
 <!-- 4 -->
 <section class="vista" id="v-a4" data-vista="a4" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Robots mòbils</b></h2></div>
-  <div class="tind"><a href="#a4-co"><b>4.1</b>Com es desplacen?</a><a href="#a4-ve"><b>4.2</b>Velocitat</a><a href="#a4-di"><b>4.3</b>Dues rodes, tots els girs</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
+  <div class="tind"><a href="#a4-co"><b>4.1</b>Com es desplacen?</a><a href="#a4-ve"><b>4.2</b>Velocitat</a><a href="#a4-di"><b>4.3</b>Dues rodes, tots els girs</a><a href="#a4-on"><b>4.4</b>Com sap on és?</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a4-co">4.1. Com es desplacen?</h3>
+  <p class="txt">Un <b>robot mòbil</b> es pot desplaçar d'un lloc a un altre, a diferència d'un braç industrial, que està fixat a terra. El sistema que fa servir per moure's s'anomena <b>sistema de locomoció</b>, i es tria segons el terreny:</p>
   <div class="cat quatre">
-    <figure><img src="unitat-robotica/f-kit.jpg" alt="Rodes" loading="lazy"><figcaption><b>Rodes</b>Ràpides i eficients. Necessiten un terra llis.</figcaption></figure>
-    <figure><img src="unitat-robotica/r-pedres.jpg" alt="Sis rodes amb suspensió" loading="lazy"><figcaption><b>Sis rodes amb suspensió</b>Totes toquen a terra encara que hi hagi pedres. Rèplica d'un rover de la NASA.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-kit.jpg" alt="Rodes" loading="lazy"><figcaption><b>Rodes</b>Són ràpides i gasten poca energia, però necessiten un terra llis.</figcaption></figure>
+    <figure><img src="unitat-robotica/r-pedres.jpg" alt="Sis rodes amb suspensió" loading="lazy"><figcaption><b>Sis rodes amb suspensió</b>Totes les rodes toquen a terra encara que hi hagi pedres. A la foto, una rèplica d'un rover de la NASA.</figcaption></figure>
     <figure><img src="unitat-robotica/f-ca.jpg" alt="Quatre potes" loading="lazy"><figcaption><b>Quatre potes</b>Pugen escales i travessen terreny irregular. Són més difícils de controlar.</figcaption></figure>
-    <figure><img src="unitat-robotica/f-futbol.jpg" alt="Dues potes" loading="lazy"><figcaption><b>Dues potes</b>Es mouen per espais fets per a persones. Han de mantenir l'equilibri.</figcaption></figure>
+    <figure><img src="unitat-robotica/f-futbol.jpg" alt="Dues potes" loading="lazy"><figcaption><b>Dues potes</b>Es poden moure per espais fets per a persones, però és difícil que mantinguin l'equilibri.</figcaption></figure>
   </div>
-  <p class="txt">També n'hi ha amb <b>erugues</b>, que no s'enfonsen a l'arena o al fang, amb <b>hèlixs</b> per volar (drons) o per navegar. Si vols construir un robot submarí, mira el <a href="unitat-robosub.html">projecte RoboSub</a>.</p>
+  <p class="txt">També hi ha robots amb <b>erugues</b>. Com que reparteixen el pes en una superfície gran, no s'enfonsen tant a l'arena o al fang. D'altres tenen <b>hèlixs</b>, que serveixen per volar, com els drons, o per moure's dins l'aigua. Si vols construir un robot submarí, mira el <a href="unitat-robosub.html">projecte RoboSub</a>.</p>
 
   <h3 class="sub" id="a4-ve">4.2. A quina velocitat va?</h3>
-  <p class="txt">Quan una roda fa una volta sense patinar, el robot avança el <b>perímetre</b> de la roda. Si sabem les voltes per minut (rpm), en podem calcular la velocitat.</p>
+  <p class="txt">Quan una roda fa una volta sencera sense patinar, el robot avança una distància igual al <b>perímetre</b> de la roda. Per tant, si sabem quantes voltes fa cada minut (rpm), podem calcular a quina velocitat va. Amb els mateixos motors, un robot amb rodes més grosses anirà més ràpid, però tendrà menys força per pujar una costa.</p>
   <div class="fx"><div data-tex="v=\dfrac{\pi\cdot D\cdot n}{60}\qquad t=\dfrac{d}{v}"></div><ul class="llegenda"><li><b>v</b>: velocitat, en m/s</li><li><b>D</b>: diàmetre de la roda, en m</li><li><b>n</b>: velocitat de gir, en rpm. Dividim entre 60 per passar de minuts a segons</li></ul></div>
 
   <h3 class="sub" id="a4-di">4.3. Dues rodes, tots els girs</h3>
-  <p class="txt">Molts robots no tenen volant. Porten <b>dues rodes motrius</b>, cada una amb el seu motor, i una roda boja que només aguanta. És la <b>direcció diferencial</b>: el robot gira perquè les dues rodes van a <b>velocitat diferent</b>.</p>
+  <p class="txt">Un cotxe gira perquè les rodes de davant canvien de direcció. Molts robots ho fan d'una altra manera. Tenen <b>dues rodes motrius</b>, cada una amb el seu motor, i una <b>roda boja</b>, que gira lliurement i només serveix perquè el robot no caigui. Aquest sistema s'anomena <b>direcció diferencial</b>: el robot gira quan les dues rodes van a <b>velocitats diferents</b>. Hi ha quatre casos:</p>
   <ul class="txt">
-    <li><b>Iguals:</b> va recte.</li>
-    <li><b>Diferents:</b> fa una corba cap al costat de la roda <b>lenta</b>.</li>
-    <li><b>Una aturada:</b> gira al voltant d'aquesta roda.</li>
-    <li><b>Oposades:</b> gira damunt ell mateix, sense avançar.</li>
+    <li><b>Velocitats iguals:</b> el robot va recte.</li>
+    <li><b>Velocitats diferents:</b> fa una corba cap al costat de la roda <b>lenta</b>.</li>
+    <li><b>Una roda aturada:</b> el robot gira al voltant d'aquesta roda.</li>
+    <li><b>Velocitats oposades:</b> una roda va cap endavant i l'altra, cap enrere. El robot gira damunt ell mateix, sense avançar.</li>
   </ul>
   <div class="figs dos">
     <figure class="ifig f-obj"><img src="unitat-robotica/f-mbot2.jpg" alt="Robot mBot2 blau, vist de costat" loading="lazy" style="height:auto;max-height:none;aspect-ratio:3/2"><figcaption>El mBot2, amb dues rodes motrius i una de boja</figcaption></figure>
@@ -924,11 +944,16 @@ button{color:var(--ink)}
   </div>
   <div class="grid2">
     <div>
-      <p class="txt"><b>Per saber-ne més.</b> El <b>radi de la corba</b> depèn de la suma i de la diferència de les dues velocitats. L és la <b>via</b>, la distància entre les dues rodes.</p>
-      <p class="txt">Si les velocitats són iguals, el denominador és 0: no hi ha radi, perquè el robot va <b>recte</b>.</p>
+      <p class="txt"><b>Per saber-ne més.</b> El <b>radi de la corba</b> indica si el gir és tancat o obert. Depèn de les velocitats de les dues rodes i de la distància que hi ha entre elles, que s'anomena <b>via</b> (L).</p>
+      <p class="txt">Si les dues velocitats són iguals, el denominador és 0 i no es pot calcular cap radi. És lògic, perquè el robot no fa cap corba: va <b>recte</b>.</p>
     </div>
     <div class="fx" style="margin:0"><div data-tex="R=\dfrac{L}{2}\cdot\dfrac{v_{D}+v_{E}}{v_{D}-v_{E}}"></div><ul class="llegenda"><li><b>R positiu</b>: gira a l'esquerra</li><li><b>R negatiu</b>: gira a la dreta</li><li><b>R = 0</b>: gira damunt ell mateix</li></ul></div>
   </div>
+  <h3 class="sub" id="a4-on">4.4. Com sap el robot on és?</h3>
+  <p class="txt">Per arribar a un lloc, primer has de saber on ets. Un robot ho pot esbrinar de diverses maneres:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Mètode</th><th scope="col">Com funciona?</th><th scope="col">Quin problema té?</th></tr></thead><tbody><tr><td class="tip">Comptar les voltes de les rodes</td><td data-c="Com funciona?">Amb els encoders calcula quant ha avançat i quant ha girat. S'anomena <b>odometria</b>.</td><td data-c="Quin problema té?">Si una roda patina, el càlcul és erroni. Els errors petits s'acumulen i cada vegada són més grans.</td></tr><tr><td class="tip">Mesurar el gir</td><td data-c="Com funciona?">Un giroscopi detecta quant ha girat el robot, encara que les rodes patinin.</td><td data-c="Quin problema té?">No diu quina distància ha recorregut.</td></tr><tr><td class="tip">Fer un mapa</td><td data-c="Com funciona?">Amb un LiDAR o una càmera reconeix parets i objectes i els situa en un mapa.</td><td data-c="Quin problema té?">Necessita un ordinador més potent i molts de càlculs.</td></tr><tr><td class="tip">GPS</td><td data-c="Com funciona?">Calcula la posició amb el senyal de diversos satèl·lits.</td><td data-c="Quin problema té?">Dins els edificis funciona malament i sol tenir un error d'uns quants metres.</td></tr></tbody></table>
+  <p class="txt" style="margin-top:14px">Els robots reals solen combinar diversos mètodes. Per exemple, un robot aspirador pot comptar les voltes de les rodes mentre avança i, de tant en tant, corregir la posició amb el que veu el làser.</p>
+
   <h3 class="sub" id="a4-g">👣 Exemple guiat pas a pas - Avança 1,5 m i gira 90°</h3>
   <div class="guiat" id="guiaMob"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Recorregut del robot: avança i després gira"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
   <div data-exs="e4:1-5" data-apt="4" id="a4-exs"></div>
@@ -942,14 +967,18 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a5-au"><b>5.1</b>Qui decideix?</a><a href="#a5-re"><b>5.2</b>Reaccionar</a><a href="#a5-pu"><b>5.3</b>Per punts</a><a href="#a5-pr"><b>5.4</b>Pràctiques amb el robot</a><a href="#a5-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a5-au">5.1. Qui decideix: tu o el robot?</h3>
+  <p class="txt">No tots els robots tenen la mateixa <b>autonomia</b>, és a dir, la mateixa capacitat de decidir sense ajuda. Segons qui pren les decisions, en distingim tres tipus:</p>
   <div class="grid3">
     <div class="targ"><h4>Teleoperat</h4><div class="cos"><p>Una persona el <b>condueix a distància</b> amb un comandament i una càmera.</p><p class="mini"><b>Exemple:</b> robot de desactivació d'explosius, robot quirúrgic.</p></div></div>
-    <div class="targ"><h4>Per seqüència</h4><div class="cos"><p>Repeteix uns <b>moviments gravats</b>. Si l'objecte no és al seu lloc, no se n'adona.</p><p class="mini"><b>Exemple:</b> braç que apila capses.</p></div></div>
-    <div class="targ"><h4>Autònom</h4><div class="cos"><p>Els <b>sensors</b> li diuen què passa i <b>decideix tot sol</b> què ha de fer per complir la tasca.</p><p class="mini"><b>Exemple:</b> robot aspirador, rover de Mart.</p></div></div>
+    <div class="targ"><h4>Per seqüència</h4><div class="cos"><p>Repeteix sempre els mateixos <b>moviments gravats</b>. Si l'objecte no és al seu lloc, el robot no se n'adona i continua igual.</p><p class="mini"><b>Exemple:</b> braç que apila capses.</p></div></div>
+    <div class="targ"><h4>Autònom</h4><div class="cos"><p>Mesura l'entorn amb els <b>sensors</b> i, segons el que detecta, el programa <b>decideix</b> què ha de fer per complir la tasca.</p><p class="mini"><b>Exemple:</b> robot aspirador, rover de Mart.</p></div></div>
   </div>
 
+  <p class="txt" style="margin-top:16px">Alguns robots combinen dos tipus de control. Un dron, per exemple, el condueix una persona, però ell tot sol corregeix la posició quan bufa el vent. I si perd el senyal del comandament, pot tornar al punt de sortida de manera autònoma.</p>
+
   <h3 class="sub" id="a5-re">5.2. Reaccionar: percep, decideix i actua</h3>
-  <p class="txt">El programa d'un robot autònom és un <b>bucle que no s'atura mai</b>. A cada volta llegeix els sensors, comprova les condicions i dona ordres als motors. Prova-ho amb un robot aspirador: tria el llindar, l'angle i el sentit de gir perquè netegi tant com pugui <b>sense xocar</b>.</p>
+  <p class="txt">L'entorn canvia contínuament: una persona passa per davant o algú mou una cadira. Per això el programa d'un robot autònom és un <b>bucle</b> que es repeteix mentre el robot està en marxa. A cada volta del bucle, el robot llegeix els sensors, comprova les condicions i dona ordres als motors.</p>
+  <p class="txt">Moltes condicions comparen una mesura amb un <b>llindar</b>, que és el valor a partir del qual el robot canvia de comportament. Per exemple: «si la distància és menor que 20 cm, gira». Prova-ho amb un robot aspirador: tria el llindar, l'angle i el sentit de gir perquè netegi tant com pugui <b>sense xocar</b>.</p>
   <div class="simp" id="labAsp">
     <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Programa el robot aspirador</p><div class="fila" style="margin:0"><button type="button" class="boto prim" id="asGo">▶ Neteja 2 minuts</button><button type="button" class="boto" id="asEs">Esborra els intents</button></div></div>
     <div class="spp">
@@ -965,10 +994,16 @@ button{color:var(--ink)}
       <table class="taula" id="asT" style="margin:0"></table>
     </div>
   </div>
-  <p class="nota">Observa dues coses. Si el llindar és massa petit, el robot no és a temps de girar. I si sempre gira igual, pot quedar atrapat fent el mateix recorregut.</p>
+  <p class="nota">Fixa't en dues coses. Si el llindar és massa petit, el robot detecta la paret quan ja no és a temps de girar i hi xoca. I si sempre gira el mateix angle i cap al mateix costat, pot repetir el mateix recorregut i deixar zones sense netejar.</p>
+
+  <p class="txt"><b>Seguir una línia</b> és un altre exemple de programa que reacciona. El robot té dos sensors que miren a terra, un a cada costat de la línia negra, i a cada volta del bucle fa aquestes comprovacions:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Què detecten els sensors?</th><th scope="col">Què vol dir?</th><th scope="col">Què fa el robot?</th></tr></thead><tbody><tr><td class="tip">Cap dels dos no veu negre</td><td data-c="Què vol dir?">La línia és entre els dos sensors.</td><td data-c="Què fa el robot?">Va recte.</td></tr><tr><td class="tip">Només l'esquerre veu negre</td><td data-c="Què vol dir?">El robot s'ha desviat cap a la dreta.</td><td data-c="Què fa el robot?">Gira cap a l'esquerra.</td></tr><tr><td class="tip">Només el dret veu negre</td><td data-c="Què vol dir?">El robot s'ha desviat cap a l'esquerra.</td><td data-c="Què fa el robot?">Gira cap a la dreta.</td></tr><tr><td class="tip">Tots dos veuen negre</td><td data-c="Què vol dir?">Ha arribat a un encreuament o a una marca.</td><td data-c="Què fa el robot?">S'atura o fa el que digui el programa.</td></tr></tbody></table>
+  <p class="txt" style="margin-top:14px">Amb aquest programa el robot avança fent ziga-zaga, perquè sempre gira amb la mateixa força. Si volem que vagi més suau, podem fer un <b>control proporcional</b>: com més s'ha desviat de la línia, més fort gira. Per fer-ho necessitam un sensor que mesuri quant s'ha desviat, i no només si veu negre o blanc.</p>
+
 
   <h3 class="sub" id="a5-pu">5.3. Programar per punts: agafa i deixa</h3>
-  <p class="txt">Els braços industrials sovint es programen <b>portant-los a cada posició i gravant-la</b>. Després el robot repeteix tots els punts en ordre. La tasca més habitual és <b>agafar i deixar</b> (en anglès, <i>pick and place</i>).</p>
+  <p class="txt">Els braços industrials sovint es programen <b>per punts</b>. Una persona porta el braç a una posició i la grava, i fa el mateix amb totes les altres. Després, el robot repeteix els punts en el mateix ordre. Una de les tasques més habituals és <b>agafar i deixar</b> objectes (en anglès, <i>pick and place</i>), per exemple per ficar productes dins una capsa.</p>
+  <p class="txt">També es pot programar <b>amb una simulació</b>: es dibuixa el robot a l'ordinador, es prova el programa en pantalla i, quan funciona, s'envia al robot de veritat. Així no fa falta aturar la fàbrica mentre es prepara el programa nou.</p>
   <div class="simp" id="labPick">
     <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Ensenya el braç</p><div class="fila" style="margin:0"><button type="button" class="boto prim" id="piPlay">▶ Executa el programa</button><button type="button" class="boto" id="piIni">Torna al principi</button></div></div>
     <div class="spp">
@@ -984,10 +1019,10 @@ button{color:var(--ink)}
       <div class="fila" style="margin:0"><button type="button" class="boto" id="piU">Esborra l'últim</button><button type="button" class="boto" id="piT">Esborra'ls tots</button></div>
     </div>
   </div>
-  <p class="nota">Aquest programa és de <b>llaç obert</b>: si algú mou la peça uns centímetres, la pinça es tanca en el buit. Què hi afegiries perquè el robot se n'adonàs?</p>
+  <p class="nota">Aquest programa és de <b>llaç obert</b>, perquè el robot no comprova si la peça hi és. Si algú la mou uns centímetres, la pinça es tanca i no agafa res. Quin sensor hi afegiries perquè el robot se n'adonàs?</p>
 
   <h3 class="sub" id="a5-pr">5.4. Pràctiques amb el robot</h3>
-  <p class="txt">Per fer-les amb el <b>mBot2</b> i mBlock, o amb un altre robot que tingui dues rodes motrius, sensor d'ultrasons i sensor de línia. Treballau en equip i provau el programa a terra, no damunt la taula.</p>
+  <p class="txt">Aquestes pràctiques es fan amb el <b>mBot2</b> i el programa mBlock, o amb un altre robot que tingui dues rodes motrius, sensor d'ultrasons i sensor de línia. Treballau en equip i provau el programa a terra i no damunt la taula, perquè el robot podria caure.</p>
   <p class="nota" data-si="unitat-meet-robotics.html" hidden>Si és el primer cop que programes el mBot2, comença pel <a href="unitat-meet-robotics.html">projecte MEET Robotics</a>: hi trobaràs com es connecta, els primers blocs, la línia recta i els girs.</p>
   <div data-exs="p5:1-3" data-tit="Pràctiques amb el robot"></div>
   <div data-exs="e5:1-4" data-apt="5" id="a5-exs"></div>
@@ -1003,7 +1038,7 @@ button{color:var(--ink)}
   <h3 class="sub" id="a6-as">6.1. Les tres lleis d'Asimov</h3>
   <div class="grid2 asi">
     <div>
-      <p class="txt">El 1942, Isaac Asimov va publicar un relat en què els robots obeïen <b>tres lleis</b>. Són ciència-ficció, però encara avui serveixen per discutir com s'han de comportar.</p>
+      <p class="txt">El 1942, Isaac Asimov va publicar un relat en què els robots obeïen <b>tres lleis</b>. Són ciència-ficció i cap robot no les porta dins el programa, però encara avui serveixen per discutir com s'han de comportar les màquines.</p>
       <ol class="claus">
         <li>Un robot no pot <b>fer mal a cap persona</b> ni, per no actuar, permetre que en prengui.</li>
         <li>Un robot ha d'<b>obeir</b> les persones, excepte si l'ordre va contra la primera llei.</li>
@@ -1012,7 +1047,8 @@ button{color:var(--ink)}
     </div>
     <figure class="ifig "><img src="unitat-robotica/f-asimov.jpg" alt="Retrat en blanc i negre d'Isaac Asimov, amb ulleres i patilles" loading="lazy"><figcaption>Isaac Asimov, escriptor i bioquímic</figcaption></figure>
   </div>
-  <p class="txt">Es poden programar? No directament. Un robot real no sap què vol dir «fer mal»: només té números que arriben dels sensors. Per això la responsabilitat és de les <b>persones</b> que el dissenyen, el fabriquen i el fan servir.</p>
+  <p class="txt">Es podrien programar aquestes lleis en un robot de veritat? No directament. Un robot no entén què vol dir «fer mal»: només rep els números que li envien els sensors. El que sí que podem programar són ordres concretes, com «atura't si la força passa d'un límit». Per això la responsabilitat és de les <b>persones</b> que dissenyen el robot, el fabriquen i el fan servir.</p>
+  <p class="txt">A més, les lleis no resolen tots els casos. Imagina un cotxe autònom que no té temps de frenar i que, faci el que faci, posarà algú en perill. La primera llei no li diu què ha de triar.</p>
 
   <h3 class="sub" id="a6-ue">6.2. Les normes reals a la Unió Europea</h3>
   <p class="txt">El febrer de <b>2017</b>, el Parlament Europeu va aprovar unes <b>recomanacions</b> sobre robòtica que citen les lleis d'Asimov. No són una llei, però van marcar el camí:</p>
@@ -1023,15 +1059,19 @@ button{color:var(--ink)}
       <li>Alguns robots haurien de tenir una <b>assegurança obligatòria</b>, com els cotxes.</li>
       <li>La <b>responsabilitat</b> d'un dany és d'una persona, no del robot.</li>
     </ul>
-    <div class="nota" style="margin:0"><b>I els imposts?</b> Durant el debat es va proposar que les empreses pagassin un impost pels robots, per ajudar les persones que perdessin la feina. El Parlament ho va <b>rebutjar</b>. Tu, què hi hauries votat?</div>
+    <div class="nota" style="margin:0"><b>I els imposts?</b> Durant el debat d'aquelles recomanacions es va proposar que les empreses pagassin un impost pels robots, per ajudar les persones que perdessin la feina. El Parlament ho va <b>rebutjar</b>. I tu, què hauries votat?</div>
   </div>
   <p class="txt" style="margin-top:14px">Avui hi ha dues normes obligatòries que afecten els robots: el <b>Reglament europeu de màquines</b> (2023/1230), que s'aplica des del 20 de gener de 2027, i el <b>Reglament d'intel·ligència artificial</b>, que pots veure a la <a href="unitat-intelligencia-artificial.html">UdP 9 - Intel·ligència artificial</a>.</p>
 
   <h3 class="sub" id="a6-se">6.3. Treballar amb seguretat al costat d'un robot</h3>
+  <p class="txt">Un braç industrial pot moure peces molt pesades a gran velocitat. Si hi ha una persona a prop, li pot donar un cop, la pot atrapar contra una paret o li pot caure una peça damunt. Per evitar-ho hi ha dues solucions: separar el robot de les persones o fer un robot que hi pugui treballar devora.</p>
   <div class="grid2">
-    <div class="targ"><h4>Robot industrial tradicional</h4><div class="cos"><p>És fort i ràpid, i no sap si té una persona devora. Treballa dins una <b>tanca</b>. Si algú obre la porta, <b>s'atura tot</b>.</p></div></div>
-    <div class="targ"><h4>Robot col·laboratiu o cobot</h4><div class="cos"><p>Està pensat per <b>compartir l'espai</b> amb persones. Va més a poc a poc, té formes arrodonides i s'atura quan nota un contacte.</p></div></div>
+    <div class="targ"><h4>Robot industrial tradicional</h4><div class="cos"><p>És fort i ràpid, i normalment no detecta si té una persona devora. Per això treballa dins una <b>tanca</b>. Si algú n'obre la porta, un sensor ho detecta i <b>el robot s'atura</b>.</p></div></div>
+    <div class="targ"><h4>Robot col·laboratiu o cobot</h4><div class="cos"><p>Està pensat per <b>compartir l'espai</b> amb les persones. Es mou més a poc a poc, té formes arrodonides i s'atura quan nota que ha tocat alguna cosa.</p></div></div>
   </div>
+  <p class="txt" style="margin-top:16px">Que un robot sigui col·laboratiu no vol dir que sempre sigui segur. Si a la punta hi posam un ganivet, el cobot continua essent perillós encara que vagi a poc a poc. Per això, abans de fer-lo servir, s'ha de fer una <b>avaluació de riscs</b> de tota la feina: el robot, l'eina, la peça i l'espai.</p>
+  <p class="txt">També hi ha instal·lacions amb un <b>escàner</b> que mesura a quina distància hi ha la persona més propera. El robot alenteix quan algú s'hi acosta i s'atura si hi arriba massa a prop. Mou la persona al simulador i observa què fa.</p>
+
   <div class="lab" id="labSeg">
     <div class="esc"><svg id="svgSeg" viewBox="0 0 540 330" role="img" aria-label="Persona que s'acosta a un braç robòtic amb zones de seguretat"></svg></div>
     <div class="pan">
@@ -1041,12 +1081,15 @@ button{color:var(--ink)}
       <div class="passos" id="sgOut" aria-live="polite"></div>
     </div>
   </div>
+  <p class="txt">Un robot no s'atura de cop: des que el sensor detecta la persona fins que el braç queda quiet passa una mica de temps. Mentrestant, la persona continua caminant. Per això el sensor l'ha de detectar, com a mínim, a aquesta distància:</p>
+
   <div class="fx"><div data-tex="d_{\text{mín}}=v_{\text{persona}}\cdot t_{\text{aturada}}"></div><ul class="llegenda"><li><b>v</b>: velocitat d'una persona caminant, <b>1,6 m/s</b></li><li><b>t</b>: temps que tarda el robot a aturar-se del tot, en s</li><li><b>d</b>: distància mínima a què hem de detectar la persona, en m</li></ul></div>
-  <p class="nota">El botó d'aturada d'emergència és <b>vermell sobre fons groc</b> i queda enclavat. Quan el deixam anar, el robot <b>no ha d'arrencar tot sol</b>: una persona ho ha d'ordenar.</p>
+  <p class="nota">El botó d'aturada d'emergència és <b>vermell sobre fons groc</b>. Quan el prems, queda <b>enclavat</b>, és a dir, premut fins que algú l'allibera. Encara que l'alliberis, el robot <b>no ha d'arrencar tot sol</b>: una persona ha de comprovar que no hi ha perill i donar l'ordre.</p>
 
   <h3 class="sub" id="a6-fe">6.4. Robots i feina</h3>
-  <p class="txt">Els robots <b>substitueixen tasques</b>, sobretot les repetitives, i <b>en creen d'altres</b>: programar-los, instal·lar-los, mantenir-los. Qui hi guanya i qui hi perd depèn de les decisions que es prenguin, per exemple si es forma els treballadors.</p>
-  <p class="txt">Una empresa també mira els números. El <b>temps d'amortització</b> és el que tarda el robot a pagar-se amb el que estalvia.</p>
+  <p class="txt">Els robots <b>substitueixen tasques</b>, sobretot les repetitives, i alhora <b>en creen de noves</b>, com programar-los, instal·lar-los i mantenir-los. Una feina sencera sol tenir moltes tasques i no totes es poden automatitzar. En un magatzem, per exemple, un robot pot dur les prestatgeries d'un lloc a l'altre, però una persona pot continuar agafant els objectes fràgils o resolent els problemes.</p>
+  <p class="txt">Això no vol dir que tothom hi surti guanyant. Qui perd una tasca no sempre té la formació que demanen les noves. Per això són importants les decisions de les empreses i dels governs, com oferir cursos als treballadors.</p>
+  <p class="txt">Abans de comprar un robot, l'empresa també calcula si li surt a compte. El <b>temps d'amortització</b> és el temps que ha de passar perquè els doblers que estalvia el robot igualin els que ha costat.</p>
   <div class="fx"><div data-tex="t=\dfrac{\text{cost inicial}}{\text{estalvi anual}-\text{manteniment anual}}"></div><ul class="llegenda"><li><b>t</b>: temps d'amortització, en anys</li><li>Costs i estalvis, en €</li></ul></div>
   <div class="lab" id="labAmo">
     <div class="esc"><svg id="svgAmo" viewBox="0 0 540 340" role="img" aria-label="Gràfica del balanç acumulat del robot durant deu anys"></svg></div>
@@ -1178,31 +1221,31 @@ const EX = {
 
 /* ---------- Dades: preguntes ràpides ---------- */
 const QZ = {
-  a1: [["Quines tres coses fa un robot?", ["Percep, decideix i actua", "Parla, camina i pensa", "Calcula, imprimeix i desa"], "Percep amb els sensors, decideix amb el programa i actua amb els actuadors."],
+  a1: [["Quines tres coses fa un robot?", ["Percep, decideix i actua", "Parla, camina i pensa", "Calcula, imprimeix i desa"], "El robot percep l'entorn amb els sensors, decideix amb el programa i es mou amb els actuadors."],
        ["Què vol dir la paraula txeca robota?", ["Treball forçat", "Màquina parlant", "Home de metall"], "La va fer popular l'obra de teatre R.U.R., de Karel Čapek."],
-       ["Per què un cotxe teledirigit de joguina no és un robot?", ["Perquè decideix la persona", "Perquè no té cap motor", "Perquè no té forma humana"], "El cotxe només obeeix el comandament: no percep ni decideix."],
-       ["Quins robots són de primera generació?", ["Els manipuladors sense sensors", "Els que aprenen amb dades", "Els que tenen visió artificial"], "Repeteixen moviments en llaç obert, sense saber què passa al seu voltant."]],
-  a2: [["Què són els graus de llibertat?", ["Els moviments independents que pot fer", "Els graus que gira la base del robot", "Els programes diferents que pot desar"], "En un braç, normalment n'hi ha un per articulació."],
-       ["Quantes articulacions calen per posar l'eina en qualsevol lloc i amb qualsevol orientació?", ["6", "3", "2"], "Tres per a la posició i tres per a l'orientació."],
-       ["Quin braç té tres articulacions lineals?", ["El cartesià", "L'angular", "El SCARA"], "Es mou en línia recta en X, Y i Z, com una impressora 3D."],
+       ["Per què un cotxe teledirigit de joguina no és un robot?", ["Perquè decideix la persona", "Perquè no té cap motor", "Perquè no té forma humana"], "El cotxe només obeeix el comandament. No percep l'entorn ni pren cap decisió."],
+       ["Quins robots són de primera generació?", ["Els manipuladors sense sensors", "Els que aprenen amb dades", "Els que tenen visió artificial"], "Repeteixen sempre els mateixos moviments. Com que no tenen sensors, no saben què passa al seu voltant."]],
+  a2: [["Què són els graus de llibertat?", ["Els moviments independents que pot fer", "Els graus que gira la base del robot", "Els programes diferents que pot desar"], "En un braç, normalment hi ha un grau de llibertat per cada articulació."],
+       ["Quantes articulacions calen per posar l'eina en qualsevol lloc i amb qualsevol orientació?", ["6", "3", "2"], "En calen tres per dur l'eina al lloc i tres més per orientar-la."],
+       ["Quin braç té tres articulacions lineals?", ["El cartesià", "L'angular", "El SCARA"], "El braç cartesià es mou en línia recta en les direccions X, Y i Z, com una impressora 3D."],
        ["Quin espai de treball té un braç cilíndric?", ["Un cilindre buit", "Una capsa", "Una línia"], "La base gira i els altres dos eixos es mouen en línia recta."],
-       ["Un eslavó de 10 cm està vertical (90°). Quant suma a la x?", ["0 cm", "10 cm", "5 cm"], "cos 90° = 0. Tot el que mesura va a la y, perquè sin 90° = 1."]],
+       ["Un eslavó de 10 cm està vertical (90°). Quant suma a la x?", ["0 cm", "10 cm", "5 cm"], "Com que cos 90° = 0, no suma res a la x. Els 10 cm sumen a la y, perquè sin 90° = 1."]],
   a3: [["Quin d'aquests sensors és intern?", ["L'encoder", "La càmera", "L'ultrasons"], "L'encoder mesura el gir d'un motor del mateix robot."],
        ["Un encoder té 36 ranures. Quin és el gir més petit que detecta?", ["10°", "36°", "1°"], "360° / 36 = 10°."],
        ["Què passa amb el moment si duplicam la distància de la càrrega?", ["Es duplica", "Es redueix a la meitat", "No canvia"], "M = m x g x d: el moment és proporcional a la distància."],
        ["Què fa una reductora 20:1?", ["Baixa la velocitat i augmenta el moment", "Augmenta la velocitat i el moment", "Baixa la velocitat i el moment"], "Divideix les rpm entre 20 i multiplica el moment per 20."],
        ["En una pinça elèctrica, quin és l'efector?", ["Els dits que toquen la peça", "El motor que els tanca", "El sensor de força"], "El motor és l'actuador. L'efector és la part que interactua amb l'objecte."]],
-  a4: [["Les dues rodes van a la mateixa velocitat. Què fa el robot?", ["Va recte", "Fa una corba", "Gira damunt ell mateix"], "Si recorren la mateixa distància, no hi ha gir."],
-       ["La roda esquerra va més lenta que la dreta. Cap on gira?", ["A l'esquerra", "A la dreta", "No gira"], "Gira sempre cap al costat de la roda lenta."],
+  a4: [["Les dues rodes van a la mateixa velocitat. Què fa el robot?", ["Va recte", "Fa una corba", "Gira damunt ell mateix"], "Si les dues rodes recorren la mateixa distància, el robot no gira."],
+       ["La roda esquerra va més lenta que la dreta. Cap on gira?", ["A l'esquerra", "A la dreta", "No gira"], "El robot gira sempre cap al costat de la roda que va més lenta."],
        ["Quant avança una roda de 10 cm de diàmetre en una volta?", ["31,4 cm", "10 cm", "62,8 cm"], "Perímetre = π x D = 3,14 x 10 = 31,4 cm."],
-       ["Quin sistema és millor per pujar escales?", ["Potes", "Rodes petites", "Hèlixs de vaixell"], "Les potes poden salvar esglaons i terreny irregular."]],
-  a5: [["Un braç repeteix moviments gravats sense cap sensor. Quin tipus de control té?", ["Llaç obert", "Llaç tancat", "Teleoperat"], "No comprova si la peça és al seu lloc."],
+       ["Quin sistema és millor per pujar escales?", ["Potes", "Rodes petites", "Hèlixs de vaixell"], "Les potes poden pujar esglaons i travessar terreny irregular."]],
+  a5: [["Un braç repeteix moviments gravats sense cap sensor. Quin tipus de control té?", ["Llaç obert", "Llaç tancat", "Teleoperat"], "És de llaç obert perquè no té cap sensor que comprovi si la peça és al seu lloc."],
        ["Per què el programa d'un robot autònom va dins un bucle?", ["Per llegir els sensors contínuament", "Perquè el programa ocupi menys espai", "Perquè els motors gastin menys bateria"], "L'entorn canvia i el robot ha de tornar a mesurar una vegada i una altra."],
-       ["El robot va el doble de ràpid. Què hem de fer amb el llindar de distància?", ["Augmentar-lo", "Reduir-lo", "Posar-lo a zero"], "Entre dues lectures recorre més distància i també necessita més espai per frenar."],
-       ["En agafar i deixar, per què afegim un punt alt entre els dos?", ["Per no xocar amb res pel camí", "Per anar més ràpid a la peça", "Per estalviar un motor del braç"], "El camí entre dos punts pot travessar un obstacle si no el planificam."]],
+       ["El robot va el doble de ràpid. Què hem de fer amb el llindar de distància?", ["Augmentar-lo", "Reduir-lo", "Posar-lo a zero"], "Si va més ràpid, recorre més distància entre dues lectures del sensor i també necessita més espai per frenar."],
+       ["En agafar i deixar, per què afegim un punt alt entre els dos?", ["Per no xocar amb res pel camí", "Per anar més ràpid a la peça", "Per estalviar un motor del braç"], "Si el braç va directament d'un punt a l'altre, pot xocar amb un obstacle que hi hagi enmig."]],
   a6: [["Segons Asimov, què ha de fer un robot si li ordenen fer mal a algú?", ["Desobeir l'ordre", "Obeir l'ordre", "Aturar-se per sempre"], "La primera llei passa per davant de la segona."],
        ["Qui és responsable si un robot causa un dany?", ["Una persona o una empresa", "El mateix robot", "Ningú, és un accident"], "Un robot no és una persona: en responen qui el fabrica o qui el fa servir."],
-       ["Què caracteritza un cobot?", ["Pot compartir l'espai amb persones", "És més gros i més ràpid que els altres", "Treballa sempre dins una tanca"], "Va més a poc a poc i s'atura quan nota un contacte."],
+       ["Què caracteritza un cobot?", ["Pot compartir l'espai amb persones", "És més gros i més ràpid que els altres", "Treballa sempre dins una tanca"], "Un cobot es mou més a poc a poc i s'atura quan nota que ha tocat alguna cosa."],
        ["Un robot costa 20.000 € i estalvia 5.000 € nets l'any. Quan s'amortitza?", ["Als 4 anys", "Als 5 anys", "Als 15 anys"], "20.000 / 5.000 = 4 anys."]],
 };
 
@@ -1344,11 +1387,11 @@ const arc = (x, y, r, g0, g1, c = '#000') => { const P = g => `${(x + r * Math.c
 /* ---------- 1. Robot o no robot ---------- */
 (() => {
   const M = [
-    ['f-aspirador', 'Robot aspirador', 'Dibuixa un mapa de casa, evita els mobles i torna a la base quan té poca bateria.', [1, 1, 1], 'Percep amb un làser i sensors de contacte, decideix el camí i es mou i aspira.'],
-    ['a-motor', 'Motor d\'un ventilador', 'Quan premem l\'interruptor, gira. Quan el tornam a prémer, s\'atura.', [0, 0, 1], 'Només actua. No té sensors ni programa.'],
-    ['r-osr', 'Rover amb comandament', 'Una persona el condueix a distància. No té cap sensor ni decideix res.', [0, 0, 1], 'Actua, però les decisions són de la persona. Amb càmeres i un programa de navegació sí que seria un robot.'],
-    ['f-futbol', 'Robots que juguen a futbol', 'Troben la pilota amb una càmera i decideixen tots sols si corren o xuten.', [1, 1, 1], 'Veuen la pilota, trien la jugada i mouen les cames. Ningú no els condueix durant el partit.'],
-    ['s-ultrasons', 'Sensor d\'ultrasons', 'Mesura la distància fins a un objecte i envia el valor a una placa.', [1, 0, 0], 'Només percep. És una peça que pot formar part d\'un robot.'],
+    ['f-aspirador', 'Robot aspirador', 'Dibuixa un mapa de casa, evita els mobles i torna a la base quan té poca bateria.', [1, 1, 1], 'Percep els obstacles amb un làser i sensors de contacte, decideix el camí amb un programa i actua quan es mou i aspira.'],
+    ['a-motor', 'Motor d\'un ventilador', 'Quan premem l\'interruptor, gira. Quan el tornam a prémer, s\'atura.', [0, 0, 1], 'Només actua, perquè gira quan li arriba corrent. No té sensors ni programa.'],
+    ['r-osr', 'Rover amb comandament', 'Una persona el condueix a distància. No té cap sensor ni decideix res.', [0, 0, 1], 'Actua, però totes les decisions les pren la persona. Amb càmeres i un programa de navegació sí que seria un robot.'],
+    ['f-futbol', 'Robots que juguen a futbol', 'Troben la pilota amb una càmera i decideixen tots sols si corren o xuten.', [1, 1, 1], 'Perceben la pilota amb la càmera, decideixen la jugada i mouen les cames. Ningú no els condueix durant el partit.'],
+    ['s-ultrasons', 'Sensor d\'ultrasons', 'Mesura la distància fins a un objecte i envia el valor a una placa.', [1, 0, 0], 'Només percep. No és un robot, sinó una peça que en pot formar part.'],
     ['f-cobot', 'Braç col·laboratiu', 'Munta peces, mesura la força que fa i s\'atura si toca una persona.', [1, 1, 1], 'Percep la força i la posició, decideix segons el programa i mou sis motors.'],
   ];
   let i = 0, bien = 0, C = [0, 0, 0], fets = new Set();
@@ -1370,12 +1413,12 @@ const arc = (x, y, r, g0, g1, c = '#000') => { const P = g => `${(x + r * Math.c
 /* ---------- 1. Generacions ---------- */
 (() => {
   const G = [
-    ['Antecedents', 'Autòmats', 'Des de l\'antiguitat', 'Figures mecàniques que es movien amb molles, engranatges o aigua. L\'ànec de Vaucanson, del segle XVIII, semblava que menjava. No es podien programar com un robot.'],
-    ['1a generació', 'Manipuladors', 'Anys 50 i 60', 'Repeteixen moviments per agafar i deixar peces. Treballen en llaç obert, sense sensors. L\'Unimate va ser el primer en una fàbrica, el 1961.'],
-    ['2a generació', 'Aprenentatge', 'Anys 70 i 80', 'Un operari els mou, ells memoritzen la seqüència i la repeteixen. Ja mesuren la posició de les articulacions.'],
-    ['3a generació', 'Control amb sensors', 'Anys 80 i 90', 'Un ordinador executa un programa i corregeix els moviments amb el que mesuren els sensors. Apareix la visió artificial.'],
+    ['Antecedents', 'Autòmats', 'Des de l\'antiguitat', 'Figures mecàniques que es movien amb molles, engranatges o aigua. L\'ànec de Vaucanson, del segle XVIII, semblava que menjava. No són robots, perquè no perceben res ni es poden programar com ells.'],
+    ['1a generació', 'Manipuladors', 'Anys 50 i 60', 'Repeteixen sempre els mateixos moviments per agafar i deixar peces. No tenen sensors, és a dir, treballen en llaç obert. L\'Unimate va ser el primer en una fàbrica, el 1961.'],
+    ['2a generació', 'Aprenentatge', 'Anys 70 i 80', 'Una persona mou el robot i li ensenya els moviments. El robot memoritza la seqüència i la repeteix. Ja mesuren la posició de les articulacions.'],
+    ['3a generació', 'Control amb sensors', 'Anys 80 i 90', 'Un ordinador executa un programa i corregeix els moviments amb el que mesuren els sensors. Apareix la visió artificial, que permet reconèixer objectes amb una càmera.'],
     ['4a generació', 'Intel·ligents', 'Des del 2000', 'Porten sensors més complets i s\'adapten als canvis en temps real. Els robots aspiradors i els rovers en són exemples.'],
-    ['5a generació', 'Aprenen amb IA', 'Avui', 'Milloren amb dades i amb l\'experiència. Poden entendre ordres amb la veu i fer tasques per a les quals no s\'havien programat pas a pas.'],
+    ['5a generació', 'Aprenen amb IA', 'Avui', 'Milloren amb les dades de tot el que han fet abans. Poden entendre ordres amb la veu i fer tasques per a les quals no s\'havien programat pas a pas.'],
   ];
   $('#gens').innerHTML = G.map(([a, b], i) => `<button type="button" data-g="${i}" aria-pressed="false" style="--n:${i}"><span>${a}</span><b>${b}</b></button>`).join('');
   const p = i => { const [a, b, d, t] = G[i]; $('#gensTx').innerHTML = `<b>${a} - ${b}.</b> <i>${d}.</i> ${t}`; };
@@ -1422,11 +1465,11 @@ const arc = (x, y, r, g0, g1, c = '#000') => { const P = g => `${(x + r * Math.c
   const B = {
     cart: {n: 'Cartesià', q: [L('Eix X', 0, 100, 60), L('Eix Y', 0, 80, 60), L('Eix Z', 10, 100, 70)], o: [-50, -40, 0], tx: 'Es mou en línia recta en tres direccions perpendiculars. Es programa amb coordenades X, Y i Z, com una impressora 3D.',
       p: (x, y, z) => [[x - 50, -40, 0], [x - 50, -40, z], [x - 50, y - 40, z]], tip: (x, y, z) => [x, y, z], rail: 1},
-    cil: {n: 'Cilíndric', q: [R('Gir de la base', -150, 150, -20), L('Altura', 20, 100, 70), L('Abast', 40, 90, 70)], tx: 'La base gira, el braç puja i baixa per la columna i s\'allarga. No pot arribar al centre: per això el cilindre és buit.',
+    cil: {n: 'Cilíndric', q: [R('Gir de la base', -150, 150, -20), L('Altura', 20, 100, 70), L('Abast', 40, 90, 70)], tx: 'La base gira, el braç puja i baixa per la columna i s\'allarga. No pot arribar a la zona de devora la columna i, per això, el cilindre és buit per dins.',
       p: (t, z, r) => [[0, 0, 0], [0, 0, z], polar(r, t, z)], col: 110},
-    esf: {n: 'Esfèric o polar', q: [R('Gir de la base', -150, 150, -30), R('Elevació', -20, 60, 25), L('Abast', 40, 90, 75)], tx: 'La base gira, el braç s\'inclina i s\'allarga, com el canó d\'un tanc.',
+    esf: {n: 'Esfèric o polar', q: [R('Gir de la base', -150, 150, -30), R('Elevació', -20, 60, 25), L('Abast', 40, 90, 75)], tx: 'La base gira i el braç s\'inclina i s\'allarga, com l\'escala d\'un camió de bombers.',
       p: (t, f, r) => [[0, 0, 0], [0, 0, 50], polar(r * Math.cos(rad(f)), t, 50 + r * Math.sin(rad(f)))]},
-    scara: {n: 'SCARA', q: [R('Espatlla', -120, 120, -50), R('Colze', -130, 130, 60), L('Baixada de l\'eina', 0, 45, 20)], tx: 'Les dues articulacions giren en un pla horitzontal i l\'eina puja i baixa. És molt ràpid i rígid en vertical.',
+    scara: {n: 'SCARA', q: [R('Espatlla', -120, 120, -50), R('Colze', -130, 130, 60), L('Baixada de l\'eina', 0, 45, 20)], tx: 'Les dues articulacions giren en un pla horitzontal i l\'eina puja i baixa. És molt ràpid i no cedeix quan pressiona cap avall, per exemple per encaixar una peça.',
       p: (a, b, d) => { const c = polar(50, a, 70), w = polar(40, a + b, 0), f = [c[0] + w[0], c[1] + w[1], 70]; return [[0, 0, 0], [0, 0, 70], c, f, [f[0], f[1], 55 - d]]; }},
     ang: {n: 'Angular o antropomòrfic', q: [R('Gir de la base', -150, 150, -25), R('Espatlla', 10, 130, 75), R('Colze', -130, 0, -85)], tx: 'Tres articulacions rotatives, com el tronc, l\'espatlla i el colze d\'una persona. Arriba a gairebé qualsevol lloc i pot esquivar obstacles.',
       p: (t, a, b) => { const r1 = 55 * Math.cos(rad(a)), z1 = 40 + 55 * Math.sin(rad(a)); return [[0, 0, 0], [0, 0, 40], polar(r1, t, z1), polar(r1 + 45 * Math.cos(rad(a + b)), t, z1 + 45 * Math.sin(rad(a + b)))]; }},
@@ -1653,7 +1696,7 @@ guiat('#guiaMob', [
     dibuixa(s); return c;
   }
   const taula = () => { $('#asT').innerHTML = hist.length ? '<tr><th>Intent</th><th>Programa</th><th>Net</th><th>Xocs</th></tr>' + hist.slice(-5).map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]} %</b></td><td>${x[3]}</td></tr>`).join('') : ''; };
-  function fi() { const c = pinta(st); hist.push([hist.length + 1, `${val('#asU')} cm, ${val('#asA')}°, ${sent === 'x' ? 'atzar' : sent === 'd' ? 'dreta' : 'esquerra'}`, c, st.xocs]); taula(); $('#asOut').innerHTML += '<br>' + (st.xocs ? 'Ha xocat. Prova un llindar més gran.' : c < 40 ? 'No xoca, però repeteix el camí. Canvia l\'angle o el sentit.' : c < 60 ? 'Bé. Pots netejar més terra?' : '<b>Molt bé!</b> Neteja molt i no xoca.'); }
+  function fi() { const c = pinta(st); hist.push([hist.length + 1, `${val('#asU')} cm, ${val('#asA')}°, ${sent === 'x' ? 'atzar' : sent === 'd' ? 'dreta' : 'esquerra'}`, c, st.xocs]); taula(); $('#asOut').innerHTML += '<br>' + (st.xocs ? 'Ha xocat. Prova un llindar més gran.' : c < 40 ? 'No xoca, però passa moltes vegades pel mateix lloc. Canvia l\'angle o el sentit de gir.' : c < 60 ? 'Bé, no ha xocat. Pots aconseguir que netegi més terra?' : '<b>Molt bé!</b> Neteja molt i no xoca.'); }
   const atura = () => { cancelAnimationFrame(raf); raf = 0; $('#asGo').textContent = '▶ Neteja 2 minuts'; };
   $('#asGo').addEventListener('click', () => {
     if (raf) { atura(); st = nou(); pinta(st); return; }
@@ -1684,7 +1727,7 @@ guiat('#guiaMob', [
   }
   function pinca(g) {
     if (g === est.g) return; est.g = g; const [, T] = fk(est.a, est.b);
-    if (g) { ag = Math.abs(T[0] - obj[0]) <= 1.6 && Math.abs(T[1] - (obj[1] + c)) <= 1.6; msg = ag ? 'Peça agafada.' : 'La pinça s\'ha tancat en el buit.'; }
+    if (g) { ag = Math.abs(T[0] - obj[0]) <= 1.6 && Math.abs(T[1] - (obj[1] + c)) <= 1.6; msg = ag ? 'Peça agafada.' : 'La pinça s\'ha tancat, però no ha agafat la peça.'; }
     else if (ag) { ag = false; const x = T[0], sobre = x + c / 2 > PARET[0] && x - c / 2 < PARET[1]; obj = [x, sobre ? PARET[2] : 0]; msg = x >= DEST[0] + .5 && x <= DEST[1] - .5 ? 'ok' : sobre ? 'La peça ha quedat damunt la paret.' : 'Has deixat la peça fora de la zona verda.'; }
   }
   function pinta() {
@@ -1762,7 +1805,7 @@ guiat('#guiaMob', [
     h += SV.w(`M72 ${Y(0)}H526`, '#000', 2.5) + SV.t(84, 22, 'Balanç acumulat (en milers d\'€)', {a: 'start', fs: 15}) + SV.t(66, 326, 'Any', {a: 'end', fs: 13});
     if (t <= 10) h += `<path d="M${X(t)} 40V306" stroke="#000" stroke-width="2.5" stroke-dasharray="6 5"/>` + SV.t(X(t) + (t > 7.5 ? -6 : 6), 50, num(t, 1) + ' anys', {a: t > 7.5 ? 'end' : 'start', fs: 15});
     $('#svgAmo').innerHTML = h;
-    $('#amOut').innerHTML = n > 0 ? K(`t=\\dfrac{${nT(C, 0)}}{${nT(E, 0)}-${nT(M, 0)}}=${nT(t, 1)}\\ ${tx('anys')}`) + (t > 10 ? 'Tarda més de 10 anys: probablement el robot serà vell abans de pagar-se.' : `<b>Balanç als 10 anys:</b> ${eu(B(10))}.`) : 'El manteniment costa tant o més que el que estalvia. <b>No s\'amortitza mai.</b>';
+    $('#amOut').innerHTML = n > 0 ? K(`t=\\dfrac{${nT(C, 0)}}{${nT(E, 0)}-${nT(M, 0)}}=${nT(t, 1)}\\ ${tx('anys')}`) + (t > 10 ? 'Tarda més de 10 anys. És probable que el robot s\'hagi fet vell abans d\'haver-se pagat.' : `<b>Balanç als 10 anys:</b> ${eu(B(10))}.`) : 'El manteniment costa tant com el que estalvia el robot, o més. Per això <b>no s\'amortitza mai</b>.';
   }
   quan(['#amC', '#amE', '#amM'], pinta); pinta();
 })();
