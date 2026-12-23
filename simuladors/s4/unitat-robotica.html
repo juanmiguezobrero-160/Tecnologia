@@ -653,6 +653,7 @@ button{color:var(--ink)}
   <li><a href="#a6" data-v="a6"><b class="nn">6</b> Robots i societat</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- INICI -->
@@ -676,6 +677,7 @@ button{color:var(--ink)}
   <div class="finals">
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>Un rover a Mart: itineraris Bàsic, Intermedi i Avançat.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -1095,9 +1097,15 @@ button{color:var(--ink)}
   <div class="nopr">
     <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Escriu la <b>fórmula</b> abans de substituir.</li><li>Passa les dades a les <b>unitats del SI</b> (cm a m, minuts a s...).</li><li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li><li>Cita les <b>fonts</b> d'on has tret la informació.</li></ol></div></div>
   </div>
-  <div class="curric" id="curriculum" data-unitat="robotica"></div>
   <details class="curr cred nopr"><summary>Crèdits de les fotografies i fonts de les dades</summary><p>Fotografies de Flickr amb llicència <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, reduïdes: <a href="https://www.flickr.com/photos/dailylifeofmojo/3463695542" target="_blank" rel="noopener">dailylifeofmojo</a>, <a href="https://www.flickr.com/photos/sparkfun/15158416399" target="_blank" rel="noopener">SparkFun Electronics</a>, <a href="https://www.flickr.com/photos/kevinkrejci/5599403579" target="_blank" rel="noopener">Kevin Krejci</a>, <a href="https://www.flickr.com/photos/leonziegler/7549458512" target="_blank" rel="noopener">Leon Ziegler</a>, <a href="https://www.flickr.com/photos/nasarobonaut/6941654857" target="_blank" rel="noopener">NASA Robonaut</a>, <a href="https://www.flickr.com/photos/123225107@N03/14841128684" target="_blank" rel="noopener">Team B-Human</a>. Rèplica de rover: <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener">JPL Open Source Rover</a>. Model del Curiosity: <a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">NASA 3D Resources</a>. Algunes imatges estan creades amb IA. La resta, de la presentació de classe.</p><p>Dades: <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">IFR, World Robotics 2026</a>, <a href="https://www.europarl.europa.eu/doceo/document/TA-8-2017-0051_EN.html" target="_blank" rel="noopener">Resolució del Parlament Europeu de 16 de febrer de 2017</a> i <a href="https://www.jpl.nasa.gov/news/press_kits/MSLLanding.pdf" target="_blank" rel="noopener">NASA/JPL</a>.</p></details>
-  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+  <div class="segapt" data-ant="repas" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="robotica"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 <p class="peu">Tecnologia - 4t ESO - UdP 7 - Fonaments de robòtica</p>
 </main>
@@ -1225,8 +1233,8 @@ const ITI = {
 const CAMI = [['a1', 'Què és un robot?', 'Condicions, generacions i on treballen'], ['a2', 'Estructura', 'Articulacions, graus de llibertat i tipus de braços'], ['a3', 'Sensors i motors', 'Encoder, moment, reductora i efectors'], ['a4', 'Robots mòbils', 'Locomoció, velocitat i direcció diferencial'], ['a5', 'Programació', 'Reaccionar, programar per punts i pràctiques'], ['a6', 'Robots i societat', 'Asimov, normes, seguretat i feina']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Què és un robot?', a2: '2. Estructura', a3: '3. Sensors i motors', a4: '4. Robots mòbils', a5: '5. Programació', a6: '6. Robots i societat', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Què és un robot?', a2: '2. Estructura', a3: '3. Sensors i motors', a4: '4. Robots mòbils', a5: '5. Programació', a6: '6. Robots i societat', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {

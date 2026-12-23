@@ -639,6 +639,7 @@ button{color:var(--ink)}
   <li><a href="#a5" data-v="a5"><b class="nn">5</b> Karnaugh</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- ================= INICI ================= -->
@@ -661,6 +662,7 @@ button{color:var(--ink)}
   <div class="finals">
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitats lliurables</b>Els models A, B, C i D de l'Activitat lliurable 1.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -1017,8 +1019,14 @@ button{color:var(--ink)}
       </ol></div></div>
   </div>
   <div class="models" id="models"></div>
-  <div class="curric" id="curriculum" data-unitat="electronica-digital"></div>
-  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+  <div class="segapt" data-ant="repas" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="electronica-digital"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 
 <p class="peu">Tecnologia - 4t ESO - UdP 4 - Electrònica digital</p>
@@ -1273,8 +1281,8 @@ $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span cla
 
 
 /* ---------- Navegació ---------- */
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Electrònica digital', a2: '2. Taules de veritat', a3: '3. Numeració', a4: '4. Àlgebra de Boole', a5: '5. Karnaugh', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'repas', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Electrònica digital', a2: '2. Taules de veritat', a3: '3. Numeració', a4: '4. Àlgebra de Boole', a5: '5. Karnaugh', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);

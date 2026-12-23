@@ -676,6 +676,7 @@ button{color:var(--ink)}
   <li><a href="#a7" data-v="a7"><b class="nn">7</b> Proves</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- INICI -->
@@ -698,6 +699,7 @@ button{color:var(--ink)}
   <div class="finals">
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat sobre tot el projecte.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Memòria del robot</b>Itineraris Bàsic, Intermedi i Avançat.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -1065,9 +1067,15 @@ button{color:var(--ink)}
     <div class="targ"><h4>📄 La memòria breu de l'equip</h4><div class="cos"><p>Les bases de RoboSub demanen:</p><ol class="claus"><li>Nom de l'<b>equip</b> i del <b>centre</b>.</li><li>Descripció del <b>disseny</b> i justificació.</li><li>Com heu resolt la <b>flotabilitat</b> i l'<b>estabilitat</b>.</li><li><b>Dificultats</b> i què heu après.</li><li>Una possible <b>aplicació real</b>.</li></ol></div></div>
     <div class="targ"><h4>🎤 La presentació, en 5 minuts</h4><div class="cos"><ol class="claus"><li><b>30 s</b> - Qui som i què volíem aconseguir?</li><li><b>1 min 30 s</b> - El disseny i per què l'hem triat.</li><li><b>1 min 30 s</b> - Flotabilitat, motors i programa.</li><li><b>1 min</b> - Un problema real i com l'hem resolt.</li><li><b>30 s</b> - Per a què serviria de veritat?</li></ol></div></div>
   </div>
-  <div class="curric" id="curriculum" data-unitat="robosub"></div>
   <p class="nota nopr"><b>Fonts de les imatges i del procés de muntatge:</b> bases i presentació de RoboSub (Escola Politècnica Superior, UIB); <i>SeaPerch Build Manual</i>, © 2021 RoboNation; <i>Taller de robótica submarina</i>, © 2013 PLOCAN. Ús educatiu.</p>
-  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+  <div class="segapt" data-ant="repas" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="robosub"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 <p class="peu">Tecnologia - 4t ESO - Projecte RoboSub</p>
 </main>
@@ -1196,8 +1204,8 @@ const ITI = {
 const CAMI = [['a1', 'El repte', 'Què és un ROV, proves, normes i equip'], ['a2', 'Xassís', 'Disseny, mides, tall, trepat i muntatge'], ['a3', 'Flotabilitat', 'Flotadors, llast i estabilitat'], ['a4', 'Motors i hèlixs', 'Moviments, motors estancs i cable'], ['a5', 'Caixa de control', 'Arduino, L298N, pont en H i connexions'], ['a6', 'Programa', 'Tres etapes de codi, del polsador al joystick'], ['a7', 'Proves i pilotatge', 'Comprovacions, piscina i avaries']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. El repte', a2: '2. Xassís', a3: '3. Flotabilitat', a4: '4. Motors i hèlixs', a5: '5. Caixa de control', a6: '6. Programa', a7: '7. Proves', repas: 'Exercicis de repàs', lliurables: 'Memòria del robot'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'repas', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. El repte', a2: '2. Xassís', a3: '3. Flotabilitat', a4: '4. Motors i hèlixs', a5: '5. Caixa de control', a6: '6. Programa', a7: '7. Proves', repas: 'Exercicis de repàs', lliurables: 'Memòria del robot', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {

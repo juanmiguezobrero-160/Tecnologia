@@ -161,60 +161,36 @@ ol.claus>li:last-child{border-bottom:0}
   .sftaula select{max-width:76px;padding:2px}
 }
 
-/* ---------- Criteris d'avaluació i sabers bàsics, al final de la unitat (lib/curriculum.js) ---------- */
-.curric{margin:40px 0 24px;padding-top:14px;border-top:var(--bt) solid var(--ink);font-size:14.5px;line-height:1.45}
-.curric h3{margin:0 0 10px;font-size:18px;color:var(--c)}
-.cur-ca{list-style:none;margin:0 0 12px;padding:0}
-.cur-ca li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:8px 0;border-bottom:1px solid #bbb}
-.cur-ca b{padding:2px 0;background:var(--t);color:var(--c);text-align:center;white-space:nowrap}
-.cur-ca span{max-width:100ch}
-.curric summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--c)}
-.curric summary::-webkit-details-marker{display:none}
-.curric summary::before{content:"▶";font-size:12px}
-.curric details[open] summary::before{content:"▼"}
-.curric summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.curric table{width:100%;border-collapse:collapse;margin:4px 0 12px}
-.curric th,.curric td{padding:7px 8px;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}
-.curric th{background:var(--t);color:var(--c)}
-.curric tbody th{background:none;padding-top:14px;font-weight:700;color:var(--ink)}
-.curric tbody th b{margin-right:4px;color:var(--c)}
-.curric td:last-child,.curric thead th:last-child{width:112px}
-.curric td:last-child{font-weight:700}
-.curric small{display:block;font-size:13.5px;color:var(--soft)}
-.curric>p{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
-@media(max-width:600px){
-  .curric td:last-child,.curric thead th:last-child{width:86px}
-}
-@media print{
-  body[class*="imp"] .curric{display:none}
-  .cur-ca li,.curric tr{break-inside:avoid}
-  .curric h3,.curric tr:has(th[colspan]){break-after:avoid}
-}
-
-/* Avaluació de la unitat (lib/curriculum.js): quadre propi, abans dels criteris i sabers */
-.avalua{margin:40px 0 0;border:var(--bt) solid var(--ink);background:#fff;font-size:15px;line-height:1.45}
-.avalua h3{margin:0;padding:10px 14px;background:var(--c);color:#fff;font-size:18px}
-.avalua h4{margin:16px 14px 6px;font-size:16px;color:var(--c)}
-.avalua ul{list-style:none;margin:0 14px;padding:0}
-.avalua li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:7px 0;border-bottom:1px solid #bbb}
-.av-ca{display:inline-block;min-width:58px;margin:1px 0;padding:1px 4px;background:var(--t);color:var(--c);font-size:13.5px;text-align:center;white-space:nowrap}
-.avalua table{width:calc(100% - 28px);margin:0 14px;border-collapse:collapse}
-.avalua th,.avalua td{padding:8px;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}
+/* ---------- Apartat Avaluació (lib/curriculum.js) ---------- */
+.avalua{margin:0 0 26px;line-height:1.45}
+.avalua ul{list-style:none;margin:0 0 26px;padding:0}
+.avalua li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;margin:0;padding:12px 0;border-bottom:1px solid #bbb}
+.avalua li>div{max-width:92ch}
+.avalua .av-sb li{display:block;padding:7px 0}
+.av-ca{padding:2px 4px;background:var(--t);color:var(--c);font-size:14.5px;text-align:center;white-space:nowrap}
+.avalua small{display:block;margin-top:5px;font-size:13.5px;color:var(--soft)}
+.avalua table{width:100%;margin:0 0 14px;border-collapse:collapse}
+.avalua th,.avalua td{padding:8px 10px;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}
 .avalua thead th{background:var(--t);color:var(--c)}
-.avalua tbody th{width:25%}
-.avalua th:last-child,.avalua td:last-child{width:140px}
-.avalua>p{margin:10px 14px 14px}
-.avalua+.curric{margin-top:26px}
+.av-act tbody th{width:28%}
+.av-act th:last-child,.av-act td:last-child{width:170px}
+.av-sab tbody th{padding-top:16px}
+.av-sab tbody b{margin-right:4px;color:var(--c)}
+.av-sab td:last-child,.av-sab thead th:last-child{width:120px;font-weight:700}
+.avalua>p{margin:0 0 10px}
+.avalua>.av-font{font-size:13.5px;color:var(--soft)}
+@media(min-width:761px){.finals:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.finals:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  .avalua thead{display:none}
-  .avalua tr{display:block;padding:8px 0;border-bottom:1px solid #bbb}
-  .avalua tbody th,.avalua tbody td,.avalua td:last-child{display:block;width:auto;padding:2px 0;border:0}
+  .avalua li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .avalua li>.av-ca{justify-self:start}
+  .av-act thead{display:none}
+  .av-act tr{display:block;padding:8px 0;border-bottom:1px solid #bbb}
+  .av-act tbody th,.av-act tbody td,.av-act td:last-child{display:block;width:auto;padding:2px 0;border:0}
+  .av-sab td:last-child,.av-sab thead th:last-child{width:88px}
 }
 @media print{
-  body[class*="imp"] .avalua{display:none}
   .avalua li,.avalua tr{break-inside:avoid}
-  .avalua h3,.avalua h4{break-after:avoid}
-  .avalua h3{color:var(--c);border-bottom:1px solid var(--ink)}
+  .avalua h3,.avalua tr:has(th[colspan]){break-after:avoid}
 }
 
 /* Avís d'imatges creades amb IA, al final de la portada de cada unitat: petit i discret */

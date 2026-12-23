@@ -771,6 +771,7 @@ sub,sup{font-size:72%;line-height:0}
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Ètica i llei</a></li>
   <li class="sep"><a href="#debat" data-v="debat"><span class="emo ic" aria-hidden="true">🗣️</span> Debat</a></li>
   <li><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- ================= INICI ================= -->
@@ -793,6 +794,7 @@ sub,sup{font-size:72%;line-height:0}
   <div class="finals">
     <a class="final" href="#debat"><span class="emo" aria-hidden="true">🗣️</span><span><b>Debat: Projecte Aura</b>Un poble ha de decidir si accepta un centre de dades per a IA.</span></a>
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>8 exercicis amb resposta per preparar la prova.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -1114,8 +1116,14 @@ sub,sup{font-size:72%;line-height:0}
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Respon amb frases completes i justifica les respostes. Després compara-les amb la proposta de resposta.</span></p>
   <div data-exs="repas:1-8"></div>
-  <div class="curric" id="curriculum" data-unitat="intelligencia-artificial"></div>
-  <div class="segapt" data-ant="debat" data-seg="inici"></div>
+  <div class="segapt" data-ant="debat" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="intelligencia-artificial"></div>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
 </section>
 
 <details class="credits"><summary>Crèdits de les fotos</summary><p>Fotos amb llicència <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, retallades, de Flickr (Open Images): <a href="https://www.flickr.com/photos/39242181@N00/2834834000">Shelley Ginger</a>, <a href="https://www.flickr.com/photos/aschaf/15392704144">Andrea Schaffer</a>, <a href="https://www.flickr.com/photos/vscript/8609143957">Vee Satayamas</a>, <a href="https://www.flickr.com/photos/31387699@N00/364938084">sam.romilly</a>, <a href="https://www.flickr.com/photos/tbisaacs/3129618788">Travis Isaacs</a>, <a href="https://www.flickr.com/photos/bearskinlodge/8064992403">Bearskin Lodge</a>, <a href="https://www.flickr.com/photos/airwaves1/3225115181">airwaves1</a>, <a href="https://www.flickr.com/photos/gabrielsaldana/4546982496">Gabriel Saldana</a>, <a href="https://www.flickr.com/photos/whatjeanlikes/5597083289">Jean G</a>, <a href="https://www.flickr.com/photos/basykes/2109971214">Bev Sykes</a>, <a href="https://www.flickr.com/photos/aturkus/333127438">Alan Turkus</a>, <a href="https://www.flickr.com/photos/voyagesetc/19393348502">Voyages etc...</a>, <a href="https://www.flickr.com/photos/129966603@N05/16518683507">erin hinebaugh</a>, <a href="https://www.flickr.com/photos/9334511@N06/16260686844">Canine To Five</a>, <a href="https://www.flickr.com/photos/ginevra/2996204889">miz_ginevra</a>, <a href="https://www.flickr.com/photos/90692443@N05/8239250167">hannah k</a>, <a href="https://www.flickr.com/photos/blue_rocketdog/18992036675">Daryl Brennan</a>, <a href="https://www.flickr.com/photos/landrovermena/15572646535">Land Rover MENA</a>, <a href="https://www.flickr.com/photos/adrianrbarnes/222098051">Adrian Barnes</a>, <a href="https://www.flickr.com/photos/lamountains/13957812891">LA Mountains</a>, <a href="https://www.flickr.com/photos/delaere/3582860656">Christophe Delaere</a>. Algunes imatges estan creades amb IA; ELIZA i la safata de correu, dibuixos propis. La resta d'imatges són de la presentació de classe.</p></details>
@@ -1267,8 +1275,8 @@ const PERS = [
 /* ---------- Vistes ---------- */
 const CAMI = [['a1', 'Què és la IA?', 'Regles, dades i història'], ['a2', 'Com aprèn?', 'Entrena un model i un robot'], ['a3', 'Usar-la bé', 'Instruccions, errors i ús a classe'], ['a4', 'Ètica i llei', 'Biaixos, privacitat, energia i normes']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'debat', 'repas'];
-const TITOL = {inici: 'Portada', a1: '1. Què és la IA?', a2: '2. Com aprèn?', a3: '3. Usar-la bé', a4: '4. Ètica i llei', debat: '🗣️ Debat', repas: '🔁 Repàs'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'debat', 'repas', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Què és la IA?', a2: '2. Com aprèn?', a3: '3. Usar-la bé', a4: '4. Ètica i llei', debat: '🗣️ Debat', repas: '🔁 Repàs', avaluacio: '📊 Avaluació'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1573,7 +1581,7 @@ $('#piR').onclick = toca('#piX', '#piO', [
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js" data-fotos="unitat-intelligencia-artificial/" data-sense="repas"></script>
+<script src="../lib/unitat.js" data-fotos="unitat-intelligencia-artificial/" data-sense="repas avaluacio"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
