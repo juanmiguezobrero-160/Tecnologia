@@ -358,8 +358,11 @@
       <tbody>${av.act.map(([n, q, e]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td></tr>`).join('')}</tbody></table>
     ${av.nota ? `<p>${av.nota}</p>` : ''}
     <p>Els percentatges de la nota són als criteris de qualificació de la matèria, a Classroom.</p>
-    <h3 class="sub">Quins sabers bàsics es treballen?</h3>
+    <h3 class="sub av-tsab">Quins sabers bàsics es treballen?</h3>
     <table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead>
       <tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table>
     <p class="av-font">Currículum de les Illes Balears, Decret 42/2025.</p>`;
+  /* Avaluació pròpia de la unitat (div.av-extra a la pàgina): va abans dels sabers */
+  const extra = document.querySelector('#v-avaluacio .av-extra');
+  if (extra) caixa.querySelector('.av-tsab').before(extra);
 })();
