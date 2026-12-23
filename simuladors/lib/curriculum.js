@@ -360,7 +360,7 @@
     <h3 class="sub av-tsab">Quins sabers bàsics es treballen?</h3>
     <table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead>
       <tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table>
-    <p class="av-font">Currículum de les Illes Balears, Decret 42/2025.</p>`;
+    <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
   /* Avaluació pròpia de la unitat (div.av-extra a la pàgina): va abans dels sabers */
   const extra = document.querySelector('#v-avaluacio .av-extra');
   if (extra) caixa.querySelector('.av-tsab').before(extra);
