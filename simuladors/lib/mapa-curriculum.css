@@ -1,0 +1,97 @@
+/* Mapa del currículum de la portada d'unitats (mapa-curriculum.js). Fa servir els colors de la portada. */
+.mapa{--ca:#ea9999;--sb:#f1c232;background:var(--deep);color:#fff;border-bottom:var(--bt) solid var(--ink);overflow:hidden;scroll-margin-top:0}
+.mapa-cap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;max-width:1440px;margin:0 auto;padding:34px 3vw 0}
+.mapa h2{margin:0;font-size:46px;line-height:1;font-weight:300;letter-spacing:-.03em}
+.mapa-cap p{max-width:39em;margin:10px 0 0;font-size:17px;line-height:1.4;text-wrap:pretty}
+.mapa .guiat{color:var(--ink);min-height:42px;margin:0}
+.mapa .guiat[aria-pressed=true] i::before{margin:0;width:11px;height:11px;border:0;background:var(--c)}
+.mapa-esc{position:relative;max-width:1440px;margin:0 auto}
+.mapa-esc>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapa-esc path{fill:none;stroke-width:2.4;opacity:.72;transition:opacity .25s}
+.mapa-esc .l-ca{stroke:var(--ca)}
+.mapa-esc .l-sb{stroke:var(--sb)}
+.mapa-esc.tria path{opacity:.1}
+.mapa-esc.tria path.on{opacity:1;stroke-width:4;stroke-dasharray:1;animation:mc-dibuixa .5s ease-out}
+.mapa-esc.espera path{opacity:0}
+.mapa-esc.entra path{stroke-dasharray:1;animation:mc-dibuixa .8s ease-out backwards;animation-delay:calc(var(--n)*130ms + 200ms)}
+@keyframes mc-dibuixa{from{stroke-dashoffset:var(--de,1)}to{stroke-dashoffset:0}}
+
+.mapa button{font-family:inherit;cursor:pointer}
+/* Unitats: la foto dins una femella, com la del logo */
+.mc-u{position:absolute;width:var(--w);height:calc(var(--w)*.866);transform:translate(-50%,-50%);padding:0;border:0;background:none;color:var(--ink);transition:transform .25s,filter .25s}
+.mc-u .hex{position:absolute;inset:0;background:#fff;clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%);transition:background .2s}
+.mc-u img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;clip-path:inherit;clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%);transition:filter .25s}
+.mc-u .nom{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;border:var(--bt) solid var(--ink);background:#fff;font-size:14px;line-height:1;white-space:nowrap;font-weight:700}
+.mc-u .nom i{display:grid;place-items:center;min-width:24px;padding:4px 5px;background:var(--s);color:#fff;font-style:normal}
+.mc-u .nom span{padding:5px 7px 4px}
+.tria .mc-u:not(.on){filter:grayscale(.85) brightness(.42)}
+.mc-u.on{transform:translate(-50%,-50%) scale(1.07);z-index:2}
+.mc-u.on .hex{background:var(--sb)}
+.mc-u:hover{z-index:3}
+.espera .mc-u{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.entra .mc-u{animation:mc-surt .45s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--n)*130ms)}
+@keyframes mc-surt{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+
+/* Criteris i sabers */
+.mc-i{position:absolute;display:flex;align-items:center;gap:11px;padding:0;border:0;background:none;color:#fff;text-align:left;font-size:16px;line-height:1.15;font-weight:300;transform:translateY(-50%);transition:opacity .25s}
+.mc-i b{flex:none;display:grid;place-items:center;width:42px;height:31px;border:var(--bt) solid var(--ink);background:#fff;color:var(--c);font-size:16px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.mc-i.ca{flex-direction:row-reverse;text-align:right}
+.mc-i.ca:is(.on,:hover) b{background:var(--ca);color:var(--ink)}
+.mc-i.sb:is(.on,:hover) b{background:var(--sb);color:var(--ink)}
+.mc-i.on{font-weight:700}
+.tria .mc-i:not(.on){opacity:.45}
+.mc-g{position:absolute;margin:0;transform:translateY(-50%);font-size:14px;line-height:1.12;font-weight:700}
+.mc-g.ca{color:var(--ca);text-align:right}
+.mc-g.sb{color:var(--sb)}
+.mc-t{position:absolute;top:22px;margin:0;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.mc-t.ca{color:var(--ca);left:3vw}
+.mc-t.sb{color:var(--sb);right:3vw}
+
+/* Centre: el que s'ha triat */
+.mc-c{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:50%;border:var(--bt) solid var(--ink);background:#fff;color:var(--ink);text-align:center;padding:0 calc(var(--d)*.085);width:var(--d);height:var(--d);transition:width .3s cubic-bezier(.2,.8,.3,1),height .3s cubic-bezier(.2,.8,.3,1)}
+/* En repòs el centre és petit i deixa veure totes les línies */
+.mapa-esc:not(.tria) .mc-c{width:calc(var(--d)*.6);height:calc(var(--d)*.6);padding:0}
+.mc-c>*{margin:0}
+.mc-c .tot{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 9px;white-space:nowrap;text-align:left;font-size:21px;line-height:1.05}
+.mc-c .tot b{text-align:right;font-size:42px;letter-spacing:-.04em;color:var(--c)}
+.mc-c .et{background:var(--s);color:#fff;font-weight:700;font-size:16px;line-height:1.1;padding:5px 11px}
+.mc-c h3{font-size:29px;line-height:1.05;letter-spacing:-.025em;font-weight:300;color:var(--c);text-wrap:balance}
+.mc-c .of{font-size:15px;line-height:1.32;text-wrap:balance}
+.mc-c .n{font-size:16px;line-height:1.3}
+.mc-c .botons{margin-top:4px;justify-content:center}
+.mc-c .boto{min-height:40px;font-size:15px;padding:0 12px}
+.mc-d{display:none}
+.mapa-peu{max-width:1440px;margin:0 auto;padding:0 3vw 20px;font-size:14px}
+
+@media (max-width:1199px){
+  .mapa-cap{padding:26px 16px 0}
+  .mapa h2{font-size:36px}
+  .mapa-cap p{font-size:16px}
+  .mc-t{left:50%!important;right:auto!important;transform:translate(-50%,-50%);font-size:19px;white-space:nowrap}
+  .mc-g,.mc-i span{display:none}
+  .mc-i{transform:translate(-50%,-50%);padding:4px 0}
+  .mc-i b{width:var(--k);height:36px}
+  .mc-u .nom{bottom:-5px;font-size:15px}
+  .mc-u .nom span{display:none}
+  .mapa-esc path{stroke-width:1.6}
+  .mapa-esc.tria path.on{stroke-width:3}
+  .mc-c{gap:6px}
+  .mc-c .tot{font-size:calc(var(--d)*.07);gap:0 calc(var(--d)*.03)}
+  .mc-c .tot b{font-size:calc(var(--d)*.13)}
+  .mc-c h3{font-size:clamp(17px,5.1vw,28px)}
+  .mc-c .et{font-size:14px;padding:4px 8px}
+  .mc-c .n{font-size:14px}
+  .mc-c .of,.mc-c .botons{display:none}
+  .mc-d{display:block;margin:0 auto;max-width:680px;padding:0 16px 22px}
+  .mc-d>p{margin:0 0 12px;line-height:1.4}
+  .mc-d ul{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff55}
+  .mc-d li{border-bottom:1px solid #ffffff55}
+  .mc-d li button{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:6px 0;border:0;background:none;color:#fff;font-size:16px;line-height:1.2;text-align:left}
+  .mc-d li b{flex:none;min-width:42px;padding:6px 5px;background:var(--ca);color:var(--ink);text-align:center;line-height:1}
+  .mc-d li.sb b{background:var(--sb)}
+  .mc-d li.u b{background:#fff;color:var(--c)}
+  .mc-d .botons{margin:0 0 18px}
+  .mc-d .boto{color:var(--ink)}
+  .mc-d .boto.prim{color:#fff}
+  .mapa-peu{padding:0 16px 18px}
+}

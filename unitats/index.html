@@ -70,6 +70,9 @@
   .guiat span{align-self:center;padding:0 12px}
   .guiat:hover{background:var(--t);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
   .guiat:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+  .accions{display:flex;flex-wrap:wrap;gap:0 9px;margin-right:-12px}
+  .al-mapa{text-decoration:none}
+  .al-mapa i::before{width:16px;height:14px;margin:0;border:0;background:var(--c);clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%)}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
@@ -167,7 +170,7 @@
   .explica p{margin:0 0 18px;font-size:17px;line-height:1.45;text-wrap:pretty}
   .explica .botons{margin-top:auto}
   .explica .boto{cursor:pointer}
-  .explica .boto[hidden]{display:none}
+  .explica .boto[hidden],.al-mapa[hidden]{display:none}
   .numeros{display:grid;grid-template-columns:repeat(6,1fr);border-top:var(--bt) solid var(--ink)}
   .numeros button{min-height:46px;border:0;background:#fff;font-weight:700;font-size:17px;color:var(--c);cursor:pointer}
   .numeros button+button{border-left:var(--bt) solid var(--ink)}
@@ -232,11 +235,15 @@
   <div class="index">
     <div class="titol"><p class="curs"><b>Tecnologia</b> 4t d'ESO</p><h1><b>Unitats</b> interactives</h1>
       <p class="intro">Recull d'<b>unitats didàctiques interactives</b> amb teoria, simuladors, exercicis, activitats de repàs i activitats lliurables. També inclou <b>projectes de taller, desafiaments i concursos</b> per aplicar el que s'ha après.</p>
-      <button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button></div>
+      <div class="accions"><button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button>
+      <a class="guiat al-mapa" href="#curriculum"><i aria-hidden="true"></i><span>Mapa del currículum</span></a></div></div>
     <ol class="llista" id="llista"></ol>
   </div>
   <section class="escena" id="escena" aria-live="polite"></section>
 </main>
+
+<!-- Mapa del currículum: el munta simuladors/lib/mapa-curriculum.js amb les dades de curriculum.js -->
+<section class="mapa" id="curriculum" aria-label="Mapa del currículum" hidden></section>
 
 <dialog class="guia" id="com-funciona" aria-labelledby="guia-titol">
   <header><h2 id="guia-titol"><b>Com funciona</b> una unitat?</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
@@ -529,6 +536,18 @@ document.addEventListener("bloqueig", () => {
 const bq = document.createElement("script"); bq.src = ARREL + "simuladors/lib/bloqueig.js"; bq.dataset.id = "unitats";
 bq.onload = () => document.dispatchEvent(new Event("bloqueig")); document.head.append(bq);
 const llic = document.createElement("script"); llic.src = ARREL + "simuladors/lib/llicencia.js"; llic.dataset.dins = "footer .amp"; document.head.append(llic);
+
+/* Mapa del currículum */
+(async () => {
+  const lib = ARREL + "simuladors/lib/", mapa = document.getElementById("curriculum");
+  const posa = (tag, camps) => new Promise((be, mal) => document.head.append(Object.assign(document.createElement(tag), camps, { onload: be, onerror: mal })));
+  try {
+    await Promise.all([posa("link", { rel: "stylesheet", href: lib + "mapa-curriculum.css" }), posa("script", { src: lib + "curriculum.js" }), posa("script", { src: lib + "mapa-curriculum.js" })]);
+    mapa.hidden = false;
+    MapaCurriculum(mapa, CURRICULUM, { unitats, foto, nomU, url, tancada });
+    if (location.hash === "#curriculum") mapa.scrollIntoView();
+  } catch (e) { mapa.hidden = true; document.querySelector(".al-mapa").hidden = true; }
+})();
 
 /* Comprova si cada unitat ja és a la web */
 async function comprova(u) {

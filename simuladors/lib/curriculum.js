@@ -337,6 +337,8 @@
       ]
     }
   };
+  /* La portada en fa el mapa del currículum (mapa-curriculum.js) */
+  window.CURRICULUM = {CA, SB, UNITATS};
   const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
   const caixa = document.querySelector('.avalua[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
   if (!u) return;
