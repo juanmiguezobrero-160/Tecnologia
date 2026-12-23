@@ -190,3 +190,29 @@ ol.claus>li:last-child{border-bottom:0}
   .cur-ca li,.curric tr{break-inside:avoid}
   .curric h3,.curric tr:has(th[colspan]){break-after:avoid}
 }
+
+/* Avaluació de la unitat (lib/curriculum.js): quadre propi, abans dels criteris i sabers */
+.avalua{margin:40px 0 0;border:var(--bt) solid var(--ink);background:#fff;font-size:15px;line-height:1.45}
+.avalua h3{margin:0;padding:10px 14px;background:var(--c);color:#fff;font-size:18px}
+.avalua h4{margin:16px 14px 6px;font-size:16px;color:var(--c)}
+.avalua ul{list-style:none;margin:0 14px;padding:0}
+.avalua li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:7px 0;border-bottom:1px solid #bbb}
+.av-ca{display:inline-block;min-width:58px;margin:1px 0;padding:1px 4px;background:var(--t);color:var(--c);font-size:13.5px;text-align:center;white-space:nowrap}
+.avalua table{width:calc(100% - 28px);margin:0 14px;border-collapse:collapse}
+.avalua th,.avalua td{padding:8px;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}
+.avalua thead th{background:var(--t);color:var(--c)}
+.avalua tbody th{width:25%}
+.avalua th:last-child,.avalua td:last-child{width:140px}
+.avalua>p{margin:10px 14px 14px}
+.avalua+.curric{margin-top:26px}
+@media(max-width:600px){
+  .avalua thead{display:none}
+  .avalua tr{display:block;padding:8px 0;border-bottom:1px solid #bbb}
+  .avalua tbody th,.avalua tbody td,.avalua td:last-child{display:block;width:auto;padding:2px 0;border:0}
+}
+@media print{
+  body[class*="imp"] .avalua{display:none}
+  .avalua li,.avalua tr{break-inside:avoid}
+  .avalua h3,.avalua h4{break-after:avoid}
+  .avalua h3{color:var(--c);border-bottom:1px solid var(--ink)}
+}

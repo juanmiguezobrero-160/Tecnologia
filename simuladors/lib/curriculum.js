@@ -168,11 +168,126 @@
         ["Relació de mobilitat entre el moviment de les persones i els productes d'un lloc a un altre, incloent-hi diferents tipus de vehicles, infraestructures i tecnologies associades, com també l'impacte sobre la societat i l'economia.", 'a2'],
         ["Ús eficient i responsable de recursos energètics i materials, per minimitzar l'impacte ambiental i promoure solucions com els transports nets (elèctrics, híbrids, etc.) i el foment del transport públic o altres alternatives sostenibles.", 'a2']
       ]}
+    },
+    'robosub': {
+      ca: ['1.2', '1.3', '2.2', '3.1', '3.2', '4.1', '6.1'],
+      sb: {
+        A1: [
+          ["Estratègies de gestió de projectes col·laboratius que incentivin la participació, l'aportació d'idees i el repartiment de rols.", 'a1'],
+          ['Tècniques de resolució de problemes iteratives que permetin, en tot moment, revisar i redissenyar qualsevol part del projecte (diagrames de flux, diagrames Gantt, sistemes Kanban, ús d\'aplicacions específiques, etc.).', 'a7']
+        ],
+        A3: [['Fabricació manual i mecànica.', 'a2 a4 a5']],
+        A4: [['Presentació i difusió del projecte. Elements, tècniques i eines.', 'lliurables']],
+        B4: [['Elements mecànics, electrònics i pneumàtics aplicats a la robòtica. Muntatge físic o simulat.', 'a4 a5']],
+        C1: [['Identificació i funcionament de components de sistemes de control programat: placa controladora, actuadors, sensors i elements de control (bucle obert, bucle tancat, comparador, planta…).', 'a5 a6']],
+        C4: [["Simulació o construcció de robots que puguin interactuar amb l'entorn.", 'a6 a7']]
+      }
     }
+  };
+  /* Avaluació de cada unitat, segons la programació didàctica.
+     dem: què ha de saber fer l'alumnat, per criteri. act: [activitat, què es valora, equip o individual, criteris] */
+  const AVALUACIO = {
+    'secure-the-egg': {
+      dem: {
+        '1.2': "Treballar en equip durant tot el projecte: complir la teva part, cooperar i proposar millores després de cada prova.",
+        '1.3': "Planificar les tasques, cercar informació i triar el disseny amb arguments.",
+        '2.1': "Analitzar el dispositiu: quina necessitat resol, com funciona i què en pots millorar.",
+        '2.2': "Construir un dispositiu que protegeixi l'ou, amb les eines i els materials adequats.",
+        '3.1': "Documentar el projecte amb vocabulari tècnic, plànols i taules.",
+        '3.2': "Explicar la vostra solució amb claredat i dins del temps previst.",
+        '6.1': "Aprofitar i reutilitzar els materials, i treballar amb seguretat al taller."
+      },
+      act: [
+        ['Construcció i valoració del dispositiu', "Que superi el repte, la qualitat del muntatge, l'aprofitament dels materials i les millores.", 'En equip', '2.2 6.1'],
+        ['Memòria tècnica', "L'estructura, el vocabulari tècnic, la planificació, la justificació del disseny i l'anàlisi dels resultats.", 'En equip', '1.3 2.1 3.1'],
+        ['Exposició oral amb infografia', "La claredat, el vocabulari tècnic, la gestió del temps i la teva intervenció.", 'Individual', '3.1 3.2'],
+        ["Treball a l'aula-taller", "La participació, l'autonomia, la cooperació i l'ús segur de les eines.", 'Individual', '1.2 6.1']
+      ],
+      nota: "També fareu una autoavaluació i una coavaluació breus del treball en equip. Serveixen per millorar i no tenen un pes propi en la nota."
+    },
+    'electricitat': {
+      dem: {'3.1': "Resoldre problemes i circuits elèctrics amb els símbols, les fórmules i les unitats correctes, i explicar com ho has fet."},
+      act: [
+        ['Exercicis lliurables individuals', "El plantejament, el procediment, els càlculs, les unitats i la correcció dels errors.", 'Individual', '3.1'],
+        ['Exercicis en pissarres verticals', "El plantejament, el procediment, els càlculs i la justificació de les respostes.", 'En equip', '3.1'],
+        ['Prova escrita', "La resolució de problemes, l'anàlisi de circuits, les unitats i la interpretació dels resultats.", 'Individual', '3.1']
+      ]
+    },
+    'electronica-analogica': {
+      dem: {
+        '2.2': "Muntar circuits a la protoboard amb els components ben connectats i comprovar que funcionen.",
+        '3.1': "Identificar els components, interpretar i dibuixar esquemes, i explicar el circuit amb vocabulari tècnic.",
+        '5.1': "Fer servir simuladors per provar un circuit i resoldre'l amb autonomia."
+      },
+      act: [
+        ['Exercicis lliurables', "La identificació dels components, els esquemes, els càlculs i la justificació.", 'Individual', '3.1'],
+        ['Pràctiques de muntatge de circuits', "La interpretació de l'esquema, les connexions, la seguretat i la correcció d'errors.", 'En equip i individual', '2.2 3.1'],
+        ['Prova escrita', "Els components, la simbologia, els càlculs i l'explicació del funcionament dels circuits.", 'Individual', '3.1']
+      ]
+    },
+    'electronica-digital': {dem: {
+      '3.1': "Expressar un problema amb taules de veritat, funcions lògiques i esquemes de portes, amb els símbols correctes.",
+      '5.1': "Fer servir simuladors per comprovar que un circuit digital fa el que ha de fer."
+    }},
+    'pneumatica-hidraulica': {dem: {
+      '3.1': "Interpretar i dibuixar esquemes pneumàtics i hidràulics amb la simbologia i el vocabulari tècnic.",
+      '4.1': "Dissenyar i simular circuits que facin una tasca, i calcular-ne les pressions, les forces i els cabals."
+    }},
+    'sistemes-automatics': {dem: {
+      '4.1': "Dissenyar, programar i provar un sistema de control amb sensors i actuadors.",
+      '5.1': "Fer servir l'editor i el simulador de MakeCode per resoldre un problema amb autonomia.",
+      '6.1': "Valorar l'impacte del sistema i triar solucions responsables, sostenibles i accessibles."
+    }},
+    'robotica': {dem: {
+      '4.1': "Explicar les parts d'un robot, calcular-ne els moviments i programar-lo perquè faci una tasca.",
+      '5.1': "Fer servir simuladors i eines de programació per resoldre reptes amb autonomia."
+    }},
+    'disseny-fabricacio-digital': {dem: {
+      '1.1': "Detectar una necessitat del teu entorn i idear un objecte que la resolgui.",
+      '1.2': "Treballar en equip, provar la peça i millorar-la a partir dels resultats.",
+      '1.3': "Planificar el projecte i comparar diferents idees abans de decidir.",
+      '2.2': "Dissenyar una peça en 3D i preparar-la per fabricar-la amb la impressora o la talladora làser.",
+      '6.1': "Triar el material i el disseny per gastar menys, reparar millor i generar menys residus.",
+      '6.3': "Valorar com ajuden els dissenys compartits i els projectes amb finalitat social."
+    }},
+    'robosub': {dem: {
+      '1.2': "Treballar en equip durant tot el projecte i millorar el robot després de cada prova.",
+      '1.3': "Planificar les tasques i justificar les decisions del disseny.",
+      '2.2': "Construir el xassís, el sistema motriu i la caixa de control amb les tècniques adequades.",
+      '3.1': "Documentar el robot amb esquemes i vocabulari tècnic.",
+      '3.2': "Presentar el robot amb claredat i dins del temps previst.",
+      '4.1': "Connectar, programar i controlar el robot perquè superi les proves.",
+      '6.1': "Aprofitar els materials i treballar amb seguretat al taller i a la piscina."
+    }},
+    'intelligencia-artificial': {dem: {
+      '4.1': "Explicar com un sistema automàtic pren decisions a partir de regles o de dades.",
+      '4.2': "Fer servir la intel·ligència artificial amb sentit crític i ètic, i comprovar-ne les respostes."
+    }},
+    'tecnologia-sostenible': {dem: {
+      '5.1': "Resoldre problemes d'energia i de materials amb simuladors i eines digitals.",
+      '6.2': "Analitzar com ajuden l'estalvi d'energia i les energies netes a cuidar l'entorn."
+    }},
+    'ciutats-segle-xxi': {dem: {
+      '3.2': "Presentar una proposta per millorar la ciutat amb claredat i un llenguatge inclusiu.",
+      '6.2': "Analitzar els beneficis de l'arquitectura bioclimàtica i del transport ecològic."
+    }}
   };
   const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
   const caixa = document.querySelector('.curric[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
   if (!u) return;
+  const av = AVALUACIO[caixa.dataset.unitat], quadre = document.createElement('section');
+  const marques = l => l.split(' ').map(c => `<b class="av-ca">CA ${c}</b>`).join(' ');
+  quadre.className = 'avalua'; quadre.id = 'avaluacio';
+  quadre.innerHTML = `<h3>📝 Com s'avalua aquesta unitat?</h3>
+    <h4>Què has de saber fer</h4>
+    <ul>${u.ca.map(c => `<li>${marques(c)}<span>${av.dem[c]}</span></li>`).join('')}</ul>
+    <h4>Amb què s'avalua</h4>
+    ${av.act ? `<table><thead><tr><th>Activitat</th><th>Què es valora</th><th>Com</th><th>Criteris</th></tr></thead>
+      <tbody>${av.act.map(([n, q, e, c]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td><td>${marques(c)}</td></tr>`).join('')}</tbody></table>`
+      : "<p>Les activitats avaluables d'aquesta unitat encara s'han de concretar. Les tindràs a Classroom a l'inici de la unitat.</p>"}
+    ${av.nota ? `<p>${av.nota}</p>` : ''}
+    <p>Els percentatges de la nota són als criteris de qualificació de la matèria, a Classroom.</p>`;
+  caixa.before(quadre);
   const enllac = v => `<a href="#${v}">${NOM[v] || v.slice(1)}</a>`;
   const on = s => { const l = s.split(' ').map(enllac); return l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0]; };
   caixa.innerHTML = `<h3>Criteris d'avaluació i sabers bàsics</h3>
