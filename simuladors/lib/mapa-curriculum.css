@@ -63,6 +63,44 @@
 .mc-d{display:none}
 .mapa-peu{max-width:1440px;margin:0 auto;padding:0 3vw 20px;font-size:14px}
 
+/* Text oficial: finestra amb tots els criteris i sabers. Fa servir la finestra .guia de la portada */
+.mapa-bot{display:flex;flex-wrap:wrap;gap:10px}
+.mapa .text i::before{width:14px;height:12px;margin:0;border:solid var(--c);border-width:3px 0;background:linear-gradient(var(--c),var(--c)) center/100% 3px no-repeat}
+.guia.mt{width:min(1000px,calc(100vw - 40px));height:calc(100dvh - 48px);color:var(--ink)}
+.mt-dalt{position:sticky;top:0;z-index:2}
+.guia.mt h2{font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.mt nav{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--bt) solid var(--ink);background:#fff}
+.mt nav button{min-height:48px;border:0;background:#fff;color:var(--c);font-size:17px;font-weight:700}
+.mt nav button+button{border-left:var(--bt) solid var(--ink)}
+.mt nav button:hover{background:#ececec}
+.mt nav button:focus-visible{outline-offset:-5px}
+.mt nav [data-p=criteris][aria-pressed=true]{background:var(--ca);color:var(--ink)}
+.mt nav [data-p=sabers][aria-pressed=true]{background:var(--sb);color:var(--ink)}
+.mt-cos{padding:0 26px 22px;font-size:16px;line-height:1.42;outline:0}
+.mt h3{display:flex;gap:14px;align-items:baseline;margin:0 -26px;padding:16px 26px;background:var(--deep);color:#fff;font-size:18px;line-height:1.35;font-weight:300}
+.mt h3 b{flex:none;font-size:22px}
+.mt section{padding:18px 0 16px}
+.mt section+section{border-top:1px solid #bbb}
+.mt h4{display:flex;gap:14px;margin:0;font-size:18px;line-height:1.35}
+.mt h4 b{flex:none;align-self:flex-start;min-width:46px;padding:6px 7px;border:var(--bt) solid var(--ink);text-align:center;line-height:1}
+.mt .ca h4 b{background:var(--ca)}
+.mt .sb h4 b{background:var(--sb)}
+.mt h5{margin:14px 0 0 60px;font-size:16px;line-height:1.35;color:var(--c)}
+.mt ul{margin:8px 0 0 60px;padding:0 0 0 18px}
+.mt li{margin:4px 0;text-wrap:pretty}
+.mt li::marker{color:var(--s)}
+.mt .triat{margin:0 -26px;padding-left:26px;padding-right:26px;background:var(--fons)}
+.mt .font{margin:18px 0 0;font-size:14px}
+@media (max-width:700px){
+  .guia.mt{width:calc(100vw - 20px);height:calc(100dvh - 20px)}
+  .guia.mt h2{padding:11px 16px;font-size:21px}
+  .mt nav button{font-size:15px;padding:0 6px}
+  .mt-cos{padding:0 16px 18px}
+  .mt h3,.mt .triat{margin:0 -16px;padding-left:16px;padding-right:16px}
+  .mt h3{font-size:16px}.mt h4{font-size:16.5px;gap:11px}
+  .mt ul,.mt h5{margin-left:0}
+}
+
 @media (max-width:1199px){
   .mapa-cap{padding:26px 16px 0}
   .mapa h2{font-size:36px}
