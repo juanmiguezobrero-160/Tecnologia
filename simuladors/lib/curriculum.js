@@ -235,8 +235,7 @@
         '5.1': "Fer servir simuladors per comprovar que un circuit digital fa el que ha de fer."
       },
       act: [
-        ['Activitat lliurable', 'El procediment, les taules de veritat, la simplificació i els esquemes de portes.', 'Individual', '3.1'],
-        ['Pràctica amb simulador', 'Que el circuit compleixi la taula de veritat i que en corregiu els errors.', 'En parella', '5.1'],
+        ['Activitat lliurable', 'El procediment, les taules de veritat, la simplificació, els esquemes de portes i la comprovació del circuit amb un simulador.', 'Individual', '3.1 5.1'],
         ['Prova escrita', 'Les conversions, les funcions, els mapes de Karnaugh i un problema complet.', 'Individual', '3.1']
       ]
     },
