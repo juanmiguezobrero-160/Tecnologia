@@ -932,7 +932,7 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
   <h3 class="sub" id="a2-op">2.2. Del dibuix pla al volum</h3>
   <div class="grid2">
     <div class="targ"><h4>Extrusió</h4><div class="cos ops2"><svg viewBox="0 0 200 120" role="img" aria-label="Una forma en L que s'estira"><path d="M30 95V35h16v44h30v16z" fill="#f4cccc" stroke="#990000" stroke-width="3"/><path d="M88 66h30m-9-8l9 8-9 8" fill="none" stroke="#000" stroke-width="3"/><path d="M130 105V52h12v41h22v12z" fill="#e06666" stroke="#000" stroke-width="2"/><path d="M130 52l24-24h12l-24 24zM142 52l24-24v41l-24 24zM142 93l24-24h22l-24 24zM164 93l24-24v12l-24 24z" fill="#ea9999" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg><p>Un dibuix pla, que s'anomena <b>perfil</b>, <b>s'estira</b> en línia recta fins que té gruix. Serveix per fer plaques, escaires i caixes.</p></div></div>
-    <div class="targ"><h4>Revolució</h4><div class="cos ops2"><svg viewBox="0 0 200 120" role="img" aria-label="Un perfil que gira al voltant d'un eix"><path d="M30 12v98" stroke="#000" stroke-width="2" stroke-dasharray="8 5"/><path d="M30 98h26l10-66h-8l-9 58H30z" fill="#f4cccc" stroke="#990000" stroke-width="3"/><path d="M88 66h26m-9-8l9 8-9 8" fill="none" stroke="#000" stroke-width="3"/><path d="M126 32l10 66a22 7 0 0 0 44 0l10-66z" fill="#e06666" stroke="#000" stroke-width="2"/><ellipse cx="158" cy="32" rx="32" ry="10" fill="#990000" stroke="#000" stroke-width="2"/></svg><p>Un perfil <b>gira</b> al voltant d'un eix i genera un volum rodó. Serveix per fer gots, rodes i poms.</p></div></div>
+    <div class="targ"><h4>Revolució</h4><div class="cos ops2"><svg viewBox="0 0 200 120" role="img" aria-label="Un perfil que gira al voltant d'un eix"><path d="M30 12v98" stroke="#000" stroke-width="2" stroke-dasharray="8 5"/><path d="M30 98h26l10-66h-8l-9 58H30z" fill="#f4cccc" stroke="#990000" stroke-width="3"/><path d="M88 66h26m-9-8l9 8-9 8" fill="none" stroke="#000" stroke-width="3"/><path d="M126 32l10 66a22 7 0 0 0 44 0l10-66z" fill="#e06666" stroke="#000" stroke-width="2"/><ellipse cx="158" cy="32" rx="32" ry="10" fill="#990000" stroke="#000" stroke-width="2"/></svg><p>Un perfil <b>gira</b> al voltant d'un eix i genera un volum rodó. Serveix per fer tassons, rodes i poms.</p></div></div>
   </div>
   <p class="txt" style="margin-top:14px">En el simulador has de decidir quin perfil i quina operació donen la peça que et demanen. Abans de tocar res, imagina quina forma veuries si tallassis la peça per la meitat. Pots arrossegar la peça per girar-la.</p>
   <div class="lab" id="labRev">
@@ -1359,7 +1359,7 @@ const QZ = {
     ['Què vol dir BY en una llicència Creative Commons?', ['Que has de citar l\'autor', 'Que es pot comprar', 'Que no es pot copiar'], 'Totes les llicències amb BY demanen citar qui ho ha fet.'],
   ],
   a2: [
-    ['Quina operació fa un got a partir d\'un perfil?', ['Revolució', 'Extrusió', 'Laminat'], 'El perfil gira al voltant d\'un eix.'],
+    ['Quina operació fa un tassó a partir d\'un perfil?', ['Revolució', 'Extrusió', 'Laminat'], 'El perfil gira al voltant d\'un eix.'],
     ['Com es fa un forat rodó en un bloc?', ['Restant un cilindre', 'Sumant un cilindre', 'Pintant un cercle'], 'Quan restes un cilindre d\'un bloc, al seu lloc queda un forat rodó.'],
     ['Què és el primer que has de fer si la peça ha d\'encaixar?', ['Mesurar amb el peu de rei', 'Triar el color', 'Laminar'], 'Sense la mida real, el disseny no encaixarà.'],
   ],
@@ -1604,10 +1604,10 @@ function vista3d(cv, o) {
   const PF = [
     ['L', [[4, 0], [30, 0], [30, 7], [11, 7], [11, 34], [4, 34]]],
     ['Mig cercle', arc(16, t => [22 * Math.cos((t - .5) * Math.PI) + (t % 1 ? 0 : 0), 20 + 22 * Math.sin((t - .5) * Math.PI)]).map(([r, z]) => [Math.max(0, r), z])],
-    ['Got', [[0, 0], [15, 0], [21, 38], [18, 38], [12.6, 3.5], [0, 3.5]]],
+    ['Tassó', [[0, 0], [15, 0], [21, 38], [18, 38], [12.6, 3.5], [0, 3.5]]],
     ['Quadrat separat', [[15, 0], [27, 0], [27, 12], [15, 12]]],
   ];
-  const M = [['Fes un <b>got</b>', 2, 1, 'El perfil del got gira al voltant de l\'eix i deixa el buit a dins.'], ['Fes un <b>escaire</b> per aguantar un prestatge', 0, 0, 'La L s\'estira i surt un escaire. L\'amplada és la llargada de l\'extrusió.'], ['Fes una <b>pilota</b>', 1, 1, 'Mig cercle que fa una volta sencera és una esfera.'], ['Fes una <b>anella</b>', 3, 1, 'Com que el perfil està separat de l\'eix, al mig hi queda un forat.']];
+  const M = [['Fes un <b>tassó</b>', 2, 1, 'El perfil del tassó gira al voltant de l\'eix i deixa el buit a dins.'], ['Fes un <b>escaire</b> per aguantar un prestatge', 0, 0, 'La L s\'estira i surt un escaire. L\'amplada és la llargada de l\'extrusió.'], ['Fes una <b>pilota</b>', 1, 1, 'Mig cercle que fa una volta sencera és una esfera.'], ['Fes una <b>anella</b>', 3, 1, 'Com que el perfil està separat de l\'eix, al mig hi queda un forat.']];
   const pob = V => V.map(([r, z]) => `${r * 1.9 + 10} ${84 - z * 1.75}`).join('L');
   $('#reP').innerHTML = PF.map(p => `<button type="button" aria-label="${p[0]}"><svg viewBox="0 0 76 92"><path d="M10 4v84" stroke="#000" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M${pob(p[1])}Z" fill="#e06666" stroke="#990000" stroke-width="2.5"/></svg></button>`).join('');
   const bp = $$('#reP button'), bo = $$('#reO button'), A = llisca('#reA', pinta), mostra3 = vista3d($('#reC'), {a: .6, b: .42, s: 6.6, cy: .53});
