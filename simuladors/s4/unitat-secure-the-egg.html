@@ -651,6 +651,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <li><a href="#a7" data-v="a7"><b class="nn">7</b> Documentar</a></li>
   <li><a href="#a8" data-v="a8"><b class="nn">8</b> Difondre</a></li>
   <li class="sep"><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- INICI -->
@@ -671,8 +672,9 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <h3 class="sub">Les vuit feines d'un projecte</h3>
   <p class="txt">Cada apartat és una feina que fareu amb el vostre dispositiu, en l'ordre en què surten al projecte.</p>
   <ol class="cami" id="cami"></ol>
-  <div class="finals un">
-    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Lliurables del projecte</b>Què s'entrega, com es valora i llista de comprovació.</span></a>
+  <div class="finals">
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Lliurables del projecte</b>Què s'entrega, documents i llista de comprovació.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="callout">Aquesta unitat no té exercicis ni examen. <span>La teoria es demostra al taller: es valora com l'equip aplica cada apartat al projecte de l'ou. <a href="#ll-av">Mira en què es nota</a>.</span></p>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
@@ -1128,7 +1130,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 <!-- LLIURABLES -->
 <section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Lliurables</b> del projecte</h2>
-  <p class="callout">El projecte s'avalua en 4 parts. <span>Les rúbriques completes i les dates d'entrega són a Classroom.</span></p>
+  <p class="callout">El projecte té 4 parts. <span>Les rúbriques completes i les dates d'entrega són a Classroom.</span></p>
   <div class="entr" id="entr"></div>
   <h3 class="sub">Documents per treballar</h3>
   <div class="docs" id="docs"></div>
@@ -1137,6 +1139,13 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <p class="txt">Marca el que l'equip ja compleix. Es guarda en aquest navegador.</p>
   <div class="full1"><div class="prog-b"><i id="chB"></i></div><p class="res" id="chN" style="margin:0" aria-live="polite"></p><div class="checks" id="chL"></div>
     <div class="fila" style="margin:0"><button type="button" class="boto" id="chR">Desmarca-ho tot</button></div></div>
+  <div class="segapt" data-ant="a8" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="secure-the-egg"></div>
   <h3 class="sub" id="ll-av">En què es nota que sabeu treballar en un projecte?</h3>
   <p class="txt">No hi ha examen. El que s'explica a cada apartat <b>es veu mentre treballau</b> i en el que entregau.</p>
   <table class="taula">
@@ -1150,8 +1159,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     <tr><td class="tip"><a href="#a7">7. Documentar</a></td><td>El diari està al dia i la memòria explica tot el procés</td></tr>
     <tr><td class="tip"><a href="#a8">8. Difondre</a></td><td>Tots els membres parlen i saben respondre preguntes</td></tr>
   </table>
-  <div class="curric" id="curriculum" data-unitat="secure-the-egg"></div>
-  <div class="segapt" data-ant="a8" data-seg="inici"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 <p class="peu">Tecnologia - 4t ESO - UdP 1 - Missió <em lang="en">Secure The Egg!</em></p>
 </main>
@@ -1166,8 +1174,8 @@ const eur = x => (+x).toLocaleString('ca-ES', {minimumFractionDigits: 2, maximum
 const CAMI = [['a1', 'Entendre', 'El repte, les fases i com triar el disseny'], ['a2', 'Investigar', 'La caiguda, els materials i les fonts'], ['a3', 'Dibuixar', 'Plànols: vistes, escala i cotes'], ['a4', 'Organitzar', 'Rols, acords, Gantt i Kanban'], ['a5', 'Construir', 'Full de processos, seguretat i proves'], ['a6', 'Pressupostar', 'Quant costa i com es calcula'], ['a7', 'Documentar', 'La memòria tècnica, apartat per apartat'], ['a8', 'Difondre', 'Infografia, presentació i exposició oral']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Entendre', a2: '2. Investigar', a3: '3. Dibuixar', a4: '4. Organitzar', a5: '5. Construir', a6: '6. Pressupostar', a7: '7. Documentar', a8: '8. Difondre', lliurables: 'Lliurables'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Entendre', a2: '2. Investigar', a3: '3. Dibuixar', a4: '4. Organitzar', a5: '5. Construir', a6: '6. Pressupostar', a7: '7. Documentar', a8: '8. Difondre', lliurables: 'Lliurables', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {

@@ -799,6 +799,7 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
   <li><a href="#a6" data-v="a6"><b class="nn">6</b> Tall làser</a></li>
   <li class="sep"><a href="#repte" data-v="repte"><span class="emo ic" aria-hidden="true">🏁</span> Repte</a></li>
   <li><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- ================= INICI ================= -->
@@ -821,6 +822,7 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
   <div class="finals">
     <a class="final" href="#repte"><span class="emo" aria-hidden="true">🏁</span><span><b>Repte: una peça que resolgui un problema</b>Tres encàrrecs i tres itineraris per triar.</span></a>
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>8 exercicis curts amb resposta.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">La imatge de la portada està creada amb IA.</p>
 </section>
@@ -1245,8 +1247,14 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Justifica les respostes i després compara-les amb la proposta.</span></p>
   <div data-exs="repas:1-8"></div>
-  <div class="curric" id="curriculum" data-unitat="disseny-fabricacio-digital"></div>
-  <div class="segapt" data-ant="repte" data-seg="inici"></div>
+  <div class="segapt" data-ant="repte" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="disseny-fabricacio-digital"></div>
+  <div class="segapt" data-ant="repas" data-seg="inici"></div>
 </section>
 
 <details class="credits"><summary>Crèdits i fonts</summary>
@@ -1398,8 +1406,8 @@ const JOCS = {
 /* ---------- Vistes ---------- */
 const CAMI = [['a1', 'De la idea a la peça', 'Fases, formats i llicències'], ['a2', 'Dissenyar en 3D', 'Extrusió, revolució, sumar i restar'], ['a3', 'Impressió 3D', 'La màquina, el laminador i els errors'], ['a4', 'Filaments', 'PLA, PETG, TPU, ABS i ASA'], ['a5', 'Regles de disseny', 'Voladissos, orientació i encaixos'], ['a6', 'Tall làser', 'Materials, ranures i seguretat']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repte', 'repas'];
-const TITOL = {inici: 'Portada', a1: '1. De la idea a la peça', a2: '2. Dissenyar en 3D', a3: '3. Impressió 3D', a4: '4. Filaments', a5: '5. Regles de disseny', a6: '6. Tall làser', repte: '🏁 Repte', repas: '🔁 Repàs'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repte', 'repas', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. De la idea a la peça', a2: '2. Dissenyar en 3D', a3: '3. Impressió 3D', a4: '4. Filaments', a5: '5. Regles de disseny', a6: '6. Tall làser', repte: '🏁 Repte', repas: '🔁 Repàs', avaluacio: '📊 Avaluació'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1756,7 +1764,7 @@ function vista3d(cv, o) {
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js" data-fotos="unitat-disseny-fabricacio-digital/" data-sense="repas"></script>
+<script src="../lib/unitat.js" data-fotos="unitat-disseny-fabricacio-digital/" data-sense="repas avaluacio"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>

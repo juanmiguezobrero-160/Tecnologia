@@ -1,5 +1,6 @@
-/* Criteris d'avaluació i sabers bàsics de cada unitat, al final de l'última vista.
-   A la unitat:  <div class="curric" id="curriculum" data-unitat="electronica-analogica"></div>
+/* Apartat «Avaluació» de cada unitat (vista avaluacio): criteris, activitats que s'avaluen i sabers bàsics.
+   Cada criteri surt una sola vegada, amb les activitats que l'avaluen.
+   A la unitat:  <div class="avalua" id="curriculum" data-unitat="electronica-analogica"></div>
                  <script src="../lib/curriculum.js"></script>  (després de l'script de la unitat)
    Els textos són els del currículum (Decret 42/2025). Els criteris i els codis SB són els de la programació didàctica.
    Sabers agrupats per codi; cada un: [text oficial, on es treballa, aclariment]. «On» són vistes de la unitat separades per espais. */
@@ -338,34 +339,27 @@
     }
   };
   const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
-  const caixa = document.querySelector('.curric[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
+  const caixa = document.querySelector('.avalua[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
   if (!u) return;
-  const av = AVALUACIO[caixa.dataset.unitat], quadre = document.createElement('section');
-  const marques = l => l.split(' ').map(c => `<b class="av-ca">CA ${c}</b>`).join(' ');
-  quadre.className = 'avalua'; quadre.id = 'avaluacio';
-  quadre.innerHTML = `<h3>📝 Com s'avalua aquesta unitat?</h3>
-    <h4>Què has de saber fer</h4>
-    <ul>${u.ca.map(c => `<li>${marques(c)}<span>${av.dem[c]}</span></li>`).join('')}</ul>
-    <h4>Amb què s'avalua</h4>
-    <table><thead><tr><th>Activitat</th><th>Què es valora</th><th>Com</th><th>Criteris</th></tr></thead>
-      <tbody>${av.act.map(([n, q, e, c]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td><td>${marques(c)}</td></tr>`).join('')}</tbody></table>
+  const av = AVALUACIO[caixa.dataset.unitat];
+  const llista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
+  const amb = c => llista(av.act.filter(a => a[3].split(' ').includes(c)).map(a => a[0][0].toLowerCase() + a[0].slice(1)));
+  const on = s => llista(s.split(' ').map(v => `<a href="#${v}">${NOM[v] || v.slice(1)}</a>`));
+  /* Si l'únic saber d'un bloc té el mateix text que el títol del bloc, només s'escriu una vegada */
+  const net = t => t.toLowerCase().replace(/[^\p{L}]/gu, '');
+  const fila = (t, v, n) => `<tr><td>${t}${n ? ` <small>${n}</small>` : ''}</td><td>${on(v)}</td></tr>`;
+  const bloc = ([c, l]) => l.length === 1 && net(SB[c]) === net(l[0][0])
+    ? fila(`<b>SB.${c}</b> ${SB[c]}`, l[0][1], l[0][2])
+    : `<tr><th colspan="2" scope="rowgroup"><b>SB.${c}</b> ${SB[c]}</th></tr>` + l.map(x => fila(...x)).join('');
+  caixa.innerHTML = `<h3 class="sub">Què has de saber fer?</h3>
+    <ul>${u.ca.map(c => `<li><b class="av-ca">CA ${c}</b><div>${av.dem[c]}<small><b>Criteri oficial:</b> ${CA[c]}</small><small><b>S'avalua amb:</b> ${amb(c)}.</small></div></li>`).join('')}</ul>
+    <h3 class="sub">Amb què s'avalua?</h3>
+    <table class="av-act"><thead><tr><th>Activitat</th><th>Què es valora?</th><th>Com es fa?</th></tr></thead>
+      <tbody>${av.act.map(([n, q, e]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td></tr>`).join('')}</tbody></table>
     ${av.nota ? `<p>${av.nota}</p>` : ''}
-    <p>Els percentatges de la nota són als criteris de qualificació de la matèria, a Classroom.</p>`;
-  caixa.before(quadre);
-  const enllac = v => `<a href="#${v}">${NOM[v] || v.slice(1)}</a>`;
-  const on = s => { const l = s.split(' ').map(enllac); return l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0]; };
-  caixa.innerHTML = `<h3>Criteris d'avaluació i sabers bàsics</h3>
-    <ul class="cur-ca">${u.ca.map(c => `<li><b>CA ${c}</b><span>${CA[c]}</span></li>`).join('')}</ul>
-    <details><summary>Sabers bàsics que es treballen a la unitat</summary>
-      <table><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead>
-      <tbody>${Object.entries(u.sb).map(([c, l]) => `<tr><th colspan="2" scope="rowgroup"><b>SB.${c}</b> ${SB[c]}</th></tr>` + l.map(([t, v, n]) => `<tr><td>${t}${n ? ` <small>${n}</small>` : ''}</td><td>${on(v)}</td></tr>`).join('')).join('')}</tbody></table>
-    </details>
-    <p>Currículum de les Illes Balears, Decret 42/2025.</p>`;
-  /* En imprimir la pàgina, la llista de sabers surt oberta */
-  const det = caixa.querySelector('details');
-  let obert = false;
-  addEventListener('beforeprint', () => { obert = det.open; det.open = true; });
-  addEventListener('afterprint', () => { det.open = obert; document.body.classList.remove('imp-iti'); });
-  /* El botó d'imprimir l'itinerari només treu el full de l'alumnat, sense aquest apartat */
-  document.addEventListener('click', e => { if (e.target.closest('#itiP')) document.body.classList.add('imp-iti'); }, true);
+    <p>Els percentatges de la nota són als criteris de qualificació de la matèria, a Classroom.</p>
+    <h3 class="sub">Quins sabers bàsics es treballen?</h3>
+    <table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead>
+      <tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table>
+    <p class="av-font">Currículum de les Illes Balears, Decret 42/2025.</p>`;
 })();

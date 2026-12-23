@@ -2,10 +2,10 @@
    capçalera de cada apartat i menú. Es carrega al final del <body>, després de l'script de la unitat:
    <script src="../lib/unitat.js" data-fotos="unitat-nom/"></script>
    Fotos: unitat-nom/cap-inici.jpg (1200x760) i unitat-nom/cap-<vista>.jpg (880x440).
-   Les vistes que no surten a data-sense="repas lliurables" han de tenir foto. */
+   Les vistes que no surten a data-sense="repas lliurables avaluacio" han de tenir foto. */
 (() => {
   const dades = document.currentScript.dataset, base = dades.fotos;
-  const sense = (dades.sense || 'repas lliurables').split(' ');
+  const sense = (dades.sense || 'repas lliurables avaluacio').split(' ');
   const crea = (tag, classe, html) => { const e = document.createElement(tag); if (classe) e.className = classe; if (html) e.innerHTML = html; return e; };
   const foto = v => { const i = crea('img'); i.src = `${base}cap-${v}.jpg`; i.alt = ''; i.width = 880; i.height = 440; return i; };
 

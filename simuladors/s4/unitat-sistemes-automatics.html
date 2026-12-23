@@ -614,6 +614,7 @@ button{color:var(--ink)}
   <li><a href="#a6" data-v="a6"><b class="nn">6</b> Projectes</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurable</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
 </ul></nav>
 
 <!-- INICI -->
@@ -636,6 +637,7 @@ button{color:var(--ink)}
   <div class="finals">
     <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>10 exercicis amb resultat per preparar la prova.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitat lliurable</b>L'aula bioclimàtica: itineraris Bàsic, Intermedi i Avançat.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -1016,8 +1018,14 @@ button{color:var(--ink)}
   <div class="nopr">
     <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos"><ol class="claus"><li>Escriu la <b>fórmula</b> abans de substituir.</li><li>Passa les dades a les <b>unitats del SI</b> (ms a s, cm a m...).</li><li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li><li>Prova cada programa al <b>simulador</b> de MakeCode amb els valors límit.</li></ol></div></div>
   </div>
-  <div class="curric" id="curriculum" data-unitat="sistemes-automatics"></div>
-  <div class="segapt" data-ant="repas" data-seg="inici"></div>
+  <div class="segapt" data-ant="repas" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> Avaluació</h2>
+  <div class="avalua" id="curriculum" data-unitat="sistemes-automatics"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 <p class="peu">Tecnologia - 4t ESO - UdP 6 - Sistemes de control i programació</p>
 </main>
@@ -1149,8 +1157,8 @@ const ITI = {
 const CAMI = [['a1', 'Automatismes', 'Automatisme i robot. Sensor, controlador i actuador'], ['a2', 'Llaç obert i tancat', 'Consigna, error, realimentació i histèresi'], ['a3', 'Sensors i actuadors', 'Digitals i analògics, ultrasons i servomotors'], ['a4', 'La placa micro:bit', 'Parts de la placa i connexió de components'], ['a5', 'MakeCode', 'Blocs, esdeveniments, condicionals i variables'], ['a6', 'Projectes de control', 'Diagrames de flux, ràdio i internet de les coses']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables'];
-const TITOL = {inici: 'Portada', a1: '1. Automatismes', a2: '2. Llaç obert i tancat', a3: '3. Sensors i actuadors', a4: '4. La placa micro:bit', a5: '5. MakeCode', a6: '6. Projectes de control', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repas', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Automatismes', a2: '2. Llaç obert i tancat', a3: '3. Sensors i actuadors', a4: '4. La placa micro:bit', a5: '5. MakeCode', a6: '6. Projectes de control', repas: 'Exercicis de repàs', lliurables: 'Activitat lliurable', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
