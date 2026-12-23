@@ -146,7 +146,7 @@
       sb: {C2: [['Introducció a la intel·ligència artificial: aplicacions bàsiques.', 'a1 a2 a3']]}
     },
     'tecnologia-sostenible': {
-      ca: ['5.1', '6.2'],
+      ca: ['2.1', '5.1', '6.2'],
       sb: {
         A2: [
           ["Cicle de vida d'un producte.", 'a2'],
@@ -163,10 +163,13 @@
       }
     },
     'ciutats-segle-xxi': {
-      ca: ['3.2', '6.2'],
+      ca: ['3.2', '6.2', '6.3'],
       sb: {D3: [
         ["Relació de mobilitat entre el moviment de les persones i els productes d'un lloc a un altre, incloent-hi diferents tipus de vehicles, infraestructures i tecnologies associades, com també l'impacte sobre la societat i l'economia.", 'a2'],
         ["Ús eficient i responsable de recursos energètics i materials, per minimitzar l'impacte ambiental i promoure solucions com els transports nets (elèctrics, híbrids, etc.) i el foment del transport públic o altres alternatives sostenibles.", 'a2']
+      ], D4: [
+        ['Col·laboració en projectes tecnològics a través de plataformes obertes, on qualsevol persona pot contribuir, compartir coneixements i desenvolupar solucions.', 'a3'],
+        ["Aplicació dels coneixements tecnològics en activitats de voluntariat per millorar la comunitat, com ara l'ensenyament de competències digitals o la creació de solucions tecnològiques que responguin a necessitats socials (Objectius de Desenvolupament Sostenible).", 'a3']
       ]}
     },
     'robosub': {
@@ -221,56 +224,118 @@
       },
       act: [
         ['Exercicis lliurables', "La identificació dels components, els esquemes, els càlculs i la justificació.", 'Individual', '3.1'],
-        ['Pràctiques de muntatge de circuits', "La interpretació de l'esquema, les connexions, la seguretat i la correcció d'errors.", 'En equip i individual', '2.2 3.1'],
+        ['Pràctiques de muntatge de circuits', "La interpretació de l'esquema, les connexions, la seguretat i la correcció d'errors. Inclou un circuit simulat.", 'En equip i individual', '2.2 3.1 5.1'],
         ['Prova escrita', "Els components, la simbologia, els càlculs i l'explicació del funcionament dels circuits.", 'Individual', '3.1']
       ]
     },
-    'electronica-digital': {dem: {
-      '3.1': "Expressar un problema amb taules de veritat, funcions lògiques i esquemes de portes, amb els símbols correctes.",
-      '5.1': "Fer servir simuladors per comprovar que un circuit digital fa el que ha de fer."
-    }},
-    'pneumatica-hidraulica': {dem: {
-      '3.1': "Interpretar i dibuixar esquemes pneumàtics i hidràulics amb la simbologia i el vocabulari tècnic.",
-      '4.1': "Dissenyar i simular circuits que facin una tasca, i calcular-ne les pressions, les forces i els cabals."
-    }},
-    'sistemes-automatics': {dem: {
-      '4.1': "Dissenyar, programar i provar un sistema de control amb sensors i actuadors.",
-      '5.1': "Fer servir l'editor i el simulador de MakeCode per resoldre un problema amb autonomia.",
-      '6.1': "Valorar l'impacte del sistema i triar solucions responsables, sostenibles i accessibles."
-    }},
-    'robotica': {dem: {
-      '4.1': "Explicar les parts d'un robot, calcular-ne els moviments i programar-lo perquè faci una tasca.",
-      '5.1': "Fer servir simuladors i eines de programació per resoldre reptes amb autonomia."
-    }},
-    'disseny-fabricacio-digital': {dem: {
-      '1.1': "Detectar una necessitat del teu entorn i idear un objecte que la resolgui.",
-      '1.2': "Treballar en equip, provar la peça i millorar-la a partir dels resultats.",
-      '1.3': "Planificar el projecte i comparar diferents idees abans de decidir.",
-      '2.2': "Dissenyar una peça en 3D i preparar-la per fabricar-la amb la impressora o la talladora làser.",
-      '6.1': "Triar el material i el disseny per gastar menys, reparar millor i generar menys residus.",
-      '6.3': "Valorar com ajuden els dissenys compartits i els projectes amb finalitat social."
-    }},
-    'robosub': {dem: {
-      '1.2': "Treballar en equip durant tot el projecte i millorar el robot després de cada prova.",
-      '1.3': "Planificar les tasques i justificar les decisions del disseny.",
-      '2.2': "Construir el xassís, el sistema motriu i la caixa de control amb les tècniques adequades.",
-      '3.1': "Documentar el robot amb esquemes i vocabulari tècnic.",
-      '3.2': "Presentar el robot amb claredat i dins del temps previst.",
-      '4.1': "Connectar, programar i controlar el robot perquè superi les proves.",
-      '6.1': "Aprofitar els materials i treballar amb seguretat al taller i a la piscina."
-    }},
-    'intelligencia-artificial': {dem: {
-      '4.1': "Explicar com un sistema automàtic pren decisions a partir de regles o de dades.",
-      '4.2': "Fer servir la intel·ligència artificial amb sentit crític i ètic, i comprovar-ne les respostes."
-    }},
-    'tecnologia-sostenible': {dem: {
-      '5.1': "Resoldre problemes d'energia i de materials amb simuladors i eines digitals.",
-      '6.2': "Analitzar com ajuden l'estalvi d'energia i les energies netes a cuidar l'entorn."
-    }},
-    'ciutats-segle-xxi': {dem: {
-      '3.2': "Presentar una proposta per millorar la ciutat amb claredat i un llenguatge inclusiu.",
-      '6.2': "Analitzar els beneficis de l'arquitectura bioclimàtica i del transport ecològic."
-    }}
+    'electronica-digital': {
+      dem: {
+        '3.1': "Expressar un problema amb taules de veritat, funcions lògiques i esquemes de portes, amb els símbols correctes.",
+        '5.1': "Fer servir simuladors per comprovar que un circuit digital fa el que ha de fer."
+      },
+      act: [
+        ['Activitat lliurable', 'El procediment, les taules de veritat, la simplificació i els esquemes de portes.', 'Individual', '3.1'],
+        ['Pràctica amb simulador', 'Que el circuit compleixi la taula de veritat i que en corregiu els errors.', 'En parella', '5.1'],
+        ['Prova escrita', 'Les conversions, les funcions, els mapes de Karnaugh i un problema complet.', 'Individual', '3.1']
+      ]
+    },
+    'pneumatica-hidraulica': {
+      dem: {
+        '3.1': "Interpretar i dibuixar esquemes pneumàtics i hidràulics amb la simbologia i el vocabulari tècnic.",
+        '4.1': "Dissenyar i simular circuits que facin una tasca, i calcular-ne les pressions, les forces i els cabals."
+      },
+      act: [
+        ['Activitats lliurables', "L'explicació dels circuits, la simbologia, els càlculs i les unitats.", 'Individual', '3.1'],
+        ['Pràctica amb simulador', 'Que el circuit faci la seqüència demanada i que en corregiu els errors.', 'En parella', '4.1'],
+        ['Prova escrita', "La pressió, el principi de Pascal, el cabal i la interpretació d'un circuit.", 'Individual', '3.1']
+      ]
+    },
+    'sistemes-automatics': {
+      dem: {
+        '4.1': "Dissenyar, programar i provar un sistema de control amb sensors i actuadors.",
+        '5.1': "Fer servir l'editor i el simulador de MakeCode per resoldre un problema amb autonomia.",
+        '6.1': "Valorar l'impacte del sistema i triar solucions responsables, sostenibles i accessibles."
+      },
+      act: [
+        ['Muntatge amb micro:bit', "Les connexions, el programa, el funcionament i la correcció d'errors.", 'En parella', '4.1 5.1'],
+        ["Activitat lliurable «L'aula bioclimàtica»", "El disseny del sistema, els càlculs, el programa i l'energia que estalvia.", 'Individual', '4.1 6.1'],
+        ['Prova escrita', "El llaç obert i el tancat, els sensors i actuadors, i la interpretació d'un programa.", 'Individual', '4.1']
+      ]
+    },
+    'robotica': {
+      dem: {
+        '4.1': "Explicar les parts d'un robot, calcular-ne els moviments i programar-lo perquè faci una tasca.",
+        '5.1': "Fer servir simuladors i eines de programació per resoldre reptes amb autonomia."
+      },
+      act: [
+        ['Repte de programació amb mBot2', "Que el robot faci la tasca, l'ús dels sensors, la claredat del programa i les millores.", 'En parella', '4.1 5.1'],
+        ['Activitat lliurable «Un rover a Mart»', 'Les parts del robot, els càlculs de moviment i la justificació.', 'Individual', '4.1']
+      ]
+    },
+    'disseny-fabricacio-digital': {
+      dem: {
+        '1.1': "Detectar una necessitat del teu entorn i idear un objecte que la resolgui.",
+        '1.2': "Treballar en equip, provar la peça i millorar-la a partir dels resultats.",
+        '1.3': "Planificar el projecte i comparar diferents idees abans de decidir.",
+        '2.2': "Dissenyar una peça en 3D i preparar-la per fabricar-la amb la impressora o la talladora làser.",
+        '6.1': "Triar el material i el disseny per gastar menys, reparar millor i generar menys residus.",
+        '6.3': "Valorar com ajuden els dissenys compartits i els projectes amb finalitat social."
+      },
+      act: [
+        ['Peça fabricada', 'El disseny en CAD, el material i el laminat, el funcionament i el residu generat.', 'En equip', '2.2 6.1'],
+        ['Fitxa del producte', 'La necessitat detectada, les idees comparades, les mesures i la llicència per compartir-la.', 'En equip', '1.1 1.3 6.3'],
+        ["Treball a l'aula-taller", "La cooperació, les millores després de la prova i l'ús segur de les màquines.", 'Individual', '1.2 6.1']
+      ]
+    },
+    'robosub': {
+      dem: {
+        '1.2': "Treballar en equip durant tot el projecte i millorar el robot després de cada prova.",
+        '1.3': "Planificar les tasques i justificar les decisions del disseny.",
+        '2.2': "Construir el xassís, el sistema motriu i la caixa de control amb les tècniques adequades.",
+        '3.1': "Documentar el robot amb esquemes i vocabulari tècnic.",
+        '3.2': "Presentar el robot amb claredat i dins del temps previst.",
+        '4.1': "Connectar, programar i controlar el robot perquè superi les proves.",
+        '6.1': "Aprofitar els materials i treballar amb seguretat al taller i a la piscina."
+      },
+      act: [
+        ['Robot i proves', "La qualitat del muntatge, la flotabilitat, el control, el programa i l'aprofitament dels materials.", 'En equip', '2.2 4.1 6.1'],
+        ['Memòria breu', 'La planificació, la justificació del disseny, els esquemes i el vocabulari tècnic.', 'En equip', '1.3 3.1'],
+        ['Presentació de 5 minuts', 'La claredat, la gestió del temps i la teva intervenció.', 'Individual', '3.2'],
+        ["Treball a l'aula-taller", "La participació, la cooperació i l'ús segur de les eines.", 'Individual', '1.2 6.1']
+      ]
+    },
+    'intelligencia-artificial': {
+      dem: {
+        '4.1': "Explicar com un sistema automàtic pren decisions a partir de regles o de dades.",
+        '4.2': "Fer servir la intel·ligència artificial amb sentit crític i ètic, i comprovar-ne les respostes."
+      },
+      act: [
+        ["Pràctica d'entrenament d'un model", "La qualitat de les dades, les proves, la resposta del sistema i l'explicació dels errors.", 'En parella', '4.1 4.2'],
+        ['Debat «Projecte Aura»', 'Els arguments amb dades i fonts, el sentit crític i ètic, i la rèplica.', 'Individual', '4.2']
+      ]
+    },
+    'tecnologia-sostenible': {
+      dem: {
+        '2.1': "Analitzar un producte: quina necessitat resol, el seu cicle de vida i com es pot millorar.",
+        '5.1': "Resoldre problemes d'energia i de materials amb simuladors i eines digitals.",
+        '6.2': "Analitzar com ajuden l'estalvi d'energia i les energies netes a cuidar l'entorn."
+      },
+      act: [
+        ['Activitat lliurable «El racó de reparació»', "Els càlculs d'energia, l'ús d'eines digitals i les decisions justificades.", 'Individual', '5.1 6.2'],
+        ["Anàlisi d'un producte, en una pàgina", "La necessitat que resol, el cicle de vida, l'impacte i una millora.", 'En parella', '2.1']
+      ]
+    },
+    'ciutats-segle-xxi': {
+      dem: {
+        '3.2': "Presentar una proposta per millorar la ciutat amb claredat i un llenguatge inclusiu.",
+        '6.2': "Analitzar els beneficis de l'arquitectura bioclimàtica i del transport ecològic.",
+        '6.3': "Valorar com un projecte tecnològic pot ajudar la gent del barri."
+      },
+      act: [
+        ['Activitat lliurable «El casal del barri»', "L'edifici, el transport, els càlculs i les decisions justificades.", 'Individual', '6.2'],
+        ["Presentació breu d'una millora per al barri", 'La claredat, el temps, el llenguatge inclusiu i la utilitat per a la comunitat.', 'En equip, amb nota individual', '3.2 6.3']
+      ]
+    }
   };
   const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
   const caixa = document.querySelector('.curric[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
@@ -282,9 +347,8 @@
     <h4>Què has de saber fer</h4>
     <ul>${u.ca.map(c => `<li>${marques(c)}<span>${av.dem[c]}</span></li>`).join('')}</ul>
     <h4>Amb què s'avalua</h4>
-    ${av.act ? `<table><thead><tr><th>Activitat</th><th>Què es valora</th><th>Com</th><th>Criteris</th></tr></thead>
-      <tbody>${av.act.map(([n, q, e, c]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td><td>${marques(c)}</td></tr>`).join('')}</tbody></table>`
-      : "<p>Les activitats avaluables d'aquesta unitat encara s'han de concretar. Les tindràs a Classroom a l'inici de la unitat.</p>"}
+    <table><thead><tr><th>Activitat</th><th>Què es valora</th><th>Com</th><th>Criteris</th></tr></thead>
+      <tbody>${av.act.map(([n, q, e, c]) => `<tr><th scope="row">${n}</th><td>${q}</td><td>${e}</td><td>${marques(c)}</td></tr>`).join('')}</tbody></table>
     ${av.nota ? `<p>${av.nota}</p>` : ''}
     <p>Els percentatges de la nota són als criteris de qualificació de la matèria, a Classroom.</p>`;
   caixa.before(quadre);
