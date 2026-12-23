@@ -593,6 +593,7 @@ button{color:var(--ink)}
 #guiaUl .gesq,#guiaReg .gesq{background-image:none}
 .exl{display:grid;grid-template-columns:minmax(0,1fr)}.exl.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.exl.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -622,7 +623,7 @@ button{color:var(--ink)}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Sistemes de&nbsp;control</b> i&nbsp;programació</h2>
-      <p class="callout">Una porta que s'obre quan t'hi acostes, un llum que s'encén quan fa fosca, una calefacció que s'atura sola. <span>En aquesta unitat descobriràs com una màquina mesura el que passa, decideix i actua, i programaràs els teus propis sistemes de control amb la placa micro:bit.</span></p>
+      <p class="callout">Hi ha portes que s'obren quan t'hi acostes, llums que s'encenen quan es fa fosc i calefaccions que s'aturen totes soles. Com ho saben? <span>En aquesta unitat descobriràs com una màquina mesura el que passa, decideix què ha de fer i actua. També programaràs els teus propis sistemes de control amb la placa micro:bit.</span></p>
       <div class="ordre">
         <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
@@ -654,17 +655,18 @@ button{color:var(--ink)}
 
   <h3 class="sub" id="a1-ar">1.1. Automatisme o robot?</h3>
   <div class="grid2">
-    <div class="targ"><h4>Automatisme</h4><div class="cos"><p>Mecanisme o màquina que fa <b>una tasca concreta</b>. El seu funcionament <b>no es pot modificar</b> fàcilment: per canviar-lo hauríem de canviar el circuit o el mecanisme.</p><p class="mini"><b>Exemple:</b> l'interruptor crepuscular d'un fanal o la cisterna del vàter.</p></div></div>
-    <div class="targ"><h4>Robot</h4><div class="cos"><p>Màquina automàtica <b>programable</b>, capaç de <b>captar informació</b> del seu entorn, <b>processar-la</b> i <b>actuar</b> en conseqüència. Per canviar-ne la tasca basta canviar el <b>programa</b>.</p><p class="mini"><b>Exemple:</b> un robot aspirador o un braç robòtic d'una fàbrica.</p></div></div>
+    <div class="targ"><h4>Automatisme</h4><div class="cos"><p>És un mecanisme o una màquina que fa sempre <b>una tasca concreta</b>. El seu funcionament <b>no es pot modificar</b> fàcilment. Si volem que faci una altra cosa, hem de canviar-ne el circuit o les peces.</p><p class="mini"><b>Exemple:</b> la cisterna del vàter. Una boia puja amb l'aigua i tanca l'aixeta quan és plena. No sap fer res més.</p></div></div>
+    <div class="targ"><h4>Robot</h4><div class="cos"><p>És una màquina automàtica <b>programable</b>. Pot <b>captar informació</b> del seu entorn, <b>processar-la</b> i <b>actuar</b> segons el que ha detectat. Si volem que faci una altra tasca, basta canviar-ne el <b>programa</b>.</p><p class="mini"><b>Exemple:</b> un braç robòtic d'una fàbrica. Avui pot soldar i demà, amb un altre programa, pot pintar.</p></div></div>
   </div>
-  <p class="nota">Els robots els treballaràs a fons a la <b>UdP 7 - Fonaments de robòtica</b>. Aquí aprendràs la base que comparteixen tots: mesurar, decidir i actuar.</p>
+  <p class="nota">Els robots s'estudien a fons a la <b>UdP 7 - Fonaments de robòtica</b>. En aquesta unitat veuràs el que tenen en comú tots els sistemes de control: mesuren, decideixen i actuen.</p>
+  <p class="txt"><b>Per què automatitzam una tasca?</b> Una màquina pot repetir la mateixa feina moltes hores sense cansar-se i sempre de la mateixa manera. També pot fer tasques perilloses, com treballar amb peces molt calentes, i pot estalviar energia, perquè només engega un aparell quan fa falta. Però també té inconvenients: s'ha d'invertir en la instal·lació, necessita manteniment i, si falla un sensor, pot prendre una decisió equivocada.</p>
 
   <h3 class="sub" id="a1-pa">1.2. Les tres parts d'un sistema de control</h3>
-  <p class="txt">Un sistema de control funciona de manera semblant al cos humà: els <b>sentits</b> capten el que passa, el <b>cervell</b> decideix i els <b>músculs</b> actuen.</p>
+  <p class="txt">Un sistema de control funciona de manera semblant al nostre cos. Imagina que toques una olla calenta. La <b>pell</b> nota la calor, el <b>sistema nerviós</b> decideix que has d'enretirar la mà i els <b>músculs</b> la mouen. En una màquina, aquestes tres feines les fan els sensors, el controlador i els actuadors.</p>
   <div class="grid3">
-    <div class="targ"><h4>1. Sensors - entrada</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-sensor.jpg" alt="Sensor d'ultrasons (imatge creada amb IA)" width="700" height="335" style="object-fit:cover;padding:0"></figure><div class="cos"><p>Són els <b>sentits</b>. Detecten una <b>magnitud</b> (llum, temperatura, distància...) i la converteixen en un <b>senyal elèctric</b>.</p></div></div>
-    <div class="targ"><h4>2. Controlador - procés</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-controlador.jpg" alt="Placa micro:bit (imatge creada amb IA)" width="640" height="306" style="object-fit:cover;padding:0"></figure><div class="cos"><p>És el <b>cervell</b>. Rep la informació dels sensors, la <b>processa</b> segons un programa i <b>dona ordres</b>.</p></div></div>
-    <div class="targ"><h4>3. Actuadors - sortida</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-actuador.jpg" alt="Servomotor que mou una barrera (imatge creada amb IA)" width="720" height="345" style="object-fit:cover;padding:0"></figure><div class="cos"><p>Són els <b>músculs</b>. Transformen l'energia elèctrica en una <b>acció física</b>: llum, moviment, so o calor.</p></div></div>
+    <div class="targ"><h4>1. Sensors - entrada</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-sensor.jpg" alt="Sensor d'ultrasons (imatge creada amb IA)" width="700" height="335" style="object-fit:cover;padding:0"></figure><div class="cos"><p>Fan la feina dels <b>sentits</b>. Detecten una <b>magnitud</b>, com la llum, la temperatura o la distància, i la converteixen en un <b>senyal elèctric</b>.</p></div></div>
+    <div class="targ"><h4>2. Controlador - procés</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-controlador.jpg" alt="Placa micro:bit (imatge creada amb IA)" width="640" height="306" style="object-fit:cover;padding:0"></figure><div class="cos"><p>Fa la feina del <b>cervell</b>. Rep la informació dels sensors, la <b>processa</b> segons un programa i <b>dona ordres</b> als actuadors.</p></div></div>
+    <div class="targ"><h4>3. Actuadors - sortida</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/f-actuador.jpg" alt="Servomotor que mou una barrera (imatge creada amb IA)" width="720" height="345" style="object-fit:cover;padding:0"></figure><div class="cos"><p>Fan la feina dels <b>músculs</b>. Transformen l'energia elèctrica en una <b>acció física</b>: llum, moviment, so o calor.</p></div></div>
   </div>
   <div class="lab" id="labCad">
     <div class="esc"><svg id="svgCad" viewBox="0 0 520 330" role="img" aria-label="Cadena sensor, controlador i actuador d'un sistema automàtic"></svg></div>
@@ -678,17 +680,18 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a1-mi">1.3. El controlador: del cablejat al programa</h3>
-  <p class="txt">Els primers sistemes de control eren <b>cablejats</b>: el funcionament depenia de com estaven connectats els components (relés, transistors, portes lògiques). Per canviar-lo calia tornar a cablejar. Amb els <b>sistemes de control programat</b> només cal canviar les <b>instruccions</b> que té guardades a la memòria.</p>
+  <p class="txt">Els primers sistemes de control eren <b>cablejats</b>. El que feia la màquina depenia de com estaven connectats els components, com ara relés, transistors o portes lògiques. Si volíem canviar-ne el funcionament, havíem de desmuntar el circuit i tornar-lo a connectar. En un <b>sistema de control programat</b>, en canvi, les connexions són les mateixes i només cal canviar les <b>instruccions</b> que hi ha guardades a la memòria.</p>
   <div class="grid2">
-    <div class="targ"><h4>Microcontrolador</h4><div class="cos"><p>És un <b>circuit integrat programable</b> que reuneix en un sol xip les parts bàsiques d'un ordinador: <b>unitat de procés</b>, <b>memòria</b> i <b>entrades i sortides</b>. N'hi ha dins rentadores, comandaments, despertadors i cotxes.</p></div></div>
-    <div class="targ"><h4>Placa controladora</h4><div class="cos"><p>És la placa on va muntat el microcontrolador. Porta els <b>connectors (pins)</b>, l'alimentació i la connexió amb l'ordinador, i així hi podem connectar sensors i actuadors.</p></div></div>
+    <div class="targ"><h4>Microcontrolador</h4><div class="cos"><p>És un <b>circuit integrat programable</b> que reuneix en un sol xip les parts bàsiques d'un ordinador: <b>unitat de procés</b>, <b>memòria</b> i <b>entrades i sortides</b>. N'hi ha dins les rentadores, els comandaments a distància, els despertadors i els cotxes.</p></div></div>
+    <div class="targ"><h4>Placa controladora</h4><div class="cos"><p>És la placa on va muntat el microcontrolador. Té uns contactes metàl·lics, els <b>pins</b>, que serveixen per connectar-hi sensors i actuadors. També inclou l'alimentació i la connexió amb l'ordinador.</p></div></div>
   </div>
   <div class="figs">
     <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-microbit.jpg" alt="Placa micro:bit vista de davant" loading="lazy"><figcaption>micro:bit, la que farem servir</figcaption></figure>
     <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-arduino.jpg" alt="Placa Arduino" loading="lazy"><figcaption>Arduino</figcaption></figure>
     <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/p-esp32.jpg" alt="Placa ESP32" loading="lazy"><figcaption>ESP32</figcaption></figure>
   </div>
-  <p class="nota">A la indústria, les màquines es controlen amb un <b>PLC</b> (autòmat programable): fa la mateixa feina que una placa, però està preparat per treballar moltes hores en ambients amb pols, vibracions i calor.</p>
+  <p class="txt"><b>És el mateix que un ordinador?</b> S'assemblen, però no serveixen per al mateix. Un ordinador pot executar molts programes diferents alhora i té molta memòria. Un microcontrolador té molta menys memòria i sol executar <b>un sol programa</b>, que es repeteix mentre té energia. A canvi, és petit, barat i gasta molt poc. Per això és ideal per controlar un aparell concret.</p>
+  <p class="nota">A la indústria, les màquines es controlen amb un <b>PLC</b> o <b>autòmat programable</b>. Fa la mateixa feina que una placa controladora, però està preparat per treballar moltes hores en llocs amb pols, vibracions i calor.</p>
   <div data-exs="e1:1-3" data-apt="1"></div>
   <div data-quiz="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
@@ -698,24 +701,26 @@ button{color:var(--ink)}
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Llaç obert</b> i llaç tancat</h2></div>
   <div class="tind"><a href="#a2-ob"><b>2.1</b>Llaç obert</a><a href="#a2-ta"><b>2.2</b>Llaç tancat</a><a href="#a2-si"><b>2.3</b>Compara'ls</a><a href="#a2-hi"><b>2.4</b>Tot o res i histèresi</a><a href="#a2-g"><b>👣</b>Exemple guiat</a><a href="#a2-exs"><b>✏️</b>Exercicis</a></div>
-  <p class="def">La diferència entre els dos tipus de sistemes és una pregunta: <b>el sistema comprova el resultat del que fa?</b> Si no ho comprova, és de <b>llaç obert</b>. Si ho comprova i corregeix, és de <b>llaç tancat</b>.</p>
+  <p class="def">Per saber de quin tipus és un sistema de control, ens feim una pregunta: <b>el sistema comprova el resultat del que fa?</b> Si no el comprova, és de <b>llaç obert</b>. Si el comprova i el corregeix, és de <b>llaç tancat</b>.</p>
 
   <h3 class="sub" id="a2-ob">2.1. Sistemes de llaç obert</h3>
-  <p class="txt">La <b>sortida no influeix sobre l'entrada</b>: el sistema fa el que li han dit, encara que el resultat no sigui bo. Són senzills i barats, però <b>no reaccionen als imprevistos</b>.</p>
+  <p class="txt">En un sistema de llaç obert, la <b>sortida no influeix sobre l'entrada</b>. El sistema fa el que li hem indicat, encara que el resultat no sigui bo. Aquests sistemes són senzills i barats, però <b>no reaccionen als imprevistos</b>.</p>
   <figure class="diag"><svg viewBox="0 0 760 130" role="img" aria-label="Diagrama de llaç obert: entrada, controlador, actuador, procés i sortida en línia" id="dgObert"></svg></figure>
-  <p class="txt"><b>Exemple:</b> una torradora. Selecciones 2 minuts (entrada), i al cap de 2 minuts s'atura. No sap si el pa ha quedat cru o cremat (sortida).</p>
+  <p class="txt"><b>Exemple:</b> una torradora. Tu selecciones 2 minuts, que és l'entrada, i la torradora s'atura quan han passat. La sortida és el pa torrat, però la torradora no comprova com ha quedat. Si el pa era congelat, sortirà cru, i si era molt prim, es pot cremar.</p>
 
   <h3 class="sub" id="a2-ta">2.2. Sistemes de llaç tancat</h3>
-  <p class="txt">Un <b>sensor</b> mesura la sortida i la torna a l'entrada: és la <b>realimentació</b>. El <b>comparador</b> calcula la diferència entre el que volem i el que tenim, i el controlador actua per reduir-la.</p>
+  <p class="txt">En un sistema de llaç tancat, un <b>sensor</b> mesura la sortida i envia aquesta informació cap a l'entrada. Aquest camí de tornada s'anomena <b>realimentació</b>. Després, el <b>comparador</b> calcula l'<b>error</b>, que és la diferència entre el que volem i el que tenim. El controlador actua per reduir l'error, i el procés es repeteix contínuament.</p>
   <figure class="diag"><svg viewBox="0 0 760 236" role="img" aria-label="Diagrama de llaç tancat amb comparador i realimentació" id="dgTancat"></svg><figcaption id="dgTxt" aria-live="polite"></figcaption></figure>
   <div class="fx"><div data-tex="e=\text{consigna}-\text{valor mesurat}"></div><ul class="llegenda"><li><b>Consigna</b>: el valor que volem (21 °C)</li><li><b>Valor mesurat</b>: el que diu el sensor (18 °C)</li><li><b>e</b>: error. Aquí, 21 - 18 = <b>3 °C</b>: falta calor</li></ul></div>
-  <table class="taula">
-    <tr><th></th><th>Llaç obert</th><th>Llaç tancat</th></tr>
-    <tr><td class="tip">Mesura la sortida?</td><td>No</td><td>Sí, amb un sensor (<b>realimentació</b>)</td></tr>
-    <tr><td class="tip">Davant un imprevist</td><td>No reacciona</td><td>Ho detecta i ho <b>corregeix</b></td></tr>
-    <tr><td class="tip">Cost i complexitat</td><td>Senzill i barat</td><td>Més complex i més car</td></tr>
-    <tr><td class="tip">Exemples</td><td>Torradora, reg amb horari fix, semàfor amb temps fixos</td><td>Termòstat, gelera, cisterna del vàter, forn, control de velocitat d'un cotxe</td></tr>
-  </table>
+  <table class="taula apila">
+    <thead><tr><th scope="col"></th><th scope="col">Llaç obert</th><th scope="col">Llaç tancat</th></tr></thead><tbody>
+    <tr><td class="tip">Mesura la sortida?</td><td data-c="Llaç obert">No</td><td data-c="Llaç tancat">Sí, amb un sensor (<b>realimentació</b>)</td></tr>
+    <tr><td class="tip">Davant un imprevist</td><td data-c="Llaç obert">No reacciona</td><td data-c="Llaç tancat">Ho detecta i ho <b>corregeix</b></td></tr>
+    <tr><td class="tip">Cost i complexitat</td><td data-c="Llaç obert">Senzill i barat</td><td data-c="Llaç tancat">Més complex i més car</td></tr>
+    <tr><td class="tip">Exemples</td><td data-c="Llaç obert">Torradora, reg amb horari fix, semàfor amb temps fixos</td><td data-c="Llaç tancat">Termòstat, gelera, cisterna del vàter, forn, control de velocitat d'un cotxe</td></tr>
+  </tbody></table>
+  <p class="txt" style="margin-top:16px"><b>Tu també ets un sistema de llaç tancat.</b> Quan et dutxes, vols que l'aigua estigui a una temperatura agradable: és la consigna. La pell fa de sensor. Si l'aigua surt massa freda, el cervell detecta l'error i la mà gira l'aixeta. Tornes a notar la temperatura i corregeixes fins que està bé.</p>
+  <p class="txt">El llaç tancat no sempre és la millor opció. Per a una torradora, un temporitzador és suficient i surt més barat. En canvi, una incubadora d'hospital ha de mantenir la temperatura encara que obrin la porta, i per això necessita realimentació.</p>
 
   <h3 class="sub" id="a2-si">2.3. Compara'ls: la calefacció de l'aula</h3>
   <div class="lab" id="labLlac">
@@ -730,17 +735,19 @@ button{color:var(--ink)}
       <div class="passos" id="llOut"></div>
     </div>
   </div>
-  <p class="nota">Prova-ho: amb llaç obert, troba el temps que deixa l'aula a 21 °C al final de les dues hores. Després canvia la temperatura exterior o obre la finestra. Què passa? Repeteix-ho amb llaç tancat.</p>
+  <p class="nota">Fes aquesta prova. Primer, amb llaç obert, cerca quants minuts ha de funcionar la calefacció perquè l'aula acabi a 21 °C. Després canvia la temperatura exterior o obre la finestra. L'aula continua a 21 °C? Repeteix la prova amb llaç tancat i compara els resultats.</p>
 
   <h3 class="sub" id="a2-hi">2.4. Control tot o res i histèresi</h3>
   <div class="grid2">
     <div>
-      <p class="txt">El control més senzill és <b>tot o res</b>: l'actuador només pot estar <b>engegat</b> o <b>aturat</b>. Si fem servir un sol valor límit, l'actuador s'encén i s'apaga moltes vegades quan la mesura és a prop del límit, i això l'espatlla.</p>
-      <p class="txt">Per evitar-ho deixam un marge, la <b>histèresi</b> (h), amb <b>dos llindars</b>: un per engegar i un altre per aturar. Entre els dos, l'actuador <b>continua com estava</b>.</p>
+      <p class="txt">El control més senzill és el <b>tot o res</b>: l'actuador només pot estar <b>engegat</b> o <b>aturat</b>. El valor que fa canviar l'actuador s'anomena <b>llindar</b>. Si només n'hi ha un, tenim un problema. Quan la mesura és a prop del llindar, puja i baixa un poc contínuament, i l'actuador s'engega i s'atura moltes vegades seguides. Tants de canvis el poden espatllar.</p>
+      <p class="txt">Per evitar-ho feim servir <b>dos llindars</b>: un per engegar i un altre per aturar. El marge que deixam a cada costat de la consigna s'anomena <b>histèresi</b> (h). Mentre la mesura és entre els dos llindars, l'actuador <b>continua com estava</b>.</p>
     </div>
     <div class="fx" style="align-content:center"><div data-tex="\begin{aligned}T_{engega}&=\text{consigna}-h\\ T_{atura}&=\text{consigna}+h\end{aligned}"></div><ul class="llegenda"><li>Consigna 21 °C i h = 0,5 °C</li><li>Engega a <b>20,5 °C</b> o menys</li><li>Atura a <b>21,5 °C</b> o més</li></ul></div>
   </div>
 
+  <p class="txt" style="margin-top:16px"><b>Quin marge hem de triar?</b> Si la histèresi és massa petita, l'actuador torna a engegar-se i aturar-se sovint. Si és massa gran, la temperatura s'allunya molt de la consigna i ho notam. Hem de trobar un equilibri entre el confort i la durada de l'aparell.</p>
+  <p class="nota">Hi ha controls més precisos que el tot o res. En un <b>control proporcional</b>, la resposta depèn de l'error: si falta molt, l'actuador treballa amb molta potència, i si falta poc, amb poca. És el que fas quan omples un tassó fins a dalt: al principi obres molt l'aixeta i, quan falta poc, la tanques gairebé del tot.</p>
   <h3 class="sub" id="a2-g">👣 Exemple guiat pas a pas - El termòstat de l'aula</h3>
   <div class="guiat" id="guiaTerm">
     <div class="gesq"><svg viewBox="0 0 440 300" role="img" aria-label="Termòmetre amb els dos llindars i estat de la calefacció"></svg></div>
@@ -760,19 +767,21 @@ button{color:var(--ink)}
   <h3 class="sub" id="a3-se">3.1. Els sensors</h3>
   <p class="def">Un <b>sensor</b> és un dispositiu capaç de detectar <b>magnituds físiques o químiques</b> i transformar-les en <b>senyals elèctrics</b> que el controlador pot llegir.</p>
   <div class="cat" id="catSens"></div>
-  <p class="txt">Quan en triam un, ens fixam en tres característiques:</p>
+  <p class="txt">Hi ha molts models de sensors. Per triar-ne un, ens fixam en tres característiques, que surten a la fitxa tècnica:</p>
   <ul class="txt">
-    <li><b>Rang:</b> entre quins valors pot mesurar. Per exemple, de 0 °C a 50 °C.</li>
-    <li><b>Precisió:</b> quant es pot desviar la mesura del valor real. Per exemple, ± 2 °C.</li>
-    <li><b>Resolució:</b> el canvi més petit que pot detectar. Per exemple, 1 °C.</li>
+    <li><b>Rang:</b> indica entre quins valors pot mesurar. Si el rang és de 0 °C a 50 °C, no serveix per a un congelador.</li>
+    <li><b>Precisió:</b> indica quant es pot desviar la mesura del valor real. Si és de ± 2 °C i el sensor marca 20 °C, la temperatura real és entre 18 °C i 22 °C.</li>
+    <li><b>Resolució:</b> és el canvi més petit que pot detectar. Si és d'1 °C, el sensor no distingeix entre 20,2 °C i 20,4 °C.</li>
   </ul>
 
   <h3 class="sub" id="a3-ad">3.2. Sensors digitals i analògics</h3>
   <div class="grid2">
-    <div class="targ"><h4>Digitals</h4><div class="cos"><p>Només donen <b>dos valors</b>: <b>0</b> (0 V) o <b>1</b> (3,3 V a la micro:bit).</p><p class="mini"><b>Exemples:</b> polsador, final de carrera, sensor de moviment PIR.</p></div></div>
-    <div class="targ"><h4>Analògics</h4><div class="cos"><p>Donen una <b>tensió que varia</b> de manera contínua. La placa la converteix en un <b>nombre enter entre 0 i 1023</b>.</p><p class="mini"><b>Exemples:</b> LDR i NTC (en un divisor de tensió), potenciòmetre.</p></div></div>
+    <div class="targ"><h4>Digitals</h4><div class="cos"><p>Un sensor digital com un polsador només dona <b>dos valors</b>: <b>0</b>, que són 0 V, o <b>1</b>, que són 3,3 V a la micro:bit. Respon una pregunta de sí o no: està premut?</p><p class="mini"><b>Exemples:</b> polsador, final de carrera, sensor de moviment PIR.</p></div></div>
+    <div class="targ"><h4>Analògics</h4><div class="cos"><p>Donen una <b>tensió que varia</b> de manera contínua, segons la magnitud que mesuren. La placa la converteix en un <b>nombre enter entre 0 i 1023</b>. Responen preguntes com aquesta: quanta llum hi ha?</p><p class="mini"><b>Exemples:</b> LDR i NTC (en un divisor de tensió), potenciòmetre.</p></div></div>
   </div>
   <div class="fx"><div data-tex="\text{lectura}=\dfrac{V}{3{,}3\ \text{V}}\cdot 1023"></div><ul class="llegenda"><li><b>V</b>: tensió que arriba al pin, en V (de 0 a 3,3 V)</li><li><b>1023</b>: valor màxim, perquè la placa treballa amb 10 bits: 2<sup>10</sup> = 1024 valors</li></ul></div>
+  <p class="txt" style="margin-top:16px"><b>Què en feim, d'aquest nombre?</b> El programa el compara amb un llindar. Per triar-lo, el millor és provar el sensor de veritat, que és el que s'anomena <b>calibrar</b>. Per exemple, anotam la lectura amb els llums de l'aula encesos i amb els llums apagats. El llindar ha de ser un valor entre els dos.</p>
+  <p class="nota">Hi ha sensors digitals, com el DHT11, que envien moltes dades seguides amb zeros i uns. Així poden comunicar un valor complet, com ara 23 °C, per un sol cable. Per llegir-los, al programa s'hi ha d'afegir una <b>extensió</b> amb els blocs d'aquell sensor.</p>
   <div class="lab" id="labADC">
     <div class="esc"><svg id="svgADC" viewBox="0 0 520 320" role="img" aria-label="Divisor de tensió amb LDR connectat al pin P0 i lectura de la placa"></svg></div>
     <div class="pan">
@@ -785,7 +794,7 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a3-ul">3.3. Mesurar distàncies amb ultrasons</h3>
-  <p class="txt">El sensor d'ultrasons envia un <b>so molt agut</b> que no podem sentir. El so rebota a l'objecte i torna: és l'<b>eco</b>. La placa mesura el temps que tarda. Com que el so fa <b>el camí d'anada i el de tornada</b>, hem de dividir entre 2.</p>
+  <p class="txt">El sensor d'ultrasons envia un <b>so tan agut</b> que les persones no el podem sentir. Quan el so troba un objecte, hi rebota i torna cap al sensor: és l'<b>eco</b>. La placa mesura el temps que passa entre l'enviament i l'eco. En aquest temps el so ha fet <b>el camí d'anada i el de tornada</b>. Com que només volem saber la distància fins a l'objecte, dividim entre 2.</p>
   <div class="fx"><div data-tex="d=\dfrac{v\cdot t}{2}"></div><ul class="llegenda"><li><b>d</b>: distància fins a l'objecte, en m</li><li><b>v</b>: velocitat del so a l'aire, 340 m/s</li><li><b>t</b>: temps entre el so i l'eco, en s</li></ul></div>
   <div class="lab" id="labUl">
     <div class="esc"><svg id="svgUl" viewBox="0 0 520 300" role="img" aria-label="Sensor d'ultrasons i un cotxe que s'acosta"></svg></div>
@@ -796,20 +805,22 @@ button{color:var(--ink)}
     </div>
   </div>
 
+  <p class="txt">Aquest sistema no funciona bé amb tots els objectes. Els materials tous, com una cortina o una esponja, absorbeixen part del so. Una superfície inclinada el desvia cap a un altre costat. En els dos casos, l'eco pot no tornar i la mesura surt malament.</p>
   <h3 class="sub" id="a3-ac">3.4. Els actuadors</h3>
   <div class="grid2" style="margin-bottom:18px">
     <div>
       <p class="def">Un <b>actuador</b> és un dispositiu que obeeix les ordres del controlador i transforma l'<b>energia elèctrica en una acció física</b>: llum, moviment, so o calor.</p>
-      <p class="txt">Per exemple, el <b>servomotor</b> de la maqueta rep l'ordre de la placa i puja o baixa la barrera.</p>
+      <p class="txt">A la maqueta de la foto, la placa envia un angle al <b>servomotor</b> i aquest puja o baixa la barrera. L'actuador no decideix res: només obeeix.</p>
     </div>
     <figure class="ifig"><img src="unitat-sistemes-automatics/f-barrera.jpg" alt="Maqueta d'una barrera d'aparcament moguda per un servomotor blau (imatge creada amb IA)" width="1340" height="880" loading="lazy"><figcaption>Barrera moguda per un servomotor</figcaption></figure>
   </div>
   <div class="cat tres" id="catAct"></div>
+  <p class="txt" style="margin-top:16px"><b>El senyal no és el mateix que l'energia.</b> El pin d'una placa pot donar molt poc corrent. És suficient per encendre un LED, però no per moure un motor o una bomba d'aigua. Per això, entre la placa i l'actuador hi posam un <b>transistor</b>, un <b>relé</b> o un <b>controlador de motors</b>. La placa dona l'ordre i aquest component deixa passar l'energia, que ve d'unes piles o d'una font externa.</p>
   <div class="lab" id="labSer">
     <div class="esc"><svg id="svgSer" viewBox="0 0 520 300" role="img" aria-label="Servomotor que mou una barrera segons l'angle"></svg></div>
     <div class="pan">
       <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Servomotor: la barrera d'un aparcament</p>
-      <p>Un motor gira i gira. Un servomotor, en canvi, va a l'<b>angle exacte</b> que li demanam i s'hi queda.</p>
+      <p>Un motor de corrent continu gira sense parar mentre té energia. Un servomotor, en canvi, va fins a l'<b>angle</b> que li demanam i s'hi queda.</p>
       <label class="lliscador">Angle del servomotor <input type="range" id="seA" min="0" max="180" value="0"><output id="seAo"></output></label>
       <div class="fila"><button type="button" class="boto" data-a="0">0°</button><button type="button" class="boto" data-a="90">90°</button><button type="button" class="boto" data-a="180">180°</button></div>
       <p class="passos" id="seOut"></p>
@@ -832,9 +843,9 @@ button{color:var(--ink)}
   <div class="capapt"><h2 class="sec"><span class="num">4.</span> La placa <b>micro:bit</b></h2></div>
   <div class="grid2">
     <div>
-      <p class="def">La <b>micro:bit</b> és una placa controladora molt petita. No té teclat ni pantalla com un ordinador, però té <b>processador, memòria, sensors i actuadors</b> propis.</p>
-      <p class="txt">Serveix perquè el que programes a l'ordinador <b>surti de la pantalla</b>. Un cop has descarregat el programa, la placa el guarda: la pots desconnectar de l'ordinador, posar-li un portapiles i continuarà funcionant.</p>
-      <p class="txt">Encara que sigui petita, pot controlar una <b>casa domòtica</b> o un <b>robot</b> sencer.</p>
+      <p class="def">La <b>micro:bit</b> és una placa controladora molt petita. No té teclat ni una pantalla com la d'un ordinador, però du incorporats un <b>processador</b>, <b>memòria</b>, <b>sensors</b> i <b>actuadors</b>.</p>
+      <p class="txt">Amb la micro:bit, el programa que escrius a l'ordinador pot encendre llums, fer sonar un brunzidor o moure un motor de veritat. Quan descarregues el programa, la placa el guarda a la memòria. Per això la pots desconnectar de l'ordinador, posar-hi un portapiles i continuarà funcionant.</p>
+      <p class="txt">Encara que sigui petita, pot controlar la maqueta d'una <b>casa domòtica</b> o un <b>robot</b>.</p>
     </div>
     <div class="figs dos" style="margin:0">
       <figure class="ifig f-obj"><img src="unitat-sistemes-automatics/f-casa.jpg" alt="Maqueta de fusta d'una casa domòtica amb sensor de moviment, llum, servomotor i micro:bit (imatge creada amb IA)" style="object-fit:cover;padding:0" loading="lazy"><figcaption>Casa domòtica</figcaption></figure>
@@ -843,13 +854,14 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a4-pa">4.1. Les parts de la placa</h3>
+  <p class="txt">La placa ja du sensors de llum, temperatura, moviment i camp magnètic. Això vol dir que pots fer molts projectes sense connectar-hi res. Hi ha dues versions: la <b>versió 2</b> afegeix el micròfon, l'altaveu i el logotip tàctil. Si la teva placa no fa sonar res, mira primer quina versió és.</p>
   <div class="expl" id="explMb">
     <div class="exi"><div class="seg" role="group" aria-label="Cara de la placa"><button type="button" data-c="davant" aria-pressed="true">Davant</button><button type="button" data-c="darrere">Darrere</button></div><div class="exf"><img alt=""><div class="punts"></div></div></div>
     <div class="ext"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora la placa</p><p class="mini">Prem un número de la foto o un nom de la llista.</p><div class="passos" id="exTx" aria-live="polite"></div><div class="exl"></div></div>
   </div>
 
   <h3 class="sub" id="a4-co">4.2. Connectar components als pins</h3>
-  <p class="txt">Els cinc <b>pins grossos</b> tenen un forat per posar-hi una pinça de cocodril. Els pins <b>0, 1 i 2</b> poden ser <b>entrades</b> (hi connectam sensors) o <b>sortides</b> (hi connectam actuadors). El pin <b>3V</b> dona tensió i el pin <b>GND</b> és el negatiu: tanca el circuit.</p>
+  <p class="txt">Els cinc <b>pins grossos</b> tenen un forat per posar-hi una pinça de cocodril. Els pins <b>0, 1 i 2</b> es poden programar com a <b>entrades</b>, per connectar-hi sensors, o com a <b>sortides</b>, per connectar-hi actuadors. Els altres dos són d'alimentació. El pin <b>3V</b> dona la tensió i el pin <b>GND</b> és el negatiu. Perquè hi passi corrent, el circuit ha de començar en un pin i acabar a GND.</p>
   <div class="lab" id="labCon">
     <div class="esc"><svg id="svgCon" viewBox="0 0 560 420" role="img" aria-label="Esquema de connexió d'un component a la micro:bit"></svg></div>
     <div class="pan">
@@ -861,8 +873,8 @@ button{color:var(--ink)}
     </div>
   </div>
   <div class="grid2">
-    <div class="targ"><h4>⚠️ Abans de connectar</h4><div class="cos"><ol class="claus"><li><b>Desconnecta</b> la placa mentre fas el muntatge.</li><li>No uneixis mai <b>3V amb GND</b> directament: és un curtcircuit.</li><li>Cada pin dona <b>molt poc corrent</b> (pocs mA). Un LED necessita una <b>resistència en sèrie</b>.</li><li>Els <b>motors</b> i els <b>servomotors</b> van amb una <b>font externa</b>, i el GND de la font s'uneix amb el de la placa.</li></ol></div></div>
-    <div class="targ"><h4>Placa d'expansió (shield)</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/p-expansio.jpg" alt="Placa d'expansió Keyestudio per a micro:bit" loading="lazy"></figure><div class="cos"><p>La micro:bit s'hi encaixa per la part dels pins. Dona accés a <b>tots els pins</b>, amb 3 connexions per a cada sensor: <b>senyal, positiu i GND</b>.</p></div></div>
+    <div class="targ"><h4>⚠️ Abans de connectar</h4><div class="cos"><ol class="claus"><li><b>Desconnecta</b> la placa mentre fas el muntatge.</li><li>No uneixis mai <b>3V amb GND</b> directament. Seria un curtcircuit i podria espatllar la placa.</li><li>Cada pin dona <b>molt poc corrent</b>, només uns quants mA. Per això, un LED necessita una <b>resistència en sèrie</b> que el limiti.</li><li>Els <b>motors</b> i els <b>servomotors</b> s'alimenten amb una <b>font externa</b>. El GND de la font s'ha d'unir amb el de la placa.</li></ol></div></div>
+    <div class="targ"><h4>Placa d'expansió (shield)</h4><figure class="ifig igual"><img src="unitat-sistemes-automatics/p-expansio.jpg" alt="Placa d'expansió Keyestudio per a micro:bit" loading="lazy"></figure><div class="cos"><p>La micro:bit té pins molt prims que no es poden agafar amb una pinça. Si l'encaixam en una placa d'expansió, podem emprar <b>tots els pins</b>. Cada sensor té tres connexions: <b>senyal, positiu i GND</b>.</p></div></div>
   </div>
   <div data-exs="e4:1-4" data-apt="4"></div>
   <div data-quiz="a4"></div>
@@ -876,35 +888,43 @@ button{color:var(--ink)}
   <p class="def"><b>MakeCode</b> és una plataforma gratuïta de Microsoft per programar la micro:bit amb <b>blocs</b>. Funciona des del navegador, sense instal·lar res, i té un <b>simulador</b> per provar el programa abans de passar-lo a la placa.</p>
   <div class="fila"><a class="boto prim" href="https://makecode.microbit.org/" target="_blank" rel="noopener">↗ Obre MakeCode</a></div>
 
+  <p class="txt">Un <b>programa</b> és un conjunt d'instruccions que la placa executa en ordre. Amb MakeCode no hem d'escriure codi: les instruccions són <b>blocs</b> que encaixen com les peces d'un trencaclosques. Si dos blocs no encaixen, no es poden combinar. Quan l'ordinador passa el programa a la placa, el tradueix a zeros i uns, que és l'únic que entén el microcontrolador.</p>
   <h3 class="sub" id="a5-in">5.1. L'entorn de treball</h3>
   <div class="grid2">
     <figure class="ifig"><img style="max-height:none" src="unitat-sistemes-automatics/mc-interficie.jpg" alt="Pantalla de MakeCode: simulador a l'esquerra, caixa d'eines al centre i àrea de programació a la dreta" loading="lazy"><figcaption>La pantalla de MakeCode</figcaption></figure>
     <div>
       <ol class="claus">
-        <li><b>Simulador</b> (esquerra): mostra com reaccionarà la placa.</li>
-        <li><b>Caixa d'eines</b> (centre): els blocs, agrupats per categories i colors.</li>
-        <li><b>Àrea de programació</b> (dreta): on arrossegam i encaixam els blocs.</li>
+        <li><b>Simulador</b> (esquerra): mostra com reaccionarà la placa quan hi passem el programa.</li>
+        <li><b>Caixa d'eines</b> (centre): conté els blocs, agrupats per categories. Cada categoria té un color.</li>
+        <li><b>Àrea de programació</b> (dreta): és on arrossegam i encaixam els blocs.</li>
       </ol>
       <div class="eines" id="eines"></div>
     </div>
   </div>
 
+  <p class="nota" style="margin-top:16px"><b>Com es passa el programa a la placa?</b> Connecta la micro:bit a l'ordinador amb el cable USB i clica «Baixa». El LED groc parpelleja mentre es copien les dades. Quan s'atura, el programa comença a funcionar tot sol.</p>
   <h3 class="sub" id="a5-es">5.2. Bucles principals i esdeveniments</h3>
   <div class="grid3">
-    <div class="targ"><h4>en iniciar</h4><div class="cos"><p>S'executa <b>una sola vegada</b>, quan s'engega la placa. Hi posam els <b>valors inicials</b> de les variables.</p></div></div>
-    <div class="targ"><h4>per sempre</h4><div class="cos"><p>Es <b>repeteix contínuament</b> mentre la placa té energia. Hi posam el que cal <b>vigilar sempre</b>: llegir un sensor i decidir.</p></div></div>
-    <div class="targ"><h4>Esdeveniments</h4><div class="cos"><p>S'executen <b>només quan passa alguna cosa</b>: «en prémer el botó A», «en cas de sacsejar», «en rebre per ràdio»...</p></div></div>
+    <div class="targ"><h4>en iniciar</h4><div class="cos"><p>El que hi posam s'executa <b>una sola vegada</b>, quan s'engega la placa. Serveix per preparar el programa, per exemple per donar un <b>valor inicial</b> a les variables.</p></div></div>
+    <div class="targ"><h4>per sempre</h4><div class="cos"><p>El que hi posam es <b>repeteix contínuament</b> mentre la placa té energia. Serveix per <b>vigilar</b> una cosa tota l'estona, com la lectura d'un sensor.</p></div></div>
+    <div class="targ"><h4>Esdeveniments</h4><div class="cos"><p>El que hi posam s'executa <b>només quan passa una cosa concreta</b>. Per exemple, quan algú prem el botó A, quan sacseja la placa o quan arriba un missatge per ràdio.</p></div></div>
   </div>
   <figure class="ifig" style="max-width:620px;margin:18px 0"><img src="unitat-sistemes-automatics/mc-blocs.jpg" style="max-height:none" alt="Programa de blocs amb en iniciar, per sempre i dos esdeveniments de botó" loading="lazy"><figcaption>«en iniciar», «per sempre» i dos esdeveniments en un mateix programa</figcaption></figure>
 
+  <h4 class="sub">Altres bucles</h4>
+  <table class="taula apila"><thead><tr><th scope="col">Bloc</th><th scope="col">Què fa?</th><th scope="col">Quan el feim servir?</th></tr></thead><tbody><tr><td class="tip">repeteix 4 vegades</td><td data-c="Què fa?">Executa el que hi ha a dins el nombre de vegades que indicam i després continua.</td><td data-c="Quan el feim servir?">Quan sabem quantes vegades s'ha de repetir. Per exemple, fer 4 parpellejos.</td></tr><tr><td class="tip">mentre</td><td data-c="Què fa?">Comprova una condició. Si es compleix, repeteix el que hi ha a dins i la torna a comprovar.</td><td data-c="Quan el feim servir?">Quan no sabem quantes vegades caldrà. Per exemple, fer sonar un avís mentre el botó està premut.</td></tr><tr><td class="tip">pausa (ms)</td><td data-c="Què fa?">Atura el programa un moment. El temps s'indica en mil·lisegons: 1000 ms són 1 segon.</td><td data-c="Quan el feim servir?">Quan un canvi és tan ràpid que no el veuríem, com el parpelleig d'un LED.</td></tr></tbody></table>
   <h3 class="sub" id="a5-cv">5.3. Condicionals i variables</h3>
   <div class="grid2">
-    <div class="targ"><h4>Condicional: si... llavors... si no...</h4><div class="cos"><p>Permet que el programa <b>decideixi</b>. Comprova una condició: si és certa, fa una cosa; si no ho és, en fa una altra.</p><div data-prog="cond"></div><p class="mini">Les condicions es fan amb <b>comparadors</b> (&lt;, &gt;, =, ≤, ≥) i es combinen amb <b>i</b>, <b>o</b> i <b>no</b>, com les portes lògiques.</p></div></div>
-    <div class="targ"><h4>Variable</h4><div class="cos"><p>És una <b>capsa amb nom</b> que guarda una dada. El valor pot canviar mentre el programa funciona.</p><div data-prog="vari"></div><p class="mini">Cada vegada que premem A, el programa llegeix el valor que hi ha, hi suma 1 i <b>torna a guardar el resultat</b>.</p></div></div>
+    <div class="targ"><h4>Condicional: si... llavors... si no...</h4><div class="cos"><p>Un condicional permet que el programa <b>decideixi</b>. Comprova si una condició és certa. Si ho és, executa els primers blocs. Si no ho és, executa els altres.</p><div data-prog="cond"></div><p class="mini">Les condicions s'escriuen amb <b>comparadors</b> (&lt;, &gt;, =, ≤, ≥). Se'n poden combinar unes quantes amb <b>i</b>, <b>o</b> i <b>no</b>, igual que a les portes lògiques.</p></div></div>
+    <div class="targ"><h4>Variable</h4><div class="cos"><p>Una variable és un <b>espai de la memòria amb un nom</b> on el programa guarda una dada. És com el marcador d'un partit: sempre és el mateix marcador, però el nombre que mostra va canviant.</p><div data-prog="vari"></div><p class="mini">Cada vegada que premem A, el programa llegeix el valor que hi ha, hi suma 1 i <b>torna a guardar el resultat</b>.</p></div></div>
   </div>
 
+  <p class="txt" style="margin-top:16px"><b>L'ordre de les condicions importa.</b> Quan hi ha unes quantes condicions seguides, el programa les mira de dalt a baix i s'atura a la primera que és certa. Imagina que la temperatura és de 35 °C i la primera condició és «major que 20». Com que es compleix, el programa ja no mira la segona, que és «major que 30». Per això hem de començar per la condició més exigent.</p>
+  <h4 class="sub">El programa no funciona. Què feim?</h4>
+  <p class="txt">Cercar i corregir errors s'anomena <b>depurar</b>, i ho fan també les persones que programen professionalment. Aquests passos ajuden a trobar el problema:</p>
+  <ol class="claus dues"><li><b>Prova-ho al simulador.</b> Si allà funciona, segurament el problema és a les connexions.</li><li><b>Mostra el valor</b> de la variable o del sensor a la pantalla. Potser no és el que et pensaves.</li><li><b>Prova una part cada vegada.</b> Lleva blocs fins que funcioni i torna'ls a posar un per un.</li><li><b>Comprova els casos límit.</b> Si el llindar és 25, prova amb 24, 25 i 26.</li></ol>
   <h3 class="sub" id="a5-si">5.4. Prova els programes</h3>
-  <p class="txt">Aquí tens quatre programes de les pràctiques de micro:bit. Mou els sensors, prem els botons i mira quins <b>blocs s'executen</b> (contorn groc).</p>
+  <p class="txt">Aquí tens quatre programes de les pràctiques de micro:bit. Mou els sensors i prem els botons. El contorn groc marca els <b>blocs que s'executen</b> en cada moment.</p>
   <div class="simp" id="simP">
     <div class="spc"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - De programa a placa</p><div class="seg" role="group" aria-label="Programa"><button type="button" data-p="p9" aria-pressed="true">Termòmetre</button><button type="button" data-p="p10">Sonòmetre</button><button type="button" data-p="p12">Comptador</button><button type="button" data-p="p13">Temp. màxima</button></div></div>
     <div class="spp" id="spProg"></div>
@@ -928,7 +948,7 @@ button{color:var(--ink)}
   <div class="tind"><a href="#a6-al"><b>6.1</b>De l'encàrrec al programa</a><a href="#a6-hi"><b>6.2</b>Dos llindars</a><a href="#a6-ra"><b>6.3</b>Ràdio</a><a href="#a6-io"><b>6.4</b>Internet de les coses</a><a href="#a6-g"><b>👣</b>Exemple guiat</a><a href="#a6-exs"><b>✏️</b>Exercicis</a></div>
 
   <h3 class="sub" id="a6-al">6.1. De l'encàrrec al programa</h3>
-  <p class="txt">Un <b>algorisme</b> és una llista ordenada de passos per resoldre un problema. Abans de programar, el representam amb un <b>diagrama de flux</b>. Encàrrec d'exemple: «Volem un llum que s'encengui sol quan sigui fosc».</p>
+  <p class="txt">Un <b>algorisme</b> és una llista ordenada de passos per resoldre un problema. Una recepta de cuina, per exemple, és un algorisme. Abans de programar, dibuixam l'algorisme amb un <b>diagrama de flux</b>. Així veim si hi falta cap pas i és més fàcil trobar els errors. Ho farem amb aquest encàrrec: «Volem un llum que s'encengui tot sol quan sigui fosc».</p>
   <div class="grid2">
     <div>
       <ol class="claus">
@@ -943,7 +963,7 @@ button{color:var(--ink)}
         <tr><td><svg viewBox="0 0 90 40"><path d="M20 6h66l-16 28H4z"/></svg></td><td><b>Entrada o sortida</b> de dades: llegir un sensor</td></tr>
         <tr><td><svg viewBox="0 0 90 40"><rect x="5" y="6" width="80" height="28"/></svg></td><td><b>Acció</b> o procés</td></tr>
         <tr><td><svg viewBox="0 0 90 40"><path d="M45 3L86 20 45 37 4 20z"/></svg></td><td><b>Decisió</b>: pregunta amb resposta sí o no</td></tr></table>
-      <p class="txt" style="margin-top:14px">El programa que en resulta. El contorn groc marca el bloc que s'executa:</p>
+      <p class="txt" style="margin-top:14px">Aquest és el programa que obtenim a partir del diagrama. El contorn groc marca el bloc que s'executa:</p>
       <div data-prog="llum" id="fxProg"></div>
     </div>
     <div class="fluxw">
@@ -953,7 +973,7 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a6-hi">6.2. Dos llindars per evitar el parpelleig</h3>
-  <p class="txt">Quan es fa de nit passen núvols i la llum puja i baixa. Amb un sol llindar, el llum <b>parpelleja</b>. Amb la <b>histèresi</b> que has vist a l'<a href="#a2-hi">apartat 2.4</a> això no passa.</p>
+  <p class="txt">Al capvespre, la llum del dia no baixa de manera regular. Si passa un núvol, baixa de cop, i quan se'n va, torna a pujar. Amb un sol llindar, el llum s'encén i s'apaga unes quantes vegades, és a dir, <b>parpelleja</b>. Aquest problema se soluciona amb la <b>histèresi</b> que has vist a l'<a href="#a2-hi">apartat 2.4</a>: un llindar per encendre'l i un altre per apagar-lo.</p>
   <div class="lab" id="labHis">
     <div class="esc"><svg id="svgHis" viewBox="0 0 560 340" role="img" aria-label="Gràfica de la llum al capvespre amb els llindars i l'estat del LED"></svg></div>
     <div class="pan">
@@ -966,7 +986,7 @@ button{color:var(--ink)}
   </div>
 
   <h3 class="sub" id="a6-ra">6.3. Comunicar plaques per ràdio</h3>
-  <p class="txt">La micro:bit té una <b>antena</b> i pot <b>enviar i rebre</b> nombres i textos sense fils. Així, una placa pot mesurar en un lloc i una altra avisar en un altre. Perquè es comuniquin, les dues han de tenir el <b>mateix grup de ràdio</b>, un nombre entre <b>0 i 255</b>. L'abast habitual és d'uns <b>10 metres</b>; en condicions ideals pot arribar a uns 70 metres.</p>
+  <p class="txt">La micro:bit té una <b>antena</b> i pot <b>enviar i rebre</b> nombres i textos sense fils. Per exemple, una placa pot mesurar la temperatura de l'hort i una altra pot avisar-nos dins l'aula. Perquè es comuniquin, les dues han de tenir el <b>mateix grup de ràdio</b>, que és un nombre entre <b>0 i 255</b>. Funciona com el canal d'un walkie-talkie: només senten el missatge les plaques que són al mateix canal. L'abast habitual és d'uns <b>10 metres</b>; en condicions ideals pot arribar a uns 70 metres.</p>
   <div class="lab" id="labRad">
     <div class="esc"><svg id="svgRad" viewBox="0 0 560 300" role="img" aria-label="Dues plaques micro:bit que es comuniquen per ràdio"></svg></div>
     <div class="pan">
@@ -978,14 +998,16 @@ button{color:var(--ink)}
     </div>
   </div>
 
+  <p class="nota" style="margin-top:16px">Els missatges de ràdio <b>no són secrets</b>. Qualsevol micro:bit que tengui el mateix grup i sigui a prop els pot rebre. Per això no hi hem d'enviar mai contrasenyes ni dades personals.</p>
   <h3 class="sub" id="a6-io">6.4. Internet de les coses (IoT)</h3>
   <p class="def">L'<b>internet de les coses</b> és la connexió d'objectes físics a una xarxa perquè puguin <b>enviar dades</b> i <b>rebre ordres</b> a distància.</p>
+  <p class="txt">Un sistema d'aquest tipus té quatre parts. Els <b>sensors</b> recullen dades. La <b>xarxa</b>, com el wifi o la telefonia mòbil, les transporta. Un <b>servidor</b> les guarda i les analitza. Finalment, una <b>aplicació</b> ens mostra la informació o envia ordres als actuadors. Per exemple, un sensor detecta que fa fred a casa i des del mòbil podem engegar la calefacció abans d'arribar-hi.</p>
   <div class="grid3">
-    <div class="targ"><h4>🏠 Domòtica</h4><div class="cos"><p>Persianes, llums i calefacció que s'ajusten segons l'hora, la llum i si hi ha algú a casa.</p></div></div>
-    <div class="targ"><h4>🌱 Agricultura</h4><div class="cos"><p>Sensors d'humitat que decideixen quan cal regar. En unes illes amb poca aigua, regar només quan fa falta és important.</p></div></div>
-    <div class="targ"><h4>🚌 Ciutat</h4><div class="cos"><p>Parades que diuen quan arriba el bus, contenidors que avisen quan són plens i fanals que regulen la llum.</p></div></div>
+    <div class="targ"><h4>🏠 Domòtica</h4><div class="cos"><p>Les persianes, els llums i la calefacció es regulen segons l'hora, la llum que entra i si hi ha algú a casa.</p></div></div>
+    <div class="targ"><h4>🌱 Agricultura</h4><div class="cos"><p>Uns sensors mesuren la humitat de la terra i el sistema només rega quan fa falta. A les nostres illes hi ha poca aigua i és important no malgastar-la.</p></div></div>
+    <div class="targ"><h4>🚌 Ciutat</h4><div class="cos"><p>Hi ha parades que indiquen quan arriba l'autobús, contenidors que avisen quan són plens i fanals que redueixen la llum si no passa ningú.</p></div></div>
   </div>
-  <p class="nota av">Pensa-hi: aquests aparells recullen dades nostres (a quina hora som a casa, on anam...). Abans d'instal·lar-ne un, demana't quines dades envia, qui les pot veure i si es poden protegir amb una bona contrasenya.</p>
+  <p class="nota av">Aquests aparells recullen dades nostres, com l'hora en què som a casa o els llocs on anam. Abans d'instal·lar-ne un, demana't quines dades envia, qui les pot veure i si es poden protegir amb una bona contrasenya.</p>
 
   <h3 class="sub" id="a6-g">👣 Exemple guiat pas a pas - Reg automàtic d'un hort</h3>
   <div class="guiat" id="guiaReg">
@@ -1108,27 +1130,27 @@ const QZ = {
        ["Què diferencia un robot d'un automatisme?", ["El robot es pot programar per a altres tasques", "El robot sempre té forma de persona", "L'automatisme no té cap sensor"], "Per canviar la tasca d'un robot basta canviar el programa."],
        ["En una porta automàtica, quin és l'actuador?", ["El motor", "El detector de moviment", "La placa controladora"], "El motor transforma l'energia elèctrica en moviment."],
        ["Què conté un microcontrolador?", ["Unitat de procés, memòria i entrades i sortides", "Només una memòria per guardar fotos i vídeos", "Un motor, una pila i un conjunt de sensors"], "Reuneix en un sol xip les parts bàsiques d'un ordinador."]],
-  a2: [["Què té un sistema de llaç tancat que no té un de llaç obert?", ["Realimentació", "Actuador", "Entrada"], "Un sensor mesura la sortida i la compara amb la consigna."],
-       ["Una rentadora que centrifuga exactament 8 minuts és de...?", ["Llaç obert", "Llaç tancat", "Cap dels dos"], "Compta el temps, però no comprova si la roba ha quedat seca."],
+  a2: [["Què té un sistema de llaç tancat que no té un de llaç obert?", ["Realimentació", "Actuador", "Entrada"], "Un sensor mesura la sortida i el sistema la compara amb la consigna per corregir l'error."],
+       ["Una rentadora que centrifuga exactament 8 minuts és de...?", ["Llaç obert", "Llaç tancat", "Cap dels dos"], "La rentadora només compta el temps. No comprova si la roba encara està banyada."],
        ["La consigna és de 21 °C i el sensor mesura 19 °C. Quin és l'error?", ["2 °C", "-2 °C", "40 °C"], "e = consigna - valor mesurat = 21 - 19 = 2 °C."],
-       ["Per què serveix la histèresi?", ["Evita que l'actuador s'encengui i s'apagui molt sovint", "Fa que el sensor mesuri amb molta més resolució", "Permet que el sistema funcioni sense cap sensor"], "Amb dos llindars, l'actuador no canvia per petites variacions."]],
+       ["Per què serveix la histèresi?", ["Evita que l'actuador s'encengui i s'apagui molt sovint", "Fa que el sensor mesuri amb molta més resolució", "Permet que el sistema funcioni sense cap sensor"], "Amb dos llindars, una petita variació de la mesura no fa canviar l'actuador."]],
   a3: [["Quin sensor detecta la llum?", ["LDR", "NTC", "PIR"], "La resistència de l'LDR canvia amb la llum."],
        ["Quins valors pot donar un sensor digital?", ["0 o 1", "De 0 a 1023", "Qualsevol tensió"], "Un sensor digital només té dos estats."],
        ["Per què dividim entre 2 en la fórmula dels ultrasons?", ["El so fa el camí d'anada i el de tornada", "El sensor té dos cilindres iguals", "El so perd la meitat de la velocitat"], "El temps mesurat inclou l'anada i la tornada."],
        ["Quin actuador va a un angle exacte?", ["El servomotor", "El motor de corrent continu", "El brunzidor"], "El servomotor es pot programar angle a angle, de 0° a 180°."],
        ["Si al pin hi arriba la meitat de la tensió màxima, què llegeix la placa?", ["Uns 512", "Uns 1023", "Uns 50"], "La meitat de 1023 és 511,5."]],
   a4: [["Quants LEDs té la pantalla de la micro:bit?", ["25", "10", "50"], "És una quadrícula de 5 × 5 = 25 LEDs."],
-       ["Quin pin tanca el circuit?", ["GND", "3V", "P1"], "GND és el negatiu: el corrent hi torna."],
-       ["Quins pins grossos podem programar com a entrada o sortida?", ["0, 1 i 2", "3V i GND", "Només el 0"], "3V i GND són d'alimentació."],
+       ["Quin pin tanca el circuit?", ["GND", "3V", "P1"], "GND és el negatiu. El corrent surt d'un pin, passa pel component i torna a la placa per GND."],
+       ["Quins pins grossos podem programar com a entrada o sortida?", ["0, 1 i 2", "3V i GND", "Només el 0"], "Els pins 3V i GND no es programen, perquè serveixen per alimentar els components."],
        ["Què hem de posar en sèrie amb un LED?", ["Una resistència", "Un servomotor", "Una altra placa"], "La resistència limita el corrent i protegeix el LED i el pin."]],
   a5: [["On posam el valor inicial d'una variable?", ["Dins «en iniciar»", "Dins «per sempre»", "Dins «en prémer el botó A»"], "«en iniciar» s'executa una sola vegada."],
-       ["Què passa si posam «assigna a persones el valor 0» dins «per sempre»?", ["El comptador torna a 0 contínuament", "El comptador suma d'un en un", "La placa deixa de tenir energia"], "«per sempre» es repeteix: esborraria el valor a cada volta."],
+       ["Què passa si posam «assigna a persones el valor 0» dins «per sempre»?", ["El comptador torna a 0 contínuament", "El comptador suma d'un en un", "La placa deixa de tenir energia"], "Els blocs de «per sempre» es repeteixen contínuament. A cada repetició, la variable tornaria a valer 0."],
        ["La variable x val 4 i executam «assigna a x el valor x + 3». Quant val ara?", ["7", "3", "43"], "Es llegeix el valor antic, 4, s'hi suma 3 i es guarda 7."],
-       ["Condició: temperatura > 25. Què passa a 25 °C?", ["No es compleix", "Es compleix", "Es compleix a mitges"], "25 no és més gran que 25. Per incloure'l cal ≥."]],
-  a6: [["Quin símbol representa una decisió en un diagrama de flux?", ["El rombe", "El rectangle", "El rectangle arrodonit"], "Del rombe surten dos camins: sí i no."],
+       ["Condició: temperatura > 25. Què passa a 25 °C?", ["No es compleix", "Es compleix", "Es compleix a mitges"], "25 no és més gran que 25. Si volem que també es compleixi a 25 °C, hem de fer servir ≥."]],
+  a6: [["Quin símbol representa una decisió en un diagrama de flux?", ["El rombe", "El rectangle", "El rectangle arrodonit"], "El rombe conté una pregunta i en surten dos camins: un si la resposta és sí i un altre si és no."],
        ["Dues plaques no es comuniquen. Què comprovam primer?", ["Que tinguin el mateix grup de ràdio", "Que tinguin el mateix color", "Que estiguin unides per un cable"], "Només es comuniquen les plaques del mateix grup."],
-       ["Quin risc té un aparell connectat a internet?", ["Pot revelar dades de la nostra vida", "No es pot controlar a distància", "Necessita sempre un robot"], "Cal saber quines dades envia i protegir-les."],
-       ["Un reg engega amb humitat menor que 310 i atura amb més de 620. Què fa a 450?", ["Continua com estava", "Sempre rega", "Sempre està aturat"], "Entre els dos llindars, l'estat no canvia."]],
+       ["Quin risc té un aparell connectat a internet?", ["Pot revelar dades de la nostra vida", "No es pot controlar a distància", "Necessita sempre un robot"], "L'aparell envia dades a través de la xarxa. Hem de saber quines són i protegir-les."],
+       ["Un reg engega amb humitat menor que 310 i atura amb més de 620. Què fa a 450?", ["Continua com estava", "Sempre rega", "Sempre està aturat"], "450 és entre els dos llindars. Per tant, el reg no canvia: si estava engegat, continua engegat."]],
 };
 
 /* ---------- Dades: activitat lliurable ---------- */
@@ -1336,9 +1358,9 @@ function placa(x, y, s, leds, o = {}) {
   const T = {
     consigna: '<b>Consigna:</b> el valor que volem aconseguir. L\'usuari posa el termòstat a 21 °C.',
     comparador: '<b>Comparador:</b> resta el valor mesurat a la consigna i dona l\'<b>error</b>. 21 - 18 = 3 °C.',
-    controlador: '<b>Controlador:</b> segons l\'error, decideix què cal fer. Falta calor: ordena engegar.',
+    controlador: '<b>Controlador:</b> segons l\'error, decideix què s\'ha de fer. Com que falta calor, dona l\'ordre d\'engegar la calefacció.',
     actuador: '<b>Actuador:</b> compleix l\'ordre. La calefacció s\'engega i dona calor.',
-    proces: '<b>Procés:</b> el que volem controlar. L\'aire de l\'aula s\'escalfa.',
+    proces: '<b>Procés:</b> és el que volem controlar. En aquest cas, l\'escalfament de l\'aire de l\'aula.',
     sortida: '<b>Sortida:</b> el resultat real, la temperatura de l\'aula.',
     sensor: '<b>Sensor i realimentació:</b> mesura la sortida i torna la informació al comparador. És el que <b>tanca el llaç</b>.',
   };
@@ -1387,7 +1409,7 @@ function placa(x, y, s, leds, o = {}) {
     h += SV.t(58, 368, 'Calefacció engegada (en vermell)', {a: 'start', fs: 13, fw: 400}) + SV.t(540, 368, 'temps (min)', {a: 'end', fs: 13});
     $('#svgLl').innerHTML = h;
     const d = fi - obj, be = Math.abs(d) <= .7;
-    $('#llOut').innerHTML = `<b>Temperatura al final:</b> ${num(fi, 1)} °C<br><b>Calefacció engegada:</b> ${num(min, 0)} min<br>` + (tan ? (be ? 'El termòstat mesura i corregeix: l\'aula es manté a prop de la consigna.' : 'El sistema corregeix tant com pot, però es perd més calor de la que dona la calefacció.') : (be ? 'Ara encerta. Però si canvien les condicions, el temporitzador no se n\'adona.' : d < 0 ? 'Fa fred. El temporitzador no mesura la temperatura i no ho corregeix.' : 'Fa massa calor. El temporitzador no mesura la temperatura i no ho corregeix.'));
+    $('#llOut').innerHTML = `<b>Temperatura al final:</b> ${num(fi, 1)} °C<br><b>Calefacció engegada:</b> ${num(min, 0)} min<br>` + (tan ? (be ? 'El termòstat mesura i corregeix: l\'aula es manté a prop de la consigna.' : 'El sistema corregeix tant com pot, però es perd més calor de la que dona la calefacció.') : (be ? 'Ara el resultat és bo. Però, si canvien les condicions, el temporitzador no ho detecta.' : d < 0 ? 'Fa fred. El temporitzador no mesura la temperatura i no ho corregeix.' : 'Fa massa calor. El temporitzador no mesura la temperatura i no ho corregeix.'));
   }
   tria('#labLlac [data-m]', 'm', x => { m = x; pinta(); });
   $('#llF').addEventListener('click', () => { fin = !fin; pinta(); });
