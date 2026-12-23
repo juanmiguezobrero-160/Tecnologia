@@ -37,7 +37,7 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
 
   el.innerHTML = `<div class="mapa-cap"><div><h2><b>Mapa</b> del currículum</h2>
       <p>Cada línia uneix una unitat amb els criteris d'avaluació i els sabers bàsics que s'hi treballen. Tria'n un i segueix-ne el camí.</p></div>
-      <div class="mapa-bot"><button class="guiat" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Recorre el curs</span></button><button class="guiat text" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Text oficial</span></button></div></div>
+      <div class="mapa-bot"><button class="guiat" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Recorre el curs</span></button><button class="guiat text" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Currículum de Tecnologia de 4t d'ESO</span></button></div></div>
     <div class="mapa-esc espera"><svg aria-hidden="true">${enllacos.map(e => `<path class="l-${tipus(e.c)}" pathLength="1" style="--n:${e.n}"/>`).join('')}</svg>
       <h3 class="mc-t ca">Criteris d'avaluació</h3>
       ${['ca', 'sb'].map(t => (t === 'sb' ? '<div class="mc-c" aria-live="polite"></div>' + U.map((x, n) => `<button class="mc-u" type="button" data-k="${x.id}" style="--n:${n}" aria-label="${nomU(x.u)}: ${x.u.curt}"><span class="hex"></span><img src="${foto(x.u)}" alt="" loading="lazy"><span class="nom"><i>${x.u.projecte ? x.u.icona : x.u.udp}</i><span>${NOMU[x.id] || x.u.curt}</span></span></button>`).join('') + '<h3 class="mc-t sb">Sabers bàsics</h3>' : '') +
@@ -45,7 +45,7 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
           `<button class="mc-i ${t}" type="button" data-k="${c}"><b>${c}</b><span>${CURT[c]}</span></button>`).join('')).join('')}
     </div><div class="mc-d"></div>
     <p class="mapa-peu"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>
-    <dialog class="guia mt" aria-labelledby="mt-titol"><div class="mt-dalt"><header><h2 id="mt-titol"><b>Text oficial</b> del currículum</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
+    <dialog class="guia mt" aria-labelledby="mt-titol"><div class="mt-dalt"><header><h2 id="mt-titol"><b>Currículum de Tecnologia</b> de 4t d'ESO</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
       <nav><button type="button" data-p="criteris">Criteris d'avaluació</button><button type="button" data-p="sabers">Sabers bàsics</button></nav></div>
       <div class="mt-cos" tabindex="-1"></div></dialog>`;
   const esc = el.querySelector('.mapa-esc'), svg = esc.querySelector('svg'), centre = esc.querySelector('.mc-c'), detall = el.querySelector('.mc-d'), curs = el.querySelector('.guiat');
@@ -173,7 +173,7 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
     if (!window.CURRICULUM_OFICIAL) {
       const ok = await new Promise(r => document.head.append(Object.assign(document.createElement('script'), {src: oficialJs, onload: () => r(true), onerror: () => r(false)})));
       if (!ok) { b.lastChild.textContent = "No s'ha pogut obrir. Torna-ho a provar"; return; }
-      b.lastChild.textContent = 'Text oficial';
+      b.lastChild.textContent = "Currículum de Tecnologia de 4t d'ESO";
     }
     if (text.open) return;
     text.showModal(); pestanya(codi && SB[codi] ? 'sabers' : 'criteris', codi); cos.focus({preventScroll: true});

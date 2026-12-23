@@ -1,5 +1,5 @@
 /* Text literal del currículum de Tecnologia de 4t d'ESO (Illes Balears, Decret 42/2025). No s'hi ha de canviar cap paraula.
-   El mostra la finestra «Text oficial» del mapa (mapa-curriculum.js), que el carrega en obrir-la.
+   El mostra la finestra del currículum del mapa (mapa-curriculum.js), que el carrega en obrir-la.
    criteris: [competència específica, text, [[criteri, text, [aclariments]]]]
    sabers:   [bloc, nom, [[codi de la programació, saber, [[apartat, [concrecions]]]]]] */
 window.CURRICULUM_OFICIAL = {
