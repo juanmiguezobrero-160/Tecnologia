@@ -47,7 +47,7 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
     <p class="mapa-peu"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>
     <dialog class="guia mt" aria-labelledby="mt-titol"><div class="mt-dalt"><header><h2 id="mt-titol"><b>Currículum de Tecnologia</b> de 4t d'ESO</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
       <nav><button type="button" data-p="criteris">Criteris d'avaluació</button><button type="button" data-p="sabers">Sabers bàsics</button></nav></div>
-      <div class="mt-cos" tabindex="-1"></div></dialog>`;
+      <div class="mt-tots"><span>Prem un nom per llegir-ne el text.</span><button class="tots" type="button">Obre'ls tots</button></div><div class="mt-cos" tabindex="-1"></div></dialog>`;
   const esc = el.querySelector('.mapa-esc'), svg = esc.querySelector('svg'), centre = esc.querySelector('.mc-c'), detall = el.querySelector('.mc-d'), curs = el.querySelector('.guiat');
   const linies = [...svg.children], nodes = [...esc.querySelectorAll('[data-k]')], node = k => nodes.find(n => n.dataset.k === k);
 
@@ -152,20 +152,24 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
 
   /* ---------- Text oficial: tots els criteris i sabers, literalment ---------- */
   const text = el.querySelector('.mt'), cos = text.querySelector('.mt-cos'), pestanyes = [...text.querySelectorAll('nav button')];
+  /* Cada criteri i cada saber és un desplegable: a la vista, el codi i el nom curt; a dins, el text literal */
   const punts = l => `<ul>${l.map(p => `<li>${p}</li>`).join('')}</ul>`;
-  const cap = (a, t) => `<h3><b>${a}</b><span>${t}</span></h3>`;
-  const entrada = (t, c, nom, dins) => `<section class="${t}" id="oficial-${c}"><h4><b>${c}</b><span>${nom}</span></h4>${dins}</section>`;
+  const plec = (t, c, nom, dins) => `<details class="${t}"${t === 'ce' ? '' : ` id="oficial-${c}"`}><summary><b>${c}</b><span>${nom}</span><i aria-hidden="true"></i></summary><div>${dins}</div></details>`;
   const cossos = {
-    criteris: o => o.criteris.map(([n, t, l]) => cap('CE ' + n, t) + l.map(([c, nom, p]) => entrada('ca', c, nom, punts(p))).join('')).join(''),
-    sabers: o => o.sabers.map(([n, t, l]) => cap(n, t) + l.map(([c, nom, g]) => entrada('sb', c, nom, g.map(([s, p]) => (s && `<h5>${s}</h5>`) + punts(p)).join(''))).join('')).join('')
+    criteris: o => o.criteris.map(([n, t, l]) => plec('ce', 'CE ' + n, GRUP[n], `<p>${t}</p>`) + l.map(([c, nom, p]) => plec('ca', c, CURT[c], `<p>${nom}</p>` + punts(p))).join('')).join(''),
+    sabers: o => o.sabers.map(([n, t, l]) => `<h3><b>${n}</b><span>${t}</span></h3>` + l.map(([c, nom, g]) => plec('sb', c, CURT[c], `<p>${nom}</p>` + g.map(([s, p]) => (s && `<h5>${s}</h5>`) + punts(p)).join(''))).join('')).join('')
   };
+  const plecs = () => [...cos.querySelectorAll('details')], tots = text.querySelector('.tots');
+  const posaTots = () => { tots.textContent = plecs().every(d => d.open) ? "Tanca'ls tots" : "Obre'ls tots"; };
+  tots.addEventListener('click', () => { const obre = !plecs().every(d => d.open); plecs().forEach(d => { d.open = obre; }); });
+  cos.addEventListener('toggle', posaTots, true);
   const pestanya = (p, codi) => {
     pestanyes.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
     cos.innerHTML = cossos[p](window.CURRICULUM_OFICIAL) + '<p class="font"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>';
-    text.scrollTop = 0;
+    text.scrollTop = 0; posaTots();
     /* Si al mapa hi ha un criteri o un saber triat, s'obre pel seu text */
     const n = codi && document.getElementById('oficial-' + codi);
-    if (n) { n.classList.add('triat'); text.scrollTop = n.offsetTop - text.querySelector('.mt-dalt').offsetHeight - 14; }
+    if (n) { n.open = true; text.scrollTop = n.offsetTop - text.querySelector('.mt-dalt').offsetHeight; }
   };
   el.querySelector('.text').addEventListener('click', async e => {
     const b = e.currentTarget, codi = fixa && !U.some(x => x.id === fixa) ? fixa : null;
