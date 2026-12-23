@@ -759,6 +759,7 @@ ol.claus.dues{max-width:none}
 @media(max-width:760px){.mat.gran{grid-template-columns:minmax(0,1fr)}.mat.gran .seg{flex-direction:column}.mat.gran .seg button{border-right:0;border-bottom:var(--bt) solid var(--ink);width:100%}.mat.gran .seg button:last-child{border-bottom:0}.munta li{grid-template-columns:auto minmax(0,1fr)}.munta .be{grid-column:1/-1}.misd.dibd{grid-template-columns:minmax(0,1fr)}.dibd svg{max-width:240px;margin:auto}.matg{width:100%}.matg .seg{flex-wrap:wrap}#labCon .esc svg{min-width:640px}}
 #labCon .esc{overflow-x:auto;display:block}#coT{max-width:100%}
 .terra pre{margin:0;overflow:auto;max-height:420px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px 0;background:#fff;color:#000}.terra pre .ln{display:block;padding:0 12px;white-space:pre}.terra pre i{font-style:normal}.terra .c{color:#38761d}.terra .k{color:#0b5394;font-weight:700}.terra pre .v{color:#990000}.terra pre .q{color:#a61c00}
+@media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 </head>
@@ -790,7 +791,7 @@ ol.claus.dues{max-width:none}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Desafiament CanSat</b> <span class="sot">Un satèl·lit dins una llauna</span></h2>
-      <p class="callout">Pots fer cabre un satèl·lit dins una llauna de refresc? <span>En equip, el dissenyareu, el construireu i el programareu. Després el deixarem caure des de centenars de metres i haureu de rebre'n les dades en directe.</span></p>
+      <p class="callout">Es pot fer cabre un satèl·lit dins una llauna de refresc? <span>En equip, dissenyareu, construireu i programareu un petit satèl·lit. Després el deixarem caure des de centenars de metres d'altura i haureu de rebre les seves dades en directe.</span></p>
       <div class="ordre">
         <div><b>🛰️</b><span><b>Construeix</b> l'electrònica, la carcassa i el paracaigudes</span></div>
         <div><b>📡</b><span><b>Rep</b> les dades del vol amb una antena feta per vosaltres</span></div>
@@ -802,7 +803,7 @@ ol.claus.dues{max-width:none}
   </div>
   <h3 class="sub">Quin material teniu?</h3>
   <div data-mat="gran"></div>
-  <p class="mini">Triau la placa i la ràdio del vostre equip: les connexions, el programa, la bateria, la carcassa i l'antena s'hi adapten. Ho podeu canviar quan vulgueu.</p>
+  <p class="mini">Triau la placa i la ràdio del vostre equip. Tota la unitat s'hi adaptarà: les connexions, el programa, la bateria, la carcassa i l'antena. Ho podeu canviar quan vulgueu.</p>
   <h3 class="sub">Fases del desafiament</h3>
   <ol class="cami" id="cami"></ol>
   <h3 class="sub">Com anau?</h3>
@@ -817,7 +818,7 @@ ol.claus.dues{max-width:none}
 <!-- 1 -->
 <section class="vista" id="v-a1" data-vista="a1" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>El repte</b> CanSat</h2></div>
-  <p class="def">Un <b>CanSat</b> (<i>can</i>, llauna, i <i>satellite</i>, satèl·lit) és la simulació d'un satèl·lit real dins el volum d'una <b>llauna de refresc</b>. No arriba a l'espai, però fa la mateixa feina: mesura, transmet i torna sencer.</p>
+  <p class="def">Un <b>CanSat</b> (<i>can</i>, llauna, i <i>satellite</i>, satèl·lit) és la simulació d'un satèl·lit real dins el volum d'una <b>llauna de refresc</b>. No arriba a l'espai, però fa una feina semblant: pren mesures, les envia per ràdio i ha de tornar sencer a terra.</p>
   <div class="figs">
     <figure class="ifig foto32"><img src="unitat-cansat/f-llaunes.jpg" alt="Diversos CanSats de colors damunt d'una taula" width="1000" height="666" loading="lazy"><figcaption>CanSats d'equips diferents: la mateixa mida, idees molt diverses</figcaption></figure>
     <figure class="ifig foto32"><img src="unitat-cansat/f-coet.jpg" alt="Coet blanc i taronja a la rampa de llançament" width="600" height="400" loading="lazy"><figcaption>El coet a la rampa, a la fase nacional</figcaption></figure>
@@ -832,14 +833,14 @@ ol.claus.dues{max-width:none}
       <div class="fila"><button type="button" class="boto prim" id="voP">▶ Llança</button></div>
       <label class="lliscador">Moment del vol <input type="range" id="voT" min="0" max="100" value="0"><output id="voTo"></output></label>
       <div class="passos" id="voOut" aria-live="polite"></div>
-      <p class="mini">Alçades de la fase nacional: el coet allibera els CanSats entre 500 i 1000 m. A la fase regional pot ser un avió, un dron o un globus.</p>
+      <p class="mini">Aquestes alçades són les de la fase nacional, on un coet allibera els CanSats entre 500 i 1000 m. A la fase regional els pot deixar caure un avió, un dron o un globus.</p>
     </div>
   </div>
 
   <h3 class="sub" id="a1-mis">1.2. Dues missions</h3>
   <div class="grid2">
     <div class="targ"><h4>1️⃣ Missió primària: igual per a tothom</h4><div class="cos"><ol class="claus"><li>Mesurar la <b>temperatura</b> i la <b>pressió</b> de l'aire durant el descens.</li><li><b>Transmetre</b> les dades per ràdio a l'estació de terra.</li><li><b>Baixar i aterrar</b> de manera segura.</li><li>Recuperar les dades i fer-ne <b>gràfiques</b>: altitud i temps, temperatura i altitud.</li></ol></div></div>
-    <div class="targ"><h4>2️⃣ Missió secundària: la triau vosaltres</h4><div class="cos"><p>Respon la pregunta <b>«Per a què l'hem construït?»</b>.</p><p>Pot ser un experiment científic, una demostració tecnològica o la simulació d'una sonda a un altre planeta.</p><p>És el que fa <b>únic</b> el vostre CanSat i el que més mira el jurat a la part científica.</p><p><a href="#a4">Triau-la a l'apartat 4</a></p></div></div>
+    <div class="targ"><h4>2️⃣ Missió secundària: la triau vosaltres</h4><div class="cos"><p>Respon la pregunta <b>«Per a què l'hem construït?»</b>.</p><p>Pot ser un experiment científic, una demostració tecnològica o la simulació d'una sonda a un altre planeta.</p><p>Aquesta missió fa que el vostre CanSat sigui <b>únic</b>. És el que més mira el jurat a la part científica.</p><p><a href="#a4">Triau-la a l'apartat 4</a></p></div></div>
   </div>
 
   <h3 class="sub" id="a1-cal">1.3. El concurs, pas a pas</h3>
@@ -849,7 +850,7 @@ ol.claus.dues{max-width:none}
   <h3 class="sub" id="a1-ava">1.4. Què valora el jurat?</h3>
   <div class="aval">
     <div style="--p:35"><b>35 %</b><h4>Tècnica</h4><p>Disseny, integració, ràdio, paracaigudes i <b>proves</b>.</p></div>
-    <div style="--p:30"><b>30 %</b><h4>Ciència</h4><p>Bona pregunta, bones dades i <b>conclusions</b> clares.</p></div>
+    <div style="--p:30"><b>30 %</b><h4>Ciència</h4><p>Una bona pregunta, bones dades i <b>conclusions</b> clares.</p></div>
     <div style="--p:25"><b>25 %</b><h4>Professionalitat</h4><p>Planificació, documents, defensa i <b>feina repartida</b>.</p></div>
     <div style="--p:10"><b>10 %</b><h4>Difusió</h4><p>Donar a conèixer el desafiament i cercar <b>recursos</b>.</p></div>
   </div>
@@ -862,7 +863,7 @@ ol.claus.dues{max-width:none}
 <!-- 2 -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Requisits</b>: el que ha de complir per volar</h2></div>
-  <p class="def">Abans del llançament hi ha una <b>inspecció tècnica</b>. Si el CanSat no la passa, no vola. Per això els requisits es miren <b>abans</b> de dissenyar, i no la setmana del concurs.</p>
+  <p class="def">Abans del llançament hi ha una <b>inspecció tècnica</b>. Si el CanSat no la passa, no vola. Per això heu de conèixer els requisits <b>abans</b> de començar a dissenyar, i no la setmana del concurs.</p>
 
   <h3 class="sub" id="a2-req">2.1. Els 15 requisits, damunt el CanSat</h3>
   <div class="lab" id="labReq">
@@ -902,7 +903,7 @@ ol.claus.dues{max-width:none}
 <!-- 3 -->
 <section class="vista" id="v-a3" data-vista="a3" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>L'equip</b> i la planificació</h2></div>
-  <p class="def">Un CanSat són <b>molts reptes petits</b> alhora: electrònica, programa, carcassa, paracaigudes, antena i difusió. Un equip de 3 a 6 persones només hi arriba si se'ls reparteix bé.</p>
+  <p class="def">Fer un CanSat vol dir resoldre <b>molts reptes petits</b> alhora: l'electrònica, el programa, la carcassa, el paracaigudes, l'antena i la difusió. Un equip de 3 a 6 persones només hi arriba a temps si es reparteix bé la feina.</p>
 
   <h3 class="sub" id="a3-rol">3.1. Qui fa què?</h3>
   <div class="grid3 rols">
@@ -911,9 +912,9 @@ ol.claus.dues{max-width:none}
     <div class="targ"><h4>💻 Programació</h4><div class="cos"><p>Escriu el programa del CanSat i el de l'estació de terra. Prepara les gràfiques.</p></div></div>
     <div class="targ"><h4>🥫 Carcassa</h4><div class="cos"><p>Dissenya i imprimeix la llauna i el xassís. Controla les mides i la massa.</p></div></div>
     <div class="targ"><h4>🪂 Recuperació i antena</h4><div class="cos"><p>Cus i prova el paracaigudes. Construeix l'antena Yagi i aprèn a apuntar-la.</p></div></div>
-    <div class="targ"><h4>📣 Difusió</h4><div class="cos"><p>Nom, logotip, xarxes, patrocinis i fotos de tot el procés.</p></div></div>
+    <div class="targ"><h4>📣 Difusió</h4><div class="cos"><p>S'encarrega del nom, el logotip, les xarxes i els patrocinis. Fa fotos de tot el procés.</p></div></div>
   </div>
-  <p class="nota">Cada tasca té una persona <b>responsable</b> i una de <b>suport</b>. Així, si algú falta, el desafiament no s'atura. I a la defensa, tothom ha de saber explicar tot el CanSat.</p>
+  <p class="nota">Cada tasca té una persona <b>responsable</b> i una de <b>suport</b>. Així, si algú falta, la feina no s'atura. A més, a la defensa tothom ha de saber explicar el CanSat sencer.</p>
 
   <h3 class="sub" id="a3-pla">3.2. El vostre calendari</h3>
   <div class="lab ample" id="labPla">
@@ -931,7 +932,7 @@ ol.claus.dues{max-width:none}
   <h3 class="sub" id="a3-dia">3.3. El diari del desafiament</h3>
   <div class="grid2">
     <div class="targ"><h4>✍️ Cada sessió, cinc minuts</h4><div class="cos"><ol class="claus"><li>Què hem fet avui i <b>qui</b> ho ha fet?</li><li>Què ha <b>fallat</b> i què hem provat?</li><li>Quina <b>decisió</b> hem pres i per què?</li><li>Què toca la pròxima sessió?</li></ol></div></div>
-    <div class="targ"><h4>📷 I una foto</h4><div class="cos"><p>Fotografiau-ho <b>tot</b>, també el que surt malament. Una carcassa rompuda i la versió que ho arregla valen més que una foto del resultat final.</p><p>Quan faceu el CDR, la meitat de l'informe ja estarà escrita al diari.</p><p>Desau versions: <b>carcassa-v1</b>, <b>carcassa-v2</b>... No esborreu mai la que funciona.</p></div></div>
+    <div class="targ"><h4>📷 I una foto</h4><div class="cos"><p>Fotografiau-ho <b>tot</b>, també el que surt malament. La foto d'una carcassa rompuda, al costat de la versió que ho arregla, demostra al jurat com heu millorat el disseny.</p><p>Quan hàgiu d'escriure el CDR, que és l'informe del disseny, una bona part ja la tindreu al diari.</p><p>Cada vegada que canvieu un fitxer, desau-lo amb un nom nou: <b>carcassa-v1</b>, <b>carcassa-v2</b>... No esborreu mai la versió que funciona.</p></div></div>
   </div>
   <div data-feina="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
@@ -948,7 +949,7 @@ ol.claus.dues{max-width:none}
     <div class="misl" id="miB" role="group" aria-label="Idees de missió"></div>
     <div class="misd" id="miOut" aria-live="polite"></div>
   </div>
-  <p class="mini">Són exemples, no una llista tancada. Combinau-ne dues o inventau-ne una de nova: el jurat valora la idea pròpia.</p>
+  <p class="mini">Això només són exemples. En podeu combinar dues o inventar-ne una de nova, perquè el jurat valora que la idea sigui vostra.</p>
 
   <h3 class="sub" id="a4-sem">4.2. El semàfor de la idea</h3>
   <div class="lab" id="labSem">
@@ -961,10 +962,10 @@ ol.claus.dues{max-width:none}
   </div>
   <div class="figs dos">
     <figure class="ifig foto32"><img src="unitat-cansat/f-interior.jpg" alt="CanSat blau obert amb un embut, llavors i l'interior a la vista" width="1000" height="666" loading="lazy"><figcaption>Una missió amb experiment: tot ha de cabre dins el xassís</figcaption></figure>
-    <figure class="ifig foto32"><img src="unitat-cansat/f-drona.jpg" alt="CanSat amb quatre hèlixs desplegades" width="880" height="512" loading="lazy"><figcaption>Aterratge sense paracaigudes: espectacular, però molt difícil</figcaption></figure>
+    <figure class="ifig foto32"><img src="unitat-cansat/f-drona.jpg" alt="CanSat amb quatre hèlixs desplegades" width="880" height="512" loading="lazy"><figcaption>Un CanSat que baixa sense paracaigudes: és espectacular, però molt difícil</figcaption></figure>
   </div>
-  <div class="vid"><span class="emo" aria-hidden="true">📷</span><div><b>Voleu fer fotos durant el vol?</b><p>Quina càmera triar, quant gasta i on va dins la llauna. Una placa petita només per a la càmera evita que una avaria aturi la missió primària.</p></div><a class="boto" href="https://claude.ai/artifact/HrgYZ3YdB9NmVVXUnMqV9e" target="_blank" rel="noopener">Obre la guia</a></div>
-  <div class="targ tanca"><h4>⚠️ Tres errors que es repeteixen cada any</h4><div class="cos quatre tres3"><div><b>1</b>Posar <b>massa sensors</b>. Més val un sensor ben calibrat que cinc que ningú no sap interpretar.</div><div><b>2</b>Mesurar una cosa que en <b>un minut de vol</b> no canvia. Si no canvia, no hi haurà gràfica.</div><div><b>3</b>No tenir amb què <b>comparar</b>. Mesurau també a terra, al pati o a un altre lloc.</div></div></div>
+  <div class="vid"><span class="emo" aria-hidden="true">📷</span><div><b>Voleu fer fotos durant el vol?</b><p>Quina càmera triar, quant gasta i on va dins la llauna. És millor posar una placa petita només per a la càmera. Així, si la càmera falla, la missió primària continua.</p></div><a class="boto" href="https://claude.ai/artifact/HrgYZ3YdB9NmVVXUnMqV9e" target="_blank" rel="noopener">Obre la guia</a></div>
+  <div class="targ tanca"><h4>⚠️ Tres errors que es repeteixen cada any</h4><div class="cos quatre tres3"><div><b>1</b>Posar <b>massa sensors</b>. És millor un sensor ben calibrat que cinc que ningú de l'equip no sap interpretar.</div><div><b>2</b>Mesurar una cosa que no canvia durant el <b>minut de vol</b>. La gràfica seria una línia plana i no en podríeu treure cap conclusió.</div><div><b>3</b>No tenir amb què <b>comparar</b>. Les dades del vol diuen poc totes soles. Mesurau també a terra, al pati o a un altre lloc.</div></div></div>
   <div data-feina="a4"></div>
   <div class="segapt" data-ant="a3" data-seg="a5"></div>
 </section>
@@ -972,26 +973,26 @@ ol.claus.dues{max-width:none}
 <!-- 5 -->
 <section class="vista" id="v-a5" data-vista="a5" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>L'electrònica</b>: què hi va a dins</h2></div>
-  <p class="def">El CanSat fa sempre el mateix: els <b>sensors</b> mesuren, la <b>placa</b> ordena les dades, i la <b>ràdio</b> i la <b>microSD</b> les envien i les guarden. La <b>bateria</b> ho alimenta tot.</p>
+  <p class="def">Durant el vol, el CanSat repeteix sempre la mateixa feina. Els <b>sensors</b> mesuren, la <b>placa</b> ordena les dades, la <b>ràdio</b> les envia a terra i la <b>microSD</b> en guarda una còpia. La <b>bateria</b> ho alimenta tot.</p>
   <div class="cat quatre4">
-    <figure><img src="unitat-cansat/m-uno.jpg" alt="Placa Arduino UNO" width="800" height="349" loading="lazy"><figcaption><b>Placa</b>El cervell. Arduino UNO, ESP32 o ESP32 STEAMakers.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-bmp280.jpg" alt="Sensor BMP280" width="500" height="500" loading="lazy"><figcaption><b>BMP280</b>Temperatura i pressió. És la missió primària.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-apc220.jpg" alt="Dos mòduls de ràdio APC220 i un adaptador USB" width="500" height="358" loading="lazy"><figcaption><b>Ràdio</b>APC220 o LoRa. Sempre dos mòduls: un dins la llauna i l'altre a terra.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-sd.jpg" alt="Lector de targetes microSD" width="500" height="500" loading="lazy"><figcaption><b>microSD</b>Còpia de seguretat de totes les dades.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-gps.jpg" alt="Mòdul GPS amb antena" width="500" height="500" loading="lazy"><figcaption><b>GPS</b>On és? Ajuda a trobar-lo (R13).</figcaption></figure>
-    <figure><img src="unitat-cansat/m-gas.jpg" alt="Sensor de gasos" width="500" height="497" loading="lazy"><figcaption><b>Gasos</b>CO₂ equivalent i compostos volàtils.</figcaption></figure>
-    <figure><img src="unitat-cansat/m-uv.jpg" alt="Sensor de radiació ultraviolada" width="310" height="287" loading="lazy"><figcaption><b>Radiació UV</b>Per a missions sobre el sol i la pell.</figcaption></figure>
-    <figure><div class="noimg" aria-hidden="true">🔋</div><figcaption><b>Bateria</b>9 V o 18650 amb portapiles. Mai LiPo (R3).</figcaption></figure>
+    <figure><img src="unitat-cansat/m-uno.jpg" alt="Placa Arduino UNO" width="800" height="349" loading="lazy"><figcaption><b>Placa</b>Executa el programa. Pot ser Arduino UNO, ESP32 o ESP32 STEAMakers.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-bmp280.jpg" alt="Sensor BMP280" width="500" height="500" loading="lazy"><figcaption><b>BMP280</b>Mesura la temperatura i la pressió. Fa la missió primària.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-apc220.jpg" alt="Dos mòduls de ràdio APC220 i un adaptador USB" width="500" height="358" loading="lazy"><figcaption><b>Ràdio</b>Pot ser APC220 o LoRa. Calen dos mòduls: un dins la llauna i l'altre a terra.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-sd.jpg" alt="Lector de targetes microSD" width="500" height="500" loading="lazy"><figcaption><b>microSD</b>Guarda una còpia de totes les dades.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-gps.jpg" alt="Mòdul GPS amb antena" width="500" height="500" loading="lazy"><figcaption><b>GPS</b>Diu on és el CanSat i ajuda a trobar-lo (R13).</figcaption></figure>
+    <figure><img src="unitat-cansat/m-gas.jpg" alt="Sensor de gasos" width="500" height="497" loading="lazy"><figcaption><b>Sensor de gasos</b>Estima el CO₂ equivalent i els compostos volàtils.</figcaption></figure>
+    <figure><img src="unitat-cansat/m-uv.jpg" alt="Sensor de radiació ultraviolada" width="310" height="287" loading="lazy"><figcaption><b>Sensor UV</b>Mesura la radiació ultraviolada. Serveix per a missions sobre el sol i la pell.</figcaption></figure>
+    <figure><div class="noimg" aria-hidden="true">🔋</div><figcaption><b>Bateria</b>Pot ser de 9 V o una 18650 amb portapiles, però mai una LiPo (R3).</figcaption></figure>
   </div>
 
   <h3 class="sub" id="a5-tri">5.1. Quina placa i quina ràdio?</h3>
-  <div class="tw"><table class="taula"><tr><th>Placa</th><th>A favor</th><th>Compte amb...</th><th>Bona si...</th></tr>
-    <tr><td class="tip">Arduino UNO</td><td>Senzilla, resistent i amb milers d'exemples</td><td>Té molt poca memòria: GPS, microSD i ràdio alhora hi van justs</td><td>Feis la missió primària i un sensor més</td></tr>
-    <tr><td class="tip">ESP32</td><td>Petita, ràpida i amb memòria de sobra</td><td>Tots els pins van a 3,3 V: 5 V l'espanyen</td><td>Voleu GPS, càmera o molts sensors, i us agrada el codi</td></tr>
-    <tr><td class="tip">ESP32 STEAMakers</td><td>Blocs, microSD a la placa i LoRa sense cables</td><td>És gran com l'UNO: ocupa mitja llauna</td><td>Preferiu programar amb blocs</td></tr></table></div>
-  <div class="tw"><table class="taula"><tr><th>Ràdio</th><th>Freqüència</th><th>A favor</th><th>Compte amb...</th></tr>
-    <tr><td class="tip">APC220</td><td>418 a 455 MHz</td><td>Quatre cables. L'estació és només un adaptador USB</td><td>Antena Yagi gran, de 75 cm. Configurar-la demana pràctica</td></tr>
-    <tr><td class="tip">LoRa</td><td>868 MHz</td><td>Més abast i antena Yagi petita, de 45 cm</td><td>L'estació necessita una segona placa. Línies curtes i una per segon, com a màxim</td></tr></table></div>
+  <div class="tw"><table class="taula apila"><thead><tr><th scope="col">Placa</th><th scope="col">A favor</th><th scope="col">Compte amb...</th><th scope="col">Bona si...</th></tr></thead><tbody>
+    <tr><td class="tip">Arduino UNO</td><td data-c="A favor">Senzilla, resistent i amb milers d'exemples</td><td data-c="Compte amb...">Té molt poca memòria. Si hi posau GPS, microSD i ràdio alhora, hi van justs</td><td data-c="Bona si...">Feis la missió primària i un sensor més</td></tr>
+    <tr><td class="tip">ESP32</td><td data-c="A favor">Petita, ràpida i amb memòria de sobra</td><td data-c="Compte amb...">Tots els pins van a 3,3 V. Si hi connectau 5 V, s'espanya</td><td data-c="Bona si...">Voleu GPS, càmera o molts sensors, i us agrada el codi</td></tr>
+    <tr><td class="tip">ESP32 STEAMakers</td><td data-c="A favor">Blocs, microSD a la placa i LoRa sense cables</td><td data-c="Compte amb...">És tan gran com l'UNO i ocupa mitja llauna</td><td data-c="Bona si...">Preferiu programar amb blocs</td></tr></tbody></table></div>
+  <div class="tw"><table class="taula apila"><thead><tr><th scope="col">Ràdio</th><th scope="col">Freqüència</th><th scope="col">A favor</th><th scope="col">Compte amb...</th></tr></thead><tbody>
+    <tr><td class="tip">APC220</td><td data-c="Freqüència">418 a 455 MHz</td><td data-c="A favor">Quatre cables. L'estació és només un adaptador USB</td><td data-c="Compte amb...">Necessita una antena Yagi gran, de 75 cm. Heu de practicar com es configura</td></tr>
+    <tr><td class="tip">LoRa</td><td data-c="Freqüència">868 MHz</td><td data-c="A favor">Més abast i antena Yagi petita, de 45 cm</td><td data-c="Compte amb...">L'estació necessita una segona placa. Les línies han de ser curtes i se n'ha d'enviar una per segon, com a màxim</td></tr></tbody></table></div>
   <div data-mat="pr"></div>
 
   <h3 class="sub" id="a5-con">5.2. Com es connecta?</h3>
@@ -1003,9 +1004,9 @@ ol.claus.dues{max-width:none}
   <p class="nota">Els noms dels pins són els de la placa <b data-txt="placa"></b>. Abans de donar corrent, comparau-los amb els que hi ha <b>impresos</b> a la vostra: hi ha models diferents.</p>
 
   <h3 class="sub" id="a5-ord">5.3. Muntau-lo per parts</h3>
-  <p class="txt">No ho connecteu tot de cop. Cada pas acaba amb una prova: fins que no va bé, <b>no passeu al següent</b>.</p>
+  <p class="txt">No ho connecteu tot de cop, perquè si alguna cosa falla no sabreu què és. Cada pas acaba amb una prova. Fins que la prova no surti bé, <b>no passeu al següent</b>.</p>
   <ol class="munta" id="muntaE"></ol>
-  <p class="nota av">La protoboard serveix per provar, no per volar. Una sacsejada en desconnecta qualsevol cable.</p>
+  <p class="nota av">La protoboard serveix per fer proves, però no per volar. Amb una sacsejada, els cables es desconnecten.</p>
 
   <h3 class="sub" id="a5-bat">5.4. Aguantarà quatre hores?</h3>
   <div class="lab" id="labBat">
@@ -1015,7 +1016,7 @@ ol.claus.dues{max-width:none}
       <label class="camp">Bateria<select id="baT"></select></label>
       <div class="chks" id="baC"></div>
       <div class="passos" id="baOut" aria-live="polite"></div>
-      <p class="mini">Consums orientatius. La prova bona és la real: encès quatre hores seguides, amb l'hora d'inici i de final apuntada.</p>
+      <p class="mini">Aquests consums són orientatius. Per estar segurs, heu de fer la prova real: deixau el CanSat encès quatre hores seguides i apuntau l'hora d'inici i la de final.</p>
     </div>
   </div>
   <div data-feina="a5"></div>
@@ -1025,7 +1026,7 @@ ol.claus.dues{max-width:none}
 <!-- 6 -->
 <section class="vista" id="v-a6" data-vista="a6" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>El programa</b>, pas a pas</h2></div>
-  <p class="def">El programa del CanSat és un <b>bucle</b>: llegeix, escriu una línia de dades, l'envia, la guarda i espera un segon. No el feu tot de cop: afegiu <b>una cosa cada vegada</b> i provau-la.</p>
+  <p class="def">El programa del CanSat és un <b>bucle</b>, és a dir, repeteix sempre els mateixos passos. Llegeix els sensors, escriu una línia de dades, l'envia, la guarda i espera un segon. No feu tot el programa de cop. Afegiu <b>una cosa cada vegada</b> i provau-la abans de continuar.</p>
 
   <h3 class="sub" id="a6-pre">6.1. Preparau l'ordinador</h3>
   <div data-mat="p"></div>
@@ -1043,7 +1044,7 @@ ol.claus.dues{max-width:none}
     </div>
     <div class="codc"><div class="codb"><b id="cdF">cansat.ino</b><button type="button" class="boto" id="cdC">📋 Copia</button></div><pre id="coPre"></pre><div class="prog" id="cdP" hidden></div></div>
   </div>
-  <p class="mini">En groc, el que s'afegeix a cada pas. Els blocs són un esquema per a STEAMakersBlocks: el nom exacte pot canviar.</p>
+  <p class="mini">En groc veureu el que s'afegeix a cada pas. Els blocs són un esquema per a STEAMakersBlocks i el nom exacte pot ser un altre.</p>
 
   <h3 class="sub" id="a6-tra">6.3. Llegiu una línia de dades</h3>
   <div class="trama" id="trama"></div>
@@ -1051,7 +1052,7 @@ ol.claus.dues{max-width:none}
   <p class="txt">Totes les línies tenen <b>el mateix ordre</b> i el mateix separador. Així, un full de càlcul les obre en columnes i pot fer les gràfiques tot sol. Si hi afegiu el GPS, abans del nom surten dues columnes més: latitud i longitud.</p>
 
   <h3 class="sub" id="a6-alt">6.4. L'altitud: posau el zero a terra</h3>
-  <p class="txt">El BMP280 no mesura l'altitud: mesura la <b>pressió</b>. Com més amunt, menys pressió. El programa fa el càlcul, però necessita saber la <b>pressió de referència</b> d'aquell dia i d'aquell lloc.</p>
+  <p class="txt">El BMP280 no mesura l'altitud, sinó la <b>pressió</b> de l'aire. Com més amunt som, menys aire tenim a damunt i menys pressió hi ha. Amb aquesta dada, el programa calcula l'altitud. Però la pressió també canvia cada dia amb el temps que fa. Per això, el programa necessita saber la <b>pressió de referència</b>, que és la que hi ha a terra el dia del vol.</p>
   <div class="lab" id="labAlt">
     <div class="esc"><svg id="svgAlt" viewBox="0 0 520 360" role="img" aria-label="CanSat a terra i lectura d'altitud"></svg></div>
     <div class="pan">
@@ -1073,7 +1074,7 @@ ol.claus.dues{max-width:none}
 <!-- 7 -->
 <section class="vista" id="v-a7" data-vista="a7" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">7.</span> <b>La ràdio</b> i l'estació de terra</h2></div>
-  <p class="def">L'<b>estació de terra</b> és tot el que queda a baix: l'antena, el mòdul receptor i l'ordinador. Si el CanSat es perd o la microSD es romp, el que hàgiu rebut per ràdio és <b>l'única prova del vol</b>.</p>
+  <p class="def">L'<b>estació de terra</b> és tot el que queda a baix: l'antena, el mòdul receptor i l'ordinador. És molt important: si el CanSat es perd o la microSD es romp, les dades que hàgiu rebut per ràdio seran <b>les úniques que tindreu</b>.</p>
   <div class="cadena"><div><b>Sensor</b>mesura</div><i>▶</i><div><b>Placa</b>fa la línia</div><i>▶</i><div><b>Ràdio emissora</b>dins la llauna</div><i class="ona">)))</i><div><b>Antena Yagi</b>i receptor</div><i>▶</i><div><b>Ordinador</b>desa i dibuixa</div></div>
 
   <h3 class="sub" id="a7-ter">7.1. Muntau l'estació de terra</h3>
@@ -1084,7 +1085,7 @@ ol.claus.dues{max-width:none}
     <pre class="pre" id="tcPre"></pre><div class="prog" id="tcB"></div>
   </div>
 
-  <h3 class="sub" id="a7-fre">7.2. Els dos mòduls han de parlar igual</h3>
+  <h3 class="sub" id="a7-fre">7.2. Els dos mòduls han de tenir la mateixa configuració</h3>
   <div class="lab" id="labFre">
     <div class="esc"><svg id="svgFre" viewBox="0 0 560 300" role="img" aria-label="Mòdul emissor i mòdul receptor"></svg></div>
     <div class="pan">
@@ -1096,10 +1097,10 @@ ol.claus.dues{max-width:none}
       <div class="fila"><button type="button" class="boto" id="frN">🔀 Una altra assignació</button></div>
     </div>
   </div>
-  <p class="nota">El dia del vol tindreu <b>molt poc temps</b> per canviar la freqüència (R10). Assajau-ho: una persona llegeix, l'altra configura, i en acabat ho comprovau amb una lectura.</p>
+  <p class="nota">El dia del vol tindreu <b>molt poc temps</b> per canviar la freqüència (R10). Assajau-ho abans: una persona llegeix els valors i una altra els configura. Quan acabeu, comprovau que arriba una línia de dades.</p>
 
   <h3 class="sub" id="a7-yag">7.3. Per què una antena Yagi?</h3>
-  <p class="txt">Una antena normal escolta cap a tots els costats. Una <b>Yagi</b> escolta molt bé cap <b>endavant</b> i poc cap als costats. Arriba més lluny, però s'ha d'<b>apuntar</b>.</p>
+  <p class="txt">Una antena normal rep el senyal de tots els costats, però cap en especial. Una antena <b>Yagi</b> rep molt bé el que ve de <b>davant</b> i poc el que ve dels costats. És com posar-se la mà darrere l'orella per sentir millor algú que és lluny. Arriba més lluny, però l'heu d'<b>apuntar</b> cap al CanSat durant tot el vol.</p>
   <div class="lab ample" id="labApu">
     <div class="esc"><canvas id="cvApu" width="900" height="420" tabindex="0" role="img" aria-label="Joc d'apuntar l'antena al CanSat que baixa. Es pot moure amb el ratolí, el dit o les fletxes."></canvas></div>
     <div class="pan tres">
@@ -1112,7 +1113,7 @@ ol.claus.dues{max-width:none}
   <p class="mini">Mou el ratolí o el dit damunt el dibuix, o fes servir les fletxes amunt i avall. Prova el mateix vol amb les dues antenes.</p>
 
   <h3 class="sub" id="a7-con">7.4. Construïu l'antena</h3>
-  <p class="nota">Una antena només va bé a la <b>seva</b> freqüència. Amb la ràdio <b data-txt="radio"></b> l'heu de fer de <b data-txt="mhz"></b>.</p>
+  <p class="nota">Les mides d'una antena depenen de la freqüència, i per això només funciona bé amb la <b>seva</b>. Amb la ràdio <b data-txt="radio"></b> l'heu de fer de <b data-txt="mhz"></b>.</p>
   <div class="lab ample" id="labYag">
     <div class="pan fila2"><div><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Mides de l'antena, a escala</p></div><div class="seg" id="yaB" role="group" aria-label="Freqüència"><button type="button" data-f="433" aria-pressed="true">433 MHz (APC220)</button><button type="button" data-f="868" aria-pressed="false">868 MHz (LoRa)</button></div></div>
     <div class="esc"><svg id="svgYag" viewBox="0 0 900 400" role="img" aria-label="Antena Yagi amb les mides"></svg></div>
@@ -1132,7 +1133,7 @@ ol.claus.dues{max-width:none}
 <!-- 8 -->
 <section class="vista" id="v-a8" data-vista="a8" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">8.</span> <b>La carcassa</b>: la llauna en 3D</h2></div>
-  <p class="def">La carcassa <b>protegeix</b> l'electrònica del cop, <b>subjecta</b> el paracaigudes i <b>deixa passar l'aire</b> fins als sensors. I tot en 115 mm d'alçada i 66 mm de diàmetre.</p>
+  <p class="def">La carcassa <b>protegeix</b> l'electrònica del cop contra el terra, <b>subjecta</b> el paracaigudes i <b>deixa passar l'aire</b> fins als sensors. Tot això ha de cabre en 115 mm d'alçada i 66 mm de diàmetre.</p>
   <div class="figs quatre4f">
     <figure class="ifig igual"><img src="unitat-cansat/c-gotes.jpg" alt="Model 3D d'una carcassa amb forats en forma de gota" loading="lazy"><figcaption>Forats en gota: s'imprimeixen sense suports</figcaption></figure>
     <figure class="ifig igual"><img src="unitat-cansat/c-xassis.jpg" alt="Xassís taronja amb la placa verda" loading="lazy"><figcaption>Xassís que llisca: la placa surt sencera</figcaption></figure>
@@ -1141,7 +1142,7 @@ ol.claus.dues{max-width:none}
   </div>
 
   <h3 class="sub" id="a8-bas">8.1. La primera carcassa, pas a pas</h3>
-  <p class="txt">Començau per una de <b>bàsica</b>: un tub i dues tapes. Quan encaixi i hi càpiga tot, la milloreu. No comenceu mai per la versió bonica.</p>
+  <p class="txt">Començau per una carcassa <b>bàsica</b>, feta d'un tub i dues tapes. Quan les peces encaixin i hi càpiga tot, la podreu millorar. Si començau per una versió complicada, cada error us farà perdre hores d'impressió.</p>
   <div class="eines"><div data-mat="p"></div><div class="mat"><div class="matg"><b>Programa 3D</b><div class="seg" id="diE" role="group" aria-label="Programa 3D"><button type="button" data-e="t" aria-pressed="true">Tinkercad</button><button type="button" data-e="f" aria-pressed="false">Fusion</button></div></div></div></div>
   <div class="guiat" id="guiaDis"><div class="gesq"><svg viewBox="0 0 300 300" role="img" aria-label="Disseny de la carcassa bàsica"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div></div>
 
@@ -1154,14 +1155,14 @@ ol.claus.dues{max-width:none}
       <label class="lliscador">Joc de la tapa, per banda <input type="range" id="dsJ" min="0" max="1" step="0.1" value="0.1"><output id="dsJo"></output></label>
       <label class="lliscador">Forats per a l'aire <input type="range" id="dsF" min="0" max="36" step="2" value="6"><output id="dsFo"></output></label>
       <div class="passos llista" id="dsOut" aria-live="polite"></div>
-      <p class="mini">Massa aproximada en PLA massís. Amb menys farciment en surt menys: mirau el que diu el laminador.</p>
+      <p class="mini">La massa és aproximada i suposa que la peça és massissa. Si l'imprimiu amb menys farciment, pesarà menys. El laminador, que és el programa que prepara la impressió, us dirà quant.</p>
     </div>
   </div>
 
   <h3 class="sub" id="a8-dis">8.3. De la bàsica a la vostra</h3>
-  <p class="txt">Ja vola? Ara la podeu millorar. Feis <b>una millora cada vegada</b>, imprimiu-la i desau-la amb un número de versió nou.</p>
+  <p class="txt">Quan la carcassa bàsica ja serveixi per volar, la podeu millorar. Feis <b>una millora cada vegada</b>, imprimiu-la i desau-la amb un número de versió nou.</p>
   <div class="missw"><div class="misl num" id="miB2" role="group" aria-label="Millores"></div><div class="misd dibd" id="miD2" aria-live="polite"></div></div>
-  <p class="nota av">A un equip, les primeres rosques no tancaven perquè gairebé no hi havia joc entre la tapa i el cos. Amb 0,2 mm als flancs, va entrar a la primera.</p>
+  <p class="nota av">Dues peces impreses mai no encaixen si tenen exactament la mateixa mida. Hi ha d'haver un petit espai entre elles, que s'anomena <b>joc</b>. A un equip, les primeres tapes de rosca no tancaven perquè gairebé no hi havia joc. Quan en varen deixar 0,2 mm a cada costat de la rosca, la tapa va entrar bé.</p>
 
   <h3 class="sub" id="a8-mun">8.4. Com es munta?</h3>
   <p class="txt">Aquest és un exemple amb totes les millores: xassís, baioneta i cargol de seguretat.</p>
@@ -1181,7 +1182,7 @@ ol.claus.dues{max-width:none}
       <div class="passos" id="maOut" aria-live="polite"></div>
     </div>
   </div>
-  <p class="mini">Dos equips d'altres anys varen necessitar 100 g i 130 g de llast per passar dels 300 g.</p>
+  <p class="mini">És normal haver d'afegir llast. Dos equips d'altres anys en varen necessitar 100 g i 130 g per arribar als 300 g.</p>
   <div data-feina="a8"></div>
   <div class="segapt" data-ant="a7" data-seg="a9"></div>
 </section>
@@ -1189,10 +1190,10 @@ ol.claus.dues{max-width:none}
 <!-- 9 -->
 <section class="vista" id="v-a9" data-vista="a9" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">9.</span> <b>El paracaigudes</b></h2></div>
-  <p class="def">El paracaigudes agafa aire i <b>frena</b>. Al cap d'uns instants, l'empenta de l'aire compensa el pes i el CanSat baixa sempre a la <b>mateixa velocitat</b>. Les bases recomanen entre <b>8 i 12 m/s</b>.</p>
+  <p class="def">Quan el paracaigudes s'obre, l'aire l'empeny cap amunt i <b>frena</b> la caiguda. Al cap d'uns instants, aquesta força és igual al pes, i el CanSat baixa sempre a la <b>mateixa velocitat</b>. Les bases recomanen entre <b>8 i 12 m/s</b>.</p>
   <div class="grid2">
-    <div class="targ"><h4>🐢 Massa lent</h4><div class="cos"><p>El vent se l'enduu lluny, el vol passa de 120 segons i costa recuperar-lo.</p></div></div>
-    <div class="targ"><h4>🐇 Massa ràpid</h4><div class="cos"><p>Hi ha poc temps per mesurar i el cop contra el terra romp la carcassa.</p></div></div>
+    <div class="targ"><h4>🐢 Massa lent</h4><div class="cos"><p>El vent té més temps per endur-se'l lluny i costa recuperar-lo. A més, el vol pot passar dels 120 segons recomanats.</p></div></div>
+    <div class="targ"><h4>🐇 Massa ràpid</h4><div class="cos"><p>Hi ha poc temps per mesurar, i el cop contra el terra pot rompre la carcassa.</p></div></div>
   </div>
 
   <h3 class="sub" id="a9-sim">9.1. Trobau la mida bona</h3>
@@ -1209,18 +1210,18 @@ ol.claus.dues{max-width:none}
       <div class="passos" id="paOut" aria-live="polite"></div>
     </div>
   </div>
-  <p class="mini">És una estimació per triar la primera mida. La velocitat de veritat es mesura amb la prova de caiguda.</p>
+  <p class="mini">Aquest càlcul és una estimació que us serveix per triar la primera mida. Per saber la velocitat real, heu de fer la prova de caiguda.</p>
 
   <h3 class="sub" id="a9-tip">9.2. Quina forma triam?</h3>
-  <table class="taula"><tr><th>Forma</th><th>A favor</th><th>En contra</th><th>Per a qui?</th></tr>
-    <tr><td class="tip">Semiesfèric</td><td>El més estable i el més provat</td><td>S'han de cosir de 6 a 8 panells</td><td>La millor opció si teniu temps i algú que cus</td></tr>
-    <tr><td class="tip">Creu</td><td>Molt fàcil de tallar i cosir</td><td>Pot girar mentre baixa</td><td>Bona segona opció o prototip ràpid</td></tr>
-    <tr><td class="tip">Pla (hexàgon o octàgon)</td><td>Una sola peça de tela</td><td>Oscil·la més</td><td>Per aprendre i fer les primeres proves</td></tr>
-    <tr><td class="tip">Parapent</td><td>Es pot dirigir</td><td>Difícil de fer i necessita control</td><td>Només si l'aterratge controlat és la missió</td></tr></table>
+  <table class="taula apila"><thead><tr><th scope="col">Forma</th><th scope="col">A favor</th><th scope="col">En contra</th><th scope="col">Per a qui?</th></tr></thead><tbody>
+    <tr><td class="tip">Semiesfèric</td><td data-c="A favor">El més estable i el més provat</td><td data-c="En contra">S'han de cosir de 6 a 8 panells</td><td data-c="Per a qui?">La millor opció si teniu temps i algú que cus</td></tr>
+    <tr><td class="tip">Creu</td><td data-c="A favor">Molt fàcil de tallar i cosir</td><td data-c="En contra">Pot girar mentre baixa</td><td data-c="Per a qui?">Bona segona opció o prototip ràpid</td></tr>
+    <tr><td class="tip">Pla (hexàgon o octàgon)</td><td data-c="A favor">Una sola peça de tela</td><td data-c="En contra">Oscil·la més</td><td data-c="Per a qui?">Per aprendre i fer les primeres proves</td></tr>
+    <tr><td class="tip">Parapent</td><td data-c="A favor">Es pot dirigir</td><td data-c="En contra">Difícil de fer i necessita control</td><td data-c="Per a qui?">Només si l'aterratge controlat és la missió</td></tr></tbody></table>
 
   <h3 class="sub" id="a9-pro">9.3. Primer, un prototip amb una bossa</h3>
   <div class="grid2">
-    <div class="targ"><h4>🗑️ En una sessió</h4><div class="cos"><ol class="claus"><li>Obriu una bossa de fems i feis un <b>quadrat</b>.</li><li>Doblegau-lo per la diagonal, i encara <b>dues vegades més</b>.</li><li>Tallau la punta oberta: en obrir-lo surt un <b>octàgon</b>.</li><li>Reforçau les 8 puntes amb cinta i lligau-hi fils <b>iguals</b>, el doble de llargs que l'amplada.</li><li>Lligau-hi una llauna amb pes i <b>provau-lo</b> des d'una finestra, amb el professor.</li></ol></div></div>
+    <div class="targ"><h4>🗑️ En una sessió</h4><div class="cos"><ol class="claus"><li>Obriu una bossa de fems i feis un <b>quadrat</b>.</li><li>Doblegau-lo per la diagonal i tornau-lo a doblegar <b>dues vegades més</b>.</li><li>Tallau la part oberta. Quan el desplegueu, tindreu un <b>octàgon</b>.</li><li>Reforçau les 8 puntes amb cinta i lligau-hi fils <b>iguals</b>, el doble de llargs que l'amplada.</li><li>Lligau-hi una llauna amb pes i <b>provau-lo</b> des d'una finestra, amb el professor.</li></ol></div></div>
     <div class="figs una">
       <figure class="ifig foto32"><img src="unitat-cansat/f-bossa.jpg" alt="Mans que tallen fil damunt d'un octàgon de plàstic negre" width="1000" height="667" loading="lazy"><figcaption>Els fils, tots de la mateixa llargada</figcaption></figure>
     </div>
@@ -1245,18 +1246,18 @@ ol.claus.dues{max-width:none}
 <!-- 10 -->
 <section class="vista" id="v-a10" data-vista="a10" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">10.</span> <b>El vol</b>: proves, llançament i dades</h2></div>
-  <p class="def">El dia del vol <b>no s'estrena res</b>. Tot el que voli s'ha d'haver provat abans, i més d'una vegada. Cada prova, amb foto o vídeo: són les <b>evidències</b> del CDR.</p>
+  <p class="def">El dia del vol <b>no s'estrena res</b>. Tot el que voli s'ha d'haver provat abans, i més d'una vegada. Feis una foto o un vídeo de cada prova, perquè al CDR haureu de demostrar que les heu fetes.</p>
 
   <h3 class="sub" id="a10-pro">10.1. Les proves que heu de fer</h3>
-  <table class="taula"><tr><th>Prova</th><th>Com es fa?</th><th>Superada si...</th></tr>
-    <tr><td class="tip">📏 Mides i massa</td><td>Peu de rei i bàscula, amb el paracaigudes plegat a lloc.</td><td>Màxim 115 x 66 mm i de 300 a 350 g</td></tr>
-    <tr><td class="tip">🏋️ Unió de 50 N</td><td>Penjau <b>5,1 kg</b> de la unió durant 1 minut.</td><td>No es deslliga ni es romp res</td></tr>
-    <tr><td class="tip">🔋 Autonomia</td><td>CanSat complet encès, transmetent.</td><td>4 hores seguides</td></tr>
-    <tr><td class="tip">📡 Abast de la ràdio</td><td>Una persona s'allunya amb el CanSat en camp obert.</td><td>Arriben gairebé totes les línies a 500 m o més</td></tr>
-    <tr><td class="tip">🪂 Caiguda</td><td>Des d'un pis alt, amb una llauna de la <b>mateixa massa</b>. Gravau-ho i cronometrau-ho.</td><td>S'obre sempre i baixa recte</td></tr>
-    <tr><td class="tip">🫨 Sacsejada</td><td>Sacsejau el CanSat encès dins una capsa amb escuma.</td><td>No s'apaga ni es desconnecta cap cable</td></tr>
-    <tr><td class="tip">🎬 Assaig general</td><td>Tot l'equip fa el dia del vol, de principi a fi.</td><td>A punt en menys de 15 minuts</td></tr></table>
-  <p class="nota av">Les proves des d'una finestra es fan <b>sempre amb el professor</b>, amb la zona de baix tancada i una persona que vigila. Abast i temps de l'assaig són objectius nostres, no de les bases.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Prova</th><th scope="col">Com es fa?</th><th scope="col">Superada si...</th></tr></thead><tbody>
+    <tr><td class="tip">📏 Mides i massa</td><td data-c="Com es fa?">Mesurau-lo amb el peu de rei i pesau-lo, amb el paracaigudes plegat al seu lloc.</td><td data-c="Superada si...">Fa com a màxim 115 x 66 mm i pesa de 300 a 350 g</td></tr>
+    <tr><td class="tip">🏋️ Unió de 50 N</td><td data-c="Com es fa?">Penjau <b>5,1 kg</b> de la unió durant 1 minut.</td><td data-c="Superada si...">No es deslliga ni es romp res</td></tr>
+    <tr><td class="tip">🔋 Autonomia</td><td data-c="Com es fa?">Deixau el CanSat complet encès i transmetent.</td><td data-c="Superada si...">Funciona 4 hores seguides</td></tr>
+    <tr><td class="tip">📡 Abast de la ràdio</td><td data-c="Com es fa?">Una persona s'allunya amb el CanSat en camp obert.</td><td data-c="Superada si...">Arriben gairebé totes les línies a 500 m o més</td></tr>
+    <tr><td class="tip">🪂 Caiguda</td><td data-c="Com es fa?">Deixau caure des d'un pis alt una llauna de la <b>mateixa massa</b>. Gravau-ho i cronometrau-ho.</td><td data-c="Superada si...">S'obre sempre i baixa recte</td></tr>
+    <tr><td class="tip">🫨 Sacsejada</td><td data-c="Com es fa?">Sacsejau el CanSat encès dins una capsa amb escuma.</td><td data-c="Superada si...">No s'apaga ni es desconnecta cap cable</td></tr>
+    <tr><td class="tip">🎬 Assaig general</td><td data-c="Com es fa?">Tot l'equip fa el dia del vol, de principi a fi.</td><td data-c="Superada si...">El CanSat és a punt en menys de 15 minuts</td></tr></tbody></table>
+  <p class="nota av">Les proves des d'una finestra es fan <b>sempre amb el professor</b>, amb la zona de baix tancada i una persona que vigila. L'abast de 500 m i els 15 minuts de l'assaig són objectius que ens posam nosaltres. No surten a les bases.</p>
   <div class="figs dos">
     <figure class="ifig foto32"><img src="unitat-cansat/f-camp.jpg" alt="Persona amb armilla reflectora que sosté un CanSat lila i el paracaigudes plegat" width="630" height="440" loading="lazy"><figcaption>A punt per entregar-lo a l'organització</figcaption></figure>
     <figure class="ifig foto32"><img src="unitat-cansat/f-taula.jpg" alt="Ordinador i CanSat groc damunt d'una taula" width="800" height="400" loading="lazy"><figcaption>L'estació de terra, muntada i provada abans del vol</figcaption></figure>
@@ -1275,7 +1276,7 @@ ol.claus.dues{max-width:none}
   </div>
 
   <h3 class="sub" id="a10-dad">10.3. Què ha passat en aquest vol?</h3>
-  <p class="txt">Després del vol, la primera gràfica és l'<b>altitud</b> i la segona la <b>temperatura</b>. Una gràfica explica el vol, també quan alguna cosa ha fallat.</p>
+  <p class="txt">Després del vol, la primera gràfica és l'<b>altitud</b> i la segona la <b>temperatura</b>. Si les sabeu llegir, us diran què ha passat durant el vol, també quan alguna cosa ha fallat.</p>
   <div class="lab" id="labDad">
     <div class="esc"><svg id="svgDad" viewBox="0 0 560 470" role="img" aria-label="Gràfiques d'altitud i temperatura del vol"></svg></div>
     <div class="pan">
@@ -1297,7 +1298,7 @@ ol.claus.dues{max-width:none}
 <!-- INFORMES -->
 <section class="vista" id="v-informes" data-vista="informes" hidden>
   <div class="capapt"><h2 class="sec"><b>Informes</b>, pressupost i defensa</h2></div>
-  <p class="def">Les missions espacials de veritat es revisen abans d'enlairar-se. A CanSat hi ha <b>tres informes</b>, i cadascun respon una pregunta diferent. Els escriu l'alumnat.</p>
+  <p class="def">Les missions espacials de veritat es revisen abans d'enlairar-se. A CanSat hi ha <b>tres informes</b>, i cadascun respon una pregunta diferent. Els heu d'escriure vosaltres.</p>
 
   <h3 class="sub" id="in-doc">Els tres informes</h3>
   <div class="docw" id="labDoc">
@@ -1307,7 +1308,7 @@ ol.claus.dues{max-width:none}
   <div class="targ tanca"><h4>✒️ Un bon informe</h4><div class="cos quatre"><div><b>1</b>Té portada, índex, números de pàgina i <b>imatges numerades</b>.</div><div><b>2</b>Diu <b>per què</b> heu triat cada solució, no només quina.</div><div><b>3</b>Mostra les <b>proves</b> amb fotos, taules i enllaços que funcionen.</div><div><b>4</b>És <b>curt</b> i clar. Una altra persona l'ha llegit abans d'entregar-lo.</div></div></div>
 
   <h3 class="sub" id="in-pre">El pressupost del vostre CanSat</h3>
-  <p class="txt">El que vola no pot costar més de <b>500 €</b>. L'estació de terra i les eines no hi compten. El que us regalin també s'hi posa, amb el preu de la botiga.</p>
+  <p class="txt">El que vola no pot costar més de <b>500 €</b>. L'estació de terra i les eines no hi compten. Si us regalen alguna cosa que vola, també l'heu d'apuntar, amb el preu que té a la botiga.</p>
   <div class="matw prew" id="labPre">
     <div class="matt"><div class="tw"><table class="taula" id="prT"></table></div><div class="fila"><button type="button" class="boto prim" id="prN">+ Afegeix una línia</button><button type="button" class="boto" id="prX">↻ Torna als valors inicials</button></div></div>
     <div class="matt"><div class="barp" id="prB"></div></div>
@@ -1317,8 +1318,8 @@ ol.claus.dues{max-width:none}
 
   <h3 class="sub" id="in-dif">Difusió i patrocini</h3>
   <div class="grid2">
-    <div class="targ"><h4>📣 Que tothom ho sàpiga</h4><div class="cos"><ol class="claus"><li>Nom, <b>logotip</b> i colors de l'equip.</li><li>Un compte a xarxes amb <b>una entrada per setmana</b>: el procés, no només el resultat.</li><li>Un taller de paracaigudes de bossa per a 1r d'ESO.</li><li>Una nota de premsa per al centre, la ràdio o el diari.</li><li>Apuntau <b>quanta gent</b> ha vist cada acció.</li></ol></div></div>
-    <div class="targ"><h4>🤝 Com demanar ajuda a una empresa</h4><div class="cos"><ol class="claus"><li>Feis una llista del que <b>necessitau</b>: tela, filament, plaques...</li><li>Pensau quina empresa ho té o en pot treure profit.</li><li>Un missatge curt: qui sou, què feis, què demanau i què hi guanyen.</li><li>Oferiu el <b>logotip</b> a la samarreta, al fullet i a les xarxes.</li><li>Donau les gràcies i enviau fotos del vol.</li></ol></div></div>
+    <div class="targ"><h4>📣 Que tothom ho sàpiga</h4><div class="cos"><ol class="claus"><li>Nom, <b>logotip</b> i colors de l'equip.</li><li>Un compte a xarxes amb <b>una entrada per setmana</b>, on expliqueu el procés i no només el resultat.</li><li>Un taller de paracaigudes de bossa per a 1r d'ESO.</li><li>Una nota de premsa per al centre, la ràdio o el diari.</li><li>Apuntau <b>quanta gent</b> ha vist cada acció.</li></ol></div></div>
+    <div class="targ"><h4>🤝 Com demanar ajuda a una empresa</h4><div class="cos"><ol class="claus"><li>Feis una llista del que <b>necessitau</b>: tela, filament, plaques...</li><li>Pensau quina empresa ho té o en pot treure profit.</li><li>Escriviu un missatge curt que digui qui sou, què feis, què demanau i què hi guanya l'empresa.</li><li>Oferiu el <b>logotip</b> a la samarreta, al fullet i a les xarxes.</li><li>Donau les gràcies i enviau fotos del vol.</li></ol></div></div>
   </div>
   <p class="nota">El jurat no mira quants doblers heu aconseguit, sinó la <b>iniciativa</b> i com els heu gestionat. A les fotos, demanau permís a tothom qui hi surti.</p>
   <div class="figs dos">
@@ -1328,19 +1329,19 @@ ol.claus.dues{max-width:none}
 
   <h3 class="sub" id="in-jur">El jurat us demana...</h3>
   <div class="jur" id="labJur"><p class="jurq" id="juQ" aria-live="polite"></p><p class="mini" id="juP"></p><div class="fila"><button type="button" class="boto prim" id="juN">🎲 Una altra pregunta</button></div></div>
-  <p class="mini">Practicau per torns: respon qui menys ha treballat aquella part, en menys d'un minut.</p>
+  <p class="mini">Practicau per torns. Ha de respondre la persona que menys ha treballat aquella part, i en menys d'un minut.</p>
 
   <h3 class="sub" id="in-rub">Com s'avalua el prototip a classe?</h3>
-  <div class="tw"><table class="taula"><tr><th>Criteri</th><th>Punts</th><th>Per tenir-los tots</th></tr>
-    <tr><td class="tip">Disseny 3D de la carcassa</td><td>1</td><td>Model propi amb mides, espai per a cada component i accés a l'interruptor, a l'USB i a l'antena</td></tr>
-    <tr><td class="tip">Impressió 3D</td><td>1</td><td>Sense defectes; material i farciment justificats</td></tr>
-    <tr><td class="tip">Integració dels components</td><td>2</td><td>Tot subjecte, cables ordenats, tapa que tanca i supera la caiguda</td></tr>
-    <tr><td class="tip">Disseny del paracaigudes</td><td>1</td><td>Superfície per baixar entre 8 i 12 m/s, forma i forat central justificats, i patró a escala</td></tr>
-    <tr><td class="tip">Construcció del paracaigudes</td><td>2</td><td>Tela de color viu, vores reforçades, cordons iguals amb girador i unió de 50 N</td></tr>
-    <tr><td class="tip">Compliment de les bases</td><td>1</td><td>Llauna, massa, interruptor i bateria accessibles, i velocitat de descens</td></tr>
-    <tr><td class="tip">Proves de funcionament</td><td>1</td><td>Caiguda amb velocitat mesurada i 50 N; errors corregits i apuntats al diari</td></tr>
-    <tr><td class="tip">Acabats i presentació</td><td>1</td><td>Sense rebaves ni cola, costures regulars i nom de l'equip</td></tr>
-    <tr><td class="tip">Total</td><td><b>10</b></td><td></td></tr></table></div>
+  <div class="tw"><table class="taula apila"><thead><tr><th scope="col">Criteri</th><th scope="col">Punts</th><th scope="col">Per tenir-los tots</th></tr></thead><tbody>
+    <tr><td class="tip">Disseny 3D de la carcassa</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Model propi amb mides, espai per a cada component i accés a l'interruptor, a l'USB i a l'antena</td></tr>
+    <tr><td class="tip">Impressió 3D</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Sense defectes; material i farciment justificats</td></tr>
+    <tr><td class="tip">Integració dels components</td><td data-c="Punts">2</td><td data-c="Per tenir-los tots">Tot subjecte, cables ordenats, tapa que tanca i supera la caiguda</td></tr>
+    <tr><td class="tip">Disseny del paracaigudes</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Superfície per baixar entre 8 i 12 m/s, forma i forat central justificats, i patró a escala</td></tr>
+    <tr><td class="tip">Construcció del paracaigudes</td><td data-c="Punts">2</td><td data-c="Per tenir-los tots">Tela de color viu, vores reforçades, cordons iguals amb girador i unió de 50 N</td></tr>
+    <tr><td class="tip">Compliment de les bases</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Llauna, massa, interruptor i bateria accessibles, i velocitat de descens</td></tr>
+    <tr><td class="tip">Proves de funcionament</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Caiguda amb velocitat mesurada i 50 N; errors corregits i apuntats al diari</td></tr>
+    <tr><td class="tip">Acabats i presentació</td><td data-c="Punts">1</td><td data-c="Per tenir-los tots">Sense rebaves ni cola, costures regulars i nom de l'equip</td></tr>
+    <tr><td class="tip">Total</td><td data-c="Punts"><b>10</b></td><td data-c="Per tenir-los tots"></td></tr></tbody></table></div>
   <div data-feina="informes"></div>
   <div class="segapt" data-ant="a10" data-seg="inici"></div>
 </section>
@@ -1455,10 +1456,10 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
 
 /* ---------- 1.1 El vol ---------- */
 {
-  const F = [[0, 'A la rampa', 'El CanSat ja és <b>encès</b> i transmet. L\'equip comprova que arriben dades i deixa l\'antena a punt.'],
-    [8, 'Enlairament', 'El coet puja en pocs segons. A dins, l\'acceleració pot arribar a <b>20 g</b>: tot ha d\'estar ben subjecte.'],
+  const F = [[0, 'A la rampa', 'El CanSat ja està <b>encès</b> i transmet. L\'equip comprova que arriben dades i deixa l\'antena a punt.'],
+    [8, 'Enlairament', 'El coet puja en pocs segons. A dins, l\'acceleració pot arribar a <b>20 g</b>, és a dir, 20 vegades la de la gravetat. Per això, tot ha d\'estar ben subjecte.'],
     [28, 'Alliberament', 'A dalt de tot, el coet s\'obre i <b>deixa anar</b> els CanSats. El paracaigudes s\'ha de desplegar tot sol.'],
-    [38, 'Descens', 'Ara és quan es fa la feina: mesura <b>temperatura i pressió</b>, fa la missió secundària i ho envia tot per ràdio.'],
+    [38, 'Descens', 'Aquest és el moment més important. El CanSat mesura la <b>temperatura i la pressió</b>, fa la missió secundària i ho envia tot per ràdio.'],
     [86, 'Aterratge', 'Toca a terra a uns 10 m/s. El GPS, un brunzidor i els <b>colors vius</b> ajuden a trobar-lo.'],
     [94, 'Recuperació', 'Quan l\'organització ho autoritza, es recull. L\'equip baixa les dades i prepara les <b>gràfiques</b> per al jurat.']];
   const bg = `<rect width="560" height="400" fill="#cfe2f3"/><path d="M0 330L90 270L170 322L270 255L390 325L480 280L560 320V400H0Z" fill="#b6d7a8"/><rect y="340" width="560" height="60" fill="#93c47d"/><path d="M0 340H560" stroke="#000" stroke-width="2"/>`;
@@ -1498,21 +1499,21 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
 
 /* ---------- 2.1 Requisits ---------- */
 {
-  const R = [['Mides', 'llauna', 'Tot ha de cabre dins una llauna de <b>115 mm d\'alçada i 66 mm de diàmetre</b>. Les antenes van a dalt o a baix, mai als costats. El que surt, com a màxim <b>45 mm</b> en alçada.', 'Un tub de paper de 66 mm on el CanSat entri sencer.'],
-    ['Massa', 'llast', 'Entre <b>300 i 350 g</b>, amb el paracaigudes inclòs. Si no hi arriba, s\'hi posa llast.', 'Bàscula de cuina, amb tot muntat.'],
-    ['Seguretat', 'bateria', 'Prohibits els explosius, els inflamables i les <b>bateries LiPo</b>.', 'Foto de l\'etiqueta de la bateria.'],
-    ['Quatre hores encès', 'bateria', 'Bateria pròpia que aguanti <b>4 hores seguides</b> i que es pugui canviar fàcilment.', 'Prova real amb hora d\'inici i de final.'],
-    ['Interruptor', 'boto', 'S\'ha de poder encendre i apagar <b>sense desmuntar-lo</b>.', 'Encendre\'l amb la tapa posada.'],
-    ['Recuperació', 'para', 'Paracaigudes o sistema equivalent, <b>reutilitzable</b> i, si pot ser, de colors vius.', 'Diverses caigudes amb el mateix paracaigudes.'],
-    ['Unió forta', 'unio', 'La unió amb el paracaigudes ha d\'aguantar <b>50 N</b>. És com penjar-hi 5,1 kg.', 'Penjar garrafes d\'aigua i fer-ne una foto.'],
-    ['Velocitat', 'para', 'Recomanat: baixar entre <b>8 i 12 m/s</b> i volar menys de 120 s (170 s si l\'aterratge és controlat).', 'Prova de caiguda gravada amb el mòbil.'],
-    ['Resistència', 'llauna', 'Ha d\'aguantar acceleracions de fins a <b>20 g</b> durant el llançament.', 'Sacsejar-lo encès i mirar que res es mogui.'],
-    ['Freqüència', 'radio', 'La ràdio ha de fer servir la freqüència que <b>assigni l\'organització</b>, i s\'ha de poder canviar.', 'Cronometrar quant tardau a canviar-la.'],
-    ['Transmissió', 'radio', 'S\'ha de poder <b>activar i aturar</b> l\'emissió de dades fàcilment.', 'Un interruptor petit o una ordre al programa.'],
-    ['Dades identificades', 'radio', 'Volen diversos CanSats alhora: cada línia ha de dir <b>de quin equip és</b>.', 'El nom de l\'equip al final de cada línia.'],
-    ['Localització', 'gps', 'Recomanat: <b>GPS</b>, brunzidor o un altre sistema per trobar-lo.', 'Amagar-lo al pati i que l\'equip el trobi.'],
-    ['Pressupost', 'euro', 'El que vola no pot costar més de <b>500 €</b>. El material regalat hi compta a preu de botiga.', 'La taula de pressupost de l\'apartat Informes.'],
-    ['Preparació ràpida', 'boto', 'S\'ha de poder deixar a punt <b>dins el temps</b> que doni l\'organització.', 'Assaig general amb cronòmetre.']];
+  const R = [['Mides', 'llauna', 'Tot ha de cabre dins una llauna de <b>115 mm d\'alçada i 66 mm de diàmetre</b>. Les antenes van a dalt o a baix, mai als costats. Tot el que sobresurt pot fer, com a màxim, <b>45 mm</b> d\'alçada.', 'Feis un tub de paper de 66 mm de diàmetre i comprovau que el CanSat hi entra sencer.'],
+    ['Massa', 'llast', 'Entre <b>300 i 350 g</b>, amb el paracaigudes inclòs. Si no hi arriba, s\'hi posa llast.', 'Pesau-lo amb una bàscula de cuina, amb tot muntat.'],
+    ['Seguretat', 'bateria', 'Prohibits els explosius, els inflamables i les <b>bateries LiPo</b>.', 'Feis una foto de l\'etiqueta de la bateria.'],
+    ['Quatre hores encès', 'bateria', 'Bateria pròpia que aguanti <b>4 hores seguides</b> i que es pugui canviar fàcilment.', 'Deixau-lo encès i apuntau l\'hora d\'inici i la de final.'],
+    ['Interruptor', 'boto', 'S\'ha de poder encendre i apagar <b>sense desmuntar-lo</b>.', 'Provau d\'encendre\'l amb la tapa posada.'],
+    ['Recuperació', 'para', 'Paracaigudes o sistema equivalent, <b>reutilitzable</b> i, si pot ser, de colors vius.', 'Feis diverses caigudes amb el mateix paracaigudes.'],
+    ['Unió forta', 'unio', 'La unió amb el paracaigudes ha d\'aguantar <b>50 N</b>. És com penjar-hi 5,1 kg.', 'Penjau garrafes d\'aigua de la unió i feis-ne una foto.'],
+    ['Velocitat', 'para', 'Recomanat: baixar entre <b>8 i 12 m/s</b> i volar menys de 120 s (170 s si l\'aterratge és controlat).', 'Gravau una prova de caiguda amb el mòbil i mesurau el temps.'],
+    ['Resistència', 'llauna', 'Ha d\'aguantar acceleracions de fins a <b>20 g</b> durant el llançament.', 'Sacsejau-lo encès i comprovau que no es mou res.'],
+    ['Freqüència', 'radio', 'La ràdio ha de fer servir la freqüència que <b>assigni l\'organització</b>, i s\'ha de poder canviar.', 'Cronometrau quant tardau a canviar-la.'],
+    ['Transmissió', 'radio', 'S\'ha de poder <b>activar i aturar</b> l\'emissió de dades fàcilment.', 'Posau-hi un interruptor petit que el programa pugui llegir.'],
+    ['Dades identificades', 'radio', 'Volen diversos CanSats alhora: cada línia ha de dir <b>de quin equip és</b>.', 'Mirau que surti el nom de l\'equip al final de cada línia.'],
+    ['Localització', 'gps', 'Recomanat: <b>GPS</b>, brunzidor o un altre sistema per trobar-lo.', 'Amagau-lo al pati i provau de trobar-lo.'],
+    ['Pressupost', 'euro', 'El que vola no pot costar més de <b>500 €</b>. El material regalat hi compta a preu de botiga.', 'Omplint la taula de pressupost de l\'apartat Informes.'],
+    ['Preparació ràpida', 'boto', 'S\'ha de poder deixar a punt <b>dins el temps</b> que doni l\'organització.', 'Feis un assaig general amb cronòmetre.']];
   $('#rqB').innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="false" title="${r[0]}">R${i + 1}</button>`).join('');
   const dib = z => {
     const c = k => z === k ? '#ffd966' : null, g = k => z === k ? 4 : 2;
@@ -1550,8 +1551,8 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
     const C = [[v.H <= 115 && v.D <= 66, 'R1 Mides', v.H > 115 ? 'És massa alt: màxim 115 mm.' : 'És massa ample: màxim 66 mm.'],
       [v.A <= 45, 'R1 Antena i paracaigudes', 'Sobresurt massa: màxim 45 mm.'],
       [v.M >= 300 && v.M <= 350, 'R2 Massa', v.M < 300 ? `Falten ${300 - v.M} g: afegiu llast.` : `Sobren ${v.M - 350} g: alleugeriu-lo.`],
-      [!L, 'R3 Bateria segura', 'Les LiPo estan prohibides: canviau-la.'], [v.B >= 4, 'R4 Autonomia', 'Ha d\'aguantar 4 hores: bateria més gran o menys consum.'],
-      [I, 'R5 Interruptor', 'S\'ha de poder encendre des de fora.'], [v.N >= 50, 'R7 Unió', 'La unió ha d\'aguantar 50 N: reforçau-la.'], [F, 'R10 Freqüència', 'S\'ha de poder canviar la freqüència.']];
+      [!L, 'R3 Bateria segura', 'Les bateries LiPo estan prohibides. Canviau-la per una altra.'], [v.B >= 4, 'R4 Autonomia', 'Ha d\'aguantar 4 hores. Posau una bateria més gran o reduïu el consum.'],
+      [I, 'R5 Interruptor', 'S\'ha de poder encendre des de fora.'], [v.N >= 50, 'R7 Unió', 'La unió ha d\'aguantar 50 N. L\'heu de reforçar.'], [F, 'R10 Freqüència', 'S\'ha de poder canviar la freqüència.']];
     const mal = C.filter(c => !c[0]).length;
     const e = 2, w = v.D * e, h = v.H * e, x = 200 - w / 2, y = 390 - h, ok = !mal;
     $('#svgIns').innerHTML = `<rect x="${200 - 66}" y="${390 - 230}" width="132" height="230" fill="#d9ead3" stroke="#38761d" stroke-width="2" stroke-dasharray="7 5"/><rect x="${200 - 66}" y="70" width="132" height="90" fill="#f3f9f0" stroke="#38761d" stroke-width="1.5" stroke-dasharray="3 5"/>
@@ -1591,13 +1592,13 @@ function sat(x, y, e = 1, ob = 1, gir = 0) {
 {
   /* emoji, títol, pregunta, dada, sensor, gràfica, dificultat, consell */
   const M = [['🏭', 'L\'aire que respiram', 'Canvia la qualitat de l\'aire amb l\'altura?', 'CO₂ equivalent, compostos volàtils i índex de qualitat', 'ENS160 o MQ-135', 'Qualitat de l\'aire i altitud', 1, 'Els sensors de gasos s\'han d\'<b>escalfar</b> abans de donar bones dades. Enceneu-lo molt abans del vol i comparau amb un carrer amb trànsit.'],
-    ['☀️', 'Sol i pell', 'Hi ha més radiació ultraviolada a dalt que a baix?', 'Índex UV', 'VEML6075', 'Índex UV i altitud', 1, 'El CanSat gira mentre baixa: el sensor no sempre mira el sol. Feis moltes lectures i treballau amb la <b>mitjana</b>.'],
+    ['☀️', 'Sol i pell', 'Hi ha més radiació ultraviolada a dalt que a baix?', 'Índex UV', 'VEML6075', 'Índex UV i altitud', 1, 'El CanSat gira mentre baixa i, per això, el sensor no sempre mira cap al sol. Feis moltes lectures i treballau amb la <b>mitjana</b>.'],
     ['🪐', 'Planeta habitable?', 'Podríem viure en un planeta amb aquesta atmosfera?', 'Humitat, gasos, temperatura i pressió', 'AHT21 o DHT22, i ENS160', 'Taula de valors i semàfor d\'habitabilitat', 2, 'Decidiu <b>abans</b> del vol quins valors són habitables i d\'on els heu tret.'],
     ['🔊', 'El so de les altures', 'Com canvia el renou quan ens allunyam de terra?', 'Nivell de so', 'Micròfon analògic', 'Nivell de so i altitud', 2, 'El vent també fa renou. Protegiu el micròfon amb <b>escuma</b> i provau-lo primer amb un ventilador.'],
     ['🌱', 'Sembrar des del cel', 'Es pot reforestar una zona cremada amb CanSats?', 'Posició, altura i lloc on cauen les llavors', 'GPS, altímetre i un servomotor', 'Mapa amb els punts de caiguda', 3, 'El mecanisme s\'ha d\'obrir <b>sempre</b> i no pot desequilibrar el CanSat. Demanau a l\'organització si es poden amollar llavors.'],
-    ['🎯', 'Aterra on jo vull', 'Pot un CanSat tornar a un punt triat?', 'Posició i rumb', 'GPS, brúixola i servomotors', 'Mapa de la trajectòria', 3, 'Necessita un <b>parapent</b> i moltes proves. És la missió més vistosa i també la que més falla.'],
-    ['💥', 'El viatge vist des de dins', 'Quin moment del vol sacseja més el CanSat?', 'Acceleració en tres eixos', 'MPU6050', 'Acceleració i temps', 1, 'Una lectura per segon és poc per veure un cop. Desau <b>més lectures</b> a la microSD i enviau-ne només una part.'],
-    ['📷', 'Sonda exploradora', 'Quin és el millor lloc per aterrar en un món desconegut?', 'Imatges del terreny i posició', 'ESP32-CAM i GPS', 'Mapa amb zones segures i perilloses', 3, 'Les fotos no passen per la ràdio: es desen a la <b>microSD</b>. La càmera consumeix molta bateria.']];
+    ['🎯', 'Aterra on jo vull', 'Pot un CanSat tornar a un punt triat?', 'Posició i rumb', 'GPS, brúixola i servomotors', 'Mapa de la trajectòria', 3, 'Necessita un <b>parapent</b> i moltes proves. És una de les missions més vistoses, però també una de les més difícils.'],
+    ['💥', 'El viatge vist des de dins', 'Quin moment del vol sacseja més el CanSat?', 'Acceleració en tres eixos', 'MPU6050', 'Acceleració i temps', 1, 'Un cop dura molt menys d\'un segon. Si només feis una lectura per segon, no el veureu. Desau <b>més lectures</b> a la microSD i enviau-ne només una part.'],
+    ['📷', 'Sonda exploradora', 'Quin és el millor lloc per aterrar en un món desconegut?', 'Imatges del terreny i posició', 'ESP32-CAM i GPS', 'Mapa amb zones segures i perilloses', 3, 'Les fotos pesen massa per enviar-les per ràdio i s\'han de desar a la <b>microSD</b>. La càmera consumeix molta bateria.']];
   const N = ['', 'Assequible', 'Exigent', 'Molt difícil'];
   $('#miB').innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><span class="emo" aria-hidden="true">${m[0]}</span>${m[1]}</button>`).join('');
   const tria = i => { const m = M[i]; $('#miOut').innerHTML = `<h4>«${m[2]}»</h4><dl><div><dt>Dada</dt><dd>${m[3]}</dd></div><div><dt>Sensor</dt><dd>${m[4]}</dd></div><div><dt>Gràfica</dt><dd>${m[5]}</dd></div><div><dt>Nivell</dt><dd><span class="niv n${m[6]}">${'●'.repeat(m[6])}${'○'.repeat(3 - m[6])}</span> ${N[m[6]]}</dd></div></dl><p class="passos">${m[7]}</p>`; };
@@ -1626,14 +1627,14 @@ function connexions(p, r) {
   const io = (d, n) => st ? `${d} (IO${n})` : 'GPIO' + n;
   C.bmp = ['BMP280', [[v3, 'VCC', VM], ['GND', 'GND', NG], [u ? 'A5' : st ? 'SCL' : 'GPIO22', 'SCL', TR], [u ? 'A4' : st ? 'SDA' : 'GPIO21', 'SDA', GR]], `El <b>BMP280</b> parla per <b>I2C</b>: només dos cables de dades, SDA i SCL. Va a <b>3,3 V</b>; a 5 V es pot fer malbé.${st ? ' A la STEAMakers, feis servir els connectors marcats <b>I2C</b> i comprovau que donen 3,3 V.' : ''} Altres sensors I2C poden compartir els mateixos cables, perquè cada un té la seva adreça.`];
   C.sd = st ? ['microSD', [], 'La STEAMakers <b>ja porta el lector</b> de microSD. Posau-hi la targeta, amb format FAT32, i no cal cap cable.', 'sd']
-    : ['microSD', [[u ? '13' : 'GPIO18', 'SCK', VE], [u ? '12' : 'GPIO19', 'MISO', BL], [u ? '11' : 'GPIO23', 'MOSI', LI], [u ? (lo ? '5' : '10') : 'GPIO5', 'CS', TR], ['5V', 'VCC', VM], ['GND', 'GND', NG]], `La <b>microSD</b> parla per <b>SPI</b>. El pin CS diu al lector «ara va per tu» i ha de coincidir amb el del programa.${lo ? ' La ràdio LoRa <b>comparteix</b> els tres primers cables, però té un CS diferent.' : ''} Si el vostre lector és només de 3,3 V, alimentau-lo a 3,3 V.`];
-  C.rad = !lo ? ['APC220', [[u ? '1 (TX)' : io('A1', 4), 'RXD', BL], [u ? '0 (RX)' : io('D3', 25), 'TXD', TR], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], `Els cables de dades van <b>creuats</b>: el que un envia (TX), l'altre ho rep (RX). ${u ? '<b>Desconnectau la ràdio</b> quan carregueu el programa, perquè comparteix els pins amb l\'USB.' : 'Amb l\'ESP32 la ràdio té un port sèrie propi: no l\'heu de desconnectar per carregar el programa. Alimentada a <b>3,3 V</b>, parla amb el mateix voltatge que la placa.'} <b>No l'encengueu mai sense antena.</b>`]
+    : ['microSD', [[u ? '13' : 'GPIO18', 'SCK', VE], [u ? '12' : 'GPIO19', 'MISO', BL], [u ? '11' : 'GPIO23', 'MOSI', LI], [u ? (lo ? '5' : '10') : 'GPIO5', 'CS', TR], ['5V', 'VCC', VM], ['GND', 'GND', NG]], `La <b>microSD</b> parla per <b>SPI</b>. La placa fa servir el pin CS per avisar el lector que li parla a ell. Aquest pin ha de coincidir amb el del programa.${lo ? ' La ràdio LoRa <b>comparteix</b> els tres primers cables, però té un CS diferent.' : ''} Si el vostre lector és només de 3,3 V, alimentau-lo a 3,3 V.`];
+  C.rad = !lo ? ['APC220', [[u ? '1 (TX)' : io('A1', 4), 'RXD', BL], [u ? '0 (RX)' : io('D3', 25), 'TXD', TR], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], `Els cables de dades van <b>creuats</b>, perquè el que un aparell envia (TX), l'altre ho ha de rebre (RX). ${u ? '<b>Desconnectau la ràdio</b> quan carregueu el programa, perquè comparteix els pins amb l\'USB.' : 'Amb l\'ESP32 la ràdio té un port sèrie propi: no l\'heu de desconnectar per carregar el programa. Alimentada a <b>3,3 V</b>, parla amb el mateix voltatge que la placa.'} <b>No l'encengueu mai sense antena.</b>`]
     : st ? ['LoRa', [], 'El mòdul LoRa <b>s\'endolla damunt la placa</b>, des del pin 5V fins al D6. El VCC del mòdul ha de coincidir amb el 5V. Els pins que tapa <b>no els podeu fer servir</b> per a res més. <b>No l\'encengueu mai sense antena.</b>', 'lora']
     : u ? ['LoRa', [], 'Triau un <b>shield LoRa</b> per a Arduino UNO: s\'endolla damunt i ocupa els pins 2, 9, 10, 11, 12 i 13. Un mòdul RFM95 tot sol va a <b>3,3 V</b> i els pins de l\'UNO donen 5 V: l\'espanyarien. La memòria de l\'UNO hi va <b>molt justa</b>; amb LoRa és millor un ESP32.', 'lora']
     : ['LoRa', [['GPIO18', 'SCK', VE], ['GPIO19', 'MISO', BL], ['GPIO23', 'MOSI', LI], ['GPIO27', 'NSS', TR], ['GPIO14', 'RST', MA], ['GPIO32', 'DIO0', GR], ['3V3', 'VCC', VM], ['GND', 'GND', NG]], 'El mòdul <b>RFM95</b> va per <b>SPI</b> i a <b>3,3 V</b>, com l\'ESP32. Comparteix SCK, MISO i MOSI amb la microSD, i cada un té el seu pin de selecció. <b>No l\'encengueu mai sense antena.</b>'];
   if (!u) C.gps = ['GPS', [[io('D5', 16), 'TX', TR], [io('D4', 17), 'RX', BL], [v3, 'VCC', VM], ['GND', 'GND', NG]], 'El <b>GPS</b> té un port sèrie propi, amb TX i RX creuats. A l\'aire lliure pot tardar uns minuts a trobar la posició la primera vegada; dins l\'aula, gairebé mai.'];
-  C.dht = ['DHT22', [[u ? (lo ? '3' : '2') : lo ? io('D3', 25) : io('D9', 13), 'Dades', BL], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], 'El <b>DHT22</b> és opcional: mesura humitat i temperatura amb un sol cable de dades. És lent: una lectura cada dos segons com a màxim.'];
-  C.int = ['Interruptor de ràdio', [[u ? '4' : io('D2', 26), 'Pota 1', BL], ['GND', 'Pota 2', NG]], 'No talla el corrent: la placa <b>mira</b> com està i, si és obert, no envia res (R11). Així el CanSat continua mesurant i desant a la microSD.'];
+  C.dht = ['DHT22', [[u ? (lo ? '3' : '2') : lo ? io('D3', 25) : io('D9', 13), 'Dades', BL], [u ? '5V' : v3, 'VCC', VM], ['GND', 'GND', NG]], 'El <b>DHT22</b> és opcional: mesura humitat i temperatura amb un sol cable de dades. És un sensor lent, que només pot fer una lectura cada dos segons.'];
+  C.int = ['Interruptor de ràdio', [[u ? '4' : io('D2', 26), 'Pota 1', BL], ['GND', 'Pota 2', NG]], 'Aquest interruptor no talla el corrent. La placa <b>llegeix</b> si és obert o tancat i, si és obert, no envia res per ràdio (R11). Així el CanSat continua mesurant i desant a la microSD.'];
   C.bat = u ? ['Bateria', [['Vin', '+ (interruptor)', VM], ['GND', '-', NG]], 'Pila de 9 V: el positiu passa per l\'<b>interruptor general</b> i va a <b>Vin</b>. Comprovau la polaritat amb el polímetre abans de connectar-la.', 'b9']
     : ['Bateria', [['5V', '5 V', VM], ['GND', 'GND', NG]], 'Una <b>18650</b> dona uns 3,7 V. Passa per l\'<b>interruptor general</b> i per un <b>mòdul elevador</b> que en treu 5 V. Tots els GND han d\'anar units. Quan connecteu l\'USB, apagau la bateria. Confirmau amb l\'organització que accepten la 18650 abans de comprar-la.', 'b18'];
   return C;
@@ -1673,13 +1674,13 @@ function connexions(p, r) {
 ambMat(() => {
   const u = MAT.p === 'uno', st = MAT.p === 'ste', lo = MAT.r === 'lora', on = st ? 'la consola' : 'el monitor sèrie';
   const P = [['La placa tota sola', 'Connectau-la amb l\'USB i carregau-hi un programa que faci pampalluguejar un LED.', 'El LED s\'encén i s\'apaga.'],
-    ['El BMP280', 'Quatre cables i el pas 1 del programa. Bufau damunt del sensor i pujau-lo i baixau-lo.', `A ${on} canvien la temperatura i l'altitud.`],
-    ['La microSD', st ? 'Posau la targeta a la placa i afegiu els blocs de microSD (pas 5).' : 'Sis cables i el pas 5 del programa. La targeta, en format FAT32.', 'A l\'ordinador, el fitxer dades.csv s\'obre i té línies.'],
-    ['La ràdio', lo ? (st || u ? 'Endollau el mòdul amb la placa <b>apagada</b> i l\'antena posada. Prepareu també la segona placa, que serà l\'estació.' : 'Vuit cables, amb la placa <b>apagada</b>. Prepareu també la segona placa, que serà l\'estació.') : 'Quatre cables i l\'antena. Abans, configurau els dos mòduls (apartat 7.1).', 'L\'estació rep les línies d\'una aula a l\'altra.'],
-    ...(u ? [] : [['El GPS', 'Quatre cables i el pas 8 del programa. Sortiu al pati i esperau amb l\'antena mirant al cel.', 'La posició que surt, posada a un mapa, és el vostre pati.']]),
-    ['El sensor de la missió', 'El de la missió secundària, tot sol i amb un programa a part. Quan va bé, l\'afegiu al programa gran.', 'La dada canvia quan canviau el que mesura.'],
+    ['El BMP280', 'Connectau els quatre cables i carregau el pas 1 del programa. Per provar-lo, bufau damunt el sensor, i després pujau-lo i baixau-lo.', `Mirau ${on}: han de canviar la temperatura i l'altitud.`],
+    ['La microSD', st ? 'Posau la targeta a la placa i afegiu els blocs de microSD (pas 5).' : 'Connectau els sis cables i carregau el pas 5 del programa. La targeta ha de tenir format FAT32.', 'A l\'ordinador, el fitxer dades.csv s\'obre i té línies.'],
+    ['La ràdio', lo ? (st || u ? 'Endollau el mòdul amb la placa <b>apagada</b> i l\'antena posada. Prepareu també la segona placa, que serà l\'estació.' : 'Connectau els vuit cables amb la placa <b>apagada</b>. Prepareu també la segona placa, que serà l\'estació.') : 'Primer configurau els dos mòduls (apartat 7.1). Després connectau els quatre cables i l\'antena.', 'L\'estació rep les línies d\'una aula a l\'altra.'],
+    ...(u ? [] : [['El GPS', 'Connectau els quatre cables i carregau el pas 8 del programa. Sortiu al pati i esperau amb l\'antena mirant cap al cel.', 'Quan posau la posició en un mapa, surt el vostre pati.']]),
+    ['El sensor de la missió', 'Provau el sensor de la missió secundària tot sol, amb un programa a part. Quan funcioni bé, l\'afegiu al programa complet.', 'Si modificau el que mesura el sensor, la dada també canvia.'],
     ['La bateria', `Desconnectau l'USB i enceneu-lo amb l'interruptor. ${u ? '' : 'Mesurau primer que l\'elevador dona 5 V. '}Deixau-lo encès.`, 'Tot funciona igual que amb l\'USB, i dura quatre hores.'],
-    ['Soldat i dins el xassís', 'Passau de la protoboard a cables soldats o connectors fixats. Brides, i res penjant.', 'El sacsejau encès i no se\'n perd cap línia.']];
+    ['Soldat i dins el xassís', 'Canviau la protoboard per cables soldats o connectors ben fixats. Subjectau els cables amb brides, perquè no en pengi cap.', 'El sacsejau encès i no se\'n perd cap línia.']];
   $('#muntaE').innerHTML = P.map(([t, x, c], i) => `<li><span class="nm">${i + 1}</span><div><b>${t}</b><p>${x}</p></div><p class="be"><b>Va bé si...</b> ${c}</p></li>`).join('');
 });
 
@@ -1729,14 +1730,14 @@ ambMat(() => {
   const cas = () => ({u: MAT.p === 'uno', st: MAT.p === 'ste', lo: MAT.r === 'lora', dir: MAT.p === 'uno' && MAT.r === 'apc'});
   const passos = () => {
     const {u, lo, dir} = cas(), io = u ? 'el pin 4' : MAT.p === 'ste' ? 'el pin D2 (IO26)' : 'el GPIO26';
-    return [['Llegeix el sensor', 'El programa cerca el BMP280 i, cada segon, mostra <b>temperatura, pressió i altitud</b> en línies separades. Es llegeix bé, però a un ordinador li costa.'],
+    return [['Llegeix el sensor', 'El programa cerca el BMP280 i, cada segon, mostra <b>temperatura, pressió i altitud</b> en línies separades. Una persona ho llegeix bé, però és difícil obrir-ho amb un full de càlcul.'],
       ['Una sola línia', 'Ho posam tot en <b>una línia</b>, separat amb punt i coma. Ara cada lectura és una fila i cada dada, una columna.'],
       ['Número de paquet', 'La variable <b>paquet</b> puja d\'un en un. Si al vol passau del 41 al 44, sabreu que n\'heu <b>perdut dos</b>.'],
       ['Nom de l\'equip', 'Volen diversos CanSats alhora. El nom al final diu que la línia és <b>vostra</b> (requisit R12). Posau-hi el del vostre equip.'],
-      ['Còpia a la microSD', 'Cada línia també es <b>desa</b> dins la llauna. Si la ràdio falla, les dades hi són. I si falla la targeta, el programa <b>continua</b>.'],
-      ['El zero, a terra', 'En encendre\'l, el CanSat llegeix la pressió del lloc i la fa servir de <b>referència</b>. L\'altitud surt des d\'on l\'heu encès.'],
-      ['La ràdio, amb interruptor', `Un interruptor entre ${io} i GND <b>atura la ràdio</b> sense apagar el CanSat (R11). ` + (dir ? 'La ràdio APC220 envia tot el que surt per <b>Serial</b>.' : lo ? 'La ràdio LoRa envia la línia sencera d\'un cop. Posau-hi la <b>freqüència assignada</b>, la mateixa que a l\'estació. La línia va <b>curta</b>, amb pocs decimals, perquè a 868 MHz la normativa limita el temps d\'emissió.' : 'La ràdio APC220 va a un <b>port sèrie propi</b>, diferent del de l\'USB.')],
-      ...(u ? [] : [['El GPS', 'S\'afegeixen <b>latitud i longitud</b> a la línia. Mentre espera el segon, el programa va <b>escoltant</b> el GPS: amb una espera normal, en perdria les dades. Fins que no té senyal, surt 0.']])];
+      ['Còpia a la microSD', 'Cada línia també es <b>desa</b> dins la llauna. Si la ràdio falla, no perdreu les dades. Si falla la targeta, el programa <b>continua</b> i les envia per ràdio.'],
+      ['El zero, a terra', 'Quan l\'encenem, el CanSat llegeix la pressió del lloc i la fa servir de <b>referència</b>. Així, l\'altitud es compta des del punt on l\'heu encès.'],
+      ['La ràdio, amb interruptor', `Un interruptor entre ${io} i GND <b>atura la ràdio</b> sense apagar el CanSat (R11). ` + (dir ? 'La ràdio APC220 envia tot el que surt per <b>Serial</b>.' : lo ? 'La ràdio LoRa envia la línia sencera d\'un cop. Posau-hi la <b>freqüència assignada</b>, la mateixa que a l\'estació. La línia ha de ser <b>curta</b>, amb pocs decimals, perquè a 868 MHz la normativa limita el temps d\'emissió.' : 'La ràdio APC220 va a un <b>port sèrie propi</b>, diferent del de l\'USB.')],
+      ...(u ? [] : [['El GPS', 'S\'afegeixen <b>latitud i longitud</b> a la línia. Mentre espera el segon, el programa va <b>escoltant</b> el GPS: si fes una espera normal, en perdria les dades. Fins que no té senyal, surt 0.']])];
   };
   /* [des del pas, fins al pas, línia] */
   const linies = () => {
@@ -1808,8 +1809,8 @@ ambMat(() => {
     ['Surten símbols estranys', 'La velocitat del monitor no és la del programa. Posau <b>9600</b> als dos llocs.'],
     ['No es pot carregar el programa', u && !lo ? 'La ràdio APC220 fa servir els mateixos pins que l\'USB (0 i 1). <b>Desconnectau-la</b>, carregau i tornau-la a connectar.' : u ? 'Comprovau la placa i el port triats, i que cap mòdul no toca els pins 0 i 1.' : st ? 'Mirau que el programa <b>Connector</b> és obert, que el port és el bo i que la bateria està apagada.' : 'Si surt «Failed to connect», mantingueu premut el botó <b>BOOT</b> de la placa mentre comença a carregar.'],
     ...(u ? [['El programa es penja o fa coses rares', 'A l\'UNO li pot faltar <b>memòria</b>. Escurçau els textos, llevau biblioteques que no feis servir o passau a un ESP32.']] : [['La placa es reinicia tota sola', 'Falta corrent. Revisau que l\'elevador dona <b>5 V</b> amb tot encès i que cada GND està connectat. Apagau el wifi i el Bluetooth.'], ['El GPS sempre diu 0', 'Sortiu <b>a l\'aire lliure</b> i esperau uns minuts. Si no arriba res, comprovau que TX i RX van creuats.']]),
-    lo ? ['L\'estació no rep res', 'Freqüència diferent, l\'antena sense posar o l\'interruptor de ràdio obert. Provau-ho a <b>dos metres</b>, no enganxats.'] : ['L\'estació no rep res', 'Els dos APC220 no tenen la mateixa configuració, o TXD i RXD no van creuats.'],
-    ['La temperatura surt massa alta', 'El sensor és aferrat a la placa o a la bateria, que s\'escalfen. Allunyau-lo i posau-lo prop dels forats.'],
+    lo ? ['L\'estació no rep res', 'Pot ser que les freqüències siguin diferents, que falti una antena o que l\'interruptor de ràdio sigui obert. Provau-ho amb els mòduls separats <b>dos metres</b>, no un devora l\'altre.'] : ['L\'estació no rep res', 'Els dos APC220 no tenen la mateixa configuració, o TXD i RXD no van creuats.'],
+    ['La temperatura surt massa alta', 'El sensor és massa a prop de la placa o de la bateria, que s\'encalenteixen. Allunyau-lo i posau-lo devora els forats.'],
     ['El fitxer de la microSD és buit', 'La targeta ha de tenir format FAT32 i el fitxer s\'ha de <b>tancar</b> després de cada línia.']];
   $('#fallT').innerHTML = `<tr><th>Què passa?</th><th>Què miram primer?</th></tr>` + F.map(([a, b]) => `<tr><td class="tip">${a}</td><td>${b}</td></tr>`).join('');
 });
@@ -1890,7 +1891,7 @@ ambMat(() => {
   };
   const text = () => {
     const r = paq.filter(Boolean).length, q = paq.length ? Math.round(100 * r / paq.length) : 0;
-    $('#apOut').innerHTML = fi ? `Amb l'antena <b>${tip === 'y' ? 'Yagi' : 'normal'}</b> heu rebut el <b>${q} %</b> de les línies. ${tip === 'o' ? 'De prop va bé, però quan s\'allunya ja no hi arriba. Ara prova la Yagi.' : q >= 80 ? 'Molt bona punteria! Sense seguir-lo, la Yagi no serviria de res.' : 'La Yagi arriba lluny, però l\'has de tenir <b>sempre</b> damunt del CanSat. Torna-hi.'}` : viu ? 'Segueix el CanSat! Verd, línia rebuda. Vermell, línia perduda.' : 'La zona vermella és on l\'antena <b>escolta</b> bé.';
+    $('#apOut').innerHTML = fi ? `Amb l'antena <b>${tip === 'y' ? 'Yagi' : 'normal'}</b> heu rebut el <b>${q} %</b> de les línies. ${tip === 'o' ? 'De prop va bé, però quan s\'allunya ja no hi arriba. Ara prova la Yagi.' : q >= 80 ? 'Molt bona punteria! Si no l\'haguessis seguit, la Yagi no hauria servit de res.' : 'La Yagi arriba lluny, però l\'has de tenir <b>sempre</b> damunt del CanSat. Torna-hi.'}` : viu ? 'Segueix el CanSat! Verd, línia rebuda. Vermell, línia perduda.' : 'La zona vermella és on l\'antena <b>escolta</b> bé.';
   };
   const pas = n => {
     if (!viu) return; const dt = Math.min(.1, (n - last) / 1000 || 0); last = n; const a = Math.floor(t / .28); t += dt;
@@ -1955,11 +1956,11 @@ guia('#guiaYag', () => {
     ['Tallau les varetes', `<p>Reflector <b>${el[0][1]} mm</b>, dipol <b>${di} mm</b>, directors <b>${el[2][1]}</b>, <b>${el[3][1]}</b> i <b>${el[4][1]} mm</b>.</p><p>Marcau, tallau i llimau fins a la mida: <b>un parell de mil·límetres</b> ja es noten${g ? '' : ', i a 868 MHz encara més'}. Posau una etiqueta a cada una.</p>`],
     ['Preparau el tub', `<p>Tallau-lo a <b>${tub} mm</b> i dibuixau-hi una <b>línia recta</b> d'un extrem a l'altre. Damunt la línia, marcau les posicions des del darrere: ${el.map(e => e[2]).join(', ')} mm.</p><p>A ${fo} mm, un forat de 8 mm per al cable.</p>`],
     ['Col·locau els suports', '<p>Entren pel tub <b>en ordre</b>: empunyadura, reflector, dipol i els tres directors. Si us en deixau un, els heu de treure tots.</p><p>La ranura en forma de V ha de coincidir amb la línia: així queden tots <b>alineats</b>.</p>'],
-    ['Posau les varetes', '<p>Reflector i directors, <b>centrats</b>: el mateix tros a cada costat. Estrenyeu els cargols sense passar-vos.</p><p>Les dues meitats del dipol entren cada una pel seu costat i <b>no es toquen</b> al mig.</p>'],
+    ['Posau les varetes', '<p>El reflector i els directors han de quedar <b>centrats</b>, amb el mateix tros a cada costat. Estrenyeu els cargols, però sense fer massa força.</p><p>Les dues meitats del dipol entren cada una pel seu costat i <b>no es toquen</b> al mig.</p>'],
     ['Passau el cable', '<p>El coaxial va <b>per dins el tub</b>: entra pel darrere, travessa el tap i surt pel forat, devora el dipol. Deixau-ne un poc de sobra.</p>'],
     ['Connectau el dipol', '<p>Pelau la punta. El <b>fil central</b> va a una meitat (C) i la <b>malla</b> a l\'altra (M), cada un amb un terminal d\'anella i un cargol. Cap fil de la malla no ha de tocar el central.</p>'],
     ['Comprovau-ho', '<p>Amb el polímetre en mode de <b>continuïtat</b>:</p><p>Entre el centre i la malla del connector, <b>no</b> ha de xiular. Entre el centre i la meitat C, <b>sí</b>.</p>'],
-    ['Provau-la al pati', `<p>Una persona camina amb el CanSat encès i l'altra apunta. A <b>200 m</b>, girau l'antena i mirau quan arriben més línies${g ? '' : ' i quin és l\'<b>RSSI</b>: -70 és millor que -100'}.</p><p>El dia del vol, les varetes en <b>vertical</b>, igual que l'antena del CanSat, i la punta mirant-lo.</p>`]];
+    ['Provau-la al pati', `<p>Una persona camina amb el CanSat encès i l'altra apunta. A <b>200 m</b>, girau l'antena i mirau quan arriben més línies${g ? '' : ' i quin és l\'<b>RSSI</b>: -70 és millor que -100'}.</p><p>El dia del vol, posau les varetes en <b>vertical</b>, igual que l'antena del CanSat, i apuntau-lo amb la punta.</p>`]];
 }, k => {
   const hz = RADIO[MAT.r][2], [tub, em, fo, el] = YAGI[hz], q = 262 / tub, X = p => 19 + p * q, Y = 150, cols = ['#0b5394', '#cc0000', '#38761d', '#38761d', '#38761d'], nom = ['R', 'Dipol', 'D1', 'D2', 'D3'];
   let s = '<rect width="300" height="300" fill="#fff"/>';
@@ -1982,15 +1983,15 @@ guia('#guiaYag', () => {
   let eina = 't'; const T = (t, f) => `<p>${eina === 't' ? t : f}</p>`;
   const m = {uno: ['Arduino UNO', 68.6, 53.4, 'fa 68,6 x 53,4 mm: només hi cap <b>dreta</b>'], esp: ['ESP32', 55, 28, 'fa uns 55 x 28 mm: hi cap <b>dreta</b> i sobra lloc al costat'], ste: ['ESP32 STEAMakers', 68.6, 53.3, 'fa 68,6 x 53,3 mm: només hi cap <b>dreta</b>']};
   const G = guia('#guiaDis', () => [
-    ['Mesurau i dibuixau en paper', `<p>El límit és <b>66 x 115 mm</b>. Dissenyau a <b>65,5 x 114,5 mm</b>, perquè la impressora sempre s'equivoca una mica.</p><p>La vostra placa (${m[MAT.p][0]}) ${m[MAT.p][3]}. Mesurau-la amb el peu de rei, <b>amb els cables posats</b>, i també la bateria i la ràdio.</p>`],
+    ['Mesurau i dibuixau en paper', `<p>El límit és <b>66 x 115 mm</b>. Dissenyau a <b>65,5 x 114,5 mm</b>, perquè les peces impreses mai no surten amb la mida exacta.</p><p>La vostra placa (${m[MAT.p][0]}) ${m[MAT.p][3]}. Mesurau-la amb el peu de rei, <b>amb els cables posats</b>, i també la bateria i la ràdio.</p>`],
     ['El cilindre', '<p>El cos fa <b>65,5 mm</b> de diàmetre i <b>106,5 mm</b> d\'alçada. Els 8 mm que falten són les dues tapes.</p>' + T('Arrossegau un <b>cilindre</b>. Posau 65,5 a l\'amplada i a la llargada, i 106,5 a l\'alçada. Pujau els costats al màxim, 64.', '<b>Crea un esbós</b> al pla de terra, dibuixau un <b>cercle</b> de 65,5 al centre i feis una <b>extrusió</b> de 106,5.')],
-    ['Buidau-lo', '<p>Un forat de <b>59 mm</b> deixa una paret d\'uns 3 mm: aguanta el cop i encara hi cap la placa.</p>' + T('Un segon cilindre de 59 x 59, més alt que el cos, en mode <b>Forat</b>. Seleccionau els dos, <b>Alinea</b> al centre i <b>Agrupa</b>.', 'A la cara de dalt, un altre cercle de 59 i <b>extrusió</b> cap avall en mode <b>Talla</b>, de tot el cos.')],
+    ['Buidau-lo', '<p>Amb un forat de <b>59 mm</b> queda una paret d\'uns 3 mm. És prou gruixada per aguantar el cop i deixa lloc per a la placa.</p>' + T('Un segon cilindre de 59 x 59, més alt que el cos, en mode <b>Forat</b>. Seleccionau els dos, <b>Alinea</b> al centre i <b>Agrupa</b>.', 'A la cara de dalt, un altre cercle de 59 i <b>extrusió</b> cap avall en mode <b>Talla</b>, de tot el cos.')],
     ['Dues tapes', '<p>Cada tapa són dues peces unides: un disc de <b>65,5 x 4 mm</b> que tanca i un tap de <b>58,4 x 8 mm</b> que entra a dins. Els 0,6 mm de diferència són el <b>joc</b>: 0,3 per banda.</p>' + T('Dos cilindres, un damunt l\'altre, <b>alineats</b> i <b>agrupats</b>. Duplicau la tapa amb Ctrl + D.', 'Un cercle de 65,5 extruït 4 i, damunt, un de 58,4 extruït 8 en mode <b>Uneix</b>. Ho feis en un <b>component nou</b>.')],
-    ['Forats per a l\'aire', '<p>Sense forats, el sensor mesura l\'aire de dins, que és calent. Feis-ne <b>12 o més</b>, de 6 a 8 mm, repartits per tot el voltant. Deixau <b>15 mm</b> sense forats a dalt i a baix.</p>' + T('Un cilindre prim i llarg en mode <b>Forat</b> que travessi el cos fa dos forats alhora. <b>Duplicau-lo</b> i girau-lo 60 graus.', 'Feis un forat i repetiu-lo amb la <b>matriu circular</b> al voltant de l\'eix.')],
+    ['Forats per a l\'aire', '<p>Sense forats, el sensor mesuraria l\'aire de dins la llauna, que és més calent que el de fora. Feis-ne <b>12 o més</b>, de 6 a 8 mm, repartits per tot el voltant. Deixau <b>15 mm</b> sense forats a dalt i a baix.</p>' + T('Un cilindre prim i llarg en mode <b>Forat</b> que travessi el cos fa dos forats alhora. <b>Duplicau-lo</b> i girau-lo 60 graus.', 'Feis un forat i repetiu-lo amb la <b>matriu circular</b> al voltant de l\'eix.')],
     ['La tapa de baix', '<p>Tres forats: antena de <b>6,6 mm</b>, interruptor de <b>6,6 mm</b> i USB de <b>9 x 5 mm</b>, per carregar el programa sense obrir la llauna.</p><p>Mesurau primer les vostres peces. Si l\'antena us va millor a dalt, també val: <b>mai als costats</b> (R1).</p>'],
     ['La tapa de dalt', '<p>Dos forats de <b>6 mm</b> separats 12 mm. El tros que queda enmig és el <b>pont</b> on es lliga el paracaigudes, i ha d\'aguantar 50 N (R7).</p><p>Imprimiu la tapa <b>plana</b> i amb més farciment (60 % o més). Els cantells dels forats, arrodonits, perquè no tallin el cordó.</p>'],
     ['Que no s\'obri', '<p>Feis un forat de <b>3,2 mm</b> que travessi la paret i el tap, a 4 mm de la vora. Hi va un <b>cargol M3</b>.</p><p>Amb dos cargols per tapa ja teniu una carcassa bàsica que <b>pot volar</b>.</p>'],
-    ['Imprimiu primer l\'anella', '<p>No imprimiu el cos sencer. Tallau-ne <b>15 mm</b> i imprimiu aquesta anella i una tapa: en menys d\'una hora sabreu si encaixen.</p><p>Va estret? Pujau el joc de 0,3 a 0,4 per banda. Balla? Baixau-lo. Quan encaixi, exportau en <b>STL</b> o <b>3MF</b> i imprimiu el cos dret.</p>']
+    ['Imprimiu primer l\'anella', '<p>No imprimiu el cos sencer. Tallau-ne <b>15 mm</b> i imprimiu aquesta anella i una tapa: en menys d\'una hora sabreu si encaixen.</p><p>Si la tapa va estreta, pujau el joc de 0,3 a 0,4 per banda. Si balla, baixau-lo. Quan encaixi, exportau en <b>STL</b> o <b>3MF</b> i imprimiu el cos dret.</p>']
   ], k => {
     const x0 = 96, y0 = 32, W = 131, H = 213, cx = 150; let s = '<rect width="300" height="300" fill="#fff"/>';
     const mida = (x1, y1, x2, y2, t) => x1 === x2 ? `<path d="M${x1} ${y1}V${y2}M${x1 - 5} ${y1}h10M${x1 - 5} ${y2}h10" stroke="#990000" stroke-width="2"/>${tx(x1 + 8, (y1 + y2) / 2 + 5, t, {w: 700, s: 15, f: '#990000'})}` : `<path d="M${x1} ${y1}H${x2}M${x1} ${y1 - 5}v10M${x2} ${y1 - 5}v10" stroke="#990000" stroke-width="2"/>${tx((x1 + x2) / 2, y1 + 20, t, {a: 'middle', w: 700, s: 15, f: '#990000'})}`;
@@ -2015,7 +2016,7 @@ guia('#guiaYag', () => {
     $('#dsPo').textContent = num(p) + ' mm'; $('#dsJo').textContent = num(j) + ' mm'; $('#dsFo').textContent = f;
     const [n, l, w, g] = {uno: ['Arduino UNO', 68.6, 53.4, 15], esp: ['ESP32', 55, 28, 13], ste: ['STEAMakers', 68.6, 53.3, 14]}[MAT.p], cal = Math.hypot(w, g), cap = di >= cal + 1.5, area = Math.PI / 4 * (D * D - di * di);
     const g0 = (area * alt - f * 38.5 * p) / 1000 * 1.24, tapes = 2 * Math.PI / 4 * (D * D * 4 + ((di - 2 * j) ** 2 - (di - 2 * j - 5) ** 2) * 8) / 1000 * 1.24, mas = Math.round(g0 + tapes);
-    const C = [[p >= 2, p < 2 ? 'Es pot rompre en caure' : 'Paret resistent'], [cap, cap ? 'La placa hi cap dreta' : 'La placa toca la paret'], [j >= .2 && j <= .5, j < .2 ? 'La tapa no entrarà' : j > .5 ? 'La tapa ballarà' : 'La tapa encaixa'], [f >= 12, f < 12 ? 'Falta ventilació' : 'El sensor respira'], [mas <= 120, mas > 120 ? 'Carcassa massa pesada' : `Uns ${mas} g de plàstic`]];
+    const C = [[p >= 2, p < 2 ? 'Es pot rompre en caure' : 'Paret resistent'], [cap, cap ? 'La placa hi cap dreta' : 'La placa toca la paret'], [j >= .2 && j <= .5, j < .2 ? 'La tapa no entrarà' : j > .5 ? 'La tapa ballarà' : 'La tapa encaixa'], [f >= 12, f < 12 ? 'Falta ventilació' : 'Arriba prou aire al sensor'], [mas <= 120, mas > 120 ? 'Carcassa massa pesada' : `Uns ${mas} g de plàstic`]];
     const e = 5.2, cx = 190, cy = 205, R = D / 2 * e, r = di / 2 * e, k = (di / 2 - j) * e;
     let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${p < 2 ? '#e06666' : '#ea9999'}" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#000" stroke-width="2"/>`;
     for (let i = 0; i < Math.min(12, Math.ceil(f / 3)); i++) { const a = i / Math.min(12, Math.ceil(f / 3)) * 6.283 + .4; s += `<path d="M${cx + (r - 1) * Math.cos(a)} ${cy + (r - 1) * Math.sin(a)}L${cx + (R + 1) * Math.cos(a)} ${cy + (R + 1) * Math.sin(a)}" stroke="#fff" stroke-width="16"/>`; }
@@ -2023,18 +2024,18 @@ guia('#guiaYag', () => {
       <rect x="${cx - w * e / 2}" y="${cy - g * e / 2}" width="${w * e}" height="${g * e}" fill="${cap ? '#38761d' : '#cc0000'}" stroke="#000" stroke-width="2.5"/>${tx(cx, cy + 6, n, {a: 'middle', w: 700, s: 17, f: '#fff'})}
       ${di > 54 ? `<circle cx="${cx}" cy="${cy + 88}" r="47" fill="#a4c2f4" stroke="#000" stroke-width="2.5"/>${tx(cx, cy + 94, '18650', {a: 'middle', w: 700, s: 15})}` : ''}${tx(cx, 22, 'La llauna, vista des de dalt', {a: 'middle', w: 700, s: 15})}${tx(cx, 400, `Interior: ${num(di)} mm`, {a: 'middle', w: 700, s: 17, f: '#990000'})}`;
     $('#svgDis').innerHTML = s;
-    $('#dsOut').innerHTML = C.map(c => `<span class="${c[0] ? 'si' : 'no'}">${c[0] ? '✓' : '✗'} ${c[1]}</span>`).join('') + `<b>${C.every(c => c[0]) ? 'Aquestes mides són bones per començar.' : 'Encara no: canvia les mides en vermell.'}</b>`;
+    $('#dsOut').innerHTML = C.map(c => `<span class="${c[0] ? 'si' : 'no'}">${c[0] ? '✓' : '✗'} ${c[1]}</span>`).join('') + `<b>${C.every(c => c[0]) ? 'Aquestes mides són bones per començar.' : 'Encara no van bé. Canvia les mides que surten en vermell.'}</b>`;
   };
   ['P', 'J', 'F'].forEach(k => $('#ds' + k).addEventListener('input', pinta)); ambMat(pinta);
 }
 
 /* 8.3 De la bàsica a la vostra */
 {
-  const M = [['1', 'Xassís que llisca', 'Una planxa dreta amb dos anells als extrems. Muntau l\'electrònica a fora i la ficau d\'una peça.', ['Mesurau els forats de la placa i posau-hi quatre separadors per a cargols M3.', 'Els anells, 0,5 mm més petits que l\'interior del cos.', 'Un carril de 4 mm a la paret, i la ranura als anells, perquè no giri.', 'Deixau lloc darrere per a la bateria.'], 'És la millora que més temps estalvia: una avaria s\'arregla en minuts.'],
-    ['2', 'Tapes de baioneta', 'Es tanquen girant, sense rosca. Tres pius a la tapa i tres ranures en forma de L al cos.', ['Pius de 6 mm d\'ample que surtin 1,5 mm del tap.', 'Ranura d\'entrada de 7,6 mm i després horitzontal, uns 35 graus.', 'Mig mil·límetre de joc en vertical.', 'Mantingueu el cargol M3 com a segur.'], 'Imprimiu sempre l\'anella de prova: aquest encaix no surt bé a la primera.'],
-    ['3', 'Forats en gota', 'Un forat rodó gran necessita suports. Una gota amb la punta amunt s\'imprimeix tota sola.', ['Un cercle de 7 mm amb una punta de 45 graus a dalt.', 'Quatre files alternades, 20 forats en total.', 'Cap forat damunt del carril ni de les ranures.', 'Estrelles i hexàgons també van bé si són petits.'], 'Més forats, més aire i menys massa. Però deixau material entre un i l\'altre.'],
-    ['4', 'La finestra de la missió', 'Si mesurau o fotografiau el terra, el sensor ha de mirar cap avall per un forat de la base.', ['Càmera: es pot protegir amb una làmina transparent.', 'Sensor infraroig: forat <b>obert</b>, perquè el plàstic i el vidre el tapen.', 'Sensor de gasos: devora els forats, lluny de la bateria.', 'Llast al voltant, no davant la finestra.'], 'Decidiu-ho abans de fer el xassís: canvia tota la distribució.'],
-    ['5', 'La vostra marca', 'El nom gravat i un color viu ajuden a trobar-lo i fan equip.', ['Text gravat de 0,6 mm de fondària i lletres de 9 mm o més.', 'Lletra gruixada i sense detalls prims.', 'Gravat cap a dins: no augmenta el diàmetre.', 'Taronja, groc o rosa es veuen bé dins l\'herba.'], 'Si el text surt cap enfora, el CanSat pot passar dels 66 mm i no volar.']];
+  const M = [['1', 'Xassís que llisca', 'És una planxa dreta amb un anell a cada extrem. Hi muntau l\'electrònica fora de la llauna i després ho ficau tot a dins d\'un sol cop.', ['Mesurau els forats de la placa i posau-hi quatre separadors per a cargols M3.', 'Feis els anells 0,5 mm més petits que l\'interior del cos.', 'Feis un carril de 4 mm a la paret i una ranura als anells, perquè el xassís no giri.', 'Deixau lloc darrere per a la bateria.'], 'És la millora que més temps estalvia, perquè podeu treure l\'electrònica i arreglar una avaria en pocs minuts.'],
+    ['2', 'Tapes de baioneta', 'Es tanquen girant-les un poc, sense rosca. La tapa té tres pius que entren dins tres ranures en forma de L que hi ha al cos.', ['Pius de 6 mm d\'ample que surtin 1,5 mm del tap.', 'Ranura d\'entrada de 7,6 mm i després horitzontal, uns 35 graus.', 'Mig mil·límetre de joc en vertical.', 'Mantingueu el cargol M3 com a segur.'], 'Imprimiu sempre l\'anella de prova, perquè aquest encaix gairebé mai no surt bé a la primera.'],
+    ['3', 'Forats en gota', 'Un forat rodó gran necessita suports. Un forat en forma de gota, amb la punta amunt, s\'imprimeix bé sense suports.', ['Un cercle de 7 mm amb una punta de 45 graus a dalt.', 'Quatre files alternades, 20 forats en total.', 'Cap forat damunt del carril ni de les ranures.', 'Estrelles i hexàgons també van bé si són petits.'], 'Com més forats, més aire hi entra i menys pesa la carcassa. Però deixau prou material entre un forat i l\'altre perquè no es rompi.'],
+    ['4', 'La finestra de la missió', 'Si mesurau o fotografiau el terra, el sensor ha de mirar cap avall per un forat de la base.', ['Càmera: es pot protegir amb una làmina transparent.', 'Sensor infraroig: forat <b>obert</b>, perquè el plàstic i el vidre el tapen.', 'Sensor de gasos: devora els forats, lluny de la bateria.', 'Llast al voltant, no davant la finestra.'], 'Decidiu-ho abans de fer el xassís, perquè canvia el lloc de tots els components.'],
+    ['5', 'La vostra marca', 'El nom gravat i un color viu ajuden a trobar el CanSat i a reconèixer-lo.', ['Text gravat de 0,6 mm de fondària i lletres de 9 mm o més.', 'Lletra gruixada i sense detalls prims.', 'Gravat cap a dins: no augmenta el diàmetre.', 'Taronja, groc o rosa es veuen bé dins l\'herba.'], 'Si el text surt cap enfora, el CanSat pot passar dels 66 mm i no volar.']];
   $('#miB2').innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}"><span class="nm">${m[0]}</span>${m[1]}</button>`).join('');
   const D = [`<rect x="60" y="20" width="180" height="24" fill="#e69138" stroke="#000" stroke-width="3"/><rect x="60" y="256" width="180" height="24" fill="#e69138" stroke="#000" stroke-width="3"/><rect x="92" y="44" width="116" height="212" fill="#f9cb9c" stroke="#000" stroke-width="3"/><rect x="104" y="66" width="92" height="140" fill="#38761d" stroke="#000" stroke-width="3"/>${[[114, 78], [186, 78], [114, 194], [186, 194]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#d9d9d9" stroke="#000" stroke-width="2"/>`).join('')}<path d="M262 14V286" stroke="#990000" stroke-width="7"/><path d="M240 32h22M240 268h22" stroke="#990000" stroke-width="7"/>${tx(150, 142, 'Placa', {a: 'middle', w: 700, f: '#fff', s: 18})}${tx(24, 156, 'Xassís', {w: 700, s: 15})}`,
     `<path d="M20 120H280V290H20Z" fill="#ea9999" stroke="#000" stroke-width="3"/><path d="M90 118V210H220V170H130V118Z" fill="#fff" stroke="#000" stroke-width="3"/><rect x="20" y="20" width="260" height="34" fill="#6fa8dc" stroke="#000" stroke-width="3"/><rect x="36" y="54" width="228" height="42" fill="#9fc5e8" stroke="#000" stroke-width="3"/><rect x="94" y="66" width="32" height="24" fill="#0b5394" stroke="#000" stroke-width="3"/><path d="M110 100V188H190" fill="none" stroke="#990000" stroke-width="6" stroke-dasharray="10 6"/><path d="M212 188l-22 -12v24z" fill="#990000"/>${tx(150, 256, 'Entra i gira', {a: 'middle', w: 700, s: 18})}`,
@@ -2048,11 +2049,11 @@ guia('#guiaYag', () => {
 /* 8.4 Muntatge de la carcassa */
 guia('#guiaCar', [
   ['Totes les peces', '<p>Són <b>quatre peces</b>: el cos, dues tapes i un <b>xassís</b> que llisca a dins. L\'electrònica es munta al xassís, fora de la llauna, i això ho fa tot més fàcil.</p>'],
-  ['La placa, al xassís', '<p>Cargolau la placa als separadors. Al darrere queda espai per a la <b>bateria</b>. Els cables, curts i fermats amb brides.</p>'],
+  ['La placa, al xassís', '<p>Cargolau la placa als separadors. Al darrere queda espai per a la <b>bateria</b>. Els cables han de ser curts i anar fermats amb brides.</p>'],
   ['El llast, a baix', '<p>El plom va a la <b>tapa inferior</b>, ben aferrat. Així el CanSat baixa dret i no es gira.</p>'],
   ['El xassís, dins el cos', '<p>Un <b>carril</b> guia el xassís: només entra d\'una manera i no gira. Comprovau que els sensors queden davant els forats.</p>'],
-  ['Tanca les tapes', '<p>Són de <b>baioneta</b>: entren i es tanquen amb un quart de volta, com el tap d\'un pot de llet infantil. No s\'ha d\'enroscar.</p>'],
-  ['El cargol de seguretat', '<p>Un <b>cargol M3</b> travessa el cos i la tapa perquè la vibració no l\'obri. És el que mai no s\'ha d\'oblidar abans de volar.</p>'],
+  ['Tanca les tapes', '<p>Són de <b>baioneta</b>. Entren rectes i es tanquen amb un quart de volta. No tenen rosca i, per això, es posen i es lleven molt de pressa.</p>'],
+  ['El cargol de seguretat', '<p>Un <b>cargol M3</b> travessa el cos i la tapa perquè la vibració no l\'obri. No oblideu mai posar-lo abans de volar.</p>'],
   ['Paracaigudes i antena', '<p>L\'argolla de la tapa superior aguanta el paracaigudes. Passau el cordó pels <b>quatre forats</b> i repartiu la força. L\'antena surt per dalt.</p>']
 ], k => {
   const X = 150, dalt = [30, 30, 30, 30, 84, 84, 84][k], baix = [262, 262, 262, 262, 212, 212, 212][k], cx = k < 3 ? 78 : X, sx = k < 3 ? 218 : X, op = k >= 3 ? .32 : 1;
@@ -2123,9 +2124,9 @@ guia('#guiaCar', [
   guia('#guiaPar', [
     ['El patró', '<p>Imprimiu el patró del panell <b>al 100 %</b>, sense ajustar a la pàgina, i mesurau la barra de control: ha de fer 50 mm justs. Retallau-lo i posau-lo damunt la tela.</p><p>Per a un paracaigudes de 35 cm, el centre té patrons de <b>6 i de 7 panells</b>.</p>'],
     ['Marcau i tallau', '<p>Dibuixau el contorn i deixau <b>marge</b> per a la costura (entre 1 i 2 cm). La línia de dins és per on es cus; la de fora, per on es talla.</p>'],
-    ['Tots els panells', '<p>Han de ser <b>idèntics</b>. Si un és més gran, el paracaigudes gira. Alternau dos colors: es veu millor i les costures no es confonen.</p>'],
-    ['Cosiu-los', '<p>Uniu els panells <b>de dos en dos</b>, cara bona contra cara bona. Puntada curta i, si pot ser, doble. Deixau un <b>forat a dalt</b> d\'uns 5 cm: per allà surt l\'aire i no es balanceja.</p>'],
-    ['La vora', '<p>Doblegau la vora de baix 1 cm i cosiu-la. A cada costura, posau-hi un <b>reforç</b> de tela o cinta: allà es fermen els cordons i és on fa més força.</p>'],
+    ['Tots els panells', '<p>Han de ser <b>idèntics</b>. Si un és més gran, el paracaigudes gira. Si alternau dos colors, el paracaigudes es veu millor i no confondreu les costures.</p>'],
+    ['Cosiu-los', '<p>Uniu els panells <b>de dos en dos</b>, cara bona contra cara bona. Puntada curta i, si pot ser, doble. Deixau un <b>forat a dalt</b> d\'uns 5 cm: per allà surt una part de l\'aire i així el paracaigudes no es balanceja tant.</p>'],
+    ['La vora', '<p>Doblegau la vora de baix 1 cm i cosiu-la. A cada costura, posau-hi un <b>reforç</b> de tela o cinta: allà es fermen els cordons i és on la tela ha d\'aguantar més força.</p>'],
     ['Els cordons', '<p>Tots de la <b>mateixa llargada</b>: per a 35 cm, uns 52 cm útils. Ajuntau-los en una argolla, posau-hi el <b>girador</b> i fermau-lo a la tapa.</p><p>Per acabar, la prova de càrrega: <b>5,1 kg penjats durant 1 minut</b>.</p>']
   ], k => k < 3 ? im(['p-tall', 'p-gores', 'p-peces'][k]) : k === 3 ? im('p-plec') : k === 4 ? im('p-cosit')
     : `<rect width="300" height="300" fill="#cfe2f3"/><path d="M50 110Q50 24 150 24T250 110Q228 100 210 110Q180 98 150 110Q120 98 90 110Q72 100 50 110Z" fill="#cc0000" stroke="#000" stroke-width="3"/><path d="M90 110Q96 40 150 24Q204 40 210 110Q180 98 150 110Q120 98 90 110Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M50 110L150 206L250 110M90 110L150 206L210 110M150 110V206" fill="none" stroke="#000" stroke-width="2"/><circle cx="150" cy="211" r="7" fill="#fff" stroke="#000" stroke-width="3"/><rect x="145" y="219" width="10" height="16" rx="3" fill="#ffd966" stroke="#000" stroke-width="2"/><path d="M150 235v11" stroke="#000" stroke-width="3"/><rect x="132" y="246" width="36" height="50" rx="4" fill="#ea9999" stroke="#000" stroke-width="3"/>${tx(166, 216, 'Argolla', {w: 700})}${tx(166, 234, 'Girador', {w: 700, f: '#990000'})}`);
@@ -2154,7 +2155,7 @@ guia('#guiaCar', [
 /* ---------- 10.3 Què ha passat? ---------- */
 {
   const O = ['Tot ha anat bé', 'El paracaigudes no s\'ha obert', 'S\'ha perdut la ràdio una estona', 'El sensor s\'escalfa amb l\'electrònica'];
-  const X = ['Puja de cop, baixa a <b>ritme constant</b> i, com més alt, més fred. La gràfica que volem veure!', 'La baixada és <b>gairebé vertical</b>: de 600 m a terra en pocs segons. Cal revisar el plegat i repetir proves de caiguda.', 'Hi ha un <b>forat</b> enmig, però després les dades continuen on tocava. Les línies que falten són a la <b>microSD</b>: recuperau-les d\'allà.', 'L\'altitud és perfecta, però la temperatura <b>puja i puja</b> encara que el CanSat sigui a dalt. Allunyau el sensor de la placa i de la bateria.'];
+  const X = ['El CanSat puja de cop i baixa a <b>ritme constant</b>. A més, com més amunt és, més fred fa. És la gràfica que volem veure!', 'La baixada és <b>gairebé vertical</b>, perquè passa de 600 m a terra en pocs segons. Cal revisar el plegat i repetir proves de caiguda.', 'Hi ha un <b>forat</b> enmig, però després les dades continuen on tocava. Les línies que falten són a la <b>microSD</b>: recuperau-les d\'allà.', 'L\'altitud és perfecta, però la temperatura <b>puja i puja</b> encara que el CanSat sigui a dalt. Allunyau el sensor de la placa i de la bateria.'];
   const nom = ['A', 'B', 'C', 'D'], ordre = [2, 0, 3, 1]; let v = 0;
   const dades = q => { const l = []; for (let t = 0; t <= 100; t += 1) { let h = t < 12 ? 0 : t < 22 ? 600 * Math.sin((t - 12) / 10 * Math.PI / 2) : q === 1 ? Math.max(0, 600 - 4.9 * (t - 22) ** 2 * .9) : Math.max(0, 600 - (t - 22) * 9.4); h += h > 5 ? Math.sin(t * 2.1) * 4 : 0; let T = 24 - h * .0065 * 1.0 + Math.sin(t * 1.3) * .12; if (q === 3) T = 24 + t * .085 - h * .0012 + Math.sin(t * 1.3) * .12; l.push(q === 2 && t > 38 && t < 60 ? null : [t, h, T]); } return l; };
   $('#daB').innerHTML = nom.map((n, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">Vol ${n}</button>`).join('');
@@ -2176,8 +2177,8 @@ guia('#guiaCar', [
 /* ---------- Informes ---------- */
 {
   const D = [['PDR', 'Què volem fer?', 'Fins al 18 des. 2026', 'Màxim 10 pàgines', ['Qui som i què farà cadascú', 'Com farem la missió primària', 'Quina missió secundària volem i per què', 'Com serà el CanSat, a grans trets', 'Calendari i pressupost inicial', 'Pla de difusió'], 'El termini d\'enguany ja ha passat. Rellegiu el vostre: el CDR ha d\'explicar <b>què heu canviat</b> i per què.'],
-    ['CDR', 'Funcionarà?', 'Data per confirmar', 'Màxim 20 pàgines', ['Organització de l\'equip i objectius', 'Projecte científic: les dues missions', 'Disseny mecànic, elèctric i programa, amb esquemes', 'Sistema de recuperació i estació de terra', 'Proves fetes i requisits complerts', 'Calendari, pressupost, difusió i bibliografia'], 'No cal que el CanSat estigui acabat. Heu de demostrar que <b>hi arribareu</b>. Un diagrama de blocs i una taula de requisits valen més que tres pàgines de text.'],
-    ['PLR', 'Està a punt?', 'Fins al 30 abr. 2027', 'Només l\'equip de la fase nacional', ['Versió final de les missions i del CanSat', 'Resultats de totes les proves', 'Pla per al dia del llançament', 'Problemes trobats i solucions', 'Pressupost final', 'Millores fetes després de la fase regional'], 'És la <b>foto final</b> del desafiament. Si heu duit bé el diari, gairebé s\'escriu tot sol.']];
+    ['CDR', 'Funcionarà?', 'Data per confirmar', 'Màxim 20 pàgines', ['Organització de l\'equip i objectius', 'Projecte científic: les dues missions', 'Disseny mecànic, elèctric i programa, amb esquemes', 'Sistema de recuperació i estació de terra', 'Proves fetes i requisits complerts', 'Calendari, pressupost, difusió i bibliografia'], 'No cal que el CanSat estigui acabat. Heu de demostrar que <b>hi arribareu</b>. Un diagrama de blocs i una taula de requisits ho expliquen millor que tres pàgines de text.'],
+    ['PLR', 'Està a punt?', 'Fins al 30 abr. 2027', 'Només l\'equip de la fase nacional', ['Versió final de les missions i del CanSat', 'Resultats de totes les proves', 'Pla per al dia del llançament', 'Problemes trobats i solucions', 'Pressupost final', 'Millores fetes després de la fase regional'], 'Explica com ha quedat el CanSat i què heu millorat. Si heu duit bé el diari, ja tindreu gairebé tota la informació.']];
   $('#doB').innerHTML = D.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 1}"><b>${d[0]}</b>${d[1]}</button>`).join('');
   const tria = i => { const d = D[i]; $('#doOut').innerHTML = `<div class="dox"><span>📅 ${d[2]}</span><span>📄 ${d[3]}</span></div><ol class="claus dues">${liti(d[4])}</ol><p class="passos">${d[5]}</p>`; };
   seg('#doB', b => tria(+b.dataset.i)); tria(1);
