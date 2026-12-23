@@ -1798,7 +1798,7 @@ guiat('#guiaLed', [
 (() => {
   const L = [['Lames exteriors (m²)', 12, 150], ['Ventiladors de sostre (u.)', 4, 180], ['Avisador de CO₂ (u.)', 1, 90], ['Pintura clara (m²)', 60, 6]];
   const fila = (r, i) => `<tr><td class="tip"><input type="text" maxlength="40" value="${net(r[0])}" data-i="${i}" data-j="0" aria-label="Concepte ${i + 1}"></td><td><input type="number" min="0" value="${r[1]}" data-i="${i}" data-j="1" aria-label="Quantitat ${i + 1}"></td><td><input type="number" min="0" value="${r[2]}" data-i="${i}" data-j="2" aria-label="Preu ${i + 1}"></td><td class="tt" data-t="${i}"></td></tr>`;
-  const taula = () => { $('#psT').innerHTML = `<table class="taula apila"><thead><tr><th scope="col">Concepte</th><th scope="col">Quantitat</th><th scope="col">Preu (€)</th><th scope="col">Import</th></tr></thead><tbody>${L.map(fila).join('')}</tbody></table>`; pinta(); };
+  const taula = () => { $('#psT').innerHTML = `<table class="taula"><tr><th>Concepte</th><th>Quantitat</th><th>Preu (€)</th><th>Import</th></tr>${L.map(fila).join('')}</table>`; pinta(); };
   function pinta() {
     const v = L.map(r => Math.max(0, +r[1] || 0) * Math.max(0, +r[2] || 0)), s = v.reduce((a, b) => a + b, 0), im = s * 1.1, iva = im * .21;
     v.forEach((x, i) => $(`#psT [data-t="${i}"]`).innerHTML = `<b>${eur(x, 2)}</b>`);
