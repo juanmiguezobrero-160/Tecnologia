@@ -1,6 +1,8 @@
 /* Mapa del currículum: quins criteris d'avaluació i sabers bàsics es treballen a cada unitat de programació.
    El munta la portada (unitats/index.html). Els repartiments i els textos oficials surten de curriculum.js:
    si es canvien allà, el mapa canvia sol. Aquí només hi ha els noms curts que surten al dibuix. */
+{
+const oficialJs = new URL('curriculum-oficial.js', document.currentScript.src).href;
 window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tancada}) => {
   const CURT = {
     '1.1': "Idear solucions per a l'entorn", '1.2': 'Gestionar projectes en equip', '1.3': 'Idear amb creativitat i recerca',
@@ -35,14 +37,17 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
 
   el.innerHTML = `<div class="mapa-cap"><div><h2><b>Mapa</b> del currículum</h2>
       <p>Cada línia uneix una unitat amb els criteris d'avaluació i els sabers bàsics que s'hi treballen. Tria'n un i segueix-ne el camí.</p></div>
-      <button class="guiat" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Recorre el curs</span></button></div>
+      <div class="mapa-bot"><button class="guiat" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Recorre el curs</span></button><button class="guiat text" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Text oficial</span></button></div></div>
     <div class="mapa-esc espera"><svg aria-hidden="true">${enllacos.map(e => `<path class="l-${tipus(e.c)}" pathLength="1" style="--n:${e.n}"/>`).join('')}</svg>
       <h3 class="mc-t ca">Criteris d'avaluació</h3>
       ${['ca', 'sb'].map(t => (t === 'sb' ? '<div class="mc-c" aria-live="polite"></div>' + U.map((x, n) => `<button class="mc-u" type="button" data-k="${x.id}" style="--n:${n}" aria-label="${nomU(x.u)}: ${x.u.curt}"><span class="hex"></span><img src="${foto(x.u)}" alt="" loading="lazy"><span class="nom"><i>${x.u.projecte ? x.u.icona : x.u.udp}</i><span>${NOMU[x.id] || x.u.curt}</span></span></button>`).join('') + '<h3 class="mc-t sb">Sabers bàsics</h3>' : '') +
         codis.filter(c => tipus(c) === t).map((c, i, l) => (c[0] !== (l[i - 1] || '')[0] ? `<p class="mc-g ${t}" data-g="${c[0]}">${GRUP[c[0]]}</p>` : '') +
           `<button class="mc-i ${t}" type="button" data-k="${c}"><b>${c}</b><span>${CURT[c]}</span></button>`).join('')).join('')}
     </div><div class="mc-d"></div>
-    <p class="mapa-peu"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>`;
+    <p class="mapa-peu"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>
+    <dialog class="guia mt" aria-labelledby="mt-titol"><div class="mt-dalt"><header><h2 id="mt-titol"><b>Text oficial</b> del currículum</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
+      <nav><button type="button" data-p="criteris">Criteris d'avaluació</button><button type="button" data-p="sabers">Sabers bàsics</button></nav></div>
+      <div class="mt-cos" tabindex="-1"></div></dialog>`;
   const esc = el.querySelector('.mapa-esc'), svg = esc.querySelector('svg'), centre = esc.querySelector('.mc-c'), detall = el.querySelector('.mc-d'), curs = el.querySelector('.guiat');
   const linies = [...svg.children], nodes = [...esc.querySelectorAll('[data-k]')], node = k => nodes.find(n => n.dataset.k === k);
 
@@ -133,8 +138,8 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
   centre.addEventListener('pointerenter', () => { if (!volta && !fixa) clearTimeout(espera); });
   centre.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !volta && !fixa) espera = setTimeout(() => mostra(fixa), 260); });
   detall.addEventListener('click', e => { const b = e.target.closest('[data-ves]'); if (!b) return; atura(); fixaA(b.dataset.ves); esc.scrollIntoView({block: 'start'}); });
-  document.addEventListener('click', e => { if (!e.target.closest('.mc-u,.mc-i,.mc-c,.mc-d,.mapa .guiat') && e.target.isConnected && (fixa || volta)) { atura(); fixaA(null); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (fixa || volta)) { atura(); fixaA(null); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.mc-u,.mc-i,.mc-c,.mc-d,.mt,.mapa .guiat') && e.target.isConnected && (fixa || volta)) { atura(); fixaA(null); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !text.open && (fixa || volta)) { atura(); fixaA(null); } });
   document.addEventListener('bloqueig', () => { const k = ara; ara = undefined; mostra(k); });
   /* Recorregut: totes les unitats, en l'ordre del curs */
   curs.addEventListener('click', () => {
@@ -144,6 +149,38 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
     fixaA(U[0].id);
     volta = setInterval(() => { if (++i < U.length) return fixaA(U[i].id); atura(); fixaA(null); }, 2200);
   });
+
+  /* ---------- Text oficial: tots els criteris i sabers, literalment ---------- */
+  const text = el.querySelector('.mt'), cos = text.querySelector('.mt-cos'), pestanyes = [...text.querySelectorAll('nav button')];
+  const punts = l => `<ul>${l.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  const cap = (a, t) => `<h3><b>${a}</b><span>${t}</span></h3>`;
+  const entrada = (t, c, nom, dins) => `<section class="${t}" id="oficial-${c}"><h4><b>${c}</b><span>${nom}</span></h4>${dins}</section>`;
+  const cossos = {
+    criteris: o => o.criteris.map(([n, t, l]) => cap('CE ' + n, t) + l.map(([c, nom, p]) => entrada('ca', c, nom, punts(p))).join('')).join(''),
+    sabers: o => o.sabers.map(([n, t, l]) => cap(n, t) + l.map(([c, nom, g]) => entrada('sb', c, nom, g.map(([s, p]) => (s && `<h5>${s}</h5>`) + punts(p)).join(''))).join('')).join('')
+  };
+  const pestanya = (p, codi) => {
+    pestanyes.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+    cos.innerHTML = cossos[p](window.CURRICULUM_OFICIAL) + '<p class="font"><em>Currículum de les Illes Balears, Decret 42/2025</em></p>';
+    text.scrollTop = 0;
+    /* Si al mapa hi ha un criteri o un saber triat, s'obre pel seu text */
+    const n = codi && document.getElementById('oficial-' + codi);
+    if (n) { n.classList.add('triat'); text.scrollTop = n.offsetTop - text.querySelector('.mt-dalt').offsetHeight - 14; }
+  };
+  el.querySelector('.text').addEventListener('click', async e => {
+    const b = e.currentTarget, codi = fixa && !U.some(x => x.id === fixa) ? fixa : null;
+    atura();
+    if (!window.CURRICULUM_OFICIAL) {
+      const ok = await new Promise(r => document.head.append(Object.assign(document.createElement('script'), {src: oficialJs, onload: () => r(true), onerror: () => r(false)})));
+      if (!ok) { b.lastChild.textContent = "No s'ha pogut obrir. Torna-ho a provar"; return; }
+      b.lastChild.textContent = 'Text oficial';
+    }
+    if (text.open) return;
+    text.showModal(); pestanya(codi && SB[codi] ? 'sabers' : 'criteris', codi); cos.focus({preventScroll: true});
+  });
+  pestanyes.forEach(b => b.addEventListener('click', () => pestanya(b.dataset.p)));
+  text.querySelector('.tanca').addEventListener('click', () => text.close());
+  text.addEventListener('click', e => { if (e.target === text) text.close(); });
 
   mostra(null); dibuixa();
   new ResizeObserver(dibuixa).observe(esc);
@@ -155,3 +192,4 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
   }, {rootMargin: '0px 0px -30% 0px'});
   veu.observe(esc);
 };
+}
