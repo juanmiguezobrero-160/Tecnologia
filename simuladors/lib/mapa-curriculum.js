@@ -120,7 +120,7 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
       centre.innerHTML = `<span class="et">${nomU(x.u)}</span><h3>${x.u.projecte ? NOMU[k] : x.u.titol}</h3><p class="n">${quants(nc, 'criteri', 'criteris')} i ${quants(x.te.length - nc, 'saber bàsic', 'sabers bàsics')}</p>${bot(x)}`;
       detall.innerHTML = bot(x) + `<ul>${x.te.map(c => `<li class="${tipus(c)}"><button type="button" data-ves="${c}"><b>${c}</b>${CURT[c]}</button></li>`).join('')}</ul>`;
     } else {
-      const nom = CA[k] ? 'Criteri ' + k : 'Saber bàsic ' + k;
+      const nom = CA[k] ? "Criteri d'avaluació " + k : 'Saber bàsic ' + k;
       const n = `<p class="n">Es treballa a ${quants(amb.length, 'unitat', 'unitats')}</p>`;
       centre.innerHTML = `<span class="et">${nom}</span><h3>${CURT[k]}</h3><p class="of">${oficial(k)}</p>${n}`;
       detall.innerHTML = `<p>${oficial(k)}</p><ul>${amb.map(v => `<li class="u"><button type="button" data-ves="${v.id}"><b>${v.u.projecte ? v.u.icona : v.u.udp}</b>${v.u.curt}</button></li>`).join('')}</ul>`;
