@@ -456,7 +456,7 @@ const columnes = Math.max(4, unitats.length - deCurs.length), lliures = columnes
 const tessela = u => `<button class="tessela" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt="">${u.recordatori ? `<b class="record">${esc(u.recordatori)}</b>` : ""}<i class="num">${u.projecte ? u.icona : `<small>UdP</small> ${u.udp}`}</i><span class="nom">${u.projecte ? `<small>${nomU(u)}</small>` : ""}${curt(u)}</span></button>`;
 mosaic.style.gridTemplate = `repeat(${files},minmax(0,1fr)) auto minmax(0,1fr)/repeat(${columnes},minmax(0,1fr))`;
 mosaic.innerHTML = `${deCurs.map(tessela).join("")}
-  <div class="benvinguda${lliures < 3 ? " curta" : ""}" style="grid-column:span ${lliures}"><h2>Què vols <b>aprendre avui?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
+  <div class="benvinguda${lliures < 3 ? " curta" : ""}" style="grid-column:span ${lliures}"><h2>Per on <b>començam?</b></h2><p>Passa per la llista o toca una foto per descobrir cada unitat i cada projecte.</p></div>
   ${blocs.map(([nom, l]) => `<h3 style="grid-column:span ${l.length}">${nom}</h3>`).join("")}${blocs.map(b => b[1].map(tessela).join("")).join("")}`;
 const tesseles = unitats.map((u, i) => mosaic.querySelector(`[data-i="${i}"]`));
 const boto = u => document.getElementById("fila-" + u.udp);
