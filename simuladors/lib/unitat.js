@@ -7,7 +7,7 @@
   const dades = document.currentScript.dataset, base = dades.fotos;
   const sense = (dades.sense || 'repas lliurables avaluacio').split(' ');
   const crea = (tag, classe, html) => { const e = document.createElement(tag); if (classe) e.className = classe; if (html) e.innerHTML = html; return e; };
-  const foto = v => { const i = crea('img'); i.src = `${base}cap-${v}.jpg`; i.alt = ''; i.width = 880; i.height = 440; return i; };
+  const foto = v => { const i = crea('img'); i.loading = 'lazy'; i.decoding = 'async'; i.src = `${base}cap-${v}.jpg`; i.alt = ''; i.width = 880; i.height = 440; return i; };
 
   /* Portada: els tres passos surten de la caixa del títol i fan una franja a sota */
   const portada = document.querySelector('.portada'), ordre = portada && portada.querySelector('.ordre');
@@ -64,3 +64,9 @@
   addEventListener('hashchange', posa);
   posa();
 })();
+
+if (window.top === window && location.pathname.includes('/s4/unitat-')) {
+  const einesS4 = document.createElement('script');
+  einesS4.src = new URL('aula-s4.js',document.currentScript.src);
+  document.head.append(einesS4);
+}

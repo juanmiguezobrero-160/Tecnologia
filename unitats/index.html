@@ -243,7 +243,7 @@
 </main>
 
 <!-- Mapa del currículum: el munta simuladors/lib/mapa-curriculum.js amb les dades de curriculum.js -->
-<section class="mapa" id="curriculum" aria-label="Mapa del currículum" hidden></section>
+<dialog id="mapa-s4" aria-label="Mapa del currículum"><form method="dialog"><button class="boto">Tanca el mapa ×</button></form><section class="mapa" id="curriculum" aria-label="Mapa del currículum" hidden></section></dialog>
 
 <dialog class="guia" id="com-funciona" aria-labelledby="guia-titol">
   <header><h2 id="guia-titol"><b>Com funciona</b> una unitat?</h2><button class="tanca" type="button" aria-label="Tanca">×</button></header>
@@ -295,7 +295,7 @@ const unitats = [
   { udp: 7, titol: "Fonaments de <b>robòtica</b>", curt: "Fonaments de robòtica",
     text: "Una unitat per conèixer els robots per dins, dels que solden cotxes als que exploren Mart. Aprendràs com es mouen, quins sensors i motors duen, com es programen i quines normes han de complir al costat de les persones.",
     icona: "🦾", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg", enquadrament: "73%" },
-  { udp: 9, titol: "<b>Intel·ligència</b> artificial", curt: "Intel·ligència artificial",
+  { udp: 9, titol: "Introducció a la <b>intel·ligència artificial</b>", curt: "Introducció a la intel·ligència artificial",
     text: "Una unitat per entendre la intel·ligència artificial que et recomana cançons i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
     icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg", enquadrament: "38%", extra: ["debat", "Debat"] },
   { udp: 10, titol: "Introducció a la <b>pneumàtica i&nbsp;hidràulica</b>", curt: "Introducció a la pneumàtica i hidràulica",
@@ -438,7 +438,7 @@ const fitxa = u => {
 
 /* Llista: primer les unitats del curs i després els projectes */
 const llista = document.getElementById("llista"), escena = document.getElementById("escena"), aparador = document.getElementById("aparador");
-const foto = u => "img/" + esc(u.foto);
+const foto = u => "img/petites/" + u.fitxer.split("/").pop().replace(".html",".webp");
 /* Les paraules amb guionet no es parteixen; el que és en anglès (camp `angles`) va en cursiva */
 const curt = u => esc(u.curt.replace(/^(Projecte|Desafiament|Concurs) /, "")).replace(/\S+-\S+/g, '<em class="junt">$&</em>').replace(u.angles, '<em lang="en">$&</em>');
 const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}" aria-expanded="false" aria-controls="escena">${u.projecte ? `<i aria-hidden="true">${u.icona}</i><span>${curt(u)}</span>` : `<i class="num">${u.udp}</i><span>${curt(u)}${u.recordatori ? ` <small>${esc(u.recordatori)}</small>` : ""}</span><i class="ico" aria-hidden="true">${u.icona}</i>`}<img src="${foto(u)}" alt="" loading="lazy"></button></li>`;
@@ -463,7 +463,7 @@ const boto = u => document.getElementById("fila-" + u.udp);
 const mobil = matchMedia("(max-width:860px)");
 let triada = null;
 
-const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) { im.style.objectPosition = unitats[i].enquadrament || ""; im.src = "img/" + unitats[i].foto; } };
+const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) { im.style.objectPosition = unitats[i].enquadrament || ""; im.src = navigator.connection?.saveData ? foto(unitats[i]) : "img/" + unitats[i].foto; } };
 /* Mostra una unitat a l'escena; amb null torna la portada inicial (al mòbil, només la llista) */
 function tria(u) {
   triada = u;
@@ -490,6 +490,7 @@ unitats.forEach((u, i) => {
     const tancar = triada === u && (mobil.matches || !ratoli.matches || !e.detail);
     tria(tancar ? null : u);
     desaHash();
+    if (!e.detail && triada) caixa.querySelector("a")?.focus();
     if (mobil.matches && triada) boto(u).scrollIntoView({ block: "start" });
   });
   /* Amb el ratolí n'hi ha prou de passar-hi; la pausa evita canvis quan es va cap a la foto */
@@ -511,7 +512,7 @@ addEventListener("pointermove", e => { if (ratoli.matches && e.pointerType === "
 });
 escena.addEventListener("mouseenter", () => clearTimeout(espera));
 document.addEventListener("click", e => { if (!mobil.matches && !e.target.closest("#llista,#escena")) tanca(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") tanca(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) { if(triada) boto(triada).focus(); tanca(); } });
 const deHash = () => unitats.find(u => "#udp-" + u.udp === decodeURIComponent(location.hash));
 addEventListener("hashchange", () => { const u = deHash(); if (u) { tria(u); alFil(u); } });
 mobil.addEventListener("change", () => { fotos(); tria(triada); });
@@ -521,10 +522,9 @@ function alFil(u) { if (mobil.matches) boto(u).scrollIntoView({ block: "start" }
 if (deHash()) alFil(deHash());
 function fotos() {
   if (mobil.matches) return;
-  tesseles.forEach((t, i) => { const im = t.firstChild; im.style.objectPosition = unitats[i].enquadrament || ""; if (!im.getAttribute("src")) im.src = "img/" + unitats[i].foto; });
+  tesseles.forEach((t, i) => { const im = t.firstChild; im.style.objectPosition = unitats[i].enquadrament || ""; if (!im.getAttribute("src")) im.src = foto(unitats[i]); });
 }
 fotos();
-addEventListener("load", () => { if (!mobil.matches) unitats.forEach((u, i) => carrega(i)); });
 
 /* Bloqueig: el cadenat substitueix la icona de la fila */
 document.addEventListener("bloqueig", () => {
@@ -545,7 +545,12 @@ const llic = document.createElement("script"); llic.src = ARREL + "simuladors/li
     await Promise.all([posa("link", { rel: "stylesheet", href: lib + "mapa-curriculum.css" }), posa("script", { src: lib + "curriculum.js" }), posa("script", { src: lib + "mapa-curriculum.js" })]);
     mapa.hidden = false;
     MapaCurriculum(mapa, CURRICULUM, { unitats, foto, nomU, url, tancada });
-    if (location.hash === "#curriculum") mapa.scrollIntoView();
+    const d = mapa.parentElement;
+    const obre = () => { if (!d.open) d.showModal(); };
+    document.querySelector(".al-mapa").addEventListener("click", e => { e.preventDefault(); obre(); });
+    d.addEventListener("close", () => { if(location.hash==="#curriculum") history.replaceState(null,"",location.pathname); });
+    addEventListener("hashchange",()=>{if(location.hash==="#curriculum") obre()});
+    if (location.hash === "#curriculum") obre();
   } catch (e) { mapa.hidden = true; document.querySelector(".al-mapa").hidden = true; }
 })();
 
@@ -612,5 +617,6 @@ const guiaPerEnllac = () => { if (location.hash === "#com-funciona") obreGuia();
 addEventListener("hashchange", guiaPerEnllac);
 guiaPerEnllac();
 </script>
+<script src="../simuladors/lib/aula-s4.js"></script>
 </body>
 </html>

@@ -81,7 +81,11 @@
   </div></div>
   <main class="amp">
     <p class="intro">Els canvis es desen sols. L'alumnat els veu quan obre o recarrega la pàgina.</p>
-    <div id="blocs"></div>
+    <div style="padding:16px;border:2px solid;background:#fce8e8;margin:16px 0">
+      <label for="actual"><b>Unitat que treballam a 4t</b></label>
+      <select style="display:block;width:100%;font:inherit;padding:10px;margin:8px 0" id="actual" disabled></select>
+      Es destaca a la portada de tot el grup. Si la bloqueges, queda oculta fins que la tornis a obrir.
+    </div><div id="blocs"></div>
   </main>
 </div>
 
@@ -120,6 +124,14 @@ let blocs = [];
 async function carrega() {
   const [unitats, recursos] = await Promise.all([llistaDe("../unitats/index.html", "unitats"), llistaDe("../index.html", "recursos")]);
   const u = unitats.map(x => ({ id: idDe(x.fitxer), nom: x.projecte ? x.curt : `UdP ${x.udp} - ${x.curt}`, p: !!x.projecte, taller: !!x.taller }));
+  // El servei admet identificadors booleans. Reservam el prefix actual/ fora de les rutes de pàgina.
+  const selector = $("actual");
+  selector.replaceChildren(new Option("Cap unitat destacada",""), ...u.map(x=>new Option(x.nom,x.id)));
+  selector.disabled=false;
+  selector.onchange=()=>{
+    for(const o of selector.options) if(o.value) pendents["actual/"+o.value]=o.selected;
+    pinta(); desa();
+  };
   const son = new Set(u.map(x => x.id)), sims = recursos.map(r => ({ id: idDe(r.enllac), nom: r.titol, curs: r.curs })).filter(r => !son.has(r.id));
   blocs = [
     { nom: "Unitats de 4t d'ESO", c: "4t ESO", files: u.filter(x => !x.p) },
@@ -139,6 +151,9 @@ let pendents = {}, desant = false;
 const tancat = id => id in pendents ? pendents[id] : enviant && id in enviant ? enviant[id] : B.es(id);
 let enviant = null;
 function pinta() {
+  const selector=$("actual");
+  selector.value=Array.from(selector.options).find(o=>o.value && tancat("actual/"+o.value))?.value || "";
+  for(const o of selector.options) if(o.value) o.disabled=tancat(o.value);
   document.querySelectorAll(".fila").forEach(f => { const t = tancat(f.dataset.id); f.setAttribute("aria-checked", !t); f.querySelector(".paraula").textContent = t ? "Bloquejat" : "Obert"; });
 }
 const diu = (text, mal) => { $("estat").textContent = text; $("estat").classList.toggle("mal", !!mal); };
@@ -179,7 +194,7 @@ function tancaSessio(motiu) { B.escriu(B.SES, null); $("panell").hidden = true; 
 async function obre(fresc) {
   $("entrada").hidden = true; $("panell").hidden = false; diu("Carregant…");
   try { await carrega(); } catch (e) { return diu("No s'han pogut llegir les llistes de les portades. Recarrega la pàgina.", true); }
-  if (!fresc && !(await B.actualitza())) { $("blocs").innerHTML = ""; return diu(missatge(), true); }
+  if (!fresc && !(await B.actualitza())) { $("actual").disabled=true; $("blocs").innerHTML = ""; return diu(missatge(), true); }
   pinta(); diu(resum());
 }
 $("mostra").addEventListener("click", () => { const c = $("clau"), v = c.type === "password"; c.type = v ? "text" : "password"; $("mostra").textContent = v ? "Amaga" : "Mostra"; $("mostra").setAttribute("aria-pressed", v); });
