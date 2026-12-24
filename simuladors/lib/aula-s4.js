@@ -82,8 +82,8 @@
   }
   const path=u=>u.fitxer.split('/').pop().replace(/\.html$/,'');
   const quick=el('div','','s4-quick');bar.after(quick);
-  const search=el('button','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg> Cerca','s4-search');
-  search.setAttribute('aria-label','Cerca continguts');search.title='Cerca continguts (/)';$('.accions').prepend(search);bar.remove();
+  const search=$('#cerca-cap');
+  bar.remove();
   function refresh(){
     quick.replaceChildren();
     const last=get(key),current=unitats.find(u=>window.Bloqueig?.es('actual/'+u.fitxer.replace(/\.html$/,''))&&!tancada(u));

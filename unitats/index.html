@@ -23,7 +23,20 @@
   .logos .amp{max-width:none}
   .logos{position:relative}
   /* Accés del professor al panell de control: una femella com la del logo amb un cadenat, que s'obre en passar-hi */
-  .acces{position:absolute;right:max(1.2vw,6px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:50px}
+  .eines-cap{display:flex;align-items:center;gap:3px;position:absolute;right:max(1.2vw,8px);top:50%;transform:translateY(-50%);z-index:2}
+  .eines-cap :is(a,button){display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;color:#202124}
+  .eines-cap .icona-cap{border-radius:50%;transition:color .15s,background .15s}
+  .eines-cap .icona-cap svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .eines-cap .icona-cap:is(:hover,:focus-visible){color:#ae0000;background:#fce5e5}
+  .eines-cap .acces{margin-left:5px}
+  .eines-cap .al-mapa[hidden]{display:none}
+  @media(max-width:570px){
+    div.logos .amp{justify-content:flex-start;padding:12px 150px 12px 16px}
+    .logos .amp .logo-jm{--h:clamp(39px,calc((100vw - 172px) / 3.5),54px);left:0}
+    .eines-cap{gap:0;right:6px}
+    .eines-cap .acces{margin:0}
+  }
+  @media(max-width:310px){.logos .amp .logo-jm span{display:none}}
   .acces svg{width:42px;height:42px;fill:none;stroke:#fff}
   .acces .cos{fill:#cc0000;stroke:none}
   .acces .anell{stroke-width:1.6;opacity:.55}
@@ -72,7 +85,6 @@
   .guiat:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
   .accions{display:flex;flex-wrap:wrap;gap:0 9px;margin-right:-12px}
   .al-mapa{text-decoration:none}
-  .al-mapa i::before{width:16px;height:14px;margin:0;border:0;background:var(--c);clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%)}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
   .llista li{flex:1;display:flex}
   .llista .sep{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:7px 20px 6px 3vw}
@@ -229,7 +241,10 @@
 <link rel="stylesheet" id="aula-css" href="../simuladors/lib/aula-s4.css?v=4">
 </head>
 <body>
-<div class="logos"><a class="acces" href="https://juanmiguezobrero-160.github.io/Tecnologia/panell/" title="Accés del professor" aria-label="Accés del professor"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="cos" d="M43.9 32.3Q43.9 35.5 41.1 37.1L26.8 45.4Q24 47 21.2 45.4L6.9 37.1Q4.1 35.5 4.1 32.3L4.1 15.7Q4.1 12.5 6.9 10.9L21.2 2.6Q24 1 26.8 2.6L41.1 10.9Q43.9 12.5 43.9 15.7Z"/><circle class="anell" cx="24" cy="24" r="16.2"/><path class="nansa" d="M19.2 23v-4.4a4.8 4.8 0 0 1 9.6 0V23"/><rect class="pany" x="15.8" y="21.4" width="16.4" height="12.2" rx="2"/><path class="clau" d="M24 26v3.2"/></svg></a><div class="amp">
+<div class="logos"><nav class="eines-cap" aria-label="Eines de la portada">
+  <button type="button" class="icona-cap" id="cerca-cap" aria-label="Cerca continguts" aria-haspopup="dialog" aria-keyshortcuts="/" title="Cerca continguts (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5.25 5.25"/></svg></button>
+  <a class="icona-cap al-mapa" href="#curriculum" aria-label="Mapa del currículum" aria-haspopup="dialog" aria-controls="mapa-s4" title="Mapa del currículum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6.5-2.5 7 2.5L22 2.5V19l-6.5 2.5-7-2.5L2 21.5Z"/><path d="M8.5 2.5V19m7-14v16.5"/></svg></a>
+  <a class="acces" href="https://juanmiguezobrero-160.github.io/Tecnologia/panell/" title="Accés del professor" aria-label="Accés del professor"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="cos" d="M43.9 32.3Q43.9 35.5 41.1 37.1L26.8 45.4Q24 47 21.2 45.4L6.9 37.1Q4.1 35.5 4.1 32.3L4.1 15.7Q4.1 12.5 6.9 10.9L21.2 2.6Q24 1 26.8 2.6L41.1 10.9Q43.9 12.5 43.9 15.7Z"/><circle class="anell" cx="24" cy="24" r="16.2"/><path class="nansa" d="M19.2 23v-4.4a4.8 4.8 0 0 1 9.6 0V23"/><rect class="pany" x="15.8" y="21.4" width="16.4" height="12.2" rx="2"/><path class="clau" d="M24 26v3.2"/></svg></a></nav><div class="amp">
   <button type="button" class="logo-jm" aria-label="Juan Míguez, Tecnologia"><svg viewBox="0 0 116 88" aria-hidden="true"><path class="j" d="M27 35V64C27 74 21 80 11 80H6"/><path class="m" d="M44 88V35L64 35C74 35 79 37 82 41.5C85 37 90 35 97 35C110 35 116 42 116 54V88H100V56C100 51.5 98 49.5 94 49.5S88 51.5 88 56V88H72V56C72 51.5 70 49.5 66 49.5S60 51.5 60 56V88Z"/><g class="cua"><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/></g><g class="femella" transform="translate(27 18.74)"><circle class="agafa" r="19"/><path d="M13.00 0.00L6.50 11.26L-6.50 11.26L-13.00 0.00L-6.50 -11.26L6.50 -11.26ZM-5.6 0a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"/></g></svg><span aria-hidden="true"><b>Juan Míguez</b><em>Tecnologia</em></span></button>
 </div></div>
 <main class="aparador" id="aparador">
@@ -237,7 +252,7 @@
     <div class="titol"><p class="curs"><b>Tecnologia</b> 4t d'ESO</p><h1><b>Unitats</b> interactives</h1>
       <p class="intro">Recull d'<b>unitats didàctiques interactives</b> amb teoria, simuladors, exercicis, activitats de repàs i activitats lliurables. També inclou <b>projectes de taller, desafiaments i concursos</b> per aplicar el que s'ha après.</p>
       <div class="accions"><button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button>
-      <a class="guiat al-mapa" href="#curriculum"><i aria-hidden="true"></i><span>Mapa del currículum</span></a></div></div>
+      </div></div>
     <ol class="llista" id="llista"></ol>
   </div>
   <section class="escena" id="escena" aria-live="polite"></section>
@@ -618,6 +633,6 @@ const guiaPerEnllac = () => { if (location.hash === "#com-funciona") obreGuia();
 addEventListener("hashchange", guiaPerEnllac);
 guiaPerEnllac();
 </script>
-<script src="../simuladors/lib/aula-s4.js?v=4"></script>
+<script src="../simuladors/lib/aula-s4.js?v=5"></script>
 </body>
 </html>
