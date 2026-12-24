@@ -24,19 +24,21 @@
   .logos{position:relative}
   /* Accés del professor al panell de control: una femella com la del logo amb un cadenat, que s'obre en passar-hi */
   .eines-cap{display:flex;align-items:center;gap:3px;position:absolute;right:max(1.2vw,8px);top:50%;transform:translateY(-50%);z-index:2}
-  .eines-cap :is(a,button){display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;color:#202124}
-  .eines-cap .icona-cap{border-radius:50%;transition:color .15s,background .15s}
-  .eines-cap .icona-cap svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .eines-cap .icona-cap:is(:hover,:focus-visible){color:#ae0000;background:#fce5e5}
+  .ajuda-cap{position:absolute;left:max(1.2vw,8px);top:50%;transform:translateY(-50%);z-index:2}
+  .ajuda-cap,.eines-cap :is(a,button){display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;color:#202124}
+  .logos .icona-cap{border-radius:50%;transition:color .15s,background .15s}
+  .logos .icona-cap svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .logos .icona-cap:is(:hover,:focus-visible){color:#ae0000;background:#fce5e5}
   .eines-cap .acces{margin-left:5px}
   .eines-cap .al-mapa[hidden]{display:none}
   @media(max-width:570px){
-    div.logos .amp{justify-content:flex-start;padding:12px 150px 12px 16px}
-    .logos .amp .logo-jm{--h:clamp(39px,calc((100vw - 172px) / 3.5),54px);left:0}
+    div.logos .amp{justify-content:flex-start;padding:12px 150px 12px 58px}
+    .logos .amp .logo-jm{--h:clamp(39px,calc((100vw - 226px) / 3.5),54px);left:0}
+    .ajuda-cap{left:4px}
     .eines-cap{gap:0;right:6px}
     .eines-cap .acces{margin:0}
   }
-  @media(max-width:310px){.logos .amp .logo-jm span{display:none}}
+  @media(max-width:370px){.logos .amp .logo-jm span{display:none}}
   .acces svg{width:42px;height:42px;fill:none;stroke:#fff}
   .acces .cos{fill:#cc0000;stroke:none}
   .acces .anell{stroke-width:1.6;opacity:.55}
@@ -76,13 +78,6 @@
   h1 b{display:block}
   .curs{width:max-content;margin:0 0 12px;padding:6px 11px;background:var(--t);border:var(--bt) solid var(--c);color:var(--c);font-size:15px;line-height:1.1}
   .intro{max-width:34em;margin:12px 0 2px;font-size:16px;line-height:1.38;text-wrap:balance}
-  /* Botó que obre la guia «Com funciona» */
-  .guiat{display:inline-flex;align-items:stretch;min-height:36px;margin-top:10px;padding:0;border:var(--bt) solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;font-weight:700;cursor:pointer;transition:transform .1s,box-shadow .1s}
-  .guiat i{flex:none;width:32px;display:grid;place-items:center;background:var(--t);border-right:var(--bt) solid var(--ink)}
-  .guiat i::before{content:"";margin-left:3px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--c)}
-  .guiat span{align-self:center;padding:0 12px}
-  .guiat:hover{background:var(--t);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-  .guiat:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
   .accions{display:flex;flex-wrap:wrap;gap:0 9px;margin-right:-12px}
   .al-mapa{text-decoration:none}
   .llista{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
@@ -228,7 +223,7 @@
     .fila[aria-expanded=true] img{display:none}
     .llista .sep{padding:11px 16px}
     .titol{padding:20px 16px 18px}
-    .guiat{min-height:42px}
+
     .escena{display:block;border-top:var(--bt) solid var(--ink)}
     .escena>img,.mosaic{display:none}
     .escena>img.vista{display:block;position:static;height:clamp(210px,50vw,380px);border-bottom:var(--bt) solid var(--ink)}
@@ -241,7 +236,9 @@
 <link rel="stylesheet" id="aula-css" href="../simuladors/lib/aula-s4.css?v=4">
 </head>
 <body>
-<div class="logos"><nav class="eines-cap" aria-label="Eines de la portada">
+<div class="logos">
+  <button class="icona-cap ajuda-cap" id="obre-guia" type="button" aria-label="Com funciona?" title="Com funciona?" aria-haspopup="dialog" aria-controls="com-funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5C12.5 12.3 12 12.7 12 14M12 17h.01"/></svg></button>
+  <nav class="eines-cap" aria-label="Eines de la portada">
   <button type="button" class="icona-cap" id="cerca-cap" aria-label="Cerca continguts" aria-haspopup="dialog" aria-keyshortcuts="/" title="Cerca continguts (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5.25 5.25"/></svg></button>
   <a class="icona-cap al-mapa" href="#curriculum" aria-label="Mapa del currículum" aria-haspopup="dialog" aria-controls="mapa-s4" title="Mapa del currículum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6.5-2.5 7 2.5L22 2.5V19l-6.5 2.5-7-2.5L2 21.5Z"/><path d="M8.5 2.5V19m7-14v16.5"/></svg></a>
   <a class="acces" href="https://juanmiguezobrero-160.github.io/Tecnologia/panell/" title="Accés del professor" aria-label="Accés del professor"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="cos" d="M43.9 32.3Q43.9 35.5 41.1 37.1L26.8 45.4Q24 47 21.2 45.4L6.9 37.1Q4.1 35.5 4.1 32.3L4.1 15.7Q4.1 12.5 6.9 10.9L21.2 2.6Q24 1 26.8 2.6L41.1 10.9Q43.9 12.5 43.9 15.7Z"/><circle class="anell" cx="24" cy="24" r="16.2"/><path class="nansa" d="M19.2 23v-4.4a4.8 4.8 0 0 1 9.6 0V23"/><rect class="pany" x="15.8" y="21.4" width="16.4" height="12.2" rx="2"/><path class="clau" d="M24 26v3.2"/></svg></a></nav><div class="amp">
@@ -251,7 +248,7 @@
   <div class="index">
     <div class="titol"><p class="curs"><b>Tecnologia</b> 4t d'ESO</p><h1><b>Unitats</b> interactives</h1>
       <p class="intro">Recull d'<b>unitats didàctiques interactives</b> amb teoria, simuladors, exercicis, activitats de repàs i activitats lliurables. També inclou <b>projectes de taller, desafiaments i concursos</b> per aplicar el que s'ha après.</p>
-      <div class="accions"><button class="guiat" id="obre-guia" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>Com funciona?</span></button>
+      <div class="accions">
       </div></div>
     <ol class="llista" id="llista"></ol>
   </div>
