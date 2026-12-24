@@ -226,6 +226,14 @@
   @media (max-width:380px){.fila{gap:10px;font-size:17px}.fila img{width:84px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" id="aula-css" href="../simuladors/lib/aula-s4.css?v=3">
+<script>
+try {
+  const p = JSON.parse(localStorage.getItem('tec4-prefs')) || {};
+  const fosc = p.theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : p.theme === 'fosc' || (!p.theme && p.night);
+  document.documentElement.classList.toggle('s4-night', !!fosc);
+} catch {}
+</script>
 </head>
 <body>
 <div class="logos"><a class="acces" href="https://juanmiguezobrero-160.github.io/Tecnologia/panell/" title="Accés del professor" aria-label="Accés del professor"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="cos" d="M43.9 32.3Q43.9 35.5 41.1 37.1L26.8 45.4Q24 47 21.2 45.4L6.9 37.1Q4.1 35.5 4.1 32.3L4.1 15.7Q4.1 12.5 6.9 10.9L21.2 2.6Q24 1 26.8 2.6L41.1 10.9Q43.9 12.5 43.9 15.7Z"/><circle class="anell" cx="24" cy="24" r="16.2"/><path class="nansa" d="M19.2 23v-4.4a4.8 4.8 0 0 1 9.6 0V23"/><rect class="pany" x="15.8" y="21.4" width="16.4" height="12.2" rx="2"/><path class="clau" d="M24 26v3.2"/></svg></a><div class="amp">
@@ -422,7 +430,7 @@ const ARREL = "../";
 const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
 
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
-const url = u => ARREL + u.fitxer;
+const url = u => ARREL + u.fitxer + "?v=3";
 
 unitats.forEach(u => { u.llesta = true; });
 
@@ -617,6 +625,6 @@ const guiaPerEnllac = () => { if (location.hash === "#com-funciona") obreGuia();
 addEventListener("hashchange", guiaPerEnllac);
 guiaPerEnllac();
 </script>
-<script src="../simuladors/lib/aula-s4.js?v=2"></script>
+<script src="../simuladors/lib/aula-s4.js?v=3"></script>
 </body>
 </html>
