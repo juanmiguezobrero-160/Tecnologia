@@ -6,7 +6,7 @@
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g,'').trim();
   const el=(tag,html='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n};
-  const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css',document.currentScript.src);document.head.append(style);
+  const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=2',document.currentScript.src);document.head.append(style);
   const items={
     'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
     electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
@@ -34,25 +34,34 @@
     content.onclick=null; if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;(content.querySelector('input')||dialog.querySelector('button')).focus();
   }
-  const bar=el('div','<button data-tool="view">Lectura</button><button data-tool="terms">Glossari</button>'+(home?'':'<button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
+  const bar=el('div','<button data-tool="view">Lectura</button>'+(home?'':'<button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
   (home?$('.accions'):$('.capu')).after(bar);
   const pref=get('prefs')||{};
+  const scheme=matchMedia('(prefers-color-scheme: dark)');
+  const theme=()=>['auto','clar','fosc'].includes(pref.theme)?pref.theme:(pref.night?'fosc':'clar');
+  const dark=()=>theme()==='auto'?scheme.matches:theme()==='fosc';
+  const themeToggle=el('button','','s4-theme');
+  themeToggle.type='button';
+  themeToggle.dataset.tool='theme';
+  bar.append(themeToggle);
+  function setTheme(mode){
+    pref.theme=mode;pref.night=dark();set('prefs',pref);apply();
+  }
+  scheme.addEventListener('change',()=>{if(theme()==='auto')apply()});
+  addEventListener('pageshow',()=>{Object.assign(pref,get('prefs')||{});apply()});
+  addEventListener('storage',e=>{if(e.key==='tec4-prefs'){Object.assign(pref,get('prefs')||{});apply()}});
+
   function apply(){
-    root.classList.toggle('s4-night',!!pref.night);
+    const night=dark();
+    root.classList.toggle('s4-night',night);
+    themeToggle.setAttribute('aria-label',night?'Activa el mode clar':'Activa el mode fosc');
+    themeToggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(night?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>')+'</svg><span>'+(night?'Clar':'Fosc')+'</span>';
+    document.querySelectorAll('[data-s4-theme]').forEach(b=>b.setAttribute('aria-pressed',String(theme()===b.dataset.s4Theme)));
     root.classList.toggle('s4-large',pref.size>1);
     root.style.setProperty('--s4-scale',String([.9,1,1.15,1.3,1.5].includes(pref.size)?pref.size:1));
     document.querySelectorAll('[data-tool="view"]').forEach(b=>b.textContent=root.classList.contains('s4-board')?'Surt de la presentació':'Lectura');
   }
   apply();
-  function terms(local=false){
-    show('Glossari','<input type="search" aria-label="Cerca al glossari" placeholder="Cerca un terme…">'+(home?'':'<button id="s4-scope">'+(local?'Tots els termes':'Només aquesta unitat')+'</button>')+'<div id="s4-list"></div>');
-    if(!home)$('#s4-scope').onclick=()=>terms(!local);
-    const input=content.querySelector('input');
-    const render=()=>{
-      const rows=(local?entry:Object.values(items).flat()).filter(t=>t.includes('|')&&norm(t).includes(norm(input.value))).sort((a,b)=>a.localeCompare(b,'ca'));
-      $('#s4-list').innerHTML=rows.map(t=>{const [k,v]=t.split('|');return '<details><summary>'+k+'</summary><p>'+v+'</p></details>'}).join('')||'No hi ha cap coincidència.';
-    }; input.oninput=render;render();
-  }
   function board(on){
     root.classList.toggle('s4-board',on);apply();
     if(on)root.requestFullscreen?.().catch(()=>{});
@@ -60,14 +69,16 @@
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)board(false)});
   bar.onclick=e=>{
-    const action=e.target.dataset.tool;
-    if(action==='terms')terms();
+    const action=e.target.closest('button')?.dataset.tool;
+    if(action==='theme')setTheme(dark()?'clar':'fosc');
     if(action==='sheet')show('Consulta ràpida',entry.map(t=>'<p>'+(t.includes('|')?'<b>'+t.replace('|','</b> — '):t)+'</p>').join(''));
     if(action==='view'){
       if(root.classList.contains('s4-board'))return board(false);
-      show('Lectura','<label><input type="checkbox" id="s4-dark"> Mode fosc</label><label>Mida del text <select id="s4-size">'+[90,100,115,130,150].map(n=>'<option value="'+n+'">'+n+' %</option>').join('')+'</select></label><button id="s4-board">Presentació a la pissarra</button>');
-      $('#s4-dark').checked=!!pref.night;$('#s4-size').value=Math.round((pref.size||1)*100);
-      $('#s4-dark').onchange=$('#s4-size').onchange=()=>{pref.night=$('#s4-dark').checked;pref.size=Number($('#s4-size').value)/100;set('prefs',pref);apply()};
+      show('Lectura','<fieldset class="s4-modes"><legend>Aparença</legend><div><button data-s4-theme="clar">Clar</button><button data-s4-theme="fosc">Fosc</button><button data-s4-theme="auto">Sistema</button></div></fieldset><label class="s4-size-label">Mida del text <select id="s4-size">'+[90,100,115,130,150].map(n=>'<option value="'+n+'">'+n+' %</option>').join('')+'</select></label><button id="s4-board">Presentació a la pissarra</button>');
+      content.querySelectorAll('[data-s4-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.s4Theme));
+      $('#s4-size').value=Math.round((pref.size||1)*100);
+      $('#s4-size').onchange=()=>{pref.size=Number($('#s4-size').value)/100;set('prefs',pref);apply()};
+      apply();
       $('#s4-board').onclick=()=>{dialog.close();board(true)};
     }
     if(action==='print'){
@@ -103,20 +114,28 @@
     return;
   }
   const path=u=>u.fitxer.split('/').pop().replace(/\.html$/,'');
-  const quick=el('div','','s4-quick');$('.accions').before(quick);
-  const search=el('button','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg> Cerca continguts','s4-search');
-  quick.before(search);
+  const quick=el('div','','s4-quick');bar.after(quick);
+  const search=el('button','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg> Cerca','s4-search');
+  search.setAttribute('aria-label','Cerca continguts');search.title='Cerca continguts (/)';bar.prepend(search);
   function refresh(){
     quick.replaceChildren();
     const last=get(key),current=unitats.find(u=>window.Bloqueig?.es('actual/'+u.fitxer.replace(/\.html$/,''))&&!tancada(u));
     unitats.forEach((u,i)=>[boto(u),tesseles[i]].forEach(b=>b.classList.toggle('s4-current',u===current)));
-    const link=(u,t,hash='')=>{
+    const link=(u,t,hash='',resume=false)=>{
       if(!u||tancada(u))return;
       const a=el('a','<strong>'+t+'</strong><span></span>');a.href=url(u)+(hash.startsWith('#')?hash:'');
-      a.lastChild.textContent=(u.projecte?'':u.udp+'. ')+u.curt+(hash&&last?.title?' — '+last.title:'');quick.append(a);
+      const full=(u.projecte?'':'UdP '+u.udp+' · ')+u.curt+(resume&&hash&&last?.title?' — '+last.title:'');
+      a.title=(resume?'Continua on ho vares deixar':t)+' — '+full;
+      a.setAttribute('aria-label',a.title);
+      if(resume){
+        a.className='s4-resume';
+        a.firstChild.insertAdjacentHTML('beforebegin','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M12 7v5l3 2"/></svg>');
+        a.lastChild.textContent=(u.projecte?u.curt:'UdP '+u.udp)+(hash&&last.title?' · '+last.title:'');
+      }else a.lastChild.textContent=full;
+      quick.append(a);
     };
     link(current,'Ara treballam');
-    if(last && typeof last.hash==='string')link(unitats.find(u=>path(u)===last.id),'Continua on ho vares deixar',last.hash);
+    if(last && typeof last.hash==='string')link(unitats.find(u=>path(u)===last.id),'Continua',last.hash,true);
   }
   addEventListener('pageshow',refresh);document.addEventListener('bloqueig',refresh);refresh();
   let index;
