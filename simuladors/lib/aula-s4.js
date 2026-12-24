@@ -6,7 +6,7 @@
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g,'').trim();
   const el=(tag,html='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n};
-  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=3',document.currentScript.src);document.head.append(style)}
+  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=4',document.currentScript.src);document.head.append(style)}
   const items={
     'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
     electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
@@ -34,53 +34,20 @@
     content.onclick=null; if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;(content.querySelector('input')||dialog.querySelector('button')).focus();
   }
-  const bar=el('div','<button data-tool="view">Lectura</button>'+(home?'':'<button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
+  const bar=el('div',(home?'':'<button data-tool="board">Presentació</button><button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
   (home?$('.accions'):$('.capu')).after(bar);
-  const pref=get('prefs')||{};
-  const scheme=matchMedia('(prefers-color-scheme: dark)');
-  const theme=()=>['auto','clar','fosc'].includes(pref.theme)?pref.theme:(pref.night?'fosc':'clar');
-  const dark=()=>theme()==='auto'?scheme.matches:theme()==='fosc';
-  const themeToggle=el('button','','s4-theme');
-  themeToggle.type='button';
-  themeToggle.dataset.tool='theme';
-  bar.append(themeToggle);
-  function setTheme(mode){
-    pref.theme=mode;pref.night=dark();set('prefs',pref);apply();
-  }
-  scheme.addEventListener('change',()=>{if(theme()==='auto')apply()});
-  addEventListener('pageshow',()=>{Object.assign(pref,get('prefs')||{});apply()});
-  addEventListener('storage',e=>{if(e.key==='tec4-prefs'){Object.assign(pref,get('prefs')||{});apply()}});
-
-  function apply(){
-    const night=dark();
-    root.classList.toggle('s4-night',night);
-    themeToggle.setAttribute('aria-label',night?'Activa el mode clar':'Activa el mode fosc');
-    themeToggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(night?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>')+'</svg><span>'+(night?'Clar':'Fosc')+'</span>';
-    document.querySelectorAll('[data-s4-theme]').forEach(b=>b.setAttribute('aria-pressed',String(theme()===b.dataset.s4Theme)));
-    root.classList.toggle('s4-large',pref.size>1);
-    root.style.setProperty('--s4-scale',String([.9,1,1.15,1.3,1.5].includes(pref.size)?pref.size:1));
-    document.querySelectorAll('[data-tool="view"]').forEach(b=>b.textContent=root.classList.contains('s4-board')?'Surt de la presentació':'Lectura');
-  }
-  apply();
   function board(on){
-    root.classList.toggle('s4-board',on);apply();
+    root.classList.toggle('s4-board',on);
+    const control=bar.querySelector('[data-tool="board"]');
+    if(control)control.textContent=on?'Surt de la presentació':'Presentació';
     if(on)root.requestFullscreen?.().catch(()=>{});
     else if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)board(false)});
   bar.onclick=e=>{
     const action=e.target.closest('button')?.dataset.tool;
-    if(action==='theme')setTheme(dark()?'clar':'fosc');
+    if(action==='board')board(!root.classList.contains('s4-board'));
     if(action==='sheet')show('Consulta ràpida',entry.map(t=>'<p>'+(t.includes('|')?'<b>'+t.replace('|','</b> — '):t)+'</p>').join(''));
-    if(action==='view'){
-      if(root.classList.contains('s4-board'))return board(false);
-      show('Lectura','<fieldset class="s4-modes"><legend>Aparença</legend><div><button data-s4-theme="clar">Clar</button><button data-s4-theme="fosc">Fosc</button><button data-s4-theme="auto">Sistema</button></div></fieldset><label class="s4-size-label">Mida del text <select id="s4-size">'+[90,100,115,130,150].map(n=>'<option value="'+n+'">'+n+' %</option>').join('')+'</select></label><button id="s4-board">Presentació a la pissarra</button>');
-      content.querySelectorAll('[data-s4-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.s4Theme));
-      $('#s4-size').value=Math.round((pref.size||1)*100);
-      $('#s4-size').onchange=()=>{pref.size=Number($('#s4-size').value)/100;set('prefs',pref);apply()};
-      apply();
-      $('#s4-board').onclick=()=>{dialog.close();board(true)};
-    }
     if(action==='print'){
       show('Imprimeix o desa en PDF','<button id="s4-one">Apartat actual</button> <button id="s4-all">Tots els apunts</button>');
       content.onclick=e=>{if(!['s4-all','s4-one'].includes(e.target.id))return;dialog.close();root.classList.toggle('s4-all',e.target.id==='s4-all');window.print()};
@@ -116,7 +83,7 @@
   const path=u=>u.fitxer.split('/').pop().replace(/\.html$/,'');
   const quick=el('div','','s4-quick');bar.after(quick);
   const search=el('button','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg> Cerca','s4-search');
-  search.setAttribute('aria-label','Cerca continguts');search.title='Cerca continguts (/)';bar.prepend(search);
+  search.setAttribute('aria-label','Cerca continguts');search.title='Cerca continguts (/)';$('.accions').prepend(search);bar.remove();
   function refresh(){
     quick.replaceChildren();
     const last=get(key),current=unitats.find(u=>window.Bloqueig?.es('actual/'+u.fitxer.replace(/\.html$/,''))&&!tancada(u));
