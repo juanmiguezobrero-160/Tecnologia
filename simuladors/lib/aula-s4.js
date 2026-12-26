@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $ = s=>document.querySelector(s), root=document.documentElement;
+  const $ = s=>document.querySelector(s);
   const home=!!$('#aparador'), id=location.pathname.split('/').pop().replace(/\.html$/,'');
   const get=k=>{try{return JSON.parse(localStorage.getItem('tec4-'+k))}catch{return null}};
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
@@ -11,157 +11,9 @@
   const cssURL=new URL('aula-s4.css?v=8',document.currentScript.src).href;
   if(sheet.href!==cssURL)sheet.href=cssURL;
   if(!sheet.isConnected)document.head.append(sheet);
-  const items={
-    'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
-    electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
-    'electronica-analogica':['LDR|Resistència que disminueix quan rep més llum.','NTC|Resistència que disminueix quan augmenta la temperatura.','LED|Díode que emet llum quan circula corrent en sentit directe.','Divisor: Vsortida = Ventrada × R₂ / (R₁ + R₂), mesurant sobre R₂.','LED: Rmín = (Vfont − VLED) / I màxima. Amb 9 V, 2 V i 20 mA, Rmín = 350 Ω. Comprova la tolerància.','Circuit RC: τ = R × C, en segons amb Ω i F.'],
-    'electronica-digital':['Karnaugh|Mapa que permet simplificar funcions booleanes agrupant cel·les adjacents.','Bit|Dígit binari que pot valer 0 o 1.','n entrades → 2ⁿ files. Ordre Gray: 00, 01, 11, 10. Les vores oposades són veïnes.','AND exigeix tots els uns. OR necessita almenys un 1. NOT inverteix el valor.'],
-    'disseny-fabricacio-digital':['STL|Format que representa una superfície amb triangles.','Laminador|Programa que divideix el model en capes i genera instruccions per a la impressora.','Nombre aproximat de capes = altura / gruix de capa. 12 mm / 0,2 mm = 60 capes.'],
-    'sistemes-automatics':['Sensor|Dispositiu que transforma una magnitud física en un senyal.','Actuador|Component que produeix una acció a partir d’una ordre.','Entrada → processament → sortida. Exemple: si la temperatura supera 28 °C, encén el ventilador. Si baixa de 26 °C, apaga’l.'],
-    robotica:['Servomotor|Motor amb control de posició o de moviment.','Realimentació|Ús de la sortida mesurada per ajustar el control.','Distància per volta = π × diàmetre. Amb rodes de 6 cm, 10 voltes sense lliscar recorren 188,5 cm.'],
-    'intelligencia-artificial':['Biaix|Desviació sistemàtica que pot perjudicar determinats grups.','Entrenament|Procés en què un model ajusta els seus paràmetres a partir d’exemples.','Exactitud = encerts / casos de prova × 100 %. Si encerta 18 de 20 casos, obtens un 90 %. Compara també els resultats per grups.'],
-    'pneumatica-hidraulica':['Pressió|Força perpendicular per unitat de superfície.','Cilindre|Actuador que genera moviment lineal per la pressió d’un fluid.','F ideal = p × A. 1 bar = 100 000 Pa. Avanç: A = πD²/4. Retrocés: A = π(D² − d²)/4, on d és el diàmetre de la tija.'],
-    'tecnologia-sostenible':['Rendiment|Fracció de l’energia aportada que s’aprofita.','kWh|Energia que consumeix un aparell d’1 kW durant una hora.','η = E útil / E aportada × 100 %. Un aparell de 2 kW durant 30 minuts consumeix 1 kWh.'],
-    'ciutats-segle-xxi':['Illa de calor|Zona urbana amb temperatura més alta que l’entorn rural proper.','Mobilitat sostenible|Desplaçaments que redueixen l’impacte ambiental i faciliten l’accés als serveis.','Consum per habitant = consum total / població. Compara sempre el mateix període.'],
-    'mecano-electric':['Transmissió|Mecanisme que transfereix moviment i força.','Reductor|Mecanisme que disminueix la velocitat de gir.','Engranatges: n₁ × Z₁ = n₂ × Z₂. Si 12 dents mouen 36 dents, la sortida gira a un terç de la velocitat.'],
-    cansat:['Telemetria|Mesura i enviament de dades a distància.','Càrrega útil|Equipament que duu a terme la missió.','Velocitat mitjana de descens = altura perduda / temps. Si baixa 50 m en 5 s, és de 10 m/s.'],
-    robosub:['Flotabilitat|Tendència d’un cos a surar en un fluid.','ROV|Vehicle submarí controlat a distància.','Empenta = densitat del fluid × g × volum desplaçat. Si iguala el pes, la flotabilitat és neutra.'],
-    reedificam:['Aïllament tèrmic|Material o sistema que dificulta la transmissió de calor.','Orientació|Direcció cap a la qual mira una façana.','Estalvi (%) = (consum inicial − consum final) / consum inicial × 100. Passar de 100 a 75 kWh estalvia un 25 %.'],
-    'meet-robotics':['Encoder|Sensor que mesura el gir d’un eix.','Algorisme|Seqüència ordenada de passos per resoldre un problema.','Voltes = impulsos comptats / impulsos per volta. Amb 360 impulsos per volta, 90 impulsos equivalen a 90°.']
-  };
-  const entry=items[id.replace('unitat-','')]||[];
-  const dialog=el('dialog','<form method="dialog"><strong id="s4-title"></strong><button>Tanca ×</button></form><div class="s4-content"></div>','s4-dialog');
-  dialog.setAttribute('aria-labelledby','s4-title');document.body.append(dialog);
-  const content=dialog.lastChild;
-  function show(title,html){
-    $('#s4-title').textContent=title;content.innerHTML=html;
-    content.onclick=null; if(!dialog.open)dialog.showModal();
-    dialog.scrollTop=0;(content.querySelector('input')||dialog.querySelector('button')).focus();
-  }
-  const bar=el('div',(home?'':'<button data-tool="board">Presentació</button><button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
-  (home?$('.accions'):$('.capu')).after(bar);
-  let startSlides=()=>{},stopSlides=()=>{},moveSlide=()=>{};
-  if(!home){
-    const dock=el('div','<button aria-label="Diapositiva anterior">←</button><select aria-label="Apartat"></select><select aria-label="Diapositiva"></select><button aria-label="Diapositiva següent">→</button><button aria-label="Redueix">−</button><span></span><button aria-label="Amplia">+</button><button>Surt</button>','s4-dock');
-    dock.setAttribute('role','group');dock.setAttribute('aria-label','Presentació');
-    document.body.append(dock);
-    const [prev,menu,pages,next,minus,value,plus,exit]=dock.children;
-    const links=[...document.querySelectorAll('.nav a[data-v]')];
-    links.forEach((a,i)=>menu.add(new Option(a.textContent.trim().replace(/\s+/g,' '),i)));
-    let zoom=innerWidth<860?110:135,slides=[],page=0,back=false,view,oldScroll=0,oldHash;
-    const opened=new Map();
-    const active=()=>root.classList.contains('s4-board');
-    const clear=()=>{
-      document.querySelectorAll('.s4-off').forEach(e=>e.classList.remove('s4-off'));
-      opened.forEach((state,d)=>d.open=state);opened.clear();
-    };
-    function sync(){
-      prev.disabled=page===0&&menu.selectedIndex<=0;
-      next.disabled=page===slides.length-1&&menu.selectedIndex>=links.length-1;
-      minus.disabled=zoom<=85;plus.disabled=zoom>=185;value.textContent=zoom+'%';
-      root.style.setProperty('--s4-zoom',zoom/100);
-    }
-    function display(n){
-      page=Math.max(0,Math.min(n,slides.length-1));pages.selectedIndex=page;
-      const chosen=slides[page];
-      if(!chosen)return;
-      for(const row of slides)for(const e of row.nodes)e.classList.toggle('s4-off',!chosen.nodes.includes(e));
-      for(const row of slides)if(row.detail)row.detail.classList.toggle('s4-off',row!==chosen);
-      if(chosen.detail)chosen.detail.open=true;
-      sync();window.scrollTo({top:0,behavior:'instant'});
-      dock.style.setProperty('--slide-progress',100*(page+1)/slides.length+'%');
-      document.dispatchEvent(new Event('s4-slide'));
-    }
-    startSlides=(initial=false)=>{
-      if(!active())return;
-      clear();
-      if(initial){oldScroll=scrollY;oldHash=location.hash}
-      view=$('.vista:not([hidden])');
-      if(!view)return;
-      menu.selectedIndex=links.findIndex(a=>a.dataset.v===view.dataset.vista);
-      const blocks=[...view.children].filter(e=>!e.matches('.segapt,script,style,template,dialog,[hidden]'));
-      slides=[];
-      let group=[],height=0;
-      const push=()=>{
-        if(!group.length)return;
-        const name=group.find(e=>e.matches('h2,h3,h4,.capfoto'))||group[0].querySelector('h2,h3,h4,.exh b')||group[0];
-        slides.push({nodes:group,title:name.textContent.trim().replace(/\s+/g,' ').slice(0,65)});
-        group=[];height=0;
-      };
-      for(const e of blocks){
-        if(e.id==='sketchup'){
-          push();
-          slides.push({nodes:[e],title:'Taller de SketchUp'});
-          for(const d of e.querySelectorAll(':scope > details')){
-            opened.set(d,d.open);
-            slides.push({nodes:[e],detail:d,title:d.querySelector('summary').textContent.trim()});
-          }
-          continue;
-        }
-        const heading=e.matches('h2,h3,h4,.sub,.capfoto');
-        const size=e.offsetHeight+20;
-        const attach=group.at(-1)?.matches('h2,h3,h4,.sub,.capfoto');
-        if(!attach&&(heading||e.matches('[data-sims],[data-quiz],[data-exs],.practica-s4,.qz,.exs,.portada')||height+size>520))push();
-        group.push(e);height+=size;
-      }
-      push();
-      pages.replaceChildren();
-      slides.forEach((s,i)=>pages.add(new Option((i+1)+' / '+slides.length+' · '+s.title,i)));
-      const target=document.getElementById(location.hash.slice(1));
-      let n=target?slides.findIndex(s=>s.detail?.contains(target)):-1;
-      if(n<0&&target)n=slides.findIndex(s=>s.nodes.some(e=>e.contains(target)));
-      if(initial&&oldScroll>120&&n<0)n=slides.findIndex(s=>s.nodes.some(e=>e.getBoundingClientRect().bottom>80));
-      display(back?slides.length-1:Math.max(n,0));back=false;
-    };
-    stopSlides=()=>{
-      const anchor=slides[page]?.detail||slides[page]?.nodes[0];
-      clear();
-      if(location.hash===oldHash&&page===0)scrollTo(0,oldScroll);
-      else anchor?.scrollIntoView({block:'start'});
-    };
-    moveSlide=dir=>{
-      const destination=page+dir;
-      if(destination>=0&&destination<slides.length)display(destination);
-      else{
-        const link=links[menu.selectedIndex+dir];
-        if(link){back=dir<0;link.click()}
-      }
-    };
-    prev.onclick=()=>moveSlide(-1);next.onclick=()=>moveSlide(1);
-    pages.onchange=()=>display(pages.selectedIndex);
-    menu.onchange=()=>links[menu.selectedIndex]?.click();
-    minus.onclick=()=>{zoom-=25;sync()};plus.onclick=()=>{zoom+=25;sync()};
-    exit.onclick=()=>board(false);
-    addEventListener('hashchange',()=>startSlides());
-    sync();
-  }
-  function board(on){
-    if(root.classList.contains('s4-board')===on)return;
-    root.classList.toggle('s4-board',on);
-    if(on){startSlides(true);root.requestFullscreen?.().catch(()=>{});document.activeElement?.blur()}
-    else {stopSlides();if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{})}
-  }
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)board(false)});
-  bar.onclick=e=>{
-    const action=e.target.closest('button')?.dataset.tool;
-    if(action==='board')board(!root.classList.contains('s4-board'));
-    if(action==='sheet')show('Consulta ràpida',entry.map(t=>'<p>'+(t.includes('|')?'<b>'+t.replace('|','</b> — '):t)+'</p>').join(''));
-    if(action==='print'){
-      show('Imprimeix o desa en PDF','<button id="s4-one">Apartat actual</button> <button id="s4-all">Tots els apunts</button>');
-      content.onclick=e=>{if(!['s4-all','s4-one'].includes(e.target.id))return;dialog.close();root.classList.toggle('s4-all',e.target.id==='s4-all');window.print()};
-    }
-  };
-  addEventListener('afterprint',()=>root.classList.remove('s4-all'));
   document.addEventListener('keydown',e=>{
     if($('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable],[role=slider]'))return;
-    if(root.classList.contains('s4-board')){
-      if(e.key==='Escape')board(false);
-      if(!e.defaultPrevented&&['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){
-        e.preventDefault();moveSlide(['ArrowRight','PageDown'].includes(e.key)?1:-1);
-      }
-      return;
-    }
-    if(!home && (e.altKey||root.classList.contains('s4-board'))&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    if(!home && e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
       const links=[...document.querySelectorAll('.nav a[data-v]')],i=links.findIndex(a=>a.getAttribute('aria-current')==='page');
       if(i>=0){e.preventDefault();links[i+(e.key==='ArrowRight'?1:-1)]?.click()}
     }
@@ -184,10 +36,17 @@
     const skip=el('a','Ves al contingut','s4-skip');skip.href='#';skip.onclick=e=>{e.preventDefault();const v=$('.vista:not([hidden])');v.tabIndex=-1;v.focus();v.scrollIntoView()};document.body.prepend(skip);
     return;
   }
+  const dialog=el('dialog','<form method="dialog"><strong id="s4-title"></strong><button>Tanca ×</button></form><div class="s4-content"></div>','s4-dialog');
+  dialog.setAttribute('aria-labelledby','s4-title');document.body.append(dialog);
+  const content=dialog.lastChild;
+  function show(title,html){
+    $('#s4-title').textContent=title;content.innerHTML=html;
+    content.onclick=null; if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;(content.querySelector('input')||dialog.querySelector('button')).focus();
+  }
   const path=u=>u.fitxer.split('/').pop().replace(/\.html$/,'');
-  const quick=el('div','','s4-quick');bar.after(quick);
+  const quick=el('div','','s4-quick');$('.accions').after(quick);
   const search=$('#cerca-cap');
-  bar.remove();
   function refresh(){
     quick.replaceChildren();
     const last=get(key),current=unitats.find(u=>window.Bloqueig?.es('actual/'+u.fitxer.replace(/\.html$/,''))&&!tancada(u));
