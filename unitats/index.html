@@ -287,7 +287,7 @@
    i s'activa sola quan s'hi publica.
    ================================================================= */
 const unitats = [
-  { udp: 1, recordatori: "Recordatori de 3r", titol: 'Missió <b><em lang="en">Secure The Egg!</em></b>', curt: "Missió Secure The Egg!", angles: "Secure The Egg!",
+  { udp: 1, repasAlternatiu: ["avaluacio", "Avaluació"], recordatori: "Recordatori de 3r", titol: 'Missió <b><em lang="en">Secure The Egg!</em></b>', curt: "Missió Secure The Egg!", angles: "Secure The Egg!",
     text: "Una unitat per recordar com es treballa al taller, amb un repte: que un ou cru arribi intacte a terra des d'un pis d'altura. Repassaràs el procés de disseny, els plànols, el treball en equip, el pressupost, la memòria tècnica i l'exposició oral.",
     icona: "🥚", fitxer: "simuladors/s4/unitat-secure-the-egg.html", foto: "../../simuladors/s4/unitat-secure-the-egg/cap-inici.jpg" },
   { udp: 2, recordatori: "Recordatori de 3r", titol: "<b>Electricitat</b> i&nbsp;circuits elèctrics", curt: "Electricitat i circuits elèctrics",
@@ -308,6 +308,9 @@ const unitats = [
   { udp: 7, titol: "Fonaments de <b>robòtica</b>", curt: "Fonaments de robòtica",
     text: "Una unitat per conèixer els robots per dins, dels que solden cotxes als que exploren Mart. Aprendràs com es mouen, quins sensors i motors duen, com es programen i quines normes han de complir al costat de les persones.",
     icona: "🦾", fitxer: "simuladors/s4/unitat-robotica.html", foto: "../../simuladors/s4/unitat-robotica/cap-inici.jpg", enquadrament: "73%" },
+  { udp: 8, titol: "<b>RoboSub</b> Robot submarí", curt: "RoboSub",
+    text: "Un projecte per construir en equip un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
+    icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
   { udp: 9, titol: "<b>Intel·ligència artificial</b>", curt: "Intel·ligència artificial",
     text: "Una unitat per entendre la intel·ligència artificial que et recomana cançons i respon preguntes. Veuràs com aprèn una màquina, per què s'equivoca, com la pots usar bé i què en diu la llei. Al final, ho posaràs en pràctica en un debat.",
     icona: "🧠", fitxer: "simuladors/s4/unitat-intelligencia-artificial.html", foto: "../../simuladors/s4/unitat-intelligencia-artificial/cap-inici.jpg", extra: ["debat", "Debat"] },
@@ -323,9 +326,6 @@ const unitats = [
   { udp: "Mecano-electric", projecte: true, taller: true, tipus: "Projecte de taller", titol: "<b>Sistema mecano-elèctric</b> Ascensor, cinta o pont", curt: "Projecte Sistema mecano-elèctric",
     text: "Un projecte per construir en equip un ascensor, una cinta o un pont que es mou amb un motor i s'atura tot sol. Triareu el mecanisme, soldareu el circuit i demostrareu que la maqueta funciona amb càrrega.",
     icona: "⚙️", fitxer: "simuladors/s4/unitat-mecano-electric.html", foto: "../../simuladors/s4/unitat-mecano-electric/cap-inici.jpg", senseRepas: true, extra: ["memoria", "Memòria i nota"] },
-  { udp: "RoboSub", projecte: true, tipus: "Desafiament", titol: "<b>RoboSub</b> Robot submarí", curt: "Desafiament RoboSub",
-    text: "Un projecte per construir en equip un robot que es mou sota l'aigua. Fabricareu el xassís amb tubs de PVC, fareu estancs els motors, muntareu la caixa de control i programareu l'Arduino per pilotar-lo a la piscina.",
-    icona: "🌊", fitxer: "simuladors/s4/unitat-robosub.html", foto: "../../simuladors/s4/unitat-robosub/cap-inici.jpg" },
   { udp: "REedificam", projecte: true, tipus: "Concurs", titol: "<b>REedificam</b> Rehabilitam el centre", curt: "Concurs REedificam",
     text: "Un projecte per millorar un espai real del teu institut. En equip, el mesurareu, trobareu què hi falla, dissenyareu una rehabilitació sostenible i la presentareu al concurs REedificam de la UIB.",
     icona: "🏫", fitxer: "simuladors/s4/unitat-reedificam.html", foto: "../../simuladors/s4/unitat-reedificam/cap-inici.jpg" },
@@ -435,7 +435,7 @@ const ARREL = "../";
 const nomU = u => u.projecte ? (u.tipus || "Projecte") : "UdP " + u.udp;
 
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
-const url = u => ARREL + u.fitxer + "?v=4";
+const url = u => ARREL + u.fitxer + "?v=5";
 
 unitats.forEach(u => { u.llesta = true; });
 
@@ -446,7 +446,7 @@ const fitxa = u => {
   if (tancada(u)) return `<span class="udp pre">🔒 ${nomU(u)} - Bloquejada</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>El professor l'obrirà quan toqui a classe.</b></p>`;
   if (!u.llesta) return `<span class="udp pre">${nomU(u)} - En preparació</span><h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p><p><b>Aviat la podràs obrir aquí.</b></p>`;
   return `<span class="udp">${nomU(u)}</span>${u.recordatori ? ` <span class="udp record">${esc(u.recordatori)}</span>` : ""}<h2${u.projecte ? ' class="dos"' : ""}>${u.titol}</h2><p>${esc(u.text)}</p>
-    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#repas">Repàs</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
+    <div class="botons"><a class="boto prim" href="${h}">Obre la unitat</a>${u.senseRepas ? "" : `<a class="boto" href="${h}#${u.repasAlternatiu?.[0] || "repas"}">${u.repasAlternatiu?.[1] || "Repàs"}</a>`}${u.extra && !u.extra.length ? "" : `<a class="boto" href="${h}#${(u.extra || ["lliurables"])[0]}">${esc((u.extra || ["", "Lliurables"])[1])}</a>`}</div>`;
 };
 
 /* Llista: primer les unitats del curs i després els projectes */
@@ -526,7 +526,10 @@ addEventListener("pointermove", e => { if (ratoli.matches && e.pointerType === "
 escena.addEventListener("mouseenter", () => clearTimeout(espera));
 document.addEventListener("click", e => { if (!mobil.matches && !e.target.closest("#llista,#escena")) tanca(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) { if(triada) boto(triada).focus(); tanca(); } });
-const deHash = () => unitats.find(u => "#udp-" + u.udp === decodeURIComponent(location.hash));
+const deHash = () => {
+  const hash = decodeURIComponent(location.hash).replace(/^#udp-robosub$/i, "#udp-8");
+  return unitats.find(u => "#udp-" + u.udp === hash);
+};
 addEventListener("hashchange", () => { const u = deHash(); if (u) { tria(u); alFil(u); } });
 mobil.addEventListener("change", () => { fotos(); tria(triada); });
 tria(deHash() || null);

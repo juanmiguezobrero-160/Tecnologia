@@ -1218,6 +1218,7 @@ const TITOL = {inici: 'Portada', a1: '1. Entendre', a2: '2. Investigar', a3: '3.
 
 /* ---------- Navegació ---------- */
 function mostra() {
+  if (location.hash === '#repas') history.replaceState(null, '', '#avaluacio');
   const h = (location.hash || '#inici').slice(1);
   let vista = h, ancora = null;
   if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }

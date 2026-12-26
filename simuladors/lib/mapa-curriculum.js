@@ -25,11 +25,10 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
     'disseny-fabricacio-digital': 'Disseny 3D', 'sistemes-automatics': 'Control', 'robotica': 'Robòtica', 'robosub': 'RoboSub',
     'intelligencia-artificial': 'IA', 'pneumatica-hidraulica': 'Pneumàtica', 'tecnologia-sostenible': 'Energia', 'ciutats-segle-xxi': 'Ciutats'
   };
-  const LLOC = {robosub: 8};  // a la web no porta número, però a la programació és la vuitena
   const clau = u => u.fitxer.replace(/^.*unitat-|\.html$/g, '');
   const U = unitats.filter(u => UNITATS[clau(u)]).map(u => {
     const id = clau(u), d = UNITATS[id];
-    return {id, u, ordre: LLOC[id] || u.udp, te: [...d.ca, ...Object.keys(d.sb)]};
+    return {id, u, ordre: u.udp, te: [...d.ca, ...Object.keys(d.sb)]};
   }).sort((a, b) => a.ordre - b.ordre);
   const codis = [...Object.keys(CA), ...Object.keys(SB)], tipus = c => CA[c] ? 'ca' : 'sb', oficial = c => CA[c] || SB[c];
   const enllacos = U.flatMap((x, n) => x.te.map(c => ({x, c, n})));
