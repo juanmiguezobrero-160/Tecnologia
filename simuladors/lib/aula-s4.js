@@ -6,7 +6,11 @@
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g,'').trim();
   const el=(tag,html='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n};
-  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=7',document.currentScript.src);document.head.append(style)}
+  const sheet=$('#aula-css')||el('link');
+  sheet.rel='stylesheet';sheet.id='aula-css';
+  const cssURL=new URL('aula-s4.css?v=8',document.currentScript.src).href;
+  if(sheet.href!==cssURL)sheet.href=cssURL;
+  if(!sheet.isConnected)document.head.append(sheet);
   const items={
     'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
     electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
