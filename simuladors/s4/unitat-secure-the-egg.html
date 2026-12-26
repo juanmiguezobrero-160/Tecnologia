@@ -635,6 +635,14 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 @media(max-width:760px){.feina>div,ol.claus.dues{grid-template-columns:minmax(0,1fr)}}
 .ascl{display:grid;gap:4px;font-size:15px}.ascl textarea{width:100%;border:var(--bt) solid var(--ink);border-radius:0;padding:8px;font:400 16px var(--font);background:#fff;color:var(--ink);resize:vertical}#ascT{overflow-wrap:anywhere}#ascO{font-weight:700}
 @media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
+.ou-zoom{display:block;width:100%;padding:0;border:0;background:white;cursor:zoom-in;color:var(--c);font:inherit}
+.ou-zoom img{width:100%;height:auto;display:block}
+#v-a8 .capfoto .ou-zoom{padding:7px;border-left:var(--bt) solid var(--ink);font-size:14px;font-weight:bold}
+.ou-bars{margin:18px 0}
+.ou-bars div{display:grid;grid-template-columns:4em 1fr 5.6em;gap:6px;align-items:center;margin:8px 0;font-size:15px}
+.ou-bars i{display:block;height:14px;background:#444}
+.ou-bars div:last-child i{background:var(--s)}
+@media(max-width:900px){#v-a8 .capfoto .ou-zoom{grid-row:1;border-left:0;border-bottom:var(--bt) solid var(--ink)}}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
@@ -1097,7 +1105,24 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   </div>
 
   <h3 class="sub" id="a8-in">8.2. Com es fa una infografia</h3>
-  <figure class="ifig"><svg id="svgInf" viewBox="0 0 1000 562" role="img" aria-label="Exemple d'infografia del projecte, amb sis punts numerats" style="display:block;width:100%;background:#fff"></svg><figcaption>Exemple d'infografia. Els números expliquen per què funciona</figcaption></figure>
+  <figure class="ifig">
+    <button class="ou-zoom" type="button" aria-label="Amplia la infografia del paracaigudes"><img loading="lazy" src="unitat-secure-the-egg/infografia-paracaigudes.jpg" width="1672" height="941" alt="L’equip 3 tria un cub amb gomes i un paracaigudes de 60 cm. El pressupost és de 2,90 € i la velocitat simulada baixa un 61 %."/></button>
+    <figcaption>Exemple amb noms i preus ficticis. Imatge creada amb IA i dades del simulador de l’apartat 2.2. <a href="unitat-secure-the-egg/infografia-paracaigudes.jpg" target="_blank" rel="noopener">Obre la infografia ↗</a></figcaption>
+  </figure>
+  <h4>Com ho explicam durant l’exposició?</h4>
+  <div class="grid2">
+    <div class="targ"><h4>Del primer esbós al muntatge</h4><div class="cos">
+      <p><b>Laia Ferrer</b> va dibuixar les tres propostes. La de cartó esmorteïa el cop, però ens costava veure l’ou des de dos costats. Vàrem triar el cub amb paracaigudes per poder frenar també durant la caiguda.</p>
+      <p><b>Marc Vidal</b> va muntar dos quadrats de fusta i els va unir amb quatre llistons. <b>Aina Serra</b> va subjectar l’ou amb les gomes i va retallar un cercle de 60 cm de diàmetre d’una bossa reutilitzada.</p>
+      <p><b>Pau Riera</b> va preparar quatre fils de 50 cm, va calcular el pressupost i va comparar les velocitats. Entre tots vàrem ajustar els fils perquè el cub quedàs horitzontal.</p>
+    </div></div>
+    <div class="targ"><h4>Quin diàmetre ens convé?</h4><div class="cos">
+      <p>Al <a href="#a2-si">simulador de caiguda</a> vàrem mantenir l’altura de <b>3 m</b> i la massa total de <b>200 g</b>. Només vàrem canviar el diàmetre.</p>
+      <figure class="ou-bars" aria-label="Velocitat just abans de tocar terra"><div><span>Sense</span><span><i style="width:100%"></i></span><b>7,67 m/s</b></div><div><span>20 cm</span><span><i style="width:84%"></i></span><b>6,45 m/s</b></div><div><span>40 cm</span><span><i style="width:57%"></i></span><b>4,35 m/s</b></div><div><span>60 cm</span><span><i style="width:39%"></i></span><b>2,98 m/s</b></div></figure>
+      <p>Amb 60 cm, la velocitat va baixar de 7,67 a 2,98 m/s, un <b>61 %</b>. El model suposa que el paracaigudes ja està obert. A la prova de taller haurem de comprovar si té temps d’obrir-se i si l’ou toca el marc.</p>
+    </div></div>
+  </div>
+  <h4>Comprovau la vostra infografia</h4>
   <ol class="claus dues">
     <li><b>Un títol que digui què és</b>, no només el nom de l'equip.</li>
     <li><b>Una imatge gran</b> i pròpia: la foto nítida del dispositiu.</li>
@@ -1707,19 +1732,9 @@ $('#pcB').innerHTML = `<path d="M70 20V74H124Z" fill="${FU}" stroke="#000" strok
   tria('#memL button', 'i', pinta); pinta(0);
 })();
 
-/* ---------- 8.2 i 8.3 Exemples de suport visual ---------- */
+/* ---------- 8.3 Exemples de suport visual ---------- */
 (() => {
-  const n = (x, y, k) => `<circle cx="${x}" cy="${y}" r="17" fill="#000" stroke="#fff" stroke-width="3"/>` + SV.t(x, y + 7, k, {fs: 20, c: '#fff'});
   const foto = (x, y, w, h, id) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><image href="${DIR}f-estructura.jpg" x="${x - (h * 1024 / 559 - w) / 2}" y="${y}" width="${h * 1024 / 559}" height="${h}" clip-path="url(#${id})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="3"/>`;
-  let h = '<rect width="1000" height="562" fill="#fff"/><rect width="1000" height="92" fill="#990000"/>' + SV.t(66, 42, 'Un cub amb gomes que salva un ou', {a: 'start', fs: 34, c: '#fff'}) + SV.t(66, 74, 'Missió <tspan font-style="italic">Secure The Egg!</tspan> - Cau des de 3 m i arriba sencer', {a: 'start', fs: 20, fw: 400, c: '#fff'});
-  h += foto(24, 116, 400, 290, 'cpInf');
-  const P = [['1. Cau', 'L\'estructura rep el cop'], ['2. Frena', 'Les gomes s\'estiren'], ['3. S\'atura', 'L\'ou no toca la base']];
-  P.forEach(([a, b], i) => { const y = 116 + i * 103; h += caixa(452, y, 270, 84, {f: '#fbe4e4'}) + SV.t(468, y + 35, a, {a: 'start', fs: 24, c: V}) + SV.t(468, y + 64, b, {a: 'start', fs: 18, fw: 400}); if (i < 2) h += fletxa(587, y + 85, 587, y + 102, V); });
-  [['280 g', 'amb l\'ou'], ['26 cm', 'd\'altura màxima'], ['2,78 €', 'de materials'], ['4', 'proves']].forEach(([a, b], i) => { const y = 116 + i * 75; h += caixa(750, y, 226, 65, {f: '#fff2cc'}) + SV.t(863, y + 34, a, {fs: 30}) + SV.t(863, y + 56, b, {fs: 17, fw: 400}); });
-  h += caixa(24, 432, 952, 64, {f: '#d9ead3'}) + SV.t(44, 471, 'Què milloraríem?', {a: 'start', fs: 22}) + SV.t(240, 471, 'Posaríem escaires de cartó a les cantonades des del principi.', {a: 'start', fs: 21, fw: 400});
-  h += SV.t(66, 537, 'Equip 3 - Tecnologia, 4t d\'ESO - Fotografies de l\'equip', {a: 'start', fs: 17, fw: 400, c: GR});
-  h += n(32, 46, 1) + n(48, 382, 2) + n(706, 116, 3) + n(960, 116, 4) + n(956, 432, 5) + n(40, 531, 6);
-  $('#svgInf').innerHTML = h;
   const T = ['El nostre projecte tracta de fer una estructura que pugui protegir', 'un ou cru d\'una caiguda des d\'un pis d\'altura, i per fer-ho primer', 'vam cercar informació a Internet i després vam fer uns dibuixos i', 'vam triar el que ens agradava més perquè semblava més fàcil de fer.', 'Després vam comprar els materials i vam tallar els pals amb la serra', 'i els vam aferrar amb cola, però es desenganxaven i vam haver de', 'tornar-los a aferrar. Al final vam posar les gomes i l\'ou i el vam', 'deixar caure i va anar bé, encara que una part es va rompre un poc', 'i la vam haver d\'arreglar per a la prova final amb tota la classe.'];
   $('#diaNo').innerHTML = '<rect width="480" height="270" fill="#fff"/>' + SV.t(20, 34, 'EL PROJECTE', {a: 'start', fs: 18, c: GR}) + T.map((t, i) => SV.t(20, 62 + i * 22, t, {a: 'start', fs: 13, fw: 400, c: '#444'})).join('');
   $('#diaSi').innerHTML = '<rect width="480" height="270" fill="#fff"/><rect width="480" height="56" fill="#990000"/>' + SV.t(20, 38, 'Les gomes frenen l\'ou', {a: 'start', fs: 27, c: '#fff'}) + foto(20, 76, 262, 174, 'cpDia') + SV.t(381, 160, '8 cm', {fs: 50, c: V}) + SV.t(381, 192, 'de frenada', {fs: 21});
@@ -1787,7 +1802,23 @@ renderTex(document);
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js?v=10" data-fotos="unitat-secure-the-egg/"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-secure-the-egg/" data-sense="repas lliurables avaluacio a8"></script>
+<script>
+(() => {
+  const cap = document.querySelector('#v-a8 .capfoto');
+  if (cap) {
+    cap.classList.remove('llisa');
+    cap.insertAdjacentHTML('beforeend', '<button type="button" class="ou-zoom"><img src="unitat-secure-the-egg/infografia-cub.jpg" loading="lazy" width="1672" height="941" alt="Com vàrem protegir l’ou. Cub de pi de 24 cm amb gomes elàstiques."/>Amplia la infografia · Exemple simulat</button>');
+  }
+  document.querySelectorAll('.ou-zoom').forEach(button => button.onclick = e => {
+    e.stopPropagation();
+    const im = button.querySelector('img'), big = document.getElementById('imgFig');
+    big.src = im.src;
+    big.alt = im.alt;
+    document.getElementById('dlgFig').showModal();
+  });
+})();
+</script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
