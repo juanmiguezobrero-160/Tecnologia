@@ -297,9 +297,16 @@ ol.passosg li.tancat .pt{color:var(--soft)}
 .ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
 .ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
 .cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
-.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami::before{content:"";position:absolute;left:6.25%;right:6.25%;top:28px;height:6px;background:var(--s)}
 .cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
 .cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami .complet .nod{background:var(--s);color:white}
+.cami .estat-ou{white-space:nowrap}
+#progres-ou{font-weight:bold;color:var(--c)}
+@media(min-width:761px) and (max-width:1150px){
+  .cami{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+  .cami::before{display:none}
+}
 .cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
 .cami b{font-size:16px;color:var(--c);line-height:1.15}
 .cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
@@ -521,7 +528,6 @@ h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);m
 button{color:var(--ink)}
 
 .ifig.peq > img{max-height:240px}
-@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
 .ifig.retall > img{height:190px;width:100%;object-fit:cover}
 #labRC .esc svg{max-height:none}
 #ccM{width:100%;min-width:0}
@@ -531,7 +537,6 @@ button{color:var(--ink)}
 [hidden]{display:none!important}
 .nav .nn{flex:none}
 .nav a{padding:0 7px;gap:5px;font-size:14px}
-@media(min-width:761px){.cami{grid-template-columns:repeat(7,minmax(0,1fr))}.cami::before{left:7.14%;right:7.14%}}
 .lab .esc{background-image:none}
 .lab .esc svg{max-height:none}
 .dosimg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 16px}
@@ -667,18 +672,19 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
         <div><span class="emo" aria-hidden="true">🔨</span><span>L'equip ho <b>aplica</b> al seu dispositiu, al taller</span></div>
         <div><span class="emo" aria-hidden="true">👀</span><span>S'avalua <b>com treballau</b> i què entregau</span></div>
       </div>
-      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+      <div class="fila"><a class="boto prim" id="seguent-ou" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
     <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-secure-the-egg.webp 420w, unitat-secure-the-egg/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-secure-the-egg/cap-inici.jpg" alt="Un ou suspès dins una estructura de fusta que baixa amb un paracaigudes taronja (imatge creada amb IA)" width="1586" height="992">
   </div>
   <h3 class="sub">Les vuit feines d'un projecte</h3>
   <p class="txt">Cada apartat és una feina que fareu amb el vostre dispositiu, en l'ordre en què surten al projecte.</p>
+  <p id="progres-ou" hidden></p>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Lliurables del projecte</b>Què s'entrega, documents i llista de comprovació.</span></a>
     <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
   </div>
-  <p class="callout">Aquesta unitat no té exercicis ni examen. <span>El que has après es demostra al taller. Per això es valora com l'equip aplica cada apartat al projecte de l'ou. <a href="#ll-av">Mira en què es nota</a>.</span></p>
+  <p class="callout">Aquesta unitat no té examen. Les preguntes «Comprova-ho» et serveixen per practicar. <span>El que has après es demostra al taller. Per això es valora com l'equip aplica cada apartat al projecte de l'ou. <a href="#ll-av">Mira en què es nota</a>.</span></p>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
 
@@ -1266,6 +1272,33 @@ $$('[data-feina]').forEach(d => {
   });
 });
 
+function actualitzaProjecte() {
+  let total = 0, marcades = 0, pendent;
+  CAMI.forEach(([k, nom]) => {
+    const tasques = $('#v-' + k + ' [data-feina] input');
+    const fetes = tasques.filter(c => c.checked).length;
+    total += tasques.length;
+    marcades += fetes;
+    if (!pendent && fetes < tasques.length) pendent = [k, nom];
+    const enllac = $('#cami a[href="#' + k + '"]');
+    enllac.classList.toggle('complet', fetes === tasques.length);
+    let estat = enllac.querySelector('.estat-ou');
+    if (!estat) {
+      estat = document.createElement('span');
+      estat.className = 'estat-ou';
+      enllac.querySelector('b').append(estat);
+    }
+    estat.textContent = fetes ? ' · ' + fetes + '/' + tasques.length : '';
+  });
+  const resum = $('#progres-ou'), boto = $('#seguent-ou');
+  resum.hidden = !marcades;
+  resum.textContent = marcades + ' de ' + total + ' tasques marcades en aquest navegador.';
+  boto.href = pendent ? '#' + pendent[0] : '#lliurables';
+  boto.textContent = !marcades ? "📘 Comença per l'apartat 1" : pendent ? '📘 Continua amb «' + pendent[1] + '»' : '📩 Revisa els lliurables';
+}
+$('[data-feina]').forEach(d => d.addEventListener('change', actualitzaProjecte));
+actualitzaProjecte();
+
 /* ---------- KaTeX als resultats dels simuladors ---------- */
 const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
 const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
@@ -1751,7 +1784,7 @@ renderTex(document);
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js?v=8" data-fotos="unitat-secure-the-egg/"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-secure-the-egg/"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>
