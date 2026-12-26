@@ -6,7 +6,7 @@
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g,'').trim();
   const el=(tag,html='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n};
-  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=6',document.currentScript.src);document.head.append(style)}
+  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=7',document.currentScript.src);document.head.append(style)}
   const items={
     'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
     electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
@@ -36,47 +36,106 @@
   }
   const bar=el('div',(home?'':'<button data-tool="board">Presentació</button><button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
   (home?$('.accions'):$('.capu')).after(bar);
+  let startSlides=()=>{},stopSlides=()=>{},moveSlide=()=>{};
   if(!home){
-    const dock=el('div',`
-      <button aria-label="Apartat anterior">←</button>
-      <select aria-label="Ves a l’apartat"></select>
-      <button aria-label="Apartat següent">→</button>
-      <button aria-label="Redueix">−</button>
-      <span></span>
-      <button aria-label="Amplia">+</button>
-      <button>Surt</button>`,'s4-dock');
-    dock.setAttribute('role','group');
-    dock.setAttribute('aria-label','Presentació');
+    const dock=el('div','<button aria-label="Diapositiva anterior">←</button><select aria-label="Apartat"></select><select aria-label="Diapositiva"></select><button aria-label="Diapositiva següent">→</button><button aria-label="Redueix">−</button><span></span><button aria-label="Amplia">+</button><button>Surt</button>','s4-dock');
+    dock.setAttribute('role','group');dock.setAttribute('aria-label','Presentació');
     document.body.append(dock);
-    const [prev,menu,next,minus,value,plus,exit]=dock.children;
+    const [prev,menu,pages,next,minus,value,plus,exit]=dock.children;
     const links=[...document.querySelectorAll('.nav a[data-v]')];
     links.forEach((a,i)=>menu.add(new Option(a.textContent.trim().replace(/\s+/g,' '),i)));
-    let zoom=innerWidth<860?110:135;
+    let zoom=innerWidth<860?110:135,slides=[],page=0,back=false,view,oldScroll=0,oldHash;
+    const opened=new Map();
+    const active=()=>root.classList.contains('s4-board');
+    const clear=()=>{
+      document.querySelectorAll('.s4-off').forEach(e=>e.classList.remove('s4-off'));
+      opened.forEach((state,d)=>d.open=state);opened.clear();
+    };
     function sync(){
-      const i=links.findIndex(a=>a.getAttribute('aria-current')==='page');
-      menu.selectedIndex=i;
-      prev.disabled=i<=0;
-      next.disabled=i>=links.length-1;
-      minus.disabled=zoom<=85;
-      plus.disabled=zoom>=185;
-      value.textContent=zoom+'%';
+      prev.disabled=page===0&&menu.selectedIndex<=0;
+      next.disabled=page===slides.length-1&&menu.selectedIndex>=links.length-1;
+      minus.disabled=zoom<=85;plus.disabled=zoom>=185;value.textContent=zoom+'%';
       root.style.setProperty('--s4-zoom',zoom/100);
     }
-    prev.onclick=()=>links[menu.selectedIndex-1]?.click();
-    next.onclick=()=>links[menu.selectedIndex+1]?.click();
+    function display(n){
+      page=Math.max(0,Math.min(n,slides.length-1));pages.selectedIndex=page;
+      const chosen=slides[page];
+      if(!chosen)return;
+      for(const row of slides)for(const e of row.nodes)e.classList.toggle('s4-off',!chosen.nodes.includes(e));
+      for(const row of slides)if(row.detail)row.detail.classList.toggle('s4-off',row!==chosen);
+      if(chosen.detail)chosen.detail.open=true;
+      sync();window.scrollTo({top:0,behavior:'instant'});
+      dock.style.setProperty('--slide-progress',100*(page+1)/slides.length+'%');
+      document.dispatchEvent(new Event('s4-slide'));
+    }
+    startSlides=(initial=false)=>{
+      if(!active())return;
+      clear();
+      if(initial){oldScroll=scrollY;oldHash=location.hash}
+      view=$('.vista:not([hidden])');
+      if(!view)return;
+      menu.selectedIndex=links.findIndex(a=>a.dataset.v===view.dataset.vista);
+      const blocks=[...view.children].filter(e=>!e.matches('.segapt,script,style,template,dialog,[hidden]'));
+      slides=[];
+      let group=[],height=0;
+      const push=()=>{
+        if(!group.length)return;
+        const name=group.find(e=>e.matches('h2,h3,h4,.capfoto'))||group[0].querySelector('h2,h3,h4,.exh b')||group[0];
+        slides.push({nodes:group,title:name.textContent.trim().replace(/\s+/g,' ').slice(0,65)});
+        group=[];height=0;
+      };
+      for(const e of blocks){
+        if(e.id==='sketchup'){
+          push();
+          slides.push({nodes:[e],title:'Taller de SketchUp'});
+          for(const d of e.querySelectorAll(':scope > details')){
+            opened.set(d,d.open);
+            slides.push({nodes:[e],detail:d,title:d.querySelector('summary').textContent.trim()});
+          }
+          continue;
+        }
+        const heading=e.matches('h2,h3,h4,.sub,.capfoto');
+        const size=e.offsetHeight+20;
+        const attach=group.at(-1)?.matches('h2,h3,h4,.sub,.capfoto');
+        if(!attach&&(heading||e.matches('[data-sims],[data-quiz],[data-exs],.practica-s4,.qz,.exs,.portada')||height+size>520))push();
+        group.push(e);height+=size;
+      }
+      push();
+      pages.replaceChildren();
+      slides.forEach((s,i)=>pages.add(new Option((i+1)+' / '+slides.length+' · '+s.title,i)));
+      const target=document.getElementById(location.hash.slice(1));
+      let n=target?slides.findIndex(s=>s.detail?.contains(target)):-1;
+      if(n<0&&target)n=slides.findIndex(s=>s.nodes.some(e=>e.contains(target)));
+      if(initial&&oldScroll>120&&n<0)n=slides.findIndex(s=>s.nodes.some(e=>e.getBoundingClientRect().bottom>80));
+      display(back?slides.length-1:Math.max(n,0));back=false;
+    };
+    stopSlides=()=>{
+      const anchor=slides[page]?.detail||slides[page]?.nodes[0];
+      clear();
+      if(location.hash===oldHash&&page===0)scrollTo(0,oldScroll);
+      else anchor?.scrollIntoView({block:'start'});
+    };
+    moveSlide=dir=>{
+      const destination=page+dir;
+      if(destination>=0&&destination<slides.length)display(destination);
+      else{
+        const link=links[menu.selectedIndex+dir];
+        if(link){back=dir<0;link.click()}
+      }
+    };
+    prev.onclick=()=>moveSlide(-1);next.onclick=()=>moveSlide(1);
+    pages.onchange=()=>display(pages.selectedIndex);
     menu.onchange=()=>links[menu.selectedIndex]?.click();
-    minus.onclick=()=>{zoom-=25;sync()};
-    plus.onclick=()=>{zoom+=25;sync()};
+    minus.onclick=()=>{zoom-=25;sync()};plus.onclick=()=>{zoom+=25;sync()};
     exit.onclick=()=>board(false);
-    addEventListener('hashchange',sync);
+    addEventListener('hashchange',()=>startSlides());
     sync();
   }
   function board(on){
+    if(root.classList.contains('s4-board')===on)return;
     root.classList.toggle('s4-board',on);
-    const control=bar.querySelector('[data-tool="board"]');
-    if(control)control.textContent=on?'Surt de la presentació':'Presentació';
-    if(on){root.requestFullscreen?.().catch(()=>{});control?.blur();}
-    else if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
+    if(on){startSlides(true);root.requestFullscreen?.().catch(()=>{});document.activeElement?.blur()}
+    else {stopSlides();if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{})}
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)board(false)});
   bar.onclick=e=>{
@@ -91,7 +150,13 @@
   addEventListener('afterprint',()=>root.classList.remove('s4-all'));
   document.addEventListener('keydown',e=>{
     if($('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable],[role=slider]'))return;
-    if(e.key==='Escape'&&root.classList.contains('s4-board'))board(false);
+    if(root.classList.contains('s4-board')){
+      if(e.key==='Escape')board(false);
+      if(!e.defaultPrevented&&['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){
+        e.preventDefault();moveSlide(['ArrowRight','PageDown'].includes(e.key)?1:-1);
+      }
+      return;
+    }
     if(!home && (e.altKey||root.classList.contains('s4-board'))&&['ArrowLeft','ArrowRight'].includes(e.key)){
       const links=[...document.querySelectorAll('.nav a[data-v]')],i=links.findIndex(a=>a.getAttribute('aria-current')==='page');
       if(i>=0){e.preventDefault();links[i+(e.key==='ArrowRight'?1:-1)]?.click()}
@@ -140,29 +205,100 @@
     if(last && typeof last.hash==='string')link(unitats.find(u=>path(u)===last.id),'Continua',last.hash,true);
   }
   addEventListener('pageshow',refresh);document.addEventListener('bloqueig',refresh);refresh();
-  let index;
-  search.onclick=async()=>{
-    show('Cerca continguts','<input aria-label="Cerca continguts" type="search" placeholder="Karnaugh, LDR, CanSat…"><p role="status">Carregant…</p><div id="s4-results"></div>');
-    const input=content.querySelector('input'),status=content.querySelector('p'),results=$('#s4-results');
-    function render(){
-      const q=norm(input.value),words=q.split(/\s+/),rows=[];
-      for(const u of unitats.filter(u=>!tancada(u))){
-        const name=(u.projecte?'':u.udp+'. ')+u.curt;
-        for(const [hash,title,desc] of [['',name,''],...(q?index?.[path(u)]||[]:[])]){
-          const h=norm(title),all=norm(name+' '+title+' '+desc);
-          if(words.every(w=>all.includes(w)))rows.push({name,title,href:url(u)+(hash?'#'+hash:''),score:h===q?4:h.includes(q)?3:words.every(w=>h.includes(w))?2:1,hash});
+  // Llegim les pàgines com a plantilles inertes: sense executar scripts ni
+  // descarregar les imatges. Només s'indexen quan s'obre el cercador.
+  const fold=s=>norm(s).replace(/micro\s*:?\s*bit/g,'microbit').replace(/[’'‘´\x60]/g,' ')
+    .replace(/[^a-z0-9]+/g,' ').replace(/\b([ld]) +/g,'').trim();
+  const equivalents={ley:'llei',voltaje:'tensio',voltatge:'tensio',intensidad:'intensitat',corriente:'corrent',robotica:'robotica',dibujo:'dibuix',diseño:'disseny',engranajes:'engranatges',neumatica:'pneumatica',presion:'pressio',impresion:'impressio',electricidad:'electricitat',circuito:'circuit',circuitos:'circuits',ohmios:'ohm',condensadores:'condensadors',submarino:'submari',escalera:'escala'};
+  const keyText=s=>fold(s).split(' ').map(w=>Object.hasOwn(equivalents,w)?equivalents[w]:w).join(' ');
+  const known=new Map(),catalog=[];
+  let busy, ready=false;
+  const clean=node=>node?.textContent.replace(/\s+/g,' ').trim()||'';
+  async function source(href){
+    const res=await fetch(href,{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)});
+    if(!res.ok)throw Error(res.status);
+    return res.text();
+  }
+  async function readUnit(u){
+    const template=document.createElement('template');
+    template.innerHTML=await source(url(u));
+    const entries=[];
+    for(const v of template.content.querySelectorAll('section[data-vista]')){
+      const hash=v.dataset.vista;
+      if(hash==='inici')continue;
+      v.querySelectorAll('script,style,svg,.segapt,template').forEach(n=>n.remove());
+      const title=clean(v.querySelector('h2'))||hash;
+      const add=(target,name,desc)=>entries.push({target,title:name,desc:desc.slice(0,8000),key:keyText(name),body:keyText(desc.slice(0,8000))});
+      let current=hash,heading=title,body='';
+      for(const child of v.children){
+        if(child.matches('h3[id],h4[id]')){
+          add(current,heading,body);
+          current=child.id;heading=clean(child);body='';
         }
+        if(child.id==='sketchup'){
+          for(const d of child.querySelectorAll(':scope > details[id]'))add(d.id,clean(d.querySelector('summary')),clean(d));
+        }else body+=' '+clean(child);
       }
-      results.replaceChildren();status.textContent=rows.length?rows.length+' resultats':'Cap resultat. Prova un altre terme.';
-      rows.sort((a,b)=>b.score-a.score).forEach(r=>{const a=el('a');a.href=r.href;a.textContent=r.title;if(r.hash){const small=el('small');small.textContent=r.name;a.append(small)}results.append(a)});
+      add(current,heading,body);
     }
-    const locks=()=>render();document.addEventListener('bloqueig',locks);dialog.addEventListener('close',()=>document.removeEventListener('bloqueig',locks),{once:true});
-    input.oninput=render;input.onkeydown=e=>{if(e.key==='Enter')results.firstChild?.click()};
-    try{if(!index){
-        await new Promise((ok,fail)=>{const script=el('script');script.src='cerca.js';script.onload=ok;script.onerror=fail;document.head.append(script)});
-        index=window.cercaS4;
+    if(!entries.length)throw Error('Sense apartats');
+    known.set(u,entries);
+  }
+  async function readLabs(){
+    const html=await source(ARREL+'index.html');
+    for(const m of html.matchAll(/curs: "([^"]+)"[^\n]*?titol: "([^"]+)", descripcio: "([^"]+)", enllac: "(simuladors\/[\w/-]+\.html)"/g)){
+      catalog.push({name:'Simulador · '+m[1],title:m[2],desc:m[3],key:keyText(m[2]),body:keyText(m[3]),fitxer:m[4]});
+    }
+  }
+  function updateIndex(){
+    if(busy)return busy;
+    const queue=unitats.filter(u=>!tancada(u)&&!known.has(u));
+    const worker=async()=>{while(queue.length){const u=queue.shift();try{await readUnit(u)}catch{}document.dispatchEvent(new Event('s4-index'))}};
+    ready=false;
+    busy=Promise.all([catalog.length?null:readLabs().catch(()=>{}),worker(),worker(),worker()]).finally(()=>{busy=null;ready=true;document.dispatchEvent(new Event('s4-index'))});
+    return busy;
+  }
+  search.onclick=()=>{
+    show('Cerca continguts','<input aria-label="Cerca continguts" type="search" placeholder="SketchUp, llei d’Ohm, micro:bit…"><div class="s4-filtres"><button aria-pressed="true">Tot</button><button aria-pressed="false">Unitats</button><button aria-pressed="false">Simuladors</button></div><p role="status"></p><div id="s4-results"></div>');
+    const input=content.querySelector('input'),status=content.querySelector('p'),results=$('#s4-results'),buttons=[...content.querySelectorAll('.s4-filtres button')];
+    let filter=0,timer;
+    function render(){
+      const q=keyText(input.value),words=q.split(' ').filter(Boolean),rows=[];
+      const match=(row,name,href,kind)=>{
+        const title=row.key,all=title+' '+row.body+' '+keyText(name);
+        if(!words.every(w=>all.includes(w)))return;
+        const score=!q?0:title===q?100:title.includes(q)?85:words.every(w=>title.includes(w))?75:row.body.includes(q)?45:25;
+        rows.push({...row,name,href,score:score+(kind==='unit'?15:0)});
+      };
+      for(const u of unitats.filter(u=>!tancada(u))){
+        if(filter===2)break;
+        const name=(u.projecte?'':'UdP '+u.udp+' · ')+u.curt;
+        match({title:name,key:keyText(name),desc:u.text,body:keyText(u.text)},'',url(u),'unit');
+        if(q&&!keyText(name).includes(q))for(const item of known.get(u)||[])match(item,name,url(u)+'#'+item.target,'section');
       }
-      render()}catch{render();status.textContent='Només es pot cercar per títol ara mateix.'}
+      if(filter!==1&&(q||filter===2))for(const item of catalog)if(!tancada(item))match(item,item.name,ARREL+item.fitxer,'lab');
+      const partial=unitats.some(u=>!tancada(u)&&!known.has(u))||!catalog.length;
+      status.textContent=(rows.length?rows.length+(rows.length===1?' resultat':' resultats'):ready?'Cap resultat. Prova un altre terme.':'Cercant…')+(!ready?' · Actualitzant…':partial?' · Índex parcial':'');
+      rows.sort((a,b)=>b.score-a.score);
+      results.replaceChildren();
+      for(const r of rows){
+        const a=el('a');a.href=r.href;a.textContent=r.title;
+        if(r.name){const small=el('small');small.textContent=r.name;a.append(small)}
+        if(q&&r.desc&&!r.key.includes(q)){
+          const wordsRaw=r.desc.split(/\s+/),i=wordsRaw.findIndex(w=>words.some(t=>keyText(w).includes(t)));
+          if(i>=0){const frag=el('small');frag.textContent=(i>6?'… ':'')+wordsRaw.slice(Math.max(0,i-6),i+13).join(' ')+(i+13<wordsRaw.length?'…':'');a.append(frag)}
+        }
+        results.append(a);
+      }
+    }
+    const tick=()=>{clearTimeout(timer);timer=setTimeout(render,60)};
+    const reload=()=>{updateIndex();render()};
+    buttons.forEach((b,i)=>b.onclick=()=>{filter=i;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));render()});
+    document.addEventListener('s4-index',tick);
+    document.addEventListener('bloqueig',reload);
+    dialog.addEventListener('close',()=>{clearTimeout(timer);document.removeEventListener('s4-index',tick);document.removeEventListener('bloqueig',reload)},{once:true});
+    input.oninput=render;input.onkeydown=async e=>{if(e.key==='Enter'){e.preventDefault();await busy;if(input.isConnected&&dialog.open){render();results.firstChild?.click()}}};
+    reload();
   };
   document.addEventListener('keydown',e=>{
     if($('dialog[open]')||e.target.closest('input,select,textarea'))return;

@@ -107,6 +107,6 @@
 
 if (window.top === window && location.pathname.includes('/s4/unitat-')) {
   const einesS4 = document.createElement('script');
-  einesS4.src = new URL('aula-s4.js?v=6',document.currentScript.src);
+  einesS4.src = new URL('aula-s4.js?v=7',document.currentScript.src);
   document.head.append(einesS4);
 }

@@ -76,3 +76,26 @@ html:not(.s4-board) .s4-dock{display:none}
 .practica-s4 button.ko{background:#ffe3e0;color:#7a1414}
 .resultat-s4 button:disabled{opacity:.55;cursor:default}
 @media print{.s4-dock,.resultat-s4{display:none!important}}
+
+.s4-filtres{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.s4-dialog .s4-filtres button{font-size:15px;min-height:40px}
+.s4-dialog .s4-filtres button[aria-pressed=true]{background:#900;color:#fff;border-color:#900}
+#s4-results small+small{font-size:14px;color:#444}
+@media screen{
+  html.s4-board .s4-off,.s4-board .full .segapt,.s4-board .full .peu,.s4-board .full .avis-ia,.s4-board .full .pc-bar,.s4-board .full>.pc-btn,.s4-board #sketchup:has(>details:not(.s4-off))>:not(details){display:none!important}
+  .s4-board .s4-dock:before{content:"";position:absolute;top:-4px;left:0;height:4px;width:var(--slide-progress);background:#d32e2e}
+  .s4-board .s4-dock select{width:min(26vw,420px);text-overflow:ellipsis}
+  .s4-board .s4-dock select:first-of-type{width:min(21vw,340px)}
+  .s4-board .vista{margin:0 auto}
+  .s4-board .full{padding-top:10px;padding-bottom:140px}
+  .s4-board .s4-dock{z-index:320}
+  .s4-board .s4-dock button{flex-shrink:0}
+  @media(max-width:720px){
+    .s4-board .s4-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+    .s4-board .s4-dock select,.s4-board .s4-dock select:first-of-type{width:100%;grid-row:1;grid-column:span 2}
+    .s4-board .s4-dock select:nth-of-type(2){grid-column:span 3}
+    .s4-board .s4-dock span{display:none}
+    .s4-board .s4-dock :is(select,button){min-height:40px}
+    .s4-board .full{padding-bottom:160px}
+  }
+}
