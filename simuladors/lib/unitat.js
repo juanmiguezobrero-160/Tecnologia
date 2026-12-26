@@ -42,6 +42,46 @@
     if (vella) vella.remove();
   });
 
+  // Activitats dels projectes i segon intent a les preguntes ràpides.
+  for (const box of document.querySelectorAll('.practica-s4, [data-quiz]')) {
+    const project = box.matches('.practica-s4');
+    const status = crea('span');
+    const buttons = [...box.querySelectorAll('button[data-ok]')];
+    const reset = crea('button', 'reinicia-s4', 'Torna a començar');
+    reset.type = 'button';
+    const footer = crea('div', 'resultat-s4');
+    footer.append(status, reset);
+    box.append(footer);
+    const total = buttons.filter(b => b.dataset.ok === '1').length;
+    const update = () => {
+      const solved = buttons.filter(b => b.classList.contains('ok')).length;
+      status.textContent = solved + ' de ' + total + (total === 1 ? ' resolta' : ' resoltes');
+      reset.disabled = !buttons.some(b => b.matches('.ko,.ok'));
+    };
+    const feedback = box.querySelector('[role=status]');
+    const explanation = feedback?.textContent;
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]');
+      if (!b || b.disabled) return;
+      if (project) {
+        const ok = b.dataset.ok === '1';
+        b.classList.add(ok ? 'ok' : 'ko');
+        if (ok) buttons.forEach(x => x.disabled = true);
+        feedback.hidden = false;
+        feedback.textContent = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + explanation;
+      }
+      // El gestor de les preguntes ràpides s'executa al document.
+      requestAnimationFrame(update);
+    });
+    reset.onclick = () => {
+      buttons.forEach(b => { b.disabled = false; b.classList.remove('ok','ko'); });
+      box.querySelectorAll('[role=status]').forEach(p => { p.hidden = true; });
+      update();
+      buttons[0]?.focus();
+    };
+    update();
+  }
+
   /* Menú: al mòbil, un botó que obre la llista d'apartats */
   const nav = document.querySelector('.nav'), ul = nav && nav.querySelector('ul');
   if (!ul) return;
@@ -67,6 +107,6 @@
 
 if (window.top === window && location.pathname.includes('/s4/unitat-')) {
   const einesS4 = document.createElement('script');
-  einesS4.src = new URL('aula-s4.js?v=4',document.currentScript.src);
+  einesS4.src = new URL('aula-s4.js?v=6',document.currentScript.src);
   document.head.append(einesS4);
 }

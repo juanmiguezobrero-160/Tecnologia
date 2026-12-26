@@ -476,7 +476,7 @@ const boto = u => document.getElementById("fila-" + u.udp);
 const mobil = matchMedia("(max-width:860px)");
 let triada = null;
 
-const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) { im.style.objectPosition = unitats[i].enquadrament || ""; im.src = navigator.connection?.saveData ? foto(unitats[i]) : "img/" + unitats[i].foto; } };
+const carrega = i => { const im = escena.children[i]; if (!im.getAttribute("src")) { im.style.objectPosition = unitats[i].enquadrament || ""; im.src = navigator.connection?.saveData ? foto(unitats[i]) : "img/" + unitats[i].foto.replace("cap-inici.jpg","cap-inici.webp"); } };
 /* Mostra una unitat a l'escena; amb null torna la portada inicial (al mòbil, només la llista) */
 function tria(u) {
   triada = u;
@@ -535,7 +535,7 @@ function alFil(u) { if (mobil.matches) boto(u).scrollIntoView({ block: "start" }
 if (deHash()) alFil(deHash());
 function fotos() {
   if (mobil.matches) return;
-  tesseles.forEach((t, i) => { const im = t.firstChild; im.style.objectPosition = unitats[i].enquadrament || ""; if (!im.getAttribute("src")) im.src = foto(unitats[i]); });
+  tesseles.forEach((t, i) => { const im = t.firstChild; im.loading = "lazy"; im.decoding = "async"; im.style.objectPosition = unitats[i].enquadrament || ""; if (!im.getAttribute("src")) im.src = foto(unitats[i]); });
 }
 fotos();
 
@@ -614,7 +614,7 @@ function vesPas(n) {
 }
 function obreGuia() {
   if (guia.open) return;
-  tutorial.forEach(p => { new Image().src = "img/tutorial/" + p.img; });
+  
   guia.showModal();
   vesPas(0);
 }

@@ -6,7 +6,7 @@
   const set=(k,v)=>{try{localStorage.setItem('tec4-'+k,JSON.stringify(v))}catch{}};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g,'').trim();
   const el=(tag,html='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n};
-  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=4',document.currentScript.src);document.head.append(style)}
+  if(!$('#aula-css')){const style=el('link');style.rel='stylesheet';style.href=new URL('aula-s4.css?v=6',document.currentScript.src);document.head.append(style)}
   const items={
     'secure-the-egg':['Escala|Relació entre la mida del dibuix i la mida real, expressades en la mateixa unitat.','Prototip|Primer model que permet provar i corregir un disseny.','Escala = dibuix / realitat. A 1:5, una peça de 20 cm ocupa 4 cm al plànol.','Cost = suma de cada quantitat multiplicada pel seu preu unitari.'],
     electricitat:['Intensitat|Càrrega elèctrica que passa per una secció del conductor cada segon.','Tensió|Energia transferida per unitat de càrrega entre dos punts.','V = I × R · P = V × I · E = P × t. Amb kW i hores obtens kWh.','Sèrie: R = R₁ + R₂. Paral·lel: 1/R = 1/R₁ + 1/R₂. Exemple: 12 V / 600 Ω = 20 mA.'],
@@ -36,11 +36,46 @@
   }
   const bar=el('div',(home?'':'<button data-tool="board">Presentació</button><button data-tool="sheet">Consulta ràpida</button><button data-tool="print">Imprimeix</button>'),'s4-bar');
   (home?$('.accions'):$('.capu')).after(bar);
+  if(!home){
+    const dock=el('div',`
+      <button aria-label="Apartat anterior">←</button>
+      <select aria-label="Ves a l’apartat"></select>
+      <button aria-label="Apartat següent">→</button>
+      <button aria-label="Redueix">−</button>
+      <span></span>
+      <button aria-label="Amplia">+</button>
+      <button>Surt</button>`,'s4-dock');
+    dock.setAttribute('role','group');
+    dock.setAttribute('aria-label','Presentació');
+    document.body.append(dock);
+    const [prev,menu,next,minus,value,plus,exit]=dock.children;
+    const links=[...document.querySelectorAll('.nav a[data-v]')];
+    links.forEach((a,i)=>menu.add(new Option(a.textContent.trim().replace(/\s+/g,' '),i)));
+    let zoom=innerWidth<860?110:135;
+    function sync(){
+      const i=links.findIndex(a=>a.getAttribute('aria-current')==='page');
+      menu.selectedIndex=i;
+      prev.disabled=i<=0;
+      next.disabled=i>=links.length-1;
+      minus.disabled=zoom<=85;
+      plus.disabled=zoom>=185;
+      value.textContent=zoom+'%';
+      root.style.setProperty('--s4-zoom',zoom/100);
+    }
+    prev.onclick=()=>links[menu.selectedIndex-1]?.click();
+    next.onclick=()=>links[menu.selectedIndex+1]?.click();
+    menu.onchange=()=>links[menu.selectedIndex]?.click();
+    minus.onclick=()=>{zoom-=25;sync()};
+    plus.onclick=()=>{zoom+=25;sync()};
+    exit.onclick=()=>board(false);
+    addEventListener('hashchange',sync);
+    sync();
+  }
   function board(on){
     root.classList.toggle('s4-board',on);
     const control=bar.querySelector('[data-tool="board"]');
     if(control)control.textContent=on?'Surt de la presentació':'Presentació';
-    if(on)root.requestFullscreen?.().catch(()=>{});
+    if(on){root.requestFullscreen?.().catch(()=>{});control?.blur();}
     else if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
   }
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)board(false)});

@@ -671,7 +671,7 @@ button{color:var(--ink)}
       </div>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
-    <img src="unitat-robotica/cap-inici.jpg" alt="Braç robòtic que solda la carrosseria d’un cotxe (imatge creada amb IA)" width="1586" height="992">
+    <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-robotica.webp 420w, unitat-robotica/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-robotica/cap-inici.jpg" alt="Braç robòtic que solda la carrosseria d’un cotxe (imatge creada amb IA)" width="1586" height="992">
   </div>
   <h3 class="sub">Apartats de la unitat</h3>
   <ol class="cami" id="cami"></ol>
@@ -1334,7 +1334,7 @@ $$('[data-quiz]').forEach(d => {
   const qs = QZ[d.dataset.quiz]; d.className = 'qz';
   d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
     const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
-    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" hidden>${exp}</p></li>`;
+    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" role="status" hidden>${exp}</p></li>`;
   }).join('') + '</ol>';
 });
 document.addEventListener('click', e => {
@@ -1343,7 +1343,7 @@ document.addEventListener('click', e => {
   b.classList.add(ok ? 'ok' : 'ko');
   if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
   const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
-  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + (ok ? QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2] : '');
+  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2];
 });
 
 
@@ -1835,7 +1835,7 @@ renderTex(document);
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js?v=4" data-fotos="unitat-robotica/"></script>
+<script src="../lib/unitat.js?v=6" data-fotos="unitat-robotica/"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>

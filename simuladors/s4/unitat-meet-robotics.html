@@ -749,7 +749,7 @@ button{color:var(--ink)}
       </div>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
-    <img src="unitat-meet-robotics/cap-inici.jpg" alt="Robot mBot2 amb sensor d’ultrasons frontal damunt una pista (imatge creada amb IA)" width="1586" height="992">
+    <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-meet-robotics.webp 420w, unitat-meet-robotics/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-meet-robotics/cap-inici.jpg" alt="Robot mBot2 amb sensor d’ultrasons frontal damunt una pista (imatge creada amb IA)" width="1586" height="992">
   </div>
   <h3 class="sub">El camí, de més fàcil a més difícil</h3>
   <ol class="cami" id="cami"></ol>
@@ -827,7 +827,7 @@ button{color:var(--ink)}
   <p class="def">El <b>mBot2</b> té tres tipus de peces. Els <b>sensors</b> mesuren el que passa al voltant, com la distància o el color. El <b>controlador</b> llegeix aquestes dades i decideix què s'ha de fer. Els <b>actuadors</b>, com els motors o els llums, executen l'ordre.</p>
   <h3 class="sub" id="a2-pa">2.1. Les parts</h3>
   <div class="expl" id="explMb">
-    <div class="exi"><div class="exf"><img src="unitat-meet-robotics/mbot2.jpg" alt="mBot2 vist de costat"><div class="punts"></div></div><p class="mini">El robot mira cap a la dreta. A davant hi ha els ultrasons i, a sota, el sensor quad RGB.</p></div>
+    <div class="exi"><div class="exf"><img loading="lazy" decoding="async" src="unitat-meet-robotics/mbot2.jpg" alt="mBot2 vist de costat"><div class="punts"></div></div><p class="mini">El robot mira cap a la dreta. A davant hi ha els ultrasons i, a sota, el sensor quad RGB.</p></div>
     <div class="ext"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora el robot</p><p class="mini">Prem un número de la foto o un nom de la llista.</p><div class="passos" aria-live="polite"></div><div class="exl dos"></div></div>
   </div>
   <h3 class="sub" id="a2-cy">2.2. El CyberPi, el cervell</h3>
@@ -931,6 +931,7 @@ button{color:var(--ink)}
   </div>
   <h3 class="sub" id="a4-p">4.4. Reptes amb el robot</h3>
   <div data-rep="6 7 8"></div>
+  <div class="practica-s4"><h3>✅ Comprova-ho</h3><p><strong>Una volta de roda fa avançar el robot 18 cm. Quantes voltes necessita per recórrer 90 cm sense patinar?</strong></p><div><button type="button" data-ok="0">4</button><button type="button" data-ok="0">6</button><button type="button" data-ok="1">5</button></div><p role="status" hidden>Divideix el recorregut per l’avanç de cada volta. Amb quatre voltes només faries 72 cm.</p></div>
   <div class="segapt" data-ant="a3" data-seg="a5"></div>
 </section>
 
@@ -958,6 +959,7 @@ button{color:var(--ink)}
   <div id="progGir"></div>
   <h3 class="sub" id="a5-p">5.3. Reptes amb el robot</h3>
   <div data-rep="9 10 11"></div>
+  <div class="practica-s4"><h3>✅ Comprova-ho</h3><p><strong>Com pot girar sobre el seu centre un robot de dues rodes motrius iguals?</strong></p><div><button type="button" data-ok="0">Aturant només una roda</button><button type="button" data-ok="1">Amb les rodes a la mateixa velocitat en sentits oposats</button><button type="button" data-ok="0">Amb les dues rodes cap endavant igual de ràpid</button></div><p role="status" hidden>Els desplaçaments oposats es compensen al centre. Amb una roda aturada, el gir es fa al voltant d’aquella roda.</p></div>
   <div class="segapt" data-ant="a4" data-seg="a6"></div>
 </section>
 
@@ -1025,6 +1027,7 @@ button{color:var(--ink)}
   <p class="nota">El sensor ve muntat mirant cap a terra. Per llegir el color d'una bobina que està dreta, haureu de canviar el sensor <b>de lloc</b> o afegir-n'hi un altre que miri cap endavant.</p>
   <h3 class="sub" id="a7-p">7.5. Reptes amb el robot</h3>
   <div data-rep="14 15 16 17 18"></div>
+  <div class="practica-s4"><h3>✅ Comprova-ho</h3><p><strong>El programa atura el robot si la distància és inferior a 15 cm. Quina lectura l’atura?</strong></p><div><button type="button" data-ok="0">15 cm</button><button type="button" data-ok="0">16 cm</button><button type="button" data-ok="1">14 cm</button></div><p role="status" hidden>La condició és estricta. 15 és igual al límit i 16 el supera.</p></div>
   <div class="segapt" data-ant="a6" data-seg="a8"></div>
 </section>
 
@@ -1668,7 +1671,7 @@ progLab('#progFin', {t: 'Programador - La missió del concurs', pin: 1, pal: ['f
   delete M.hum; let L = ['temp', 'temp', 'led'];
   $('#caP').innerHTML = Object.entries(M).map(([k, [n]]) => `<button type="button" data-k="${k}">+ ${n}</button>`).join('');
   function pinta() {
-    const c = {}; $('#caC').innerHTML = `<div class="cam ini"><img src="${DIR}cyberpi-front.jpg" alt="CyberPi" class="ret"><b>CyberPi</b><span>port mBuild</span></div>` + L.map((k, i) => { c[k] = (c[k] || 0) + 1; return `<span class="cab" aria-hidden="true"></span><div class="cam"><button type="button" data-x="${i}" aria-label="Lleva el mòdul">✕</button><img src="${DIR}${M[k][1]}.jpg" alt=""><b>${M[k][0]}</b><span>número <b>${c[k]}</b></span></div>`; }).join('');
+    const c = {}; $('#caC').innerHTML = `<div class="cam ini"><img loading="lazy" decoding="async" src="${DIR}cyberpi-front.jpg" alt="CyberPi" class="ret"><b>CyberPi</b><span>port mBuild</span></div>` + L.map((k, i) => { c[k] = (c[k] || 0) + 1; return `<span class="cab" aria-hidden="true"></span><div class="cam"><button type="button" data-x="${i}" aria-label="Lleva el mòdul">✕</button><img loading="lazy" decoding="async" src="${DIR}${M[k][1]}.jpg" alt=""><b>${M[k][0]}</b><span>número <b>${c[k]}</b></span></div>`; }).join('');
     const rep = Object.entries(c).filter(([, n]) => n > 1).map(([k, n]) => `${n} mòduls «${M[k][0]}»: el més proper al CyberPi és l'1 i el següent, el 2`), ctl = L.filter(k => ['led', 'srv', 'mot'].includes(k));
     $('#caO').innerHTML = !L.length ? 'Afegeix un mòdul a la cadena.' : (rep.length ? rep.join('. ') + '.' : 'Tots els mòduls són de tipus diferent: a mBlock, tots són el <b>número 1</b> del seu tipus.') + (ctl.length ? '<br>La tira de LED, el servo i el motor <b>no es connecten directament</b>: van al seu controlador.' : '') + (L.length > 6 ? '<br>Molts mòduls gasten molt: afegeix-hi el <b>mòdul d\'alimentació</b>.' : '');
   }
@@ -1760,7 +1763,7 @@ $('#quF').innerHTML = [[160, '0110', 'Estat 6 (0110): recte'], [200, '0010', 'Es
 
 mostra();
 </script>
-<script src="../lib/unitat.js?v=4" data-fotos="unitat-meet-robotics/"></script>
+<script src="../lib/unitat.js?v=6" data-fotos="unitat-meet-robotics/"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
 </body>
 </html>

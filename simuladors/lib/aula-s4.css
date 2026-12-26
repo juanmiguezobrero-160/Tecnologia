@@ -30,14 +30,19 @@ body:has(dialog[open]){overflow:hidden}
 :focus-visible{outline:3px solid #1568d8!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
 @media screen{
   html:root{color-scheme:only light}
-  .s4-board .full,.s4-board #aparador{zoom:1.35}
-  .s4-board .full{max-width:none}
-  .s4-board .s4-bar button:not([data-tool=board]),.s4-board .capu,.s4-board .logos{display:none}
-  .s4-board .s4-bar [data-tool=board]{position:fixed;bottom:12px;right:12px;z-index:300}
-  .s4-board .s4-bar{margin:0}
+  .s4-board .full{zoom:var(--s4-zoom,1.35);max-width:none;padding-bottom:110px}
+  .s4-board :is(.full>.logo,.logos,.capu,.s4-bar,.full>.nav){display:none!important}
+  html.s4-board{scroll-padding-bottom:85px}
+  .s4-board .s4-dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:300;justify-content:center;align-items:center;gap:6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#181818;color:white;font:600 17px Arial,sans-serif}
+  .s4-dock :is(button,select){min-height:48px;min-width:48px;padding:5px 10px;background:white;color:#181818;border:0;border-radius:4px;font:inherit;cursor:pointer}
+  .s4-dock select{width:min(38vw,460px);min-width:0}
+  .s4-dock button:not(:last-child){font-size:25px}
+  .s4-dock button:disabled{opacity:.55}
+  .s4-dock button:hover:enabled{background:#ffdfde}
+  @media(max-width:580px){.s4-dock span{display:none}.s4-dock button{min-width:38px;padding:4px}.s4-board .s4-dock{gap:4px;font-size:15px}}
 
   @media(max-width:1150px){#aparador{grid-template-columns: minmax(295px,32%) minmax(0,1fr)}}
-  @media(max-width:860px){#aparador{grid-template-columns:1fr}.s4-board .full,.s4-board #aparador{zoom:1.1}}
+  @media(max-width:860px){#aparador{grid-template-columns:1fr}}
 }
 @media print{
   .s4-bar,.s4-skip,.s4-dialog,.nav,.menub,.segapt,.dies,.capapt img,.logo,.logos,.bq-avis,.full button,.full iframe,.full .acc,.full .boto{display:none!important}
@@ -60,3 +65,14 @@ body:has(dialog[open]){overflow:hidden}
 .titol .s4-quick .s4-resume span{color:var(--soft);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .titol .s4-resume:hover strong{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.titol .accions .s4-search{min-height:42px}}
+
+html:not(.s4-board) .s4-dock{display:none}
+.practica-s4{border:2px solid currentColor;padding:clamp(14px,2vw,26px);margin:24px 0}
+.practica-s4>div,.resultat-s4{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.resultat-s4{justify-content:space-between;margin-top:16px;border-top:1px solid #999;padding-top:12px}
+.practica-s4 button,.resultat-s4 button{background:white;color:#171717;border:2px solid #171717;font:inherit;font-weight:600;min-height:44px;padding:8px 12px;cursor:pointer;text-align:left}
+.practica-s4 button:hover:enabled{background:#eee}
+.practica-s4 button.ok{background:#d8f6df;color:#114723}
+.practica-s4 button.ko{background:#ffe3e0;color:#7a1414}
+.resultat-s4 button:disabled{opacity:.55;cursor:default}
+@media print{.s4-dock,.resultat-s4{display:none!important}}
