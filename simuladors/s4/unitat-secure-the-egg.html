@@ -1275,7 +1275,7 @@ $$('[data-feina]').forEach(d => {
 function actualitzaProjecte() {
   let total = 0, marcades = 0, pendent;
   CAMI.forEach(([k, nom]) => {
-    const tasques = $('#v-' + k + ' [data-feina] input');
+    const tasques = $$('#v-' + k + ' [data-feina] input');
     const fetes = tasques.filter(c => c.checked).length;
     total += tasques.length;
     marcades += fetes;
@@ -1296,7 +1296,7 @@ function actualitzaProjecte() {
   boto.href = pendent ? '#' + pendent[0] : '#lliurables';
   boto.textContent = !marcades ? "📘 Comença per l'apartat 1" : pendent ? '📘 Continua amb «' + pendent[1] + '»' : '📩 Revisa els lliurables';
 }
-$('[data-feina]').forEach(d => d.addEventListener('change', actualitzaProjecte));
+$$('[data-feina]').forEach(d => d.addEventListener('change', actualitzaProjecte));
 actualitzaProjecte();
 
 /* ---------- KaTeX als resultats dels simuladors ---------- */
