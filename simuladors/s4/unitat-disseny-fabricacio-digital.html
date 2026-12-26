@@ -782,7 +782,17 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=4">
-</head>
+<style>
+#sketchup details{margin:12px 0;border:2px solid currentColor}
+#sketchup summary{font-weight:bold;cursor:pointer;padding:15px;font-size:1.12em}
+#sketchup details[open] summary{background:var(--s,#222);color:white}
+#sketchup details>div{padding:16px;line-height:1.55}
+#sketchup li{margin:10px 0}
+#sketchup form{border-top:1px solid;padding-top:14px}
+#sketchup input{width:6em;padding:8px;font:inherit;border:2px solid;border-radius:0}
+#sketchup [role=status]:empty{display:none}
+#sketchup .fila{flex-wrap:wrap;margin:15px 0}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -794,7 +804,7 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> De la idea a la peça</a></li>
-  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Dissenyar en 3D</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Taller de SketchUp</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Impressió 3D</a></li>
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Filaments</a></li>
   <li><a href="#a5" data-v="a5"><b class="nn">5</b> Regles de disseny</a></li>
@@ -809,13 +819,13 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
   <div class="portada">
     <div>
       <h2 class="sec"><b>Disseny</b> i fabricació digital</h2>
-      <p class="callout">Avui pots dibuixar una peça a l'ordinador i tenir-la a les mans al cap de poques hores, perquè una màquina la fabrica a partir del teu fitxer. <span>En aquesta unitat aprendràs a dissenyar en 3D, a triar el filament i a preparar peces que surtin bé a la impressora 3D i a la talladora làser.</span></p>
+      <p class="callout">Com faries una capsa amb parets de 3 mm a partir d’un bloc massís? <span>Comença amb un cub a SketchUp. En cinc pràctiques aprendràs a donar forma a una peça, comprovar-ne les mides i adaptar-la a un objecte real.</span></p>
       <div class="ordre">
-        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
+        <div><b>📘</b><span>Modela les peces amb <b>SketchUp</b></span></div>
         <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Prova els <b>simuladors</b></span></div>
         <div><span class="emo" aria-hidden="true">🏁</span><span>Fabrica la teva peça al <b>repte</b></span></div>
       </div>
-      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+      <div class="fila"><a class="boto prim" href="#a2">✏️ Obre el taller de SketchUp</a> <a class="boto" href="#a1">📘 Procés de disseny</a></div>
     </div>
     <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-disseny-fabricacio-digital.webp 420w, unitat-disseny-fabricacio-digital/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-disseny-fabricacio-digital/cap-inici.jpg" alt="Broquet d’una impressora 3D que fabrica una roda dentada taronja (imatge creada amb IA)" width="1586" height="992">
   </div>
@@ -915,8 +925,32 @@ canvas.c3{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}ca
 
 <!-- ================= 2 ================= -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
-  <h2 class="sec"><span class="num">2.</span> <b>Dissenyar</b> en 3D</h2>
+  <h2 class="sec"><span class="num">2.</span> Taller de <b>SketchUp</b></h2>
   <p class="def">El <b>disseny assistit per ordinador (CAD)</b> consisteix a dibuixar una peça amb un programa que en guarda les mides exactes. La pots mirar des de tots els costats, corregir-la tantes vegades com vulguis i enviar-la a fabricar.</p>
+  <div id="sketchup">
+<p class="txt">Obre un model en mil·límetres. Desa cada pràctica amb un nom diferent per poder recuperar-la. Amb la roda del ratolí pots apropar la vista i, si la mantens premuda mentre mous el ratolí, pots orbitar.</p>
+<div class="fila"><a class="boto prim" href="https://app.sketchup.com/" target="_blank" rel="noopener">Obre SketchUp web ↗</a> <a class="boto" href="https://pelandintecno.blogspot.com/p/practicas-sketchup.html" target="_blank" rel="noopener">Pràctiques de Pedro Landín ↗</a></div>
+<p class="txt">La seqüència s’inspira en les pràctiques de Pelandintecno. A cada pas, comprova la peça a SketchUp. La pregunta final només corregeix el càlcul.</p>
+<details open><summary>01 &nbsp; El primer cub</summary><div>
+<b>Rectangle · Empènyer/Estirar · Orbitar</b><ol><li>Dibuixa un quadrat de 40 × 40 mm sobre el pla dels eixos vermell i verd. Introdueix les dimensions mentre dibuixes i prem Retorn.</li><li>Activa Empènyer/Estirar (P), selecciona la cara i mou el cursor cap amunt. Escriu 40 mm i prem Retorn.</li><li>Orbita al voltant del cub. Amb la cinta mètrica, comprova tres arestes que es trobin en un mateix vèrtex.</li></ol><p><strong>Revisa el model.</strong> Les tres han de fer 40 mm. Si només en veus dues, canvia el punt de vista.</p>
+<form data-mm="50"><label>Si estires la cara superior 10 mm més, quina alçada tindrà la peça? <input type="number" step="any" required aria-label="Resposta en mil·límetres"> mm</label> <button class="boto" type="submit">Comprova</button><p role="status"></p><template>L’alçada inicial és de 40 mm. Hi afegeixes 10 mm sense canviar la base.</template></form>
+</div></details>
+<details ><summary>02 &nbsp; Un graó</summary><div>
+<b>Guies · Línia · Extrusió</b><ol><li>Crea un bloc de 60 × 40 mm i 30 mm d’altura. Orienta el costat llarg cap a tu.</li><li>A la cara superior, arrossega una guia amb la cinta mètrica des de l’aresta esquerra fins a 30 mm. Amb Línia, uneix les dues vores seguint la guia.</li><li>Empeny la meitat dreta 15 mm cap avall. Esborra la guia i mira la peça de front.</li></ol><p><strong>Revisa el model.</strong> Has de veure dos trams de 30 mm d’amplada. Si baixa tota la cara, revisa els extrems de la línia.</p>
+<form data-mm="15"><label>Si rebaixes 15 mm un bloc de 30 mm, quina altura té el tram baix? <input type="number" step="any" required aria-label="Resposta en mil·límetres"> mm</label> <button class="boto" type="submit">Comprova</button><p role="status"></p><template>El tram baix conserva 30 − 15 = 15 mm de material.</template></form>
+</div></details>
+<details ><summary>03 &nbsp; Una capsa oberta</summary><div>
+<b>Equidistància · Buidatge</b><ol><li>Modela un bloc de 80 × 50 mm i 30 mm d’altura.</li><li>Aplica Equidistància (F) a la cara superior. Mou el cursor cap a dins i introdueix 3 mm.</li><li>Empeny el rectangle interior 27 mm cap avall. Gira la peça i comprova que encara té fons.</li></ol><p><strong>Revisa el model.</strong> Les parets i la base han de fer 3 mm. Si veus el terra a través de la capsa, desfés el buidatge i revisa la profunditat.</p>
+<form data-mm="44"><label>Quina amplada interior queda al costat de 50 mm? <input type="number" step="any" required aria-label="Resposta en mil·límetres"> mm</label> <button class="boto" type="submit">Comprova</button><p role="status"></p><template>Has de restar dues parets, una a cada extrem. 50 − 3 − 3 = 44 mm.</template></form>
+</div></details>
+<details ><summary>04 &nbsp; Una placa amb dos forats</summary><div>
+<b>Cercle · Interseccions · Perforació</b><ol><li>Crea una placa de 80 × 30 mm i 5 mm de gruix. Traça una guia longitudinal a 15 mm del costat llarg.</li><li>Marca dues guies perpendiculars a 10 mm de cada extrem. A cada intersecció dibuixa un cercle de radi 3 mm.</li><li>Empeny cada cercle fins a la cara inferior. Orbita per comprovar que els dos forats travessen la placa.</li></ol><p><strong>Revisa el model.</strong> El diàmetre ha de ser de 6 mm. Si fa 12 mm, has introduït el diàmetre com si fos el radi.</p>
+<form data-mm="60"><label>Quina distància hi ha entre els centres dels dos forats? <input type="number" step="any" required aria-label="Resposta en mil·límetres"> mm</label> <button class="boto" type="submit">Comprova</button><p role="status"></p><template>Dels 80 mm de llargada, en queden 10 a cada extrem. 80 − 10 − 10 = 60 mm.</template></form>
+</div></details>
+<details ><summary>05 &nbsp; Un organitzador modular</summary><div>
+<b>Grups · Mou i copia · Disseny propi</b><ol><li>Recupera la capsa de la pràctica 3. Fes tres clics sobre una cara per seleccionar la geometria connectada i crea un grup des del menú contextual.</li><li>Amb Mou (M), activa la còpia i desplaça el grup 85 mm en la direcció del costat de 80 mm. Repeteix l’operació des de la segona capsa.</li><li>Edita només el tercer grup. Adapta’n l’altura per guardar-hi un objecte de l’estoig. Mesura’l abans de decidir la mida.</li></ol><p><strong>Revisa el model.</strong> Comprova que les dues primeres capses no han canviat. Desa el model i lliura una vista on es vegi l’objecte que hi has previst o indica’n les mides.</p>
+<form data-mm="250"><label>Quina llargada ocupen les tres capses, inclosos els dos espais? <input type="number" step="any" required aria-label="Resposta en mil·límetres"> mm</label> <button class="boto" type="submit">Comprova</button><p role="status"></p><template>Cada separació fa 85 − 80 = 5 mm. En total són 3 × 80 + 2 × 5 = 250 mm.</template></form>
+</div></details><p class="txt"><b>Del taller al <a href="#repte">repte final</a>.</b> Tria una peça que necessitis a casa o a l’institut. Fes-ne un croquis abans de modelar-la i assenyala quines mides hauràs de comprovar.</p></div>
   <h3 class="sub" id="a2-mesura">2.1. Primer, mesura</h3>
   <div class="grid2 alt">
     <div>
@@ -1315,7 +1349,7 @@ const EX = {
     {n: 2, e: '<p>Un company vol tallar amb làser el logo de l\'institut i només en té una foto JPG. Quin problema tindrà i com el pot resoldre?</p>', r: 'La foto és un mapa de bits: són píxels, no línies. Per tallar-lo, l\'ha de convertir en vectorial, redibuixant o vectoritzant el contorn, i guardar-lo en SVG o DXF.'},
     {n: 3, e: '<p>Trobes un model amb llicència <b>BY-NC</b>. El pots imprimir per a tu? El pots vendre a la fira del poble?</p>', r: 'Per a tu, sí. Si el comparteixes, has de dir qui n\'és l\'autor. Vendre\'l, no: NC prohibeix l\'ús comercial.'},
   ]},
-  a2: {nom: 'Dissenyar en 3D', l: [
+  a2: {nom: 'Taller de SketchUp', l: [
     {n: 1, e: '<p>Quina operació, extrusió o revolució, triaries per fer cada peça? Dibuixa el perfil de partida.</p><ol><li>Una clau plana</li><li>Un pom de porta rodó</li><li>Una regla</li><li>Un plat</li></ol>', r: 'a) Extrusió ; b) Revolució ; c) Extrusió ; d) Revolució'},
     {n: 2, e: '<p>Explica com faries un dau de 20 mm amb un forat de 6 mm que el travessi, amb un programa de sumar i restar formes.</p>', r: 'Es crea un cub de 20 mm, s\'hi posa al centre un cilindre de 6 mm de diàmetre i de més de 20 mm de llarg, i es resta el cilindre del cub.'},
     {n: 3, e: '<p>Has imprès un suport per a un tub de 25 mm i ara en necessites un per a un tub de 32 mm. Quin avantatge té haver-lo fet amb disseny paramètric?</p>', r: 'Basta canviar el valor del diàmetre. La resta de la peça s\'hi adapta i no s\'ha de tornar a dibuixar.'},
@@ -1443,10 +1477,10 @@ const JOCS = {
 };
 
 /* ---------- Vistes ---------- */
-const CAMI = [['a1', 'De la idea a la peça', 'Fases, formats i llicències'], ['a2', 'Dissenyar en 3D', 'Extrusió, revolució, sumar i restar'], ['a3', 'Impressió 3D', 'La màquina, el laminador i els errors'], ['a4', 'Filaments', 'PLA, PETG, TPU, ABS i ASA'], ['a5', 'Regles de disseny', 'Voladissos, orientació i encaixos'], ['a6', 'Tall làser', 'Materials, ranures i seguretat']];
+const CAMI = [['a1', 'De la idea a la peça', 'Fases, formats i llicències'], ['a2', 'Taller de SketchUp', '5 pràctiques de modelatge i mesura'], ['a3', 'Impressió 3D', 'La màquina, el laminador i els errors'], ['a4', 'Filaments', 'PLA, PETG, TPU, ABS i ASA'], ['a5', 'Regles de disseny', 'Voladissos, orientació i encaixos'], ['a6', 'Tall làser', 'Materials, ranures i seguretat']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'repte', 'repas', 'avaluacio'];
-const TITOL = {inici: 'Portada', a1: '1. De la idea a la peça', a2: '2. Dissenyar en 3D', a3: '3. Impressió 3D', a4: '4. Filaments', a5: '5. Regles de disseny', a6: '6. Tall làser', repte: '🏁 Repte', repas: '🔁 Repàs', avaluacio: '📊 Avaluació'};
+const TITOL = {inici: 'Portada', a1: '1. De la idea a la peça', a2: '2. Taller de SketchUp', a3: '3. Impressió 3D', a4: '4. Filaments', a5: '5. Regles de disseny', a6: '6. Tall làser', repte: '🏁 Repte', repas: '🔁 Repàs', avaluacio: '📊 Avaluació'};
 
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
@@ -1805,5 +1839,15 @@ mostra();
 <script src="../lib/curriculum.js"></script>
 <script src="../lib/unitat.js?v=6" data-fotos="unitat-disseny-fabricacio-digital/" data-sense="repas avaluacio"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
-</body>
+<script>
+document.querySelectorAll('#sketchup form').forEach(form=>{
+  const result=form.querySelector('[role=status]');
+  form.oninput=()=>result.textContent='';
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const ok=form.querySelector('input').valueAsNumber===Number(form.dataset.mm);
+    result.textContent=(ok?'✔ Correcte! ':'✘ Revisa el càlcul. ')+form.querySelector('template').content.textContent;
+  };
+});
+</script></body>
 </html>
