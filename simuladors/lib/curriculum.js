@@ -361,7 +361,7 @@
     const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
     const url = 'https://docs.google.com/document/d/';
     caixa.innerHTML = `<h3 class="sub">Com es calcula la nota?</h3>
-      <p class="txt">La nota surt de quatre parts. No hi ha examen.</p>
+      <p class="txt">La nota surt de quatre parts.</p>
       <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
       <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
       <h3 class="sub">Què es valora a cada part?</h3>
