@@ -114,7 +114,7 @@
     panel.className='sk-model';
     panel.innerHTML='<canvas width="840" height="460" tabindex="0"></canvas><div class="sk-controls"></div><small>Arrossega per girar la peça o fes servir les fletxes del teclat.</small>';
     const canvas=panel.firstChild,bar=canvas.nextSibling;
-    canvas.setAttribute('aria-label','Model 3D · '+d.querySelector('summary').textContent.trim()+'. Fletxes per girar.');
+    canvas.setAttribute('aria-label','Model 3D - '+d.querySelector('summary').textContent.trim()+'. Fletxes per girar.');
     const names=['3D','Alçat','Planta','Perfil dret','−','+'];
     const views=[[.58,.48],[0,0],[0,Math.PI/2],[Math.PI/2,0]];
     let yaw=.58,pitch=.48,zoom=1,request=0,drag;
