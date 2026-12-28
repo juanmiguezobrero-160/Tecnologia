@@ -54,13 +54,13 @@
     const link=(u,t,hash='',resume=false)=>{
       if(!u||tancada(u))return;
       const a=el('a','<strong>'+t+'</strong><span></span>');a.href=url(u)+(hash.startsWith('#')?hash:'');
-      const full=(u.projecte?'':'UdP '+u.udp+' · ')+u.curt+(resume&&hash&&last?.title?' — '+last.title:'');
+      const full=(u.projecte?'':'UdP '+u.udp+' - ')+u.curt+(resume&&hash&&last?.title?' — '+last.title:'');
       a.title=(resume?'Continua on ho vares deixar':t)+' — '+full;
       a.setAttribute('aria-label',a.title);
       if(resume){
         a.className='s4-resume';
         a.firstChild.insertAdjacentHTML('beforebegin','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M12 7v5l3 2"/></svg>');
-        a.lastChild.textContent=(u.projecte?u.curt:'UdP '+u.udp)+(hash&&last.title?' · '+last.title:'');
+        a.lastChild.textContent=(u.projecte?u.curt:'UdP '+u.udp)+(hash&&last.title?' - '+last.title:'');
       }else a.lastChild.textContent=full;
       quick.append(a);
     };
@@ -110,7 +110,7 @@
   async function readLabs(){
     const html=await source(ARREL+'index.html');
     for(const m of html.matchAll(/curs: "([^"]+)"[^\n]*?titol: "([^"]+)", descripcio: "([^"]+)", enllac: "(simuladors\/[\w/-]+\.html)"/g)){
-      catalog.push({name:'Simulador · '+m[1],title:m[2],desc:m[3],key:keyText(m[2]),body:keyText(m[3]),fitxer:m[4]});
+      catalog.push({name:'Simulador - '+m[1],title:m[2],desc:m[3],key:keyText(m[2]),body:keyText(m[3]),fitxer:m[4]});
     }
   }
   function updateIndex(){
@@ -135,13 +135,13 @@
       };
       for(const u of unitats.filter(u=>!tancada(u))){
         if(filter===2)break;
-        const name=(u.projecte?'':'UdP '+u.udp+' · ')+u.curt;
+        const name=(u.projecte?'':'UdP '+u.udp+' - ')+u.curt;
         match({title:name,key:keyText(name),desc:u.text,body:keyText(u.text)},'',url(u),'unit');
         if(q&&!keyText(name).includes(q))for(const item of known.get(u)||[])match(item,name,url(u)+'#'+item.target,'section');
       }
       if(filter!==1&&(q||filter===2))for(const item of catalog)if(!tancada(item))match(item,item.name,ARREL+item.fitxer,'lab');
       const partial=unitats.some(u=>!tancada(u)&&!known.has(u))||!catalog.length;
-      status.textContent=(rows.length?rows.length+(rows.length===1?' resultat':' resultats'):ready?'Cap resultat. Prova un altre terme.':'Cercant…')+(!ready?' · Actualitzant…':partial?' · Índex parcial':'');
+      status.textContent=(rows.length?rows.length+(rows.length===1?' resultat':' resultats'):ready?'Cap resultat. Prova un altre terme.':'Cercant…')+(!ready?'; Actualitzant…':partial?'; Índex parcial':'');
       rows.sort((a,b)=>b.score-a.score);
       results.replaceChildren();
       for(const r of rows){

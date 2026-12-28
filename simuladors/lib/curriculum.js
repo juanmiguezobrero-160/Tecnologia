@@ -201,11 +201,16 @@
         '3.2': "Explicar la vostra solució amb claredat i dins del temps previst.",
         '6.1': "Aprofitar i reutilitzar els materials, i treballar amb seguretat al taller."
       },
+      /* pes: percentatge de la nota. rub: clau a window.RUBRIQUES. doc: rúbrica a Drive */
       act: [
-        ['Construcció i valoració del dispositiu', "Que superi el repte, la qualitat del muntatge, l'aprofitament dels materials i les millores.", 'En equip', '2.2 6.1'],
-        ['Memòria tècnica', "L'estructura, el vocabulari tècnic, la planificació, la justificació del disseny i l'anàlisi dels resultats.", 'En equip', '1.3 2.1 3.1'],
-        ['Exposició oral amb infografia', "La claredat, el vocabulari tècnic, la gestió del temps i la teva intervenció.", 'Individual', '3.1 3.2'],
-        ["Treball a l'aula-taller", "La participació, l'autonomia, la cooperació i l'ús segur de les eines.", 'Individual', '1.2 6.1']
+        ['Construcció del dispositiu', "Que superi el repte, la qualitat del muntatge, l'aprofitament dels materials i les millores.", 'En equip', '2.2 6.1',
+          {pes: 35, ico: '🔨', fas: "Construïu el dispositiu, en feis proves prèvies i el professorat el deixa caure des d'almenys dos pisos.", mira: 'a2 a5', rub: 'construccio', doc: '1tjJx1m61mEjYuTdle25x5UQ4gNnPgUY5Fsb0fML5lU4'}],
+        ['Memòria tècnica', "L'estructura, el vocabulari tècnic, la planificació, la justificació del disseny i l'anàlisi dels resultats.", 'En equip', '1.3 2.1 3.1',
+          {pes: 30, ico: '📘', fas: "Explicau tot el procés sobre la plantilla: disseny, construcció, pressupost, proves i millores. L'entregau en PDF.", mira: 'a3 a4 a6 a7', rub: 'memoria', doc: '1fVAN9LM3egTRocgyOIuZ3l4EFDxbi1_57H6zeQJeeIA'}],
+        ["Treball a l'aula-taller", "La participació, l'autonomia, la cooperació i l'ús segur de les eines.", 'Individual', '1.2 6.1',
+          {pes: 20, ico: '🧤', fas: 'El professorat observa com treballes a cada sessió: la feina que fas, com cooperes i si compleixes les normes.', mira: 'a4 a5', rub: 'taller', doc: '1OZicHg-Nps3jF1Bk3chQZYEMPw-_MKRoWK9H-d-3uuU'}],
+        ['Exposició oral amb infografia', "La claredat, el vocabulari tècnic, la gestió del temps i la teva intervenció.", 'Individual', '3.1 3.2',
+          {pes: 15, ico: '🎤', fas: "L'equip té 5 minuts i una infografia en horitzontal. Cada membre explica una part i té la seva nota.", mira: 'a8', rub: 'exposicio', doc: '1xoIC3GxFxW_6uN3RqJ2kvj19UcyKYyjuLf5CwSHLZEQ'}]
       ],
       nota: "També fareu una autoavaluació i una coavaluació breus del treball en equip. Serveixen per millorar i no tenen un pes propi en la nota."
     },
@@ -346,12 +351,43 @@
   const llista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
   const amb = c => llista(av.act.filter(a => a[3].split(' ').includes(c)).map(a => a[0][0].toLowerCase() + a[0].slice(1)));
   const on = s => llista(s.split(' ').map(v => `<a href="#${v}">${NOM[v] || v.slice(1)}</a>`));
+  /* Apartat nou: primer la nota, després cada part amb la seva rúbrica i, plegats, criteris i sabers */
+  function ambPesos() {
+    const R = window.RUBRIQUES || {}, A = av.act, per = q => A.filter(a => a[2] === q).reduce((s, a) => s + a[4].pes, 0);
+    const ic = e => `<span class="emoc" aria-hidden="true">${e}</span>`;
+    const fletxa = '<i class="ap-f" aria-hidden="true"></i>';
+    const item = (f, niv) => `<details class="ap-item"><summary><span class="ap-nom">${f[0]}</span><span class="ap-bar" aria-hidden="true"><i style="width:${Math.min(100, f[2] * 100 / 30)}%"></i></span><b>${f[1]}</b>${fletxa}</summary>` +
+      (niv ? `<div class="ap-niv">${niv.map((n, i) => `<div><b>${n}</b><p>${f[3][i]}</p></div>`).join('')}</div>` : `<ul class="ap-ind">${f[3].map(x => `<li>${x}</li>`).join('')}</ul>`) + '</details>';
+    const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
+    const url = 'https://docs.google.com/document/d/';
+    caixa.innerHTML = `<h3 class="sub">Com es calcula la nota?</h3>
+      <p class="txt">La nota surt de quatre parts. No hi ha examen.</p>
+      <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
+      <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
+      <h3 class="sub">Què es valora a cada part?</h3>
+      ${A.map((a, i) => `<details class="ap-part" id="ap-${i}"><summary><span class="ap-ico ap-s${i}" aria-hidden="true">${ic(a[4].ico)}</span><span class="ap-t"><b>${a[0]}</b><small>${ic(a[2] === 'En equip' ? '👥' : '👤')}${a[2]}</small></span><span class="ap-pes">${a[4].pes} %</span>${fletxa}</summary>
+        <div class="ap-cos"><p>${a[4].fas}</p><p><b>T'hi ajuda:</b> ${a[4].mira.split(' ').map(v => `<a href="#${v}">${(document.querySelector(`.nav a[data-v=${v}]`)?.textContent || v.slice(1)).trim().replace(/^(\d)\s*/, '$1. ')}</a>`).join(', ')}.</p>${rubrica(a)}
+        <div class="fila"><a class="boto prim" target="_blank" rel="noopener" href="${url}${a[4].doc}/view">Obre la rúbrica</a><a class="boto" target="_blank" rel="noopener" href="${url}${a[4].doc}/export?format=pdf">PDF</a></div></div></details>`).join('')}
+      ${av.nota ? `<p class="callout">${av.nota}</p>` : ''}
+      <h3 class="sub">Concreció curricular</h3>
+      <details class="ap-part"><summary><span class="ap-ico">${ic('🎯')}</span><span class="ap-t"><b>Criteris d'avaluació</b><small>${u.ca.map(c => 'CA ' + c).join('; ')}</small></span>${fletxa}</summary>
+        <div class="ap-cos ap-ca">${u.ca.map(c => `<div><b class="av-ca">CA ${c}</b><p>${av.dem[c]}</p><div class="ap-amb">${A.map((a, i) => a[3].split(' ').includes(c) ? `<a href="#ap-${i}">${ic(a[4].ico)}${a[0]}</a>` : '').join('')}</div><details><summary>Text oficial</summary><p>${CA[c]}</p></details></div>`).join('')}</div></details>
+      <details class="ap-part"><summary><span class="ap-ico">${ic('🧩')}</span><span class="ap-t"><b>Sabers bàsics</b><small>${Object.keys(u.sb).map(c => 'SB.' + c).join('; ')}</small></span>${fletxa}</summary>
+        <div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div></details>
+      <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
+    /* Els enllaços de la barra i dels criteris obrin la part sense canviar d'apartat */
+    caixa.addEventListener('click', e => {
+      const l = e.target.closest('a[href^="#ap-"]'); if (!l) return;
+      e.preventDefault(); const d = caixa.querySelector(l.getAttribute('href')); d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary').focus({preventScroll: true});
+    });
+  }
   /* Si l'únic saber d'un bloc té el mateix text que el títol del bloc, només s'escriu una vegada */
   const net = t => t.toLowerCase().replace(/[^\p{L}]/gu, '');
   const fila = (t, v, n) => `<tr><td>${t}${n ? ` <small>${n}</small>` : ''}</td><td>${on(v)}</td></tr>`;
   const bloc = ([c, l]) => l.length === 1 && net(SB[c]) === net(l[0][0])
     ? fila(`<b>SB.${c}</b> ${SB[c]}`, l[0][1], l[0][2])
     : `<tr><th colspan="2" scope="rowgroup"><b>SB.${c}</b> ${SB[c]}</th></tr>` + l.map(x => fila(...x)).join('');
+  if (av.act[0][4]) { ambPesos(); return; }
   caixa.innerHTML = `<h3 class="sub">Què has de saber fer?</h3>
     <ul>${u.ca.map(c => `<li><b class="av-ca">CA ${c}</b><div>${av.dem[c]}<small><b>Criteri oficial:</b> ${CA[c]}</small><small><b>S'avalua amb:</b> ${amb(c)}.</small></div></li>`).join('')}</ul>
     <h3 class="sub">Amb què s'avalua?</h3>
@@ -366,4 +402,29 @@
   /* Avaluació pròpia de la unitat (div.av-extra a la pàgina): va abans dels sabers */
   const extra = document.querySelector('#v-avaluacio .av-extra');
   if (extra) caixa.querySelector('.av-tsab').before(extra);
+  centraEmojis();
 })();
+
+/* Emojis ben centrats: cada sistema els dibuixa amb un marge diferent. Es pinta l'emoji en un canvas,
+   se'n cerquen les vores i es torna a pintar just al mig d'un quadre. Si no es pot, queda el text. */
+function centraEmojis() {
+  const fets = {}, N = 128;
+  const pinta = e => {
+    if (e in fets) return fets[e];
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = N * 2;
+      const x = c.getContext('2d', {willReadFrequently: true});
+      x.font = `${N}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, N, N);
+      const d = x.getImageData(0, 0, N * 2, N * 2).data; let l = N * 2, r = -1, s = N * 2, b = -1;
+      for (let j = 0; j < N * 2; j++) for (let i = 0; i < N * 2; i++) if (d[(j * N * 2 + i) * 4 + 3] > 40) { if (i < l) l = i; if (i > r) r = i; if (j < s) s = j; if (j > b) b = j; }
+      if (r < 0) return fets[e] = '';
+      const w = r - l + 1, h = b - s + 1, k = N / Math.max(w, h), q = document.createElement('canvas'); q.width = q.height = N;
+      q.getContext('2d').drawImage(c, l, s, w, h, (N - w * k) / 2, (N - h * k) / 2, w * k, h * k);
+      return fets[e] = q.toDataURL();
+    } catch (err) { return fets[e] = ''; }
+  };
+  document.querySelectorAll('.emoc').forEach(n => {
+    const e = n.textContent.trim(), u = e && pinta(e);
+    if (u) { const im = new Image(); im.src = u; im.alt = ''; n.replaceChildren(im); }
+  });
+}
