@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ca" data-curs="s4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El gegant de vidre: Palma 2040 - Tecnologia S4</title>
+<meta name="claude:search" content="Unitat didàctica interactiva de Tecnologia de 4t d'ESO sobre la rehabilitació d'un edifici de Palma. Té teoria, simuladors de façana, transport, usos per plantes i pressupost, exercicis amb resultat, glossari i avaluació. Estil Tecnologia S4, vermell i blanc.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:only light;
+  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
+  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
+  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
+  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
+b,strong{font-weight:700}
+.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
+.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
+.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
+.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
+.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
+/* Navegació */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.nav li{flex:0 0 auto}
+.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
+.nav li:last-child a{border-right:0}
+.nav a:hover{background:var(--t)}
+.nav a[aria-current=page]{background:var(--m);color:#fff}
+.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+/* Seccions */
+.vista[hidden]{display:none}
+.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
+.sec:first-child{margin-top:0}
+.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
+.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
+.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
+.callout span{font-weight:300}
+p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
+ul.txt,ol.txt{padding-left:28px}
+ul.txt li,ol.txt li{margin:0 0 5px}
+.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
+.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
+.targ .cos{padding:10px;font-size:15px}
+.targ .cos p{margin:0 0 6px}
+.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
+.taula th{background:var(--t);color:var(--c);font-weight:700}
+.taula td.sim{width:110px;text-align:center;background:#fff}
+.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
+.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
+.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.boto:hover{background:var(--t)}
+.boto.prim{background:var(--m);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
+.boto:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
+.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--t)}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
+.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
+.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
+input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+label.camp span.u{display:flex;gap:6px}
+/* Widgets */
+.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
+.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
+.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.minis figcaption{font-size:10.5px}}
+.targ .ifig{border-width:0 0 var(--bt) 0}
+.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
+.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
+.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
+.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
+.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
+.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
+.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
+.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
+.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.simc .cos p{margin:0}
+.simc .obre{align-self:flex-start;text-decoration:none}
+.simc .teo{font-size:14px}
+@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
+.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
+.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.practica .pc{padding:10px 12px;display:grid;gap:12px}
+.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
+.practica .rq{list-style:none;margin:0;padding:0}
+.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
+.practica .rq .q{font-weight:700;margin:0 0 6px}
+.practica .exl{display:flex;flex-direction:column;gap:6px}
+.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
+.practica .exl a:hover{background:var(--t)}
+.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
+.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
+#tornaTeo[hidden]{display:none}
+#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
+.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
+.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
+  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
+.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lab .pan .sub{margin:0;align-self:flex-start}
+.lab .pan p{margin:0}
+.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-18}}
+.clic{cursor:pointer}
+.res{font-size:18px;font-weight:700;color:var(--c)}
+.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
+/* Diapositives */
+.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
+.dies button img{width:100%;height:auto;display:block}
+.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
+dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
+dialog.caixa img{width:100%;height:auto;display:block}
+dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
+/* Apartats de teoria */
+.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
+.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
+.tind a:hover{background:var(--t)}
+.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
+/* Exercicis */
+.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
+.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
+.fitxa .u{background:var(--t);color:var(--c);width:34%}
+.fitxa .d{background:var(--m);color:#fff;font-weight:700}
+ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
+.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
+.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
+.ex .enun p{margin:0 0 8px;max-width:84ch}
+.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
+.ex .enun ol li{margin:0 0 3px}
+.ex .enun ol li::marker{font-weight:700}
+.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
+.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
+.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
+.ex .acc{margin-top:4px}
+.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
+.ex .sol p{margin:0 0 8px;max-width:84ch}
+.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
+.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
+.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
+.nivell{font-size:14px;margin-right:4px}
+.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
+.subt b{background:var(--t2);padding:0 5px}
+/* Panell de codi */
+.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
+.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
+.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
+.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
+.blocs .est{font-weight:700}
+.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
+dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
+dialog.codi::backdrop{background:rgba(0,0,0,.55)}
+dialog.codi h3{margin:0 0 8px;color:var(--c)}
+/* Cartes d'inici i simuladors */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
+.carta .ct .e{font-size:20px}
+.carta .cd{padding:10px;font-size:14.5px;flex:1}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
+/* Quiz */
+.quiz{list-style:none;margin:0;padding:0}
+.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
+.quiz .ops button:hover{background:var(--t)}
+.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
+.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
+.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
+.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.joc .simb svg{width:150px;height:90px}
+.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.acc,.dies,.boto{display:none!important}}
+.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
+.boto.prim:hover{background:var(--c)}
+.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
+.nav a[aria-current=page] .nn{background:#fff}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
+.formula{margin-right:10px}
+.formula.petita{font-size:16px;padding:2px 8px;margin:0}
+.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
+.llegenda li{margin:0 0 2px!important}
+ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
+ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
+ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
+.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
+.calc .sub{margin:0;align-self:flex-start}
+.calc input[type=number]{width:120px}
+.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ohm .fila{margin:0}
+.ohm label.calcula input{background:var(--yel)}
+.mini{font-size:14.5px;color:var(--soft);margin:0}
+select{min-height:42px}
+.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
+.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
+.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
+.taula.fx th{width:38%;font-size:14px}
+.taula.fx td{font-weight:700}
+.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
+/* Simuladors */
+.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
+.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
+.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
+.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
+.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.simk .cs b{color:var(--c)}
+.simk .cs p{margin:0;font-size:14px}
+.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
+.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
+.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
+.simk.obert{grid-column:1/-1}
+@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+/* Exercicis */
+.ex .r{display:block;width:max-content;max-width:100%}
+.ex .acc .boto{min-height:36px;font-size:14px}
+.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
+.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
+.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
+.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
+.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
+.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
+/* Quiz */
+.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
+.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
+.qz .quiz{padding:10px 12px 2px}
+.qz .quiz>li{border-width:1px;background:#fdf0f0}
+.qz .exp{margin:8px 0 0;font-size:14.5px}
+/* Navegació entre apartats */
+.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+/* Exemple guiat */
+.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
+.guiat .ifig img{cursor:zoom-in}
+ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
+ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
+ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
+ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
+ol.passosg li .pc[hidden]{display:none}
+ol.passosg li.tancat .pt{color:var(--soft)}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
+/* Models */
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
+.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
+.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.model .mb .boto{justify-content:center}
+.ex .r[hidden]{display:none}
+.nav a{padding:0 10px;font-size:14.5px;gap:5px}
+#calcI label.camp{min-width:150px}
+/* v2 */
+.nav svg.ic{width:20px;height:20px;color:#000}
+.nav a[aria-current=page] svg.ic{color:#fff}
+.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
+.portada .sec{font-size:34px}
+.ordre{display:grid;gap:8px;margin:0 0 16px}
+.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
+.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
+.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
+.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
+.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
+.cami b{font-size:16px;color:var(--c);line-height:1.15}
+.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
+.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
+.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
+.final:hover{background:var(--t)}
+.final svg{width:52px;height:52px;flex:none;color:#000}
+.final b{display:block;color:var(--c);font-size:18px}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
+/* Capçalera d'apartat amb diapositives petites a la dreta */
+.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.capapt .sec{margin:6px 0 10px}
+.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
+.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
+/* Títol de simulador */
+.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
+.tsim svg{width:30px;height:30px;color:#000;flex:none}
+.sims>h3{display:flex;align-items:center;gap:10px}
+.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
+/* Magnituds */
+.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
+.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
+.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
+.ficha{display:flex;flex-wrap:wrap;gap:8px}
+.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
+.ficha b{color:var(--c);margin-right:4px}
+.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.fx>div[data-tex]{font-size:20px}
+.fx .katex-display{margin:4px 0}
+.fx .llegenda{list-style:none;padding:0!important}
+.taula.fx{display:table;background:none;padding:0}
+.taula.fx td{background:#fffbea;font-weight:400}
+.analog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
+.analog img{width:120px;height:auto;display:block;background:#fff}
+.analog p{margin:0;font-size:15px}
+.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
+.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
+.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
+.clau.depen .ct{background:#d9ead3;color:#274e13}
+.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.clau .cc img{width:120px;height:auto;flex:none}
+.clau .cc p{margin:0 0 6px}
+.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
+.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
+.factor p{margin:6px 0}
+.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
+.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
+.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
+.mats figcaption b{display:block;color:var(--c);font-size:15px}
+.factors{display:grid;gap:8px}
+.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
+.factors p{margin:0;font-size:14.5px}
+.factors b{display:block;color:var(--c)}
+.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
+#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
+@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
+/* Corrent animat */
+.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
+.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
+/* Bloc d'exercicis */
+.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
+.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
+.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
+.exbloc .exh b{display:block;font-size:22px}
+.exbloc .exh span{font-size:15px}
+.exbloc ol.exs{border-top:0;padding:0 14px}
+/* Sèrie i paral·lel: imatges iguals */
+.sp .targ{height:100%}
+.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
+.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
+.sp .targ .cos ol.claus{margin:8px 0 12px}
+/* Exemple guiat */
+.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
+.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
+.gesq svg{width:100%;height:auto;display:block}
+.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
+.gtx h4{margin:0;font-size:20px;color:var(--c)}
+.gtx p{margin:0 0 6px}
+.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
+.gtx .katex-display>.katex{text-align:left}
+.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.gpunts{display:flex;flex-wrap:wrap;gap:5px}
+.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
+.gpunts button.fet{background:var(--t)}
+.gpunts button[aria-current=true]{background:var(--s);color:#fff}
+.barres{display:grid;gap:4px;margin:6px 0}
+.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
+.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
+@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+.models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cami .ff{white-space:nowrap}
+#calcI label.camp{white-space:nowrap}
+
+.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
+.nav .emo.ic{font-size:17px;width:20px}
+.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
+.ordre .emo{width:34px;height:34px;font-size:26px}
+.final .emo{width:52px;height:52px;font-size:42px}
+.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
+
+.kl{margin:4px 0;font-size:16px;overflow-x:auto}
+.kl .katex{font-size:1.12em}
+.calc .fila .camp{flex:1 1 220px}
+/* Capçalera de la unitat */
+.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* Menú centrat i repartit */
+.nav ul{width:100%;max-width:100%;justify-content:center}
+.nav li{flex:1 1 auto}
+.nav a{justify-content:center;padding:0 8px}
+.nav li.sep a{border-left:4px solid #000}
+@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
+/* Retocs estètics generals */
+h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
+.vista>h3.sub:first-of-type{margin-top:18px}
+.vista .callout,.vista .txt{line-height:1.55}
+.exbloc{margin-top:34px}
+.exbloc .ex{transition:background .15s}
+.exbloc .ex:hover{background:#fffafa}
+.boto,.mres{transition:transform .08s,box-shadow .08s}
+.boto:active,.mres:active{transform:translate(2px,2px)}
+.final{transition:transform .12s}
+.final:hover{transform:translate(-2px,-2px)}
+.cami a:hover .nod{background:var(--s);color:#fff}
+.cami .nod{transition:background .15s,color .15s}
+/* Inici amb 8 apartats */
+.cami .nod{width:54px;height:54px;font-size:24px}
+.cami a b{font-size:15px}
+/* ---------- Apartat 5: la factura ---------- */
+.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
+.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
+.fp p{margin:0;font-size:14px;line-height:1.45}
+.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
+.fp .katex-display{margin:0}
+.fp.iva{background:#fffbea}
+.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
+.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
+.fh:last-child{border-right:0}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
+.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
+.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
+.preus{gap:10px;margin:0 0 10px}
+.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
+.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
+.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
+.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
+.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
+.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
+.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
+.rebut dd{margin:0;text-align:right;font-weight:700}
+.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
+.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
+.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
+.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
+.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
+.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
+.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
+.sftaula{width:100%;border-collapse:collapse;font-size:14px}
+.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
+.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
+.sftaula tr.off td{opacity:.45}
+.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
+.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
+.sftaula .sfw{white-space:nowrap;font-weight:600}
+.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sfon input{width:18px;height:18px;accent-color:#cc0000}
+.sfe{font-size:18px}
+.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
+.icp>b{font-size:16px}
+.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
+.icpb i{display:block;height:100%;background:var(--m)}
+.icp.ok .icpb i{background:#6aa84f}
+.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+.sfbar{display:grid;gap:4px}
+.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
+.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
+.sfbar b{text-align:right}
+.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
+/* ---------- Apartat 8: Kirchhoff ---------- */
+.kdef{gap:12px;margin-bottom:6px}
+.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
+.klei p{margin:0 0 6px}
+@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
+.fxfac{display:block;padding:10px 16px;overflow-x:auto}
+.fxfac .katex-display{margin:4px 0;text-align:left}
+.fxfac .katex{font-size:1.08em}
+.fp h4{padding-left:34px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--s);color:#fff}
+.icp .icpr{font-size:15px;margin-top:2px}
+/* UdP 3 */
+.models{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ifig > img{max-height:380px;object-fit:contain;background:#fff}
+.simb{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px}
+.simb svg{width:110px;height:60px;flex:none;background:#fff;border:1.5px solid var(--grey)}
+.simb.gran svg{width:150px;height:80px}
+.taula.codi td,.taula.codi th{padding:3px 8px;font-size:14px}
+.taula.codi td:not(:first-child){text-align:center}
+
+.vista ul.txt,.gcos ul{list-style:'- '}
+.quiz .ops button{text-align:left}
+.passos,.gcos{overflow-x:auto}
+
+:root{color-scheme:only light}
+button{color:var(--ink)}
+
+.ifig.peq > img{max-height:200px}
+@media(min-width:761px){.cami{grid-template-columns:repeat(6,minmax(0,1fr))}.cami::before{left:8.33%;right:8.33%}}
+#svgAss{width:100%;height:auto;display:block;background:#fff}
+#calcLED select,#calcCap select,#calcTol select{font:300 16px var(--font)}
+/* UdP 4 */
+.cami{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cami::before{left:10%;right:10%}
+@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.cami::before{left:26px;right:auto}}
+.tv{border-collapse:collapse;font-size:16px;margin:0 0 10px;background:#fff}
+.tv th,.tv td{border:1.5px solid #000;padding:3px 12px;text-align:center;color:#000}
+.tv th{background:var(--t);color:var(--c)}
+.tv th.so{background:var(--c);color:#fff}
+.tv td.v1{background:var(--ok-t);color:#274e13;font-weight:700}
+.tv td.v0{background:#fff;color:#000}
+.tv tr.cur td{box-shadow:inset 0 3px 0 #cc0000,inset 0 -3px 0 #cc0000;background:#fff2cc;font-weight:700}
+.tv td button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;width:100%;min-width:34px;min-height:26px}
+.tv.pet{font-size:14.5px}.tv.pet th,.tv.pet td{padding:1px 9px}
+.tvs{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start;margin:4px 0 8px}
+.tvs>div>b{display:block;color:var(--c);margin-bottom:3px}
+.ent2{display:flex;flex-wrap:wrap;gap:8px}
+.ent2 .boto{min-width:74px;justify-content:center;font-size:17px}
+.ent2 .boto[aria-pressed=true]{background:var(--s);color:#fff}
+.lab .esc{overflow-x:auto}
+.lab .esc.net{background-image:none}
+.portes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.portes figure{margin:0;border:var(--bt) solid #000;background:#fff;text-align:center}
+.portes svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;padding:8px}
+.portes figcaption{background:var(--t);color:var(--c);font-weight:700;padding:4px;border-top:var(--bt) solid #000}
+@media(max-width:760px){.portes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kreg figure{margin:0;border:var(--bt) solid #000;background:#fff;display:flex;flex-direction:column}
+.kreg figure>div{padding:6px;flex:1;display:flex;align-items:center}
+.kreg figcaption{padding:6px 8px;font-size:14px;border-top:var(--bt) solid #000}
+.kreg .si figcaption{background:var(--ok-t);color:#274e13}.kreg .no figcaption{background:var(--ko-t);color:#660000}
+@media(max-width:900px){.kreg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grups{list-style:none;margin:0;padding:0}
+.grups li{border-left:8px solid;padding:3px 0 3px 10px;margin:0 0 6px;font-size:15px}
+.fun{font-size:19px;font-weight:700;color:#000;background:var(--yel);border:var(--bt) solid #000;padding:6px 12px;overflow-wrap:anywhere}
+.fun small{font-size:14px;font-weight:400}
+.circ{border:1.5px solid #999;background:#fff;padding:8px;overflow-x:auto}
+.targ .ifig.cob img{height:170px;object-fit:cover;max-height:none}
+.targ .ifig.sen img{height:210px;object-fit:contain;max-height:none}
+.targ .ifig{margin-top:0;border-width:0 0 var(--bt) 0}
+.credit{font-size:12.5px;color:var(--soft);margin:4px 8px}
+.calc input[type=text]{width:100%;max-width:340px}
+.calc .fila label.camp.ample{flex:1 1 260px}
+#convN{max-width:180px;text-transform:uppercase}
+.gcos .tv{font-size:14px}.gcos .tv td,.gcos .tv th{padding:1px 8px}
+.fam{text-align:center;vertical-align:middle}
+.tauest td:nth-child(2){background:#f4cccc}.tauest td:nth-child(3){background:var(--ok-t)}
+.ex .enun sub{font-weight:400}
+
+.ex .r{max-width:100%;padding:4px 10px;font-style:normal;line-height:1.5}
+.ex .r .tv{font-style:normal;margin-top:4px}
+#ex1-6 .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ex1-6 .figs img{height:190px}
+@media(max-width:600px){#ex1-6 .figs{grid-template-columns:minmax(0,1fr)}.tvs{gap:10px 14px}.tv.pet th,.tv.pet td{padding:1px 6px}.kreg{grid-template-columns:minmax(0,1fr)}}
+.fam svg{max-width:100%;height:auto}
+.nota.ok{color:#274e13}
+@media(max-width:900px){.capapt .dies{flex-wrap:wrap}}
+.fx .katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:600px){.fx>div[data-tex]{font-size:15px;max-width:100%}.fx{min-width:0}}
+.grid2+.lab{margin-top:18px}
+
+/* ---------- UdP Tecnologia sostenible ---------- */
+.nav a,.cami b,.cami a,.cami .dsc,.cami .nod{color:#000}
+.nav a[aria-current=page]{color:#fff}
+.nav a[aria-current=page] .nn{color:#990000}
+.cami a:hover .nod{color:#fff}
+@media(min-width:761px){.cami{grid-template-columns:repeat(7,minmax(0,1fr))}.cami::before{left:7.14%;right:7.14%}}
+.taula{margin-top:0}
+.lab{margin-top:14px}
+.targ .grid2,.grid2:has(>.targ){align-items:stretch}
+.mes{color:#274e13}.menys{color:var(--c)}
+sub,sup{font-size:72%;line-height:0}
+.ifig.marge>svg{padding:10px;width:100%;height:auto;display:block}
+.fotos3 img{width:100%;height:200px;object-fit:cover;display:block;cursor:zoom-in;border-bottom:var(--bt) solid var(--ink)}
+.portada .ifig{box-shadow:5px 5px 0 #000}.portada .ifig img{border:0;box-shadow:none}
+.ifig.cob>img{aspect-ratio:3/2;object-fit:cover;max-height:none}
+.targ .ifig.cob>img{aspect-ratio:auto;height:170px}
+.venn{width:100%;height:auto;display:block;border:var(--bt) solid var(--ink);background:#fff;padding:6px}
+.ods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.ods div{background:var(--o);color:#fff;border:var(--bt) solid #000;padding:10px 12px;display:flex;gap:12px;align-items:center;font-weight:700;line-height:1.2}
+.ods b{font-size:32px;line-height:1}
+@media(max-width:900px){.ods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.curr{border:var(--bt) solid var(--ink);background:#fff;margin:22px 0 0}
+.curr summary{cursor:pointer;font-weight:700;padding:9px 12px;background:var(--t);color:#000}
+.curr[open] summary{border-bottom:var(--bt) solid var(--ink)}
+.curr>table,.curr>p{margin:12px;width:auto}
+.cred{margin-top:34px}.cred p{font-size:14px;overflow-wrap:anywhere}.cred a{color:var(--c)}
+.vidt{margin:0;font-size:22px;color:var(--c)}
+.caixeta{border:var(--bt) solid var(--ink);padding:8px 12px;font-size:15px}
+.caixeta b{display:block}
+.caixeta.ko{background:var(--ko-t)}.caixeta.ko b{color:#990000}.caixeta.ok{background:var(--ok-t)}.caixeta.ok b{color:#274e13}
+#labVida .pan{min-height:430px}#labVida .esc svg{max-height:420px}
+.sect:focus-visible{outline:none}.sect:focus-visible path{stroke:#ffd966;stroke-width:6}.sect:hover path{stroke-width:5}
+.fluxe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fluxe span{border:var(--bt) solid var(--ink);padding:4px 9px;font-weight:700;background:#fff}
+.fluxe .ko{background:var(--ko-t)}.fluxe .ok{background:var(--ok-t)}.fluxe i{font-style:normal;font-weight:700}
+.fluxe+p{margin-top:10px!important}
+.taula.petita{font-size:14.5px;width:auto;margin:4px 0 8px;min-width:min(100%,300px)}
+.taula.petita th,.taula.petita td{padding:4px 9px}
+.lab .pan .taula.petita{width:100%;margin:0}
+.taula tr.cur td{background:var(--yel);font-weight:700}
+.casb{display:flex;flex-wrap:wrap;gap:6px}
+.casb button{width:42px;height:42px;border:var(--bt) solid #000;background:#fff;font:700 17px var(--font);cursor:pointer}
+.casb button:hover{background:var(--t)}.casb button[aria-pressed=true]{background:var(--s);color:#fff}
+#labCasa .pan{min-height:330px}#labCasa .esc svg,#labSol .esc svg{max-height:400px}
+.evb{display:grid;grid-template-columns:76px minmax(0,1fr) 80px;gap:6px 8px;align-items:center;margin:0 0 8px}
+.evb i{display:block;height:20px;background:var(--s);border:1.5px solid #000;min-width:3px}.evb i.v{background:#6aa84f}.evb b{text-align:right}
+.ifig.cob.gr{height:100%}.ifig.cob.gr>img{flex:1;aspect-ratio:auto;min-height:260px;height:100%}
+.grid2:has(>.gr){align-items:stretch}
+.plan{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;padding:12px;display:grid;gap:12px;margin:0 0 18px}
+.plp{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plp li{counter-increment:p;border:var(--bt) solid var(--ink);display:flex;flex-direction:column}
+.plp b{background:var(--t);color:var(--c);padding:7px 9px;border-bottom:var(--bt) solid var(--ink);font-size:15px;line-height:1.2;min-height:52px;display:flex;align-items:center;gap:8px}
+.plp b::before{content:counter(p);font-size:22px}
+.plp span{padding:9px;font-size:15px}
+@media(max-width:900px){.plp{grid-template-columns:minmax(0,1fr)}.plp b{min-height:0}#labVida .pan,#labCasa .pan{min-height:0}}
+.quiz .ops button{color:#000}.quiz .ops button.ok{color:#274e13}.quiz .ops button.ko{color:#990000}
+.calc label.camp select{width:100%}.calc .fila .camp{flex:1 1 170px}.calc .fila input[type=number]{width:100%}
+.lab .pan .fila .camp{flex:1 1 130px}.lab .pan .fila select{width:100%}
+.itin{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:16px 0 20px;background:#fff}
+.itin>h3{margin:0;background:var(--s);color:#fff;padding:10px 14px;font-size:21px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+.itin ol{list-style:none;margin:0;padding:0 14px}
+.itin ol.exs>li{display:grid;grid-template-columns:34px minmax(0,1fr) 84px;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--grey)}
+.itin .n{font-weight:700;color:var(--c);font-size:20px}
+.itin .pt{font-weight:700;color:var(--c);background:var(--t);align-self:start;text-align:center;padding:4px 2px;font-size:14.5px}
+.itin ol.abc{list-style:lower-alpha;padding-left:24px;margin:6px 0}.itin ol.abc li{margin:0 0 5px}
+.itin p{margin:0 0 6px}
+.itin .tot{display:flex;justify-content:flex-end;padding:10px 14px;font-weight:700;font-size:18px;color:var(--c)}
+@media(max-width:760px){.itin ol.exs>li{grid-template-columns:26px minmax(0,1fr)}.itin .pt{grid-column:2;justify-self:start;padding:3px 10px;margin-top:4px}}
+@media print{.nopr,.callout,.seg,.segapt{display:none!important}.itin{box-shadow:none}}
+@media(max-width:760px){.diag{overflow-x:auto}.diag svg{min-width:640px}}
+[hidden]{display:none!important}
+@media print{.cred,.cap+.nav{display:none!important}}
+@media(max-width:600px){.fotos3 img{height:180px}.taula{font-size:14px}.taula td,.taula th{padding:5px 6px;overflow-wrap:anywhere}.taula.petita td,.taula.petita th{padding:4px 6px}.grid4,.ods{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1 1 auto;border-bottom:1px solid #000}}
+.lab .esc svg{max-height:400px}
+.grid2:has(>.venn){align-items:center}
+.fluxe{gap:4px}.fluxe span{padding:4px 7px;font-size:14.5px}
+#calcAm{margin-top:18px}
+#bdT tr.si td{background:#fff2cc;font-weight:700}#bdT tr.no td{color:#767676}#labPer .seg{width:100%}#labPer .seg button{flex:1 1 auto}#domB button{flex:1 1 40%;border-bottom:1px solid #000}
+@media(max-width:600px){.taula td.tip{width:32%;font-size:13px;hyphens:auto;overflow-wrap:break-word}}
+.foto-txt{align-items:center;margin-bottom:18px}.foto-txt>.txt,.foto-txt .callout{margin-bottom:12px}.ifig.pla>img{aspect-ratio:2/1;height:auto;object-fit:cover;max-height:none;padding:0}@media(max-width:800px){.foto-txt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
+
+.dosimg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start;margin:0 0 16px}
+.dosimg.petita{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+.dosimg .ifig > img{max-height:none}
+.dosimg>div>:last-child{margin-bottom:0}
+.dosimg h3.sub{margin-top:16px}
+.full1{border:var(--bt) solid var(--ink);padding:14px;display:grid;gap:12px;margin:6px 0 18px;background:#fff}
+.full1 p{margin:0}
+.entr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
+.entr .targ h4{background:var(--s);color:#fff}.entr .quin{font-weight:700;background:var(--yel);padding:2px 8px;display:inline-block;margin:0 0 8px}
+.entr ul{margin:0;padding-left:16px;list-style:'- '}
+.prog-b{height:18px;border:var(--bt) solid var(--ink)}.prog-b i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.checks label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--grey);cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;margin:0;accent-color:var(--ok)}
+@media(min-width:761px){.dosimg .ifig.omple{align-self:stretch;position:relative}.dosimg .ifig.omple > img{position:absolute;inset:0;width:100%;height:calc(100% - 31px);object-fit:cover}.dosimg .ifig.omple figcaption{min-height:31px}}
+@media(max-width:900px){.normes,.entr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dosimg,.dosimg.petita,.mem,.expg,.checks,.docs{grid-template-columns:minmax(0,1fr)}.meml{border-right:0;border-bottom:var(--bt) solid var(--ink)}.dosimg .ifig > img{max-height:420px}.normes,.entr{grid-template-columns:minmax(0,1fr)}.kanban{gap:6px}.kanban button{font-size:13px;padding:6px;overflow-wrap:anywhere}}
+.feina{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;margin:24px 5px 22px 0;background:#fff}.feina>h3{margin:0;padding:8px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}.feina>div{padding:8px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}.feina label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.feina input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--c)}.feina input:checked+span{color:var(--ok);font-weight:700}
+@media(max-width:760px){.feina>div,ol.claus.dues{grid-template-columns:minmax(0,1fr)}}
+.casb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#labDia .esc svg,#labPla .esc svg{max-height:470px}
+.usos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.usos button{min-height:44px;border:2px solid #000;background:#fff;font:700 13.5px/1.15 var(--font);cursor:pointer;display:flex;gap:8px;align-items:center;padding:4px 8px;text-align:left;color:#000}
+.usos button i{flex:none;width:18px;height:18px;border:2px solid #000}
+.usos button[aria-pressed=true]{outline:4px solid var(--s);outline-offset:-2px}
+.planta{cursor:pointer}.planta:hover rect{stroke-width:4}.planta:focus{outline:none}.planta:focus rect{stroke:#cc0000;stroke-width:5}
+.pres{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:16px;margin:0 5px 22px 0;background:#fff}
+.prb-b{position:relative;height:34px;border:2px solid #000;background:#fff;overflow:hidden}.prb-b i{position:absolute;inset:0 auto 0 0;background:#ea9999}.prb-b i.pas{background:#cc0000}.prb-b u{position:absolute;top:0;bottom:0;left:90%;width:10%;border-left:4px solid #000;background:repeating-linear-gradient(45deg,transparent 0 6px,#0002 6px 9px)}
+.prres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid #000;margin:12px 0}.prres div{padding:8px 10px;border-right:2px solid #000}.prres div:last-child{border:0}.prres b{display:block;font-size:21px;color:var(--c);line-height:1.15}.prres span{font-size:14px}
+.prg{background:var(--t);color:var(--c);font-weight:700;padding:6px 10px;border:2px solid #000;margin-top:-2px}
+.prl{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px 140px;gap:10px;align-items:center;border:2px solid #000;margin-top:-2px;padding:6px 10px;font-size:15px}.prl small{display:block;color:#444}.prl .r{text-align:right;font-variant-numeric:tabular-nums}
+.prl.on{background:#fff2cc}
+.stp{display:flex;border:2px solid #000;background:#fff}.stp button{width:44px;height:44px;border:0;background:var(--t);font:700 22px var(--font);cursor:pointer;color:#900}.stp button:disabled{opacity:.35}.stp b{flex:1;display:grid;place-items:center;font-size:15.5px;white-space:nowrap}
+.prch{display:grid;gap:5px}.prch p{margin:0;padding:5px 9px;font-size:15px}.prch .si{background:var(--ok-t);color:#274e13}.prch .no{background:var(--ko-t);color:#990000}
+.norg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.norg label{font-weight:700;display:grid;gap:4px}.norg textarea{font:400 16px/1.35 var(--font);border:2px solid #000;padding:8px;resize:vertical;border-radius:0;color:#000;background:#fff}
+.pregr{font-size:24px;font-weight:700;color:var(--c);line-height:1.25;min-height:2.5em}
+.targ .cos blockquote{margin:0;padding:8px 10px;background:var(--card)}
+#v-glossari .targ svg{display:block;width:100%;height:84px;border-bottom:2px solid #000;background:#fff}
+@media(max-width:760px){.prl{grid-template-columns:minmax(0,1fr) 150px}.prl .r{text-align:left;font-size:14px}.prres{grid-template-columns:repeat(2,minmax(0,1fr))}.prres div:nth-child(2){border-right:0}.prres div:nth-child(-n+2){border-bottom:2px solid #000}.norg,.entr,.checks,.feina>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../lib/unitat.css">
+<link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<img class="logo" src="unitat-gegant-de-vidre/logo-s4.png" width="534" height="138" alt="Tecnologia S4">
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 11 - El gegant de vidre: Palma 2040</td></tr></table>
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> El concurs</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Façana i clima</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Arribar-hi</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Per a qui?</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Pressupost</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Normes i defensa</a></li>
+  <li class="sep"><a href="#glossari" data-v="glossari"><span class="emo ic" aria-hidden="true"><span class="emoc">📖</span></span> Glossari</a></li>
+  <li><a href="#documents" data-v="documents"><span class="emo ic" aria-hidden="true"><span class="emoc">📁</span></span> Documents</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true"><span class="emoc">📊</span></span> Avaluació</a></li>
+</ul></nav>
+
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>El gegant de vidre:</b> Palma&nbsp;2040</h2>
+      <p class="callout"><strong>Què faríeu amb un edifici de deu plantes, davant la mar, que fa anys que és tancat?</strong></p>
+      <p>A la façana marítima de Palma hi ha una torre de vidre que va tancar el 2008. Ara és de l'Ajuntament, i per tant de tothom.</p>
+      <p>En grups de quatre sereu una <b>empresa especialitzada</b> i us presentareu a un <b>concurs públic simulat</b> per donar-li una nova vida. Haureu de decidir a qui servirà, com es protegirà de la calor, com s'hi arribarà i en què es gastaran els doblers.</p>
+      <div class="ordre">
+        <div><b>📘</b><span>Aprenem el que fa falta per <b>decidir bé</b></span></div>
+        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Ho provam amb els <b>simuladors</b></span></div>
+        <div><span class="emo" aria-hidden="true"><span class="emoc">🏛️</span></span><span>Defensam l'oferta davant el <b>ple municipal</b></span></div>
+      </div>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img fetchpriority="high" src="unitat-gegant-de-vidre/cap-inici.jpg" alt="Il·lustració d'una torre de vidre de to coure davant la mar" width="1586" height="992">
+  </div>
+  <h3 class="sub">Apartats de la unitat</h3>
+  <p class="txt">Cada apartat correspon a una part de l'oferta que presentareu.</p>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#glossari"><span class="emo" aria-hidden="true"><span class="emoc">📖</span></span><span><b>Glossari visual</b>Les paraules tècniques de l'oferta, amb un dibuix.</span></a>
+    <a class="final" href="#documents"><span class="emo" aria-hidden="true"><span class="emoc">📁</span></span><span><b>Documents</b>Què heu d'entregar i llista de comprovació.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true"><span class="emoc">📊</span></span><span><b>Avaluació</b>Com es calcula la nota i què es valora.</span></a>
+  </div>
+  <p class="avis-ia">Aquesta unitat té imatges creades amb IA. El concurs, el pressupost i els preus són un supòsit per a la classe.</p>
+</section>
+
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <h2 class="sec"><span class="num">1.</span> <b>L'edifici</b> i el concurs</h2>
+  <div class="tind"><a href="#a1-ed"><b>1.1</b>L'edifici</a><a href="#a1-pr"><b>1.2</b>Què hi falla?</a><a href="#a1-pl"><b>1.3</b>El plec</a><a href="#a1-em"><b>1.4</b>La vostra empresa</a></div>
+  <h3 class="sub" id="a1-ed">1.1. L'edifici Ferragut</h3>
+  <p class="def">L'<b>edifici Ferragut</b> és un antic bloc d'oficines de la façana marítima de Palma, al costat del Palau de Congressos. El va projectar l'arquitecte mallorquí <b>Josep Ferragut</b> als anys seixanta i és un dels edificis més coneguts de l'arquitectura moderna de l'illa.</p>
+  <div class="grid3">
+    <div class="targ"><h4>Com és?</h4><div class="cos"><p>Té una planta baixa, unes deu plantes més i dos soterranis. En total, prop de <b>16 000 m²</b>.</p></div></div>
+    <div class="targ"><h4>Què el fa especial?</h4><div class="cos"><p>La <b>façana de vidre de to coure</b> i les plantes diàfanes, gairebé sense parets. Per això se'n pot canviar l'ús amb facilitat.</p></div></div>
+    <div class="targ"><h4>Què li ha passat?</h4><div class="cos"><p>Les oficines es varen tancar el <b>2008</b> i va quedar abandonat. Anys després el va comprar l'Ajuntament.</p></div></div>
+  </div>
+  <p class="nota" style="margin-top:14px">Rehabilitar un edifici sol ser més sostenible que esbucar-lo i fer-ne un de nou, perquè s'aprofiten els fonaments i l'estructura. Són les parts que més formigó i acer necessiten.</p>
+
+  <h3 class="sub" id="a1-pr">1.2. Què hi falla?</h3>
+  <p class="txt">Una empresa no comença proposant solucions: primer fa una <b>diagnosi</b>, és a dir, observa l'edifici i en detecta els problemes. Toca els números per descobrir-ne sis.</p>
+  <div class="lab" id="labDia">
+    <div class="esc net"><svg id="svgDia" viewBox="0 0 520 380" role="group" aria-label="Torre de vidre amb sis punts numerats"></svg></div>
+    <div class="pan" aria-live="polite">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora - Sis punts febles</p>
+      <div class="casb" id="diaB"></div>
+      <h4 class="vidt" id="diaT"></h4><p id="diaD"></p><p class="nota" id="diaE" style="margin:0"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-pl" style="margin-top:22px">1.3. El plec de condicions</h3>
+  <p class="def">El <b>plec de condicions</b> és el document on l'Ajuntament explica què vol, amb quins doblers i quines regles s'han de complir. Si una oferta no compleix el plec, queda fora del concurs.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Condició</th><th scope="col">Què vol dir?</th><th scope="col">Apartat</th></tr></thead><tbody>
+    <tr><td class="tip">Ús municipal</td><td data-c="Què vol dir?">Quatre de les deu plantes han de ser <b>oficines de l'Ajuntament</b>. Podeu triar quines.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
+    <tr><td class="tip">Comunitat oberta</td><td data-c="Què vol dir?">Almenys una planta l'han de poder fer servir i gestionar <b>entitats, voluntariat i ciutadania</b>.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
+    <tr><td class="tip">Façana</td><td data-c="Què vol dir?">En aquest supòsit <b>es pot modificar</b>, si el canvi es justifica i l'edifici continua sent recognoscible.</td><td data-c="Apartat"><a href="#a2">2</a></td></tr>
+    <tr><td class="tip">Accessos</td><td data-c="Què vol dir?">S'hi ha de poder arribar <b>sense cotxe</b> i sense barreres.</td><td data-c="Apartat"><a href="#a3">3</a></td></tr>
+    <tr><td class="tip">Pressupost</td><td data-c="Què vol dir?"><b>5 000 000 €</b> per a la primera fase, amb un <b>10 % de reserva</b> per a imprevistos.</td><td data-c="Apartat"><a href="#a5">5</a></td></tr>
+    <tr><td class="tip">Normes</td><td data-c="Què vol dir?"><b>Tres normes d'ús</b> que es puguin comprovar.</td><td data-c="Apartat"><a href="#a6">6</a></td></tr></tbody></table>
+  <p class="nota">A la vida real, l'edifici està protegit i no es pot canviar la façana lliurement. El plec de classe ho permet perquè pugueu comparar solucions.</p>
+
+  <h3 class="sub" id="a1-em">1.4. La vostra empresa</h3>
+  <p class="txt">Cada membre és responsable d'una part. Això no vol dir que la faci tot sol: vol dir que la <b>coordina</b>, n'escriu l'informe i la sap defensar.</p>
+  <div class="grid4">
+    <div class="targ"><h4>🚲 Mobilitat</h4><div class="cos"><p>Com s'hi arriba? Quants aparcaments calen? Hi pot entrar tothom?</p></div></div>
+    <div class="targ"><h4>🌿 Bioclimàtica</h4><div class="cos"><p>Com s'evita la calor? Quins canvis necessita la façana?</p></div></div>
+    <div class="targ"><h4>💶 Pressupost</h4><div class="cos"><p>Quant costa? Quant s'estalvia cada any? Queda reserva?</p></div></div>
+    <div class="targ"><h4>📜 Normativa</h4><div class="cos"><p>Quines normes calen? Com sabrem que es compleixen?</p></div></div>
+  </div>
+  <div data-exs="e1:1-9" data-apt="1" style="margin-top:20px"></div>
+  <div data-feina="a1"></div>
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <h2 class="sec"><span class="num">2.</span> <b>Façana</b> i arquitectura bioclimàtica</h2>
+  <div class="tind"><a href="#a2-pa"><b>2.1</b>Passius i actius</a><a href="#a2-so"><b>2.2</b>El sol i el vidre</a><a href="#a2-ca"><b>2.3</b>La calor que passa</a><a href="#a2-ex"><b>2.4</b>Exemple guiat</a><a href="#a2-so2"><b>2.5</b>Solucions</a></div>
+  <p class="def">L'<b>arquitectura bioclimàtica</b> dissenya els edificis segons el clima i l'entorn, perquè s'hi estigui bé gastant el <b>mínim d'energia</b>.</p>
+  <h3 class="sub" id="a2-pa">2.1. Primer els passius, després els actius</h3>
+  <div class="grid2">
+    <div class="targ"><h4>Sistemes passius</h4><div class="cos"><p>Funcionen <b>sense consumir energia</b>: l'orientació, l'ombra, l'aïllament, la ventilació natural o la vegetació.</p></div></div>
+    <div class="targ"><h4>Sistemes actius</h4><div class="cos"><p><b>Necessiten aparells</b>: una bomba de calor, els ventiladors, els llums o unes plaques solars.</p></div></div>
+  </div>
+  <p class="txt" style="margin-top:14px">L'ordre importa. Si primer evitam que entri la calor, després necessitarem un aire condicionat més petit i menys plaques. A Mallorca hi ha exemples de fa segles: els <b>patis</b> creen aire fresc, les <b>persianes</b> aturen el sol i deixen passar l'aire, i els <b>carrers estrets</b> es fan ombra.</p>
+
+  <h3 class="sub" id="a2-so">2.2. Què fa el sol en una façana de vidre?</h3>
+  <p class="txt">El vidre deixa entrar la radiació del sol, que escalfa el terra, les taules i l'aire de dins. Aquesta calor després costa de sortir: és l'<b>efecte hivernacle</b>. El percentatge d'energia solar que travessa un vidre s'anomena <b>factor solar</b> (g). Com més petit és, menys calor hi entra.</p>
+  <p class="txt">L'orientació també hi té molt a veure. A l'estiu, el sol del migdia és molt alt i toca poc la façana <b>sud</b>. En canvi, al matí és baix i pega fort a l'<b>est</b>, i a l'horabaixa, a l'<b>oest</b>.</p>
+  <div class="lab" id="labFac">
+    <div class="esc net"><svg id="svgFac" viewBox="0 0 480 360" role="img" aria-label="Potència solar que entra per la façana a cada hora"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La façana al sol</p>
+      <div class="fila" style="margin:0"><label class="camp">Orientació<select id="facO"><option value="0">Sud</option><option value="-90">Est</option><option value="90" selected>Oest</option><option value="180">Nord</option></select></label>
+      <label class="camp">Dia<select id="facM"><option value="23.4">21 de juny</option><option value="0">21 de setembre</option><option value="-23.4">21 de desembre</option></select></label></div>
+      <label class="camp">Vidre<select id="facV"><option value="0.7">Antic, sense tractar (g = 0,70)</option><option value="0.6">Doble normal (g = 0,60)</option><option value="0.3">Doble de control solar (g = 0,30)</option></select></label>
+      <label class="camp">Protecció<select id="facP"><option value="1">Cap</option><option value="0.65">Cortina a dins</option><option value="0.25">Lames a fora</option></select></label>
+      <label class="lliscador">Hora <input type="range" id="facH" min="5" max="19" value="16"><output id="facHo"></output></label>
+      <div class="passos" id="facOut"></div>
+      <p class="mini">100 m² de vidre a Palma, amb el cel clar i hora solar. Valors aproximats per comparar.</p>
+    </div>
+  </div>
+  <div class="fx"><div data-tex="P=g\,F\,S\,I"></div><ul class="llegenda"><li><b>P</b>: potència que entra, en W</li><li><b>g</b>: factor solar del vidre</li><li><b>F</b>: part que deixa passar la protecció</li><li><b>S</b>: superfície de vidre, en m²</li><li><b>I</b>: radiació damunt la façana, en W/m²</li></ul></div>
+  <p class="nota"><b>Per què una cortina protegeix menys que unes lames?</b> Perquè la cortina atura el sol quan ja ha travessat el vidre, i la calor queda a dins. Les lames l'aturen a fora.</p>
+
+  <h3 class="sub" id="a2-ca">2.3. La calor que passa sense sol</h3>
+  <p class="txt">Encara que sigui de nit o faci ombra, la calor passa sempre del costat calent al fred. La <b>transmitància tèrmica</b> (U) indica amb quina facilitat ho fa: <b>com més petita és la U, millor aïlla</b>.</p>
+  <div class="grid2">
+    <div class="fx"><div data-tex="\dot Q=U\,S\,\Delta T"></div><ul class="llegenda"><li><b>Q̇</b>: calor que passa cada segon, en W</li><li><b>U</b>: transmitància, en W/(m² K)</li><li><b>S</b>: superfície, en m²</li><li><b>ΔT</b>: diferència de temperatura, en °C</li></ul></div>
+    <table class="taula"><tr><th>Tancament</th><th>U orientativa</th></tr><tr><td>Vidre simple</td><td>5,7 W/(m² K)</td></tr><tr><td>Vidre doble normal</td><td>2,8 W/(m² K)</td></tr><tr><td>Vidre doble de control solar</td><td>1,3 W/(m² K)</td></tr><tr><td>Mur ben aïllat</td><td>0,4 W/(m² K)</td></tr></table>
+  </div>
+  <h3 class="sub" id="a2-ex">2.4. Exemple guiat: canviar els vidres d'una sala</h3>
+  <div class="guiat" id="guiaVid" data-guia="Càlcul de la calor que entra per una façana de vidre"></div>
+
+  <h3 class="sub" id="a2-so2">2.5. Solucions per a la torre</h3>
+  <div class="grid4">
+    <div class="targ"><h4>Lames</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-lames.jpg" alt="Persiana mallorquina que deixa ratlles de sol a la paret (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Aturen el sol abans del vidre. <b>Horitzontals</b> al sud i <b>verticals o mòbils</b> a l'est i a l'oest.</p></div></div>
+    <div class="targ"><h4>Façana verda</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-pergola.jpg" alt="Parra damunt una pèrgola (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Les plantes fan ombra i refresquen l'aire. Necessiten <b>reg i manteniment</b>.</p></div></div>
+    <div class="targ"><h4>Coberta</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-coberta.jpg" alt="Coberta amb plantes i plaques solars (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Pot dur <b>plaques solars i plantes</b> alhora. En una torre, però, és petita per a tanta gent.</p></div></div>
+    <div class="targ"><h4>Ventilació nocturna</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-finestral.jpg" alt="Finestral obert d'una casa mallorquina (imatge creada amb IA)" width="880" height="440"></figure><div class="cos"><p>S'obren finestres de nit, quan refresca, i l'edifici <b>amolla la calor</b> que ha guardat de dia.</p></div></div>
+  </div>
+  <div data-exs="e2:1-9" data-apt="2" style="margin-top:20px"></div>
+  <div data-feina="a2"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <h2 class="sec"><span class="num">3.</span> <b>Arribar-hi</b> de manera sostenible</h2>
+  <div class="tind"><a href="#a3-tr"><b>3.1</b>Comparar transports</a><a href="#a3-di"><b>3.2</b>Un dia a l'edifici</a><a href="#a3-ac"><b>3.3</b>Sense barreres</a><a href="#a3-om"><b>3.4</b>Ombra i calor</a></div>
+  <p class="def">Un <b>transport sostenible</b> mou persones amb <b>poques emissions</b>, poc renou i poc espai, i a un preu que <b>tothom</b> pugui pagar.</p>
+  <p class="txt">Una oferta sostenible segueix aquest ordre: primer <b>evita viatges</b> (tràmits per internet), després fa fàcil <b>anar-hi sense cotxe</b> i, al final, <b>millora els vehicles</b> que encara calen (carregadors elèctrics).</p>
+  <h3 class="sub" id="a3-tr">3.1. Comparar bé: temps, CO₂ i espai</h3>
+  <p class="txt">Un autobús emet més que un cotxe, però hi va molta més gent. Per comparar de manera justa, repartim les emissions entre els ocupants: <b>grams de CO₂e per passatger i quilòmetre</b>. En trajectes curts dins ciutat també compta el temps d'esperar o d'aparcar.</p>
+  <div class="lab" id="labCom">
+    <div class="esc net"><svg id="svgCom" viewBox="0 0 480 330" role="img" aria-label="Temps i emissions de quatre maneres d'anar a l'edifici"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - De l'institut a l'edifici</p>
+      <label class="lliscador">Distància <input type="range" id="comD" min="0.5" max="12" step="0.5" value="3"><output id="comDo"></output></label>
+      <label class="lliscador">Persones dins el cotxe <input type="range" id="comO" min="1" max="5" value="1"><output id="comOo"></output></label>
+      <div class="passos" id="comOut"></div>
+      <p class="mini">Cercau la distància real en un mapa digital i posau-la al simulador. Velocitats urbanes orientatives: a peu 4,5 km/h; bicicleta 15; autobús 15, més 6 minuts d'espera; cotxe 20, més 8 minuts per aparcar. Emissions mitjanes de la UE (AEMA, 2018): autobús, 80 g/km per passatger; cotxe, 229 g/km per vehicle.</p>
+    </div>
+  </div>
+  <h3 class="sub" id="a3-di" style="margin-top:22px">3.2. Un dia a l'edifici</h3>
+  <p class="txt">Imaginau que cada dia hi van <b>800 persones</b>. Si gairebé totes hi van en cotxe, fa falta un aparcament enorme. Un cotxe aparcat ocupa uns <b>25 m²</b>, comptant l'espai per maniobrar. Al mateix lloc hi caben unes <b>12 bicicletes</b>.</p>
+  <div class="lab" id="labDie">
+    <div class="esc net"><svg id="svgDie" viewBox="0 0 480 330" role="img" aria-label="Espai d'aparcament i emissions segons com arriba la gent"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Repartiu els visitants</p>
+      <label class="lliscador">A peu <input type="range" id="dieP" min="0" max="100" step="5" value="10"><output id="diePo"></output></label>
+      <label class="lliscador">Bicicleta <input type="range" id="dieB" min="0" max="100" step="5" value="5"><output id="dieBo"></output></label>
+      <label class="lliscador">Autobús <input type="range" id="dieA" min="0" max="100" step="5" value="15"><output id="dieAo"></output></label>
+      <p style="margin:0"><b>Cotxe:</b> <output id="dieC"></output></p>
+      <div class="passos" id="dieOut"></div>
+      <p class="mini">800 persones, 4 km d'anada i 4 de tornada, 1,6 persones per cotxe. Un camp de futbol fa uns 7 000 m².</p>
+    </div>
+  </div>
+  <h3 class="sub" id="a3-ac" style="margin-top:22px">3.3. Sense barreres</h3>
+  <p class="def">L'<b>accessibilitat universal</b> vol dir que qualsevol persona hi pot arribar, entrar i moure's amb autonomia i seguretat, vagi a peu, amb cadira de rodes o amb un cotxet.</p>
+  <p class="txt">Un <b>itinerari accessible</b> no s'interromp: parada d'autobús, voravia, rampa, porta, ascensor i bany. Si falla un sol punt, falla tot. A les rampes, el pendent màxim depèn de la llargada:</p>
+  <div class="grid2">
+    <div><table class="taula"><tr><th>Llargada del tram</th><th>Pendent màxim</th></tr><tr><td>Menys de 3 m</td><td>10 %</td></tr><tr><td>De 3 m a menys de 6 m</td><td>8 %</td></tr><tr><td>De 6 m a 9 m</td><td>6 %</td></tr></table>
+    <p class="mini">Cap tram pot passar de 9 m sense un replà.</p></div>
+    <div class="fx"><div data-tex="\text{pendent}=\dfrac{\text{altura}}{\text{llargada}}\times 100"></div></div>
+  </div>
+  <h3 class="sub" id="a3-om">3.4. Ombra pel camí</h3>
+  <p class="txt">Ningú no camina de gust sota el sol damunt l'asfalt. L'<b>illa de calor</b> és l'augment de temperatura que hi ha dins una ciutat en comparació amb el camp que l'envolta. Es redueix amb arbres, tendals, paviments clars i menys asfalt. Per això l'entorn de l'edifici també forma part del projecte.</p>
+  <div class="grid3">
+    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-autobus.jpg" alt="Persona que puja a un autobús interurbà (imatge creada amb IA)" width="900" height="600"><figcaption>Parada propera i amb ombra</figcaption></figure>
+    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-tramvia.jpg" alt="Carril bici amb arbres al costat d'un tramvia (imatge creada amb IA)" width="900" height="600"><figcaption>Carril bici separat i arbrat</figcaption></figure>
+    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-pas.jpg" alt="Pas de vianants rebaixat amb paviment tàctil (imatge creada amb IA)" width="900" height="600"><figcaption>Pas rebaixat amb paviment tàctil</figcaption></figure>
+  </div>
+  <div data-exs="e3:1-9" data-apt="3" style="margin-top:20px"></div>
+  <div data-feina="a3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <h2 class="sec"><span class="num">4.</span> <b>Per a qui</b> serà l'edifici?</h2>
+  <div class="tind"><a href="#a4-ne"><b>4.1</b>Escoltar primer</a><a href="#a4-co"><b>4.2</b>Comunitats obertes</a><a href="#a4-pl"><b>4.3</b>Les deu plantes</a><a href="#a4-ac"><b>4.4</b>Arribar a un acord</a></div>
+  <h3 class="sub" id="a4-ne">4.1. Escoltar abans de decidir</h3>
+  <p class="txt">Un edifici públic ha de respondre a <b>necessitats reals</b>. Per conèixer-les, cada membre ha demanat a dues persones del seu entorn què hi posaria. Ajuntau les vuit respostes i agrupau-les:</p>
+  <ol class="claus"><li><b>Qui ho demana?</b> Joves, gent gran, famílies, entitats, persones que cerquen feina...</li><li><b>Quin problema hi ha darrere?</b> «Vull un gimnàs» pot voler dir «no hi ha on trobar-se sense pagar».</li><li><b>Ja existeix a prop?</b> Si ja hi és i funciona, potser no cal repetir-ho.</li></ol>
+  <h3 class="sub" id="a4-co">4.2. Comunitats obertes i voluntariat</h3>
+  <p class="def">Una <b>comunitat oberta</b> és un grup on qualsevol pot participar, compartir el que sap i millorar el que han fet els altres. El resultat queda <b>a disposició de tothom</b>.</p>
+  <p class="txt">N'heu fet servir moltes: la <b>Viquipèdia</b>, el mapa <b>OpenStreetMap</b> o les webs on es comparteixen models 3D. També el projecte de les Chemo Box: persones voluntàries les dissenyen i les imprimeixen per als hospitals. Totes aquestes comunitats necessiten també un <b>lloc físic</b> on trobar-se.</p>
+  <div class="grid3">
+    <div class="targ"><h4>🔧 Taller obert</h4><div class="cos"><p>Impressores 3D i eines compartides. La gent hi fabrica, hi <b>repara objectes</b> i n'ensenya a altres persones.</p></div></div>
+    <div class="targ"><h4>💻 Escola digital</h4><div class="cos"><p><b>Voluntariat</b> que ajuda a fer tràmits, a emprar el mòbil o a evitar estafes.</p></div></div>
+    <div class="targ"><h4>🤝 Casa d'entitats</h4><div class="cos"><p>Espais compartits per a associacions, amb un calendari i unes <b>normes que decideixen entre totes</b>.</p></div></div>
+  </div>
+  <h3 class="sub" id="a4-pl" style="margin-top:20px">4.3. Repartiu les deu plantes</h3>
+  <p class="txt">Triau un ús i després tocau les plantes on el voleu posar. Recordau que <b>quatre</b> han de ser oficines municipals i que cal, almenys, <b>una comunitat oberta</b>.</p>
+  <div class="lab" id="labPla">
+    <div class="esc net"><svg id="svgPla" viewBox="0 0 480 470" role="group" aria-label="Torre amb deu plantes per repartir"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Els usos de la torre</p>
+      <div class="usos" id="plaU" role="group" aria-label="Usos"></div>
+      <div class="passos" id="plaOut" aria-live="polite"></div>
+      <div class="fila" style="margin:0"><button type="button" class="boto" id="plaZ">Buida la torre</button></div>
+    </div>
+  </div>
+  <p class="nota">Pensau també en l'<b>altura</b>: el que rep molta gent convé que sigui a baix, i les vistes de dalt potser haurien de ser per a tothom. I en l'<b>horari</b>: un edifici que només obre als matins queda buit mig dia.</p>
+  <h3 class="sub" id="a4-ac">4.4. Arribar a un acord</h3>
+  <ol class="claus"><li><b>Primer, idees sense jutjar</b>: cada persona en proposa dues, per escrit.</li><li><b>Després, criteris</b>: a quanta gent serveix, si resol una necessitat i si es pot mantenir.</li><li><b>Si hi ha empat</b>, cadascú defensa la idea d'un altre membre. Ajuda a entendre-la.</li><li><b>Escriviu l'acord</b> i el motiu. A la defensa us ho demanaran.</li></ol>
+  <div data-exs="e4:1-9" data-apt="4"></div>
+  <div data-feina="a4"></div>
+  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+</section>
+
+<section class="vista" id="v-a5" data-vista="a5" hidden>
+  <h2 class="sec"><span class="num">5.</span> <b>El pressupost</b> i l'estalvi</h2>
+  <div class="tind"><a href="#a5-co"><b>5.1</b>Cost i estalvi</a><a href="#a5-ex"><b>5.2</b>Exemple guiat</a><a href="#a5-si"><b>5.3</b>El vostre pressupost</a><a href="#a5-ju"><b>5.4</b>Justificar la despesa</a></div>
+  <h3 class="sub" id="a5-co">5.1. Quant costa i quan es recupera?</h3>
+  <p class="txt">Algunes mesures costen doblers però fan <b>gastar menys cada any</b>. Per comparar-les, calculam en quants anys l'estalvi iguala el que hem pagat. És el <b>temps de recuperació</b> de la inversió.</p>
+  <div class="fx"><div data-tex="\text{anys}=\dfrac{\text{cost}}{\text{estalvi anual}}"></div></div>
+  <p class="txt">Altres despeses, com una rampa o uns arbres, <b>no estalvien doblers</b> i no per això són pitjors. Milloren la salut, el confort o l'accessibilitat, i també s'han de justificar.</p>
+  <h3 class="sub" id="a5-ex">5.2. Exemple guiat: canviar els llums</h3>
+  <div class="guiat" id="guiaLed" data-guia="Càlcul del temps de recuperació"></div>
+  <h3 class="sub" id="a5-si">5.3. Feis el vostre pressupost</h3>
+  <p class="txt">Teniu <b>5 000 000 €</b>, dels quals n'heu de reservar <b>500 000 €</b> per a imprevistos. No hi cap tot: haureu de triar.</p>
+  <div class="pres" id="labPre">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La primera fase</p>
+    <div class="prb"><div class="prb-b" id="preB"></div><p class="mini" style="margin:4px 0 0">La ratlla marca el límit de 4 500 000 €. El que queda a la dreta és la reserva.</p></div>
+    <div class="prres" id="preR" aria-live="polite"></div>
+    <div id="preT"></div>
+    <div class="grid2">
+      <div><h4 class="vidt">Compleix el plec?</h4><div class="prch" id="preC"></div></div>
+      <div><h4 class="vidt">L'imprevist de la sessió 8</h4><p style="margin:0 0 8px">No el mireu fins que el pressupost estigui fet.</p><div class="fila"><button type="button" class="boto prim" id="preI">🎲 Treu un imprevist</button><button type="button" class="boto" id="preN">Lleva'l</button></div><p class="nota" id="preIt" hidden></p></div>
+    </div>
+    <div class="fila" style="margin:12px 0 0"><button type="button" class="boto" id="preK">📋 Copia el resum</button><button type="button" class="boto" id="preZ">Torna a començar</button><span id="preKo" role="status"></span></div>
+    <p class="mini">Preus i estalvis inventats i simplificats per a la classe. El CO₂ es calcula amb 0,20 €/kWh i 0,374 kg de CO₂ per kWh. A l'oferta heu de fer els mateixos càlculs al full de càlcul.</p>
+  </div>
+  <h3 class="sub" id="a5-ju">5.4. Justificar cada despesa</h3>
+  <table class="taula apila"><thead><tr><th scope="col">Fluix</th><th scope="col">Millor</th></tr></thead><tbody>
+    <tr><td data-c="Fluix">Posam lames perquè són sostenibles.</td><td data-c="Millor">Posam lames a l'oest perquè el sol de l'horabaixa hi pega de ple. Costen 260 000 € i estalvien 16 000 € cada any.</td></tr>
+    <tr><td data-c="Fluix">Posam arbres perquè queda bonic.</td><td data-c="Millor">Posam arbres entre la parada i l'entrada perquè a la visita vàrem comprovar que no hi ha ombra en tot el camí.</td></tr></tbody></table>
+  <p class="txt">Una bona justificació té <b>una dada, un motiu i una conseqüència</b>.</p>
+  <div data-exs="e5:1-9" data-apt="5"></div>
+  <div data-feina="a5"></div>
+  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+</section>
+
+<section class="vista" id="v-a6" data-vista="a6" hidden>
+  <h2 class="sec"><span class="num">6.</span> <b>Normes</b>, IA i defensa</h2>
+  <div class="tind"><a href="#a6-no"><b>6.1</b>Una bona norma</a><a href="#a6-ia"><b>6.2</b>La IA, amb criteri</a><a href="#a6-of"><b>6.3</b>L'oferta</a><a href="#a6-de"><b>6.4</b>El ple municipal</a></div>
+  <h3 class="sub" id="a6-no">6.1. Una norma que es pugui comprovar</h3>
+  <p class="txt">«S'ha d'estalviar energia» és un bon desig, però no és una bona norma: ningú no sap si la compleix. Una norma útil respon <b>quatre preguntes</b>. Escriviu la vostra i comprovau-la:</p>
+  <div class="full1" id="labNor">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Constructor de normes</p>
+    <div class="norg" id="norC"></div>
+    <p class="def" id="norT" style="max-width:none"></p>
+    <div class="prch" id="norO" aria-live="polite"></div>
+  </div>
+  <table class="taula apila"><thead><tr><th scope="col">Fluixa</th><th scope="col">Millor</th></tr></thead><tbody>
+    <tr><td data-c="Fluixa">No s'ha d'abusar de l'aire condicionat.</td><td data-c="Millor">A l'estiu, cap planta pot refrigerar per davall de 26 °C. Un sensor per planta ho registra i les dades són públiques.</td></tr>
+    <tr><td data-c="Fluixa">Es recomana venir sense cotxe.</td><td data-c="Millor">L'aparcament es reserva a persones amb mobilitat reduïda, bicicletes i vehicles compartits. Es controla amb una barrera.</td></tr></tbody></table>
+
+  <h3 class="sub" id="a6-ia">6.2. La IA, amb criteri</h3>
+  <p class="txt">A la unitat d'intel·ligència artificial vàreu aprendre a fer bones instruccions i a contrastar les respostes. Ara la podeu fer servir com una <b>assessora</b> de l'empresa, amb tres regles:</p>
+  <ol class="claus"><li><b>Primer pensau vosaltres.</b> La IA revisa una idea que ja heu escrit.</li><li><b>Les dades i els preus surten del plec.</b> Si la IA en dona de noves, contrastau-les amb una font fiable.</li><li><b>Ho declarau.</b> Adjuntau la conversa i digueu què heu aprofitat, què heu descartat i per què.</li></ol>
+  <div class="grid3" id="iaP"></div>
+
+  <h3 class="sub" id="a6-of" style="margin-top:20px">6.3. Què ha de tenir l'oferta?</h3>
+  <p class="txt">L'oferta és <b>curta</b>: una portada i cinc parts. Es presenta damunt un alçat de l'edifici i una vista aèria, perquè s'entengui d'un cop d'ull.</p>
+  <ol class="claus"><li><b>Diagnosi</b>: els problemes principals, amb dades.</li><li><b>Usos</b>: les deu plantes i per què.</li><li><b>Façana, energia i accessos</b>: les mesures, situades al dibuix.</li><li><b>Pressupost</b>: cost, estalvi, anys i reserva.</li><li><b>Tres normes</b> i la declaració de l'ús de la IA.</li></ol>
+
+  <h3 class="sub" id="a6-de">6.4. El ple municipal</h3>
+  <p class="txt">Cada empresa té <b>5 minuts</b> i hi parla tothom. La resta de la classe fa de <b>regidors i regidores</b>: escolten, pregunten i voten amb arguments. Una bona defensa comença pel problema, mostra la proposta i acaba dient què hi guanya la ciutat.</p>
+  <div class="full1">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Assaig - Què us demanaran?</p>
+    <p class="pregr" id="regQ" aria-live="polite"></p>
+    <div class="fila" style="margin:0"><button type="button" class="boto prim" id="regB">🎲 Una altra pregunta</button><span class="mini" id="regR"></span></div>
+  </div>
+  <p class="nota"><b>El resultat del concurs no canvia la nota.</b> Guanyar és un reconeixement; el que s'avalua és la feina feta.</p>
+  <div data-exs="e6:1-9" data-apt="6"></div>
+  <div data-feina="a6"></div>
+  <div class="segapt" data-ant="a5" data-seg="glossari"></div>
+</section>
+
+<section class="vista" id="v-glossari" data-vista="glossari" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📖</span></span> <b>Glossari</b> visual</h2>
+  <p class="txt">Les paraules tècniques que has de fer servir a l'oferta i a la defensa.</p>
+  <div class="grid4" id="glos"></div>
+  <div class="segapt" data-ant="a6" data-seg="documents"></div>
+</section>
+
+<section class="vista" id="v-documents" data-vista="documents" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📁</span></span> <b>Documents</b> de l'oferta</h2>
+  <h3 class="sub">Què heu d'entregar?</h3>
+  <div class="entr" id="entr"></div>
+  <p class="mini">El professorat us donarà el plec, el llistat de preus i la fitxa de camp, i us dirà les dates d'entrega.</p>
+  <h3 class="sub">✅ Llista de comprovació de l'oferta</h3>
+  <p class="txt">Marcau el que ja compliu. Es guarda en aquest navegador.</p>
+  <div class="full1"><div class="prog-b"><i id="chB"></i></div><p class="res" id="chN" style="margin:0" aria-live="polite"></p><div class="checks" id="chL"></div>
+    <div class="fila" style="margin:0"><button type="button" class="boto" id="chR">Desmarca-ho tot</button></div></div>
+  <div class="segapt" data-ant="glossari" data-seg="avaluacio"></div>
+</section>
+
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📊</span></span> <b>Avaluació</b></h2>
+  <div class="avalua" id="curriculum" data-unitat="gegant-de-vidre"></div>
+  <div class="segapt" data-ant="documents" data-seg="inici"></div>
+</section>
+<p class="peu"><b>Tecnologia 4t d'ESO</b><br>UdP 11 - <em>El gegant de vidre: Palma 2040</em></p>
+</main>
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-gegant-de-vidre/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d, useGrouping: Math.abs(x) >= 1e4}).replace(/\./g, '\u00a0');
+
+/* ---------- KaTeX als resultats dels simuladors ---------- */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  batV: (x, y, lab, inv) => `<rect x="${x - 16}" y="${y - 14}" width="32" height="28" fill="#fff"/><path d="M${x - 18} ${inv ? y + 6 : y - 6}h36" stroke="#000" stroke-width="3"/><path d="M${x - 10} ${inv ? y - 6 : y + 6}h20" stroke="#000" stroke-width="7"/>` + SV.t(x - 26, inv ? y + 14 : y - 4, '+', {fs: 18}) + (lab ? SV.t(x - 24, y + 24, lab, {a: 'end'}) : ''),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  lamp: (x, y, on) => `${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".75"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x - 12},${y - 12}l24,24M${x + 12},${y - 12}l-24,24" stroke="#000" stroke-width="3"/>`,
+  diode: (x, y, dir, c = '#000', led) => { const s = dir === 'r' ? 1 : -1; return `<path d="M${x - 14 * s} ${y - 13}L${x + 12 * s} ${y}L${x - 14 * s} ${y + 13}Z" fill="${c === '#000' ? '#fff' : c}" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M${x + 12 * s} ${y - 14}v28" stroke="#000" stroke-width="3.5"/>` + (led ? SV.w(`M${x} ${y - 18}l10 -14M${x + 8} ${y - 20}l10 -14`, '#cc0000', 2.5) : ''); },
+  fl: (x, y, dir, lab, c = '#cc0000') => {
+    const [dx, dy] = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir];
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(dy ? x + 12 : x, dy ? y + 5 : y + 24, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+  cap: (x, y, lab, hl, lc) => `<rect x="${x - 8}" y="${y - 18}" width="16" height="36" fill="${hl ? '#f4cccc' : '#fff'}" stroke="none"/><path d="M${x - 6} ${y - 18}v36M${x + 6} ${y - 18}v36" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="4.5"/>` + (lab ? SV.t(x, y - 25, lab, {c: lc || (hl ? '#cc0000' : '#000'), fs: 14}) : ''),
+};
+
+
+/* ---------- Dades: exercicis ---------- */
+const EX = {
+  e1: {nom: "L'edifici i el concurs", l: [
+    {n: 1, e: "<p>Suposam que cada planta té 1000 m². L'edifici en té 10 i l'Ajuntament se'n reserva 4.</p><ol><li>Quants metres quadrats queden lliures?</li><li>Quin percentatge del total representen?</li></ol>", r: 'a) 6000 m² ; b) 60 %'},
+    {n: 2, e: "<p>Digues si aquestes frases del plec es poden comprovar. Si no es pot, torna-la a escriure.</p><ol><li>L'entrada ha de ser còmoda.</li><li>La rampa ha de tenir un pendent màxim del 8 %.</li><li>L'edifici ha de gastar poc.</li></ol>", r: "a) no. Per exemple: s'hi ha de poder entrar sense pujar cap graó ; b) sí ; c) no. Per exemple: ha de reduir el consum almenys un 30 %"},
+    {n: 3, e: "<p>Per què rehabilitar la torre pot ser més sostenible que esbucar-la i fer-ne una de nova? Dona'n dos motius.</p>", r: "s'aprofiten els fonaments i l'estructura, que són les parts que més materials i CO₂ necessiten ; i es generen molts menys residus"},
+  ]},
+  e2: {nom: 'Façana i clima', l: [
+    {n: 1, e: '<p>Una sala té 50 m² de vidre a l\'oest. A l\'horabaixa hi arriben 600 W/m².</p><ol><li>Quina potència entra amb vidre antic (g = 0,70)?</li><li>I amb vidre de control solar (g = 0,30)?</li><li>I si a més hi posam lames a fora, que només deixen passar una quarta part (F = 0,25)?</li></ol>', r: 'a) 21 000 W ; b) 9000 W ; c) 2250 W'},
+    {n: 2, e: "<p>Per una façana de 80 m² passa calor de fora cap a dins. A fora hi ha 34 °C i a dins, 24 °C.</p><ol><li>Calcula la calor amb vidre simple, U = 5,7 W/(m² K).</li><li>I amb vidre doble de control solar, U = 1,3 W/(m² K).</li><li>Quin percentatge s'estalvia?</li></ol>", r: 'a) 4560 W ; b) 1040 W ; c) 77,2 %'},
+    {n: 3, e: '<p>Classifica cada mesura com a passiva o activa.</p><ol><li>Lames a la façana oest.</li><li>Bomba de calor.</li><li>Obrir finestres de nit.</li><li>Plaques solars.</li></ol>', r: 'a) passiva ; b) activa ; c) passiva, si s\'obren sense motors ni ventiladors ; d) activa'},
+    {n: 4, e: "<p>Una empresa proposa posar cortines a dins de totes les plantes, perquè són barates. Quin inconvenient hi veus? Què li proposaries?</p>", r: 'la cortina atura el sol quan ja ha travessat el vidre i la calor queda a dins. És millor una protecció exterior, com unes lames'},
+  ]},
+  e3: {nom: 'Arribar-hi', l: [
+    {n: 1, e: "<p>L'institut és a 3 km de l'edifici.</p><ol><li>Quant tardes a peu, a 4,5 km/h?</li><li>I amb bicicleta, a 15 km/h?</li></ol>", r: 'a) 40 minuts ; b) 12 minuts'},
+    {n: 2, e: '<p>Una persona viu a 3 km i hi va i torna cada dia. Quant CO₂e emet si va tota sola en cotxe (229 g/km)? I si va amb autobús (80 g/km)? Quant s\'estalvia?</p>', r: 'cotxe: 1374 g ; autobús: 480 g ; s\'estalvien 894 g cada dia'},
+    {n: 3, e: '<p>Dels 800 visitants, el 40 % hi va en cotxe, amb 2 persones a cada un. Cada cotxe necessita 25 m² d\'aparcament.</p><ol><li>Quants cotxes hi ha?</li><li>Quina superfície ocupen?</li></ol>', r: 'a) 160 cotxes ; b) 4000 m²'},
+    {n: 4, e: "<p>Per entrar a l'edifici s'han de pujar 45 cm. Quina llargada mínima ha de tenir una rampa d'un sol tram amb un pendent del 8 %? Cap en el tram de 3 m a menys de 6 m?</p>", r: '5,63 m. Sí, hi cap'},
+  ]},
+  e4: {nom: 'Per a qui serà', l: [
+    {n: 1, e: "<p>Digues quina necessitat pot haver-hi darrere de cada petició i proposa un ús.</p><ol><li>«A ca meva no hi ha manera d'estudiar.»</li><li>«El meu padrí no se'n surt amb el mòbil del banc.»</li><li>«L'associació assaja en un garatge.»</li></ol>", r: "resposta oberta. Per exemple: a) un lloc tranquil i gratuït: sala d'estudi amb horari ampli ; b) ajuda digital: escola digital amb voluntariat ; c) un espai compartit: casa d'entitats amb sala insonoritzada"},
+    {n: 2, e: "<p>Quins d'aquests espais són una comunitat oberta? Justifica-ho.</p><ol><li>Una botiga que repara mòbils.</li><li>Un taller on voluntaris ensenyen a reparar i publiquen les guies.</li><li>Un grup que millora el mapa d'accessibilitat del barri i el comparteix.</li></ol>", r: 'a) no: és un servei de pagament ; b) sí: tothom hi pot participar i el resultat es comparteix ; c) sí, pel mateix motiu'},
+    {n: 3, e: "<p>A quina altura posaries una biblioteca infantil, les oficines municipals i un mirador? Per què?</p>", r: "resposta oberta. Per exemple: la biblioteca a baix, perquè hi entra molta gent i famílies amb cotxets ; les oficines al mig ; i el mirador a dalt, obert a tothom"},
+  ]},
+  e5: {nom: 'Pressupost', l: [
+    {n: 1, e: '<p>Una empresa proposa dues façanes amb lames (260 000 € i 16 000 €/any d\'estalvi cada una), una bomba de calor (600 000 € i 48 000 €/any), dos camps de plaques (55 000 € i 15 000 €/any cada un) i els accessos sense barreres (80 000 €).</p><ol><li>Quin és el cost total?</li><li>Quant s\'estalvia cada any?</li><li>En quants anys es recupera?</li></ol>', r: 'a) 1 310 000 € ; b) 110 000 € cada any ; c) 11,9 anys'},
+    {n: 2, e: "<p>L'empresa ha decidit canviar els vidres de les 10 plantes, a 220 000 € cada una. El proveïdor apuja el preu un 15 %.</p><ol><li>Quant costa de més?</li><li>Hi ha prou amb la reserva de 500 000 €? Quant en queda?</li></ol>", r: 'a) 330 000 € ; b) sí, en queden 170 000 €'},
+    {n: 3, e: "<p>Unes mesures estalvien 110 000 € cada any. El kWh costa 0,20 € i emet 0,374 kg de CO₂.</p><ol><li>Quants kWh s'estalvien?</li><li>Quantes tones de CO₂ es deixen d'emetre?</li></ol>", r: 'a) 550 000 kWh ; b) 205,7 t cada any'},
+    {n: 4, e: '<p>Amb 80 000 € podeu fer els accessos sense barreres, que no estalvien res, o posar un camp de plaques i un aparcament de bicicletes. Què triaries primer? Per què?</p>', r: "resposta oberta, però amb el plec a la mà: els accessos sense barreres són obligatoris i, a més, un dret. L'estalvi no és l'únic criteri"},
+  ]},
+  e6: {nom: 'Normes i defensa', l: [
+    {n: 1, e: "<p>Torna a escriure cada norma perquè es pugui comprovar.</p><ol><li>No s'han de deixar els llums encesos.</li><li>S'ha de reciclar.</li></ol>", r: "resposta oberta. Per exemple: a) els llums de cada planta s'apaguen sols quan fa 10 minuts que no hi ha ningú; ho controla un sensor de presència ; b) cada planta separa cinc fraccions i es revisa un pic cada setmana amb una llista"},
+    {n: 2, e: "<p>La IA us diu que un vidre costa 90 €/m², però al plec hi ha un altre preu. Què feis?</p>", r: "empram el preu del plec, perquè és igual per a totes les empreses. Podem anotar la diferència a la declaració d'ús de la IA"},
+    {n: 3, e: "<p>Reparteix els 5 minuts de la defensa entre quatre persones i cinc parts: problema, usos, mesures, pressupost i normes.</p>", r: 'resposta oberta. Per exemple: problema, 45 s ; usos, 60 s ; mesures, 90 s ; pressupost, 60 s ; normes i tancament, 45 s. En total, 300 s'},
+  ]},
+};
+
+Object.values(EX).forEach(b => b.l.forEach(x => { x.e = x.e.replace(/(\d) (kWh|kW|kg|km|cm|m|g|L|W|h|°C|%|€)(?![\wàèéíòóú])/g, '$1\u00a0$2'); }));
+
+const CAMI = [['a1', 'El concurs', "L'edifici, el plec i l'empresa"], ['a2', 'Façana i clima', 'Sol, vidre, ombra i aïllament'], ['a3', 'Arribar-hi', 'Transport, espai i accessos'], ['a4', 'Per a qui?', 'Usos i comunitats obertes'], ['a5', 'Pressupost', 'Cost, estalvi i reserva'], ['a6', 'Normes i defensa', 'Normes, IA i ple municipal']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'glossari', 'documents', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. El concurs', a2: '2. Façana i clima', a3: '3. Arribar-hi', a4: '4. Per a qui?', a5: '5. Pressupost', a6: '6. Normes i defensa', glossari: 'Glossari visual', documents: 'Documents', avaluacio: 'Avaluació'};
+
+/* ---------- Navegació ---------- */
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Figures ampliades ---------- */
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.fotos3 img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rangs] = d.dataset.exs.split(':');
+  const R = rangs.split(',').map(r => { const [a, b] = r.split('-').map(Number); return [a, b === undefined ? a : b]; });
+  const B = EX[bloc];
+  const sel = B.l.filter(x => R.some(([a, b]) => x.n >= a && x.n <= b));
+  const h = sel.map(x => {
+    const id = `${bloc}-${String(x.n).replace('.', '_')}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.lab || x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><div class="r" hidden><b>R:</b> ${x.r}</div></div></li>`;
+  }).join('');
+  const tit = d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt ? B.nom + '' + ' - ' : ''}${sel.length} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+const premut = (bs, t) => bs.forEach(b => b.setAttribute('aria-pressed', b === t));
+
+const tria = (sel, attr, f) => $$(sel).forEach(b => b.addEventListener('click', () => { premut($$(sel), b); f(b.dataset[attr]); }));
+const llisca = (ids, f) => { ids.forEach(i => $(i).addEventListener('input', f)); f(); };
+const rad = g => g * Math.PI / 180;
+const V = '#cc0000', VD = '#38761d', GR = '#595959';
+/* Fletxa recta entre dos punts */
+const fl = (x1, y1, x2, y2, c, w = 6) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 8 + w * 1.2, bx = x2 - h * Math.cos(a), by = y2 - h * Math.sin(a), s = 4 + w * .9, dx = s * Math.sin(a), dy = -s * Math.cos(a), f = v => v.toFixed(1); return `<path d="M${f(x1)} ${f(y1)}L${f(bx)} ${f(by)}" stroke="${c}" stroke-width="${w}"/><path d="M${f(bx + dx)} ${f(by + dy)}L${f(x2)} ${f(y2)}L${f(bx - dx)} ${f(by - dy)}Z" fill="${c}"/>`; };
+const rc = (x, y, w, h, f, s = '#000', sw = 2.5) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const emo = (x, y, e, fs) => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle">${e}</text>`;
+const sol = (x, y, r = 20) => { let h = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; h += `M${(x + (r + 5) * Math.cos(a)).toFixed(1)} ${(y + (r + 5) * Math.sin(a)).toFixed(1)}L${(x + (r + 13) * Math.cos(a)).toFixed(1)} ${(y + (r + 13) * Math.sin(a)).toFixed(1)}`; } return `<path d="${h}" stroke="#f1c232" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffd966" stroke="#000" stroke-width="2.5"/>`; };
+const val = i => +$(i).value;
+const surt = (i, t) => { $(i + 'o').textContent = t; };
+const plural = (n, a, b) => `${num(n)} ${n === 1 ? a : b}`;
+/* Pes en g o kg segons la mida */
+const massa = g => g >= 1000 ? num(g / 1000, 2) + ' kg' : num(g, 0) + ' g';
+
+
+
+/* ---------- Emmagatzematge del navegador ---------- */
+const desa = (k, v) => { try { localStorage.setItem('gegant-' + k, JSON.stringify(v)); } catch (e) { /* sense emmagatzematge */ } };
+const llegeix = (k, z) => { try { const v = JSON.parse(localStorage.getItem('gegant-' + k)); return v ?? z; } catch (e) { return z; } };
+const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const milers = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const euros = x => milers(x) + '\u00a0€';
+const check = l => l.map(([ok, t]) => `<p class="${ok ? 'si' : 'no'}">${ok ? '✔' : '✘'} ${t}</p>`).join('');
+
+/* ---------- Feina de l'empresa ---------- */
+const FEINA = {
+  a1: ["Tenim nom d'empresa i quatre responsables", 'Hem llegit el plec sencer', "Sabem què és obligatori i què podem triar", 'Hem escrit els problemes principals'],
+  a2: ["Sabem l'orientació de cada façana", 'Hem triat almenys una mesura passiva', 'Podem explicar els canvis de la façana', "L'edifici continua sent recognoscible"],
+  a3: ["Hem mirat la distància real en un mapa", "Tenim una proposta per anar-hi sense cotxe", "L'itinerari no té cap barrera", 'Hem pensat en l\'ombra del camí'],
+  a4: ['Hem recollit les vuit opinions', 'Hi ha quatre plantes municipals', 'Hi ha una comunitat oberta', "Hem escrit el motiu de l'acord"],
+  a5: ['El full de càlcul té fórmules', 'Queda un 10 % de reserva', 'Hem calculat els anys de recuperació', 'Cada despesa té una dada i un motiu'],
+  a6: ['Tenim tres normes comprovables', "Hem declarat l'ús de la IA", "L'informe individual està fet", 'Hem assajat la defensa amb cronòmetre'],
+};
+$$('[data-feina]').forEach(d => {
+  const k = d.dataset.feina; d.className = 'feina';
+  d.innerHTML = `<h3>🏛️ Ara, a la vostra oferta</h3><div>${FEINA[k].map((t, i) => `<label><input type="checkbox" data-f="${k}-${i}"${llegeix('feina', {})[k + '-' + i] ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  d.addEventListener('change', e => { const T = llegeix('feina', {}); if (e.target.checked) T[e.target.dataset.f] = 1; else delete T[e.target.dataset.f]; desa('feina', T); });
+});
+
+/* ---------- 1. Diagnosi ---------- */
+(() => {
+  const R = [
+    ['Façana de vidre', "Tot el volum és de vidre i no té cap protecció per fora. El sol hi entra i escalfa les plantes.", 'Pregunta: quina orientació en rep més, i a quina hora?', 250, 120],
+    ['Coberta desaprofitada', 'La coberta rep sol tot el dia, però no produeix energia ni la pot visitar ningú.', 'Pregunta: hi posam plaques, plantes, un mirador o una mica de tot?', 300, 40],
+    ['Plantes buides', "Són plantes grans i sense parets. És un avantatge, però sense un ús clar l'edifici tornaria a quedar buit.", 'Pregunta: qui necessita espai a Palma?', 330, 190],
+    ['Instal·lacions antigues', "Els llums i la climatització són d'un altre temps. Encara que funcionassin, gastarien molt.", 'Pregunta: què convé canviar primer?', 250, 250],
+    ['Entrada i accessos', "Un graó, una porta pesada o una voravia estreta poden deixar gent a fora.", "Pregunta: hi pot arribar tota sola una persona amb cadira de rodes?", 262, 322],
+    ['Entorn sense ombra', "Entre la ciutat i la mar hi ha molt d'asfalt i trànsit. A l'estiu, caminar-hi és feixuc.", 'Pregunta: per on hi arribaria la gent a peu?', 90, 318],
+  ];
+  let k = 0;
+  let base = '<rect width="520" height="380" fill="#dcecf7"/><path d="M0 268H520V300H0Z" fill="#5f9fc4"/><path d="M0 298H520V380H0Z" fill="#d9d2c5"/><path d="M0 340H520V372H0Z" fill="#8a8a8a"/><path d="M0 356H520" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>' + sol(70, 62, 24);
+  base += '<path d="M392 236H520V326H392Z" fill="#efe9dc" stroke="#000" stroke-width="2.5"/><path d="M392 256H520M392 276H520M392 296H520" stroke="#999" stroke-width="2"/><path d="M0 282H120V326H0Z" fill="#e9dcc5" stroke="#000" stroke-width="2.5"/>';
+  base += '<path d="M206 52H360V306H206Z" fill="#b0713a" stroke="#000" stroke-width="3.5"/><path d="M360 52L384 66V306H360Z" fill="#7d4c22" stroke="#000" stroke-width="3" stroke-linejoin="round"/>';
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 8; j++) base += `<rect x="${210 + j * 18.7}" y="${57 + i * 25}" width="16" height="19" fill="${(i * 7 + j * 3) % 5 ? '#c98a4f' : '#e3b27c'}"/>`;
+  base += '<path d="M222 306H344V328H222Z" fill="#5b3a1c" stroke="#000" stroke-width="3"/><path d="M200 330H366" stroke="#000" stroke-width="4"/>';
+  function pinta() {
+    $('#svgDia').innerHTML = base + R.map(([, , , x, y], i) => `<g data-i="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${i === k ? 20 : 16}" fill="${i === k ? '#ffd966' : V}" stroke="#000" stroke-width="2.5"/>${SV.t(x, y + 6, i + 1, {fs: 17, c: i === k ? '#000' : '#fff'})}</g>`).join('');
+    $('#diaB').innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}" aria-label="${r[0]}">${i + 1}</button>`).join('');
+    $('#diaT').textContent = `${k + 1}. ${R[k][0]}`; $('#diaD').textContent = R[k][1]; $('#diaE').textContent = R[k][2];
+  }
+  $('#labDia').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const f = e.target.closest('button'); k = +b.dataset.i; pinta(); if (f) $$('#diaB button')[k].focus(); } }); pinta();
+})();
+
+/* ---------- 2. Façana al sol: radiació amb cel clar a 39,57° N ---------- */
+(() => {
+  const L = rad(39.57);
+  function rebuda(dec, h, or) {
+    const d = rad(dec), w = rad((h - 12) * 15), sa = Math.sin(L) * Math.sin(d) + Math.cos(L) * Math.cos(d) * Math.cos(w);
+    if (sa < .03) return 0;
+    const alt = Math.asin(sa), az = Math.atan2(Math.sin(w), Math.cos(w) * Math.sin(L) - Math.tan(d) * Math.cos(L));
+    const dni = 1353 * Math.pow(.7, Math.pow(1 / sa, .678));
+    return Math.max(0, dni * Math.cos(alt) * Math.cos(az - rad(or))) + .06 * dni + .1 * dni * sa;
+  }
+  const f = () => {
+    const or = +$('#facO').value, dec = +$('#facM').value, g = +$('#facV').value, p = +$('#facP').value, h = val('#facH');
+    surt('#facH', h + ' h');
+    const kw = x => rebuda(dec, x, or) * 100 * g * p / 1000, ref = x => rebuda(dec, x, or) * 100 * .7 / 1000;
+    const X0 = 52, Y0 = 300, kx = 27, ky = 4.3; let s = '';
+    [0, 20, 40, 60].forEach(v => s += `<path d="M${X0} ${Y0 - v * ky}H470" stroke="#d9d9d9" stroke-width="1.5"/>` + SV.t(X0 - 8, Y0 - v * ky + 5, v, {fs: 13, fw: 400, a: 'end'}));
+    let dia = 0, dref = 0;
+    for (let x = 5; x <= 19; x++) { const a = ref(x), b = kw(x), px = X0 + 8 + (x - 5) * kx; dia += b; dref += a; s += rc(px, Y0 - a * ky, 21, a * ky, '#f3f3f3', '#999', 1.5) + rc(px, Y0 - b * ky, 21, b * ky, x === h ? V : '#ea9999', '#000', 1.5) + (x % 2 ? SV.t(px + 10, Y0 + 18, x, {fs: 13, fw: x === h ? 700 : 400}) : ''); }
+    $('#svgFac').innerHTML = SV.t(X0, 22, 'kW que entren per la façana', {a: 'start', fs: 14}) + s + SV.w(`M${X0} 34V${Y0}H470`, '#000', 3) + SV.t(260, 342, 'Hora solar. En gris, vidre antic sense protecció', {fs: 13.5, fw: 400});
+    const n = Math.round(kw(h));
+    $('#facOut').innerHTML = `A les <b>${h} h</b> entren <b>${num(kw(h), 1)} kW</b>: com ${n === 1 ? '1 estufa' : `${n} estufes`} de 1000 W ${n === 1 ? 'encesa' : 'enceses'}.<br>En tot el dia: <b>${milers(dia)} kWh</b>. ` + (dia < dref * .99 ? `<b class="mes">✔ Un ${num(100 - dia / dref * 100, 0)} % menys que amb el vidre antic.</b>` : 'És el pitjor cas. Prova un altre vidre o una protecció.');
+  };
+  ['#facO', '#facM', '#facV', '#facP'].forEach(i => $(i).addEventListener('change', f)); $('#facH').addEventListener('input', f); f();
+})();
+
+/* ---------- 3. Compara el trajecte ---------- */
+llisca(['#comD', '#comO'], () => {
+  const D = val('#comD'), O = val('#comO'); surt('#comD', num(D, 1) + ' km'); surt('#comO', O);
+  const T = [['🚶', 'A peu', D / 4.5 * 60, 0], ['🚲', 'Bicicleta', D / 15 * 60, 0], ['🚌', 'Autobús', D / 15 * 60 + 6, 80 * D], ['🚗', 'Cotxe', D / 20 * 60 + 8, 229 / O * D]];
+  const mt = Math.max(...T.map(t => t[2])), mg = Math.max(...T.map(t => t[3]), 1); let h = SV.t(196, 24, 'Temps', {fs: 15, a: 'middle'}) + SV.t(384, 24, 'CO₂e per persona', {fs: 15, a: 'middle'});
+  T.forEach(([e, n, t, g], i) => { const y = 42 + i * 70; h += emo(24, y + 32, e, 26) + SV.t(44, y + 54, n, {fs: 13, a: 'start', fw: 400}) + rc(118, y, Math.max(3, t / mt * 100), 34, '#f1c232') + SV.t(124 + t / mt * 100, y + 23, num(t, 0) + ' min', {fs: 14, a: 'start'}) + (g ? rc(306, y, g / mg * 92, 34, i === 3 ? V : '#ea9999') : '') + SV.t(312 + g / mg * 92, y + 23, massa(g), {fs: 14, a: 'start', c: g ? '#000' : '#274e13'}); });
+  $('#svgCom').innerHTML = h + '<path d="M118 34V300M306 34V300" stroke="#000" stroke-width="3"/>';
+  const r = [...T].sort((a, b) => a[2] - b[2])[0], b = T[1][2], c = T[3][2];
+  $('#comOut').innerHTML = `El més ràpid: <b>${r[1].toLowerCase()}</b>, uns ${num(r[2], 0)} minuts.<br>` + (b <= c ? `Fins aquí, la bicicleta arriba <b>abans que el cotxe</b>, perquè no ha de cercar aparcament.` : `El cotxe guanya ${num(c - b, 0) === '0' ? 'per molt poc' : num(b - c, 0) + ' minuts'} a la bicicleta, però emet <b>${massa(T[3][3])}</b> per persona.`);
+});
+
+/* ---------- 3. Un dia a l'edifici ---------- */
+(() => {
+  const ids = ['#dieP', '#dieB', '#dieA'];
+  const f = e => {
+    if (e && e.target) { const altres = ids.filter(i => i !== '#' + e.target.id).reduce((s, i) => s + val(i), 0); if (val('#' + e.target.id) + altres > 100) e.target.value = 100 - altres; }
+    const [p, b, a] = ids.map(val), c = 100 - p - b - a, N = 800; ids.forEach((i, j) => surt(i, [p, b, a][j] + ' %')); $('#dieC').textContent = c + ' %';
+    const cot = Math.ceil(N * c / 100 / 1.6), bic = N * b / 100, m = cot * 25 + bic * 2, kg = (cot * 229 + N * a / 100 * 80) * 8 / 1000;
+    let h = SV.t(20, 24, `Aparcament: ${milers(m)} m²`, {a: 'start', fs: 17}), n = Math.ceil(cot / 5);
+    h += '<rect x="20" y="36" width="440" height="176" fill="#8a8a8a" stroke="#000" stroke-width="3"/>';
+    for (let i = 0; i < n; i++) { const x = 28 + (i % 20) * 21.4, y = 44 + Math.floor(i / 20) * 33; h += `<rect x="${x}" y="${y}" width="16" height="26" rx="4" fill="${V}" stroke="#000" stroke-width="1.5"/><rect x="${x + 3}" y="${y + 6}" width="10" height="6" fill="#dcecf7"/>`; }
+    h += SV.t(20, 232, 'Cada dibuix són 5 cotxes', {a: 'start', fs: 13, fw: 400});
+    let x = 20; [[p, '#93c47d', '🚶'], [b, '#6fa8dc', '🚲'], [a, '#ffd966', '🚌'], [c, '#e06666', '🚗']].forEach(([v, k, e]) => { const w = v * 4.4; if (v) h += rc(x, 250, w, 44, k) + (v >= 8 ? emo(x + w / 2, 280, e, 22) : ''); x += w; });
+    $('#svgDie').innerHTML = h + SV.t(240, 318, 'Com hi arriben les 800 persones?', {fs: 14, fw: 400});
+    $('#dieOut').innerHTML = `<b>${cot}</b> cotxes i <b>${bic}</b> bicicletes.<br>CO₂e: <b>${milers(kg)} kg</b> cada dia.<br>` + (c > 50 ? '✘ Més de la meitat hi va en cotxe. Què hauria de canviar perquè triassin una altra opció?' : c > 20 ? "Vas per bon camí. Pensa què fa falta perquè sigui real: carril bici, freqüència d'autobusos..." : '<b class="mes">✔ Queda molt d\'espai lliure per a arbres i places.</b>');
+  };
+  ids.forEach(i => $(i).addEventListener('input', f)); f();
+})();
+
+/* ---------- 4. Les deu plantes ---------- */
+(() => {
+  const U = [['Oficines municipals', '#9fc5e8', '🏛️', 0], ['Taller obert', '#f6b26b', '🔧', 1], ["Casa d'entitats", '#ffd966', '🤝', 1], ['Escola digital', '#b4a7d6', '💻', 1], ['Biblioteca i estudi', '#93c47d', '📚', 0], ['Espai jove', '#ea9999', '🎧', 0], ['Gent gran', '#d5a6bd', '🌻', 0], ['Sala de cultura', '#76a5af', '🎭', 0], ['Empreses noves', '#bdbdbd', '💡', 0], ['Mirador i cafè', '#e6c896', '🌅', 0]];
+  let P = llegeix('plantes', null), a = 0; if (!Array.isArray(P) || P.length !== 10) P = Array(10).fill(-1);
+  $('#plaU').innerHTML = U.map((u, i) => `<button type="button" data-u="${i}" aria-pressed="${!i}"><i style="background:${u[1]}"></i>${u[0]}</button>`).join('');
+  function pinta(focus) {
+    let h = '<rect width="480" height="470" fill="#eaf4fb"/><path d="M0 436H480V470H0Z" fill="#d9d2c5"/>';
+    for (let n = 10; n >= 1; n--) { const i = n - 1, y = 14 + (10 - n) * 38, u = U[P[i]]; h += `<g class="planta" data-p="${i}" tabindex="0" role="button" aria-label="Planta ${n}: ${u ? u[0] : 'buida'}"><rect x="96" y="${y}" width="312" height="35" fill="${u ? u[1] : '#fff'}" stroke="#000" stroke-width="2.5"/>${SV.t(82, y + 24, n, {a: 'end', fs: 16})}${u ? emo(120, y + 25, u[2], 19) : ''}${SV.t(u ? 142 : 252, y + 24, u ? u[0] : 'Toca per triar', {a: u ? 'start' : 'middle', fs: 15.5, fw: u ? 700 : 400, c: u ? '#000' : '#666'})}</g>`; }
+    $('#svgPla').innerHTML = h + '<rect x="96" y="394" width="312" height="42" fill="#b0713a" stroke="#000" stroke-width="2.5"/>' + SV.t(252, 421, 'Planta baixa: entrada oberta a tothom', {fs: 14.5, c: '#fff'});
+    const m = P.filter(x => x === 0).length, b = P.filter(x => x < 0).length, com = P.filter(x => U[x] && U[x][3]).length, d = new Set(P.filter(x => x > 0)).size;
+    $('#plaOut').innerHTML = `<div class="prch">${check([[m === 4, `Oficines municipals: ${m} de 4`], [com > 0, com ? `Comunitat oberta: ${com} ${com === 1 ? 'planta' : 'plantes'}` : 'Falta una comunitat oberta'], [!b, b ? `Queden ${b} plantes buides` : 'Totes les plantes tenen ús'], [d >= 3, `Usos diferents, a més de les oficines: ${d} (mínim recomanat: 3)`]])}</div>`;
+    desa('plantes', P); if (focus !== undefined) $(`[data-p="${focus}"]`).focus({preventScroll: true});
+  }
+  $('#plaU').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { a = +b.dataset.u; premut($$('#plaU button'), b); } });
+  const posa = (e, f) => { const g = e.target.closest('[data-p]'); if (!g) return; const i = +g.dataset.p; P[i] = P[i] === a ? -1 : a; pinta(f ? i : undefined); };
+  $('#svgPla').addEventListener('click', posa); $('#svgPla').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); posa(e, 1); } });
+  $('#plaZ').addEventListener('click', () => { P = Array(10).fill(-1); pinta(); }); pinta();
+})();
+
+/* ---------- 5. Pressupost ---------- */
+(() => {
+  /* grup, nom, unitat, màxim, cost, estalvi anual */
+  const M = [
+    ['Façana', 'Vidre de control solar', 'per planta', 10, 220000, 9000], ['Façana', 'Lames exteriors', 'per façana', 3, 260000, 16000], ['Façana', 'Terrasses amb vegetació', 'per planta', 4, 90000, 2000],
+    ['Clima i energia', 'Ventilació nocturna', 'tot l\'edifici', 1, 150000, 14000], ['Clima i energia', 'Bomba de calor eficient', 'tot l\'edifici', 1, 600000, 48000], ['Clima i energia', 'Llums LED i sensors', 'per planta', 10, 25000, 3500], ['Clima i energia', 'Plaques solars', 'camp de 50 kW', 3, 55000, 15000], ['Clima i energia', 'Coberta verda', 'tota la coberta', 1, 110000, 2500],
+    ['Accessos i entorn', 'Accessos sense barreres', 'obligatori', 1, 80000, 0], ['Accessos i entorn', 'Carril bici', 'tram de 500 m', 2, 150000, 0], ['Accessos i entorn', 'Aparcament de bicicletes cobert', 'unitat', 1, 40000, 0], ['Accessos i entorn', "Parada d'autobús amb ombra", 'unitat', 1, 60000, 0], ['Accessos i entorn', 'Arbres i ombra', 'grup de 20', 4, 35000, 0], ['Accessos i entorn', 'Carregadors elèctrics', 'grup de 4', 3, 30000, 0]];
+  const T = 5e6, LIM = 4.5e6;
+  let Q = llegeix('pressupost', null), im = llegeix('imprevist', -1); if (!Array.isArray(Q) || Q.length !== M.length) Q = M.map(() => 0);
+  const I = [
+    ['El vidre i les lames pugen un 15 %.', () => (Q[0] * M[0][4] + Q[1] * M[1][4]) * .15, () => true],
+    ['', () => 280000, () => true],
+    ['La ciutadania vol conservar la façana original almenys a 3 plantes. Hi podeu canviar els vidres de 7 com a màxim.', () => 0, () => Q[0] <= 7],
+    ["Hi haurà més visitants del que es preveia. Cal ampliar els lavabos i l'ascensor, que costa 350 000 €.", () => 350000, () => true]];
+  I[1][0] = "En revisar l'estructura surten danys per la humitat de la mar. Reparar-los costa 280 000 €.";
+  $('#preT').innerHTML = M.map((m, i) => `${!i || M[i - 1][0] !== m[0] ? `<div class="prg">${m[0]}</div>` : ''}<div class="prl" data-l="${i}"><div><b>${m[1]}</b><small>${euros(m[4])} ${m[2] === 'obligatori' ? '- obligatori' : '- ' + m[2]}</small></div><div class="stp"><button type="button" data-d="-1" aria-label="Lleva ${m[1]}">−</button><b></b><button type="button" data-d="1" aria-label="Afegeix ${m[1]}">+</button></div><div class="r" data-c></div><div class="r" data-e></div></div>`).join('');
+  const tot = k => M.reduce((s, m, i) => s + m[k] * Q[i], 0);
+  function pinta() {
+    const C = tot(4), E = tot(5), x = I[im], extra = x ? x[1]() : 0;
+    $$('#preT .prl').forEach((l, i) => { l.classList.toggle('on', Q[i] > 0); l.querySelector('.stp b').textContent = `${Q[i]} de ${M[i][3]}`; const [a, b] = l.querySelectorAll('button'); a.disabled = !Q[i]; b.disabled = Q[i] >= M[i][3]; l.querySelector('[data-c]').textContent = Q[i] ? euros(Q[i] * M[i][4]) : ''; l.querySelector('[data-e]').textContent = Q[i] && M[i][5] ? 'estalvia ' + euros(Q[i] * M[i][5]) + '/any' : ''; });
+    $('#preB').innerHTML = `<i class="${C > LIM ? 'pas' : ''}" style="width:${Math.min(100, C / T * 100)}%"></i><u></u>`;
+    $('#preR').innerHTML = [[euros(C), 'Cost total'], [euros(T - C), 'Queden de 5 milions'], [E ? num(C / E, 1) + ' anys' : '-', "Per recuperar-ho, amb " + euros(E) + ' a l\'any'], [num(E / .2 * .374 / 1000, 0) + ' t', 'CO₂ evitat cada any']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    const L = [[C <= LIM, C <= LIM ? `Reserva guardada: ${euros(T - C)}` : `Us passau del límit de ${euros(C - LIM)}`], [Q[8] > 0, 'Accessos sense barreres'], [Q[0] + Q[1] + Q[2] + Q[3] > 0, 'Almenys una mesura bioclimàtica'], [Q[4] + Q[5] + Q[6] > 0, "Almenys una mesura d'energia"], [Q[9] + Q[10] + Q[11] > 0, 'Almenys una mesura per anar-hi sense cotxe']];
+    $('#preC').innerHTML = check(L);
+    $('#preIt').hidden = !x;
+    if (x) { const cap = C + extra <= T, ok = x[2](), t = Math.max(0, C + extra - T); $('#preIt').className = 'nota ' + (cap && ok ? 'ok' : 'ko'); $('#preIt').innerHTML = `${x[0]}<br>${extra ? `Us costa ${euros(extra)}. ` : ''}${!ok ? `✘ Ara en teniu ${Q[0]}: n'heu de llevar ${Q[0] - 7}.` : cap ? `✔ Ho podeu assumir. Us quedarien ${euros(T - C - extra)}.` : `✘ Us falten ${euros(t)}. Què llevau?`}`; }
+    desa('pressupost', Q); desa('imprevist', im);
+  }
+  $('#preT').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('[data-l]').dataset.l; Q[i] = Math.min(M[i][3], Math.max(0, Q[i] + +b.dataset.d)); pinta(); });
+  $('#preI').addEventListener('click', () => { let n; do n = Math.floor(Math.random() * I.length); while (n === im); im = n; pinta(); });
+  $('#preN').addEventListener('click', () => { im = -1; pinta(); });
+  $('#preZ').addEventListener('click', () => { Q = M.map(() => 0); im = -1; pinta(); });
+  $('#preK').addEventListener('click', async () => {
+    const C = tot(4), E = tot(5), t = ['Mesura\tQuantitat\tCost (€)\tEstalvi (€/any)', ...M.map((m, i) => Q[i] ? `${m[1]}\t${Q[i]}\t${Q[i] * m[4]}\t${Q[i] * m[5]}` : '').filter(Boolean), `Total\t\t${C}\t${E}`].join('\n');
+    try { await navigator.clipboard.writeText(t); $('#preKo').textContent = '✔ Copiat. Aferrau-ho al full de càlcul.'; } catch (e) { $('#preKo').textContent = "No s'ha pogut copiar en aquest navegador."; }
+  });
+  pinta();
+})();
+
+/* ---------- 6. Constructor de normes ---------- */
+(() => {
+  const C = [['Què s\'ha de fer?', 'La refrigeració no pot baixar de 26 °C'], ['Qui ho ha de complir?', "totes les plantes de l'edifici"], ['Com es comprova?', 'un sensor per planta que registra la temperatura cada hora'], ['Què passa si no es compleix?', "s'avisa el responsable i, al tercer avís, la planta perd el control de l'aparell"]];
+  let D = llegeix('norma', []); if (!Array.isArray(D)) D = [];
+  $('#norC').innerHTML = C.map(([q, p], i) => `<label>${q}<textarea rows="2" maxlength="220" data-i="${i}" placeholder="Per exemple: ${p}"></textarea></label>`).join('');
+  const T = $$('#norC textarea'); T.forEach((t, i) => { t.value = typeof D[i] === 'string' ? D[i] : ''; });
+  const VAGUES = /\b(intentar|procurar|recomana|si es pot|poc|molt|massa|adequad\w*|correctament|responsable)\b/i;
+  function pinta() {
+    const v = T.map(t => t.value.trim()), ple = v.some(Boolean);
+    $('#norT').innerHTML = ple ? `<b>${esc(v[0] || '...')}</b>. S'aplica a: ${esc(v[1] || '...')}. Es comprova amb: ${esc(v[2] || '...')}. Si no es compleix: ${esc(v[3] || '...')}.` : 'Aquí sortirà la vostra norma sencera.';
+    $('#norO').innerHTML = check([[v.every(x => x.length > 3), 'Respon les quatre preguntes'], [/\d/.test(v[0] + v[2]), 'Té una xifra: una mesura, un horari o una quantitat'], [ple && !VAGUES.test(v[0]), 'Evita paraules vagues, com «intentar», «poc» o «massa»']]);
+  }
+  T.forEach(t => t.addEventListener('input', () => { desa('norma', T.map(x => x.value)); pinta(); })); pinta();
+})();
+$('#iaP').innerHTML = [
+  ['Per revisar la diagnosi', "Som una empresa que vol rehabilitar una torre de vidre a Palma. Aquests són els problemes que hem trobat: [...]. No ens donis solucions. Fes-nos tres preguntes sobre coses que potser no hem mirat."],
+  ['Per trobar punts febles', "Aquesta és una norma d'ús que proposam: [...]. Fes de persona que se la vol saltar i digues-nos dues maneres de fer-ho. Després, espera que la corregim nosaltres."],
+  ['Per assajar la defensa', "Fes de regidora exigent. Aquesta és la nostra oferta: [...]. Fes-nos preguntes d'una en una, espera la resposta i digues-nos si hem donat dades."],
+].map(([t, x]) => `<div class="targ"><h4>${t}</h4><div class="cos"><blockquote>«${x}»</blockquote></div></div>`).join('');
+(() => {
+  const Q = [["Per què heu començat per aquesta mesura i no per una altra?", 'Pressupost'], ["A l'estiu, a les cinc de l'horabaixa, què passa a la façana oest?", 'Bioclimàtica'], ["Com hi arribarà una persona amb cadira de rodes des de la parada d'autobús?", 'Mobilitat'], ['Qui obrirà i tancarà la planta de la comunitat oberta?', 'Usos'], ["Si l'energia puja de preu, el vostre pla és millor o pitjor?", 'Pressupost'], ['Com sabrem d\'aquí a un any si la norma ha funcionat?', 'Normativa'], ["Heu canviat la façana. Encara és l'edifici Ferragut?", 'Bioclimàtica'], ['Què heu descartat del que us va dir la IA? Per què?', "Tot l'equip"], ['Què llevaríeu si tinguéssiu mig milió menys?', 'Pressupost'], ['On aparcarà qui no té cap alternativa al cotxe?', 'Mobilitat'], ["Aquest ús ja existeix a prop. Per què n'ha d'haver un altre?", 'Usos']];
+  let k = 0; const p = () => { $('#regQ').textContent = Q[k][0]; $('#regR').textContent = 'Respon: ' + Q[k][1]; };
+  $('#regB').addEventListener('click', () => { let n; do n = Math.floor(Math.random() * Q.length); while (n === k); k = n; p(); }); p();
+})();
+
+/* ---------- Glossari ---------- */
+(() => {
+  const tor = (x, f = '#c98a4f') => `<path d="M${x} 10h34v62h-34z" fill="${f}" stroke="#000" stroke-width="3"/><path d="M${x} 25h34M${x} 41h34M${x} 57h34" stroke="#000" stroke-width="2"/>`;
+  $('#glos').innerHTML = [
+    ['Plec de condicions', 'Document amb el que es demana, el pressupost i les regles d\'un concurs.', 'a1-pl', '<path d="M72 8h56v68h-56z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M82 24l5 5 8-9M82 44l5 5 8-9" fill="none" stroke="#38761d" stroke-width="4"/><path d="M100 26h20M100 46h20M82 64h38" stroke="#000" stroke-width="3"/>'],
+    ['Diagnosi', "Estudi dels problemes d'un edifici abans de proposar solucions.", 'a1-pr', tor(66) + '<circle cx="118" cy="38" r="18" fill="#fff" fill-opacity=".8" stroke="#c00" stroke-width="5"/><path d="M131 52l14 16" stroke="#c00" stroke-width="7"/>'],
+    ['Sistema passiu', "Recurs que millora el confort sense consumir energia, com l'ombra.", 'a2-pa', '<circle cx="42" cy="22" r="11" fill="#ffd966" stroke="#000" stroke-width="2.5"/><path d="M92 74V48" stroke="#7a5230" stroke-width="7"/><circle cx="92" cy="34" r="22" fill="#93c47d" stroke="#000" stroke-width="3"/>' + tor(128)],
+    ['Factor solar (g)', "Part de l'energia del sol que travessa un vidre. De 0 a 1.", 'a2-so', '<path d="M94 6h12v72h-12z" fill="#9fc5e8" stroke="#000" stroke-width="3"/>' + fl(20, 40, 90, 40, '#f1c232', 12) + fl(112, 40, 160, 40, '#f1c232', 5)],
+    ['Transmitància (U)', 'Facilitat amb què la calor travessa un tancament. Millor com més petita.', 'a2-ca', '<path d="M88 6h26v72h-26z" fill="#c9a77c" stroke="#000" stroke-width="3"/>' + fl(30, 28, 172, 28, '#c00', 7) + SV.t(46, 66, '34 °C', {fs: 14}) + SV.t(152, 66, '24 °C', {fs: 14})],
+    ['Itinerari accessible', "Camí sense cap barrera, des del carrer fins al lloc on es va.", 'a3-ac', '<path d="M20 72H180M40 72L150 48V72Z" fill="#d9ead3" stroke="#000" stroke-width="3"/><circle cx="98" cy="46" r="12" fill="none" stroke="#c00" stroke-width="4"/><path d="M90 20v18h14l8 14" fill="none" stroke="#c00" stroke-width="5"/><circle cx="90" cy="12" r="6" fill="#c00"/>'],
+    ['Illa de calor', "Augment de temperatura d'una ciutat respecte del camp del voltant.", 'a3-om', '<path d="M10 58Q50 58 70 34T130 34T190 58" fill="none" stroke="#c00" stroke-width="5"/><path d="M76 76V52h16v24M96 76V44h16v32M116 76V56h14v20" fill="#d9d9d9" stroke="#000" stroke-width="3"/><path d="M10 76H190" stroke="#000" stroke-width="3"/>'],
+    ['Comunitat oberta', 'Grup on qualsevol pot participar i compartir el que fa.', 'a4-co', [[60, 24], [140, 24], [60, 62], [140, 62]].map(([x, y]) => `<path d="M100 43L${x} ${y}" stroke="#000" stroke-width="3"/><circle cx="${x}" cy="${y}" r="11" fill="#f6b26b" stroke="#000" stroke-width="3"/>`).join('') + '<circle cx="100" cy="43" r="14" fill="#c00" stroke="#000" stroke-width="3"/>'],
+    ['Temps de recuperació', "Anys que tarda l'estalvi a igualar el cost d'una inversió.", 'a5-co', '<path d="M30 8V74H180" fill="none" stroke="#000" stroke-width="3"/><path d="M30 30H176" stroke="#c00" stroke-width="4" stroke-dasharray="7 5"/><path d="M30 74L164 14" stroke="#38761d" stroke-width="5"/><circle cx="128" cy="30" r="7" fill="#ffd966" stroke="#000" stroke-width="3"/>'],
+    ['Reserva', 'Doblers que es guarden per a un imprevist.', 'a5-si', '<path d="M24 28h152v30H24z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M24 28h134v30H24z" fill="#ea9999" stroke="#000" stroke-width="3"/>' + SV.t(168, 76, '10 %', {fs: 14})],
+    ['Alçat', "Dibuix d'un edifici vist de cara, sense perspectiva.", 'a6-of', '<path d="M76 8h48v64H76zM88 72V56h24v16" fill="#fff" stroke="#000" stroke-width="3"/><path d="M84 18h10v10H84zM106 18h10v10h-10zM84 36h10v10H84zM106 36h10v10h-10z" fill="#9fc5e8" stroke="#000" stroke-width="2"/><path d="M50 72H150" stroke="#000" stroke-width="3"/>'],
+    ['Ple municipal', "Reunió de regidors i regidores per debatre i votar les decisions de l'Ajuntament.", 'a6-de', [50, 84, 118, 152].map((x, i) => `<circle cx="${x}" cy="30" r="10" fill="${i % 2 ? '#ea9999' : '#ffd966'}" stroke="#000" stroke-width="3"/>`).join('') + '<path d="M24 46h154v28H24z" fill="#c9a77c" stroke="#000" stroke-width="3"/>'],
+  ].map(([t, d, a, s]) => `<div class="targ"><h4>${t}</h4><svg viewBox="0 0 200 84" aria-hidden="true">${s}</svg><div class="cos"><p>${d}</p><p><a href="#${a}">Ves a l'apartat</a></p></div></div>`).join('');
+})();
+
+/* ---------- Documents ---------- */
+$('#entr').innerHTML = [
+  ["L'oferta de l'empresa", 'En equip', ['Les cinc parts, damunt un alçat i una vista aèria', "L'enllaç al full de càlcul", "La declaració d'ús de la IA, amb les converses"]],
+  ["L'informe individual", 'Una pàgina per persona', ['Què has decidit com a responsable', 'Amb quines dades', 'Què canviaries']],
+  ['La defensa al ple', '5 minuts per empresa', ['Hi parla tothom', 'Cadascú respon sobre tota l\'oferta']],
+].map(([t, q, l]) => `<div class="targ"><h4>${t}</h4><div class="cos"><span class="quin">${q}</span><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+(() => {
+  const C = ["La portada té el nom de l'empresa, els membres i els càrrecs.", 'La diagnosi té dades de la visita.', 'Es veu quin ús té cada planta.', 'Hi ha quatre plantes municipals i una comunitat oberta.', "Hem explicat com hem arribat a l'acord.", 'Les mesures estan situades a l\'alçat o a la vista aèria.', 'Hi ha almenys una mesura passiva justificada.', "Hem calculat l'efecte de canviar la façana.", "S'hi pot arribar sense cotxe i sense barreres.", 'El pressupost es calcula amb fórmules.', 'Queda la reserva o hem explicat en què s\'ha gastat.', 'Hi ha el cost, l\'estalvi anual i els anys de recuperació.', 'Les tres normes es poden comprovar.', "Hem declarat l'ús de la IA.", 'Un altre grup ha entès l\'oferta sense ajuda.'];
+  let S = llegeix('llista', []); if (!Array.isArray(S)) S = [];
+  $('#chL').innerHTML = C.map((c, i) => `<label><input type="checkbox" data-i="${i}"${S.includes(i) ? ' checked' : ''}><span>${c}</span></label>`).join('');
+  const pinta = () => { S = $$('#chL input').filter(x => x.checked).map(x => +x.dataset.i); $('#chB').style.width = S.length / C.length * 100 + '%'; $('#chN').textContent = `${S.length} de ${C.length}${S.length === C.length ? " - L'oferta està a punt!" : ''}`; desa('llista', S); };
+  $('#chL').addEventListener('change', pinta); $('#chR').addEventListener('click', () => { $$('#chL input').forEach(x => { x.checked = false; }); pinta(); }); pinta();
+})();
+
+/* ---------- Exemples guiats (motor) ---------- */
+function guiat(root, P, dib) {
+  const R = $(root); let k = 0;
+  const pts = R.querySelector('.gpunts');
+  pts.innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  [...pts.children].forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, cos] = P[k];
+    R.querySelector('svg').innerHTML = dib(c);
+    R.querySelector('.gfase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; R.querySelector('h4').textContent = tit; R.querySelector('.gcos').innerHTML = cos;
+    renderTex(R.querySelector('.gcos'));
+    [...pts.children].forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    R.querySelector('.gant').disabled = k === 0; R.querySelector('.gseg').disabled = k === P.length - 1;
+  }
+  R.querySelector('.gant').addEventListener('click', () => { k--; pinta(); });
+  R.querySelector('.gseg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+}
+
+$$('[data-guia]').forEach(d => d.innerHTML = `<div class="gesq"><svg viewBox="0 0 440 340" role="img" aria-label="${d.dataset.guia}"></svg></div><div class="gtx"><div class="gpunts"></div><p class="gfase"></p><h4></h4><div class="gcos"></div><div class="fila" style="margin-top:auto"><button type="button" class="boto gant">◀ Anterior</button><button type="button" class="boto prim gseg">Pas següent ▶</button></div></div>`);
+
+
+const T_ = (...l) => l.map(x => `<div data-tex="${x}"></div>`).join('');
+guiat('#guiaVid', [
+  ['Les dades', 'Què sabem?', 0, "<ul class=\"txt\"><li>Sala amb <b>40 m²</b> de vidre a l'oest</li><li>Radiació a l'horabaixa: <b>650 W/m²</b></li><li>A fora <b>32 °C</b> i a dins <b>25 °C</b></li><li>Vidre antic: g = 0,70 i U = 5,7</li><li>Vidre nou: g = 0,30 i U = 1,3</li></ul><p>Quanta calor deixa d'entrar?</p>"],
+  ['Vidre antic', 'El sol que hi entra', 1, T_('P_1=0{,}70\\times 40\\times 650', '\\boxed{P_1=18\\,200\\ \\text{W}}')],
+  ['Vidre antic', "La calor de l'aire", 2, T_('\\dot Q_1=5{,}7\\times 40\\times (32-25)', '\\boxed{\\dot Q_1=1596\\ \\text{W}}') + '<p>Fixa\'t que el sol compta molt més que la temperatura de fora.</p>'],
+  ['Vidre nou', 'Repetim els dos càlculs', 3, T_('P_2=0{,}30\\times 40\\times 650=7800\\ \\text{W}', '\\dot Q_2=1{,}3\\times 40\\times 7=364\\ \\text{W}')],
+  ["L'estalvi", 'Comparam els totals', 3, T_('18\\,200+1596=19\\,796\\ \\text{W}', '7800+364=8164\\ \\text{W}', '\\dfrac{19\\,796-8164}{19\\,796}\\times 100=\\mathbf{58{,}8\\ \\%}') + "<p>Entra <b>menys de la meitat</b> de calor. Amb lames a fora encara n'entraria menys.</p>"],
+], k => { const nou = k > 2, a = nou ? 5 : 13; return '<rect width="440" height="340" fill="#eaf4fb"/><path d="M212 40H440V300H212Z" fill="#fff"/><path d="M0 300H440" stroke="#000" stroke-width="4"/>' + sol(54, 60, 24) + `<path d="M204 40h18v260h-18z" fill="${nou ? '#6fa8dc' : '#dba56e'}" stroke="#000" stroke-width="3"/>` + (k ? fl(84, 84, 200, 140, '#f1c232', 13) + fl(228, 152, 300, 186, '#f1c232', a) : '') + (k > 1 ? fl(120, 236, 200, 236, V, nou ? 3 : 7) + fl(228, 236, 300, 236, V, nou ? 3 : 7) : '') + SV.t(100, 282, '32 °C a fora', {fs: 16}) + SV.t(340, 282, '25 °C a dins', {fs: 16}) + SV.t(330, 78, nou ? 'Vidre nou' : 'Vidre antic', {fs: 19, c: '#990000'}) + (k ? SV.t(312, 206, nou ? '7800 W' : '18 200 W', {a: 'start', fs: 17}) : '') + (k > 1 ? SV.t(312, 242, nou ? '364 W' : '1596 W', {a: 'start', fs: 17}) : ''); });
+guiat('#guiaLed', [
+  ['Les dades', 'Què sabem?', 0, '<ul class="txt"><li>Llums LED i sensors: <b>25 000 €</b> per planta</li><li>Cada planta estalvia <b>3500 €</b> cada any</li><li>Ho volem fer a les <b>10 plantes</b></li></ul><p>En quants anys es recupera?</p>'],
+  ['El cost', 'Multiplicam per les plantes', 1, T_('25\\,000\\times 10=250\\,000\\ \\text{€}')],
+  ["L'estalvi", 'Cada any, tot l\'edifici', 2, T_('3500\\times 10=35\\,000\\ \\text{€/any}')],
+  ['El temps', 'Dividim', 3, T_('\\dfrac{250\\,000}{35\\,000}=7{,}14', '\\boxed{\\approx 7{,}1\\ \\text{anys}}') + '<p>A partir del vuitè any, tot el que s\'estalvia és guany.</p>'],
+], k => { const X = 62, Y = 286, kx = 34, ky = .00072; let h = '<rect width="440" height="340" fill="#fff"/>'; for (let i = 0; i <= 10; i += 2) h += SV.t(X + i * kx, Y + 22, i, {fs: 14, fw: 400}); if (k > 0) h += `<path d="M${X} ${Y - 250000 * ky}H420" stroke="${V}" stroke-width="5"/>` + SV.t(X + 8, Y - 250000 * ky - 10, 'Cost: 250 000 €', {a: 'start', fs: 16, c: V}); if (k > 1) for (let i = 1; i <= 10; i++) h += rc(X + i * kx - 13, Y - i * 35000 * ky, 26, i * 35000 * ky, i > 7 ? '#6aa84f' : '#b6d7a8', '#000', 2); if (k > 2) h += `<circle cx="${X + 7.14 * kx}" cy="${Y - 250000 * ky}" r="9" fill="#ffd966" stroke="#000" stroke-width="3"/>`; return h + SV.w(`M${X} 24V${Y}H424`, '#000', 3) + SV.t(240, 330, 'Anys i estalvi acumulat', {fs: 15}); });
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+
+
+</script>
+<script src="unitat-gegant-de-vidre/rubriques.js"></script>
+<script src="../lib/curriculum.js"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-gegant-de-vidre/" data-sense="glossari documents avaluacio"></script>
+<script src="../lib/acces.js?v=1"></script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+</body>
+</html>

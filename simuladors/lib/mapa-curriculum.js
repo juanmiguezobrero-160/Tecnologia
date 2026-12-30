@@ -23,10 +23,11 @@ window.MapaCurriculum = (el, {CA, SB, UNITATS}, {unitats, foto, nomU, url, tanca
   const NOMU = {
     'secure-the-egg': 'Secure The Egg!', 'electricitat': 'Electricitat', 'electronica-analogica': 'Analògica', 'electronica-digital': 'Digital',
     'disseny-fabricacio-digital': 'Disseny 3D', 'sistemes-automatics': 'Control', 'robotica': 'Robòtica', 'robosub': 'RoboSub',
-    'intelligencia-artificial': 'IA', 'pneumatica-hidraulica': 'Pneumàtica', 'tecnologia-sostenible': 'Energia', 'ciutats-segle-xxi': 'Ciutats'
+    'intelligencia-artificial': 'IA', 'pneumatica-hidraulica': 'Pneumàtica', 'tecnologia-sostenible': 'Energia', 'ciutats-segle-xxi': 'Ciutats',
+    'gegant-de-vidre': 'Palma 2040', 'segona-vida': 'Segona vida'
   };
   const clau = u => u.fitxer.replace(/^.*unitat-|\.html$/g, '');
-  const U = unitats.filter(u => UNITATS[clau(u)]).map(u => {
+  const U = unitats.filter(u => !u.complement && UNITATS[clau(u)]).map(u => {
     const id = clau(u), d = UNITATS[id];
     return {id, u, ordre: u.udp, te: [...d.ca, ...Object.keys(d.sb)]};
   }).sort((a, b) => a.ordre - b.ordre);

@@ -1,0 +1,18 @@
+/* Rúbriques de la UdP 12. files: [ítem, pes, pes en número, descriptors per nivell] */
+window.RUBRIQUES = {
+  fitxa: {niv: ["Excel·lent", "Notable", "Suficient", "Insuficient"], files: [
+    ["Necessitat i demanda", "20 %", 20, ["Explica la necessitat, qui la té i com canvia la demanda, amb dades o exemples contrastats.", "Explica la necessitat i la demanda, amb algun exemple.", "Explica la necessitat, però la demanda és poc clara.", "No explica per a què serveix ni qui el demana."]],
+    ["Evolució", "20 %", 20, ["Compara l'objecte amb els anteriors i justifica els canvis de forma, materials o tecnologia.", "Descriu els canvis principals i en justifica algun.", "Esmenta algun canvi sense justificar-lo.", "No en descriu l'evolució."]],
+    ["Materials i fi de vida", "30 %", 30, ["Identifica els materials, en justifica la tria i explica bé què passa amb cada un quan es descarta.", "Identifica els materials i explica la fi de vida, amb algun detall per completar.", "Identifica alguns materials i la fi de vida és genèrica.", "Falten els materials o la fi de vida."]],
+    ["Valoració ètica i inclusiva", "20 %", 20, ["Detecta qui en queda exclòs i quin impacte té, i proposa una millora realista.", "Fa una valoració raonada i proposa una millora.", "Fa una valoració amb poca justificació.", "No hi ha valoració."]],
+    ["Vocabulari i fonts", "10 %", 10, ["Empra bé el vocabulari tècnic i cita dues fonts fiables o més.", "Empra bé el vocabulari i cita una font fiable.", "Hi ha errors de vocabulari o fonts poc clares.", "No empra vocabulari tècnic ni cita fonts."]]]},
+  projecte: {niv: ["Excel·lent", "Notable", "Suficient", "Insuficient"], files: [
+    ["Disseny justificat", "25 %", 25, ["L'esbós, els materials i els passos són complets i les decisions es justifiquen amb l'anàlisi.", "El disseny és complet i la majoria de decisions es justifiquen.", "El disseny s'entén, però falten mides, passos o motius.", "No hi ha disseny o no es pot seguir."]],
+    ["Qualitat i utilitat del resultat", "30 %", 30, ["Funciona, és resistent, té bon acabat i resol una necessitat concreta.", "Funciona i és útil, amb algun detall d'acabat per millorar.", "Funciona en part o la utilitat és poc clara. S'explica què ha fallat.", "No funciona i no s'explica per què."]],
+    ["Eines, materials i seguretat", "25 %", 25, ["Tria i empra bé les eines, compleix sempre les normes i deixa el taller net.", "Empra bé les eines i compleix les normes, amb algun avís puntual.", "Necessita ajuda sovint o se li han de recordar les normes.", "Fa un ús insegur de les eines."]],
+    ["Reducció de residus", "20 %", 20, ["Aprofita gairebé tot l'objecte, estima quant ha evitat llençar i classifica bé les restes.", "Aprofita bona part de l'objecte i classifica bé les restes.", "Aprofita poc material o hi ha errors en la classificació.", "No aprofita l'objecte ni en classifica les restes."]]]},
+  individual: {niv: ["Excel·lent", "Notable", "Suficient", "Insuficient"], files: [
+    ["Explicació", "40 %", 40, ["Explica la seva part amb claredat, ordre i vocabulari tècnic, sense llegir.", "Explica la seva part amb claredat i consulta poc les notes.", "S'entén, però llegeix sovint o és poc precís.", "No s'entén o no hi participa."]],
+    ["Resposta a les preguntes", "30 %", 30, ["Respon amb motius sobre qualsevol part del projecte.", "Respon bé sobre la seva part.", "Respon amb ajuda.", "No sap respondre."]],
+    ["Aportació al grup", "30 %", 30, ["Compleix la seva tasca, ajuda els altres i proposa millores.", "Compleix la seva tasca i coopera.", "Compleix part de la tasca.", "No compleix la tasca."]]]}
+};
