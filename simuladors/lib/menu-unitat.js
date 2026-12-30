@@ -37,9 +37,7 @@
   .vista.entra>.capfoto{animation:vcap .5s cubic-bezier(.22,.9,.3,1)}.vista.entra>.capfoto img{animation:vim .9s cubic-bezier(.22,.9,.3,1)}.vista.entra>:not(.capfoto){animation:vcos .5s .08s cubic-bezier(.22,.9,.3,1) backwards}.capfoto{overflow:hidden}
   @keyframes vcap{from{opacity:0;transform:translateX(-36px)}}@keyframes vim{from{transform:scale(1.14)}}@keyframes vcos{from{opacity:0;transform:translateY(20px)}}
   .lm .sb a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;padding:6px 14px;font-size:16px}.lm .sb a b{font-weight:700;color:var(--s)}
-  /* En passar-hi, negreta; el text ja té reservat el lloc i no es mou */
-  .lm .sb a span{display:grid}.lm .sb a i{grid-area:1/1;font-style:normal}.lm .sb a span::after{grid-area:1/1;content:attr(data-t);visibility:hidden;font-weight:700;pointer-events:none}
-  .lm .sb a:is(:hover,:focus-visible),.lm .ex a:is(:hover,:focus-visible){font-weight:700}.lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
+  .lm .ex a:is(:hover,:focus-visible){font-weight:700}.lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c)}.lm .ap li:not(.on)>a[aria-current]{border-left-width:8px;padding-left:10px}
   .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
@@ -116,7 +114,7 @@
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
-  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}${s.n ? '.' : ''}</b><span data-t="${s.t.replace(/"/g, '&quot;')}"><i>${s.t}</i></span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
+  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${k ? s.h : '#' + i.v}" style="--i:${k}"><b>${s.n}${s.n ? '.' : ''}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
   <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}<span class="et">${i.t}</span></a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
@@ -133,11 +131,21 @@
     const im = i => foto(i.n ? i.v : 'inici').replace('alt=""', 'alt="" loading="lazy"'), fi = s.v === 'inici';
     d.innerHTML = `<a class="pas ant2" href="#${a.v}">${im(a)}${fletxa(0)}<span><small>${a.v === 'inici' ? 'Torna a la' : 'Apartat anterior'}</small><b>${a.v === 'inici' ? 'Portada' : a.t}</b></span></a><a class="pas seg2" href="#${s.v}">${im(s)}${s.n || (!fi && s.e) ? `<span class="gn">${s.n || (ICO[s.v] ? `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${ICO[s.v]}</svg>` : s.e)}</span>` : ''}<span><small>${fi ? 'Heu acabat la unitat' : 'Avançam a l\'apartat següent'}</small><b>${fi ? 'Torna a la portada' : s.t}</b></span>${fletxa(1)}</a>`;
   });
+  let vista = null, rellotge = 0;
   const bb = barra.firstChild, ampla = () => innerWidth >= 1000;
   const calaix = si => { B.classList.toggle('lmo', si); bb.setAttribute('aria-expanded', si); };
   const amaga = si => { B.classList.toggle('lmc', si); try { localStorage.setItem(CLAU, si ? '1' : ''); } catch (e) { /* sense emmagatzematge */ } };
   try { if (localStorage.getItem(CLAU)) B.classList.add('lmc'); } catch (e) { /* sense emmagatzematge */ }
-  lm.querySelector('.tanca').addEventListener('click', () => ampla() ? amaga(true) : calaix(false)); obre.addEventListener('click', () => amaga(false)); bb.addEventListener('click', () => calaix(true));
+  lm.querySelector('.tanca').addEventListener('click', () => ampla() ? amaga(true) : calaix(false)); obre.addEventListener('click', () => { desplega(vista); amaga(false); }); bb.addEventListener('click', () => { desplega(vista); calaix(true); });
+  /* Clicar un apartat només el desplega: la pàgina no canvia fins que es tria un subapartat. El primer duu al començament de l'apartat */
+  const desplega = v => lm.querySelectorAll('.ap li').forEach(l => { const si = l.dataset.v === v; l.classList.toggle('on', si); if (l.querySelector('.sb')) l.firstChild.setAttribute('aria-expanded', si); });
+  const ensenya = () => { const p = lm.querySelector('li.on'); if (!p) return; const t = p.getBoundingClientRect(), m = lm.getBoundingClientRect(); if (t.top < m.top || t.bottom > m.bottom) lm.scrollBy({top: t.top - m.top - 64, behavior: 'smooth'}); };
+  lm.querySelector('.ap').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; const l = a.closest('li');
+    if (a.parentNode !== l) { if (a.hash === location.hash && !document.getElementById(a.hash.slice(1))) scrollTo(0, 0); return; }
+    if (!l.querySelector('.sb')) return;
+    e.preventDefault(); e.stopPropagation(); desplega(l.classList.contains('on') ? '' : l.dataset.v); clearTimeout(rellotge); rellotge = setTimeout(ensenya, 460);
+  });
   /* En triar on anar, el menú es tanca; no es recorda per a la pròxima visita */
   document.addEventListener('click', e => {
     const a = e.target.closest?.('.lm a,.cami a,.finals a'); if (!a) return; calaix(false); if (!ampla() || !a.hash || a.matches('.cas,.por')) return;
@@ -186,19 +194,18 @@
   });
 
   function llegint() {
-    const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
+    lm.querySelectorAll('.sb a.ara').forEach(a => a.classList.remove('ara')); const L = [...lm.querySelectorAll(`li[data-v="${vista}"] .sb a`)]; let k = 0;
     L.forEach((a, i) => { const t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top < innerHeight * .3) k = i; });
     L.forEach((a, i) => a.classList.toggle('ara', i === k));
   }
-  let vista = null, rellotge = 0;
   function ara() {
     const a = NAV.querySelector('a[aria-current=page]'), v = a ? a.dataset.v : 'inici', i = items.find(x => x.v === v) || items[0];
     B.classList.toggle('enportada', v === 'inici');
     lm.querySelectorAll('[data-v]').forEach(e => { const on = e.dataset.v === v, l = e.matches('a') ? e : e.firstChild; e.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); });
     obre.querySelector('img').src = bb.querySelector('img').src = `${FOTOS}cap-${i.n ? v : 'inici'}.jpg`; bb.querySelector('.q').textContent = i.n; bb.querySelector('.nm').textContent = i.t;
     if (vista !== null && vista !== v) { const w = document.getElementById('v-' + v); document.querySelectorAll('.vista.entra').forEach(x => x.classList.remove('entra')); if (w) { w.classList.add('entra'); setTimeout(() => w.classList.remove('entra'), 1000); } }
-    clearTimeout(rellotge); rellotge = setTimeout(() => { const p = lm.querySelector('li.on'); if (p) { const t = p.getBoundingClientRect(), m = lm.getBoundingClientRect(); if (t.top < m.top || t.bottom > m.bottom) lm.scrollBy({top: t.top - m.top - 64, behavior: 'smooth'}); } else if (v === 'inici') lm.scrollTo({top: 0, behavior: 'smooth'}); }, vista === null ? 0 : 460);
-    vista = v;
+    clearTimeout(rellotge); rellotge = setTimeout(() => { const p = lm.querySelector('li.on'); if (p) { ensenya(); } else if (v === 'inici') lm.scrollTo({top: 0, behavior: 'smooth'}); }, vista === null ? 0 : 460);
+    vista = v; desplega(v);
     llegint();
   }
   let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; llegint(); }); }, {passive: true});
