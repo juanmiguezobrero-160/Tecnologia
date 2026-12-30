@@ -19,7 +19,7 @@
   .lm .por{position:relative;flex:none;display:flex;align-items:flex-end;height:172px;padding:0 18px 14px;overflow:hidden;font-size:27px;line-height:1.04}
   .lm .por::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(153,0,0,0) 15%,rgba(153,0,0,.72) 62%,#900)}
   .lm .por span{position:relative;z-index:1;text-shadow:0 1px 8px rgba(80,0,0,.55)}.lm .por b{display:block;font-weight:700}.lm .por small{display:table;margin:0 0 8px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;text-shadow:none}
-  .lm .tanca{position:absolute;right:8px;top:8px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(80,0,0,.62);color:#fff;font:300 27px/38px var(--font);cursor:pointer}.lm .tanca:hover{background:#fff;color:#900}
+  .lm .tanca{position:absolute;right:8px;top:8px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:rgba(80,0,0,.62);color:#fff;cursor:pointer;transition:background .2s,color .2s,transform .3s}.lm .tanca svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.lm .tanca:hover{background:#fff;color:#900;transform:rotate(90deg)}
   .lm .ap{flex:1 0 auto;display:flex;flex-direction:column;gap:4px;padding:0 0 4px}
   .lm .ap li{flex:1 0 auto;display:flex;flex-direction:column}
   .lm .ap li{transition:margin .42s var(--ob)}.lm{--ob:cubic-bezier(.22,.9,.3,1)}
@@ -42,6 +42,10 @@
   .lm .ex a{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px;font-size:16px}.lm .ex a i{font-style:normal;font-size:19px}
   .lm .ex a:hover{background:#b30000}.lm .ex a[aria-current]{background:#fff;color:#900;font-weight:700}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
+  .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:#900;color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
+  .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
+  .llic-peu .llic{border:0!important;padding-top:12px!important;color:#f4cccc}
+  #acB{background:#fff!important;color:#900!important;border:2px solid #900!important;box-shadow:0 2px 10px rgba(0,0,0,.3)!important;transition:background .2s,color .2s,border-color .2s}#acB:hover,#acB[aria-expanded=true]{background:#900!important;color:#fff!important;border-color:#fff!important}
   .segapt{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px;margin:34px 0 0;padding:0;border:0}
   .segapt .pas{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;min-height:100px;padding:14px 22px;background:#900;color:#fff;font:300 17px/1.15 var(--font);text-decoration:none}
   .pas>*{position:relative;z-index:2}.pas>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.pas:hover>img{transform:scale(1.06)}
@@ -50,12 +54,14 @@
   .pas svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.pas.seg2 svg{margin-left:auto;width:42px;height:42px;filter:drop-shadow(0 1px 5px rgba(80,0,0,.8))}
   .pas:hover svg{transform:translateX(-6px)}.pas.seg2:hover svg{transform:translateX(6px)}.pas:focus-visible{outline:3px solid #0b5394;outline-offset:3px}
   @media(max-width:600px){.segapt{grid-template-columns:minmax(0,1fr)}.pas.seg2{order:-1}.segapt .pas.ant2{min-height:62px}.pas.seg2 b{font-size:24px}}
-  .obm{position:fixed;left:0;top:18px;z-index:44;display:none;align-items:center;gap:12px;min-height:52px;padding:0 18px 0 16px;border:0;background:#900;color:#fff;font:700 17px var(--font);cursor:pointer}.obm:hover{background:var(--s)}
+  .obm{position:fixed;left:0;top:24px;z-index:44;display:none;flex-direction:column;align-items:center;justify-content:space-between;width:46px;height:176px;padding:15px 0 16px;border:0;overflow:hidden;background:#900;color:#fff;font:700 18px/1 var(--font);cursor:pointer;transition:width .25s cubic-bezier(.22,.9,.3,1)}
+  .obm>*{position:relative;z-index:2}.obm img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}.obm::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(153,0,0,.97) 30%,rgba(153,0,0,.62));transition:opacity .25s}
+  .obm span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.01em}.obm:hover{width:58px}.obm:hover::after{opacity:.86}.obm:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
   .obm i,.lmb .m i{width:22px;height:16px;background:linear-gradient(currentColor 0 2px,transparent 2px 7px,currentColor 7px 9px,transparent 9px 14px,currentColor 14px)}
   .lmb{display:none}
   @media(min-width:1000px){
-    body{padding-left:306px!important}html{scroll-padding-top:18px!important}.tind{display:none}
-    .lmc .lm{display:none}.lmc .obm{display:flex}body.lmc{padding-left:0!important}.lmc .tind{display:flex}
+    body{padding-left:306px!important;transition:padding .38s cubic-bezier(.22,.9,.3,1)}html{scroll-padding-top:18px!important}.tind{display:none}.lm{transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility .38s}
+    .lmc .lm{transform:translateX(-101%);visibility:hidden}.lmc .obm{display:flex;animation:obm .35s .2s cubic-bezier(.22,.9,.3,1) backwards}body.lmc{padding-left:46px!important}@keyframes obm{from{transform:translateX(-100%)}}.lmc .tind{display:flex}
   }
   @media(max-width:999px){
     .lmb{display:block;position:sticky;top:0;z-index:40}
@@ -65,18 +71,23 @@
     .lm{width:min(306px,88vw);transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s}
     .lmo .lm{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}html{scroll-padding-top:76px!important}
   }
-  @media(prefers-reduced-motion:reduce){.lm,.lm *,.lm *::before,.lm *::after,.vista.entra>*,.vista.entra img{transition:none!important;animation:none!important}}
+  @media(prefers-reduced-motion:reduce){body,.obm{transition:none!important;animation:none!important}.lm,.lm *,.lm *::before,.lm *::after,.vista.entra>*,.vista.entra img{transition:none!important;animation:none!important}}
   @media print{.lm,.lmb,.obm{display:none!important}body{padding:0!important}}`;
   document.head.append(css);
 
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
-  lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú">×</button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
+  lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
   <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
   <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}"><i aria-hidden="true">${i.e}</i>${i.t}</a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
-  const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.innerHTML = '<i></i>Menú';
+  const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
   B.prepend(lm, barra, obre);
+  /* Peu: la unitat i la llicència juntes */
+  const peu = document.querySelector('p.peu'), px = document.createElement('p');
+  px.className = 'nomu'; px.innerHTML = `${udp ? `<span>${udp}</span>` : ''}${titol}`; if (peu) peu.remove();
+  const posaPeu = () => { const l = document.querySelector('.llic-peu'); if (l && !l.contains(px)) l.prepend(px); return !!l; };
+  if (!posaPeu()) { const o = new MutationObserver(() => { if (posaPeu()) o.disconnect(); }); o.observe(B, {childList: true}); }
   /* Botons per passar d'apartat, amb la foto d'on duen */
   const fletxa = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M4 12h16M13 5l7 7-7 7' : 'M20 12H4M11 5l-7 7 7 7'}"/></svg>`;
   document.querySelectorAll('.segapt').forEach(d => {
@@ -103,7 +114,7 @@
     const a = NAV.querySelector('a[aria-current=page]'), v = a ? a.dataset.v : 'inici', i = items.find(x => x.v === v) || items[0];
     B.classList.toggle('enportada', v === 'inici');
     lm.querySelectorAll('[data-v]').forEach(e => { const on = e.dataset.v === v, l = e.matches('a') ? e : e.firstChild; e.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); });
-    bb.querySelector('img').src = `${FOTOS}cap-${i.n ? v : 'inici'}.jpg`; bb.querySelector('.q').textContent = i.n; bb.querySelector('.nm').textContent = i.t;
+    obre.querySelector('img').src = bb.querySelector('img').src = `${FOTOS}cap-${i.n ? v : 'inici'}.jpg`; bb.querySelector('.q').textContent = i.n; bb.querySelector('.nm').textContent = i.t;
     if (vista !== null && vista !== v) { const w = document.getElementById('v-' + v); document.querySelectorAll('.vista.entra').forEach(x => x.classList.remove('entra')); if (w) { w.classList.add('entra'); setTimeout(() => w.classList.remove('entra'), 1000); } }
     clearTimeout(rellotge); rellotge = setTimeout(() => { const p = lm.querySelector('li.on'); if (p) { const t = p.getBoundingClientRect(), m = lm.getBoundingClientRect(); if (t.top < m.top || t.bottom > m.bottom) lm.scrollBy({top: t.top - m.top - 64, behavior: 'smooth'}); } else if (v === 'inici') lm.scrollTo({top: 0, behavior: 'smooth'}); }, vista === null ? 0 : 460);
     vista = v;
