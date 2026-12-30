@@ -11,7 +11,7 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  :root{--rm:#ae3232}.nav{display:none!important}
+  :root{--rm:#ae3232}.nav,.tind{display:none!important}
   .lm{position:fixed;inset:0 auto 0 0;width:306px;z-index:45;background:var(--rm);color:#fff;font:300 18px/1.15 var(--font);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column}
   .lm::-webkit-scrollbar{display:none}.lm *{box-sizing:border-box}.lm a{color:inherit;text-decoration:none}.lm ul{list-style:none;margin:0;padding:0}
   .lm a:focus-visible,.lm button:focus-visible{outline:3px solid #fff2cc;outline-offset:-4px}
@@ -80,8 +80,8 @@
   .obm i,.lmb .m i{width:22px;height:16px;background:linear-gradient(currentColor 0 2px,transparent 2px 7px,currentColor 7px 9px,transparent 9px 14px,currentColor 14px)}
   .lmb{display:none}
   @media(min-width:1000px){
-    body{padding-left:306px!important;transition:padding .38s cubic-bezier(.22,.9,.3,1)}html{scroll-padding-top:18px!important}.tind{display:none}.lm{transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility .38s}
-    .lmc .lm{transform:translateX(-101%);visibility:hidden}.lmc .obm{display:flex;animation:obm .35s .2s cubic-bezier(.22,.9,.3,1) backwards}body.lmc{padding-left:46px!important}.llic-peu{transition:margin .38s cubic-bezier(.22,.9,.3,1),width .38s cubic-bezier(.22,.9,.3,1)}.lmc .llic-peu{width:calc(100% + 46px)!important;margin-left:-46px!important;padding-left:calc(46px + max(4vw,16px))!important}@keyframes obm{from{transform:translateX(-100%)}}.lmc .tind{display:flex}
+    body{padding-left:306px!important;transition:padding .38s cubic-bezier(.22,.9,.3,1)}html{scroll-padding-top:18px!important}.lm{transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility .38s}
+    .lmc .lm{transform:translateX(-101%);visibility:hidden}.lmc .obm{display:flex;animation:obm .35s .2s cubic-bezier(.22,.9,.3,1) backwards}body.lmc{padding-left:46px!important}.llic-peu{transition:margin .38s cubic-bezier(.22,.9,.3,1),width .38s cubic-bezier(.22,.9,.3,1)}.lmc .llic-peu{width:calc(100% + 46px)!important;margin-left:-46px!important;padding-left:calc(46px + max(4vw,16px))!important}@keyframes obm{from{transform:translateX(-100%)}}
   }
   @media(max-width:999px){
     .lmb{display:block;position:sticky;top:0;z-index:40}
