@@ -61,7 +61,11 @@
   .cami .estat-ou{color:#fff!important;font-size:14px;font-weight:700}
   @media(max-width:760px){.cami a,.cami a:hover{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start}.cami a::before{background:linear-gradient(90deg,var(--rm) 32%,rgba(174,50,50,.82) 62%,rgba(174,50,50,.25))}.cami .nod,.cami a:hover .nod{position:relative;left:auto;top:auto;flex:none;width:62px;text-align:center;font-size:50px}.cami .ctxt{flex:1;padding:12px 60px 12px 6px}.cami a .dsc{min-height:0}}
   @media(min-width:1000px){.lmr{transition:none!important}}
-  .ict svg{display:block;width:44px;height:44px;margin:auto;fill:none;stroke:#900;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ict .dav{fill:#fff}.pas.seg2 .gn .gi{display:block;width:46px;height:46px;margin:0;stroke-width:1.6;overflow:visible;filter:none;transform:none!important}.gi .dav{fill:#a03434}
+  .ict{overflow:hidden}.ict svg{display:block;width:clamp(46px,7vw,76px);height:auto;aspect-ratio:1;margin:auto;fill:none;stroke:#900;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ict .dav{fill:#fff}
+  .ict .coet{animation:xvL 4s infinite}.ict .foc{transform-origin:12px 17.500px;animation:xfo .13s linear infinite alternate}@keyframes xvL{0%,32%{transform:none;animation-timing-function:ease-out}40%{transform:translateY(3.500px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}58%{transform:translateY(-34px);animation-timing-function:step-end}60%{transform:translateY(34px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}90%{transform:translateY(-1.500px);animation-timing-function:ease-in-out}100%{transform:none}}
+  .ict .solapa{transform-origin:12px 20px;animation:xsL 3.400s infinite cubic-bezier(.4,0,.2,1)}@keyframes xsL{0%,22%,90%,100%{transform:none}38%,72%{transform:translateX(1px) skewX(-24deg) scaleY(.72)}}
+  .ict .vist{stroke-dasharray:1;animation:xtL 4.200s infinite both}.ict .vist:nth-child(3){animation-delay:.3s}.ict .vist:nth-child(4){animation-delay:.65s}.ict .vist:nth-child(5){animation-delay:.95s}@keyframes xtL{0%{stroke-dashoffset:1;opacity:0}1%{stroke-dashoffset:1;opacity:1}8%,70%{stroke-dashoffset:0;opacity:1}75%,100%{stroke-dashoffset:0;opacity:0}}
+  @media(prefers-reduced-motion:reduce){.ict *{animation:none!important}}.pas.seg2 .gn .gi{display:block;width:46px;height:46px;margin:0;stroke-width:1.6;overflow:visible;filter:none;transform:none!important}.gi .dav{fill:#a03434}
   /* El logo, a la dreta i més gros */
   .pc-fila:has(>.logo-jm){display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between}.pc-fila>.pc-barra{display:none}.pc-fila>.logo-jm{--h:64px;order:0!important;flex:none!important;left:0;margin:0 0 0 auto!important}
   @media(max-width:700px){.pc-fila>.logo-jm{--h:clamp(30px,11.200vw,46px)}.pc-fila .rotol{flex:none}.pc-fila .rotol{font-size:clamp(13px,3.900vw,16px);padding:5px 8px}}
@@ -150,7 +154,7 @@
 
   /* El llibre del glossari: s'obre pel llom, passen tres fulles i queda obert. Cada full és una corba que gira de 0 a pi */
   document.querySelectorAll('.llib').forEach(g => {
-    const a = g.closest('a'); if (!a) return; const P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
+    const a = g.closest('a'); const P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
     const N = v => v.toFixed(2), M = (x, y, k) => x + (y - x) * k, S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     const full = (g, o) => { /* g: gir; o: 0 tancat, 1 obert */
       const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), w = M(14.5, 9.8, o), x = 12 + w * c, m = 12 + w * .52 * d, y1 = M(3.5, 6, o), y2 = M(20.5, 20.2, o), e1 = M(3.5, 5, o) - 1.5 * s, e2 = M(20.5, 19.2, o) - 1.5 * s, m1 = M(3.5, 3.6, o) - .3 * s, m2 = M(20.5, 17.8, o) - .3 * s;
@@ -171,6 +175,9 @@
     };
     const va = (m, passa) => { if (passa && m && p === 1 && t >= 1450) t = 0; meta = m; if (quiet.matches) { p = m; t = 9999; pinta(); return; } if (!id) { ant = performance.now(); id = requestAnimationFrame(pas); } };
     P.splice(2, 3).forEach(f => g.append(f)); /* les fulles, damunt de tot */
+    if (!a) { /* a la capçalera de l'apartat, el moviment és continu */
+      pinta(); if (quiet.matches) return; let k = 0; setInterval(() => { if (g.getClientRects().length && !document.hidden) { va(++k % 2, true); } }, 2600); return;
+    }
     const obert = () => a.matches(':hover,:focus-visible,[aria-current]') ? 1 : 0;
     ['pointerenter', 'focus'].forEach(n => a.addEventListener(n, () => va(1, true))); ['pointerleave', 'blur'].forEach(n => a.addEventListener(n, () => va(obert())));
     new MutationObserver(() => va(obert())).observe(a, {attributes: true, attributeFilter: ['aria-current']}); pinta();
