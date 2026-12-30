@@ -37,6 +37,7 @@
   .vista.entra>.capfoto{animation:vcap .5s cubic-bezier(.22,.9,.3,1)}.vista.entra>.capfoto img{animation:vim .9s cubic-bezier(.22,.9,.3,1)}.vista.entra>:not(.capfoto){animation:vcos .5s .08s cubic-bezier(.22,.9,.3,1) backwards}.capfoto{overflow:hidden}
   @keyframes vcap{from{opacity:0;transform:translateX(-36px)}}@keyframes vim{from{transform:scale(1.14)}}@keyframes vcos{from{opacity:0;transform:translateY(20px)}}
   .lm .sb a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;padding:6px 14px;font-size:16px}.lm .sb a b{font-weight:700;color:var(--s)}
+  .lm .sb a.n3{grid-template-columns:40px minmax(0,1fr);padding:4px 14px 4px 56px;font-size:15px}
   .lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
   .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
@@ -114,7 +115,7 @@
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
-  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
+  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}"${s.n.split('.').length > 2 ? ' class="n3"' : ''} style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
   <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}<span class="et">${i.t}</span></a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
@@ -261,7 +262,7 @@
         if (e.querySelector(SEL) || e.closest('.tind,.segapt,.capu,svg,button') || /^Concreció curricular/.test(e.closest('details')?.textContent.trim() || '')) return; const oc = e.closest('[hidden]'); if (oc && oc !== v) return;
         const k = e.cloneNode(true); k.querySelectorAll('.katex,svg,.emo,script').forEach(x => x.remove()); k.querySelector('.rec')?.remove(); k.querySelectorAll('br,div,small,span,strong').forEach(x => { if (x.previousSibling?.nodeType === 1 || x.matches('br')) x.before(' '); }); const tx = k.textContent.replace(/\s+/g, ' ').trim(); if (!tx) return;
         if (e.matches('h2')) { if (!g.el) g.el = e; return; }
-        if (e.matches('h3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: (m ? m[2] : tx).replace(/\.$/, ''), h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
+        if (e.matches('h3,h4.s3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: (m ? m[2] : tx).replace(/\.$/, ''), h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
         const p = PAR(tx); g.bl.push({el: e, tx, p, h: e.matches('h4'), b: new Set(PAR([...k.querySelectorAll('b,strong')].map(x => x.textContent).join(' ')).map(x => x.w))});
       });
     });
