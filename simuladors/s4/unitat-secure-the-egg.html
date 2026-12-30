@@ -898,22 +898,6 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <p class="def"><b>Per pensar:</b> quines parts del vostre dispositiu tocaran l'ou i quanta superfície tendran?</p>
   </section>
   </div>
-  <h4 class="sub" id="a2-si">Tot junt: com canvia el cop?</h4>
-  <p class="txt">Amb aquest simulador podeu relacionar <b>l'energia, la frenada i la resistència de l'aire</b>. S'ha de canviar <b>una sola dada</b> cada vegada i s'ha d'observar com varia la força.</p>
-  <div class="lab" id="labCai">
-    <p class="tsim">Simulador - La caiguda de l'ou</p>
-    <div class="esc"><svg id="svgCai" viewBox="0 0 520 440" role="img" aria-label="Caiguda del dispositiu des de l'altura triada"></svg></div>
-    <div class="pan">
-      
-      <label class="lliscador">Altura <input type="range" id="caH" min="1" max="6" step="0.5" value="6"><output id="caHo"></output></label>
-      <label class="lliscador">Massa del conjunt <input type="range" id="caM" min="100" max="400" step="20" value="300"><output id="caMo"></output></label>
-      <label class="lliscador">Diàmetre de la superfície que frena l'aire <input type="range" id="caP" min="0" max="100" step="5" value="0"><output id="caPo"></output></label>
-      <label class="lliscador">Distància de frenada de l'ou <input type="range" id="caD" min="1" max="100" value="5"><output id="caDo"></output></label>
-      <div class="fila" style="margin:0"><button type="button" class="boto prim" id="caGo">🥚 Deixa'l caure</button></div>
-      <div class="passos" id="caOut" aria-live="polite"></div>
-    </div>
-  </div>
-  <p class="nota">És un <b>model simplificat</b>: un ou de 60 g i una resistència orientativa de la closca de 35 N. A la realitat depèn de l'ou i de la manera com rep el cop. El simulador us diu <b>què</b> convé canviar, però no <b>com</b> ho heu de construir. Per això cal fer proves.</p>
 
   <h3 class="sub" id="a2-et"><span class="rec" title="Recorda: ho vàreu veure a 2n d'ESO"><span class="r2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 2n d'ESO</span></span> <span class="sn">2.2.</span> <span class="st">Estructures.</span></h3>
   <p class="txt">Una <b>estructura</b> és un conjunt d'elements units que aguanten forces sense rompre's ni deformar-se massa. Perquè funcioni, ha de ser <b>resistent</b>, <b>rígida</b> i <b>estable</b>:</p>
@@ -1712,49 +1696,6 @@ function guiat(root, P, dib) {
   }
   $('#labMat').addEventListener('input', e => { const d = e.target.dataset; if (d.p) C[d.p][1] = +e.target.value; else if (d.v) { const [a, b] = d.v.split(','); C[a][2][b] = +e.target.value; } else if (d.o) ok[d.o] = e.target.checked; pinta(); });
   pinta();
-})();
-
-/* ---------- 2.2 La caiguda ---------- */
-(() => {
-  const G = 9.8, RO = 1.2, CD = 1.3, MO = .06, LIM = 35, TERRA = 408, ESC = 47, S = 56;
-  const st = () => ({h: +$('#caH').value, m: +$('#caM').value / 1000, p: +$('#caP').value / 100, d: +$('#caD').value / 1000});
-  let anim = 0;
-  function model({h, m, p, d}) {
-    if (!p) { const v = Math.sqrt(2 * G * h); return {v, E: MO * v * v / 2, F: MO * v * v / 2 / d, t: v / G, y: t => G * t * t / 2}; }
-    const A = Math.PI * p * p / 4, vt = Math.sqrt(2 * m * G / (RO * CD * A)), v = vt * Math.sqrt(1 - Math.exp(-2 * G * h / vt ** 2));
-    return {v, E: MO * v * v / 2, F: MO * v * v / 2 / d, t: vt / G * Math.acosh(Math.exp(G * h / vt ** 2)), y: t => vt * vt / G * Math.log(Math.cosh(G * t / vt))};
-  }
-  function dib(s, y, fi, R) {
-    const cx = 200, b = TERRA - (s.h - y) * ESC, tren = fi && R.F > LIM, def = fi ? Math.min(14, s.d * 200) : 0, t = b - S + def;
-    let h = '<rect width="520" height="440" fill="#fff"/>' + `<rect x="0" y="${TERRA}" width="520" height="32" fill="#d9d9d9"/>` + linia(0, TERRA, 520, TERRA, '#000', 3);
-    h += linia(46, TERRA, 46, TERRA - 6 * ESC, '#000', 2) + [0, 1, 2, 3, 4, 5, 6].map(n => linia(40, TERRA - n * ESC, 52, TERRA - n * ESC, '#000', 2) + SV.t(34, TERRA - n * ESC + (n ? 5 : -3), n, {a: 'end', fs: 15})).join('') + SV.t(46, 104, 'm', {fs: 15});
-    h += linia(56, TERRA - s.h * ESC, 330, TERRA - s.h * ESC, V, 2, '6 5') + SV.t(326, TERRA - s.h * ESC - 7, `h = ${num(s.h)} m`, {a: 'end', c: V, fs: 15});
-    if (s.p) { const w = 22 + s.p * 100, top = t - 34; if (fi) h += `<ellipse cx="${cx}" cy="${top}" rx="${w / 2}" ry="6" fill="#cfe2f3" stroke="#000" stroke-width="2"/>` + SV.w(`M${cx} ${top}V${t}`, '#000', 1.6); else h += SV.w(`M${cx} ${top}V${t}`, '#000', 1.6) + `<ellipse cx="${cx}" cy="${top}" rx="${w / 2}" ry="6" fill="#cfe2f3" stroke="#000" stroke-width="2"/>`; }
-    const oy = (t + b) / 2 + (fi ? Math.min(6, s.d * 60) : 0);
-    h += `<rect x="${cx - S / 2}" y="${t}" width="${S}" height="${b - t - 2}" fill="#fdf0f0" stroke="#000" stroke-width="2.5" stroke-dasharray="6 4"/>` + ou(cx, oy, .85, {trencat: tren});
-    const max = 150, bh = 300, by = TERRA - 12, H = Math.min(R.F, max) / max * bh;
-    h += SV.t(440, 52, 'Força sobre', {fs: 15}) + SV.t(440, 70, 'l\'ou (N)', {fs: 15}) + caixa(415, by - bh, 50, bh, {sw: 2});
-    if (fi) h += `<rect x="416" y="${by - H}" width="48" height="${H}" fill="${tren ? V : OK}"/>` + (R.F > max ? SV.t(440, by - bh + 24, '▲', {c: '#fff', fs: 18}) : '');
-    h += linia(405, by - LIM / max * bh, 475, by - LIM / max * bh, '#000', 3, '5 3') + SV.t(480, by - LIM / max * bh + 5, '35', {a: 'start', fs: 15}) + SV.t(480, by - bh + 6, '150', {a: 'start', fs: 15, fw: 400}) + SV.t(480, by + 4, '0', {a: 'start', fs: 15, fw: 400});
-    if (fi) h += SV.t(cx, TERRA + 23, tren ? 'L\'ou s\'ha trencat' : 'L\'ou ha arribat sencer', {c: tren ? V : OK, fs: 17});
-    $('#svgCai').innerHTML = h;
-  }
-  function text(s, R, fi) {
-    $('#caOut').innerHTML = !fi ? 'Heu de moure els controls i deixar caure l\'ou per veure com canvia el cop.'
-      : `Arriba a terra a <b>${num(R.v * 3.6, 0)} km/h</b>${s.p ? ', frenat per l\'aire' : ''}. L'ou rep uns <b>${num(R.F, R.F < 100 ? 1 : 0)} N</b> i la closca n'aguanta uns ${LIM}.<br><b style="color:${R.F > LIM ? V : OK}">${R.F > LIM ? '✘ La closca es romp.' : '✔ L\'ou se salva.'}</b>`;
-  }
-  function pinta() {
-    cancelAnimationFrame(anim); const s = st(), R = model(s);
-    $('#caHo').textContent = num(s.h) + ' m'; $('#caMo').textContent = num(s.m * 1000) + ' g'; $('#caPo').textContent = s.p ? num(s.p * 100) + ' cm' : 'cap'; $('#caDo').textContent = num(s.d * 1000) + ' mm';
-    dib(s, 0, false, R); text(s, R, false);
-  }
-  $('#caGo').addEventListener('click', () => {
-    cancelAnimationFrame(anim); const s = st(), R = model(s), fi = () => { dib(s, s.h, true, R); text(s, R, true); };
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fi();
-    const t0 = performance.now();
-    (function pas(n) { const t = Math.max(0, n - t0) / 1000 * .8; if (t >= R.t) return fi(); dib(s, Math.min(s.h, R.y(t)), false, R); anim = requestAnimationFrame(pas); })(t0);
-  });
-  ['H', 'M', 'P', 'D'].forEach(k => $('#ca' + k).addEventListener('input', pinta)); pinta();
 })();
 
 /* ---------- 2.1 La mateixa bolla damunt una rajola i damunt un matalàs ---------- */
