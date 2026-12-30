@@ -42,16 +42,19 @@
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
   .lm .ex a{overflow:hidden}.lm .ex svg{overflow:visible;width:28px;height:28px}
-  .lm .ex .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}.lm .ex a:is(:hover,:focus-visible) .coet{animation:xvo 2.3s ease-in-out,xtr .22s 2.3s linear infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
-  .lm .ex .llib{transform-origin:16.700px 12px;transform:translateX(-4.700px) scale(1.14);transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .tapa{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .dav{fill:#fbe4e4;transition:fill .2s}.lm .ex .mes2{opacity:0;transition:opacity .15s .22s}.lm .ex :is(.llom,.tit2){transition:opacity .15s .22s}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) :is(.llom,.tit2){opacity:0}
-  .lm .ex a:hover .dav{fill:#fff}.lm .ex a[aria-current] .dav{fill:#700}
-  .lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .llib{transform:none}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .tapa{transform:scaleX(-1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .mes2{opacity:1}
-  .lm .ex .solapa{transform-origin:12px 19.500px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
-  .lm .ex .vist{stroke-dasharray:1}.lm .ex a:is(:hover,:focus-visible) .vist,.lm .ex a.toc .vist{animation:xvi .26s ease-out backwards}.lm .ex svg .vist:nth-child(2){animation-delay:.12s}.lm .ex svg .vist:nth-child(3){animation-delay:.38s}.lm .ex svg .vist:nth-child(4){animation-delay:.68s}.lm .ex svg .vist:nth-child(5){animation-delay:.94s}
-  .lm .ex a.toc .coet{animation:xvo 2.3s ease-in-out}.lm .ex a.toc .foc{animation:xfo .13s linear 20 alternate}
+  :is(.lm .ex,.finals) .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .coet{animation:xvo 2.3s ease-in-out,xtr .22s 2.3s linear infinite alternate}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
+  :is(.lm .ex,.finals) .llib{transform-origin:16.700px 12px;transform:translateX(-4.700px) scale(1.14);transition:transform .6s cubic-bezier(.5,0,.25,1)}:is(.lm .ex,.finals) .tapa{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.5,0,.25,1)}:is(.lm .ex,.finals) .dav{fill:#fbe4e4;transition:fill .2s}:is(.lm .ex,.finals) .mes2{opacity:0;transition:opacity .15s .22s}:is(.lm .ex,.finals) :is(.llom,.tit2){transition:opacity .15s .22s}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) :is(.llom,.tit2){opacity:0}
+  :is(.lm .ex,.finals) a:hover .dav{fill:#fff}:is(.lm .ex,.finals) a[aria-current] .dav{fill:#fff}
+  :is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .llib{transform:none}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .tapa{transform:scaleX(-1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .mes2{opacity:1}
+  :is(.lm .ex,.finals) .solapa{transform-origin:12px 19.500px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
+  :is(.lm .ex,.finals) .vist{stroke-dasharray:1}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .vist,:is(.lm .ex,.finals) a.toc .vist{animation:xvi .26s ease-out backwards}:is(.lm .ex,.finals) svg .vist:nth-child(2){animation-delay:.12s}:is(.lm .ex,.finals) svg .vist:nth-child(3){animation-delay:.38s}:is(.lm .ex,.finals) svg .vist:nth-child(4){animation-delay:.68s}:is(.lm .ex,.finals) svg .vist:nth-child(5){animation-delay:.94s}
+  :is(.lm .ex,.finals) a.toc .coet{animation:xvo 2.3s ease-in-out}:is(.lm .ex,.finals) a.toc .foc{animation:xfo .13s linear 20 alternate}
   @keyframes xvo{0%{transform:none;opacity:1}12%{transform:translateY(3px)}82%{transform:translateY(-42px);opacity:1}83%{transform:translateY(-42px);opacity:0}84%{transform:translateY(13px);opacity:0}100%{transform:none;opacity:1}}@keyframes xtr{from{transform:none}to{transform:translate(.5px,-1.600px)}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
   @keyframes xvi{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
-  .lm .ex a:hover{background:#fff}.lm .ex a[aria-current]{background:#700;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+  .lm .ex a{justify-content:flex-start;gap:0;min-height:98px;padding:0}.lm .ex svg,.lm .ex a>i{margin:auto}.lm .ex .et{position:relative;z-index:1;display:grid;place-items:center;align-self:stretch;min-height:44px;padding:4px 6px;background:#800;color:#fff;transition:background .2s}.lm .ex a:hover .et{background:#600}
+  .lm .ex a:hover{background:#fff}.lm .ex a[aria-current]{background:#fff;box-shadow:0 0 0 3px #fff}.lm .ex a[aria-current] .et{background:#500}
+  .finals .final{align-items:stretch;gap:0;padding:0;background:#fff;overflow:hidden}.finals .final:hover{background:#fff}.final .icf{flex:none;display:grid;place-items:center;width:92px;background:#fbe4e4;color:#900;border-right:2px solid #000;transition:background .2s}.final:hover .icf{background:#fff}
+  .finals .icf svg{width:46px;height:46px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#900}.final .icf~span{flex:1;min-width:0;padding:0 14px 12px;font-size:17px;line-height:1.35}.finals .final b{margin:0 -14px 10px;padding:9px 14px;background:#800;color:#fff;font-size:19px;line-height:1.2;transition:background .2s}.final:hover b{background:#600}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
   .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:var(--rm);color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
   .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
@@ -91,11 +94,12 @@
     documents: '<path d="M2.500 19.500v-14H9l2.500 3h8v3"/><path class="solapa" d="M2.500 11.500h19v8h-19z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
     exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
+  document.querySelectorAll('.finals .final').forEach(a => { const e = a.querySelector('.emo'), k = ICO[a.hash.slice(1)]; if (e && k) e.outerHTML = `<span class="icf" aria-hidden="true"><svg viewBox="0 0 24 24">${k}</svg></span>`; });
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
   <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
-  <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}${i.t}</a>`).join('')}</div>`;
+  <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}<span class="et">${i.t}</span></a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
   B.prepend(lm, barra, obre);
@@ -141,4 +145,105 @@
   }
   let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; llegint(); }); }, {passive: true});
   addEventListener('hashchange', () => setTimeout(ara, 0)); ara();
+
+  /* Cercador: troba un concepte dins la unitat i hi duu directament */
+  const cs = document.createElement('style');
+  cs.textContent = `
+  .lm .cb{position:sticky;top:0;z-index:4;flex:none;padding:8px 12px 10px;background:var(--rm)}
+  .lm .cb button{display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 14px;border:0;background:#fff;color:#444;font:300 17px var(--font);text-align:left;cursor:pointer;transition:background .2s,color .2s}.lm .cb button:hover{background:#fbe4e4;color:#900}
+  .lupa{width:22px;height:22px;flex:none;fill:none;stroke:#900;stroke-width:2.4;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}button:hover>.lupa{transform:rotate(-14deg) scale(1.14)}
+  .obc{position:fixed;left:0;top:208px;z-index:44;display:none;place-items:center;width:46px;height:50px;padding:0;border:0;background:var(--rm);cursor:pointer;transition:width .25s}.obc:hover{width:58px}.obc .lupa,.lmb .lbc .lupa{stroke:#fff}.obc:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+  @media(min-width:1000px){.lmc .obc{display:grid;animation:obm .35s .25s cubic-bezier(.22,.9,.3,1) backwards}}
+  @media(max-width:999px){.lmb{display:flex}.lmb button:first-child{flex:1;min-width:0}.lmb .lbc{width:62px;flex:none;justify-content:center;padding:0;border-left:2px solid #fff}.lmb .lbc::after{display:none}}
+  .cer{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(760px,calc(100dvh - 40px));margin:min(9vh,80px) auto auto;padding:0;border:2px solid #000;background:#fff;color:#000;font:300 18px/1.4 var(--font);overflow:hidden}
+  .cer[open]{display:flex;flex-direction:column;animation:cer .28s cubic-bezier(.22,.9,.3,1)}@keyframes cer{from{opacity:0;transform:translateY(-18px)}}.cer::backdrop{background:rgba(60,0,0,.55)}.cer *{box-sizing:border-box}
+  .cer .cap{flex:none;display:flex;align-items:center;gap:14px;padding:0 8px 0 20px;background:var(--rm)}.cer .cap .lupa{width:28px;height:28px;stroke:#fff}
+  .cer input{flex:1;min-width:0;height:70px;padding:0;border:0;outline:0;background:none;color:#fff;font:300 25px var(--font)}.cer input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}.cer input::placeholder{color:#f4cccc;opacity:1}.cer input::-webkit-search-cancel-button{display:none}
+  .cer .x{width:46px;height:46px;flex:none;border:0;padding:0;display:grid;place-items:center;background:none;color:#fff;cursor:pointer}.cer .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.cer .x:hover{background:#fff;color:#900}.cer .x:focus-visible{outline:3px solid #fff2cc;outline-offset:-4px}
+  .cer .crs{margin:0;padding:0;border:0;overflow-y:auto;overscroll-behavior:contain}.cer .crs p{margin:0;color:inherit}.cer .def p{color:#000;font-weight:300}.cer .tt{padding:18px 20px 8px;font-size:16px;font-weight:700;color:#900}
+  .cer .ch{display:flex;flex-wrap:wrap;gap:8px;padding:2px 20px 22px}.cer .ch button{border:0;padding:8px 13px;background:#fbe4e4;color:#900;font:700 16px var(--font);cursor:pointer}.cer .ch button:is(:hover,:focus-visible){background:#900;color:#fff}
+  .cer .def{margin:16px 20px 6px;padding:13px 16px;background:#fbe4e4;border-left:6px solid var(--s)}.cer .def b{color:#900;font-size:19px}
+  .cer a.r{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;padding:13px 20px;border-bottom:1px solid #ddd;color:#000;text-decoration:none}.cer a.r:last-child{border:0}.cer a.r.tri{background:#fbe4e4;box-shadow:inset 6px 0 var(--s)}
+  .cer a.r,.cer .r small,.cer .r .tx{font-weight:300}.cer .r .nr{align-self:start;display:grid;place-items:center;height:36px;background:var(--rm);color:#fff;font-weight:700}.cer .r .nr svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .cer .r strong{display:block;font-size:19px;font-weight:700;line-height:1.25}.cer .r small{display:block;margin-bottom:3px;font-size:15px;color:#555}.cer .r span.tx{font-size:16.500px}.cer mark{background:#fff2cc;color:inherit;font-weight:700;box-shadow:0 -2px 0 #ffe08a inset}
+  .cer .no{padding:20px 20px 4px}
+  .trobat{animation:trb 2.6s ease-out}@keyframes trb{0%,55%{box-shadow:0 0 0 7px #fff2cc;background-color:#fff2cc}}::highlight(cerca){background:#ffe08a;color:#000}
+  @media(max-width:600px){.cer{margin-top:12px}.cer input{font-size:20px;height:62px}.cer a.r{padding:12px 14px;gap:11px}.cer .ch,.cer .tt{padding-inline:14px}.cer .def{margin-inline:14px}}
+  @media(prefers-reduced-motion:reduce){.cer[open],.lmc .obc{animation:none}}@media print{.obc,.cer{display:none!important}}`;
+  document.head.append(cs);
+  const LUPA = '<svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg>';
+  const BT = (c, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = LUPA + (t || ''); if (!t) b.setAttribute('aria-label', 'Cerca un concepte'); b.title = 'Cerca un concepte'; b.addEventListener('click', obreC); return b; };
+  const cb = document.createElement('div'); cb.className = 'cb'; cb.append(BT('', '<span>Cerca un concepte</span>')); lm.querySelector('.por').after(cb);
+  B.insertBefore(BT('obc'), obre.nextSibling); barra.append(BT('lbc'));
+  const cer = document.createElement('dialog'); cer.className = 'cer'; cer.setAttribute('aria-label', 'Cercador de la unitat');
+  cer.innerHTML = `<div class="cap">${LUPA}<input type="search" placeholder="Quin concepte cercau?" aria-label="Quin concepte cercau?" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="x" aria-label="Tanca el cercador"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button></div><div class="crs" aria-live="polite"></div>`;
+  B.append(cer);
+  const inp = cer.querySelector('input'), res = cer.querySelector('.crs');
+  const ES = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const NM = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·]/g, '');
+  const PAR = s => [...s.matchAll(/[\p{L}\p{N}·]+/gu)].map(m => ({w: NM(m[0]), i: m.index, l: m[0].length}));
+  const ARR = w => { const a = w.replace(/(os|es|s)$/, ''), b = a.length >= 4 ? a.replace(/[aeo]$/, '') : a; return b.length >= 4 ? b : a.length >= 4 ? a : w; };
+  const BUIDES = new Set('a al als amb com d de del dels el els en es i l la les o on per que quin quina s un una'.split(' '));
+  const COINC = (p, t) => t.length < 3 ? p === t : p.startsWith(t);
+  let IDX = null, GL = [], VOC = null;
+  function indexa() {
+    IDX = []; GL = [...document.querySelectorAll('#v-glossari .glo')].map(g => ({t: g.querySelector('h4').textContent.trim(), d: g.querySelector('.cos p')?.textContent.trim() || '', el: g})); VOC = new Map();
+    const SEL = 'h2,h3,h4,p,li,td,th,figcaption,summary,dt,dd';
+    items.filter(i => i.v !== 'inici' && i.v !== 'glossari').forEach(i => {
+      const v = document.getElementById('v-' + i.v); if (!v) return;
+      let g = {v: i.v, i, n: i.n, t: i.t, h: i.v, el: null, bl: []}; IDX.push(g);
+      v.querySelectorAll(SEL).forEach(e => {
+        if (e.querySelector(SEL) || e.closest('.tind,.segapt,.capu,svg,button') || /^Concreció curricular/.test(e.closest('details')?.textContent.trim() || '')) return; const oc = e.closest('[hidden]'); if (oc && oc !== v) return;
+        const k = e.cloneNode(true); k.querySelectorAll('.katex,svg,.emo,script').forEach(x => x.remove()); k.querySelectorAll('br,div,small,span,strong').forEach(x => { if (x.previousSibling?.nodeType === 1 || x.matches('br')) x.before(' '); }); const tx = k.textContent.replace(/\s+/g, ' ').trim(); if (!tx) return;
+        if (e.matches('h2')) { if (!g.el) g.el = e; return; }
+        if (e.matches('h3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: m ? m[2] : tx, h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
+        const p = PAR(tx); g.bl.push({el: e, tx, p, h: e.matches('h4'), b: new Set(PAR([...k.querySelectorAll('b,strong')].map(x => x.textContent).join(' ')).map(x => x.w))});
+      });
+    });
+    IDX.forEach(g => { g.p = PAR(g.t); [g, ...g.bl].forEach(b => b.p.forEach(x => { if (x.w.length > 3) VOC.set(x.w, (b.tx || g.t).substr(x.i, x.l).toLowerCase()); })); });
+    GL.forEach(g => { g.p = PAR(g.t); g.p.forEach(x => VOC.set(x.w, g.t.substr(x.i, x.l).toLowerCase())); });
+  }
+  const DIST = (a, b) => { let f = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(f[j] + 1, n[j - 1] + 1, f[j - 1] + (a[i - 1] !== b[j - 1])); f = n; } return f[b.length]; };
+  const TOK = q => { const p = PAR(q).map(x => x.w), u = p.filter(w => !BUIDES.has(w)); return u.map(ARR); };
+  function cerca(T) {
+    return IDX.map(g => {
+      const ti = T.every(t => g.p.some(x => COINC(x.w, t))); let pt = ti ? 100 - g.p.length : 0, mb = null, mp = 0; const vist = new Set(T.filter(t => g.p.some(x => COINC(x.w, t))));
+      g.bl.forEach(b => { let s = 0; T.forEach(t => { const c = b.p.filter(x => COINC(x.w, t)); if (c.length) { vist.add(t); s += (c.some(x => ARR(x.w) === t) ? 10 : 3) + (b.h ? 25 : 0) + (c.some(x => b.b.has(x.w)) ? 15 : 0); } }); if (s > mp) { mp = s; mb = b; } if (s) pt += 1; });
+      return vist.size === T.length ? {g, ti, b: mb, pt: pt + mp} : null;
+    }).filter(Boolean).sort((a, b) => b.pt - a.pt).slice(0, 10);
+  }
+  const marca = (tx, p, T, de, a) => { let o = '', k = de; p.forEach(x => { if (x.i >= de && x.i + x.l <= a && T.some(t => COINC(x.w, t))) { o += ES(tx.slice(k, x.i)) + '<mark>' + ES(tx.substr(x.i, x.l)) + '</mark>'; k = x.i + x.l; } }); return o + ES(tx.slice(k, a)); };
+  const tros = (b, T) => { const c = b.p.find(x => T.some(t => COINC(x.w, t))); let de = 0, a = b.tx.length; if (a > 150) { de = c.i > 60 ? b.p.find(x => x.i >= c.i - 50).i : 0; const f = b.p.filter(x => x.i + x.l <= de + 145).pop(); a = Math.min(a, f.i + f.l); if (b.tx.length - a < 4) a = b.tx.length; } return (de ? '… ' : '') + marca(b.tx, b.p, T, de, a) + (a < b.tx.length ? ' …' : ''); };
+  let R = [], sel = 0, TT = [];
+  const xips = l => `<div class="ch">${l.map(t => `<button type="button" data-q="${ES(t)}">${ES(t)}</button>`).join('')}</div>`;
+  const pinta = () => { cer.querySelectorAll('a.r').forEach((a, i) => { a.classList.toggle('tri', i === sel); if (i === sel) a.scrollIntoView({block: 'nearest'}); }); };
+  function mira() {
+    const q = inp.value.trim(); TT = TOK(q); R = []; sel = 0; res.scrollTop = 0;
+    if (!TT.length) { res.innerHTML = GL.length ? `<p class="tt">Conceptes de la unitat</p>${xips(GL.map(g => g.t))}` : ''; return; }
+    R = cerca(TT); const d = GL.find(g => TT.every(t => g.p.some(x => COINC(x.w, t))) && TT.length >= g.p.filter(x => !BUIDES.has(x.w)).length) || (R.length ? null : GL.find(g => TT.every(t => g.p.some(x => COINC(x.w, t)))));
+    if (!R.length && !d) {
+      const w = PAR(q).map(x => x.w).filter(x => !BUIDES.has(x)), s = new Set();
+      w.filter(x => x.length > 3).forEach(x => [...VOC].map(([k, o]) => [DIST(x, k), o]).filter(([n]) => n <= (x.length > 6 ? 2 : 1)).sort((a, b) => a[0] - b[0]).slice(0, 4).forEach(([, o]) => s.add(o)));
+      res.innerHTML = `<p class="no">En aquesta unitat no hi surt <b>«${ES(q)}»</b>.</p>` + (s.size ? `<p class="tt">Volíeu dir…?</p>${xips([...s])}` : `<p class="tt">Provau amb un d'aquests conceptes</p>${xips(GL.map(g => g.t))}`); return;
+    }
+    res.innerHTML = (d ? `<div class="def"><b>${ES(d.t)}</b><p>${ES(d.d)}</p></div>` : '') + R.map((r, i) => `<a class="r" href="#${r.g.h}" data-i="${i}"><span class="nr">${r.g.n || `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.g.v] || ''}</svg>`}</span><span><strong>${marca(r.g.t, r.g.p, TT, 0, r.g.t.length)}</strong><small>${r.g.t === r.g.i.t ? '' : ES(r.g.i.t)}</small>${r.b ? `<span class="tx">${tros(r.b, TT)}</span>` : ''}</span></a>`).join('');
+    pinta();
+  }
+  function obreC() { if (!IDX) indexa(); calaix(false); inp.value = ''; mira(); cer.showModal(); inp.focus(); }
+  function ves(r) {
+    const T = TT, e = (r.ti || !r.b) ? r.g.el : r.b.el; cer.close(); if (location.hash !== '#' + r.g.h) location.hash = r.g.h;
+    setTimeout(() => {
+      if (!e) return; for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      const cap = e.matches('h2,h3'); e.scrollIntoView({block: cap ? 'start' : 'center'}); if (!e.matches('h2')) { e.classList.remove('trobat'); void e.offsetWidth; e.classList.add('trobat'); setTimeout(() => e.classList.remove('trobat'), 2700); }
+      if (window.Highlight && CSS.highlights) {
+        const rs = [], w = document.createTreeWalker(cap && r.b ? r.b.el : e, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.katex')) continue; PAR(n.data).forEach(x => { if (T.some(t => COINC(x.w, t))) { const g = new Range(); g.setStart(n, x.i); g.setEnd(n, x.i + x.l); rs.push(g); } }); }
+        CSS.highlights.set('cerca', new Highlight(...rs)); clearTimeout(ves.t); ves.t = setTimeout(() => CSS.highlights.delete('cerca'), 9000);
+      }
+    }, 90);
+  }
+  inp.addEventListener('input', mira);
+  inp.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (R.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : R.length - 1)) % R.length; pinta(); } } else if (e.key === 'Enter') { e.preventDefault(); if (R[sel]) ves(R[sel]); } });
+  res.addEventListener('click', e => { const b = e.target.closest('[data-q]'), a = e.target.closest('a.r'); if (b) { inp.value = b.dataset.q; mira(); inp.focus(); } else if (a) { e.preventDefault(); ves(R[+a.dataset.i]); } });
+  cer.querySelector('.x').addEventListener('click', () => cer.close()); cer.addEventListener('click', e => { if (e.target === cer) cer.close(); });
+  addEventListener('keydown', e => { if (e.key === '/' && !cer.open && !e.target.closest?.('input,textarea,select,[contenteditable]')) { e.preventDefault(); obreC(); } });
 })();
