@@ -42,10 +42,10 @@
   .lm .ex a{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px;font-size:16px}.lm .ex a i{font-style:normal;font-size:19px}
   .lm .ex a:hover{background:#b30000}.lm .ex a[aria-current]{background:#fff;color:#900;font-weight:700}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
-  .peu.pub{position:relative;display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:44px;padding:20px 24px;border:2px solid #000;background:#900;color:#fff;overflow:hidden;font:300 16px/1.2 var(--font)}
+  .peu.pub{position:relative;display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;margin-top:36px;padding:9px 16px;border:2px solid #000;background:#900;color:#fff;overflow:hidden;font:300 14px/1.2 var(--font)}
   .pub img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover}.pub::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#900 38%,rgba(153,0,0,.78) 65%,rgba(153,0,0,.3))}
-  .pub>span{position:relative;z-index:2}.pub .u{background:var(--t);color:#900;font-size:20px;font-weight:700;padding:7px 13px}.pub .t{font-size:27px;line-height:1.1;margin-right:auto}.pub b{font-weight:700}
-  .pub .c{text-align:right;text-shadow:0 1px 6px rgba(80,0,0,.8)}.pub .c b{display:block;font-size:19px}
+  .pub>span{position:relative;z-index:2}.pub .u{background:var(--t);color:#900;font-size:15px;font-weight:700;padding:4px 9px}.pub .t{font-size:19px;line-height:1.1;margin-right:auto}.pub b{font-weight:700}
+  .pub .c{text-align:right;text-shadow:0 1px 6px rgba(80,0,0,.8)}.pub .c b{font-size:15px;margin-right:9px}
   @media(max-width:700px){.pub .t{flex:1 1 60%;margin:0}.pub .c{flex:1 1 100%;text-align:left}}
   .obm{position:fixed;left:0;top:18px;z-index:44;display:none;align-items:center;gap:12px;min-height:52px;padding:0 18px 0 16px;border:0;background:#900;color:#fff;font:700 17px var(--font);cursor:pointer}.obm:hover{background:var(--s)}
   .obm i,.lmb .m i{width:22px;height:16px;background:linear-gradient(currentColor 0 2px,transparent 2px 7px,currentColor 7px 9px,transparent 9px 14px,currentColor 14px)}
