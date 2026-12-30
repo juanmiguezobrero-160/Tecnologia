@@ -275,7 +275,6 @@
    udp:      número de la unitat, el mateix que a la programació didàctica (la 8 hi és el projecte Robo-SUB)
    projecte: true si no és una UdP numerada (udp en porta el nom, sense espais)
    taller:   true, a més de projecte, si va al bloc «Projectes de taller»
-   complement: true, a més de projecte, si és material fora de la programació (bloc «Material complementari»)
    text:     descripció de la unitat, de dues o tres frases
    titol:    títol de la fitxa: entre <b> i </b>, la part en negreta; la resta surt en lleugera
    curt:     nom que surt a la unitat tancada
@@ -336,12 +335,6 @@ const unitats = [
   { udp: "CanSat", projecte: true, tipus: "Desafiament", titol: "<b>CanSat</b> Un satèl·lit dins una llauna", curt: "Desafiament CanSat",
     text: "Un desafiament per fer cabre un satèl·lit dins una llauna de refresc. En equip, el dissenyareu, el construireu i el programareu. Després caurà amb paracaigudes des de centenars de metres i en rebreu les dades en directe.",
     icona: "🛰️", fitxer: "simuladors/s4/unitat-cansat.html", foto: "../../simuladors/s4/unitat-cansat/cap-inici.jpg", senseRepas: true, extra: ["informes", "Informes"] },
-  { udp: "Energia", projecte: true, complement: true, tipus: "Material complementari", titol: "<b>Energia</b> i&nbsp;sostenibilitat", curt: "Energia i sostenibilitat",
-    text: "Una unitat per mesurar i reduir la petjada del que fabricam i de l'energia que gastam. Aprendràs a seguir la vida d'un producte, a triar i aprofitar els materials i a calcular quantes plaques solars necessita una casa.",
-    icona: "🌱", fitxer: "simuladors/s4/unitat-tecnologia-sostenible.html", foto: "../../simuladors/s4/unitat-tecnologia-sostenible/cap-inici.jpg" },
-  { udp: "Ciutats", projecte: true, complement: true, tipus: "Material complementari", titol: "<b>Ciutats</b> del segle&nbsp;XXI", curt: "Ciutats del segle XXI",
-    text: "Una unitat per imaginar ciutats que gastin menys i on hi càpiga tothom. Aprendràs com una casa aprofita el sol i l'ombra, quina manera de moure't contamina menys, com es fa una rampa accessible i què fa una casa connectada amb les dades que recull.",
-    icona: "🏙️", fitxer: "simuladors/s4/unitat-ciutats-segle-xxi.html", foto: "../../simuladors/s4/unitat-ciutats-segle-xxi/cap-inici.jpg" },
 ];
 /* ---------- Logo de Juan Míguez ----------
    El punt de la j és una femella. Segueix el ratolí botant damunt les lletres i el nom, fa la volta
@@ -465,14 +458,13 @@ const fila = u => `<li><button class="fila" type="button" id="fila-${esc(u.udp)}
 llista.innerHTML = [
   ["", u => !u.projecte],
   ["Projectes de taller", u => u.taller],
-  ["Desafiaments i concursos", u => u.projecte && !u.taller && !u.complement],
-  ["Material complementari", u => u.complement],
+  ["Desafiaments i concursos", u => u.projecte && !u.taller],
 ].map(([nom, hiVa]) => (nom && `<li class="sep">${nom}</li>`) + unitats.filter(hiVa).map(fila).join("")).join("");
 escena.innerHTML = unitats.map(() => `<img alt="">`).join("") + `<div class="fitxa"></div>
   <div class="mosaic"></div>`;
 const caixa = escena.querySelector(".fitxa"), mosaic = escena.querySelector(".mosaic");
 /* Mosaic: tantes columnes com projectes (quatre com a mínim), perquè totes les fotos facin la mateixa mida */
-const deCurs = unitats.filter(u => !u.projecte), blocs = [["Projectes de taller", unitats.filter(u => u.taller)], ["Desafiaments i concursos", unitats.filter(u => u.projecte && !u.taller && !u.complement)], ["Material complementari", unitats.filter(u => u.complement)]].filter(b => b[1].length);
+const deCurs = unitats.filter(u => !u.projecte), blocs = [["Projectes de taller", unitats.filter(u => u.taller)], ["Desafiaments i concursos", unitats.filter(u => u.projecte && !u.taller)]].filter(b => b[1].length);
 const columnes = Math.max(4, unitats.length - deCurs.length), lliures = columnes - deCurs.length % columnes, files = Math.ceil((deCurs.length + 1) / columnes);
 const tessela = u => `<button class="tessela" type="button" tabindex="-1" aria-hidden="true" data-i="${unitats.indexOf(u)}"><img alt="">${u.recordatori ? `<b class="record">${esc(u.recordatori)}</b>` : ""}<i class="num">${u.projecte ? u.icona : `<small>UdP</small> ${u.udp}`}</i><span class="nom">${u.projecte ? `<small>${nomU(u)}</small>` : ""}${curt(u)}</span></button>`;
 mosaic.style.gridTemplate = `repeat(${files},minmax(0,1fr)) auto minmax(0,1fr)/repeat(${columnes},minmax(0,1fr))`;
