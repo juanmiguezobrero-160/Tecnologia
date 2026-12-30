@@ -44,7 +44,6 @@
   .lm .ex a{overflow:hidden}.lm .ex svg{overflow:visible;width:28px;height:28px}
   :is(.lm .ex,.finals) .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .coet,:is(.lm .ex,.finals) a.toc .coet{animation:xvo 2s both}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .foc,:is(.lm .ex,.finals) a.toc .foc{animation:xfo .13s linear 15 alternate}
   
-  :is(.lm .ex,.finals) .fu{stroke-width:1.35}
   :is(.lm .ex,.finals) .solapa{transform-origin:12px 20px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
   :is(.lm .ex,.finals) .vist{stroke-dasharray:1}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .vist,:is(.lm .ex,.finals) a.toc .vist{animation:xvi .26s ease-out backwards}:is(.lm .ex,.finals) svg .vist:nth-child(2){animation-delay:.12s}:is(.lm .ex,.finals) svg .vist:nth-child(3){animation-delay:.38s}:is(.lm .ex,.finals) svg .vist:nth-child(4){animation-delay:.68s}:is(.lm .ex,.finals) svg .vist:nth-child(5){animation-delay:.94s}
   @keyframes xvo{0%{transform:none;animation-timing-function:ease-out}14%{transform:translateY(3.500px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}48%{transform:translateY(-52px);animation-timing-function:step-end}50%{transform:translateY(52px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}88%{transform:translateY(-2.500px);animation-timing-function:ease-in-out}100%{transform:none}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
@@ -96,8 +95,8 @@
   document.head.append(css);
 
   const ICO = {
-    mes: '<g transform="rotate(45 12 12)"><g class="coet"><path d="M12 1.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 10.500 4.500 14v4L8 15.500M16 10.500l3.500 3.500v4L16 15.500M12 6.500a1.500 1.500 0 1 0 .01 0"/><path class="foc" d="M10 17.500V20M12 17.500v4.500M14 17.500V20"/></g></g>',
-    glossari: '<g class="llib" transform="translate(-4.500 0)"><path class="dav" d="M12 4h9v16h-9z"/><path class="ll" d=""/><path class="dav fu" d=""/><path class="dav fu" d=""/><path class="dav fu" d=""/><path class="dav" d="M12 4h9v16h-9z"/><path class="ll" d="M15 8.500h3"/></g>',
+    mes: '<g transform="rotate(45 12 12)"><g class="coet"><path d="M12 1.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 10.500 4.500 14v4L8 15.500M16 10.500l3.500 3.500v4L16 15.500M12 8v.01"/><path class="foc" d="M10.400 17.500V21M13.600 17.500V21"/></g></g>',
+    glossari: '<g class="llib" transform="translate(-7.250 0)"><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d="M15.200 3.500v17M17.100 12Q20.800 7.200 24.500 12Q20.800 16.800 17.100 12zM20.800 12v.01"/></g>',
     documents: '<path d="M3.500 20V4.500h6l2.500 3h8.500v3.500"/><path class="solapa" d="M3.500 11h17v9h-17z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
     exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
@@ -148,15 +147,16 @@
     const a = g.closest('a'), P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
     const N = v => v.toFixed(2), M = (x, y, k) => x + (y - x) * k, S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     const full = (g, o) => { /* g: gir; o: 0 tancat, 1 obert */
-      const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), x = 12 + 9.5 * c, m = 12 + 5 * d, y1 = M(4, 6, o), y2 = M(20, 20, o), e1 = M(4, 5, o) - 1.5 * s, e2 = M(20, 19, o) - 1.5 * s, m1 = M(4, 3.6, o) - .3 * s, m2 = M(20, 17.6, o) - .3 * s;
+      const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), w = M(14.5, 9.8, o), x = 12 + w * c, m = 12 + w * .52 * d, y1 = M(3.5, 6, o), y2 = M(20.5, 20.2, o), e1 = M(3.5, 5, o) - 1.5 * s, e2 = M(20.5, 19.2, o) - 1.5 * s, m1 = M(3.5, 3.6, o) - .3 * s, m2 = M(20.5, 17.8, o) - .3 * s;
       return `M12 ${N(y1)}Q${N(m)} ${N(m1)} ${N(x)} ${N(e1)}V${N(e2)}Q${N(m)} ${N(m2)} 12 ${N(y2)}z`;
     };
     const ratlles = (k, o) => `M${N(12 + 3.2 * k)} ${N(M(8.5, 8.3, o))}L${N(12 + 6.6 * k)} ${N(M(8.5, 8.4, o))}` + (o > .5 ? `M${N(12 + 3.2 * k)} 12L${N(12 + 6.6 * k)} 12.100` : '');
+    const ull = k => { const c = N(12 + 8.8 * k), e = N(12 + 5.1 * k), f = N(12 + 12.5 * k), l = N(12 + 3.2 * k); return `M${l} 3.500V20.500M${e} 12Q${c} 7.200 ${f} 12Q${c} 16.800 ${e} 12zM${c} 12v.01`; }; /* glossari visual: un ull a la tapa */
     let p = 0, t = 0, meta = 0, ant = 0, id = 0;
     const pinta = () => {
-      const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-4.5 * (1 - o))} 0)`);
+      const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-7.25 * (1 - o))} 0)`);
       dreta.setAttribute('d', full(0, o)); ld.setAttribute('d', o > .55 ? ratlles(1, 1) : ''); tapa.setAttribute('d', full(gir, o));
-      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? ratlles(Math.cos(gir), o) : '');
+      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? (gir < 1.5 ? ull : ratlles)(Math.cos(gir), 1) : '');
       [f1, f2, f3].forEach((f, i) => { const q = (t - i * 330) / 760; const r = S(q) * Math.PI, k = Math.cos(r); f.setAttribute('d', q > 0 && q < 1 ? full(r, 1) + (Math.abs(k) > .6 ? ratlles(k, 1) : '') : ''); });
     };
     const pas = ara => {
