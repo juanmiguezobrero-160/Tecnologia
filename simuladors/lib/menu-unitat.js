@@ -307,7 +307,7 @@
   function ves(r) {
     const T = TT, e = (r.ti || !r.b) ? r.g.el : r.b.el; cer.close(); if (location.hash !== '#' + r.g.h) location.hash = r.g.h;
     setTimeout(() => {
-      if (!e) return; for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      if (!e) return; window.obrePlecs?.(e); for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
       const cap = e.matches('h2,h3'); e.scrollIntoView({block: cap ? 'start' : 'center'}); if (!e.matches('h2')) { e.classList.remove('trobat'); void e.offsetWidth; e.classList.add('trobat'); setTimeout(() => e.classList.remove('trobat'), 2700); }
       if (window.Highlight && CSS.highlights) {
         const rs = [], w = document.createTreeWalker(cap && r.b ? r.b.el : e, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.katex')) continue; PAR(n.data).forEach(x => { if (T.some(t => COINC(x.w, t))) { const g = new Range(); g.setStart(n, x.i); g.setEnd(n, x.i + x.l); rs.push(g); } }); }
