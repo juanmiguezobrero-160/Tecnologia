@@ -716,16 +716,16 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   <div class="dosimg">
     <div>
       <p class="def">L'equip ha de <b>dissenyar i construir un dispositiu</b> que protegeixi un <b>ou cru</b> durant una caiguda d'<b>almenys dos pisos</b> d'altura, uns 6 metres.</p>
-      <p class="txt">Abans de cercar solucions, hem d'entendre bé el problema. Les condicions que el dispositiu ha de complir obligatòriament s'anomenen <b>especificacions</b>. Una especificació ben escrita es pot <b>comprovar</b>. Per exemple, «ha de ser lleuger» no es pot comprovar, perquè cadascú ho pot entendre d'una manera. En canvi, «màxim 500 g» es comprova amb una bàscula.</p>
+      <p class="txt">Abans de cercar solucions, hem d'entendre bé el problema. Les condicions que el dispositiu ha de complir obligatòriament s'anomenen <b>especificacions</b>. Una especificació ben escrita es pot <b>comprovar</b>. Per exemple, «ha de ser lleuger» no es pot comprovar, perquè cadascú ho pot entendre d'una manera. En canvi, «màxim 300 g» es comprova amb una bàscula.</p>
       <table class="taula">
-        <tr><th>Condició</th><th>Com es comprova?</th></tr>
-        <tr><td>Màxim <b>30 × 30 × 30 cm</b>, sense comptar les parts que s'obrin durant la caiguda</td><td>Amb un regle o una cinta mètrica</td></tr>
-        <tr><td>Màxim <b>500 g</b>, amb l'ou</td><td>Amb una bàscula</td></tr>
-        <tr><td>Ou <b>visible</b> des de dos punts de vista</td><td>Amb dues fotos, sense desmuntar res</td></tr>
-        <tr><td>Ou <b>fàcil d'extreure</b></td><td>Traient-lo després de la prova</td></tr>
-        <tr><td>Es <b>deixa caure</b>, sense impuls</td><td>Observant la prova</td></tr>
-        <tr><td>Disseny <b>original</b></td><td>Citant les fonts i justificant les decisions</td></tr>
-        <tr><td>Materials <b>reciclats</b> sempre que es pugui</td><td>Indicant d'on ve cada material</td></tr>
+        <tr><th>Condició</th><th>Què vol dir?</th></tr>
+        <tr><td class="tip">Mida màxima: 30 × 30 × 30 cm</td><td>A punt per a la caiguda, el dispositiu ha de cabre dins un cub de <b>30 cm de costat</b>. Les parts que s'obrin mentre cau no compten.</td></tr>
+        <tr><td class="tip">Massa màxima: 300 g, amb l'ou</td><td>Un ou fa uns 60 g. Per tant, us queden uns <b>240 g</b> per a tota la resta. No es tracta d'envoltar l'ou amb molt de material, sinó de pensar bé on fa falta.</td></tr>
+        <tr><td class="tip">Ou fàcil de posar i de treure</td><td>L'ou és <b>cru</b> i s'ha de poder col·locar just abans de la prova i treure'l després, per mirar si té esquerdes. S'ha de fer <b>sense rompre ni desmuntar</b> el dispositiu.</td></tr>
+        <tr><td class="tip">Ou visible</td><td>S'ha de veure des d'almenys <b>dos punts de vista</b> diferents, sense obrir res. Així tothom pot comprovar que l'ou hi és i com està subjectat.</td></tr>
+        <tr><td class="tip">Caiguda lliure</td><td>El professorat <b>deixa caure</b> tots els dispositius des de la mateixa altura, sense llançar-los ni donar-los impuls. Ningú els pot guiar ni agafar abans que toquin a terra.</td></tr>
+        <tr><td class="tip">Disseny original</td><td>La solució ha de ser <b>de l'equip</b>. Podeu agafar idees d'altres projectes si en citau la font i explicau què heu canviat. Copiar-ne un de sencer no és vàlid.</td></tr>
+        <tr><td class="tip">Materials sostenibles</td><td>Emprau primer materials <b>reutilitzats</b> o que ja siguin al taller. Comprau-ne de nous només si no hi ha cap alternativa.</td></tr>
       </table>
     <p class="nota">Aquest projecte s'assembla a problemes reals. Els <b>cascos</b>, els <b>coixins de seguretat</b> dels cotxes i els <b>embalatges</b> dels paquets també serveixen per protegir una cosa fràgil d'un cop.</p>
     </div>
@@ -813,7 +813,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     <div class="pan">
       <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La caiguda de l'ou</p>
       <label class="lliscador">Altura <input type="range" id="caH" min="1" max="6" step="0.5" value="6"><output id="caHo"></output></label>
-      <label class="lliscador">Massa del conjunt <input type="range" id="caM" min="100" max="500" step="20" value="300"><output id="caMo"></output></label>
+      <label class="lliscador">Massa del conjunt <input type="range" id="caM" min="100" max="400" step="20" value="300"><output id="caMo"></output></label>
       <label class="lliscador">Diàmetre de la superfície que frena l'aire <input type="range" id="caP" min="0" max="100" step="5" value="0"><output id="caPo"></output></label>
       <label class="lliscador">Distància de frenada de l'ou <input type="range" id="caD" min="1" max="100" value="5"><output id="caDo"></output></label>
       <div class="fila" style="margin:0"><button type="button" class="boto prim" id="caGo">🥚 Deixa'l caure</button></div>
@@ -1331,8 +1331,8 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     <p>Per comparar dues versions calculam un <b>índex</b>: els metres que supera l'ou per cada quilogram de dispositiu. Com més alt, més eficient.</p>
     <div style="background:var(--yel);overflow-x:auto" data-tex="\text{índex}=\dfrac{\text{altura superada (m)}}{\text{massa del conjunt (kg)}}"></div>
     <div class="desb"><table class="taula" style="margin:0"><tr><th></th><th>Massa (g)</th><th>Altura superada (m)</th><th>Índex (m/kg)</th></tr>
-      <tr><td><b>Versió 1</b></td><td><input class="nopt" type="number" min="1" id="opM1" value="320" aria-label="Massa de la versió 1"></td><td><input class="nopt" type="number" min="0" step="0.5" id="opH1" value="3" aria-label="Altura de la versió 1"></td><td id="opI1"></td></tr>
-      <tr><td><b>Versió 2</b></td><td><input class="nopt" type="number" min="1" id="opM2" value="272" aria-label="Massa de la versió 2"></td><td><input class="nopt" type="number" min="0" step="0.5" id="opH2" value="3" aria-label="Altura de la versió 2"></td><td id="opI2"></td></tr></table></div>
+      <tr><td><b>Versió 1</b></td><td><input class="nopt" type="number" min="1" id="opM1" value="280" aria-label="Massa de la versió 1"></td><td><input class="nopt" type="number" min="0" step="0.5" id="opH1" value="3" aria-label="Altura de la versió 1"></td><td id="opI1"></td></tr>
+      <tr><td><b>Versió 2</b></td><td><input class="nopt" type="number" min="1" id="opM2" value="238" aria-label="Massa de la versió 2"></td><td><input class="nopt" type="number" min="0" step="0.5" id="opH2" value="3" aria-label="Altura de la versió 2"></td><td id="opI2"></td></tr></table></div>
     <div class="passos" id="opO" aria-live="polite"></div>
   </div>
   <p class="callout">Una millora només ho és si les dades ho demostren. <span>Si canviau tres coses alhora, no sabreu quina ha funcionat.</span></p>
@@ -1987,7 +1987,7 @@ $('#pcB').innerHTML = `<path d="M70 20V74H124Z" fill="${FU}" stroke="#000" strok
 (() => {
   const M = [
     ['1.1', 'Explicació general del projecte', 'Quin problema es vol resoldre, per què és important i on passa a la vida real.', 'L\'objectiu d\'aquest projecte és...', 'Hem de fer una cosa perquè l\'ou no es rompi.', 'S\'ha de dissenyar un dispositiu que protegeixi un ou cru durant una caiguda d\'almenys dos pisos d\'altura, com fan els embalatges amb els productes fràgils.'],
-    ['1.2', 'Especificacions', 'Totes les condicions del plantejament, amb xifres i unitats, en forma de llista.', 'El dispositiu ha de complir les condicions següents...', 'Ha de ser petit i lleuger.', 'Ha de cabre dins 30 × 30 × 30 cm i tenir una massa màxima de 500 g, amb l\'ou inclòs.'],
+    ['1.2', 'Especificacions', 'Totes les condicions del plantejament, amb xifres i unitats, en forma de llista.', 'El dispositiu ha de complir les condicions següents...', 'Ha de ser petit i lleuger.', 'Ha de cabre dins 30 × 30 × 30 cm i tenir una massa màxima de 300 g, amb l\'ou inclòs.'],
     ['2', 'Recerca d\'informació', 'Informació útil de fonts fiables, amb l\'enllaç i què s\'ha aplicat al disseny.', 'De la font consultada s\'ha aplicat...', 'Hem mirat vídeos a Internet.', 'L\'article sobre bastides explica que una diagonal evita que l\'estructura es deformi. Per això la unió del suport s\'ha reforçat amb dos escaires.'],
     ['3.1.1', 'Esbós i croquis inicials', 'Una idea de cada membre, com a mínim, amb una explicació curta. Escanejades.', 'La primera idea consisteix en...', 'Aquí hi ha els dibuixos.', 'Idea B: un suport de contraplacat amb respatler i topall. Avantatge: el mòbil no llisca. Inconvenient: no es pot plegar.'],
     ['3.1.2', 'Justificació del disseny', 'La matriu de decisió i la justificació tècnica del disseny triat.', 'S\'ha triat el disseny B perquè...', 'Hem triat el B perquè ens agradava més.', 'S\'ha triat el B amb 51 punts. És el més estable, perquè el pes del mòbil queda damunt la base, i aprofita retalls del taller.'],
