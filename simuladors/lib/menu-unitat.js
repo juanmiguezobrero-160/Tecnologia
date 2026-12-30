@@ -165,7 +165,7 @@
   .lm .cb{position:sticky;top:0;z-index:4;flex:none;padding:8px 12px 10px;background:var(--rm)}
   .lm .cb{display:flex;gap:8px}.lm .cb button{flex:1;min-width:0;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 14px;border:0;background:#fff;color:#444;font:300 17px var(--font);text-align:left;cursor:pointer}
   .lupa{width:22px;height:22px;flex:none;fill:none;stroke:#900;stroke-width:2.4;stroke-linecap:round;transition:transform .35s cubic-bezier(.22,.9,.3,1)}button:is(:hover,:focus-visible)>.lupa{transform:scale(1.32)}
-  .obc{position:fixed;left:0;top:208px;z-index:44;display:none;align-items:center;gap:12px;box-sizing:border-box;width:46px;height:50px;padding:0 12px;border:0;overflow:hidden;white-space:nowrap;background:var(--rm);color:#fff;font:300 17px var(--font);text-decoration:none;cursor:pointer;transition:width .35s cubic-bezier(.22,.9,.3,1)}.obc.cas{top:266px}.obc:is(:hover,:focus-visible){width:192px}.obc>svg{flex:none;width:22px;height:22px}.obc .lupa,.lmb .lbc .lupa{stroke:#fff}.obc:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+  .obc{position:fixed;left:0;top:208px;z-index:44;display:none;align-items:center;gap:12px;box-sizing:border-box;width:46px;height:50px;padding:0 12px;border:0;overflow:hidden;white-space:nowrap;background:var(--rm);color:#fff;font:300 17px var(--font);text-decoration:none;cursor:pointer;transition:width .35s cubic-bezier(.22,.9,.3,1)}.obc.cas{top:266px}.obc:is(:hover,:focus-visible){width:134px}.obc.cas:is(:hover,:focus-visible){width:192px}.obc>svg{flex:none;width:22px;height:22px}.obc .lupa,.lmb .lbc .lupa{stroke:#fff}.obc:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
   .casa{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.casa .teu{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.casa .porta{transform-origin:9.500px 17.500px;transition:transform .4s cubic-bezier(.4,0,.2,1)}a:is(:hover,:focus-visible)>.casa .teu{transform:translateY(-2.500px)}a:is(:hover,:focus-visible)>.casa .porta{transform:scaleX(0)}
   .lm .cb .cas{flex:none;display:flex;align-items:center;gap:11px;box-sizing:border-box;width:46px;height:46px;padding:0 11px;overflow:hidden;white-space:nowrap;background:#fff;color:#900;font:300 17px var(--font);transition:width .35s cubic-bezier(.22,.9,.3,1)}.lm .cb .cas .casa{flex:none;width:24px;height:24px}.lm .cb .cas:is(:hover,:focus-visible){width:162px}
   @media(min-width:1000px){.lmc .obc{display:flex;animation:obm .35s .25s cubic-bezier(.22,.9,.3,1) backwards}}
@@ -188,9 +188,9 @@
   @media(prefers-reduced-motion:reduce){.cer[open],.cer *,.cer::backdrop,.lmc .obc,.lm .cb .cas,.casa *{animation:none!important;transition:none!important}}@media print{.obc,.cer{display:none!important}}`;
   document.head.append(cs);
   const LUPA = '<svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="6.500"/><path pathLength="1" d="M15 15l6 6"/></svg>';
-  const BT = (c, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = LUPA + (t || ''); if (!t) b.setAttribute('aria-label', 'Cerca un concepte'); b.title = 'Cerca un concepte'; b.addEventListener('click', obreC); return b; };
-  const cb = document.createElement('div'); cb.className = 'cb'; cb.append(BT('', '<span>Cerca un concepte</span>')); lm.querySelector('.por').after(cb);
-  const tl = BT('obc', '<span>Cerca un concepte</span>'); tl.setAttribute('aria-label', 'Cerca un concepte'); B.insertBefore(tl, obre.nextSibling);
+  const BT = (c, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = LUPA + (t || ''); if (!t) b.setAttribute('aria-label', 'Cercador'); b.title = 'Cercador'; b.addEventListener('click', obreC); return b; };
+  const cb = document.createElement('div'); cb.className = 'cb'; cb.append(BT('', '<span>Cercador</span>')); lm.querySelector('.por').after(cb);
+  const tl = BT('obc', '<span>Cercador</span>'); tl.setAttribute('aria-label', 'Cercador'); B.insertBefore(tl, obre.nextSibling);
   /* «Torna a l'inici» passa de la capçalera al menú */
   const pc = document.querySelector('.pc-casa');
   if (pc) {
