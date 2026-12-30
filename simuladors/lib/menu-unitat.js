@@ -43,10 +43,8 @@
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
   .lm .ex a{overflow:hidden}.lm .ex svg{overflow:visible;width:28px;height:28px}
   :is(.lm .ex,.finals) .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .coet,:is(.lm .ex,.finals) a.toc .coet{animation:xvo 2s both}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .foc,:is(.lm .ex,.finals) a.toc .foc{animation:xfo .13s linear 15 alternate}
-  :is(.lm .ex,.finals) .llib{transform:translateX(-4.500px);transition:transform .55s cubic-bezier(.5,0,.25,1)}:is(.lm .ex,.finals) :is(.full,.tapa,.passa){transform-origin:12px 12px}:is(.lm .ex,.finals) .full{transition:transform .55s cubic-bezier(.5,0,.25,1)}:is(.lm .ex,.finals) .tapa{transform:skewY(0deg) scaleX(1);transition:transform .55s cubic-bezier(.5,0,.25,1)}:is(.lm .ex,.finals) .passa,:is(.lm .ex,.finals) .mes2{opacity:0}:is(.lm .ex,.finals) :is(.mes2,.tit2){transition:opacity .1s .22s}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .tit2{opacity:0}
   
-  :is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .llib{transform:none}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .full{transform:skewY(-9deg)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .tapa{transform:skewY(9deg) scaleX(-1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .mes2{opacity:1}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .passa{animation:xfu .85s .55s linear infinite}:is(.lm .ex,.finals) a.toc .passa{animation:xfu .85s .55s linear 2}
-  @keyframes xfu{0%{opacity:1;transform:skewY(-9deg) scaleX(1);animation-timing-function:ease-in}38%{transform:skewY(-34deg) scaleX(.45);animation-timing-function:linear}50%{transform:skewY(0deg) scaleX(0)}62%{transform:skewY(34deg) scaleX(-.45);animation-timing-function:ease-out}92%,100%{opacity:1;transform:skewY(9deg) scaleX(-1)}}
+  :is(.lm .ex,.finals) .fu{stroke-width:1.35}
   :is(.lm .ex,.finals) .solapa{transform-origin:12px 20px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
   :is(.lm .ex,.finals) .vist{stroke-dasharray:1}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .vist,:is(.lm .ex,.finals) a.toc .vist{animation:xvi .26s ease-out backwards}:is(.lm .ex,.finals) svg .vist:nth-child(2){animation-delay:.12s}:is(.lm .ex,.finals) svg .vist:nth-child(3){animation-delay:.38s}:is(.lm .ex,.finals) svg .vist:nth-child(4){animation-delay:.68s}:is(.lm .ex,.finals) svg .vist:nth-child(5){animation-delay:.94s}
   @keyframes xvo{0%{transform:none;animation-timing-function:ease-out}14%{transform:translateY(3.500px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}48%{transform:translateY(-52px);animation-timing-function:step-end}50%{transform:translateY(52px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}88%{transform:translateY(-2.500px);animation-timing-function:ease-in-out}100%{transform:none}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
@@ -99,7 +97,7 @@
 
   const ICO = {
     mes: '<g transform="rotate(45 12 12)"><g class="coet"><path d="M12 1.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 10.500 4.500 14v4L8 15.500M16 10.500l3.500 3.500v4L16 15.500M12 6.500a1.500 1.500 0 1 0 .01 0"/><path class="foc" d="M10 17.500V20M12 17.500v4.500M14 17.500V20"/></g></g>',
-    glossari: '<g class="llib"><g class="full"><path class="dav" d="M12 4h9v16h-9z"/><path d="M14.800 9h3.500M14.800 12.500h3.500"/></g><g class="passa"><path class="dav" d="M12 4h9v16h-9z"/><path d="M14.800 9h3.500M14.800 12.500h3.500"/></g><g class="tapa"><path class="dav" d="M12 4h9v16h-9z"/><path class="tit2" d="M14.300 4v16M17 8.500h1.500"/><path class="mes2" d="M14.800 9h3.500M14.800 12.500h3.500"/></g></g>',
+    glossari: '<g class="llib" transform="translate(-4.500 0)"><path class="dav" d="M12 4h9v16h-9z"/><path class="ll" d=""/><path class="dav fu" d=""/><path class="dav fu" d=""/><path class="dav fu" d=""/><path class="dav" d="M12 4h9v16h-9z"/><path class="ll" d="M15 8.500h3"/></g>',
     documents: '<path d="M3.500 20V4.500h6l2.500 3h8.500v3.500"/><path class="solapa" d="M3.500 11h17v9h-17z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
     exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
@@ -139,6 +137,33 @@
 
   /* Les icones també es mouen en obrir l'apartat, per a les pantalles tàctils */
   lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 2400); });
+
+  /* El llibre del glossari: s'obre pel llom, passen tres fulles i queda obert. Cada full és una corba que gira de 0 a pi */
+  document.querySelectorAll('.llib').forEach(g => {
+    const a = g.closest('a'), P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
+    const N = v => v.toFixed(2), M = (x, y, k) => x + (y - x) * k, S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const full = (g, o) => { /* g: gir; o: 0 tancat, 1 obert */
+      const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), x = 12 + 9.5 * c, m = 12 + 5 * d, y1 = M(4, 6, o), y2 = M(20, 20, o), e1 = M(4, 5, o) - 1.5 * s, e2 = M(20, 19, o) - 1.5 * s, m1 = M(4, 3.6, o) - .3 * s, m2 = M(20, 17.6, o) - .3 * s;
+      return `M12 ${N(y1)}Q${N(m)} ${N(m1)} ${N(x)} ${N(e1)}V${N(e2)}Q${N(m)} ${N(m2)} 12 ${N(y2)}z`;
+    };
+    const ratlles = (k, o) => `M${N(12 + 3.2 * k)} ${N(M(8.5, 8.3, o))}L${N(12 + 6.6 * k)} ${N(M(8.5, 8.4, o))}` + (o > .5 ? `M${N(12 + 3.2 * k)} 12L${N(12 + 6.6 * k)} 12.100` : '');
+    let p = 0, t = 0, meta = 0, ant = 0, id = 0;
+    const pinta = () => {
+      const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-4.5 * (1 - o))} 0)`);
+      dreta.setAttribute('d', full(0, o)); ld.setAttribute('d', o > .55 ? ratlles(1, 1) : ''); tapa.setAttribute('d', full(gir, o));
+      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? ratlles(Math.cos(gir), o) : '');
+      [f1, f2, f3].forEach((f, i) => { const q = (t - i * 330) / 760; const r = S(q) * Math.PI, k = Math.cos(r); f.setAttribute('d', q > 0 && q < 1 ? full(r, 1) + (Math.abs(k) > .6 ? ratlles(k, 1) : '') : ''); });
+    };
+    const pas = ara => {
+      const dt = Math.min(40, ara - ant); ant = ara; p = Math.max(0, Math.min(1, p + (meta ? dt : -dt) / 520)); if (meta && p === 1) t += dt; if (!meta) t = 0;
+      pinta(); id = (meta ? p < 1 || t < 1450 : p > 0) ? requestAnimationFrame(pas) : 0;
+    };
+    const va = (m, passa) => { if (passa && m && p === 1 && t >= 1450) t = 0; meta = m; if (quiet.matches) { p = m; t = 9999; pinta(); return; } if (!id) { ant = performance.now(); id = requestAnimationFrame(pas); } };
+    P.splice(2, 3).forEach(f => g.append(f)); /* les fulles, damunt de tot */
+    const obert = () => a.matches(':hover,:focus-visible,[aria-current]') ? 1 : 0;
+    ['pointerenter', 'focus'].forEach(n => a.addEventListener(n, () => va(1, true))); ['pointerleave', 'blur'].forEach(n => a.addEventListener(n, () => va(obert())));
+    new MutationObserver(() => va(obert())).observe(a, {attributes: true, attributeFilter: ['aria-current']}); pinta();
+  });
 
   function llegint() {
     const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
