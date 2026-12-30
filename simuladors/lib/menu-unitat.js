@@ -61,6 +61,7 @@
   .cami .estat-ou{color:#fff!important;font-size:14px;font-weight:700}
   @media(max-width:760px){.cami a,.cami a:hover{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start}.cami a::before{background:linear-gradient(90deg,var(--rm) 32%,rgba(174,50,50,.82) 62%,rgba(174,50,50,.25))}.cami .nod,.cami a:hover .nod{position:relative;left:auto;top:auto;flex:none;width:62px;text-align:center;font-size:50px}.cami .ctxt{flex:1;padding:12px 60px 12px 6px}.cami a .dsc{min-height:0}}
   @media(min-width:1000px){.lmr{transition:none!important}}
+  .ict svg{display:block;width:44px;height:44px;margin:auto;fill:none;stroke:#900;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ict .dav{fill:#fff}.pas.seg2 .gn .gi{display:block;width:46px;height:46px;margin:0;stroke-width:1.6;overflow:visible;filter:none;transform:none!important}.gi .dav{fill:#a03434}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
   .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:var(--rm);color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
   .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
@@ -96,11 +97,13 @@
 
   const ICO = {
     mes: '<g transform="rotate(45 12 12)"><g class="coet"><path d="M12 1.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 10.500 4.500 14v4L8 15.500M16 10.500l3.500 3.500v4L16 15.500M12 8v.01"/><path class="foc" d="M10.400 17.500V21M13.600 17.500V21"/></g></g>',
-    glossari: '<g class="llib" transform="translate(-7.250 0)"><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d="M15.200 3.500v17M17.100 12Q20.800 7.200 24.500 12Q20.800 16.800 17.100 12zM20.800 12v.01"/></g>',
+    glossari: '<g class="llib" transform="translate(-7.250 0)"><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d="M15.200 3.500v17M18.600 8.500h4.500M18.600 12h4.500"/></g>',
     documents: '<path d="M3.500 20V4.500h6l2.500 3h8.500v3.500"/><path class="solapa" d="M3.500 11h17v9h-17z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
     exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
   document.querySelectorAll('.finals .final').forEach(a => { const e = a.querySelector('.emo'), k = ICO[a.hash.slice(1)]; if (e && k) e.outerHTML = `<span class="icf" aria-hidden="true"><svg viewBox="0 0 24 24">${k}</svg></span>`; });
+  /* La mateixa icona a la capçalera de l'apartat */
+  extra.forEach(i => { const e = document.querySelector(`#v-${i.v} .ic-t`); if (e && ICO[i.v]) { e.classList.add('ict'); e.innerHTML = `<svg viewBox="0 0 24 24">${ICO[i.v]}</svg>`; } });
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
@@ -119,7 +122,7 @@
   document.querySelectorAll('.segapt').forEach(d => {
     const a = items.find(x => x.v === d.dataset.ant), s = items.find(x => x.v === d.dataset.seg); if (!a || !s) return;
     const im = i => foto(i.n ? i.v : 'inici').replace('alt=""', 'alt="" loading="lazy"'), fi = s.v === 'inici';
-    d.innerHTML = `<a class="pas ant2" href="#${a.v}">${im(a)}${fletxa(0)}<span><small>${a.v === 'inici' ? 'Torna a la' : 'Apartat anterior'}</small><b>${a.v === 'inici' ? 'Portada' : a.t}</b></span></a><a class="pas seg2" href="#${s.v}">${im(s)}${s.n || (!fi && s.e) ? `<span class="gn">${s.n || s.e}</span>` : ''}<span><small>${fi ? 'Heu acabat la unitat' : 'Avançam a l\'apartat següent'}</small><b>${fi ? 'Torna a la portada' : s.t}</b></span>${fletxa(1)}</a>`;
+    d.innerHTML = `<a class="pas ant2" href="#${a.v}">${im(a)}${fletxa(0)}<span><small>${a.v === 'inici' ? 'Torna a la' : 'Apartat anterior'}</small><b>${a.v === 'inici' ? 'Portada' : a.t}</b></span></a><a class="pas seg2" href="#${s.v}">${im(s)}${s.n || (!fi && s.e) ? `<span class="gn">${s.n || (ICO[s.v] ? `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${ICO[s.v]}</svg>` : s.e)}</span>` : ''}<span><small>${fi ? 'Heu acabat la unitat' : 'Avançam a l\'apartat següent'}</small><b>${fi ? 'Torna a la portada' : s.t}</b></span>${fletxa(1)}</a>`;
   });
   const bb = barra.firstChild, ampla = () => innerWidth >= 1000;
   const calaix = si => { B.classList.toggle('lmo', si); bb.setAttribute('aria-expanded', si); };
@@ -144,19 +147,19 @@
 
   /* El llibre del glossari: s'obre pel llom, passen tres fulles i queda obert. Cada full és una corba que gira de 0 a pi */
   document.querySelectorAll('.llib').forEach(g => {
-    const a = g.closest('a'), P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
+    const a = g.closest('a'); if (!a) return; const P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
     const N = v => v.toFixed(2), M = (x, y, k) => x + (y - x) * k, S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     const full = (g, o) => { /* g: gir; o: 0 tancat, 1 obert */
       const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), w = M(14.5, 9.8, o), x = 12 + w * c, m = 12 + w * .52 * d, y1 = M(3.5, 6, o), y2 = M(20.5, 20.2, o), e1 = M(3.5, 5, o) - 1.5 * s, e2 = M(20.5, 19.2, o) - 1.5 * s, m1 = M(3.5, 3.6, o) - .3 * s, m2 = M(20.5, 17.8, o) - .3 * s;
       return `M12 ${N(y1)}Q${N(m)} ${N(m1)} ${N(x)} ${N(e1)}V${N(e2)}Q${N(m)} ${N(m2)} 12 ${N(y2)}z`;
     };
     const ratlles = (k, o) => `M${N(12 + 3.2 * k)} ${N(M(8.5, 8.3, o))}L${N(12 + 6.6 * k)} ${N(M(8.5, 8.4, o))}` + (o > .5 ? `M${N(12 + 3.2 * k)} 12L${N(12 + 6.6 * k)} 12.100` : '');
-    const ull = k => { const c = N(12 + 8.8 * k), e = N(12 + 5.1 * k), f = N(12 + 12.5 * k), l = N(12 + 3.2 * k); return `M${l} 3.500V20.500M${e} 12Q${c} 7.200 ${f} 12Q${c} 16.800 ${e} 12zM${c} 12v.01`; }; /* glossari visual: un ull a la tapa */
+    const titolT = k => { const x = n => N(12 + n * k); return `M${x(3.2)} 3.500V20.500M${x(6.6)} 8.500H${x(11.1)}M${x(6.6)} 12H${x(11.1)}`; }; /* llom i títol de la tapa */
     let p = 0, t = 0, meta = 0, ant = 0, id = 0;
     const pinta = () => {
       const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-7.25 * (1 - o))} 0)`);
       dreta.setAttribute('d', full(0, o)); ld.setAttribute('d', o > .55 ? ratlles(1, 1) : ''); tapa.setAttribute('d', full(gir, o));
-      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? (gir < 1.5 ? ull : ratlles)(Math.cos(gir), 1) : '');
+      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? (gir < 1.5 ? titolT : ratlles)(Math.cos(gir), 1) : '');
       [f1, f2, f3].forEach((f, i) => { const q = (t - i * 330) / 760; const r = S(q) * Math.PI, k = Math.cos(r); f.setAttribute('d', q > 0 && q < 1 ? full(r, 1) + (Math.abs(k) > .6 ? ratlles(k, 1) : '') : ''); });
     };
     const pas = ara => {
