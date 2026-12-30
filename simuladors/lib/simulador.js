@@ -19,6 +19,7 @@
 .tsim .toca{flex:none;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;background:#fff;color:var(--c);font-size:14px;font-weight:700}
 .tsim .ma{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;transform-origin:10px 4px;animation:toc 2.6s ease-in-out infinite}@keyframes toc{0%,60%,100%{transform:none}72%{transform:translateY(3px) scale(.86)}84%{transform:none}}
 @media(max-width:600px){.tsim .ti{font-size:17px}.tsim .toca{padding:6px}.tsim .toca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.simx{display:block;margin:14px 0;text-decoration:none}.simx .tsim{border:3px solid #1d1d1d}.simx:hover .tsim{background:#3a3a3a}.simx:focus-visible{outline:3px solid #c00;outline-offset:3px}
 @media print{.tsim .toca{display:none}}
 `;
   document.head.append(st);
@@ -30,4 +31,6 @@
     /* Als simuladors de dues columnes, la franja passa a dalt de tot */
     const lab = p.closest('.lab'); if (lab && lab !== p.parentNode) { p.remove(); lab.prepend(d); } else p.replaceWith(d);
   });
+  /* Enllaç a un simulador d'una altra pàgina: <a class="simx" href="...">Títol</a> */
+  document.querySelectorAll('a.simx').forEach(a => { const t = a.textContent.trim(); a.innerHTML = `<span class="tsim"><span class="pan-i" aria-hidden="true"><svg viewBox="8 6 74 60"><g class="e1"><circle cx="34" cy="40" r="17" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="6.675 6.675"/><circle cx="34" cy="40" r="15" fill="#fff"/><circle cx="34" cy="40" r="5.500" fill="var(--s,#cc0000)"/></g><g class="e2"><circle cx="62.500" cy="25.500" r="12.500" fill="none" stroke="#f1c232" stroke-width="7" stroke-dasharray="6.545 6.545"/><circle cx="62.500" cy="25.500" r="10.500" fill="#f1c232"/><circle cx="62.500" cy="25.500" r="4" fill="var(--s,#cc0000)"/></g></svg></span><span class="ti"><small>Simulador</small><span></span></span><span class="toca"><svg class="ma" style="animation:none" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9"/></svg><span>Obre'l</span></span></span>`; a.querySelector('.ti').lastChild.textContent = t; });
 })();
