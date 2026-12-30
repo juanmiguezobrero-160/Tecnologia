@@ -42,14 +42,14 @@
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
   .lm .ex a{overflow:hidden}.lm .ex svg{overflow:visible;width:28px;height:28px}
-  .lm .ex .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}.lm .ex a:is(:hover,:focus-visible) .coet{animation:xvo 3s ease-in-out,xtr .22s 3s linear infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
+  .lm .ex .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}.lm .ex a:is(:hover,:focus-visible) .coet{animation:xvo 2.3s ease-in-out,xtr .22s 2.3s linear infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
   .lm .ex .llib{transform-origin:16.700px 12px;transform:translateX(-4.700px) scale(1.14);transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .tapa{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .dav{fill:#fbe4e4;transition:fill .2s}.lm .ex .mes2{opacity:0;transition:opacity .15s .22s}.lm .ex :is(.llom,.tit2){transition:opacity .15s .22s}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) :is(.llom,.tit2){opacity:0}
   .lm .ex a:hover .dav{fill:#fff}.lm .ex a[aria-current] .dav{fill:#700}
   .lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .llib{transform:none}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .tapa{transform:scaleX(-1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .mes2{opacity:1}
   .lm .ex .solapa{transform-origin:12px 19.500px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
   .lm .ex .vist{stroke-dasharray:1}.lm .ex a:is(:hover,:focus-visible) .vist,.lm .ex a.toc .vist{animation:xvi .26s ease-out backwards}.lm .ex svg .vist:nth-child(2){animation-delay:.12s}.lm .ex svg .vist:nth-child(3){animation-delay:.38s}.lm .ex svg .vist:nth-child(4){animation-delay:.68s}.lm .ex svg .vist:nth-child(5){animation-delay:.94s}
-  .lm .ex a.toc .coet{animation:xvo 3s ease-in-out}.lm .ex a.toc .foc{animation:xfo .13s linear 20 alternate}
-  @keyframes xvo{0%{transform:none;opacity:1}10%{transform:translateY(3px)}66%{transform:translateY(-42px);opacity:1}67%{transform:translateY(-42px);opacity:0}69%{transform:translateY(13px);opacity:0}100%{transform:none;opacity:1}}@keyframes xtr{from{transform:none}to{transform:translate(.5px,-1.600px)}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
+  .lm .ex a.toc .coet{animation:xvo 2.3s ease-in-out}.lm .ex a.toc .foc{animation:xfo .13s linear 20 alternate}
+  @keyframes xvo{0%{transform:none;opacity:1}12%{transform:translateY(3px)}82%{transform:translateY(-42px);opacity:1}83%{transform:translateY(-42px);opacity:0}84%{transform:translateY(13px);opacity:0}100%{transform:none;opacity:1}}@keyframes xtr{from{transform:none}to{transform:translate(.5px,-1.600px)}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
   @keyframes xvi{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
   .lm .ex a:hover{background:#fff}.lm .ex a[aria-current]{background:#700;color:#fff;box-shadow:inset 0 0 0 2px #fff}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
@@ -121,7 +121,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
 
   /* Les icones també es mouen en obrir l'apartat, per a les pantalles tàctils */
-  lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 3100); });
+  lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 2400); });
 
   function llegint() {
     const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
