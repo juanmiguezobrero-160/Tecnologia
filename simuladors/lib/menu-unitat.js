@@ -150,33 +150,37 @@
   const cs = document.createElement('style');
   cs.textContent = `
   .lm .cb{position:sticky;top:0;z-index:4;flex:none;padding:8px 12px 10px;background:var(--rm)}
-  .lm .cb button{display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 14px;border:0;background:#fff;color:#444;font:300 17px var(--font);text-align:left;cursor:pointer;transition:background .2s,color .2s}.lm .cb button:hover{background:#fbe4e4;color:#900}
-  .lupa{width:22px;height:22px;flex:none;fill:none;stroke:#900;stroke-width:2.4;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}button:hover>.lupa{transform:rotate(-14deg) scale(1.14)}
-  .obc{position:fixed;left:0;top:208px;z-index:44;display:none;place-items:center;width:46px;height:50px;padding:0;border:0;background:var(--rm);cursor:pointer;transition:width .25s}.obc:hover{width:58px}.obc .lupa,.lmb .lbc .lupa{stroke:#fff}.obc:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+  .lm .cb button{display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 14px;border:0;background:#fff;color:#444;font:300 17px var(--font);text-align:left;cursor:pointer}
+  .lupa{width:22px;height:22px;flex:none;fill:none;stroke:#900;stroke-width:2.4;stroke-linecap:round;transition:transform .35s cubic-bezier(.22,.9,.3,1)}button:is(:hover,:focus-visible)>.lupa{transform:scale(1.32)}
+  .obc{position:fixed;left:0;top:208px;z-index:44;display:none;place-items:center;width:46px;height:50px;padding:0;border:0;background:var(--rm);cursor:pointer}.obc .lupa,.lmb .lbc .lupa{stroke:#fff}.obc:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
   @media(min-width:1000px){.lmc .obc{display:grid;animation:obm .35s .25s cubic-bezier(.22,.9,.3,1) backwards}}
   @media(max-width:999px){.lmb{display:flex}.lmb button:first-child{flex:1;min-width:0}.lmb .lbc{width:62px;flex:none;justify-content:center;padding:0;border-left:2px solid #fff}.lmb .lbc::after{display:none}}
-  .cer{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(760px,calc(100dvh - 40px));margin:min(9vh,80px) auto auto;padding:0;border:2px solid #000;background:#fff;color:#000;font:300 18px/1.4 var(--font);overflow:hidden}
-  .cer[open]{display:flex;flex-direction:column;animation:cer .28s cubic-bezier(.22,.9,.3,1)}@keyframes cer{from{opacity:0;transform:translateY(-18px)}}.cer::backdrop{background:rgba(60,0,0,.55)}.cer *{box-sizing:border-box}
-  .cer .cap{flex:none;display:flex;align-items:center;gap:14px;padding:0 8px 0 20px;background:var(--rm)}.cer .cap .lupa{width:28px;height:28px;stroke:#fff}
-  .cer input{flex:1;min-width:0;height:70px;padding:0;border:0;outline:0;background:none;color:#fff;font:300 25px var(--font)}.cer input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}.cer input::placeholder{color:#f4cccc;opacity:1}.cer input::-webkit-search-cancel-button{display:none}
+  .cer{width:min(860px,calc(100vw - 24px));max-width:none;max-height:min(760px,calc(100dvh - 40px));margin:min(9vh,80px) auto auto;padding:0;border:2px solid #000;background:#fff;color:#000;font:300 18px/1.4 var(--font);overflow:hidden}
+  .cer[open]{display:flex;flex-direction:column;animation:cer .62s cubic-bezier(.3,.7,.2,1)}@keyframes cer{from{clip-path:circle(24px at var(--ox,50%) var(--oy,0px))}to{clip-path:circle(150% at var(--ox,50%) var(--oy,0px))}}.cer::backdrop{background:rgba(60,0,0,.55);animation:cerb .4s}@keyframes cerb{from{opacity:0}}.cer *{box-sizing:border-box}
+  .cer .cap{position:relative;flex:none;display:flex;align-items:center;gap:18px;min-height:112px;padding:0 12px 0 24px;overflow:hidden;background:var(--rm)}.cer .cap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lmz 1.4s cubic-bezier(.22,.9,.3,1)}.cer .cap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rm) 30%,rgba(174,50,50,.8) 62%,rgba(174,50,50,.3))}.cer .cap>:not(img){position:relative;z-index:1}
+  .cer .cap .lupa{width:50px;height:50px;stroke:#fff;stroke-width:1.9;overflow:visible}.cer .cap .lupa *{stroke-dasharray:1;animation:lup .5s .2s ease-out backwards}.cer .cap .lupa path{animation-delay:.55s;animation-duration:.2s}@keyframes lup{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}.cer .cap .lupa.zum{animation:zum .4s cubic-bezier(.22,.9,.3,1)}@keyframes zum{40%{transform:scale(1.22)}}
+  .cer input{flex:1;min-width:0;height:70px;padding:0;border:0;outline:0;background:none;color:#fff;font:300 30px var(--font)}.cer input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}.cer input::placeholder{color:#f4cccc;opacity:1}.cer input::-webkit-search-cancel-button{display:none}
   .cer .x{width:46px;height:46px;flex:none;border:0;padding:0;display:grid;place-items:center;background:none;color:#fff;cursor:pointer}.cer .x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.cer .x:hover{background:#fff;color:#900}.cer .x:focus-visible{outline:3px solid #fff2cc;outline-offset:-4px}
   .cer .crs{margin:0;padding:0;border:0;overflow-y:auto;overscroll-behavior:contain}.cer .crs p{margin:0;color:inherit}.cer .def p{color:#000;font-weight:300}.cer .tt{padding:18px 20px 8px;font-size:16px;font-weight:700;color:#900}
   .cer .ch{display:flex;flex-wrap:wrap;gap:8px;padding:2px 20px 22px}.cer .ch button{border:0;padding:8px 13px;background:#fbe4e4;color:#900;font:700 16px var(--font);cursor:pointer}.cer .ch button:is(:hover,:focus-visible){background:#900;color:#fff}
-  .cer .def{margin:16px 20px 6px;padding:13px 16px;background:#fbe4e4;border-left:6px solid var(--s)}.cer .def b{color:#900;font-size:19px}
-  .cer a.r{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;padding:13px 20px;border-bottom:1px solid #ddd;color:#000;text-decoration:none}.cer a.r:last-child{border:0}.cer a.r.tri{background:#fbe4e4;box-shadow:inset 6px 0 var(--s)}
-  .cer a.r,.cer .r small,.cer .r .tx{font-weight:300}.cer .r .nr{align-self:start;display:grid;place-items:center;height:36px;background:var(--rm);color:#fff;font-weight:700}.cer .r .nr svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .cer .cn{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;padding:4px 20px 24px}.cer .cn button{display:flex;flex-direction:column;padding:0;border:2px solid #000;background:#fff;color:#900;font:700 16px/1.15 var(--font);cursor:pointer;overflow:hidden}.cer .cn button:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+  .cer .cn svg{display:block;width:100%;height:84px;padding:9px;transition:transform .4s cubic-bezier(.22,.9,.3,1)}.cer .cn button:is(:hover,:focus-visible) svg{transform:scale(1.18)}.cer .cn span{position:relative;display:grid;place-items:center;flex:1;width:100%;min-height:42px;padding:6px 8px;border-top:2px solid #000;background:var(--t)}
+  .cer .mou .cn button,.cer .mou a.r,.cer .mou .def{animation:cen .42s cubic-bezier(.22,.9,.3,1) backwards;animation-delay:calc(var(--d,0s) + var(--i,0)*.035s)}@keyframes cen{from{opacity:0;transform:scale(.72)}}.cer .mou a.r{animation-name:lme}
+  .cer .def{display:flex;align-items:center;gap:18px;margin:16px 20px 6px;padding:13px 16px;background:#fbe4e4;border-left:6px solid var(--s)}.cer .def b{color:#900;font-size:21px}.cer .def svg{flex:none;width:128px;height:72px;padding:6px;background:#fff}
+  .cer a.r{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:0 20px 0 0;border-bottom:4px solid #fff;background:#f6f6f6;color:#000;text-decoration:none}.cer a.r:last-child{border:0}.cer a.r.tri{background:#fbe4e4}.cer .r .cs{padding:13px 0}
+  .cer a.r,.cer .r small,.cer .r .tx{font-weight:300}.cer .r .nr{position:relative;overflow:hidden;display:grid;place-items:center;min-height:84px;background:var(--rm);color:#fff;font-size:32px;font-weight:700}.cer .nr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}.cer .nr::after{content:"";position:absolute;inset:0;background:rgba(174,50,50,.66);transition:background .3s}.cer .tri .nr::after{background:rgba(120,20,20,.6)}.cer a.r:is(:hover,.tri) .nr img{transform:scale(1.18)}.cer .nr>:not(img){position:relative;z-index:1;text-shadow:0 1px 6px rgba(80,0,0,.7)}.cer .r .nr svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .cer .r strong{display:block;font-size:19px;font-weight:700;line-height:1.25}.cer .r small{display:block;margin-bottom:3px;font-size:15px;color:#555}.cer .r span.tx{font-size:16.500px}.cer mark{background:#fff2cc;color:inherit;font-weight:700;box-shadow:0 -2px 0 #ffe08a inset}
   .cer .no{padding:20px 20px 4px}
   .trobat{animation:trb 2.6s ease-out}@keyframes trb{0%,55%{box-shadow:0 0 0 7px #fff2cc;background-color:#fff2cc}}::highlight(cerca){background:#ffe08a;color:#000}
-  @media(max-width:600px){.cer{margin-top:12px}.cer input{font-size:20px;height:62px}.cer a.r{padding:12px 14px;gap:11px}.cer .ch,.cer .tt{padding-inline:14px}.cer .def{margin-inline:14px}}
-  @media(prefers-reduced-motion:reduce){.cer[open],.lmc .obc{animation:none}}@media print{.obc,.cer{display:none!important}}`;
+  @media(max-width:600px){.cer{margin-top:12px}.cer input{font-size:20px;height:62px}.cer a.r{gap:12px}.cer .ch,.cer .tt,.cer .cn{padding-inline:14px}.cer .def{margin-inline:14px}.cer a.r{grid-template-columns:74px minmax(0,1fr);padding:0 12px 0 0}.cer .r .nr{font-size:23px}.cer .cap{min-height:84px;gap:12px;padding:0 6px 0 14px}.cer .cap .lupa{width:34px;height:34px}.cer .cn{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cer .def svg{width:84px;height:56px}}
+  @media(prefers-reduced-motion:reduce){.cer[open],.cer *,.cer::backdrop,.lmc .obc{animation:none!important;transition:none!important}}@media print{.obc,.cer{display:none!important}}`;
   document.head.append(cs);
-  const LUPA = '<svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg>';
+  const LUPA = '<svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="6.500"/><path pathLength="1" d="M15 15l6 6"/></svg>';
   const BT = (c, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = LUPA + (t || ''); if (!t) b.setAttribute('aria-label', 'Cerca un concepte'); b.title = 'Cerca un concepte'; b.addEventListener('click', obreC); return b; };
   const cb = document.createElement('div'); cb.className = 'cb'; cb.append(BT('', '<span>Cerca un concepte</span>')); lm.querySelector('.por').after(cb);
   B.insertBefore(BT('obc'), obre.nextSibling); barra.append(BT('lbc'));
   const cer = document.createElement('dialog'); cer.className = 'cer'; cer.setAttribute('aria-label', 'Cercador de la unitat');
-  cer.innerHTML = `<div class="cap">${LUPA}<input type="search" placeholder="Quin concepte cercau?" aria-label="Quin concepte cercau?" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="x" aria-label="Tanca el cercador"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button></div><div class="crs" aria-live="polite"></div>`;
+  cer.innerHTML = `<div class="cap"><img alt="">${LUPA}<input type="search" placeholder="Quin concepte cercau?" aria-label="Quin concepte cercau?" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="x" aria-label="Tanca el cercador"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button></div><div class="crs" aria-live="polite"></div>`;
   B.append(cer);
   const inp = cer.querySelector('input'), res = cer.querySelector('.crs');
   const ES = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -187,7 +191,7 @@
   const COINC = (p, t) => t.length < 3 ? p === t : p.startsWith(t);
   let IDX = null, GL = [], VOC = null;
   function indexa() {
-    IDX = []; GL = [...document.querySelectorAll('#v-glossari .glo')].map(g => ({t: g.querySelector('h4').textContent.trim(), d: g.querySelector('.cos p')?.textContent.trim() || '', el: g})); VOC = new Map();
+    IDX = []; GL = [...document.querySelectorAll('#v-glossari .glo')].map(g => ({t: g.querySelector('h4').textContent.trim(), d: g.querySelector('.cos p')?.textContent.trim() || '', s: g.querySelector('svg')?.outerHTML || ''})); VOC = new Map();
     const SEL = 'h2,h3,h4,p,li,td,th,figcaption,summary,dt,dd';
     items.filter(i => i.v !== 'inici' && i.v !== 'glossari').forEach(i => {
       const v = document.getElementById('v-' + i.v); if (!v) return;
@@ -216,20 +220,26 @@
   const tros = (b, T) => { const c = b.p.find(x => T.some(t => COINC(x.w, t))); let de = 0, a = b.tx.length; if (a > 150) { de = c.i > 60 ? b.p.find(x => x.i >= c.i - 50).i : 0; const f = b.p.filter(x => x.i + x.l <= de + 145).pop(); a = Math.min(a, f.i + f.l); if (b.tx.length - a < 4) a = b.tx.length; } return (de ? '… ' : '') + marca(b.tx, b.p, T, de, a) + (a < b.tx.length ? ' …' : ''); };
   let R = [], sel = 0, TT = [];
   const xips = l => `<div class="ch">${l.map(t => `<button type="button" data-q="${ES(t)}">${ES(t)}</button>`).join('')}</div>`;
+  const conc = l => `<div class="cn">${l.map((g, i) => `<button type="button" data-q="${ES(g.t)}" style="--i:${i}">${g.s}<span>${ES(g.t)}</span></button>`).join('')}</div>`;
+  let clau = ''; const mou = k => { if (k === clau) return; clau = k; res.classList.remove('mou'); void res.offsetWidth; res.classList.add('mou'); };
   const pinta = () => { cer.querySelectorAll('a.r').forEach((a, i) => { a.classList.toggle('tri', i === sel); if (i === sel) a.scrollIntoView({block: 'nearest'}); }); };
   function mira() {
     const q = inp.value.trim(); TT = TOK(q); R = []; sel = 0; res.scrollTop = 0;
-    if (!TT.length) { res.innerHTML = GL.length ? `<p class="tt">Conceptes de la unitat</p>${xips(GL.map(g => g.t))}` : ''; return; }
+    if (!TT.length) { res.innerHTML = GL.length ? `<p class="tt">Conceptes de la unitat</p>${conc(GL)}` : ''; mou('inici'); return; }
     R = cerca(TT); const d = GL.find(g => TT.every(t => g.p.some(x => COINC(x.w, t))) && TT.length >= g.p.filter(x => !BUIDES.has(x.w)).length) || (R.length ? null : GL.find(g => TT.every(t => g.p.some(x => COINC(x.w, t)))));
     if (!R.length && !d) {
       const w = PAR(q).map(x => x.w).filter(x => !BUIDES.has(x)), s = new Set();
       w.filter(x => x.length > 3).forEach(x => [...VOC].map(([k, o]) => [DIST(x, k), o]).filter(([n]) => n <= (x.length > 6 ? 2 : 1)).sort((a, b) => a[0] - b[0]).slice(0, 4).forEach(([, o]) => s.add(o)));
-      res.innerHTML = `<p class="no">En aquesta unitat no hi surt <b>«${ES(q)}»</b>.</p>` + (s.size ? `<p class="tt">Volíeu dir…?</p>${xips([...s])}` : `<p class="tt">Provau amb un d'aquests conceptes</p>${xips(GL.map(g => g.t))}`); return;
+      res.innerHTML = `<p class="no">En aquesta unitat no hi surt <b>«${ES(q)}»</b>.</p>` + (s.size ? `<p class="tt">Volíeu dir…?</p>${xips([...s])}` : `<p class="tt">Provau amb un d'aquests conceptes</p>${conc(GL)}`); mou('no' + s.size); return;
     }
-    res.innerHTML = (d ? `<div class="def"><b>${ES(d.t)}</b><p>${ES(d.d)}</p></div>` : '') + R.map((r, i) => `<a class="r" href="#${r.g.h}" data-i="${i}"><span class="nr">${r.g.n || `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.g.v] || ''}</svg>`}</span><span><strong>${marca(r.g.t, r.g.p, TT, 0, r.g.t.length)}</strong><small>${r.g.t === r.g.i.t ? '' : ES(r.g.i.t)}</small>${r.b ? `<span class="tx">${tros(r.b, TT)}</span>` : ''}</span></a>`).join('');
-    pinta();
+    res.innerHTML = (d ? `<div class="def">${d.s}<div><b>${ES(d.t)}</b><p>${ES(d.d)}</p></div></div>` : '') + R.map((r, i) => `<a class="r" href="#${r.g.h}" data-i="${i}" style="--i:${i}"><span class="nr">${r.g.i.n ? foto(r.g.v) : ''}${r.g.n ? `<b>${r.g.n}</b>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.g.v] || ''}</svg>`}</span><span class="cs"><strong>${marca(r.g.t, r.g.p, TT, 0, r.g.t.length)}</strong><small>${r.g.t === r.g.i.t ? '' : ES(r.g.i.t)}</small>${r.b ? `<span class="tx">${tros(r.b, TT)}</span>` : ''}</span></a>`).join('');
+    mou((d ? d.t : '') + R.map(r => r.g.h).join()); pinta();
   }
-  function obreC() { if (!IDX) indexa(); calaix(false); inp.value = ''; mira(); cer.showModal(); inp.focus(); }
+  function obreC(e) {
+    if (!IDX) indexa(); const o = e?.currentTarget?.querySelector?.('.lupa')?.getBoundingClientRect(); calaix(false); inp.value = ''; clau = ''; cer.style.setProperty('--d', '.22s');
+    cer.querySelector('.cap img').src = obre.querySelector('img').src; mira(); cer.showModal(); const c = cer.getBoundingClientRect();
+    cer.style.setProperty('--ox', (o ? o.left + o.width / 2 - c.left : c.width / 2) + 'px'); cer.style.setProperty('--oy', (o ? o.top + o.height / 2 - c.top : 0) + 'px'); inp.focus();
+  }
   function ves(r) {
     const T = TT, e = (r.ti || !r.b) ? r.g.el : r.b.el; cer.close(); if (location.hash !== '#' + r.g.h) location.hash = r.g.h;
     setTimeout(() => {
@@ -241,9 +251,9 @@
       }
     }, 90);
   }
-  inp.addEventListener('input', mira);
+  inp.addEventListener('input', () => { cer.style.setProperty('--d', '0s'); mira(); const l = cer.querySelector('.cap .lupa'); l.classList.remove('zum'); void l.getBoundingClientRect(); l.classList.add('zum'); });
   inp.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (R.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : R.length - 1)) % R.length; pinta(); } } else if (e.key === 'Enter') { e.preventDefault(); if (R[sel]) ves(R[sel]); } });
-  res.addEventListener('click', e => { const b = e.target.closest('[data-q]'), a = e.target.closest('a.r'); if (b) { inp.value = b.dataset.q; mira(); inp.focus(); } else if (a) { e.preventDefault(); ves(R[+a.dataset.i]); } });
+  res.addEventListener('click', e => { const b = e.target.closest('[data-q]'), a = e.target.closest('a.r'); if (b) { cer.style.setProperty('--d', '0s'); inp.value = b.dataset.q; mira(); inp.focus(); } else if (a) { e.preventDefault(); ves(R[+a.dataset.i]); } });
   cer.querySelector('.x').addEventListener('click', () => cer.close()); cer.addEventListener('click', e => { if (e.target === cer) cer.close(); });
   addEventListener('keydown', e => { if (e.key === '/' && !cer.open && !e.target.closest?.('input,textarea,select,[contenteditable]')) { e.preventDefault(); obreC(); } });
 })();
