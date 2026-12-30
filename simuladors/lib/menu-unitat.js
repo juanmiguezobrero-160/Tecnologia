@@ -177,7 +177,7 @@
   const cb = document.createElement('div'); cb.className = 'cb'; cb.append(BT('', '<span>Cerca un concepte</span>')); lm.querySelector('.por').after(cb);
   B.insertBefore(BT('obc'), obre.nextSibling); barra.append(BT('lbc'));
   const cer = document.createElement('dialog'); cer.className = 'cer'; cer.setAttribute('aria-label', 'Cercador de la unitat');
-  cer.innerHTML = `<div class="cap"><img alt="">${LUPA}<input type="search" placeholder="Quin concepte cercau?" aria-label="Quin concepte cercau?" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="x" aria-label="Tanca el cercador"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button></div><div class="crs" aria-live="polite"></div>`;
+  cer.innerHTML = `<div class="cap"><img alt="">${LUPA}<input type="search" placeholder="Què estàs cercant?" aria-label="Què estàs cercant?" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="x" aria-label="Tanca el cercador"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button></div><div class="crs" aria-live="polite"></div>`;
   B.append(cer);
   const inp = cer.querySelector('input'), res = cer.querySelector('.crs');
   const ES = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -225,7 +225,7 @@
     if (!R.length && !d) {
       const w = PAR(q).map(x => x.w).filter(x => !BUIDES.has(x)), s = new Set();
       w.filter(x => x.length > 3).forEach(x => [...VOC].map(([k, o]) => [DIST(x, k), o]).filter(([n]) => n <= (x.length > 6 ? 2 : 1)).sort((a, b) => a[0] - b[0]).slice(0, 4).forEach(([, o]) => s.add(o)));
-      res.innerHTML = `<p class="no">En aquesta unitat no hi surt <b>«${ES(q)}»</b>.</p>` + (s.size ? `<p class="tt">Volíeu dir…?</p>${xips([...s])}` : `<p class="tt">Provau amb un d'aquests conceptes</p>${xips(GL.map(g => g.t))}`); return;
+      res.innerHTML = `<p class="no">En aquesta unitat no hi surt <b>«${ES(q)}»</b>.</p>` + (s.size ? `<p class="tt">Volies dir…?</p>${xips([...s])}` : `<p class="tt">Prova amb un d'aquests conceptes</p>${xips(GL.map(g => g.t))}`); return;
     }
     res.innerHTML = (d ? `<div class="def"><div><b>${ES(d.t)}</b><p>${ES(d.d)}</p></div></div>` : '') + R.map((r, i) => `<a class="r" href="#${r.g.h}" data-i="${i}" style="--i:${i}"><span class="nr">${r.g.i.n ? foto(r.g.v) : ''}${r.g.n ? `<b>${r.g.n}</b>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.g.v] || ''}</svg>`}</span><span class="cs"><strong>${marca(r.g.t, r.g.p, TT, 0, r.g.t.length)}</strong><small>${r.g.t === r.g.i.t ? '' : ES(r.g.i.t)}</small>${r.b ? `<span class="tx">${tros(r.b, TT)}</span>` : ''}</span></a>`).join('');
     pinta();
