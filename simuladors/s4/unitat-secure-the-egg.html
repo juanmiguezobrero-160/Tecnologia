@@ -1670,7 +1670,7 @@ function guiat(root, P, dib) {
 /* ---------- 1.3 Matriu de decisió ---------- */
 (() => {
   const D = ['Idea A', 'Idea B', 'Idea C'];
-  const C = [['Protecció de l\'ou', 5, [3, 5, 4], '#f0776c'], ['Lleugeresa', 3, [5, 3, 2], '#fbcf4b'], ['Facilitat de construcció', 2, [3, 2, 5], '#6bb8ea'], ['Sostenibilitat', 3, [2, 4, 2], '#b79bea']];
+  const C = [['Protecció de l\'ou', 5, [3, 5, 4], '#f0776c'], ['Lleugeresa', 3, [5, 3, 2], '#fbcf4b'], ['Facilitat de construcció', 2, [3, 2, 5], '#bd8cf0'], ['Sostenibilitat', 3, [2, 4, 2], '#5fd1a8']];
   const ok = [true, true, false];
   $('#mxP').innerHTML = C.map((c, i) => `<label class="lliscador" style="--k:${c[3]}">${c[0]}<input type="range" min="1" max="5" value="${c[1]}" data-p="${i}"><output></output></label>`).join('');
   $('#mxI').innerHTML = D.map((d, j) => `<fieldset aria-label="${d}"><div class="cp"><b>${d}</b><em></em></div>${C.map((c, i) => `<div class="fl" style="--k:${c[3]}"><span>${c[0]}</span><span class="pt5" role="radiogroup" aria-label="${c[0]}, ${d}">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="mx${i}${j}" value="${n}" data-v="${i},${j}"${n === c[2][j] ? ' checked' : ''}>${n}</label>`).join('')}</span></div>`).join('')}<label class="co"><input type="checkbox" data-o="${j}"${ok[j] ? ' checked' : ''}> Compleix totes les condicions</label></fieldset>`).join('');
