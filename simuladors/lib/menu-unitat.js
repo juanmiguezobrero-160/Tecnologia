@@ -251,7 +251,7 @@
         if (e.querySelector(SEL) || e.closest('.tind,.segapt,.capu,svg,button') || /^Concreció curricular/.test(e.closest('details')?.textContent.trim() || '')) return; const oc = e.closest('[hidden]'); if (oc && oc !== v) return;
         const k = e.cloneNode(true); k.querySelectorAll('.katex,svg,.emo,script').forEach(x => x.remove()); k.querySelector('.rec')?.remove(); k.querySelectorAll('br,div,small,span,strong').forEach(x => { if (x.previousSibling?.nodeType === 1 || x.matches('br')) x.before(' '); }); const tx = k.textContent.replace(/\s+/g, ' ').trim(); if (!tx) return;
         if (e.matches('h2')) { if (!g.el) g.el = e; return; }
-        if (e.matches('h3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: m ? m[2] : tx, h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
+        if (e.matches('h3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: (m ? m[2] : tx).replace(/\.$/, ''), h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
         const p = PAR(tx); g.bl.push({el: e, tx, p, h: e.matches('h4'), b: new Set(PAR([...k.querySelectorAll('b,strong')].map(x => x.textContent).join(' ')).map(x => x.w))});
       });
     });
