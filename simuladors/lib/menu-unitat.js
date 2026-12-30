@@ -62,6 +62,9 @@
   @media(max-width:760px){.cami a,.cami a:hover{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start}.cami a::before{background:linear-gradient(90deg,var(--rm) 32%,rgba(174,50,50,.82) 62%,rgba(174,50,50,.25))}.cami .nod,.cami a:hover .nod{position:relative;left:auto;top:auto;flex:none;width:62px;text-align:center;font-size:50px}.cami .ctxt{flex:1;padding:12px 60px 12px 6px}.cami a .dsc{min-height:0}}
   @media(min-width:1000px){.lmr{transition:none!important}}
   .ict svg{display:block;width:44px;height:44px;margin:auto;fill:none;stroke:#900;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ict .dav{fill:#fff}.pas.seg2 .gn .gi{display:block;width:46px;height:46px;margin:0;stroke-width:1.6;overflow:visible;filter:none;transform:none!important}.gi .dav{fill:#a03434}
+  /* El logo, a la dreta i més gros */
+  .pc-fila:has(>.logo-jm){display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between}.pc-fila>.pc-barra{display:none}.pc-fila>.logo-jm{--h:64px;order:0!important;flex:none!important;left:0;margin:0 0 0 auto!important}
+  @media(max-width:700px){.pc-fila>.logo-jm{--h:clamp(30px,11.200vw,46px)}.pc-fila .rotol{flex:none}.pc-fila .rotol{font-size:clamp(13px,3.900vw,16px);padding:5px 8px}}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
   .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:var(--rm);color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
   .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
