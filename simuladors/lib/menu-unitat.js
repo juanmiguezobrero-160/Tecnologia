@@ -55,6 +55,15 @@
   .lm .ex a:hover{background:#fbe4e4}.lm .ex a[aria-current]{background:var(--t);font-weight:700}:is(.lm .ex,.finals) .dav{fill:#fff}:is(.lm .ex,.finals) a:hover .dav{fill:#fbe4e4}.lm .ex a[aria-current] .dav{fill:var(--t)}
   .finals{gap:0 36px}.finals .final{align-items:center;gap:20px;padding:18px 10px;border:0;border-top:2px solid var(--rm);box-shadow:none;background:none;color:#000;overflow:hidden;font-size:17px;line-height:1.35}.finals .final:hover{background:#fbe4e4;transform:none}.final .icf{flex:none;display:grid;place-items:center}
   .finals .icf svg{width:42px;height:42px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:#900}.finals .final b{margin:0 0 3px;color:#900;font-size:20px;line-height:1.2}
+  .cami{--sep:12px;gap:12px!important;margin:16px 0 34px}.cami li::after{content:none!important}
+  .cami a,.cami a:hover{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:238px;border:0;box-shadow:none;background:var(--rm);color:#fff}.cami a:focus-visible{outline:4px solid #0b5394;outline-offset:3px}
+  .cami a>img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.3,1)}.cami a:is(:hover,:focus-visible)>img{transform:scale(1.08)}
+  .cami a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(174,50,50,.42),rgba(174,50,50,.1) 34%,rgba(150,34,34,.9) 66%,#8c2323)}
+  .cami .nod,.cami a:hover .nod{left:14px;top:8px;z-index:2;display:block;width:auto;height:auto;border:0;border-radius:0;background:none;color:#fff;font-size:58px;font-weight:300;line-height:1;text-align:left;text-shadow:0 1px 10px rgba(80,0,0,.75)}
+  .cami .ctxt{position:relative;z-index:2;padding:0 14px 15px;text-align:left}.cami a b,.cami a:hover b{margin:0 0 4px;color:#fff;font-size:21px;line-height:1.15;text-decoration:none}.cami a .dsc{color:#fff;font-size:15px;line-height:1.3;min-height:2.6em}
+  .cami .estat-ou{color:#fff!important;font-size:14px;font-weight:700}
+  @media(max-width:760px){.cami a,.cami a:hover{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start}.cami a::before{background:linear-gradient(90deg,var(--rm) 32%,rgba(174,50,50,.82) 62%,rgba(174,50,50,.25))}.cami .nod,.cami a:hover .nod{position:relative;left:auto;top:auto;flex:none;width:62px;text-align:center;font-size:50px}.cami .ctxt{flex:1;padding:12px 60px 12px 6px}.cami a .dsc{min-height:0}}
+  @media(min-width:1000px){.lmr{transition:none!important}}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
   .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:var(--rm);color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
   .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
@@ -120,7 +129,11 @@
   const amaga = si => { B.classList.toggle('lmc', si); try { localStorage.setItem(CLAU, si ? '1' : ''); } catch (e) { /* sense emmagatzematge */ } };
   try { if (localStorage.getItem(CLAU)) B.classList.add('lmc'); } catch (e) { /* sense emmagatzematge */ }
   lm.querySelector('.tanca').addEventListener('click', () => ampla() ? amaga(true) : calaix(false)); obre.addEventListener('click', () => amaga(false)); bb.addEventListener('click', () => calaix(true));
-  lm.addEventListener('click', e => { if (e.target.closest('a')) calaix(false); });
+  /* En triar on anar, el menú es tanca; no es recorda per a la pròxima visita */
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('.lm a,.cami a,.finals a'); if (!a) return; calaix(false); if (!ampla() || !a.hash || a.matches('.cas,.por')) return;
+    B.classList.add('lmr', 'lmc'); setTimeout(() => B.classList.remove('lmr'), 500); if (!e.detail) obre.focus();
+  });
   document.addEventListener('click', e => { if (B.classList.contains('lmo') && !lm.contains(e.target) && !barra.contains(e.target)) calaix(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
 
