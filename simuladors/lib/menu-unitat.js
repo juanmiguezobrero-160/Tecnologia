@@ -42,11 +42,14 @@
   .lm .ex a{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px;font-size:16px}.lm .ex a i{font-style:normal;font-size:19px}
   .lm .ex a:hover{background:#b30000}.lm .ex a[aria-current]{background:#fff;color:#900;font-weight:700}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
-  .peu.pub{position:relative;display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;margin-top:36px;padding:9px 16px;border:2px solid #000;background:#900;color:#fff;overflow:hidden;font:300 14px/1.2 var(--font)}
-  .pub img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover}.pub::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#900 38%,rgba(153,0,0,.78) 65%,rgba(153,0,0,.3))}
-  .pub>span{position:relative;z-index:2}.pub .u{background:var(--t);color:#900;font-size:15px;font-weight:700;padding:4px 9px}.pub .t{font-size:19px;line-height:1.1;margin-right:auto}.pub b{font-weight:700}
-  .pub .c{text-align:right;text-shadow:0 1px 6px rgba(80,0,0,.8)}.pub .c b{font-size:15px;margin-right:9px}
-  @media(max-width:700px){.pub .t{flex:1 1 60%;margin:0}.pub .c{flex:1 1 100%;text-align:left}}
+  .segapt{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px;margin:34px 0 0;padding:0;border:0}
+  .segapt .pas{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;min-height:100px;padding:14px 22px;background:#900;color:#fff;font:300 17px/1.15 var(--font);text-decoration:none}
+  .pas>*{position:relative;z-index:2}.pas>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.pas:hover>img{transform:scale(1.06)}
+  .pas::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(153,0,0,.86)}.pas.seg2::after{background:linear-gradient(90deg,#900 22%,rgba(153,0,0,.8) 52%,rgba(153,0,0,.25))}
+  .pas small{display:block;margin-bottom:3px;font-size:15px;font-weight:300}.pas b{font-size:21px;font-weight:700}.pas.seg2 b{font-size:29px}.pas .gn{font-size:56px;line-height:1}
+  .pas svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.pas.seg2 svg{margin-left:auto;width:42px;height:42px;filter:drop-shadow(0 1px 5px rgba(80,0,0,.8))}
+  .pas:hover svg{transform:translateX(-6px)}.pas.seg2:hover svg{transform:translateX(6px)}.pas:focus-visible{outline:3px solid #0b5394;outline-offset:3px}
+  @media(max-width:600px){.segapt{grid-template-columns:minmax(0,1fr)}.pas.seg2{order:-1}.segapt .pas.ant2{min-height:62px}.pas.seg2 b{font-size:24px}}
   .obm{position:fixed;left:0;top:18px;z-index:44;display:none;align-items:center;gap:12px;min-height:52px;padding:0 18px 0 16px;border:0;background:#900;color:#fff;font:700 17px var(--font);cursor:pointer}.obm:hover{background:var(--s)}
   .obm i,.lmb .m i{width:22px;height:16px;background:linear-gradient(currentColor 0 2px,transparent 2px 7px,currentColor 7px 9px,transparent 9px 14px,currentColor 14px)}
   .lmb{display:none}
@@ -74,8 +77,13 @@
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.innerHTML = '<i></i>Menú';
   B.prepend(lm, barra, obre);
-  const peu = document.querySelector('p.peu');
-  if (peu) { const curs = peu.querySelector('b')?.textContent || ''; peu.classList.add('pub'); peu.innerHTML = `${foto('inici').replace('alt=""', 'alt="" loading="lazy"')}${udp ? `<span class="u">${udp}</span>` : ''}<span class="t">${titol}</span><span class="c"><b>${curs}</b>Unitat interactiva</span>`; }
+  /* Botons per passar d'apartat, amb la foto d'on duen */
+  const fletxa = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? 'M4 12h16M13 5l7 7-7 7' : 'M20 12H4M11 5l-7 7 7 7'}"/></svg>`;
+  document.querySelectorAll('.segapt').forEach(d => {
+    const a = items.find(x => x.v === d.dataset.ant), s = items.find(x => x.v === d.dataset.seg); if (!a || !s) return;
+    const im = i => foto(i.n ? i.v : 'inici').replace('alt=""', 'alt="" loading="lazy"'), fi = s.v === 'inici';
+    d.innerHTML = `<a class="pas ant2" href="#${a.v}">${im(a)}${fletxa(0)}<span><small>Torna a</small><b>${a.v === 'inici' ? 'la portada' : a.t}</b></span></a><a class="pas seg2" href="#${s.v}">${im(s)}${s.n || (!fi && s.e) ? `<span class="gn">${s.n || s.e}</span>` : ''}<span><small>${fi ? 'Heu acabat la unitat' : 'Continua amb'}</small><b>${fi ? 'Torna a la portada' : s.t}</b></span>${fletxa(1)}</a>`;
+  });
   const bb = barra.firstChild, ampla = () => innerWidth >= 1000;
   const calaix = si => { B.classList.toggle('lmo', si); bb.setAttribute('aria-expanded', si); };
   const amaga = si => { B.classList.toggle('lmc', si); try { localStorage.setItem(CLAU, si ? '1' : ''); } catch (e) { /* sense emmagatzematge */ } };
