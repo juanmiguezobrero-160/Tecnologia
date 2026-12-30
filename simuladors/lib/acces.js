@@ -9,13 +9,28 @@
 
   const css = D.createElement('style');
   css.textContent = `
-#acB{position:fixed;right:14px;bottom:14px;z-index:60;width:56px;height:56px;border:2px solid #000;border-radius:50%;background:#900;color:#fff;font:700 22px "Helvetica Neue",Arial,sans-serif;box-shadow:2px 2px 0 #000;cursor:pointer}
-#acP{position:fixed;right:14px;bottom:80px;z-index:60;width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow:auto;background:#fff;color:#000;border:2px solid #000;box-shadow:4px 4px 0 #000;padding:14px;font:400 16px/1.35 "Helvetica Neue",Arial,sans-serif}
-#acP[hidden]{display:none}#acP h2{margin:0 0 10px;font-size:18px;color:#900}
-#acP button{min-height:44px;border:2px solid #000;background:#fff;color:#000;font:700 15px "Helvetica Neue",Arial,sans-serif;cursor:pointer;padding:6px 10px}
-#acP button[aria-pressed=true]{background:#900;color:#fff}
-#acP .f{display:flex;gap:6px;margin:0 0 8px}#acP .f>button{flex:1}#acP .t{display:block;width:100%;margin:0 0 8px;text-align:left}
-#acP p{margin:4px 0 10px;font-size:15px}
+#acB{position:fixed;right:14px;bottom:14px;z-index:60;width:56px;height:56px;border:2px solid #900;border-radius:50%;background:#fff;color:#900;font:700 22px "Helvetica Neue",Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#acB:hover,#acB[aria-expanded=true]{background:#ae3232;color:#fff;border-color:#fff}
+#acP{position:fixed;right:14px;bottom:82px;z-index:60;width:min(368px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow:auto;background:#fff;color:#000;box-shadow:0 8px 34px rgba(0,0,0,.34);font:300 16px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;transform-origin:100% 100%;animation:acO .28s cubic-bezier(.22,.9,.3,1)}
+@keyframes acO{from{opacity:0;transform:translateY(18px) scale(.95)}}
+#acP[hidden]{display:none}#acP *{box-sizing:border-box}#acP b{font-weight:700}
+#acP header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 12px 15px 18px;background:#ae3232;color:#fff}#acP h2{margin:0;font-size:21px;line-height:1.12;font-weight:300;color:#fff}
+#acP button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}#acP button:focus-visible{outline:3px solid #0b5394;outline-offset:2px}
+#acP svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#acP .x{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%}#acP .x:hover{background:#fff;color:#900}#acP .x svg{width:17px;height:17px}
+#acP .cos{padding:14px 18px 8px}#acP h3{margin:0 0 7px;font-size:15px;font-weight:700;color:#900}
+#acP .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 17px}
+#acP .g3 button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-height:88px;padding:10px 5px 9px;background:#f3f3f3;font-size:14.500px;line-height:1.12;text-align:center;transition:background .2s,color .2s}
+#acP .g3 button:hover{background:#fbe4e4}#acP .g3 button[aria-pressed=true]{background:#ae3232;color:#fff;font-weight:700}
+#acP .g3 i{font-style:normal;font-weight:700;line-height:.8;font-size:22px}#acP .g3 button:nth-child(2) i{font-size:33px}#acP .g3 button:nth-child(3) i{font-size:46px}
+#acP .ops button{min-height:112px;justify-content:flex-start}#acP .ops svg{width:58px;height:46px;stroke-width:3}#acP .ops .m{stroke:#e0a800}#acP .ops [aria-pressed=true] .m{stroke:#ffd966}
+#acP .ops button::after{content:"";position:absolute;right:6px;top:6px;width:17px;height:17px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M4.500 8.800l2.700 2.700 5.300-5.800' fill='none' stroke='%23900' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transform:scale(0);transition:transform .22s}#acP .ops [aria-pressed=true]::after{transform:none}
+#acP .veu{display:grid;grid-template-columns:44px 62px 44px minmax(0,1fr);align-items:center;gap:6px;margin:0 -18px;padding:14px 18px;background:#fbe4e4}
+#acP .veu>button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#900}#acP .veu>button:hover{background:#fff}#acP .veu svg{width:24px;height:24px}
+#acP .veu>[data-veu]{width:60px;height:60px;background:#ae3232;color:#fff}#acP .veu>[data-veu]:hover{background:#900}#acP [data-veu] svg{width:26px;height:26px;fill:currentColor}#acP [data-veu] .stop{display:none}#acP.llegint [data-veu] .stop{display:block}#acP.llegint [data-veu] .play{display:none}
+#acP .veu div{padding-left:8px;font-size:15px}#acP .veu div b{display:block;font-size:16px;color:#900}#acP p{margin:2px 0 0;line-height:1.2}
+#acP .zero{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:4px 0 0;color:#900}#acP .zero:hover{text-decoration:underline;text-underline-offset:3px}#acP .zero svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){#acP,#acP *,#acB{animation:none;transition:none}}
 body.ac-m1 .vista{zoom:1.2}body.ac-m2 .vista{zoom:1.4}
 body.ac-espai .vista :is(p,li,td,figcaption){line-height:1.85!important;letter-spacing:.02em;word-spacing:.08em}
 body.ac-clau .vista :is(p,li,td) b:not(.kl b,.res){background:#ffe680;color:#000;box-shadow:0 0 0 2px #ffe680}
@@ -29,15 +44,16 @@ body.ac-guia .vista .ac-bloc:not(.ac-ara){opacity:.35}
   b.id = 'acB'; b.type = 'button'; b.textContent = 'Aa';
   b.setAttribute('aria-label', "Adaptacions d'accés"); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'acP');
   p.id = 'acP'; p.hidden = true; p.setAttribute('role', 'region'); p.setAttribute('aria-label', "Adaptacions d'accés");
-  p.innerHTML = `<h2>Llegeix-ho a la teva manera</h2>
-<div class="f" role="group" aria-label="Mida de la lletra"><button type="button" data-mida="0">Normal</button><button type="button" data-mida="1">Gran</button><button type="button" data-mida="2">Molt gran</button></div>
-<button type="button" class="t" data-on="espai">Més espai entre línies</button>
-<button type="button" class="t" data-on="clau">Paraules clau destacades</button>
-<button type="button" class="t" data-on="guia">Guia de lectura</button>
-<div class="f"><button type="button" data-mou="-1">▲ Anterior</button><button type="button" data-mou="1">▼ Següent</button></div>
-<button type="button" class="t" data-veu>🔊 Llegeix en veu alta</button>
-<p role="status">Toca un paràgraf per començar des d'allà.</p>
-<button type="button" class="t" data-zero>Torna a la vista normal</button>`;
+  const ic = (d, c = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${c ? ` class="${c}"` : ''}><path d="${d}"/></svg>`;
+  p.innerHTML = `<header><h2><b>Llegeix-ho</b><br>a la teva manera</h2><button type="button" class="x" data-tanca aria-label="Tanca">${ic('M4 4l16 16M20 4 4 20')}</button></header>
+<div class="cos"><h3>Mida de la lletra</h3>
+<div class="g3" role="group" aria-label="Mida de la lletra"><button type="button" data-mida="0"><i aria-hidden="true">A</i>Normal</button><button type="button" data-mida="1"><i aria-hidden="true">A</i>Gran</button><button type="button" data-mida="2"><i aria-hidden="true">A</i>Molt gran</button></div>
+<h3>Ajudes per llegir</h3>
+<div class="g3 ops"><button type="button" data-on="espai"><svg viewBox="0 0 58 46" aria-hidden="true"><path d="M20 9h33M20 23h33M20 37h33M8 7v32M3.500 12 8 7l4.500 5M3.500 34 8 39l4.500-5"/></svg>Més espai entre línies</button>
+<button type="button" data-on="clau"><svg viewBox="0 0 58 46" aria-hidden="true"><path class="m" stroke-width="11" d="M24 23h22"/><path d="M6 9h46M6 23h8M24 23h22M6 37h34"/></svg>Paraules clau</button>
+<button type="button" data-on="guia"><svg viewBox="0 0 58 46" aria-hidden="true"><path opacity=".3" d="M10 5h38M10 41h38"/><path d="M4 13.500h50v19H4zM12 20h34M12 26h24"/></svg>Guia de lectura</button></div>
+<div class="veu"><button type="button" data-mou="-1" aria-label="Paràgraf anterior">${ic('M6 15l6-6 6 6')}</button><button type="button" data-veu aria-label="Llegeix en veu alta"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg></button><button type="button" data-mou="1" aria-label="Paràgraf següent">${ic('M6 9l6 6 6-6')}</button><div><b>Escolta el text</b><p role="status">Toca un paràgraf per començar des d'allà.</p></div></div>
+<button type="button" class="zero" data-zero>${ic('M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500')}Torna a la vista normal</button></div>`;
   D.body.append(p, b);
   const Q = s => p.querySelector(s), avis = t => { Q('p').textContent = t; };
 
@@ -59,7 +75,7 @@ body.ac-guia .vista .ac-bloc:not(.ac-ara){opacity:.35}
     return l;
   }
   function marca(e) { if (ara) ara.classList.remove('ac-ara'); ara = e; if (e) { e.classList.add('ac-ara'); e.scrollIntoView({block: 'center'}); } }
-  function atura() { torn++; llegint = false; if (window.speechSynthesis) speechSynthesis.cancel(); Q('[data-veu]').textContent = '🔊 Llegeix en veu alta'; }
+  function atura() { torn++; llegint = false; if (window.speechSynthesis) speechSynthesis.cancel(); p.classList.remove('llegint'); Q('[data-veu]').setAttribute('aria-label', 'Llegeix en veu alta'); }
   function mou(d) { const l = blocs(), i = l.indexOf(ara); marca(l[Math.min(l.length - 1, Math.max(0, i < 0 ? 0 : i + d))]); }
   function llegeix(e) {
     const veus = window.speechSynthesis ? speechSynthesis.getVoices() : [], veu = veus.find(v => v.lang.toLowerCase().startsWith('ca'));
@@ -67,12 +83,14 @@ body.ac-guia .vista .ac-bloc:not(.ac-ara){opacity:.35}
     if (!e) { atura(); return; }
     marca(e); const t = ++torn, u = new SpeechSynthesisUtterance(e.innerText); u.voice = veu; u.lang = veu.lang; u.rate = .9;
     u.onend = () => { if (t !== torn) return; const l = blocs(); llegeix(l[l.indexOf(e) + 1]); };
-    llegint = true; Q('[data-veu]').textContent = '⏹ Atura la lectura'; speechSynthesis.speak(u);
+    llegint = true; p.classList.add('llegint'); Q('[data-veu]').setAttribute('aria-label', 'Atura la lectura'); speechSynthesis.speak(u);
   }
   b.onclick = () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); };
+  D.addEventListener('click', e => { if (!p.hidden && !e.target.closest('#acP,#acB')) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
   D.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } });
   p.addEventListener('click', e => {
     const x = e.target.closest('button'); if (!x) return; const d = x.dataset;
+    if ('tanca' in d) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); return; }
     if (d.mida) E.mida = +d.mida;
     else if (d.on) { E[d.on] = !E[d.on]; if (d.on === 'guia') { if (E.guia) mou(0); else { atura(); marca(null); } } }
     else if (d.mou) { E.guia = true; mou(+d.mou); }
