@@ -41,7 +41,15 @@
   .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:16px;font-weight:700;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
-  .lm .ex a:hover{background:#fff}.lm .ex a:hover svg{transform:translateY(-2px)}.lm .ex a[aria-current]{background:#700;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+  .lm .ex svg{overflow:visible}.lm .ex .full{opacity:0;transform-origin:12px 12px;fill:#fbe4e4}.lm .ex .solapa{fill:#fbe4e4;transform-origin:12px 19.500px}.lm .ex .foli{transform:translateY(5px);opacity:0}.lm .ex .foc{transform-origin:12px 18.500px;transform:scaleY(.6)}.lm .ex .vist{stroke-dasharray:1}
+  .lm .ex a:hover :is(.full,.solapa){fill:#fff}.lm .ex a[aria-current] :is(.full,.solapa){fill:#700}
+  .lm .ex a:is(:hover,:focus-visible) .coet{animation:xco .7s ease-in-out infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .16s linear infinite alternate}
+  .lm .ex a:is(:hover,:focus-visible) .full{animation:xfu .75s ease-in-out 2}.lm .ex a:is(:hover,:focus-visible) .foli{animation:xdo .5s cubic-bezier(.3,1.5,.5,1) forwards}.lm .ex a:is(:hover,:focus-visible) .solapa{animation:xso .5s ease-out forwards}
+  .lm .ex a:is(:hover,:focus-visible) .vist{animation:xvi .38s .08s ease-out backwards}.lm .ex a:is(:hover,:focus-visible) .v2{animation-delay:.48s}
+  .lm .ex a.toc .coet{animation:xen .8s cubic-bezier(.3,.7,.3,1)}.lm .ex a.toc .foc{animation:xfo .16s linear 5 alternate}.lm .ex a.toc .full{animation:xfu .75s ease-in-out}.lm .ex a.toc .foli{animation:xdo .5s cubic-bezier(.3,1.5,.5,1) 2 alternate}.lm .ex a.toc .vist{animation:xvi .38s .08s ease-out backwards}.lm .ex a.toc .v2{animation-delay:.48s}
+  @keyframes xco{from{transform:translate(-.5px,-1px)}50%{transform:translate(.5px,-2.500px)}to{transform:translate(-.3px,-4px)}}@keyframes xen{0%{transform:none}45%{transform:translateY(-9px)}100%{transform:none}}@keyframes xfo{from{transform:scaleY(.5)}to{transform:scaleY(1.25)}}
+  @keyframes xfu{0%{opacity:1;transform:scaleX(1)}100%{opacity:1;transform:scaleX(-1)}}@keyframes xdo{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(-4px)}}@keyframes xso{to{transform:skewX(-9deg) scaleY(.88)}}@keyframes xvi{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .lm .ex a:hover{background:#fff}.lm .ex a[aria-current]{background:#700;color:#fff;box-shadow:inset 0 0 0 2px #fff}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
   .llic-peu{max-width:none!important;margin-top:34px!important;padding:24px max(4vw,16px) 26px!important;background:var(--rm);color:#fff!important}.llic-peu>*{max-width:1085px;margin-inline:auto!important;padding-right:64px!important}
   .llic-peu .nomu{margin:0;font:300 22px/1.2 var(--font)}.nomu b{font-weight:700}.nomu span:first-child{display:inline-block;margin-right:13px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;vertical-align:2px}
@@ -76,15 +84,16 @@
   document.head.append(css);
 
   const ICO = {
-    mes: 'M12 2.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 11.500 4.500 15v4L8 16.500M16 11.500l3.500 3.500v4L16 16.500M10.500 18.500v3M13.500 18.500v3M12 7.500a1.500 1.500 0 1 0 .01 0',
-    glossari: 'M12 6C9.500 4 6 3.500 2.500 4.500V19c3.500-1 7-.5 9.500 1.500 2.500-2 6-2.500 9.500-1.500V4.500C18 3.500 14.500 4 12 6zM12 6v14.500',
-    documents: 'M2.500 19.500v-14h6.500l2.500 3h10v11zM2.500 11.500h19',
-    avaluacio: 'M4.500 2.500h15v19h-15zM8 8l1.500 1.500L12 6.500M8 15.500 9.500 17l2.500-3M14.500 8.500h2M14.500 16h2', exercicis: 'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z', repas: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500', lliurables: 'M3 5.500h18v13H3zM3 6l9 7 9-7'};
+    mes: '<g class="coet"><path d="M12 2.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 11.500 4.500 15v4L8 16.500M16 11.500l3.500 3.500v4L16 16.500M12 7.500a1.500 1.500 0 1 0 .01 0"/></g><path class="foc" d="M10 18.500v2.500M12 18.500v4M14 18.500v2.500"/>',
+    glossari: '<path d="M12 6C9.500 4 6 3.500 2.500 4.500V19c3.500-1 7-.5 9.500 1.500 2.500-2 6-2.500 9.500-1.500V4.500C18 3.500 14.500 4 12 6zM12 6v14.500"/><path class="full" d="M12 6c2.500-2 6-2.500 9.500-1.500V19c-3.500-1-7-.5-9.500 1.500"/>',
+    documents: '<path d="M2.500 11V5.500H9l2.500 3h10V11"/><path class="foli" d="M7 15V7.500h10V15M9.500 10.500h5"/><path class="solapa" d="M2.500 11.500h19v8h-19z"/>',
+    avaluacio: '<path d="M4.500 2.500h15v19h-15zM14.500 8.500h2M14.500 16h2"/><path class="vist" pathLength="1" d="M8 8l1.500 1.500L12 6.500"/><path class="vist v2" pathLength="1" d="M8 15.500 9.500 17l2.500-3"/>',
+    exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
   <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
-  <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i.v]}"/></svg>` : `<i aria-hidden="true">${i.e}</i>`}${i.t}</a>`).join('')}</div>`;
+  <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}${i.t}</a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
   B.prepend(lm, barra, obre);
@@ -108,6 +117,9 @@
   lm.addEventListener('click', e => { if (e.target.closest('a')) calaix(false); });
   document.addEventListener('click', e => { if (B.classList.contains('lmo') && !lm.contains(e.target) && !barra.contains(e.target)) calaix(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
+
+  /* Les icones també es mouen en obrir l'apartat, per a les pantalles tàctils */
+  lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 1200); });
 
   function llegint() {
     const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
