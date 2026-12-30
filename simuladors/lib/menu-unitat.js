@@ -39,16 +39,17 @@
   .lm .sb a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;padding:6px 14px;font-size:16px}.lm .sb a b{font-weight:700;color:var(--s)}
   .lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
   .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
-  .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:16px;font-weight:700;text-align:center;transition:background .2s,color .2s}
+  .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
   .lm .ex a{overflow:hidden}.lm .ex svg{overflow:visible;width:28px;height:28px}
-  .lm .ex .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}.lm .ex a:is(:hover,:focus-visible) .coet{animation:xvo 1.15s ease-in-out,xtr .22s 1.15s linear infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
-  .lm .ex .tancat{transform-origin:4px 12px;transition:transform .22s .2s ease-out,opacity .1s .2s}.lm .ex .obert{transform-origin:12px 12px;transform:scaleX(.3);opacity:0;transition:transform .22s ease-in,opacity .1s .14s}
-  .lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .tancat{transform:scaleX(.15);opacity:0;transition:transform .22s ease-in,opacity .1s .14s}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .obert{transform:none;opacity:1;transition:transform .34s .18s cubic-bezier(.3,1.5,.5,1),opacity .1s .18s}
+  .lm .ex .foc{transform-origin:12px 17.500px;transform:scaleY(.7)}.lm .ex a:is(:hover,:focus-visible) .coet{animation:xvo 3s ease-in-out,xtr .22s 3s linear infinite alternate}.lm .ex a:is(:hover,:focus-visible) .foc{animation:xfo .13s linear infinite alternate}
+  .lm .ex .llib{transform-origin:16.700px 12px;transform:translateX(-4.700px) scale(1.14);transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .tapa{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.5,0,.25,1)}.lm .ex .dav{fill:#fbe4e4;transition:fill .2s}.lm .ex .mes2{opacity:0;transition:opacity .15s .22s}.lm .ex :is(.llom,.tit2){transition:opacity .15s .22s}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) :is(.llom,.tit2){opacity:0}
+  .lm .ex a:hover .dav{fill:#fff}.lm .ex a[aria-current] .dav{fill:#700}
+  .lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .llib{transform:none}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .tapa{transform:scaleX(-1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .mes2{opacity:1}
   .lm .ex .solapa{transform-origin:12px 19.500px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}.lm .ex :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
   .lm .ex .vist{stroke-dasharray:1}.lm .ex a:is(:hover,:focus-visible) .vist,.lm .ex a.toc .vist{animation:xvi .26s ease-out backwards}.lm .ex svg .vist:nth-child(2){animation-delay:.12s}.lm .ex svg .vist:nth-child(3){animation-delay:.38s}.lm .ex svg .vist:nth-child(4){animation-delay:.68s}.lm .ex svg .vist:nth-child(5){animation-delay:.94s}
-  .lm .ex a.toc .coet{animation:xvo 1.15s ease-in-out}.lm .ex a.toc .foc{animation:xfo .13s linear 9 alternate}
-  @keyframes xvo{0%{transform:none;opacity:1}12%{transform:translateY(3px)}48%{transform:translateY(-34px);opacity:1}49%{transform:translateY(-34px);opacity:0}55%{transform:translateY(13px);opacity:0}100%{transform:none;opacity:1}}@keyframes xtr{from{transform:none}to{transform:translate(.5px,-1.600px)}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
+  .lm .ex a.toc .coet{animation:xvo 3s ease-in-out}.lm .ex a.toc .foc{animation:xfo .13s linear 20 alternate}
+  @keyframes xvo{0%{transform:none;opacity:1}10%{transform:translateY(3px)}66%{transform:translateY(-42px);opacity:1}67%{transform:translateY(-42px);opacity:0}69%{transform:translateY(13px);opacity:0}100%{transform:none;opacity:1}}@keyframes xtr{from{transform:none}to{transform:translate(.5px,-1.600px)}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
   @keyframes xvi{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
   .lm .ex a:hover{background:#fff}.lm .ex a[aria-current]{background:#700;color:#fff;box-shadow:inset 0 0 0 2px #fff}
   body:not(.enportada) .capu{display:none}.pc-fila{margin-bottom:18px!important}
@@ -86,7 +87,7 @@
 
   const ICO = {
     mes: '<g transform="rotate(45 12 12)"><g class="coet"><path d="M12 1.500c3.800 2.800 5 7 4 12.500H8c-1-5.500.2-9.700 4-12.500zM8 10.500 4.500 14v4L8 15.500M16 10.500l3.500 3.500v4L16 15.500M12 6.500a1.500 1.500 0 1 0 .01 0"/><path class="foc" d="M10 17.500V20M12 17.500v4.500M14 17.500V20"/></g></g>',
-    glossari: '<g class="tancat"><path d="M18.500 17H6a2 2 0 0 0 0 4h12.500V3H6a2 2 0 0 0-2 2v14M8.500 7.500h6"/></g><g class="obert"><path d="M12 6C9.500 4 6 3.500 2.500 4.500V19c3.500-1 7-.5 9.500 1.500 2.500-2 6-2.500 9.500-1.500V4.500C18 3.500 14.500 4 12 6zM12 6v14.500"/></g>',
+    glossari: '<g class="llib"><path d="M12 5.200c2.700-1.500 6.500-1.500 9.500 0v14c-3-1.500-6.800-1.500-9.500 0z"/><path d="M15 9.200c1.200-.3 2.500-.3 3.700 0M15 12.700c1.200-.3 2.500-.3 3.700 0"/><g class="tapa"><path class="dav" d="M12 5.200c2.700-1.500 6.500-1.500 9.500 0v14c-3-1.500-6.800-1.500-9.500 0z"/><path class="llom" d="M14.300 4.800v13.700"/><path class="tit2" d="M16.600 8.800c.8-.1 1.600-.1 2.400.1"/><path class="mes2" d="M15 9.200c1.200-.3 2.500-.3 3.700 0"/><path class="mes2" d="M15 12.700c1.200-.3 2.500-.3 3.700 0"/></g></g>',
     documents: '<path d="M2.500 19.500v-14H9l2.500 3h8v3"/><path class="solapa" d="M2.500 11.500h19v8h-19z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
     exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>', lliurables: '<path d="M3 5.500h18v13H3zM3 6l9 7 9-7"/>'};
@@ -120,7 +121,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
 
   /* Les icones també es mouen en obrir l'apartat, per a les pantalles tàctils */
-  lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 1400); });
+  lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 3100); });
 
   function llegint() {
     const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
