@@ -710,6 +710,46 @@ sub,sup{font-size:72%;line-height:0}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
+<style>
+/* Peces noves de les UdP 11 i 12, amb l'estil comú de les unitats */
+.exm p{margin:0 0 8px}.exm p:last-child{margin:0}
+h4.vidt.h4{margin:16px 0 8px}
+.targ.resu{margin:26px 0 20px}.targ.resu ul{margin:0;max-width:none}
+.vista>.ifig{margin:0 0 18px}
+.ifig.marge>svg{background:#fff}
+.gfot{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0 0 18px}
+.gfot .ifig figcaption{font-weight:400;color:#000}.gfot .ifig figcaption b{color:var(--c)}
+.gfot .ifig figcaption{flex:1;margin-top:0}
+.gfot.cinc{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.gfot.cinc{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+.ifig.cob figcaption{flex:1;margin-top:0}
+.vista .boto,.vista .gpunts button,.vista select{min-height:44px}.vista .gpunts button{min-width:44px}
+/* Comparador */
+.cmp{margin:6px 5px 22px 0;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff}
+.cmp .marc{position:relative;aspect-ratio:1310/878;max-height:640px;width:100%;overflow:hidden;background:#ddd;touch-action:pan-y;border-bottom:var(--bt) solid var(--ink)}
+.cmp .marc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.cmp .marc img.d{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .marc i{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:#000;pointer-events:none}
+.cmp .marc i::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:44px;border:var(--bt) solid #000;background:var(--s);color:#fff;font:700 17px/40px var(--font);text-align:center;box-shadow:3px 3px 0 #000}
+.cmp .marc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp .marc:focus-within{outline:4px solid var(--c);outline-offset:-4px}
+.cmp .marc span{position:absolute;bottom:12px;padding:3px 10px;border:var(--bt) solid #000;background:var(--t);color:var(--c);font-size:15px;font-weight:700;pointer-events:none}
+.cmp .marc .l{left:12px}.cmp .marc .r{right:12px}
+.cmp .tria{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 4px}
+.cmp figcaption{padding:6px 12px 12px;font-size:15px;min-height:62px}
+/* Catàleg de solucions */
+#solA{display:grid;gap:12px}#solA .taula{margin:0}#solA .taula td.tip{width:190px}
+#solA .ims{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#solA .ims .ifig>svg{display:block;width:100%;aspect-ratio:3/2;background:#dcecf7}
+#solA .ims figcaption{font-weight:400;color:#000}
+.taula td.vut{white-space:nowrap}
+.prl small.ok{color:#274e13}.prl small.ko{color:#990000}
+.dgc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.dgc button{min-height:52px;padding:8px 10px;border:2px solid #000;background:#fff;font:700 15px/1.25 var(--font);text-align:left;cursor:pointer;color:#000}
+.dgc button small{display:block;font-weight:400}
+.dgc button[aria-pressed=true]{background:var(--t);outline:3px solid var(--s);outline-offset:-3px}
+.dgc button.no{background:#eee;color:#666;text-decoration:line-through}.dgc button.si{background:var(--ok-t);color:#274e13}
+@media(max-width:600px){#solA .taula td.tip{width:34%}.cmp .marc{aspect-ratio:4/3}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -760,18 +800,39 @@ sub,sup{font-size:72%;line-height:0}
 
 <section class="vista" id="v-a1" data-vista="a1" hidden>
   <h2 class="sec"><span class="num">1.</span> <b>L'edifici</b> i el concurs</h2>
-  <div class="tind"><a href="#a1-ed"><b>1.1</b>L'edifici</a><a href="#a1-pr"><b>1.2</b>Què hi falla?</a><a href="#a1-pl"><b>1.3</b>El plec</a><a href="#a1-em"><b>1.4</b>La vostra empresa</a></div>
-  <h3 class="sub" id="a1-ed">1.1. L'edifici Ferragut</h3>
-  <p class="def">L'<b>edifici Ferragut</b> és un antic bloc d'oficines de la façana marítima de Palma, al costat del Palau de Congressos. El va projectar l'arquitecte mallorquí <b>Josep Ferragut</b> als anys seixanta i és un dels edificis més coneguts de l'arquitectura moderna de l'illa.</p>
-  <div class="grid3">
-    <div class="targ"><h4>Com és?</h4><div class="cos"><p>Té una planta baixa, unes deu plantes més i dos soterranis. En total, prop de <b>16 000 m²</b>.</p></div></div>
-    <div class="targ"><h4>Què el fa especial?</h4><div class="cos"><p>La <b>façana de vidre de to coure</b> i les plantes diàfanes, gairebé sense parets. Per això se'n pot canviar l'ús amb facilitat.</p></div></div>
-    <div class="targ"><h4>Què li ha passat?</h4><div class="cos"><p>Les oficines es varen tancar el <b>2008</b> i va quedar abandonat. Anys després el va comprar l'Ajuntament.</p></div></div>
-  </div>
-  <p class="nota" style="margin-top:14px">Rehabilitar un edifici sol ser més sostenible que esbucar-lo i fer-ne un de nou, perquè s'aprofiten els fonaments i l'estructura. Són les parts que més formigó i acer necessiten.</p>
+  <div class="tind"><a href="#a1-ed"><b>1.1</b>La torre real</a><a href="#a1-re"><b>1.2</b>Rehabilitar o esbucar</a><a href="#a1-pl"><b>1.3</b>El concurs de classe</a><a href="#a1-pr"><b>1.4</b>La diagnosi</a><a href="#a1-em"><b>1.5</b>La vostra empresa</a></div>
+  <h3 class="sub" id="a1-ed">1.1. La torre real</h3>
+  <p class="def">L'<b>edifici de GESA</b> és un antic bloc d'oficines de la façana marítima de Palma, davant la platja de Can Pere Antoni i al costat del Palau de Congressos. És un dels edificis més coneguts de l'arquitectura moderna de Mallorca.</p>
+  <div class="grid2 foto-txt"><div>
+    <p class="txt">El va projectar l'arquitecte mallorquí <b>Josep Ferragut</b> als anys seixanta per a la companyia elèctrica de l'illa. Ferragut havia viatjat per Europa per conèixer els edificis d'oficines més nous. Va morir el 1968 i no el va veure acabat: s'inaugurà als anys setanta.</p>
+    <p class="txt">La seva façana és un <b>mur cortina</b>: una pell lleugera de vidre i alumini que penja dels sostres i no aguanta l'edifici. El pes el duu l'estructura de dins. Els ascensors, les escales i els banys s'agrupen en un <b>nucli central</b>, i la resta de cada planta queda gairebé sense parets. Per això se'n pot canviar l'ús amb facilitat.</p>
+    <p class="txt">Les oficines es tancaren el 2008. Hi va haver projectes per esbucar-lo, judicis i anys d'abandó. Avui està <b>catalogat</b>, és a dir, protegit pel seu valor, i és de l'Ajuntament.</p></div>
+  <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-abans.webp" alt="Torre de vidre de color coure amb el solar tancat (imatge creada amb IA)" width="900" height="600"><figcaption>La torre abans de rehabilitar-la. És una recreació, no una fotografia</figcaption></figure></div>
+  <div class="grid3"><div class="targ"><h4>Mides</h4><div class="cos"><p>Uns <b>58 × 22 m</b> de planta i 34 m d'alt. En total, prop de <b>16 000 m²</b>.</p></div></div><div class="targ"><h4>Plantes</h4><div class="cos"><p>Planta baixa, <b>deu plantes</b> més, un semisoterrani i un soterrani. Els costats llargs miren a l'est i a l'oest; el curt, a la mar.</p></div></div><div class="targ"><h4>Façana</h4><div class="cos"><p><b>Vidre simple</b> amb una capa metàl·lica de to coure i perfils d'alumini.</p></div></div></div>
+  <p class="mini" style="margin-top:10px">Fonts: DOCOMOMO Ibérico; treball de final de grau de la UPC; Ultima Hora (2002); elDiario.es (2026). Consultades el desembre de 2026.</p>
 
-  <h3 class="sub" id="a1-pr">1.2. Què hi falla?</h3>
-  <p class="txt">Una empresa no comença proposant solucions: primer fa una <b>diagnosi</b>, és a dir, observa l'edifici i en detecta els problemes. Toca els números per descobrir-ne sis.</p>
+  <h3 class="sub" id="a1-re">1.2. Rehabilitar, reformar o esbucar</h3>
+  <p class="txt">Davant un edifici antic hi ha tres camins, i la diferència és quina part se n'aprofita:</p>
+  <div class="grid3"><div class="targ"><h4>Reformar</h4><div class="cos"><p>Canviar-ne una part, com la distribució, els banys o els acabats. L'edifici <b>continua funcionant igual</b>.</p></div></div><div class="targ"><h4>Rehabilitar</h4><div class="cos"><p>Recuperar un edifici deteriorat i <b>adaptar-lo a les necessitats actuals</b>: energia, seguretat, accessibilitat i usos. Es conserva l'estructura.</p></div></div><div class="targ"><h4>Esbucar i fer de nou</h4><div class="cos"><p>Es comença de zero. Permet més llibertat, però es <b>perd tot el que ja hi havia</b> i es generen molts de residus.</p></div></div></div>
+  <p class="txt" style="margin-top:14px">Un edifici ja ha causat un impacte abans que hi entri ningú. Per fabricar el ciment, l'acer i el vidre fa falta molta energia, i els materials s'han de transportar. Els fonaments i l'estructura són la part que més en necessita. Si es conserven, aquest impacte no es repeteix. Per això rehabilitar sol ser més sostenible que esbucar, sempre que l'estructura estigui en bon estat i l'edifici es pugui adaptar.</p>
+  <p class="txt">Hi ha casos en què esbucar té sentit: si l'estructura és perillosa, si adaptar-la costa massa o si l'espai no permet cap ús raonable. És una decisió que s'ha de justificar amb una diagnosi.</p>
+
+  <h3 class="sub" id="a1-pl">1.3. El concurs de classe</h3>
+  <p class="txt">Quan una administració vol fer una obra important, no pot encarregar-la a qui vulgui: ha de convocar un <b>concurs públic</b>, perquè totes les empreses tenguin les mateixes oportunitats.</p>
+  <ol class="claus"><li><b>Es publica el plec de condicions.</b> Explica què es demana, amb quins doblers i com es puntuarà.</li><li><b>Les empreses presenten l'oferta</b> dins un termini.</li><li><b>Es comprova que compleixin el plec.</b> Si falta una condició obligatòria, l'oferta queda exclosa.</li><li><b>Es puntuen</b> amb els criteris anunciats i se'n fan públics els resultats.</li><li><b>S'adjudica</b> el contracte a la millor oferta, que no sempre és la més barata.</li></ol>
+  <p class="txt">El vostre concurs segueix els mateixos passos, però és un supòsit. No heu de confondre les dades reals amb les inventades:</p>
+  <div class="grid2"><div class="targ"><h4>La torre real</h4><div class="cos"><ul class="txt"><li>La ubicació, la història i les mides</li><li>La façana de vidre i les plantes diàfanes</li><li>La protecció: <b>no se'n pot canviar la façana lliurement</b></li><li>La propietat municipal</li></ul></div></div><div class="targ"><h4>El concurs Palma 2040 (inventat)</h4><div class="cos"><ul class="txt"><li>El pressupost de 5 milions i els preus</li><li>Els estalvis de cada mesura</li><li>El repartiment de deu plantes</li><li>El permís per <b>modificar la façana</b>, perquè pugueu comparar solucions</li></ul></div></div></div>
+  <p class="txt" style="margin-top:14px">Aquest és el plec que heu de complir:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Condició</th><th scope="col">Què vol dir?</th><th scope="col">Apartat</th></tr></thead><tbody>
+    <tr><td class="tip">Ús municipal</td><td data-c="Què vol dir?">Quatre de les deu plantes han de ser <b>oficines de l'Ajuntament</b>. Podeu triar quines.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
+    <tr><td class="tip">Comunitat oberta</td><td data-c="Què vol dir?">Almenys una planta l'han de poder fer servir i gestionar <b>entitats, voluntariat i ciutadania</b>.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
+    <tr><td class="tip">Façana</td><td data-c="Què vol dir?">En aquest supòsit <b>es pot modificar</b>, si el canvi es justifica i l'edifici continua sent recognoscible.</td><td data-c="Apartat"><a href="#a2">2</a></td></tr>
+    <tr><td class="tip">Accessos</td><td data-c="Què vol dir?">S'hi ha de poder arribar <b>sense cotxe</b> i sense barreres.</td><td data-c="Apartat"><a href="#a3">3</a></td></tr>
+    <tr><td class="tip">Pressupost</td><td data-c="Què vol dir?"><b>5 000 000 €</b> per a la primera fase, amb un <b>10 % de reserva</b> per a imprevistos.</td><td data-c="Apartat"><a href="#a5">5</a></td></tr>
+    <tr><td class="tip">Normes</td><td data-c="Què vol dir?"><b>Tres normes d'ús</b> que es puguin comprovar.</td><td data-c="Apartat"><a href="#a6">6</a></td></tr></tbody></table>
+
+  <h3 class="sub" id="a1-pr">1.4. La diagnosi</h3>
+  <p class="txt">Una empresa no comença proposant solucions. Primer fa una <b>diagnosi</b>: observa l'edifici, recull dades i identifica els problemes i les causes. Les dades s'han de contrastar: per exemple, unes fonts descriuen l'estructura de la torre com a metàl·lica i d'altres, com a formigó armat. Abans de posar-hi res que pesi, un tècnic ho hauria de comprovar a l'edifici. Un mateix problema pot tenir causes diferents. Si una planta és calorosa, pot ser pel sol, per les escletxes o per una mala ventilació, i cada causa demana una solució distinta. Tocau els números per trobar sis punts febles:</p>
   <div class="lab" id="labDia">
     <div class="esc net"><svg id="svgDia" viewBox="0 0 520 380" role="group" aria-label="Torre de vidre amb sis punts numerats"></svg></div>
     <div class="pan" aria-live="polite">
@@ -781,128 +842,121 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <h3 class="sub" id="a1-pl" style="margin-top:22px">1.3. El plec de condicions</h3>
-  <p class="def">El <b>plec de condicions</b> és el document on l'Ajuntament explica què vol, amb quins doblers i quines regles s'han de complir. Si una oferta no compleix el plec, queda fora del concurs.</p>
-  <table class="taula apila"><thead><tr><th scope="col">Condició</th><th scope="col">Què vol dir?</th><th scope="col">Apartat</th></tr></thead><tbody>
-    <tr><td class="tip">Ús municipal</td><td data-c="Què vol dir?">Quatre de les deu plantes han de ser <b>oficines de l'Ajuntament</b>. Podeu triar quines.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
-    <tr><td class="tip">Comunitat oberta</td><td data-c="Què vol dir?">Almenys una planta l'han de poder fer servir i gestionar <b>entitats, voluntariat i ciutadania</b>.</td><td data-c="Apartat"><a href="#a4">4</a></td></tr>
-    <tr><td class="tip">Façana</td><td data-c="Què vol dir?">En aquest supòsit <b>es pot modificar</b>, si el canvi es justifica i l'edifici continua sent recognoscible.</td><td data-c="Apartat"><a href="#a2">2</a></td></tr>
-    <tr><td class="tip">Accessos</td><td data-c="Què vol dir?">S'hi ha de poder arribar <b>sense cotxe</b> i sense barreres.</td><td data-c="Apartat"><a href="#a3">3</a></td></tr>
-    <tr><td class="tip">Pressupost</td><td data-c="Què vol dir?"><b>5 000 000 €</b> per a la primera fase, amb un <b>10 % de reserva</b> per a imprevistos.</td><td data-c="Apartat"><a href="#a5">5</a></td></tr>
-    <tr><td class="tip">Normes</td><td data-c="Què vol dir?"><b>Tres normes d'ús</b> que es puguin comprovar.</td><td data-c="Apartat"><a href="#a6">6</a></td></tr></tbody></table>
-  <p class="nota">A la vida real, l'edifici està protegit i no es pot canviar la façana lliurement. El plec de classe ho permet perquè pugueu comparar solucions.</p>
-
-  <h3 class="sub" id="a1-em">1.4. La vostra empresa</h3>
+  <h3 class="sub" id="a1-em">1.5. La vostra empresa</h3>
   <p class="txt">Cada membre és responsable d'una part. Això no vol dir que la faci tot sol: vol dir que la <b>coordina</b>, n'escriu l'informe i la sap defensar.</p>
   <div class="grid4">
-    <div class="targ"><h4>🚲 Mobilitat</h4><div class="cos"><p>Com s'hi arriba? Quants aparcaments calen? Hi pot entrar tothom?</p></div></div>
-    <div class="targ"><h4>🌿 Bioclimàtica</h4><div class="cos"><p>Com s'evita la calor? Quins canvis necessita la façana?</p></div></div>
-    <div class="targ"><h4>💶 Pressupost</h4><div class="cos"><p>Quant costa? Quant s'estalvia cada any? Queda reserva?</p></div></div>
-    <div class="targ"><h4>📜 Normativa</h4><div class="cos"><p>Quines normes calen? Com sabrem que es compleixen?</p></div></div>
+    <div class="targ"><h4>Mobilitat</h4><div class="cos"><p>Com s'hi arriba? Quants aparcaments calen? Hi pot entrar tothom?</p></div></div>
+    <div class="targ"><h4>Bioclimàtica</h4><div class="cos"><p>Com s'evita la calor? Quins canvis necessita la façana?</p></div></div>
+    <div class="targ"><h4>Pressupost</h4><div class="cos"><p>Quant costa? Quant s'estalvia cada any? Queda reserva?</p></div></div>
+    <div class="targ"><h4>Normativa</h4><div class="cos"><p>Quines normes calen? Com sabrem que es compleixen?</p></div></div>
   </div>
-  <div data-exs="e1:1-9" data-apt="1" style="margin-top:20px"></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>L'edifici de GESA té una façana de mur cortina i plantes diàfanes al voltant d'un nucli central.</li><li>Rehabilitar conserva l'estructura, que és la part que més impacte ha causat.</li><li>El plec diu què és obligatori; si no es compleix, l'oferta queda exclosa.</li><li>La diagnosi cerca les causes abans de proposar solucions.</li></ul></div></div><div data-exs="e1:1-9" data-apt="1" style="margin-top:20px"></div>
   <div data-feina="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
 </section>
 
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <h2 class="sec"><span class="num">2.</span> <b>Façana</b> i arquitectura bioclimàtica</h2>
-  <div class="tind"><a href="#a2-pa"><b>2.1</b>Pensar amb el clima</a><a href="#a2-so"><b>2.2</b>El sol i el vidre</a><a href="#a2-ca"><b>2.3</b>Com passa la calor</a><a href="#a2-tr"><b>2.4</b>L'enginy mallorquí</a><a href="#a2-so2"><b>2.5</b>Dotze solucions</a><a href="#a2-fa"><b>2.6</b>Quina va a cada façana?</a><a href="#a2-re"><b>2.7</b>Edificis reals</a></div>
-  <p class="def">L'<b>arquitectura bioclimàtica</b> dissenya els edificis segons el clima i l'entorn, perquè s'hi estigui bé gastant el <b>mínim d'energia</b>.</p>
+  <div class="tind"><a href="#a2-pa"><b>2.1</b>El clima i el sol</a><a href="#a2-ca"><b>2.2</b>Com es mou la calor</a><a href="#a2-so"><b>2.3</b>El vidre</a><a href="#a2-en"><b>2.4</b>Potència i energia</a><a href="#a2-in"><b>2.5</b>Aïllament, inèrcia i ventilació</a><a href="#a2-tr"><b>2.6</b>Arquitectura mallorquina</a><a href="#a2-so2"><b>2.7</b>Catàleg de solucions</a><a href="#a2-fa"><b>2.8</b>Triar per orientació</a><a href="#a2-re"><b>2.9</b>Edificis reals</a></div>
+  <div class="grid3"><div class="targ"><h4>Entendre</h4><div class="cos"><p>Per què una façana de vidre s'escalfa i què hi canvia segons l'hora, l'estació i l'orientació.</p></div></div><div class="targ"><h4>Calcular</h4><div class="cos"><p>La calor que travessa un tancament i l'energia que entra al llarg d'un dia.</p></div></div><div class="targ"><h4>Aplicar</h4><div class="cos"><p>Triar dues o tres solucions per a l'edifici de GESA i justificar on van.</p></div></div></div>
 
-  <h3 class="sub" id="a2-pa">2.1. Pensar amb el clima, no contra el clima</h3>
-  <p class="txt">Una torre de vidre igual es pot trobar a Palma, a Oslo o a Dubai. El problema és que el clima no és el mateix. Si l'edifici no s'hi adapta, ho ha de compensar una màquina, i això vol dir gastar energia cada dia durant dècades.</p>
-  <p class="txt">Palma té <b>estius calorosos, amb molt de sol i humitat</b>, i <b>hiverns suaus</b>. Per això, un mateix edifici necessita dues estratègies diferents:</p>
-  <table class="taula apila"><thead><tr><th scope="col">Època</th><th scope="col">Què volem?</th><th scope="col">Com s'aconsegueix?</th></tr></thead><tbody>
-    <tr><td class="tip">Estiu</td><td data-c="Què volem?">Que <b>no entri calor</b> i que surti la que hi ha a dins.</td><td data-c="Com s'aconsegueix?">Ombra per fora, colors clars, corrent d'aire i ventilació de nit.</td></tr>
-    <tr><td class="tip">Hivern</td><td data-c="Què volem?">Que <b>entri el sol</b> i que la calor no s'escapi.</td><td data-c="Com s'aconsegueix?">Finestres al sud, aïllament i vidres dobles.</td></tr>
-    <tr><td class="tip">Primavera i tardor</td><td data-c="Què volem?">Estar bé <b>sense màquines</b>.</td><td data-c="Com s'aconsegueix?">Finestres que es puguin obrir i proteccions que es puguin moure.</td></tr></tbody></table>
-  <div class="grid2">
-    <div class="targ"><h4>Sistemes passius</h4><div class="cos"><p>Funcionen <b>sense consumir energia</b>: l'orientació, l'ombra, l'aïllament, la ventilació natural o la vegetació. Duren molts d'anys i s'espatllen poc.</p></div></div>
-    <div class="targ"><h4>Sistemes actius</h4><div class="cos"><p><b>Necessiten aparells</b>: una bomba de calor, els ventiladors, els llums o unes plaques solars. S'han de mantenir i renovar.</p></div></div>
-  </div>
-  <p class="txt" style="margin-top:14px">L'ordre importa: <b>primer els passius, després els actius</b>. És com una galleda foradada: abans d'obrir més l'aixeta, convé tapar els forats. Si evitam que entri la calor, després necessitarem un aire condicionat més petit i menys plaques.</p>
+  <p class="txt">L'<b>arquitectura bioclimàtica</b> projecta els edificis a partir del clima i de l'entorn, perquè siguin confortables amb el mínim consum d'energia. No és un estil ni un conjunt d'aparells: és una manera de decidir la forma, l'orientació i els materials abans de pensar en les màquines.</p>
 
-  <h3 class="sub" id="a2-so">2.2. Què fa el sol en una façana de vidre?</h3>
-  <p class="txt">El vidre deixa entrar la radiació del sol, que escalfa el terra, les taules i l'aire de dins. Aquesta calor després costa de sortir: és l'<b>efecte hivernacle</b>. Ho heu notat si heu entrat dins un cotxe aparcat al sol.</p>
-  <p class="txt">El percentatge d'energia solar que travessa un vidre s'anomena <b>factor solar</b> (g). Un vidre amb g = 0,70 en deixa passar el 70 %; un de control solar, amb g = 0,30, només el 30 %.</p>
-  <p class="txt">L'orientació també hi té molt a veure:</p>
-  <div class="grid4">
-    <div class="targ"><h4>Sud</h4><div class="cos"><p>A l'estiu, el sol del migdia és <b>molt alt</b> i és fàcil fer-li ombra. A l'hivern és baix i hi entra: és la millor orientació.</p></div></div>
-    <div class="targ"><h4>Est</h4><div class="cos"><p>Rep el sol <b>baix del matí</b>. L'edifici encara és fresc, i per això el problema és menor.</p></div></div>
-    <div class="targ"><h4>Oest</h4><div class="cos"><p>És la <b>més difícil</b>: el sol baix de l'horabaixa hi pega de ple quan l'aire ja és calent.</p></div></div>
-    <div class="targ"><h4>Nord</h4><div class="cos"><p>Quasi no rep sol directe. Té una <b>llum constant</b>, molt bona per llegir o dibuixar.</p></div></div>
-  </div>
-  <div class="lab" id="labFac">
-    <div class="esc net"><svg id="svgFac" viewBox="0 0 480 360" role="img" aria-label="Potència solar que entra per la façana a cada hora"></svg></div>
-    <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La façana al sol</p>
-      <div class="fila" style="margin:0"><label class="camp">Orientació<select id="facO"><option value="0">Sud</option><option value="-90">Est</option><option value="90" selected>Oest</option><option value="180">Nord</option></select></label>
-      <label class="camp">Dia<select id="facM"><option value="23.4">21 de juny</option><option value="0">21 de setembre</option><option value="-23.4">21 de desembre</option></select></label></div>
-      <label class="camp">Vidre<select id="facV"><option value="0.7">Antic, sense tractar (g = 0,70)</option><option value="0.6">Doble normal (g = 0,60)</option><option value="0.3">Doble de control solar (g = 0,30)</option></select></label>
-      <label class="camp">Protecció<select id="facP"><option value="1">Cap</option><option value="0.65">Cortina a dins</option><option value="0.25">Lames a fora</option></select></label>
-      <label class="lliscador">Hora <input type="range" id="facH" min="5" max="19" value="16"><output id="facHo"></output></label>
-      <div class="passos" id="facOut"></div>
-      <p class="mini">100 m² de vidre a Palma, amb el cel clar i hora solar. Valors aproximats per comparar.</p>
-    </div>
-  </div>
-  <p class="nota"><b>Per què una cortina protegeix menys que unes lames?</b> Perquè la cortina atura el sol quan ja ha travessat el vidre, i la calor queda a dins. Les lames l'aturen a fora.</p>
+  <figure class="cmp" id="cmpTorre">
+    <div class="marc"><img class="a" src="unitat-gegant-de-vidre/t-abans.webp" alt="Recreació de la torre abans de rehabilitar-la, amb la façana de vidre i el solar tancat" width="1310" height="878"><img class="d" id="cmpD" src="unitat-gegant-de-vidre/t-2040.webp" alt="" width="1310" height="878"><i></i><span class="l">Abans</span><span class="r">Després</span><input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Compara la torre abans i després"></div>
+    <div class="tria" id="cmpB" role="group" aria-label="Tria la transformació"></div>
+    <figcaption id="cmpT" aria-live="polite"></figcaption>
+  </figure>
 
-  <h3 class="sub" id="a2-ca">2.3. Com passa la calor?</h3>
-  <p class="txt">Encara que sigui de nit o faci ombra, la calor passa sempre <b>del costat calent al fred</b>. Ho fa de tres maneres, i cada una s'atura d'una manera diferent:</p>
-  <table class="taula apila"><thead><tr><th scope="col">Manera</th><th scope="col">Què passa a la torre?</th><th scope="col">Com es frena?</th></tr></thead><tbody>
-    <tr><td class="tip">Conducció</td><td data-c="Què passa a la torre?">La calor travessa el vidre i els marcs de metall.</td><td data-c="Com es frena?">Amb <b>aïllament</b> i vidres amb una cambra enmig.</td></tr>
-    <tr><td class="tip">Convecció</td><td data-c="Què passa a la torre?">L'aire calent entra per les escletxes i puja cap a les plantes altes.</td><td data-c="Com es frena?">Amb <b>bones juntes</b>, i obrint només quan ens convé.</td></tr>
-    <tr><td class="tip">Radiació</td><td data-c="Què passa a la torre?">El sol entra pel vidre i escalfa els objectes.</td><td data-c="Com es frena?">Amb <b>ombra</b> i vidre de control solar.</td></tr></tbody></table>
-  <p class="txt">No s'ha de confondre aïllar amb guardar. Un <b>aïllant</b>, com el suro, és lleuger i <b>frena</b> la calor. Un material amb molta <b>inèrcia tèrmica</b>, com la pedra o el formigó, és pesat i la <b>guarda</b>: tarda a escalfar-se i també a refredar-se. Per això una església de pedra és fresca al mes de juliol. Si els sostres de la torre són de formigó, es podrien aprofitar així: és una dada que ha de sortir a la diagnosi.</p>
-  <h4 class="vidt" style="margin:14px 0 8px">Un càlcul senzill: quina calor passa sense sol?</h4>
-  <p class="txt">La <b>transmitància tèrmica</b> (U) indica amb quina facilitat passa la calor: <b>com més petita és la U, millor aïlla</b>. Només hem de multiplicar.</p>
-  <div class="grid2">
-    <div class="fx"><div data-tex="\dot Q=U\,S\,\Delta T"></div><ul class="llegenda"><li><b>Q̇</b>: calor que passa cada segon, en W</li><li><b>U</b>: transmitància, en W/(m² K)</li><li><b>S</b>: superfície, en m²</li><li><b>ΔT</b>: diferència de temperatura, en °C</li></ul></div>
-    <table class="taula"><tr><th>Tancament</th><th>U orientativa</th></tr><tr><td>Vidre simple</td><td>5,7 W/(m² K)</td></tr><tr><td>Vidre doble normal</td><td>2,8 W/(m² K)</td></tr><tr><td>Vidre doble de control solar</td><td>1,3 W/(m² K)</td></tr><tr><td>Mur ben aïllat</td><td>0,4 W/(m² K)</td></tr></table>
+  <h3 class="sub" id="a2-pa">2.1. El clima de Palma i el recorregut del sol</h3>
+  <div class="grid2 foto-txt"><div>
+    <p class="txt">Palma té un clima mediterrani, amb hiverns suaus i estius calorosos i humits. A la vorera de la mar, la temperatura mitjana passa d'uns 12 °C el gener a uns 26 °C l'agost. Hi ha moltes hores de sol durant tot l'any. Un edifici d'aquí, per tant, s'ha de defensar de la calor durant mesos i, a l'hivern, pot aprofitar el sol per escalfar-se.</p>
+    <p class="txt">El sol no fa sempre el mateix camí. Al migdia del 21 de juny arriba a uns 74° damunt l'horitzó: cau gairebé vertical. Al migdia del 21 de desembre no passa de 27°, i els raigs entren molt inclinats. Per això una mateixa peça horitzontal pot fer ombra a tota la finestra a l'estiu i deixar passar bona part del sol a l'hivern.</p>
+    <p class="txt">Cada façana rep el sol d'una manera diferent:</p>
   </div>
+  <figure class="ifig marge"><svg viewBox="0 -60 460 370" role="img" aria-label="Secció d'una finestra al sud amb una lama horitzontal. El sol de juny queda aturat; el de setembre arriba a mitja finestra i el de desembre entra gairebé del tot">
+    <rect y="-60" width="460" height="370" fill="#eef5fa"/><rect x="312" y="40" width="148" height="250" fill="#fff"/><path d="M300 40H460V64H300ZM300 250H460V290H300Z" fill="#b9b9b9"/><path d="M306 64V250" stroke="#6fa8dc" stroke-width="9"/><rect x="230" y="62" width="72" height="9" fill="#990000"/><path d="M0 290H460" stroke="#777" stroke-width="6"/>
+    <g fill="none" stroke-width="4"><path d="M198 -50L230 62L286 260" stroke="#cc0000"/><path d="M139 -50L230 62L302 151" stroke="#e69138"/><path d="M10 -50L230 62L302 98L452 174" stroke="#b58900"/></g>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700"><text x="210" y="-36" fill="#990000">Juny 74°</text><text x="136" y="-36" text-anchor="end" fill="#b45f06">Setembre 51°</text><text x="10" y="6" fill="#7f6000">Desembre 27°</text><text x="336" y="235" fill="#333">Interior</text><text x="20" y="276" fill="#333">Sud</text><text x="150" y="88" fill="#990000">Lama</text></g></svg><figcaption>Sol del migdia a Palma en una finestra orientada al sud. La lama atura els raigs que li arriben per damunt; els més baixos entren per davall.</figcaption></figure></div>
+  <div class="grid4"><div class="targ"><h4>Sud</h4><div class="cos"><p>Rep el sol a les hores centrals. A l'estiu és <b>molt alt</b> i se'n pot protegir amb facilitat; a l'hivern és baix i ajuda a escalfar. És la més fàcil de controlar.</p></div></div><div class="targ"><h4>Est</h4><div class="cos"><p>Rep el sol <b>baix del matí</b>, quan l'aire encara és fresc.</p></div></div><div class="targ"><h4>Oest</h4><div class="cos"><p>Rep tant de sol com l'est, però a l'<b>horabaixa</b>, quan l'aire i l'edifici ja són calents. És la més problemàtica a l'estiu.</p></div></div><div class="targ"><h4>Nord</h4><div class="cos"><p>Rep poc sol directe, i només a l'estiu, a primera i a darrera hora. Té una <b>llum constant</b>, bona per estudiar o dibuixar.</p></div></div></div>
+  <div class="def exm"><p><b>L'edifici de GESA.</b> La torre és davant la platja de Can Pere Antoni. Fa uns 58 metres de llarg, 22 d'ample i 34 d'alt. El costat curt mira a la mar, cap al sud; els costats llargs miren a l'est i a l'oest, i cada un té més del doble de superfície que la façana sud. Dit d'una altra manera, <b>la major part del vidre és allà on costa més fer ombra</b>.</p><p class="mini">Mides i orientació: treball de final de grau de la UPC sobre l'edifici.</p></div>
+
+  <h3 class="sub" id="a2-ca">2.2. Com entra i com surt la calor</h3>
+  <div class="grid2 foto-txt"><div>
+    <p class="txt">La calor passa sempre del cos més calent al més fred. A l'estiu tendeix a entrar a l'edifici i, a l'hivern, a sortir-ne. Ho fa de tres maneres, que en una façana real actuen alhora.</p>
+    <p class="txt">La <b>conducció</b> és el pas de la calor a través d'un material sòlid. El marc d'alumini d'una finestra antiga crema en tocar-lo perquè el metall transmet molt bé la calor del carrer. El suro, en canvi, la transmet malament.</p>
+    <p class="txt">La <b>convecció</b> és el transport de calor per un fluid en moviment, com l'aire o l'aigua. L'aire calent és menys dens i puja. En una torre, puja per les escales i els conductes i s'acumula a les plantes altes.</p>
+    <p class="txt">La <b>radiació</b> no necessita cap material: arriba en forma d'ones, com la llum del sol o l'escalfor d'una estufa. És la via que més pesa en una façana de vidre a ple sol.</p>
+    <p class="txt">Hi ha encara una quarta entrada, que sovint s'oblida. Les <b>infiltracions</b> són corrents d'aire que passen per juntes velles i escletxes. Fan que l'edifici perdi o guanyi calor encara que tengui bons vidres.</p>
+  </div>
+  <figure class="ifig marge"><svg viewBox="0 0 440 400" role="img" aria-label="Les quatre vies per on entra la calor en una façana de vidre: radiació, conducció, convecció i infiltració"><rect width="440" height="400" fill="#fdf3e7"/><rect x="226" width="214" height="400" fill="#fff"/><path d="M214 0H238V22H214ZM214 366H238V400H214Z" fill="#888"/><rect x="221" y="22" width="10" height="336" fill="#9fc5e8" stroke="#4a7ba6"/><circle cx="46" cy="46" r="24" fill="#f1c232"/>
+    <g fill="none" stroke-width="6" stroke-linecap="round"><path d="M78 58L330 128M318 112L332 129L311 133" stroke="#e69138"/><path d="M150 176H296M282 164L298 176L282 188" stroke="#cc0000"/><path d="M300 306c-34-30-20-66 14-66s40 34 14 54M340 282l-14 14-4-19" stroke="#3d85c6"/><path d="M120 362c50-16 80 14 106 0s50-14 72-4M286 344l14 14-17 9" stroke="#674ea7" stroke-width="5"/></g>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700"><text x="84" y="44" fill="#b45f06">Radiació</text><text x="60" y="166" fill="#990000">Conducció</text><text x="350" y="236" fill="#0b5394">Convecció</text><text x="30" y="346" fill="#51348c">Infiltració</text><text x="30" y="250" fill="#555">Carrer, 32 °C</text><text x="312" y="30" fill="#555">Sala, 25 °C</text></g></svg><figcaption>Quatre vies d'entrada en un dia d'estiu. Cada una es redueix amb una mesura diferent: ombra, aïllament, control de l'aire i bones juntes.</figcaption></figure></div>
+
+  <h3 class="sub" id="a2-so">2.3. El vidre: efecte hivernacle, factor solar i transmitància</h3>
+  <p class="txt">El vidre és transparent per a la llum del sol, però no per a tota la radiació. La llum travessa la façana, arriba al terra i als mobles i els escalfa. Aquests objectes també emeten radiació, però infraroja, i el vidre no la deixa passar: l'absorbeix i en retorna una part cap a dins. A més, la façana tancada impedeix que l'aire calent s'escapi. Aquest fenomen s'anomena <b>efecte hivernacle</b> i explica per què una sala envidrada pot estar molt més calenta que el carrer.</p>
+  <p class="txt">Per comparar vidres fan falta dues dades diferents, i convé no confondre-les. El <b>factor solar</b> (g) indica quina part de l'energia del sol arriba a l'interior: amb g = 0,30 n'hi entra el 30 %. La <b>transmitància tèrmica</b> (U) indica amb quina facilitat passa la calor quan hi ha una diferència de temperatura entre els dos costats, encara que sigui de nit. Com més petita és la U, millor aïlla.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Tipus de vidre</th><th scope="col">Factor solar, g</th><th scope="col">Transmitància, U</th><th scope="col">Què vol dir?</th></tr></thead><tbody>
+    <tr><td class="tip">Simple, transparent</td><td data-c="Factor solar, g">0,85</td><td data-c="Transmitància, U">5,7 W/(m² K)</td><td data-c="Què vol dir?">Hi entra molt de sol i aïlla malament.</td></tr>
+    <tr><td class="tip">Doble, amb cambra d'aire</td><td data-c="Factor solar, g">0,75</td><td data-c="Transmitància, U">2,8 W/(m² K)</td><td data-c="Què vol dir?">Aïlla el doble, però hi continua entrant molt de sol.</td></tr>
+    <tr><td class="tip">Doble, de control solar</td><td data-c="Factor solar, g">0,30</td><td data-c="Transmitància, U">1,3 W/(m² K)</td><td data-c="Què vol dir?">Una capa molt fina reflecteix part del sol. Va bé tot l'any, però és car.</td></tr></tbody></table>
+  <p class="mini">Valors orientatius. El vidre original de la torre és simple i du una capa metàl·lica que li dona el color de coure; no en coneixem el factor solar exacte.</p>
+  <h4 class="vidt h4">Calcular la calor que passa sense sol</h4>
+  <p class="txt">Amb la U, la superfície i les dues temperatures podem saber quina calor travessa un tancament cada segon. Només hem de multiplicar:</p>
+  <div class="fx"><div data-tex="\dot Q=U\,S\,\Delta T"></div><ul class="llegenda"><li><b>Q̇</b>: calor que passa cada segon, en W</li><li><b>U</b>: transmitància, en W/(m² K)</li><li><b>S</b>: superfície, en m²</li><li><b>ΔT</b>: diferència de temperatura, en K o en °C</li></ul></div>
   <div class="guiat" id="guiaVid" data-guia="Càlcul de la calor que passa per una façana de vidre"></div>
 
-  <h3 class="sub" id="a2-tr">2.4. L'enginy de l'arquitectura mallorquina</h3>
-  <p class="txt">Fa segles no hi havia aire condicionat, però les cases s'adaptaven al clima. Moltes d'aquelles idees es poden traduir a un edifici modern. Fixau-vos en el que fan, no en la forma que tenen:</p>
-  <div class="grid4">
-    <div class="targ"><h4>Persianes</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-lames.jpg" alt="Persiana mallorquina que deixa ratlles de sol a la paret (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Aturen el sol i <b>deixen passar l'aire</b>. <br><b>Avui:</b> lames mòbils davant el vidre.</p></div></div>
-    <div class="targ"><h4>Parres i pèrgoles</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-pergola.jpg" alt="Parra damunt una pèrgola (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Fan ombra a l'estiu i <b>perden les fulles a l'hivern</b>. <br><b>Avui:</b> façanes i terrasses amb plantes de fulla caduca.</p></div></div>
-    <div class="targ"><h4>Porxos i ràfecs</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-finestral.jpg" alt="Finestral protegit per un ràfec de fusta (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Un sortint fa ombra quan el sol és alt. <br><b>Avui:</b> terrasses i galeries que protegeixen la planta de davall.</p></div></div>
-    <div class="targ"><h4>Patis i murs gruixats</h4><svg viewBox="0 0 300 170" style="display:block;width:100%;height:170px;background:#eaf4fb;border-bottom:2px solid #000" role="img" aria-label="Secció d'un pati: l'aire calent puja i n'entra de fresc"><path d="M20 160V40H100V160M200 160V40H280V160" fill="#e6c896" stroke="#000" stroke-width="3"/><path d="M100 160H200" stroke="#000" stroke-width="3"/><path d="M136 160V128M136 128q-22-4-18-22 20 0 18 22 0-24 20-22 2 18-20 22" fill="#93c47d" stroke="#274e13" stroke-width="3"/><path d="M170 120V34M160 48l10-16 10 16" fill="none" stroke="#c00" stroke-width="5"/><path d="M34 140H92M80 130l14 10-14 10" fill="none" stroke="#3d85c6" stroke-width="5"/></svg><div class="cos"><p>El pati crea <b>corrent d'aire</b> i la pedra guarda la frescor. <br><b>Avui:</b> atris interiors i ventilació nocturna.</p></div></div>
+  <h3 class="sub" id="a2-en">2.4. Potència i energia</h3>
+  <p class="txt">Aquestes dues magnituds es confonen sovint, també als mitjans de comunicació. La <b>potència</b> diu a quin ritme entra o es gasta l'energia en un moment concret, i es mesura en watts o quilowatts (kW). L'<b>energia</b> és la quantitat acumulada durant un temps, i en els edificis es mesura en quilowatts hora (kWh).</p>
+  <div class="def exm"><p><b>Exemple.</b> Una estufa d'1 kW encesa durant 3 hores consumeix 1 kW × 3 h = 3 kWh. Una de 3 kW encesa només 1 hora també consumeix 3 kWh. L'energia és la mateixa; la potència, no.</p><p>Amb una façana passa igual. La potència més alta del dia serveix per decidir la mida de la màquina de refrigeració. L'energia de tot el dia serveix per calcular què costarà.</p></div>
+  <div class="lab" id="labFac">
+    <div class="esc net"><svg id="svgFac" viewBox="0 0 480 372" role="img" aria-label="Potència solar que entra per la façana a cada hora i temperatura exterior"></svg></div>
+    <div class="pan">
+      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La façana al sol</p>
+      <div class="prediu" id="facQ"><p><b>Abans de provar-ho:</b> quina façana rep més sol un dia de juny?</p><div class="fila" style="margin:0"><button type="button" class="boto" data-q="0">Sud</button><button type="button" class="boto" data-q="1">Est i oest</button><button type="button" class="boto" data-q="2">Nord</button></div><p class="nota" role="status" hidden style="margin:8px 0 0"></p></div>
+      <div class="fila" style="margin:0"><label class="camp">Orientació<select id="facO"><option value="0">Sud</option><option value="-90">Est</option><option value="90" selected>Oest</option><option value="180">Nord</option></select></label>
+      <label class="camp">Dia<select id="facM"><option value="23.4">21 de juny</option><option value="0">21 de setembre</option><option value="-23.4">21 de desembre</option></select></label></div>
+      <label class="camp">Vidre<select id="facV"><option value="0.85">Simple (g = 0,85)</option><option value="0.75">Doble (g = 0,75)</option><option value="0.3">Doble de control solar (g = 0,30)</option></select></label>
+      <label class="camp">Protecció<select id="facP"><option value="cap">Cap</option><option value="cortina">Cortina a l'interior</option><option value="hor">Lames horitzontals fixes</option><option value="ver">Lames verticals mòbils</option><option value="tendal">Tendal exterior</option></select></label>
+      <label class="lliscador">Hora <input type="range" id="facH" min="5" max="19" value="16"><output id="facHo"></output></label>
+      <div class="passos" id="facOut" aria-live="polite"></div>
+    </div>
   </div>
+  <p class="txt"><b>Què heu de comprovar:</b> si les lames horitzontals protegeixen igual al sud que a l'oest; si convé la mateixa protecció el juny que el desembre; i per què, a l'estiu, la cortina interior és la que menys redueix. Anotau les tres respostes: us serviran per justificar l'oferta.</p>
+  <p class="mini">Càlcul per a 100 m² de vidre a Palma, amb cel clar i hora solar. Les lames horitzontals surten la meitat de l'altura que protegeixen; les verticals es tanquen quan hi toca el sol. Temperatura exterior estimada a partir de les mitjanes de Palma Port (AEMET, 1981-2010).</p>
 
-  <h3 class="sub" id="a2-so2" style="margin-top:22px">2.5. Dotze solucions per a la torre</h3>
-  <p class="txt">No hi ha cap solució perfecta. Totes tenen avantatges i inconvenients, i les millors propostes <b>en combinen dues o tres</b>. Tocau-les per veure com funcionen i pensau quines us convenen.</p>
-  <div class="full1" id="labSol">
-    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora - El catàleg de solucions</p>
-    <div class="usos solb" id="solB" role="group" aria-label="Solucions"></div>
-    <div class="solp"><svg id="svgSol" viewBox="0 0 440 300" role="img" aria-label="Secció d'una planta de la torre amb la solució triada"></svg>
-      <div aria-live="polite"><h4 class="vidt" id="solT"></h4><p id="solG" class="mini" style="margin:2px 0 8px"></p><p id="solD"></p><div class="caixeta ok"><b>A favor</b><span id="solF"></span></div><div class="caixeta ko" style="margin-top:8px"><b>En contra</b><span id="solC"></span></div><p id="solE" class="nota" style="margin:8px 0 0"></p></div></div>
+  <h3 class="sub" id="a2-in">2.5. Aïllament, inèrcia i ventilació</h3>
+  <div class="grid2 foto-txt"><div>
+    <p class="txt">Aïllar i acumular són dues coses diferents. Un <b>aïllant</b>, com el suro o la fibra de fusta, és lleuger, conté molt d'aire i frena el pas de la calor. Un material amb <b>inèrcia tèrmica</b>, com la pedra o el formigó, és pesat i pot absorbir molta calor abans d'escalfar-se; després l'amolla a poc a poc. Per això una església de pedra és fresca al mes de juliol, encara que la pedra no sigui un bon aïllant.</p>
+    <p class="txt">La inèrcia només ajuda si cada vespre es descarrega. Aquesta és la funció de la <b>ventilació nocturna</b>: quan refresca, s'obren les finestres i l'aire s'endú la calor acumulada als sostres i als murs. L'endemà poden tornar a absorbir-ne. En una nit tropical, amb més de 20 °C, l'efecte és menor.</p>
+    <p class="txt">De dia pot anar bé la <b>ventilació creuada</b>. Si hi ha finestres obertes a dues façanes oposades, l'aire travessa la planta. A Palma hi ajuda l'embat, la brisa que ve de la mar. Convé tancar quan a fora fa més calor que a dins.</p>
   </div>
+  <figure class="ifig cob"><img src="unitat-gegant-de-vidre/n-nit.webp" alt="Sala amb tres finestres altes obertes al vespre i la ciutat al fons" width="758" height="504" loading="lazy"><figcaption>Finestres altes obertes al vespre. En aquesta sala, les plaques del sostre tapen l'estructura: per refredar-la s'haurien de llevar. Recreació feta amb IA.</figcaption></figure></div>
 
-  <h3 class="sub" id="a2-fa">2.6. Quina solució va a cada façana?</h3>
-  <p class="txt">Posar el mateix a tot l'edifici és còmode, però sovint és un error: es gasten doblers on no fa falta i es queda curt on sí. Una proposta ben pensada <b>canvia segons l'orientació</b>.</p>
-  <table class="taula apila"><thead><tr><th scope="col">On?</th><th scope="col">Problema principal</th><th scope="col">Hi va bé</th><th scope="col">No hi serveix gaire</th></tr></thead><tbody>
-    <tr><td class="tip">Façana sud</td><td data-c="Problema principal">Sol alt a l'estiu</td><td data-c="Hi va bé">Lames horitzontals, terrasses i galeries</td><td data-c="No hi serveix gaire">Tapar-la del tot: es perd el sol de l'hivern</td></tr>
-    <tr><td class="tip">Façanes est i oest</td><td data-c="Problema principal">Sol baix, de cara</td><td data-c="Hi va bé">Lames verticals o mòbils, tendals i plantes</td><td data-c="No hi serveix gaire">Un ràfec: el sol hi passa per davall</td></tr>
-    <tr><td class="tip">Façana nord</td><td data-c="Problema principal">Pèrdua de calor a l'hivern</td><td data-c="Hi va bé">Vidre doble que aïlli bé i deixi entrar llum</td><td data-c="No hi serveix gaire">Lames: quasi no hi ha sol per aturar</td></tr>
-    <tr><td class="tip">Coberta</td><td data-c="Problema principal">Sol tot el dia</td><td data-c="Hi va bé">Aïllament, plantes, colors clars i plaques</td><td data-c="No hi serveix gaire">Deixar-la fosca i buida</td></tr></tbody></table>
-  <h4 class="vidt" style="margin:14px 0 8px">Tres propostes per debatre</h4>
-  <p class="txt">Tres empreses inventades han entregat aquestes idees. Quina triaríeu? Què hi canviaríeu?</p>
-  <div class="grid3">
-    <div class="targ"><h4>A. Poc i ràpid</h4><div class="cos"><p>Tendals exteriors a l'oest, làmina solar als vidres i ventilació nocturna.</p><p><b>A favor:</b> és barata i es fa en pocs mesos.</p><p><b>Dubte:</b> els vidres continuen aïllant malament a l'hivern.</p></div></div>
-    <div class="targ"><h4>B. Per orientacions</h4><div class="cos"><p>Vidre nou a tot arreu, lames mòbils a l'est i a l'oest, i galeries al sud.</p><p><b>A favor:</b> cada façana té el que necessita.</p><p><b>Dubte:</b> encara s'hi reconeix l'edifici original?</p></div></div>
-    <div class="targ"><h4>C. Torre verda</h4><div class="cos"><p>Terrasses amb plantes a quatre plantes, coberta verda i plaques solars.</p><p><b>A favor:</b> refresca l'entorn i la gent hi vol anar.</p><p><b>Dubte:</b> qui rega i manté tot això devora la mar?</p></div></div>
-  </div>
+  <h3 class="sub" id="a2-tr">2.6. L'arquitectura tradicional mallorquina</h3>
+  <p class="txt">Les cases tradicionals de l'illa resolien el mateix problema sense màquines. Les <b>persianes</b> aturen el sol abans que arribi al vidre i deixen passar l'aire. Els <b>porxos</b> fan ombra al mur quan el sol és alt. Les <b>parres</b> tapen el sol a l'estiu i perden les fulles a l'hivern, just quan convé que entri. Els murs gruixats de pedra aporten inèrcia, i els <b>patis</b> fan circular l'aire.</p>
+  <div class="grid4"><div class="targ"><h4>Persianes</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-lames.jpg" alt="Persiana mallorquina que deixa ratlles de sol a la paret (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Aturen el sol i <b>deixen passar l'aire</b>.<br><b>A la torre:</b> lames mòbils davant el vidre.</p></div></div><div class="targ"><h4>Parres</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-pergola.jpg" alt="Parra damunt una pèrgola (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Fan ombra a l'estiu i <b>perden les fulles a l'hivern</b>.<br><b>A la torre:</b> enfiladisses de fulla caduca.</p></div></div><div class="targ"><h4>Porxos i ràfecs</h4><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-finestral.jpg" alt="Finestral protegit per un ràfec de fusta (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Fan ombra <b>quan el sol és alt</b>.<br><b>A la torre:</b> lames horitzontals o una galeria al sud.</p></div></div><div class="targ"><h4>Patis i murs gruixats</h4><svg viewBox="0 0 300 170" style="display:block;width:100%;height:170px;background:#eaf4fb;border-bottom:2px solid #000" role="img" aria-label="Secció d'un pati: l'aire calent puja i n'entra de fresc"><path d="M20 160V40H100V160M200 160V40H280V160" fill="#e6c896" stroke="#000" stroke-width="3"/><path d="M100 160H200" stroke="#000" stroke-width="3"/><path d="M136 160V128M136 128q-22-4-18-22 20 0 18 22 0-24 20-22 2 18-20 22" fill="#93c47d" stroke="#274e13" stroke-width="3"/><path d="M170 120V34M160 48l10-16 10 16" fill="none" stroke="#c00" stroke-width="5"/><path d="M34 140H92M80 130l14 10-14 10" fill="none" stroke="#3d85c6" stroke-width="5"/></svg><div class="cos"><p>El pati fa <b>circular l'aire</b> i la pedra aporta inèrcia.<br><b>A la torre:</b> ventilació nocturna.</p></div></div></div>
+  <p class="txt">El que es pot aprofitar no és la forma, sinó el funcionament. Posar persianes verdes a la torre seria estrany; posar-hi una peça mòbil que faci la mateixa feina, no.</p>
 
-  <h3 class="sub" id="a2-re" style="margin-top:22px">2.7. Edificis reals que ja ho han fet</h3>
-  <div class="grid3">
-    <div class="targ"><h4>Habitatges socials a Sant Ferran</h4><div class="cos"><p><b>Formentera</b>. Catorze habitatges públics de l'IBAVI, aïllats amb <b>posidònia seca</b>. Tenen ombra a totes les finestres on toca el sol.</p><p><b>Resultat:</b> un 60 % menys de CO₂ durant la construcció.</p><p class="mini"><b>Per a vosaltres:</b> els materials d'aquí també compten.</p></div></div>
-    <div class="targ"><h4>Grand Parc</h4><div class="cos"><p><b>Bordeus</b>. Tres blocs dels anys seixanta, amb 530 habitatges. En lloc d'esbucar-los, hi afegiren una façana nova amb <b>galeries i balcons</b>.</p><p><b>Resultat:</b> pisos més grans i amb més llum, sense que la gent se n'hagués d'anar.</p><p class="mini"><b>Per a vosaltres:</b> és el cas més semblant al de la torre.</p></div></div>
-    <div class="targ"><h4>Torres Al Bahr</h4><div class="cos"><p><b>Abu Dhabi</b>. Unes peces plegables, inspirades en les <b>gelosies àrabs</b>, s'obrin i es tanquen segons el sol.</p><p><b>Resultat:</b> fins a un 50 % menys de calor solar, segons els arquitectes.</p><p class="mini"><b>Per a vosaltres:</b> una idea antiga amb sensors i motors. També necessita manteniment.</p></div></div>
-  </div>
-  <p class="mini">Fonts: IBAVI, projecte Life Reusing Posidonia; premi Mies van der Rohe 2019; estudi d'arquitectura AHR.</p>
+  <h3 class="sub" id="a2-so2">2.7. Catàleg de solucions</h3>
+  <p class="txt">Les solucions <b>passives</b> funcionen sense consumir energia, o en necessiten molt poca per moure alguna peça. Les <b>actives</b> depenen d'un aparell que consumeix o produeix energia. Les passives es decideixen primer: si unes lames redueixen la calor que entra, l'edifici necessita una màquina de refrigeració més petita, que costa menys i gasta menys cada estiu.</p>
+  <p class="txt">Cap solució no serveix per a tot. Consultau-les i pensau quines dues o tres us convé combinar.</p>
+  <div class="full1" id="labSol"><p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora - El catàleg de solucions</p><div class="usos solb" id="solB" role="group" aria-label="Solucions"></div><article id="solA" aria-live="polite"></article></div>
+
+  <h3 class="sub" id="a2-fa">2.8. Triar segons l'orientació</h3>
+  <p class="txt">Posar la mateixa solució a tot l'edifici és còmode, però gasta doblers on no fa falta i protegeix poc on sí que en fa. La taula resumeix què convé estudiar a cada costat:</p>
+  <table class="taula apila"><thead><tr><th scope="col">On</th><th scope="col">Problema principal</th><th scope="col">Solucions adequades</th><th scope="col">Solucions poc útils</th></tr></thead><tbody>
+    <tr><td class="tip">Façana sud</td><td data-c="Problema principal">Sol alt a l'estiu</td><td data-c="Solucions adequades">Lames horitzontals i galeries</td><td data-c="Solucions poc útils">Tapar-la del tot: es perd el sol de l'hivern</td></tr>
+    <tr><td class="tip">Façanes est i oest</td><td data-c="Problema principal">Sol baix, de cara</td><td data-c="Solucions adequades">Lames verticals mòbils, tendals i enfiladisses</td><td data-c="Solucions poc útils">Lames horitzontals: el sol hi entra per davall</td></tr>
+    <tr><td class="tip">Façana nord</td><td data-c="Problema principal">Pèrdua de calor a l'hivern</td><td data-c="Solucions adequades">Vidre amb una U baixa i bones juntes</td><td data-c="Solucions poc útils">Lames: hi ha poc sol per aturar</td></tr>
+    <tr><td class="tip">Coberta</td><td data-c="Problema principal">Sol durant tot el dia</td><td data-c="Solucions adequades">Aïllament, vegetació, colors clars i plaques</td><td data-c="Solucions poc útils">Una superfície fosca sense cap ús</td></tr></tbody></table>
+  <div class="grid2 foto-txt"><div><h4 class="vidt h4" style="margin-top:0">Una proposta per discutir</h4><p class="txt">Una empresa vol posar lames horitzontals fixes a tota la façana llarga, com a la imatge. L'edifici queda bé i la proposta sembla sostenible.</p><p class="txt">Suposau que aquesta façana mira a l'oest. Provau-ho al simulador un dia de juny a les 16 h i decidiu si l'acceptaríeu. Què hi canviaríeu? Quina dada faríeu servir per convèncer l'empresa?</p></div><figure class="ifig cob"><img src="unitat-gegant-de-vidre/n-torre-lames.webp" alt="Torre amb files de lames horitzontals a la façana llarga" width="758" height="504" loading="lazy"><figcaption>Lames horitzontals a la façana llarga. Recreació feta amb IA.</figcaption></figure></div>
+
+  <h3 class="sub" id="a2-re">2.9. Edificis reals</h3>
+  <div class="grid3"><div class="targ"><h4>Grand Parc, Bordeus</h4><div class="cos"><p>Tres blocs dels anys seixanta, amb 530 habitatges, s'havien quedat antics. En lloc d'esbucar-los, els arquitectes hi afegiren galeries i balcons davant la façana. Els pisos guanyaren espai i llum, i la gent hi va poder continuar vivint durant l'obra. És el cas més semblant al vostre, perquè aprofita l'estructura i transforma la pell de l'edifici.</p></div></div><div class="targ"><h4>Habitatges socials a Sant Ferran, Formentera</h4><div class="cos"><p>Són catorze habitatges públics de l'IBAVI. S'aïllaren amb posidònia seca recollida a l'illa i s'hi protegiren les finestres del sol. Les emissions de CO₂ de la construcció es reduïren un 60 %. Demostren que el material també forma part de la decisió.</p></div></div><div class="targ"><h4>Torres Al Bahr, Abu Dhabi</h4><div class="cos"><p>Una segona pell de peces plegables, inspirada en les gelosies àrabs, s'obri i es tanca segons la posició del sol. Els arquitectes calculen que redueix fins a un 50 % la calor solar. A canvi, necessita sensors, motors i un manteniment constant.</p></div></div></div>
+  <p class="mini">Fonts: premi Mies van der Rohe 2019; IBAVI, projecte Life Reusing Posidonia; estudi d'arquitectura AHR.</p>
+
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>A Palma, el sol del migdia és molt alt a l'estiu i baix a l'hivern; quan toca de ple l'est o l'oest, sempre arriba baix.</li><li>La calor passa per conducció, convecció i radiació, i també amb l'aire que s'infiltra.</li><li>El factor solar (g) parla del sol que entra; la transmitància (U), de com aïlla el vidre.</li><li>La potència és un ritme (kW) i l'energia, una quantitat acumulada (kWh).</li><li>Primer s'evita que entri la calor, preferiblement amb ombra exterior; després es dimensionen les màquines.</li></ul></div></div>
   <div data-exs="e2:1-9" data-apt="2" style="margin-top:20px"></div>
   <div data-feina="a2"></div>
   <div class="segapt" data-ant="a1" data-seg="a3"></div>
@@ -910,24 +964,26 @@ sub,sup{font-size:72%;line-height:0}
 
 <section class="vista" id="v-a3" data-vista="a3" hidden>
   <h2 class="sec"><span class="num">3.</span> <b>Arribar-hi</b> de manera sostenible</h2>
-  <div class="tind"><a href="#a3-qu"><b>3.1</b>Què el fa sostenible?</a><a href="#a3-un"><b>3.2</b>Els transports, un a un</a><a href="#a3-tr"><b>3.3</b>Temps i CO₂</a><a href="#a3-el"><b>3.4</b>I el cotxe elèctric?</a><a href="#a3-di"><b>3.5</b>Un dia a l'edifici</a><a href="#a3-so"><b>3.6</b>Solucions</a><a href="#a3-ac"><b>3.7</b>Sense barreres</a><a href="#a3-om"><b>3.8</b>Ombra i calor</a></div>
+  <div class="tind"><a href="#a3-qu"><b>3.1</b>Mobilitat i ciutat</a><a href="#a3-un"><b>3.2</b>Els transports</a><a href="#a3-tr"><b>3.3</b>Emissions i temps</a><a href="#a3-el"><b>3.4</b>El cotxe elèctric</a><a href="#a3-di"><b>3.5</b>Un dia a l'edifici</a><a href="#a3-so"><b>3.6</b>Solucions</a><a href="#a3-ac"><b>3.7</b>Accessibilitat</a><a href="#a3-om"><b>3.8</b>L'illa de calor</a></div>
   <p class="def">Un <b>transport sostenible</b> mou persones amb <b>poques emissions</b>, poc renou i poc espai, i a un preu que <b>tothom</b> pugui pagar.</p>
 
-  <h3 class="sub" id="a3-qu">3.1. Què fa que un transport sigui sostenible?</h3>
-  <p class="txt">El CO₂ és important, però no és l'únic criteri. Un vehicle pot no treure fums i, tot i així, omplir la ciutat. Per comparar bé, ens hem de fer <b>sis preguntes</b>:</p>
+  <h3 class="sub" id="a3-qu">3.1. Mobilitat i ciutat</h3>
+  <p class="txt">La manera com ens movem depèn de com està feta la ciutat. Si l'habitatge, l'escola i les botigues són a prop, molts de viatges es poden fer a peu. Si són lluny i només hi ha carreteres, el cotxe sembla l'única opció. Per això l'<b>urbanisme</b>, que decideix on va cada cosa i com es reparteix el carrer, forma part de la mobilitat.</p>
+  <p class="txt">L'espai públic és limitat. Un cotxe aparcat ocupa uns 12 m² i passa la major part del dia aturat; si hi comptam els carrils per maniobrar, un aparcament en necessita uns 25 m² per plaça. Aquest mateix espai podria ser una voravia ampla, una filera d'arbres o un carril bus.</p>
+  <p class="txt">Les emissions són importants, però no són l'únic criteri. Un vehicle pot no treure fums i, així i tot, omplir la ciutat. Per comparar transports miram sis aspectes:</p>
   <div class="grid3">
-    <div class="targ"><h4>🌍 Emissions</h4><div class="cos"><p>Quant CO₂ emet <b>per persona</b>? Contribueix al canvi climàtic?</p></div></div>
-    <div class="targ"><h4>📐 Espai</h4><div class="cos"><p>Quant de carrer ocupa, en marxa i <b>aparcat</b>? Aquest espai podria ser una plaça.</p></div></div>
-    <div class="targ"><h4>🔇 Aire net i silenci</h4><div class="cos"><p>Treu fums i partícules? Fa <b>renou</b>? Ho respiren i ho senten els veïns.</p></div></div>
-    <div class="targ"><h4>💪 Salut</h4><div class="cos"><p>Ens fa <b>moure el cos</b>? Hi ha risc de fer mal a altres persones?</p></div></div>
-    <div class="targ"><h4>💶 Preu</h4><div class="cos"><p>Quant costa <b>cada any</b>, comptant compra, energia, assegurança i reparacions?</p></div></div>
-    <div class="targ"><h4>🤝 Per a tothom</h4><div class="cos"><p>El pot emprar un <b>infant</b>, una persona gran o algú amb cadira de rodes?</p></div></div>
+    <div class="targ"><h4>Emissions</h4><div class="cos"><p>Quant CO₂ emet <b>per persona</b>? Contribueix al canvi climàtic?</p></div></div>
+    <div class="targ"><h4>Espai</h4><div class="cos"><p>Quant de carrer ocupa, en marxa i <b>aparcat</b>? Aquest espai podria ser una plaça.</p></div></div>
+    <div class="targ"><h4>Aire net i silenci</h4><div class="cos"><p>Treu fums i partícules? Fa <b>renou</b>? Ho respiren i ho senten els veïns.</p></div></div>
+    <div class="targ"><h4>Salut</h4><div class="cos"><p>Ens fa <b>moure el cos</b>? Hi ha risc de fer mal a altres persones?</p></div></div>
+    <div class="targ"><h4>Preu</h4><div class="cos"><p>Quant costa <b>cada any</b>, comptant compra, energia, assegurança i reparacions?</p></div></div>
+    <div class="targ"><h4>Per a tothom</h4><div class="cos"><p>El pot emprar un <b>infant</b>, una persona gran o algú amb cadira de rodes?</p></div></div>
   </div>
   <p class="txt" style="margin-top:14px">Una oferta sostenible segueix aquest ordre:</p>
   <ol class="claus"><li><b>Evitar viatges</b>: fer tràmits per internet o acostar els serveis als barris.</li><li><b>Canviar de transport</b>: fer fàcil anar-hi a peu, amb bicicleta o amb autobús.</li><li><b>Millorar els vehicles</b> que encara calen: que siguin elèctrics, petits i compartits.</li></ol>
 
   <h3 class="sub" id="a3-un">3.2. Els transports, un a un</h3>
-  <p class="txt">Triau dos transports i posau-los cara a cara. La puntuació va d'1 a 5, i <b>5 és el millor</b>. És orientativa: si no hi estau d'acord, discutiu-ho amb arguments.</p>
+  <p class="txt">Triau dos transports i comparau-los. La puntuació va d'1 a 5, i <b>5 és el millor</b>. L'hem posada nosaltres a partir de les explicacions de la taula de davall: <b>no és una mesura</b>. Si no hi estau d'acord, canviau-la a la vostra oferta i digueu per què.</p>
   <div class="lab" id="labCar">
     <div class="esc net"><svg id="svgCar" viewBox="0 0 480 372" role="img" aria-label="Comparació de dos transports en sis criteris"></svg></div>
     <div class="pan">
@@ -939,13 +995,19 @@ sub,sup{font-size:72%;line-height:0}
   <table class="taula apila" style="margin-top:18px"><thead><tr><th scope="col">Transport</th><th scope="col">Per què és sostenible, o no?</th><th scope="col">Quan convé?</th><th scope="col">Què necessita?</th></tr></thead><tbody id="carT"></tbody></table>
   <div class="grid3">
     <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-bici.jpg" alt="Bicicleta amb un remolc carregat (imatge creada amb IA)" width="900" height="600"><figcaption>Amb un remolc, la bicicleta també serveix per dur càrrega</figcaption></figure>
-    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-autobus.jpg" alt="Persona que puja a un autobús interurbà (imatge creada amb IA)" width="900" height="600"><figcaption>Un autobús ple pot substituir uns 30 cotxes</figcaption></figure>
+    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-parada.webp" alt="Persona que puja a un autobús en una parada amb ombra (imatge creada amb IA)" width="900" height="600"><figcaption>Una parada accessible: ombra, banc i guia tàctil a terra</figcaption></figure>
     <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-tren.jpg" alt="Tren elèctric aturat a l'estació (imatge creada amb IA)" width="900" height="600"><figcaption>El tren mou molta gent amb poca energia</figcaption></figure>
   </div>
 
   <h3 class="sub" id="a3-tr" style="margin-top:22px">3.3. Comparar bé: temps i CO₂</h3>
-  <p class="txt">Un autobús emet més que un cotxe, però hi va molta més gent. Per comparar de manera justa, repartim les emissions entre els ocupants: <b>grams de CO₂e per passatger i quilòmetre</b>. De mitjana, a la Unió Europea són <b>33 g en tren</b>, <b>80 g en autobús</b> i <b>143 g en cotxe</b>.</p>
-  <p class="txt">En trajectes curts dins ciutat també compta el temps d'esperar o d'aparcar. Per això la bicicleta sovint guanya el cotxe.</p>
+  <p class="txt">Hi ha dues maneres de donar les emissions d'un transport, i cada una respon una pregunta diferent. Les emissions <b>per vehicle</b> diuen quant de CO₂e surt en total per cada quilòmetre. Les emissions <b>per passatger</b> reparteixen aquest total entre les persones que hi viatgen, i són les que permeten comparar un cotxe amb un autobús.</p>
+  <div class="def exm"><p><b>Exemple.</b> Un cotxe mitjà de la Unió Europea emet 229 g de CO₂e per quilòmetre. De mitjana hi van 1,6 persones: 229 : 1,6 = <b>143 g per passatger i quilòmetre</b>.</p><p>Si hi vas tot sol, els 229 g són teus. Si hi anau quatre, en toquen 57 g a cadascú. No ha canviat el cotxe: ha canviat l'ocupació.</p></div>
+  <table class="taula apila"><thead><tr><th scope="col">Transport</th><th scope="col">Per passatger i km</th><th scope="col">Per què?</th></tr></thead><tbody>
+    <tr><td class="tip">Tren</td><td data-c="Per passatger i km">33 g</td><td data-c="Per què?">Hi va molta gent i gairebé no hi ha fregament entre rodes i vies.</td></tr>
+    <tr><td class="tip">Autobús</td><td data-c="Per passatger i km">80 g</td><td data-c="Per què?">Emet més que un cotxe, però ho reparteix entre molts de passatgers. Si va buit, perd l'avantatge.</td></tr>
+    <tr><td class="tip">Cotxe</td><td data-c="Per passatger i km">143 g</td><td data-c="Per què?">Mou més d'una tona per dur una o dues persones.</td></tr></tbody></table>
+  <p class="mini">Mitjanes de la UE (AEMA, 2018). Compten l'obtenció del combustible i el viatge, però no la fabricació del vehicle.</p>
+  <p class="txt">Dins ciutat també compta el temps d'esperar o d'aparcar. <b>Abans de provar-ho, feis una predicció:</b> a partir de quina distància arribarà abans el cotxe que la bicicleta?</p>
   <div class="lab" id="labCom">
     <div class="esc net"><svg id="svgCom" viewBox="0 0 480 330" role="img" aria-label="Temps i emissions de quatre maneres d'anar a l'edifici"></svg></div>
     <div class="pan">
@@ -953,22 +1015,23 @@ sub,sup{font-size:72%;line-height:0}
       <label class="lliscador">Distància <input type="range" id="comD" min="0.5" max="12" step="0.5" value="3"><output id="comDo"></output></label>
       <label class="lliscador">Persones dins el cotxe <input type="range" id="comO" min="1" max="5" value="1"><output id="comOo"></output></label>
       <div class="passos" id="comOut"></div>
-      <p class="mini">Cercau la distància real en un mapa digital i posau-la al simulador. Velocitats urbanes orientatives: a peu 4,5 km/h; bicicleta 15; autobús 15, més 6 minuts d'espera; cotxe 20, més 8 minuts per aparcar. Emissions mitjanes de la UE (AEMA, 2018): autobús, 80 g/km per passatger; cotxe, 229 g/km per vehicle.</p>
+      <p class="mini">Cercau la distància real en un mapa digital i posau-la al simulador. Velocitats urbanes orientatives: a peu 4,5 km/h; bicicleta 15; autobús 15, més 6 minuts d'espera; cotxe 20, més 8 minuts per aparcar. Emissions mitjanes de la UE (AEMA, 2018): autobús, 80 g/km per passatger; cotxe, 229 g/km per vehicle. Cotxe elèctric: 0,18 kWh/km i 0,348 kg de CO₂e per kWh (factor de les Illes Balears, consum de 2024), uns 63 g/km per vehicle.</p>
     </div>
   </div>
   
-  <h3 class="sub" id="a3-el" style="margin-top:22px">3.4. El cotxe elèctric ho resol tot?</h3>
+  <h3 class="sub" id="a3-el" style="margin-top:22px">3.4. Avantatges i límits del cotxe elèctric</h3>
   <div class="grid2 foto-txt"><div>
-  <p class="txt">El cotxe elèctric no treu fums pel tub d'escapament, fa menys renou a poca velocitat i aprofita millor l'energia. És una <b>millora clara</b> respecte del de gasolina. Però continua sent un cotxe:</p>
+  <p class="txt">El motor elèctric aprofita molt millor l'energia que el de gasolina, que en perd una gran part en forma de calor. A més, no treu fums pel carrer i fa poc renou a baixa velocitat.</p>
+  <p class="txt">Les emissions no desapareixen: depenen de <b>com s'ha produït l'electricitat</b>. Un cotxe que gasta 0,18 kWh per quilòmetre, amb l'electricitat de les Balears, emet 0,18 × 348 = <b>63 g per quilòmetre</b>. És molt menys que els 229 g d'un de gasolina, i amb energia renovable encara serien menys. Però continua sent un cotxe:</p>
   <table class="taula apila"><thead><tr><th scope="col">Sí que resol</th><th scope="col">No resol</th></tr></thead><tbody>
     <tr><td data-c="Sí que resol">Els fums dins la ciutat</td><td data-c="No resol">L'espai: aparcat ocupa el mateix</td></tr>
     <tr><td data-c="Sí que resol">Bona part del CO₂, si l'electricitat és renovable</td><td data-c="No resol">Els embossos i els accidents</td></tr>
     <tr><td data-c="Sí que resol">El renou del motor</td><td data-c="No resol">L'impacte d'extreure els metalls de la bateria</td></tr></tbody></table></div>
-  <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-electric.jpg" alt="Cotxe elèctric petit que es carrega al carrer (imatge creada amb IA)" width="900" height="600"><figcaption>Petit, lleuger i elèctric: millor, però no fa miracles</figcaption></figure></div>
+  <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-electric.jpg" alt="Cotxe elèctric petit que es carrega al carrer (imatge creada amb IA)" width="900" height="600"><figcaption>Un cotxe elèctric petit gasta menys energia i menys materials</figcaption></figure></div>
   <p class="nota"><b>Per debatre:</b> si tots els cotxes de Palma fossin elèctrics, quins problemes hauríem resolt? Quins continuarien igual?</p>
 
   <h3 class="sub" id="a3-di">3.5. Un dia a l'edifici</h3>
-  <p class="txt">Imaginau que cada dia hi van <b>800 persones</b>. Si gairebé totes hi van en cotxe, fa falta un aparcament enorme. Un cotxe aparcat ocupa uns <b>25 m²</b>, comptant l'espai per maniobrar. Al mateix lloc hi caben unes <b>12 bicicletes</b>.</p>
+  <p class="txt">Imaginau que cada dia hi van <b>800 persones</b>. Un cotxe aparcat necessita uns <b>25 m²</b>, comptant l'espai per maniobrar; al mateix lloc hi caben unes <b>12 bicicletes</b>. No tothom hi és a la mateixa hora: per això el simulador demana quina part dels vehicles coincideix a l'hora punta.</p>
   <div class="lab" id="labDie">
     <div class="esc net"><svg id="svgDie" viewBox="0 0 480 330" role="img" aria-label="Espai d'aparcament i emissions segons com arriba la gent"></svg></div>
     <div class="pan">
@@ -977,13 +1040,14 @@ sub,sup{font-size:72%;line-height:0}
       <label class="lliscador">Bicicleta <input type="range" id="dieB" min="0" max="100" step="5" value="5"><output id="dieBo"></output></label>
       <label class="lliscador">Autobús <input type="range" id="dieA" min="0" max="100" step="5" value="15"><output id="dieAo"></output></label>
       <p style="margin:0"><b>Cotxe:</b> <output id="dieC"></output></p>
+      <label class="lliscador">Vehicles alhora, a l'hora punta <input type="range" id="dieS" min="20" max="100" step="10" value="50"><output id="dieSo"></output></label>
       <div class="passos" id="dieOut"></div>
       <p class="mini">800 persones, 4 km d'anada i 4 de tornada, 1,6 persones per cotxe. Un camp de futbol fa uns 7 000 m².</p>
     </div>
   </div>
   
-  <h3 class="sub" id="a3-so" style="margin-top:22px">3.6. Solucions perquè la gent canviï</h3>
-  <p class="txt">No basta dir a la gent que hi vagi amb autobús. Triam el que és <b>més fàcil, més ràpid o més segur</b>. Una bona proposta combina mesures que conviden i mesures que limiten.</p>
+  <h3 class="sub" id="a3-so" style="margin-top:22px">3.6. Mesures per canviar els hàbits</h3>
+  <p class="txt">Una campanya que demani anar-hi amb autobús té poc efecte si l'autobús passa cada hora. Normalment triam el que és <b>més fàcil, més ràpid o més segur</b>. Una bona proposta combina mesures que conviden i mesures que limiten.</p>
   <table class="taula apila"><thead><tr><th scope="col">Si el problema és...</th><th scope="col">Podeu proposar...</th></tr></thead><tbody>
     <tr><td class="tip">«Em robaran la bicicleta»</td><td data-c="Podeu proposar...">Aparcament cobert, vigilat i a la vista de l'entrada.</td></tr>
     <tr><td class="tip">«Hi arrib suat»</td><td data-c="Podeu proposar...">Dutxes, taquilles i bicicletes elèctriques públiques.</td></tr>
@@ -999,7 +1063,7 @@ sub,sup{font-size:72%;line-height:0}
   </div>
   <p class="mini">Fonts: Santé publique France i Ajuntament de Pontevedra; Ajuntament de Palma; Govern de les Illes Balears. Consultades el desembre de 2026.</p>
 
-  <h3 class="sub" id="a3-ac" style="margin-top:22px">3.7. Sense barreres</h3>
+  <h3 class="sub" id="a3-ac" style="margin-top:22px">3.7. Accessibilitat universal</h3>
   <p class="def">L'<b>accessibilitat universal</b> vol dir que qualsevol persona hi pot arribar, entrar i moure's amb autonomia i seguretat, vagi a peu, amb cadira de rodes o amb un cotxet.</p>
   <p class="txt">Un <b>itinerari accessible</b> no s'interromp: parada d'autobús, voravia, rampa, porta, ascensor i bany. Si falla un sol punt, falla tot. A les rampes, el pendent màxim depèn de la llargada:</p>
   <div class="grid2">
@@ -1008,33 +1072,39 @@ sub,sup{font-size:72%;line-height:0}
     <div class="fx"><div data-tex="\text{pendent}=\dfrac{\text{altura}}{\text{llargada}}\times 100"></div></div>
   </div>
   
-  <h3 class="sub" id="a3-om">3.8. Ombra pel camí</h3>
-  <p class="txt">Ningú no camina de gust sota el sol damunt l'asfalt. L'<b>illa de calor</b> és l'augment de temperatura que hi ha dins una ciutat en comparació amb el camp que l'envolta. Es redueix amb arbres, tendals, paviments clars i menys asfalt. Per això l'entorn de l'edifici també forma part del projecte.</p>
-  
-  <div class="grid2">
-    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-tramvia.jpg" alt="Carril bici amb arbres al costat d'un tramvia (imatge creada amb IA)" width="900" height="600"><figcaption>Carril bici separat i arbrat</figcaption></figure>
-    <figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/f-pas.jpg" alt="Pas de vianants rebaixat amb paviment tàctil (imatge creada amb IA)" width="900" height="600"><figcaption>Pas rebaixat amb paviment tàctil</figcaption></figure>
-  </div>
-  <div data-exs="e3:1-9" data-apt="3" style="margin-top:20px"></div>
+  <div class="gfot"><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-pas.webp" alt="Pas de vianants amb la vorera rebaixada i paviment tàctil (imatge creada amb IA)" width="900" height="600"><figcaption><b>Pas rebaixat.</b> La vorera queda a l'altura del carrer. Els botons avisen del perill i les ratlles guien cap al pas</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-acces.webp" alt="Persona amb cadira de rodes davant una porta automàtica (imatge creada amb IA)" width="900" height="600"><figcaption><b>Entrada.</b> Porta automàtica i ampla, i terra continu, sense cap graó</figcaption></figure></div>
+  <h3 class="sub" id="a3-om">3.8. L'illa de calor</h3>
+  <p class="def">L'<b>illa de calor</b> és l'augment de temperatura d'una ciutat en comparació amb el camp que l'envolta. Es nota sobretot de vespre.</p>
+  <p class="txt">L'asfalt i els edificis absorbeixen el sol durant el dia i amollen la calor de nit. Els cotxes i els aires condicionats n'hi afegeixen més, i hi ha poca vegetació per compensar-ho. Els arbres actuen de dues maneres: fan ombra i evaporen aigua, i aquesta evaporació refresca l'aire.</p>
+  <p class="txt">El conjunt d'arbres, parcs, cobertes verdes i jardins connectats s'anomena <b>infraestructura verda</b>. És una infraestructura com una altra: necessita espai, aigua i manteniment, i a canvi refresca, reté l'aigua de pluja i fa agradable caminar. Una parada d'autobús a 300 metres pot semblar molt lluny si tot el camí és al sol.</p>
+  <div class="gfot"><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-carril.webp" alt="Carril bici amb arbres devora la mar (imatge creada amb IA)" width="900" height="600"><figcaption>Carril bici separat i voravia ampla, a l'ombra dels arbres</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-pergola.webp" alt="Pèrgola amb plaques solars i bancs davant la torre (imatge creada amb IA)" width="900" height="600"><figcaption>Una pèrgola amb plaques fa ombra i produeix electricitat</figcaption></figure></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>Un transport es compara per les emissions, l'espai, el renou, la salut, el preu i l'accés de tothom.</li><li>Les emissions per passatger depenen de quanta gent va dins el vehicle.</li><li>El cotxe elèctric redueix fums i CO₂, però no l'espai ni els embossos.</li><li>Un itinerari accessible no es pot interrompre en cap punt.</li><li>L'ombra i la vegetació també són mobilitat, perquè fan possible caminar.</li></ul></div></div><div data-exs="e3:1-9" data-apt="3" style="margin-top:20px"></div>
   <div data-feina="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
 
 <section class="vista" id="v-a4" data-vista="a4" hidden>
   <h2 class="sec"><span class="num">4.</span> <b>Per a qui</b> serà l'edifici?</h2>
-  <div class="tind"><a href="#a4-ne"><b>4.1</b>Escoltar primer</a><a href="#a4-co"><b>4.2</b>Comunitats obertes</a><a href="#a4-pl"><b>4.3</b>Les deu plantes</a><a href="#a4-ac"><b>4.4</b>Arribar a un acord</a></div>
-  <h3 class="sub" id="a4-ne">4.1. Escoltar abans de decidir</h3>
-  <p class="txt">Un edifici públic ha de respondre a <b>necessitats reals</b>. Per conèixer-les, cada membre ha demanat a dues persones del seu entorn què hi posaria. Ajuntau les vuit respostes i agrupau-les:</p>
-  <ol class="claus"><li><b>Qui ho demana?</b> Joves, gent gran, famílies, entitats, persones que cerquen feina...</li><li><b>Quin problema hi ha darrere?</b> «Vull un gimnàs» pot voler dir «no hi ha on trobar-se sense pagar».</li><li><b>Ja existeix a prop?</b> Si ja hi és i funciona, potser no cal repetir-ho.</li></ol>
-  <h3 class="sub" id="a4-co">4.2. Comunitats obertes i voluntariat</h3>
+  <div class="tind"><a href="#a4-ne"><b>4.1</b>Conèixer les necessitats</a><a href="#a4-in"><b>4.2</b>Disseny inclusiu</a><a href="#a4-co"><b>4.3</b>Comunitats obertes</a><a href="#a4-pl"><b>4.4</b>Repartir les plantes</a><a href="#a4-ac"><b>4.5</b>Decidir amb criteris</a></div>
+  <h3 class="sub" id="a4-ne">4.1. Conèixer les necessitats</h3>
+  <p class="txt">Un edifici públic es paga amb els doblers de tothom i ha de respondre a <b>necessitats reals</b>. El que la gent demana és un punt de partida, però sovint és una solució i no el problema. Qui diu «vull un gimnàs» potser vol dir «no tenc on trobar-me amb els amics sense pagar». Si només escoltam la solució, podem equivocar-nos d'edifici.</p>
+  <p class="txt">La <b>participació ciutadana</b> serveix per descobrir aquestes necessitats abans de projectar. Es pot fer amb enquestes, reunions de barri o visites. S'ha d'anar alerta amb qui hi falta: les persones que tenen menys temps o més dificultats solen ser les que menys responen.</p>
+  <p class="txt">Vosaltres ja teniu vuit opinions, dues per persona. Ajuntau-les i responeu:</p>
+  <ol class="claus"><li><b>Qui ho demana?</b> Joves, gent gran, famílies, entitats, persones que cerquen feina...</li><li><b>Quin problema hi ha darrere?</b> Escriviu-lo sense anomenar cap solució.</li><li><b>Ja existeix a prop?</b> Si ja hi és i funciona, potser no cal repetir-ho.</li><li><b>Qui no hem escoltat?</b> Pensau quina opinió us falta.</li></ol>
+
+  <h3 class="sub" id="a4-in">4.2. Disseny inclusiu</h3>
+  <p class="def">El <b>disseny inclusiu</b> fa espais que pugui emprar el màxim de persones sense haver-los d'adaptar després.</p>
+  <div class="grid2 foto-txt"><div><p class="txt">No es tracta només de posar una rampa. En aquest taulell hi ha una part més baixa: una persona amb cadira de rodes hi pot parlar cara a cara, i també va bé a un infant o a algú de poca estatura. La mateixa idea val per a la llum, el so i els rètols.</p><p class="txt">Pensau en situacions diferents: algú que no hi veu bé, que no entén l'idioma, que du un cotxet, que té por d'entrar en una oficina o que només hi pot anar després de la feina. Una solució pensada per a qui ho té més difícil sol ser còmoda per a tothom.</p></div><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-oficines.webp" alt="Home amb cadira de rodes en un taulell baix d'atenció (imatge creada amb IA)" width="900" height="600"><figcaption>Taulell amb dues altures</figcaption></figure></div>
+
+  <h3 class="sub" id="a4-co">4.3. Comunitats obertes i voluntariat</h3>
   <p class="def">Una <b>comunitat oberta</b> és un grup on qualsevol pot participar, compartir el que sap i millorar el que han fet els altres. El resultat queda <b>a disposició de tothom</b>.</p>
-  <p class="txt">N'heu fet servir moltes: la <b>Viquipèdia</b>, el mapa <b>OpenStreetMap</b> o les webs on es comparteixen models 3D. També el projecte de les Chemo Box: persones voluntàries les dissenyen i les imprimeixen per als hospitals. Totes aquestes comunitats necessiten també un <b>lloc físic</b> on trobar-se.</p>
-  <div class="grid3">
-    <div class="targ"><h4>🔧 Taller obert</h4><div class="cos"><p>Impressores 3D i eines compartides. La gent hi fabrica, hi <b>repara objectes</b> i n'ensenya a altres persones.</p></div></div>
-    <div class="targ"><h4>💻 Escola digital</h4><div class="cos"><p><b>Voluntariat</b> que ajuda a fer tràmits, a emprar el mòbil o a evitar estafes.</p></div></div>
-    <div class="targ"><h4>🤝 Casa d'entitats</h4><div class="cos"><p>Espais compartits per a associacions, amb un calendari i unes <b>normes que decideixen entre totes</b>.</p></div></div>
-  </div>
-  <h3 class="sub" id="a4-pl" style="margin-top:20px">4.3. Repartiu les deu plantes</h3>
+  <div class="grid2 foto-txt"><div><p class="txt">N'heu fet servir moltes: la <b>Viquipèdia</b>, el mapa <b>OpenStreetMap</b> o les webs on es comparteixen models 3D. També el projecte de les Chemo Box: persones voluntàries les dissenyen i les imprimeixen per als hospitals.</p><p class="txt">El <b>voluntariat</b> hi aporta temps i coneixements, però no funciona tot sol. Fa falta algú que coordini, un horari, unes normes i un <b>lloc físic</b> on trobar-se. És això el que pot oferir la torre.</p></div><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-taller-com.webp" alt="Dues persones reparen una bicicleta en un taller compartit (imatge creada amb IA)" width="900" height="600"><figcaption>Un taller compartit: qui en sap n'ensenya a qui n'aprèn</figcaption></figure></div>
+  <div class="grid3"><div class="targ"><h4>Taller obert</h4><div class="cos"><p>Impressores 3D i eines compartides. La gent hi fabrica, hi <b>repara objectes</b> i n'ensenya a altres persones. En veureu un exemple a la unitat següent.</p></div></div><div class="targ"><h4>Escola digital</h4><div class="cos"><p><b>Voluntariat</b> que ajuda a fer tràmits, a emprar el mòbil o a evitar estafes.</p></div></div><div class="targ"><h4>Casa d'entitats</h4><div class="cos"><p>Espais compartits per a associacions, amb un calendari i unes <b>normes que decideixen entre totes</b>.</p></div></div></div>
+
+  <h3 class="sub" id="a4-pl" style="margin-top:20px">4.4. Repartir les deu plantes</h3>
+  <p class="txt">Decidir què va a cada planta és una <b>distribució funcional</b>. Convé tenir en compte quatre coses:</p>
+  <ol class="claus"><li><b>Afluència.</b> El que rep molta gent va millor a baix: redueix l'espera als ascensors i facilita l'evacuació.</li><li><b>Renou.</b> Un taller damunt una biblioteca molesta. Els usos sorollosos i els tranquils s'han de separar.</li><li><b>Horari.</b> Si tots els usos tanquen a les tres, l'edifici queda buit mig dia. Combinar-ne de matí, d'horabaixa i de vespre l'aprofita més.</li><li><b>Vistes i llum.</b> La planta de dalt és la millor. Ha de ser per a qui pagui més o per a tothom?</li></ol>
+  <div class="gfot"><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-escola.webp" alt="Persones grans que aprenen a emprar l'ordinador (imatge creada amb IA)" width="900" height="600"><figcaption><b>Escola digital.</b> Ordinadors, ajuda i un horari de matí</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-jove.webp" alt="Joves que juguen a futbolí en una sala (imatge creada amb IA)" width="900" height="600"><figcaption><b>Espai jove.</b> Renou i horabaixes: lluny de la sala d'estudi</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-led.webp" alt="Biblioteca amb taules i llums LED (imatge creada amb IA)" width="900" height="600"><figcaption><b>Biblioteca.</b> Silenci, llum i horari ampli</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-gegant-de-vidre/n-mirador.webp" alt="Cafè amb grans finestres i vistes a la mar (imatge creada amb IA)" width="900" height="600"><figcaption><b>Mirador.</b> Obert a tothom, a la darrera planta</figcaption></figure></div>
   <p class="txt">Triau un ús i després tocau les plantes on el voleu posar. Recordau que <b>quatre</b> han de ser oficines municipals i que cal, almenys, <b>una comunitat oberta</b>.</p>
   <div class="lab" id="labPla">
     <div class="esc net"><svg id="svgPla" viewBox="0 0 480 470" role="group" aria-label="Torre amb deu plantes per repartir"></svg></div>
@@ -1045,25 +1115,42 @@ sub,sup{font-size:72%;line-height:0}
       <div class="fila" style="margin:0"><button type="button" class="boto" id="plaZ">Buida la torre</button></div>
     </div>
   </div>
-  <p class="nota">Pensau també en l'<b>altura</b>: el que rep molta gent convé que sigui a baix, i les vistes de dalt potser haurien de ser per a tothom. I en l'<b>horari</b>: un edifici que només obre als matins queda buit mig dia.</p>
-  <h3 class="sub" id="a4-ac">4.4. Arribar a un acord</h3>
-  <ol class="claus"><li><b>Primer, idees sense jutjar</b>: cada persona en proposa dues, per escrit.</li><li><b>Després, criteris</b>: a quanta gent serveix, si resol una necessitat i si es pot mantenir.</li><li><b>Si hi ha empat</b>, cadascú defensa la idea d'un altre membre. Ajuda a entendre-la.</li><li><b>Escriviu l'acord</b> i el motiu. A la defensa us ho demanaran.</li></ol>
-  <div data-exs="e4:1-9" data-apt="4"></div>
+  
+  <h3 class="sub" id="a4-ac">4.5. Decidir amb criteris</h3>
+  <p class="txt">Votar és ràpid, però no explica per què una idea és millor. Una <b>matriu de decisió</b> obliga a dir què valoram i quant. Cada criteri té un pes, cada proposta rep una puntuació d'1 a 5 i es multiplica l'una per l'altra:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Criteri</th><th scope="col">Pes</th><th scope="col">Espai jove</th><th scope="col">Empreses noves</th></tr></thead><tbody>
+    <tr><td class="tip">Resol una necessitat</td><td data-c="Pes">3</td><td data-c="Espai jove">5 → 15</td><td data-c="Empreses noves">3 → 9</td></tr>
+    <tr><td class="tip">Serveix a molta gent</td><td data-c="Pes">2</td><td data-c="Espai jove">4 → 8</td><td data-c="Empreses noves">2 → 4</td></tr>
+    <tr><td class="tip">Es pot mantenir</td><td data-c="Pes">2</td><td data-c="Espai jove">2 → 4</td><td data-c="Empreses noves">5 → 10</td></tr>
+    <tr><td class="tip">Total</td><td data-c="Pes"></td><td data-c="Espai jove"><b>27</b></td><td data-c="Empreses noves"><b>23</b></td></tr></tbody></table>
+  <p class="txt">El resultat no decideix per vosaltres. Si canviau els pesos, pot guanyar l'altra proposta. El que importa és que la discussió passi de «m'agrada més» a «per a nosaltres pesa més això». Escriviu l'acord i el motiu: a la defensa us ho demanaran.</p>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>Darrere de cada petició hi ha una necessitat; és la necessitat el que s'ha de resoldre.</li><li>El disseny inclusiu preveu des del principi que els usuaris són diversos.</li><li>Una comunitat oberta necessita persones, normes i un lloc.</li><li>En repartir les plantes compten l'afluència, el renou, l'horari i les vistes.</li></ul></div></div><div data-exs="e4:1-9" data-apt="4"></div>
   <div data-feina="a4"></div>
   <div class="segapt" data-ant="a3" data-seg="a5"></div>
 </section>
 
 <section class="vista" id="v-a5" data-vista="a5" hidden>
   <h2 class="sec"><span class="num">5.</span> <b>El pressupost</b> i l'estalvi</h2>
-  <div class="tind"><a href="#a5-co"><b>5.1</b>Cost i estalvi</a><a href="#a5-ex"><b>5.2</b>Exemple guiat</a><a href="#a5-si"><b>5.3</b>El vostre pressupost</a><a href="#a5-ju"><b>5.4</b>Justificar la despesa</a></div>
-  <h3 class="sub" id="a5-co">5.1. Quant costa i quan es recupera?</h3>
-  <p class="txt">Algunes mesures costen doblers però fan <b>gastar menys cada any</b>. Per comparar-les, calculam en quants anys l'estalvi iguala el que hem pagat. És el <b>temps de recuperació</b> de la inversió.</p>
-  <div class="fx"><div data-tex="\text{anys}=\dfrac{\text{cost}}{\text{estalvi anual}}"></div></div>
-  <p class="txt">Altres despeses, com una rampa o uns arbres, <b>no estalvien doblers</b> i no per això són pitjors. Milloren la salut, el confort o l'accessibilitat, i també s'han de justificar.</p>
-  <h3 class="sub" id="a5-ex">5.2. Exemple guiat: canviar els llums</h3>
+  <div class="tind"><a href="#a5-co"><b>5.1</b>Inversió i vida útil</a><a href="#a5-ex"><b>5.2</b>Una mesura que es recupera</a><a href="#a5-nr"><b>5.3</b>Una que no es recupera</a><a href="#a5-si"><b>5.4</b>El vostre pressupost</a><a href="#a5-ju"><b>5.5</b>Justificar la despesa</a></div>
+  <h3 class="sub" id="a5-co">5.1. Inversió, manteniment i vida útil</h3>
+  <p class="txt">El preu d'una mesura no és només el que costa instal·lar-la. Per saber si convé, hem de mirar tota la seva vida.</p>
+  <div class="grid4"><div class="targ"><h4>Inversió inicial</h4><div class="cos"><p>El que es paga <b>una vegada</b>: el material i la instal·lació.</p></div></div><div class="targ"><h4>Manteniment</h4><div class="cos"><p>El que es paga <b>cada any</b> perquè continuï funcionant: neteja, revisions, reg o peces.</p></div></div><div class="targ"><h4>Estalvi net</h4><div class="cos"><p>El que es deixa de gastar en energia cada any, <b>descomptat el manteniment</b>.</p></div></div><div class="targ"><h4>Vida útil</h4><div class="cos"><p>Els <b>anys que funciona bé</b> abans que s'hagi de canviar.</p></div></div></div>
+  <p class="txt" style="margin-top:14px">El <b>temps de recuperació</b> indica quants anys han de passar perquè l'estalvi acumulat iguali la inversió:</p>
+  <div class="fx"><div data-tex="\text{anys}=\dfrac{\text{inversió}}{\text{estalvi net anual}}"></div></div>
+  <p class="txt">Aquest nombre tot sol diu poc. S'ha de comparar amb la vida útil. Si una mesura es recupera en 7 anys i en dura 15, durant 8 anys dona beneficis. Si es recupera en 44 anys i en dura 40, mai no s'arribarà a pagar amb l'estalvi.</p>
+  <div class="def exm"><p><b>Exemple: estalvi net.</b> Un camp de plaques costa 55 000 € i estalvia 17 000 € d'electricitat cada any. Netejar-lo i revisar-lo en costa 2000. L'estalvi net és 17 000 − 2000 = <b>15 000 € cada any</b>, i es recupera en 55 000 : 15 000 = <b>3,7 anys</b>.</p></div>
+
+  <h3 class="sub" id="a5-ex">5.2. Exemple resolt: una mesura que es recupera</h3>
+  <p class="txt">Volem canviar els llums de tot l'edifici per LED amb sensors, que s'apaguen quan no hi ha ningú.</p>
   <div class="guiat" id="guiaLed" data-guia="Càlcul del temps de recuperació"></div>
-  <h3 class="sub" id="a5-si">5.3. Feis el vostre pressupost</h3>
-  <p class="txt">Teniu <b>5 000 000 €</b>, dels quals n'heu de reservar <b>500 000 €</b> per a imprevistos. No hi cap tot: haureu de triar.</p>
+
+  <h3 class="sub" id="a5-nr">5.3. Exemple resolt: una mesura que no es recupera</h3>
+  <p class="txt">Una empresa proposa una coberta verda. Costa 110 000 €, l'estalvi net és de 2500 € cada any i la seva vida útil és d'uns 40 anys.</p>
+  <div class="def exm"><p><b>Càlcul.</b> 110 000 : 2500 = 44 anys.</p><p><b>Interpretació.</b> 44 anys és més que 40: s'haurà de renovar abans d'haver-la pagat amb l'estalvi.</p><p><b>Conclusió.</b> Si el motiu és estalviar doblers, no convé. Però també protegeix la coberta, reté aigua de pluja, refresca l'entorn i pot ser un espai per a la gent. Es pot defensar si s'expliquen aquests beneficis i es reconeix que no es paga tota sola.</p></div>
+  <p class="txt">Aquests avantatges s'anomenen <b>beneficis no econòmics</b>: salut, confort, seguretat, biodiversitat o accessibilitat. Una rampa no estalvia ni un euro, i és imprescindible. Que no es puguin mesurar amb doblers no vol dir que no s'hagin de justificar.</p>
+
+  <h3 class="sub" id="a5-si">5.4. El vostre pressupost</h3>
+  <p class="txt">Teniu <b>5 000 000 €</b>, dels quals n'heu de reservar <b>500 000 €</b> per a imprevistos. No hi cap tot. Una manera d'ordenar les mesures és posar primer les <b>obligatòries</b>, després les que <b>resolen el problema principal</b> de la diagnosi i, finalment, les que aporten altres beneficis.</p>
   <div class="pres" id="labPre">
     <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La primera fase</p>
     <div class="prb"><div class="prb-b" id="preB"></div><p class="mini" style="margin:4px 0 0">La ratlla marca el límit de 4 500 000 €. El que queda a la dreta és la reserva.</p></div>
@@ -1074,23 +1161,23 @@ sub,sup{font-size:72%;line-height:0}
       <div><h4 class="vidt">L'imprevist de la sessió 8</h4><p style="margin:0 0 8px">No el mireu fins que el pressupost estigui fet.</p><div class="fila"><button type="button" class="boto prim" id="preI">🎲 Treu un imprevist</button><button type="button" class="boto" id="preN">Lleva'l</button></div><p class="nota" id="preIt" hidden></p></div>
     </div>
     <div class="fila" style="margin:12px 0 0"><button type="button" class="boto" id="preK">📋 Copia el resum</button><button type="button" class="boto" id="preZ">Torna a començar</button><span id="preKo" role="status"></span></div>
-    <p class="mini">Preus i estalvis inventats i simplificats per a la classe. El CO₂ es calcula amb 0,20 €/kWh i 0,374 kg de CO₂ per kWh. A l'oferta heu de fer els mateixos càlculs al full de càlcul.</p>
+    <p class="mini">Preus, estalvis i vides útils inventats i simplificats per a la classe. L'estalvi ja és net: s'hi ha descomptat el manteniment. El CO₂ es calcula amb 0,20 €/kWh i 0,348 kg de CO₂ per kWh. A l'oferta heu de fer els mateixos càlculs al full de càlcul.</p>
   </div>
-  <h3 class="sub" id="a5-ju">5.4. Justificar cada despesa</h3>
+  <h3 class="sub" id="a5-ju">5.5. Justificar cada despesa</h3>
   <table class="taula apila"><thead><tr><th scope="col">Fluix</th><th scope="col">Millor</th></tr></thead><tbody>
     <tr><td data-c="Fluix">Posam lames perquè són sostenibles.</td><td data-c="Millor">Posam lames a l'oest perquè el sol de l'horabaixa hi pega de ple. Costen 260 000 € i estalvien 16 000 € cada any.</td></tr>
     <tr><td data-c="Fluix">Posam arbres perquè queda bonic.</td><td data-c="Millor">Posam arbres entre la parada i l'entrada perquè a la visita vàrem comprovar que no hi ha ombra en tot el camí.</td></tr></tbody></table>
   <p class="txt">Una bona justificació té <b>una dada, un motiu i una conseqüència</b>.</p>
-  <div data-exs="e5:1-9" data-apt="5"></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>El cost d'una mesura inclou la inversió i el manteniment.</li><li>El temps de recuperació s'ha de comparar amb la vida útil.</li><li>Els estalvis de dues mesures que actuen damunt la mateixa energia no se sumen del tot.</li><li>Una mesura es pot justificar per beneficis que no són econòmics.</li></ul></div></div><div data-exs="e5:1-9" data-apt="5"></div>
   <div data-feina="a5"></div>
   <div class="segapt" data-ant="a4" data-seg="a6"></div>
 </section>
 
 <section class="vista" id="v-a6" data-vista="a6" hidden>
   <h2 class="sec"><span class="num">6.</span> <b>Normes</b>, IA i defensa</h2>
-  <div class="tind"><a href="#a6-no"><b>6.1</b>Una bona norma</a><a href="#a6-ia"><b>6.2</b>La IA, amb criteri</a><a href="#a6-of"><b>6.3</b>L'oferta</a><a href="#a6-de"><b>6.4</b>El ple municipal</a></div>
+  <div class="tind"><a href="#a6-no"><b>6.1</b>Una bona norma</a><a href="#a6-ia"><b>6.2</b>La IA, amb criteri</a><a href="#a6-of"><b>6.3</b>L'oferta</a><a href="#a6-de"><b>6.4</b>El ple municipal</a><a href="#a6-gu"><b>6.5</b>El projecte real</a></div>
   <h3 class="sub" id="a6-no">6.1. Una norma que es pugui comprovar</h3>
-  <p class="txt">«S'ha d'estalviar energia» és un bon desig, però no és una bona norma: ningú no sap si la compleix. Una norma útil respon <b>quatre preguntes</b>. Escriviu la vostra i comprovau-la:</p>
+  <p class="txt">Un edifici eficient pot gastar molt si s'empra malament: finestres obertes amb la refrigeració engegada, o llums encesos en plantes buides. Per això calen normes d'ús. «S'ha d'estalviar energia» expressa un desig, però ningú no pot saber si es compleix. Una norma útil respon <b>quatre preguntes</b>. Escriviu la vostra i comprovau-la:</p>
   <div class="full1" id="labNor">
     <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Constructor de normes</p>
     <div class="norg" id="norC"></div>
@@ -1106,7 +1193,7 @@ sub,sup{font-size:72%;line-height:0}
   <ol class="claus"><li><b>Primer pensau vosaltres.</b> La IA revisa una idea que ja heu escrit.</li><li><b>Les dades i els preus surten del plec.</b> Si la IA en dona de noves, contrastau-les amb una font fiable.</li><li><b>Ho declarau.</b> Adjuntau la conversa i digueu què heu aprofitat, què heu descartat i per què.</li></ol>
   <div class="grid3" id="iaP"></div>
 
-  <h3 class="sub" id="a6-of" style="margin-top:20px">6.3. Què ha de tenir l'oferta?</h3>
+  <h3 class="sub" id="a6-of" style="margin-top:20px">6.3. Les parts de l'oferta</h3>
   <p class="txt">L'oferta és <b>curta</b>: una portada i cinc parts. Es presenta damunt un alçat de l'edifici i una vista aèria, perquè s'entengui d'un cop d'ull.</p>
   <ol class="claus"><li><b>Diagnosi</b>: els problemes principals, amb dades.</li><li><b>Usos</b>: les deu plantes i per què.</li><li><b>Façana, energia i accessos</b>: les mesures, situades al dibuix.</li><li><b>Pressupost</b>: cost, estalvi, anys i reserva.</li><li><b>Tres normes</b> i la declaració de l'ús de la IA.</li></ol>
 
@@ -1118,6 +1205,14 @@ sub,sup{font-size:72%;line-height:0}
     <div class="fila" style="margin:0"><button type="button" class="boto prim" id="regB">🎲 Una altra pregunta</button><span class="mini" id="regR"></span></div>
   </div>
   <p class="nota"><b>El resultat del concurs no canvia la nota.</b> Guanyar és un reconeixement; el que s'avalua és la feina feta.</p>
+  <h3 class="sub" id="a6-gu">6.5. El projecte real</h3>
+  <p class="txt">L'Ajuntament també va fer un concurs de veritat. El guanyador es va conèixer el juny de 2026: l'estudi Cruz y Ortiz Arquitectos. Llegiu aquest apartat <b>després de presentar la vostra oferta</b>, i comparau:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Aspecte</th><th scope="col">Projecte real</th><th scope="col">Pregunta per a vosaltres</th></tr></thead><tbody>
+    <tr><td class="tip">Façana</td><td data-c="Projecte real">Intervenció mínima. Conserva l'aspecte i hi posa vidres que aprofiten el sol.</td><td data-c="Pregunta per a vosaltres">La vostra canvia més o menys? Per què ells no podien triar lliurement?</td></tr>
+    <tr><td class="tip">Usos</td><td data-c="Projecte real">Biblioteca central, Institut Municipal de les Arts, espais per a empreses noves, auditori i centre d'interpretació de l'energia.</td><td data-c="Pregunta per a vosaltres">Quins coincideixen amb els vostres?</td></tr>
+    <tr><td class="tip">Entorn</td><td data-c="Projecte real">Uns 30 000 m² amb zones verdes i una pèrgola amb plaques.</td><td data-c="Pregunta per a vosaltres">Com hi arribarà la gent?</td></tr>
+    <tr><td class="tip">Pressupost</td><td data-c="Projecte real">76,5 milions d'euros. Les obres podrien acabar a final de 2029.</td><td data-c="Pregunta per a vosaltres">Què hi deu haver que no havíeu previst amb 5 milions?</td></tr></tbody></table>
+  <p class="mini">Font: Cruz y Ortiz Arquitectos, setembre de 2026. El projecte pot canviar.</p>
   <div data-exs="e6:1-9" data-apt="6"></div>
   <div data-feina="a6"></div>
   <div class="segapt" data-ant="a5" data-seg="glossari"></div>
@@ -1186,12 +1281,14 @@ const EX = {
   ]},
   e2: {nom: 'Façana i clima', l: [
     {n: 1, e: '<p>Classifica cada mesura com a passiva o activa.</p><ol><li>Lames a la façana oest.</li><li>Bomba de calor.</li><li>Obrir finestres de nit.</li><li>Plaques solars.</li></ol>', r: 'a) passiva ; b) activa ; c) passiva, si s\'obren sense motors ni ventiladors ; d) activa'},
-    {n: 2, e: "<p>Digues si la calor passa per conducció, convecció o radiació.</p><ol><li>El sol escalfa la taula a través del vidre.</li><li>El marc de metall de la finestra crema en tocar-lo per dins.</li><li>L'aire calent puja per l'escala fins a la darrera planta.</li></ol>", r: 'a) radiació ; b) conducció ; c) convecció'},
+    {n: 2, e: "<p>Digues si la calor passa per conducció, convecció o radiació.</p><ol><li>El sol escalfa la taula a través del vidre.</li><li>El marc de metall de la finestra crema en tocar-lo per dins.</li><li>L'aire calent puja per l'escala fins a la darrera planta.</li></ol>", r: 'a) radiació ; b) conducció, i també perquè el sol escalfa el marc ; c) convecció'},
     {n: 3, e: "<p>Per una façana de 80 m² passa calor de fora cap a dins. A fora hi ha 34 °C i a dins, 24 °C.</p><ol><li>Calcula la calor amb vidre simple, U = 5,7 W/(m² K).</li><li>I amb vidre doble de control solar, U = 1,3 W/(m² K).</li></ol>", r: 'a) 4560 W ; b) 1040 W'},
     {n: 4, e: "<p>Una empresa proposa posar cortines a dins de totes les plantes, perquè són barates. Quin inconvenient hi veus? Què li proposaries?</p>", r: 'la cortina atura el sol quan ja ha travessat el vidre i la calor queda a dins. És millor una protecció exterior, com unes lames'},
-    {n: 5, e: "<p>Una altra empresa vol posar el mateix ràfec horitzontal a les quatre façanes. A quina funcionarà bé? A quines no? Per què?</p>", r: "funcionarà bé al sud, on el sol de l'estiu és alt. A l'est i a l'oest el sol és baix i passa per davall; allà van millor lames verticals o mòbils. Al nord quasi no fa falta"},
+    {n: 5, e: "<p>Una altra empresa vol posar el mateix ràfec horitzontal a les quatre façanes. A quina funcionarà bé? A quines no? Per què?</p>", r: "funcionarà bé al sud, on el sol de l'estiu és alt. A l'est i a l'oest el sol és baix i passa per davall; allà van millor lames verticals o mòbils. Al nord hi ha poc sol per aturar"},
     {n: 6, e: "<p>Tria una solució tradicional mallorquina i explica com la traduiries a la torre. Digues-ne un avantatge i un inconvenient.</p>", r: "resposta oberta. Per exemple: la parra, amb una façana de plantes de fulla caduca. Fa ombra a l'estiu i deixa entrar el sol a l'hivern, però necessita reg i manteniment"},
     {n: 7, e: "<p>Què té en comú el projecte de Bordeus amb el vostre? Què hi ha de diferent?</p>", r: "resposta oberta. En comú: tots dos aprofiten un edifici d'una època semblant en lloc d'esbucar-lo i en milloren la façana. Diferent: allà hi vivia gent, el clima és més fresc i la torre és d'oficines"},
+    {n: 8, e: "<p>Al migdia, per una façana de 100 m² entra una potència de 40 kW. Suposam que es manté igual durant 2 hores.</p><ol><li>Quina energia hi ha entrat?</li><li>Una làmina exterior n'atura el 70 %. Quina energia hi entra ara?</li></ol>", r: "a) 40 kW × 2 h = 80 kWh ; b) 80 × 0,30 = 24 kWh"},
+    {n: 9, e: "<p>Al simulador, compara les lames horitzontals a la façana sud i a l'oest, un dia de juny. A quina redueixen més l'energia que entra? Explica-ho amb l'altura del sol.</p>", r: "al sud. Al migdia de juny el sol arriba a uns 74° i la lama l'atura del tot. A l'oest el sol és baix a l'horabaixa i entra per davall de la lama"},
   ]},
   e3: {nom: 'Arribar-hi', l: [
     {n: 1, e: "<p>Digues quin criteri de sostenibilitat hi ha darrere de cada frase.</p><ol><li>«Al carrer només hi ha cotxes aparcats.»</li><li>«La meva padrina no hi pot pujar tota sola.»</li><li>«No puc dormir amb les motos.»</li></ol>", r: 'a) espai ; b) per a tothom ; c) aire net i silenci'},
@@ -1200,17 +1297,20 @@ const EX = {
     {n: 4, e: "<p>Un regidor diu: «Si posam 200 places amb carregador, ja serà sostenible». Dona-li la raó en una cosa i contradiu-lo en dues.</p>", r: "resposta oberta. A favor: hi haurà menys fums. En contra: les 200 places ocupen el mateix, continua havent-hi embossos i no ajuda qui no té cotxe"},
     {n: 5, e: "<p>Per què l'autobús té poques emissions per persona, si el seu motor gasta més que el d'un cotxe? I què passa si va gairebé buit?</p>", r: "perquè les emissions es reparteixen entre molts de passatgers. Si va gairebé buit, el repartiment és pitjor i pot perdre l'avantatge"},
     {n: 6, e: "<p>Per entrar a l'edifici s'han de pujar 45 cm. Una rampa de 9 m seguits, sense cap replà, quin pendent tindria? Compliria la norma?</p>", r: '0,45 : 9 × 100 = 5 %. Sí: en un tram de 9 m el màxim és el 6 %'},
+    {n: 7, e: "<p>Un cotxe elèctric gasta 0,18 kWh per quilòmetre. L'electricitat emet 348 g de CO₂e per kWh.</p><ol><li>Quants grams emet per quilòmetre?</li><li>I per passatger, si hi van 2 persones?</li></ol>", r: 'a) 0,18 × 348 = 62,6 g per km ; b) 31,3 g per passatger i km'},
   ]},
   e4: {nom: 'Per a qui serà', l: [
     {n: 1, e: "<p>Digues quina necessitat pot haver-hi darrere de cada petició i proposa un ús.</p><ol><li>«A ca meva no hi ha manera d'estudiar.»</li><li>«El meu padrí no se'n surt amb el mòbil del banc.»</li><li>«L'associació assaja en un garatge.»</li></ol>", r: "resposta oberta. Per exemple: a) un lloc tranquil i gratuït: sala d'estudi amb horari ampli ; b) ajuda digital: escola digital amb voluntariat ; c) un espai compartit: casa d'entitats amb sala insonoritzada"},
     {n: 2, e: "<p>Quins d'aquests espais són una comunitat oberta? Justifica-ho.</p><ol><li>Una botiga que repara mòbils.</li><li>Un taller on voluntaris ensenyen a reparar i publiquen les guies.</li><li>Un grup que millora el mapa d'accessibilitat del barri i el comparteix.</li></ol>", r: 'a) no: és un servei de pagament ; b) sí: tothom hi pot participar i el resultat es comparteix ; c) sí, pel mateix motiu'},
     {n: 3, e: "<p>A quina altura posaries una biblioteca infantil, les oficines municipals i un mirador? Per què?</p>", r: "resposta oberta. Per exemple: la biblioteca a baix, perquè hi entra molta gent i famílies amb cotxets ; les oficines al mig ; i el mirador a dalt, obert a tothom"},
+    {n: 4, e: "<p>A la matriu de decisió de 4.5, canvia el pes de «Es pot mantenir» de 2 a 4. Qui guanya ara?</p>", r: "espai jove: 15 + 8 + 8 = 31 ; empreses noves: 9 + 4 + 20 = 33. Ara guanyen les empreses noves. Per això els pesos s'han de discutir abans de puntuar"},
   ]},
   e5: {nom: 'Pressupost', l: [
     {n: 1, e: '<p>Una empresa proposa dues façanes amb lames (260 000 € i 16 000 €/any d\'estalvi cada una), una bomba de calor (600 000 € i 48 000 €/any), dos camps de plaques (55 000 € i 15 000 €/any cada un) i els accessos sense barreres (80 000 €).</p><ol><li>Quin és el cost total?</li><li>Quant s\'estalvia cada any?</li><li>En quants anys es recupera?</li></ol>', r: 'a) 1 310 000 € ; b) 110 000 € cada any ; c) 11,9 anys'},
     {n: 2, e: "<p>L'empresa ha decidit canviar els vidres de les 10 plantes, a 220 000 € cada una. El proveïdor apuja el preu un 15 %.</p><ol><li>Quant costa de més?</li><li>Hi ha prou amb la reserva de 500 000 €? Quant en queda?</li></ol>", r: 'a) 330 000 € ; b) sí, en queden 170 000 €'},
-    {n: 3, e: "<p>Unes mesures estalvien 110 000 € cada any. El kWh costa 0,20 € i emet 0,374 kg de CO₂.</p><ol><li>Quants kWh s'estalvien?</li><li>Quantes tones de CO₂ es deixen d'emetre?</li></ol>", r: 'a) 550 000 kWh ; b) 205,7 t cada any'},
+    {n: 3, e: "<p>Unes mesures estalvien 110 000 € cada any. El kWh costa 0,20 € i emet 0,348 kg de CO₂.</p><ol><li>Quants kWh s'estalvien?</li><li>Quantes tones de CO₂ es deixen d'emetre?</li></ol>", r: 'a) 550 000 kWh ; b) 191,4 t cada any'},
     {n: 4, e: '<p>Amb 80 000 € podeu fer els accessos sense barreres, que no estalvien res, o posar un camp de plaques i un aparcament de bicicletes. Què triaries primer? Per què?</p>', r: "resposta oberta, però amb el plec a la mà: els accessos sense barreres són obligatoris i, a més, un dret. L'estalvi no és l'únic criteri"},
+    {n: 5, e: "<p>Una mesura costa 90 000 €. Estalvia 5000 € d'energia cada any, però el manteniment en costa 2000. Dura 30 anys.</p><ol><li>Quin és l'estalvi net?</li><li>En quants anys es recupera?</li><li>Què en conclous?</li></ol>", r: "a) 3000 €/any ; b) 30 anys ; c) es recupera just quan s'acaba la vida útil. No dona beneficis econòmics; s'ha de justificar per altres motius"},
   ]},
   e6: {nom: 'Normes i defensa', l: [
     {n: 1, e: "<p>Torna a escriure cada norma perquè es pugui comprovar.</p><ol><li>No s'han de deixar els llums encesos.</li><li>S'ha de reciclar.</li></ol>", r: "resposta oberta. Per exemple: a) els llums de cada planta s'apaguen sols quan fa 10 minuts que no hi ha ningú; ho controla un sensor de presència ; b) cada planta separa cinc fraccions i es revisa un pic cada setmana amb una llista"},
@@ -1320,7 +1420,7 @@ $$('[data-feina]').forEach(d => {
 (() => {
   const R = [
     ['Façana de vidre', "Tot el volum és de vidre i no té cap protecció per fora. El sol hi entra i escalfa les plantes.", 'Pregunta: quina orientació en rep més, i a quina hora?', 250, 120],
-    ['Coberta desaprofitada', 'La coberta rep sol tot el dia, però no produeix energia ni la pot visitar ningú.', 'Pregunta: hi posam plaques, plantes, un mirador o una mica de tot?', 300, 40],
+    ['Coberta desaprofitada', 'La coberta rep sol tot el dia, però no produeix energia ni la pot visitar ningú.', 'Pregunta: hi posau plaques, plantes, un mirador o una mica de tot?', 300, 40],
     ['Plantes buides', "Són plantes grans i sense parets. És un avantatge, però sense un ús clar l'edifici tornaria a quedar buit.", 'Pregunta: qui necessita espai a Palma?', 330, 190],
     ['Instal·lacions antigues', "Els llums i la climatització són d'un altre temps. Encara que funcionassin, gastarien molt.", 'Pregunta: què convé canviar primer?', 250, 250],
     ['Entrada i accessos', "Un graó, una porta pesada o una voravia estreta poden deixar gent a fora.", "Pregunta: hi pot arribar tota sola una persona amb cadira de rodes?", 262, 322],
@@ -1340,29 +1440,43 @@ $$('[data-feina]').forEach(d => {
   $('#labDia').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const f = e.target.closest('button'); k = +b.dataset.i; pinta(); if (f) $$('#diaB button')[k].focus(); } }); pinta();
 })();
 
-/* ---------- 2. Façana al sol: radiació amb cel clar a 39,57° N ---------- */
+/* ---------- 2. Façana al sol: cel clar a 39,57° N, ajustat amb un model solar de referència (pvlib) ---------- */
 (() => {
-  const L = rad(39.57);
+  const L = rad(39.57), TEMP = {'23.4': [18.9, 26.5], '0': [19.9, 27.1], '-23.4': [9.7, 16.5]};
+  /* Part directa i part difusa (més la reflectida) que arriben a la façana, en W/m², i angle d'ombra vertical */
   function rebuda(dec, h, or) {
     const d = rad(dec), w = rad((h - 12) * 15), sa = Math.sin(L) * Math.sin(d) + Math.cos(L) * Math.cos(d) * Math.cos(w);
-    if (sa < .03) return 0;
+    if (sa < .03) return [0, 0, 0];
     const alt = Math.asin(sa), az = Math.atan2(Math.sin(w), Math.cos(w) * Math.sin(L) - Math.tan(d) * Math.cos(L));
-    const dni = 1353 * Math.pow(.7, Math.pow(1 / sa, .678));
-    return Math.max(0, dni * Math.cos(alt) * Math.cos(az - rad(or))) + .06 * dni + .1 * dni * sa;
+    const dni = 1353 * Math.pow(.774, Math.pow(1 / sa, .676)), c = Math.cos(az - rad(or));
+    return [Math.max(0, dni * Math.cos(alt) * c), .045 * dni + .091 * dni * sa, c > .01 ? Math.tan(alt) / c : 99];
   }
+  /* Fracció que deixa passar cada protecció: [directa, difusa] */
+  const PR = {cap: () => [1, 1], cortina: () => [.65, .65], hor: t => [1 - Math.min(1, t * .5), .75], ver: () => [.12, .6], tendal: () => [.1, .5]};
+  const entra = (dec, x, or, g, p) => { const [a, b, t] = rebuda(dec, x, or), [u, v] = PR[p](t); return (a * u + b * v) * g / 10; };
   const f = () => {
-    const or = +$('#facO').value, dec = +$('#facM').value, g = +$('#facV').value, p = +$('#facP').value, h = val('#facH');
+    const or = +$('#facO').value, m = $('#facM').value, dec = +m, g = +$('#facV').value, p = $('#facP').value, h = val('#facH');
     surt('#facH', h + ' h');
-    const kw = x => rebuda(dec, x, or) * 100 * g * p / 1000, ref = x => rebuda(dec, x, or) * 100 * .7 / 1000;
-    const X0 = 52, Y0 = 300, kx = 27, ky = 4.3; let s = '';
-    [0, 20, 40, 60].forEach(v => s += `<path d="M${X0} ${Y0 - v * ky}H470" stroke="#d9d9d9" stroke-width="1.5"/>` + SV.t(X0 - 8, Y0 - v * ky + 5, v, {fs: 13, fw: 400, a: 'end'}));
-    let dia = 0, dref = 0;
-    for (let x = 5; x <= 19; x++) { const a = ref(x), b = kw(x), px = X0 + 8 + (x - 5) * kx; dia += b; dref += a; s += rc(px, Y0 - a * ky, 21, a * ky, '#f3f3f3', '#999', 1.5) + rc(px, Y0 - b * ky, 21, b * ky, x === h ? V : '#ea9999', '#000', 1.5) + (x % 2 ? SV.t(px + 10, Y0 + 18, x, {fs: 13, fw: x === h ? 700 : 400}) : ''); }
-    $('#svgFac').innerHTML = SV.t(X0, 22, 'kW que entren per la façana', {a: 'start', fs: 14}) + s + SV.w(`M${X0} 34V${Y0}H470`, '#000', 3) + SV.t(260, 342, 'Hora solar. En gris, vidre antic sense protecció', {fs: 13.5, fw: 400});
-    const n = Math.round(kw(h));
-    $('#facOut').innerHTML = `A les <b>${h} h</b> entren <b>${num(kw(h), 1)} kW</b>: com ${n === 1 ? '1 estufa' : `${n} estufes`} de 1000 W ${n === 1 ? 'encesa' : 'enceses'}.<br>En tot el dia: <b>${milers(dia)} kWh</b>. ` + (dia < dref * .99 ? `<b class="mes">✔ Un ${num(100 - dia / dref * 100, 0)} % menys que amb el vidre antic.</b>` : 'És el pitjor cas. Prova un altre vidre o una protecció.');
+    const [t0, t1] = TEMP[m], temp = x => (t0 + t1) / 2 + (t1 - t0) / 2 * Math.cos((x - 15) * Math.PI / 12);
+    const X0 = 48, Y0 = 290, kx = 25, ky = 3, kt = 6.4, yt = v => Y0 - v * kt; let s = '', dia = 0, dref = 0, tp = '';
+    [0, 20, 40, 60, 80].forEach(v => s += `<path d="M${X0} ${Y0 - v * ky}H430" stroke="#ddd" stroke-width="1.5"/>` + SV.t(X0 - 8, Y0 - v * ky + 5, v, {fs: 13, fw: 400, a: 'end'}));
+    [0, 10, 20, 30].forEach(v => s += SV.t(438, yt(v) + 5, v + '°', {fs: 13, fw: 400, a: 'start', c: '#0b5394'}));
+    for (let x = 5; x <= 19; x++) { const a = entra(dec, x, or, .85, 'cap'), b = entra(dec, x, or, g, p), px = X0 + 6 + (x - 5) * kx; dia += b; dref += a; s += rc(px, Y0 - a * ky, 19, a * ky, '#eee', '#999', 1) + rc(px, Y0 - b * ky, 19, b * ky, x === h ? V : '#ea9999', '#000', 1) + (x % 2 ? SV.t(px + 10, Y0 + 18, x, {fs: 13, fw: x === h ? 700 : 400}) : ''); tp += `${x === 5 ? 'M' : 'L'}${px + 10} ${yt(temp(x)).toFixed(1)}`; }
+    $('#svgFac').innerHTML = SV.t(8, 20, 'kW que entren', {a: 'start', fs: 14, c: '#990000'}) + SV.t(472, 20, 'Temperatura exterior', {a: 'end', fs: 14, c: '#0b5394'}) + s + SV.w(`M${X0} 40V${Y0}H430`, '#000', 2) + `<path d="${tp}" fill="none" stroke="#0b5394" stroke-width="4"/>` + SV.t(240, 332, 'Hora solar', {fs: 13.5, fw: 400}) + SV.t(240, 356, 'En gris: vidre simple sense protecció', {fs: 13.5, fw: 400});
+    const k = entra(dec, h, or, g, p), llarga = Math.abs(or) === 90;
+    $('#facOut').innerHTML = `A les <b>${h} h</b> la potència és de <b>${num(k, 1)} kW</b>, amb uns ${num(temp(h), 0)} °C a fora.<br>En tot el dia entren <b>${milers(dia)} kWh</b>. ` + (dia < dref * .99 ? `<b class="mes">És un ${num(100 - dia / dref * 100, 0)} % menys que amb vidre simple sense protecció.</b>` : 'És el cas de referència. Provau un altre vidre o una protecció.') + `<br><span class="mini">Si tota la façana ${llarga ? 'llarga (uns 1960 m²)' : 'curta (uns 730 m²)'} fos de vidre, serien ${milers(dia * (llarga ? 19.6 : 7.3))} kWh.</span>`;
   };
   ['#facO', '#facM', '#facV', '#facP'].forEach(i => $(i).addEventListener('change', f)); $('#facH').addEventListener('input', f); f();
+  $('#facQ').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; premut($$('#facQ button'), b); const n = $('#facQ .nota'), ok = b.dataset.q === '1'; n.hidden = false; n.innerHTML = `<b>${ok ? 'Correcte.' : 'No ben bé.'}</b> El juny, l'est i l'oest reben gairebé el doble que el sud, perquè al migdia el sol és massa alt i toca la façana sud de resquitllada. Comprovau-ho.`; });
+})();
+
+/* ---------- 2. Comparador de la torre ---------- */
+(() => {
+  const R = [['2040', 'Palma 2040', "L'edifici recuperat i l'entorn convertit en una plaça amb ombra. Aquí la façana gairebé no canvia: el que es transforma és l'ús i l'accés."], ['lames', 'Lames horitzontals', 'Files de lames davant el vidre. Fan ombra quan el sol és alt; per tant, serveixen sobretot en una façana sud.'], ['verd', 'Enfiladisses a la base', 'Una estructura separada del vidre sosté plantes enfiladisses a les plantes baixes. La resta de la façana es conserva.']];
+  const peu = i => { $('#cmpD').src = `unitat-gegant-de-vidre/t-${R[i][0]}.webp`; $('#cmpD').alt = 'Recreació de la torre després: ' + R[i][1].toLowerCase(); $('#cmpT').innerHTML = `<b>${R[i][1]}.</b> ${R[i][2]} Recreacions fetes amb IA: són propostes, no fotografies de l'edifici.`; premut($$('#cmpB button'), $$('#cmpB button')[i]); };
+  $('#cmpB').innerHTML = R.map((r, i) => `<button type="button" class="boto" data-i="${i}">${r[1]}</button>`).join('');
+  $('#cmpB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) peu(+b.dataset.i); });
+  $('#cmpR').addEventListener('input', e => $('#cmpTorre .marc').style.setProperty('--p', e.target.value + '%')); peu(0);
 })();
 
 /* ---------- 2. Catàleg de solucions ---------- */
@@ -1386,10 +1500,14 @@ $$('[data-feina]').forEach(d => {
     ['Plaques solars', 'Energia - activa', "Transformen la radiació del sol en electricitat per als llums, els ascensors o l'aire condicionat.", "Produeixen més just quan fa més sol i calor.", "La coberta d'una torre és petita per a tanta gent. No substitueixen l'ombra.", "A la torre: a la coberta i, també, damunt les lames o en una pèrgola de l'entorn.", [258, 322, 386].map(x => `<path d="M${x - 22} 58L${x + 22} 26" stroke="#1c4587" stroke-width="10"/><path d="M${x + 14} 34V60" stroke="#000" stroke-width="3"/>`).join('') + fl(74, 66, 230, 44, '#f1c232', 8) + '<path d="M330 90l-14 24h16l-10 22" fill="none" stroke="#cc0000" stroke-width="5"/>'],
   ];
   const cel = '<rect width="440" height="300" fill="#dcecf7"/>' + sol(50, 52, 20), sala = '<path d="M236 62H440V74H236ZM236 230H440V242H236Z" fill="#bdbdbd" stroke="#000" stroke-width="2.5"/><path d="M248 74H440V230H248Z" fill="#fff"/><path d="M0 286H440" stroke="#8a8a8a" stroke-width="12"/>', gent = '<circle cx="372" cy="166" r="12" fill="#e6c896" stroke="#000" stroke-width="2.5"/><path d="M356 230V196q0-14 16-14t16 14V230" fill="#ea9999" stroke="#000" stroke-width="2.5"/>', vid = rc(236, 74, 9, 156, '#c98a4f', '#000', 2);
-  let k = 0;
-  $('#solB').innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${r[0]}</button>`).join('');
-  const pinta = () => { const r = R[k]; $('#svgSol').innerHTML = cel + sala + vid + gent + r[6]; ['T', 'G', 'D', 'F', 'C', 'E'].forEach((c, i) => { $('#sol' + c).textContent = r[i]; }); };
-  $('#solB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; k = +b.dataset.i; premut($$('#solB button'), b); pinta(); }); pinta();
+  const N = [["Lames horitzontals", "Ombra; passiva", [["lames", "Lames davant un vidre i, a la dreta, el mateix vidre sense protegir"], ["torre-lames", "Com quedaria la torre"]], "Peces allargades i fixes, col·locades en horitzontal i separades del vidre.", "Quan el sol és alt, la lama rep els raigs abans que toquin el vidre. S'escalfa, però aquesta calor queda a fora i se l'endú l'aire. Quan el sol és baix, bona part dels raigs passa per davall.", "La calor que entra per radiació a les hores centrals de l'estiu.", "A les façanes sud. A l'est i a l'oest protegeixen poc.", "No consumeixen energia, tenen poc manteniment i deixen veure l'exterior.", "No es poden adaptar a cada hora i canvien l'aspecte de la façana.", "La façana sud és la més estreta. Hi són útils, però no basten: les façanes llargues necessiten una altra solució."], ["Lames verticals mòbils", "Ombra; passiva, o activa si duen motor", [], "Peces verticals que giren damunt el seu eix, a mà o amb un motor.", "Es tanquen quan el sol arriba de cara i s'obrin quan se n'ha anat. Un sensor de llum pot donar l'ordre a l'actuador, com als vostres projectes de robòtica.", "El sol baix del matí i de l'horabaixa.", "A les façanes est i oest.", "S'adapten a l'hora i a l'estació, i a l'hivern es poden deixar obertes.", "Són més cares. Els eixos i els motors s'han de mantenir, i la sal de la mar els corroeix.", "És una de les millors opcions per a les façanes llargues. S'hauria de preveure com s'hi accedeix per reparar-les."], ["Tendal exterior", "Ombra; passiva", [], "Una tela tècnica que baixa per guies davant el vidre i es recull quan no fa falta.", "La tela absorbeix i reflecteix el sol abans que arribi al vidre. Si té una petita separació, l'aire que hi passa s'endú la calor.", "El sol directe a qualsevol orientació, sobretot durant una primera fase amb poc pressupost.", "A l'est, a l'oest i al sud, fins a una altura on el vent no sigui un problema.", "És barat, ràpid d'instal·lar i a l'hivern es pot recollir del tot.", "Tapa la vista, el vent fort el fa malbé i la tela s'ha de canviar cada certs anys.", "Pot anar bé a les plantes baixes, amb un sensor de vent que el reculli. A les plantes altes, el vent de la badia ho complica."], ["Vidre de control solar", "Vidre; passiva", [], "Dos vidres separats per una cambra, amb una capa metàl·lica molt fina a una de les cares.", "La capa reflecteix part de la radiació solar i la cambra dificulta la conducció. Redueix alhora el factor solar (g) i la transmitància (U).", "L'entrada de sol a l'estiu i la pèrdua de calor a l'hivern.", "A totes les façanes, i sobretot on no es pot posar ombra exterior.", "Funciona tot l'any, no té peces mòbils i gairebé no canvia l'aspecte de l'edifici.", "És car, obliga a canviar també els marcs i a l'hivern atura part del sol que voldríem aprofitar.", "Es pot fer planta per planta. Cal triar un to semblant al de coure perquè l'edifici continuï sent recognoscible."], ["Doble pell", "Vidre; passiva", [], "Una segona façana de vidre, separada de l'original per un passadís d'aire.", "L'aire del passadís s'escalfa amb el sol, puja i surt per dalt; per baix n'entra de més fresc. Així s'endú una part de la calor abans que arribi a l'interior.", "La calor del sol, el vent i el renou del carrer.", "En edificis alts, prop de vies amb trànsit, on es vol conservar la façana antiga.", "Conserva la façana original a dins i permet obrir finestres amb vent.", "És cara i ocupa espai. Si no ventila bé, es converteix en un hivernacle.", "Protegiria la façana de coure sense amagar-la. S'ha de calcular si l'estructura en suporta el pes."], ["Galeria", "Ombra; passiva", [], "Un espai estret i envidrat entre la sala i el carrer, amb panells que s'obrin.", "A l'hivern es tanca i el sol l'escalfa, com un hivernacle petit. A l'estiu s'obri i el seu sostre fa ombra al vidre interior.", "El fred de l'hivern i el sol alt de l'estiu.", "A les façanes sud.", "Guanya un espai agradable per a la gent i serveix a l'estiu i a l'hivern.", "Transforma molt la façana i, si a l'estiu queda tancada, escalfa la sala.", "Podria ocupar la façana sud, davant els espais comuns. És la idea que es va aplicar a Bordeus."], ["Façana verda", "Vegetació; passiva", [["verda", "Enfiladisses en un cablejat separat del vidre"], ["torre-verda", "Com quedaria la torre"]], "Plantes enfiladisses que pugen per cables o malles davant la façana.", "Les fulles fan ombra i evaporen aigua. L'evaporació absorbeix calor i refresca l'aire del voltant. Si la planta és de fulla caduca, a l'hivern deixa entrar el sol.", "El sol directe i l'escalfament del carrer.", "A les plantes baixes de l'est i de l'oest, a l'abast del manteniment.", "Refresca també l'entorn, millora el paisatge i afavoreix la biodiversitat.", "Necessita reg, poda i alguns anys per créixer. No totes les espècies aguanten la sal i el vent.", "Hi convenen plantes autòctones, regades amb aigua de pluja o reutilitzada. A les plantes altes, el manteniment seria difícil."], ["Ventilació creuada", "Aire; passiva", [], "Obertures a dues façanes oposades de la mateixa planta.", "El vent crea més pressió en una façana que a l'altra, i aquesta diferència empeny l'aire a través de la sala.", "L'aire calent i viciat a l'interior.", "En plantes sense envans que tallin el pas, amb una façana cap a la brisa.", "Renova l'aire i refresca les persones sense gastar energia.", "No serveix quan a fora fa més calor que a dins, i hi pot entrar renou o pols.", "Les plantes diàfanes hi van molt bé, i l'embat ajuda. S'hauria de fer que les finestres es poguessin obrir."], ["Ventilació nocturna", "Aire; passiva, o activa si duu motor", [["nit", "Finestres altes obertes al vespre"]], "Obertures que s'activen de nit, quan l'aire és més fresc.", "L'aire de la nit refreda els elements pesats de l'edifici. L'endemà, aquests elements absorbeixen part de la calor i retarden l'escalfament.", "La calor acumulada durant el dia.", "En edificis amb sostres o murs pesats a la vista.", "Aprofita la inèrcia de l'edifici i redueix la feina de la refrigeració al matí.", "Durant les nits tropicals funciona menys. S'ha d'evitar que hi entri pluja o gent.", "Només seria efectiva si els sostres tenen massa i es deixen a la vista. És una dada que la diagnosi ha de confirmar."], ["Aïllament natural", "Aïllament; passiva", [], "Una capa de suro, fibra de fusta o posidònia seca.", "Aquests materials contenen molt d'aire immòbil, que transmet malament la calor. Redueixen la U de murs i cobertes.", "La calor que passa per conducció a través de les parts opaques.", "A cobertes, murs i panells opacs de la façana.", "Serveix tot l'any i el material pot ser local, renovable o reciclat.", "No resol el sol que entra pel vidre i s'ha de protegir de la humitat.", "Es podria posar a la coberta i als panells opacs que hi ha entre finestra i finestra."], ["Coberta verda", "Coberta; passiva", [["coberta", "Coberta amb vegetació i plaques"], ["aeria", "Com quedaria la torre. L'entorn no és l'exacte"]], "Una capa de terra i plantes damunt una coberta impermeabilitzada.", "La vegetació evita que el sol toqui la coberta, la terra aporta massa i l'evaporació refresca.", "L'escalfament de la darrera planta i l'aigua de pluja que va de cop a la xarxa.", "A cobertes planes que en suportin el pes.", "Protegeix la impermeabilització, reté aigua i pot ser un espai per a la gent.", "Pesa, necessita manteniment i només beneficia directament la planta de davall.", "Es pot combinar amb plaques i un mirador obert a tothom. Abans s'ha de revisar l'estructura."], ["Plaques solars", "Energia; activa", [["pergola", "Pèrgola amb plaques: ombra i electricitat alhora"], ["coberta", "Plaques damunt la coberta"]], "Panells fotovoltaics que transformen la llum del sol en electricitat.", "La llum mou electrons dins les cèl·lules i genera un corrent continu, que un inversor converteix en altern. Si l'edifici el consumeix al moment, és <b>autoconsum</b>; el que sobra es pot abocar a la xarxa.", "El consum d'electricitat de la xarxa.", "A cobertes sense ombres i a pèrgoles de l'entorn.", "Produeixen més quan fa més sol, que és quan la refrigeració també consumeix més.", "No eviten que entri la calor. La producció baixa a l'hivern i de nit és zero.", "La coberta d'una torre és petita per a tanta superfície d'oficines. Les plaques ajuden, però no substitueixen l'ombra."]];
+  const TX = ['Què és', 'Com funciona', 'Quin problema resol', 'On convé', 'Avantatges', 'Inconvenients', "A l'edifici de GESA"];
+  $('#solB').innerHTML = N.map((r, i) => `<button type="button" data-i="${i}">${r[0]}</button>`).join('');
+  const pinta = k => {
+    const n = N[k]; premut($$('#solB button'), $$('#solB button')[k]);
+    $('#solA').innerHTML = `<div><h4 class="vidt">${n[0]}</h4><p class="mini">${n[1]}</p></div><div class="ims">${n[2].map(([f, c]) => `<figure class="ifig cob"><img src="unitat-gegant-de-vidre/n-${f}.webp" alt="${c}" width="758" height="504"><figcaption>${c}. Recreació feta amb IA</figcaption></figure>`).join('')}<figure class="ifig"><svg viewBox="0 0 440 300" role="img" aria-label="Esquema d'una planta amb la solució: ${n[0].toLowerCase()}">${cel + sala + vid + gent + R[k][6]}</svg><figcaption>Com funciona, en secció</figcaption></figure></div><table class="taula">${TX.map((t, i) => `<tr><td class="tip">${t}</td><td>${n[i + 3]}</td></tr>`).join('')}</table>`;
+  };
+  $('#solB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pinta(+b.dataset.i); }); pinta(0);
 })();
 
 /* ---------- 3. Transports, cara a cara ---------- */
@@ -1422,30 +1540,30 @@ $$('[data-feina]').forEach(d => {
 /* ---------- 3. Compara el trajecte ---------- */
 llisca(['#comD', '#comO'], () => {
   const D = val('#comD'), O = val('#comO'); surt('#comD', num(D, 1) + ' km'); surt('#comO', O);
-  const T = [['🚶', 'A peu', D / 4.5 * 60, 0], ['🚲', 'Bicicleta', D / 15 * 60, 0], ['🚌', 'Autobús', D / 15 * 60 + 6, 80 * D], ['🚗', 'Cotxe', D / 20 * 60 + 8, 229 / O * D]];
+  const T = [['🚶', 'A peu', D / 4.5 * 60, 0], ['🚲', 'Bicicleta', D / 15 * 60, 0], ['🚌', 'Autobús', D / 15 * 60 + 6, 80 * D], ['🚗', 'Cotxe', D / 20 * 60 + 8, 229 / O * D], ['🔌', 'Elèctric', D / 20 * 60 + 8, 62.6 / O * D]];
   const mt = Math.max(...T.map(t => t[2])), mg = Math.max(...T.map(t => t[3]), 1); let h = SV.t(196, 24, 'Temps', {fs: 15, a: 'middle'}) + SV.t(384, 24, 'CO₂e per persona', {fs: 15, a: 'middle'});
-  T.forEach(([e, n, t, g], i) => { const y = 42 + i * 70; h += emo(24, y + 32, e, 26) + SV.t(44, y + 54, n, {fs: 13, a: 'start', fw: 400}) + rc(118, y, Math.max(3, t / mt * 100), 34, '#f1c232') + SV.t(124 + t / mt * 100, y + 23, num(t, 0) + ' min', {fs: 14, a: 'start'}) + (g ? rc(306, y, g / mg * 92, 34, i === 3 ? V : '#ea9999') : '') + SV.t(312 + g / mg * 92, y + 23, massa(g), {fs: 14, a: 'start', c: g ? '#000' : '#274e13'}); });
+  T.forEach(([e, n, t, g], i) => { const y = 38 + i * 57; h += emo(22, y + 26, e, 22) + SV.t(40, y + 24, n, {fs: 13, a: 'start', fw: 400}) + rc(118, y, Math.max(3, t / mt * 100), 34, '#f1c232') + SV.t(124 + t / mt * 100, y + 23, num(t, 0) + ' min', {fs: 14, a: 'start'}) + (g ? rc(306, y, g / mg * 92, 34, i === 3 ? V : '#ea9999') : '') + SV.t(312 + g / mg * 92, y + 23, massa(g), {fs: 14, a: 'start', c: g ? '#000' : '#274e13'}); });
   $('#svgCom').innerHTML = h + '<path d="M118 34V300M306 34V300" stroke="#000" stroke-width="3"/>';
   const r = [...T].sort((a, b) => a[2] - b[2])[0], b = T[1][2], c = T[3][2];
-  $('#comOut').innerHTML = `El més ràpid: <b>${r[1].toLowerCase()}</b>, uns ${num(r[2], 0)} minuts.<br>` + (b <= c ? `Fins aquí, la bicicleta arriba <b>abans que el cotxe</b>, perquè no ha de cercar aparcament.` : `El cotxe guanya ${num(c - b, 0) === '0' ? 'per molt poc' : num(b - c, 0) + ' minuts'} a la bicicleta, però emet <b>${massa(T[3][3])}</b> per persona.`);
+  $('#comOut').innerHTML = `El més ràpid: <b>${r[1].toLowerCase()}</b>, uns ${num(r[2], 0)} minuts.<br>` + (b <= c ? `Fins aquí, la bicicleta arriba <b>abans que el cotxe</b>, perquè no ha de cercar aparcament.` : `El cotxe guanya ${num(c - b, 0) === '0' ? 'per molt poc' : num(b - c, 0) + ' minuts'} a la bicicleta, però emet <b>${massa(T[3][3])}</b> per persona.`) + `<br>Emissions del cotxe: 229 g/km : ${O} ${O > 1 ? 'persones' : 'persona'} = <b>${num(229 / O, 0)} g</b> per passatger i km.`;
 });
 
 /* ---------- 3. Un dia a l'edifici ---------- */
 (() => {
   const ids = ['#dieP', '#dieB', '#dieA'];
   const f = e => {
-    if (e && e.target) { const altres = ids.filter(i => i !== '#' + e.target.id).reduce((s, i) => s + val(i), 0); if (val('#' + e.target.id) + altres > 100) e.target.value = 100 - altres; }
+    if (e && e.target && e.target.id !== 'dieS') { const altres = ids.filter(i => i !== '#' + e.target.id).reduce((s, i) => s + val(i), 0); if (val('#' + e.target.id) + altres > 100) e.target.value = 100 - altres; }
     const [p, b, a] = ids.map(val), c = 100 - p - b - a, N = 800; ids.forEach((i, j) => surt(i, [p, b, a][j] + ' %')); $('#dieC').textContent = c + ' %';
-    const cot = Math.ceil(N * c / 100 / 1.6), bic = N * b / 100, m = cot * 25 + bic * 2, kg = (cot * 229 + N * a / 100 * 80) * 8 / 1000;
-    let h = SV.t(20, 24, `Aparcament: ${milers(m)} m²`, {a: 'start', fs: 17}), n = Math.ceil(cot / 5);
+    const cot = Math.ceil(N * c / 100 / 1.6), bic = N * b / 100, S = val('#dieS') / 100, m = Math.ceil(cot * S) * 25 + Math.ceil(bic * S) * 2, kg = (cot * 229 + N * a / 100 * 80) * 8 / 1000;
+    let h = SV.t(20, 24, `Aparcament: ${milers(m)} m²`, {a: 'start', fs: 17}), n = Math.ceil(cot * S / 5); surt('#dieS', val('#dieS') + ' %');
     h += '<rect x="20" y="36" width="440" height="176" fill="#8a8a8a" stroke="#000" stroke-width="3"/>';
     for (let i = 0; i < n; i++) { const x = 28 + (i % 20) * 21.4, y = 44 + Math.floor(i / 20) * 33; h += `<rect x="${x}" y="${y}" width="16" height="26" rx="4" fill="${V}" stroke="#000" stroke-width="1.5"/><rect x="${x + 3}" y="${y + 6}" width="10" height="6" fill="#dcecf7"/>`; }
     h += SV.t(20, 232, 'Cada dibuix són 5 cotxes', {a: 'start', fs: 13, fw: 400});
     let x = 20; [[p, '#93c47d', '🚶'], [b, '#6fa8dc', '🚲'], [a, '#ffd966', '🚌'], [c, '#e06666', '🚗']].forEach(([v, k, e]) => { const w = v * 4.4; if (v) h += rc(x, 250, w, 44, k) + (v >= 8 ? emo(x + w / 2, 280, e, 22) : ''); x += w; });
     $('#svgDie').innerHTML = h + SV.t(240, 318, 'Com hi arriben les 800 persones?', {fs: 14, fw: 400});
-    $('#dieOut').innerHTML = `<b>${cot}</b> cotxes i <b>${bic}</b> bicicletes.<br>CO₂e: <b>${milers(kg)} kg</b> cada dia.<br>` + (c > 50 ? '✘ Més de la meitat hi va en cotxe. Què hauria de canviar perquè triassin una altra opció?' : c > 20 ? "Vas per bon camí. Pensa què fa falta perquè sigui real: carril bici, freqüència d'autobusos..." : '<b class="mes">✔ Queda molt d\'espai lliure per a arbres i places.</b>');
+    $('#dieOut').innerHTML = `<b>${cot}</b> cotxes i <b>${bic}</b> bicicletes en tot el dia; <b>${Math.ceil(cot * S)}</b> cotxes alhora.<br>CO₂e: <b>${milers(kg)} kg</b> cada dia.<br>` + (c > 50 ? '✘ Més de la meitat hi va en cotxe. Què hauria de canviar perquè triassin una altra opció?' : c > 20 ? "Anau per bon camí. Pensau què fa falta perquè sigui real: carril bici, freqüència d'autobusos..." : '<b class="mes">✔ Queda molt d\'espai lliure per a arbres i places.</b>');
   };
-  ids.forEach(i => $(i).addEventListener('input', f)); f();
+  [...ids, '#dieS'].forEach(i => $(i).addEventListener('input', f)); f();
 })();
 
 /* ---------- 4. Les deu plantes ---------- */
@@ -1457,8 +1575,8 @@ llisca(['#comD', '#comO'], () => {
     let h = '<rect width="480" height="470" fill="#eaf4fb"/><path d="M0 436H480V470H0Z" fill="#d9d2c5"/>';
     for (let n = 10; n >= 1; n--) { const i = n - 1, y = 14 + (10 - n) * 38, u = U[P[i]]; h += `<g class="planta" data-p="${i}" tabindex="0" role="button" aria-label="Planta ${n}: ${u ? u[0] : 'buida'}"><rect x="96" y="${y}" width="312" height="35" fill="${u ? u[1] : '#fff'}" stroke="#000" stroke-width="2.5"/>${SV.t(82, y + 24, n, {a: 'end', fs: 16})}${u ? emo(120, y + 25, u[2], 19) : ''}${SV.t(u ? 142 : 252, y + 24, u ? u[0] : 'Toca per triar', {a: u ? 'start' : 'middle', fs: 15.5, fw: u ? 700 : 400, c: u ? '#000' : '#666'})}</g>`; }
     $('#svgPla').innerHTML = h + '<rect x="96" y="394" width="312" height="42" fill="#b0713a" stroke="#000" stroke-width="2.5"/>' + SV.t(252, 421, 'Planta baixa: entrada oberta a tothom', {fs: 14.5, c: '#fff'});
-    const m = P.filter(x => x === 0).length, b = P.filter(x => x < 0).length, com = P.filter(x => U[x] && U[x][3]).length, d = new Set(P.filter(x => x > 0)).size;
-    $('#plaOut').innerHTML = `<div class="prch">${check([[m === 4, `Oficines municipals: ${m} de 4`], [com > 0, com ? `Comunitat oberta: ${com} ${com === 1 ? 'planta' : 'plantes'}` : 'Falta una comunitat oberta'], [!b, b ? `Queden ${b} plantes buides` : 'Totes les plantes tenen ús'], [d >= 3, `Usos diferents, a més de les oficines: ${d} (mínim recomanat: 3)`]])}</div>`;
+    const m = P.filter(x => x === 0).length, b = P.filter(x => x < 0).length, com = P.filter(x => U[x] && U[x][3]).length, d = new Set(P.filter(x => x > 0)).size; const REN = [1, 5, 7], SIL = [4], xoc = P.some((x, i) => i < 9 && ((REN.includes(x) && SIL.includes(P[i + 1])) || (SIL.includes(x) && REN.includes(P[i + 1])))), dalt = P.some((x, i) => i > 4 && x === 6);
+    $('#plaOut').innerHTML = `<div class="prch">${check([[m === 4, `Oficines municipals: ${m} de 4`], [com > 0, com ? `Comunitat oberta: ${com} ${com === 1 ? 'planta' : 'plantes'}` : 'Falta una comunitat oberta'], [!b, b ? `Queden ${b} plantes buides` : 'Totes les plantes tenen ús'], [d >= 3, `Usos diferents, a més de les oficines: ${d} (mínim recomanat: 3)`]])}${xoc ? '<p class="no">Hi ha un ús sorollós just damunt o davall de la biblioteca</p>' : ''}${dalt ? '<p class="no">Gent gran a una planta alta: com sortirien si no funcionen els ascensors?</p>' : ''}</div>`;
     desa('plantes', P); if (focus !== undefined) $(`[data-p="${focus}"]`).focus({preventScroll: true});
   }
   $('#plaU').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { a = +b.dataset.u; premut($$('#plaU button'), b); } });
@@ -1471,26 +1589,28 @@ llisca(['#comD', '#comO'], () => {
 (() => {
   /* grup, nom, unitat, màxim, cost, estalvi anual */
   const M = [
-    ['Façana', 'Vidre de control solar', 'per planta', 10, 220000, 9000], ['Façana', 'Lames exteriors', 'per façana', 3, 260000, 16000], ['Façana', 'Terrasses amb vegetació', 'per planta', 4, 90000, 2000],
+    ['Façana', 'Vidre de control solar', 'per planta', 10, 220000, 9000], ['Façana', 'Lames exteriors', 'per mòdul (sud, 1; est, 2; oest, 2)', 5, 130000, 8000], ['Façana', 'Terrasses amb vegetació', 'per planta', 4, 90000, 2000],
     ['Clima i energia', 'Ventilació nocturna', 'tot l\'edifici', 1, 150000, 14000], ['Clima i energia', 'Bomba de calor eficient', 'tot l\'edifici', 1, 600000, 48000], ['Clima i energia', 'Llums LED i sensors', 'per planta', 10, 25000, 3500], ['Clima i energia', 'Plaques solars', 'camp de 50 kW', 3, 55000, 15000], ['Clima i energia', 'Coberta verda', 'tota la coberta', 1, 110000, 2500],
     ['Accessos i entorn', 'Accessos sense barreres', 'obligatori', 1, 80000, 0], ['Accessos i entorn', 'Carril bici', 'tram de 500 m', 2, 150000, 0], ['Accessos i entorn', 'Aparcament de bicicletes cobert', 'unitat', 1, 40000, 0], ['Accessos i entorn', "Parada d'autobús amb ombra", 'unitat', 1, 60000, 0], ['Accessos i entorn', 'Arbres i ombra', 'grup de 20', 4, 35000, 0], ['Accessos i entorn', 'Carregadors elèctrics', 'grup de 4', 3, 30000, 0]];
+  const VU = [30, 25, 30, 20, 18, 15, 25, 40];
   const T = 5e6, LIM = 4.5e6;
   let Q = llegeix('pressupost', null), im = llegeix('imprevist', -1); if (!Array.isArray(Q) || Q.length !== M.length) Q = M.map(() => 0);
   const I = [
     ['El vidre i les lames pugen un 15 %.', () => (Q[0] * M[0][4] + Q[1] * M[1][4]) * .15, () => true],
     ['', () => 280000, () => true],
     ['La ciutadania vol conservar la façana original almenys a 3 plantes. Hi podeu canviar els vidres de 7 com a màxim.', () => 0, () => Q[0] <= 7],
+    ["L'estructura necessita un reforç més gran del previst: 620 000 €. Ni la reserva completa basta.", () => 620000, () => true],
     ["Hi haurà més visitants del que es preveia. Cal ampliar els lavabos i l'ascensor, que costa 350 000 €.", () => 350000, () => true]];
   I[1][0] = "En revisar l'estructura surten danys per la humitat de la mar. Reparar-los costa 280 000 €.";
-  $('#preT').innerHTML = M.map((m, i) => `${!i || M[i - 1][0] !== m[0] ? `<div class="prg">${m[0]}</div>` : ''}<div class="prl" data-l="${i}"><div><b>${m[1]}</b><small>${euros(m[4])} ${m[2] === 'obligatori' ? '- obligatori' : '- ' + m[2]}</small></div><div class="stp"><button type="button" data-d="-1" aria-label="Lleva ${m[1]}">−</button><b></b><button type="button" data-d="1" aria-label="Afegeix ${m[1]}">+</button></div><div class="r" data-c></div><div class="r" data-e></div></div>`).join('');
+  $('#preT').innerHTML = M.map((m, i) => `${!i || M[i - 1][0] !== m[0] ? `<div class="prg">${m[0]}</div>` : ''}<div class="prl" data-l="${i}"><div><b>${m[1]}</b><small>${euros(m[4])} ${m[2] === 'obligatori' ? '- obligatori' : '- ' + m[2]}</small>${m[5] ? `<small class="${m[4] / m[5] <= VU[i] ? 'ok' : 'ko'}">${m[4] / m[5] <= VU[i] ? '✔' : '✘'} Es recupera en ${num(m[4] / m[5], 1)} anys; en dura ${VU[i]}</small>` : ''}</div><div class="stp"><button type="button" data-d="-1" aria-label="Lleva ${m[1]}">−</button><b></b><button type="button" data-d="1" aria-label="Afegeix ${m[1]}">+</button></div><div class="r" data-c></div><div class="r" data-e></div></div>`).join('');
   const tot = k => M.reduce((s, m, i) => s + m[k] * Q[i], 0);
   function pinta() {
     const C = tot(4), E = tot(5), x = I[im], extra = x ? x[1]() : 0;
     $$('#preT .prl').forEach((l, i) => { l.classList.toggle('on', Q[i] > 0); l.querySelector('.stp b').textContent = `${Q[i]} de ${M[i][3]}`; const [a, b] = l.querySelectorAll('button'); a.disabled = !Q[i]; b.disabled = Q[i] >= M[i][3]; l.querySelector('[data-c]').textContent = Q[i] ? euros(Q[i] * M[i][4]) : ''; l.querySelector('[data-e]').textContent = Q[i] && M[i][5] ? 'estalvia ' + euros(Q[i] * M[i][5]) + '/any' : ''; });
     $('#preB').innerHTML = `<i class="${C > LIM ? 'pas' : ''}" style="width:${Math.min(100, C / T * 100)}%"></i><u></u>`;
-    $('#preR').innerHTML = [[euros(C), 'Cost total'], [euros(T - C), 'Queden de 5 milions'], [E ? num(C / E, 1) + ' anys' : '-', "Per recuperar-ho, amb " + euros(E) + ' a l\'any'], [num(E / .2 * .374 / 1000, 0) + ' t', 'CO₂ evitat cada any']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    $('#preR').innerHTML = [[euros(C), 'Cost total'], [euros(T - C), 'Queden de 5 milions'], [E ? num(C / E, 1) + ' anys' : '-', "Per recuperar-ho, amb " + euros(E) + ' a l\'any'], [num(E / .2 * .348 / 1000, 0) + ' t', 'CO₂ evitat cada any']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
     const L = [[C <= LIM, C <= LIM ? `Reserva guardada: ${euros(T - C)}` : `Us passau del límit de ${euros(C - LIM)}`], [Q[8] > 0, 'Accessos sense barreres'], [Q[0] + Q[1] + Q[2] + Q[3] > 0, 'Almenys una mesura bioclimàtica'], [Q[4] + Q[5] + Q[6] > 0, "Almenys una mesura d'energia"], [Q[9] + Q[10] + Q[11] > 0, 'Almenys una mesura per anar-hi sense cotxe']];
-    $('#preC').innerHTML = check(L);
+    $('#preC').innerHTML = check(L) + (Q[4] && Q[0] + Q[1] + Q[3] ? `<p class="nota av" style="max-width:none">Els estalvis no se sumen del tot. Si la façana deixa entrar menys calor, la bomba té menys feina i estalvia menys del que diu la taula.</p>` : '');
     $('#preIt').hidden = !x;
     if (x) { const cap = C + extra <= T, ok = x[2](), t = Math.max(0, C + extra - T); $('#preIt').className = 'nota ' + (cap && ok ? 'ok' : 'ko'); $('#preIt').innerHTML = `${x[0]}<br>${extra ? `Us costa ${euros(extra)}. ` : ''}${!ok ? `✘ Ara en teniu ${Q[0]}: n'heu de llevar ${Q[0] - 7}.` : cap ? `✔ Ho podeu assumir. Us quedarien ${euros(T - C - extra)}.` : `✘ Us falten ${euros(t)}. Què llevau?`}`; }
     desa('pressupost', Q); desa('imprevist', im);
@@ -1597,7 +1717,7 @@ guiat('#guiaLed', [
   ['Les dades', 'Què sabem?', 0, '<ul class="txt"><li>Llums LED i sensors: <b>25 000 €</b> per planta</li><li>Cada planta estalvia <b>3500 €</b> cada any</li><li>Ho volem fer a les <b>10 plantes</b></li></ul><p>En quants anys es recupera?</p>'],
   ['El cost', 'Multiplicam per les plantes', 1, T_('25\\,000\\times 10=250\\,000\\ \\text{€}')],
   ["L'estalvi", 'Cada any, tot l\'edifici', 2, T_('3500\\times 10=35\\,000\\ \\text{€/any}')],
-  ['El temps', 'Dividim', 3, T_('\\dfrac{250\\,000}{35\\,000}=7{,}14', '\\boxed{\\approx 7{,}1\\ \\text{anys}}') + '<p>A partir del vuitè any, tot el que s\'estalvia és guany.</p>'],
+  ['El temps', 'Dividim', 3, T_('\\dfrac{250\\,000}{35\\,000}=7{,}14', '\\boxed{\\approx 7{,}1\\ \\text{anys}}') + '<p>A partir del vuitè any, tot el que s\'estalvia és guany. Si els llums duren uns 15 anys, encara en queden gairebé 8 de benefici.</p>'],
 ], k => { const X = 62, Y = 286, kx = 34, ky = .00072; let h = '<rect width="440" height="340" fill="#fff"/>'; for (let i = 0; i <= 10; i += 2) h += SV.t(X + i * kx, Y + 22, i, {fs: 14, fw: 400}); if (k > 0) h += `<path d="M${X} ${Y - 250000 * ky}H420" stroke="${V}" stroke-width="5"/>` + SV.t(X + 8, Y - 250000 * ky - 10, 'Cost: 250 000 €', {a: 'start', fs: 16, c: V}); if (k > 1) for (let i = 1; i <= 10; i++) h += rc(X + i * kx - 13, Y - i * 35000 * ky, 26, i * 35000 * ky, i > 7 ? '#6aa84f' : '#b6d7a8', '#000', 2); if (k > 2) h += `<circle cx="${X + 7.14 * kx}" cy="${Y - 250000 * ky}" r="9" fill="#ffd966" stroke="#000" stroke-width="3"/>`; return h + SV.w(`M${X} 24V${Y}H424`, '#000', 3) + SV.t(240, 330, 'Anys i estalvi acumulat', {fs: 15}); });
 /* ---------- Fórmules (KaTeX) ---------- */
 function renderTex(root) {

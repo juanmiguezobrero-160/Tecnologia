@@ -709,6 +709,46 @@ sub,sup{font-size:72%;line-height:0}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
+<style>
+/* Peces noves de les UdP 11 i 12, amb l'estil comú de les unitats */
+.exm p{margin:0 0 8px}.exm p:last-child{margin:0}
+h4.vidt.h4{margin:16px 0 8px}
+.targ.resu{margin:26px 0 20px}.targ.resu ul{margin:0;max-width:none}
+.vista>.ifig{margin:0 0 18px}
+.ifig.marge>svg{background:#fff}
+.gfot{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0 0 18px}
+.gfot .ifig figcaption{font-weight:400;color:#000}.gfot .ifig figcaption b{color:var(--c)}
+.gfot .ifig figcaption{flex:1;margin-top:0}
+.gfot.cinc{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.gfot.cinc{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+.ifig.cob figcaption{flex:1;margin-top:0}
+.vista .boto,.vista .gpunts button,.vista select{min-height:44px}.vista .gpunts button{min-width:44px}
+/* Comparador */
+.cmp{margin:6px 5px 22px 0;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff}
+.cmp .marc{position:relative;aspect-ratio:1310/878;max-height:640px;width:100%;overflow:hidden;background:#ddd;touch-action:pan-y;border-bottom:var(--bt) solid var(--ink)}
+.cmp .marc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.cmp .marc img.d{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .marc i{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:#000;pointer-events:none}
+.cmp .marc i::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:44px;border:var(--bt) solid #000;background:var(--s);color:#fff;font:700 17px/40px var(--font);text-align:center;box-shadow:3px 3px 0 #000}
+.cmp .marc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp .marc:focus-within{outline:4px solid var(--c);outline-offset:-4px}
+.cmp .marc span{position:absolute;bottom:12px;padding:3px 10px;border:var(--bt) solid #000;background:var(--t);color:var(--c);font-size:15px;font-weight:700;pointer-events:none}
+.cmp .marc .l{left:12px}.cmp .marc .r{right:12px}
+.cmp .tria{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 4px}
+.cmp figcaption{padding:6px 12px 12px;font-size:15px;min-height:62px}
+/* Catàleg de solucions */
+#solA{display:grid;gap:12px}#solA .taula{margin:0}#solA .taula td.tip{width:190px}
+#solA .ims{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#solA .ims .ifig>svg{display:block;width:100%;aspect-ratio:3/2;background:#dcecf7}
+#solA .ims figcaption{font-weight:400;color:#000}
+.taula td.vut{white-space:nowrap}
+.prl small.ok{color:#274e13}.prl small.ko{color:#990000}
+.dgc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.dgc button{min-height:52px;padding:8px 10px;border:2px solid #000;background:#fff;font:700 15px/1.25 var(--font);text-align:left;cursor:pointer;color:#000}
+.dgc button small{display:block;font-weight:400}
+.dgc button[aria-pressed=true]{background:var(--t);outline:3px solid var(--s);outline-offset:-3px}
+.dgc button.no{background:#eee;color:#666;text-decoration:line-through}.dgc button.si{background:var(--ok-t);color:#274e13}
+@media(max-width:600px){#solA .taula td.tip{width:34%}.cmp .marc{aspect-ratio:4/3}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -719,9 +759,9 @@ sub,sup{font-size:72%;line-height:0}
 <table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 12 - Una segona vida</td></tr></table>
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
-  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Per què ho llençam?</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Obsolescència i reparació</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Analitzar un producte</a></li>
-  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Desmuntar i dissenyar</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Diagnosticar i dissenyar</a></li>
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Reparar i presentar</a></li>
   <li class="sep"><a href="#glossari" data-v="glossari"><span class="emo ic" aria-hidden="true"><span class="emoc">📖</span></span> Glossari</a></li>
   <li><a href="#documents" data-v="documents"><span class="emo ic" aria-hidden="true"><span class="emoc">📁</span></span> Documents</a></li>
@@ -757,52 +797,61 @@ sub,sup{font-size:72%;line-height:0}
 </section>
 
 <section class="vista" id="v-a1" data-vista="a1" hidden>
-  <h2 class="sec"><span class="num">1.</span> <b>Per què</b> ho llençam?</h2>
-  <div class="tind"><a href="#a1-ob"><b>1.1</b>L'obsolescència</a><a href="#a1-pg"><b>1.2</b>Obsolescència programada</a><a href="#a1-du"><b>1.3</b>Dissenyar perquè duri</a><a href="#a1-or"><b>1.4</b>Què feim primer?</a><a href="#a1-co"><b>1.5</b>Reparar o comprar?</a><a href="#a1-tr"><b>1.6</b>Triar l'objecte</a></div>
-  <h3 class="sub" id="a1-ob">1.1. L'obsolescència</h3>
-  <p class="def">Un producte és <b>obsolet</b> quan el deixam d'emprar, encara que de vegades <b>funcioni</b>. L'<b>obsolescència</b> és el procés que ens hi duu.</p>
-  <div class="grid3">
-    <div class="targ"><h4>Funcional</h4><div class="cos"><p>L'objecte <b>s'espatlla</b> o es gasta i no es pot arreglar, o arreglar-lo costa massa.</p></div></div>
-    <div class="targ"><h4>Tecnològica</h4><div class="cos"><p>Funciona, però ha quedat <b>enrere</b>: no s'actualitza o el connector ja no s'empra.</p></div></div>
-    <div class="targ"><h4>Percebuda</h4><div class="cos"><p>Funciona bé, però ens sembla <b>antic</b> perquè la moda o la publicitat ens ho fan creure.</p></div></div>
-  </div>
-  <p class="nota" style="margin-top:14px">L'any 2022 es varen generar al món uns <b>62 milions de tones</b> de residus elèctrics i electrònics. Només consta que se'n reciclàs correctament un <b>22 %</b> (Global E-waste Monitor 2024, Nacions Unides).</p>
+  <h2 class="sec"><span class="num">1.</span> <b>L'obsolescència</b> i la reparació</h2>
+  <div class="tind"><a href="#a1-ob"><b>1.1</b>Averiat, en desús o obsolet</a><a href="#a1-ti"><b>1.2</b>Tipus d'obsolescència</a><a href="#a1-pg"><b>1.3</b>Obsolescència programada</a><a href="#a1-in"><b>1.4</b>Indicis, no proves</a><a href="#a1-du"><b>1.5</b>Dissenyar perquè duri</a><a href="#a1-or"><b>1.6</b>Economia circular</a><a href="#a1-co"><b>1.7</b>Reparar o comprar</a><a href="#a1-tr"><b>1.8</b>Triar l'objecte</a></div>
+  <div class="grid3"><div class="targ"><h4>Entendre</h4><div class="cos"><p>Per què deixam d'emprar un producte i què hi tenen a veure el disseny, la tecnologia i la publicitat.</p></div></div><div class="targ"><h4>Calcular</h4><div class="cos"><p>El cost de cada any d'ús, per comparar una reparació amb una compra.</p></div></div><div class="targ"><h4>Aplicar</h4><div class="cos"><p>Triar un objecte segur i explicar per què mereix una segona vida.</p></div></div></div>
 
-  <h3 class="sub" id="a1-pg">1.2. L'obsolescència programada</h3>
-  <p class="def">L'<b>obsolescència programada</b> és quan qui fabrica un producte el dissenya <b>a posta</b> perquè duri menys del que podria, i així n'hàgim de comprar un altre abans.</p>
-  <p class="txt">El cas més conegut és el de les <b>bombetes</b>. L'any 1924, els grans fabricants del món es varen reunir a Ginebra i crearen un acord secret, el <b>càrtel Phoebus</b>. Decidiren que les bombetes havien de durar <b>1000 hores</b>, quan moltes ja en duraven entre 1500 i 2000. Qui en feia de més duradores pagava una multa.</p>
-  <p class="txt">Els fabricants deien que, a canvi, feien més llum i gastaven menys, i en part era cert. Aquest és el problema: moltes vegades <b>és difícil demostrar la intenció</b>. Per això convé fixar-se en les pistes.</p>
-  <h4 class="vidt" style="margin:14px 0 8px">Com ens empenyen a canviar?</h4>
-  <div class="grid4">
-    <div class="targ"><h4>🔒 No es pot obrir</h4><div class="cos"><p>Peces <b>aferrades amb cola</b> o caragols estranys. Canviar una bateria gastada costa gairebé tant com un aparell nou.</p></div></div>
-    <div class="targ"><h4>🧩 No hi ha recanvis</h4><div class="cos"><p>Una peça petita es romp i <b>no es ven</b> tota sola, o només la té el fabricant.</p></div></div>
-    <div class="targ"><h4>💾 El programa caduca</h4><div class="cos"><p>L'aparell funciona, però <b>ja no s'actualitza</b> o les aplicacions deixen d'anar-hi.</p></div></div>
-    <div class="targ"><h4>📣 Ens fa vergonya</h4><div class="cos"><p>Cada any surt un model nou, i la publicitat fa que el d'abans sembli <b>vell</b>.</p></div></div>
-  </div>
-  <h4 class="vidt" style="margin:18px 0 8px">Tu què en penses?</h4>
+  <p class="txt">A la unitat anterior heu decidit com es pot aprofitar un edifici de setze mil metres quadrats. Ara fareu el mateix amb un objecte que us cap a les mans. La pregunta de fons no canvia: convé recuperar el que ja existeix o fer-ne un de nou?</p>
+
+  <h3 class="sub" id="a1-ob">1.1. Averiat, en desús o obsolet</h3>
+  <p class="txt">Aquestes tres paraules descriuen situacions diferents, encara que l'objecte acabi igualment dins un calaix.</p>
+  <div class="grid3"><div class="targ"><h4>Averiat</h4><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-roda.webp" alt="Roda de bicicleta desinflada (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p>Una part <b>no fa la seva funció</b>. Aquesta roda ha perdut l'aire perquè la cambra està foradada: si es repara el forat, tornarà a funcionar com abans.</p></div></div><div class="targ"><h4>En desús</h4><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-caixa-abans.webp" alt="Caixa de fusta vella amb un llistó desclavat (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p><b>Ningú no l'empra</b>, encara que pugui servir. Aquesta caixa té un llistó desclavat, però la resta de la fusta es pot aprofitar.</p></div></div><div class="targ"><h4>Obsolet</h4><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-despertador.webp" alt="Tres despertadors de tres èpoques (imatge creada amb IA)" width="900" height="600"></figure><div class="cos"><p><b>Ja no és adequat</b> per a allò que se li demana, encara que no tengui cap avaria. Un telèfon que només es connecta a una xarxa que ja no existeix pot estar sencer i no servir per telefonar.</p></div></div></div>
+  <p class="txt" style="margin-top:14px">Distingir-les és el primer pas de qualsevol reparació, perquè cada una demana una resposta diferent: l'avaria es <b>diagnostica</b>, el desús es resol trobant un usuari nou i l'obsolescència, de vegades, amb una adaptació.</p>
+  <p class="mini">Els tres despertadors de la fotografia encara poden sonar cada matí, però avui molta gent empra el mòbil. Un mateix objecte pot ser obsolet per a una persona i útil per a una altra.</p>
+
+  <h3 class="sub" id="a1-ti">1.2. Els tipus d'obsolescència</h3>
+  <p class="txt">L'<b>obsolescència</b> és la pèrdua d'utilitat d'un producte per causes que no són una avaria concreta. Se'n solen distingir quatre tipus, que sovint es combinen.</p>
+  <div class="grid4"><div class="targ"><h4>Funcional</h4><div class="cos"><p>El producte funciona, però <b>ja no pot fer bé la tasca</b> que necessitam. Un ordinador amb poca memòria va bé per escriure, però no pot obrir els programes actuals d'edició de vídeo.</p></div></div><div class="targ"><h4>Tecnològica</h4><div class="cos"><p>Canvia la <b>tecnologia que l'envolta</b>: un connector, un tipus de senyal o un sistema operatiu. L'aparell no ha empitjorat; s'ha quedat sense les condicions que necessitava.</p></div></div><div class="targ"><h4>Percebuda</h4><div class="cos"><p>Serveix, però <b>ens sembla antic</b> perquè ha sortit un model nou o ha canviat la moda. La publicitat hi té molt de pes, i també les nostres decisions.</p></div></div><div class="targ"><h4>Programada</h4><div class="cos"><p>El fabricant <b>limita a posta</b> la vida del producte. És la més coneguda i també la més difícil de demostrar.</p></div></div></div>
+
+  <h3 class="sub" id="a1-pg">1.3. L'obsolescència programada: el cas de les bombetes</h3>
+  <p class="txt">L'any 1924, els grans fabricants de bombetes del món es reuniren a Ginebra i formaren el <b>càrtel Phoebus</b>. Un càrtel és un acord entre empreses que haurien de competir. Fixaren una durada de 1000 hores, quan moltes bombetes ja arribaven a 1500 o 2000, i multaven qui en venia de més duradores.</p>
+  <p class="txt">Els fabricants s'hi defensaven amb un argument tècnic que era en part cert. Una bombeta fa llum perquè el corrent escalfa un filament de tungstè. Com més calent està, més llum dona per cada watt, però més de pressa s'evapora el metall i abans es romp. Allargar la vida de la bombeta la fa menys eficient. Hi ha, per tant, un <b>compromís de disseny</b>: millorar una característica n'empitjora una altra.</p>
+  <p class="txt">Què fa que aquest cas sigui diferent d'una decisió tècnica normal? Que hi havia un acord secret i multes. No bastava que les bombetes durassin poc: es va poder documentar la <b>intenció</b> de limitar-ne la durada i d'evitar que els competidors en fessin de millors.</p>
+
+  <h3 class="sub" id="a1-in">1.4. Indicis, no proves</h3>
+  <p class="txt">Que un objecte s'espatlli no demostra que estigui programat per espatllar-se. Tots els materials es gasten, i fer un producte més barat, més prim o més lleuger pot reduir-ne la durada sense que hi hagi cap engany. Un bon tècnic observa un <b>indici</b>, pensa quines explicacions pot tenir i cerca dades abans d'acusar ningú.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Què observam</th><th scope="col">Explicacions possibles</th><th scope="col">Què hauríem de comprovar</th></tr></thead><tbody>
+    <tr><td class="tip">La bateria està aferrada</td><td data-c="Explicacions possibles">Fer-lo més prim o més resistent a l'aigua; dificultar-ne el canvi</td><td data-c="Què hauríem de comprovar">Si el fabricant ven la bateria, què costa canviar-la i si altres models semblants la duen desmuntable</td></tr>
+    <tr><td class="tip">No es troba una peça</td><td data-c="Explicacions possibles">El model és molt antic; el fabricant no ven recanvis</td><td data-c="Què hauríem de comprovar">Fins quin any es comprometia a tenir-ne i si n'hi ha de compatibles</td></tr>
+    <tr><td class="tip">Ja no s'actualitza</td><td data-c="Explicacions possibles">El maquinari no pot amb el programa nou; mantenir-lo costa massa; es vol que en compreu un altre</td><td data-c="Què hauríem de comprovar">Quants anys d'actualitzacions s'anunciaven quan es va vendre</td></tr>
+    <tr><td class="tip">S'espatlla just després de la garantia</td><td data-c="Explicacions possibles">Casualitat; mal ús; una peça massa dèbil</td><td data-c="Què hauríem de comprovar">Si passa a molts d'aparells iguals. Un sol cas no demostra res</td></tr></tbody></table>
   <div class="full1" id="labObs">
-    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Jutja els casos - Està programat per durar poc?</p>
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Jutjau els casos - Hi ha prou proves?</p>
     <p class="pregr" id="obsQ" aria-live="polite" style="min-height:0"></p>
-    <div class="fila" style="margin:0" id="obsB"><button type="button" class="boto" data-v="0">Sí, sembla a posta</button><button type="button" class="boto" data-v="1">Depèn, fa falta saber més</button><button type="button" class="boto" data-v="2">No, és normal</button></div>
-    <p class="nota" id="obsR" role="status" hidden></p>
+    <div class="fila" style="margin:0" id="obsB"><button type="button" class="boto" data-v="0">Sí, hi ha proves</button><button type="button" class="boto" data-v="1">Falten dades</button><button type="button" class="boto" data-v="2">No, és desgast o bon disseny</button></div>
+    <div class="nota" id="obsR" role="status" hidden></div>
     <div class="fila" style="margin:0"><button type="button" class="boto prim" id="obsN">Un altre cas ▶</button><span class="mini" id="obsS"></span></div>
   </div>
 
-  <h3 class="sub" id="a1-du">1.3. Dissenyar perquè duri</h3>
-  <p class="txt">El mateix que escurça la vida d'un objecte la pot allargar, si es dissenya al revés. És una part de l'<b>ecodisseny</b>, i us servirà per a la millora de la fitxa d'anàlisi.</p>
-  <table class="taula apila"><thead><tr><th scope="col">Si és així, dura poc</th><th scope="col">Si és així, dura més</th></tr></thead><tbody>
-    <tr><td data-c="Si és així, dura poc">Unions amb cola</td><td data-c="Si és així, dura més">Caragols normals, que es poden treure i tornar a posar</td></tr>
-    <tr><td data-c="Si és així, dura poc">Bateria fixa</td><td data-c="Si és així, dura més">Bateria o piles que qualsevol pot canviar</td></tr>
-    <tr><td data-c="Si és així, dura poc">Peces úniques</td><td data-c="Si és així, dura més">Peces estàndard i recanvis durant anys</td></tr>
-    <tr><td data-c="Si és així, dura poc">Sense informació</td><td data-c="Si és així, dura més">Manual i esquemes per reparar-lo</td></tr></tbody></table>
-  <h4 class="vidt" style="margin:14px 0 8px">I la llei, què hi diu?</h4>
-  <ul class="txt"><li><b>França:</b> l'obsolescència programada és un <b>delicte</b> des de 2015.</li><li><b>Unió Europea:</b> una directiva de 2024, coneguda com el <b>dret a reparar</b>, obliga els fabricants a oferir la reparació de productes com rentadores, mòbils o aspiradores, encara que s'hagi acabat la garantia. Els països l'havien d'aplicar abans del 31 de juliol de 2026.</li><li><b>Espanya:</b> els productes nous tenen <b>tres anys de garantia</b>. Si fallen dins aquest temps, primer s'ha de reclamar.</li></ul>
-  <p class="nota"><b>Nosaltres també hi tenim part.</b> Si canviam un mòbil que funciona només perquè n'ha sortit un de nou, ningú no l'ha espatllat: és obsolescència percebuda.</p>
+  <h3 class="sub" id="a1-du">1.5. Dissenyar perquè duri</h3>
+  <p class="txt">La durada d'un objecte es decideix, en bona part, abans de fabricar-lo. L'<b>ecodisseny</b> té en compte l'impacte del producte durant tota la vida, i una de les millors maneres de reduir-lo és que es pugui emprar més anys. Tres decisions hi influeixen molt.</p>
+  <p class="txt">La primera és com s'uneixen les peces. Un caragol normal es pot treure i tornar a posar; una unió encolada, sovint, s'ha de rompre. La segona és la <b>modularitat</b>: si el producte està dividit en parts independents, se'n pot canviar una sense tocar la resta. Una bicicleta n'és un bon exemple, perquè la roda, la cadena o els frens se substitueixen per separat. La tercera és la disponibilitat de <b>recanvis</b> i d'informació: una peça estàndard es pot trobar a qualsevol ferreteria, i un manual evita fer malbé l'aparell en obrir-lo.</p>
+  <p class="txt">Tot plegat defineix la <b>reparabilitat</b>, és a dir, la facilitat amb què un producte es pot diagnosticar, obrir i arreglar.</p>
+  <h4 class="vidt h4">El dret a reparar</h4>
+  <p class="txt">La llei també hi intervé. A França, l'obsolescència programada és un delicte des de 2015. A Espanya, els productes nous tenen tres anys de garantia, i si fallen dins aquest termini el primer que s'ha de fer és reclamar.</p>
+  <p class="txt">La Unió Europea va aprovar el 2024 la directiva del <b>dret a reparar</b>, que obliga els fabricants a oferir la reparació de productes com rentadores, mòbils o aspiradores encara que s'hagi acabat la garantia. Una directiva, però, no s'aplica tota sola: cada país l'ha de convertir en llei. El termini va acabar el 31 de juliol de 2026 i, a mitjan desembre, Espanya encara no havia comunicat que l'hagués incorporada del tot.</p>
 
-  <h3 class="sub" id="a1-or">1.4. Què feim primer?</h3>
-  <p class="txt">Reciclar està bé, però no és la primera opció: per reciclar també fan falta transport, aigua i energia, i part del material es perd. Com més amunt de l'escala, més valor conservam.</p>
+  <h3 class="sub" id="a1-or">1.6. De l'economia lineal a la circular</h3>
+  <p class="txt">Durant molt de temps hem produït en línia recta: extreure materials, fabricar, emprar i llençar. És l'<b>economia lineal</b>. L'<b>economia circular</b> intenta que productes i materials es mantenguin en ús tant de temps com sigui possible, de manera que els residus d'avui siguin els recursos de demà.</p>
+  <figure class="ifig marge"><svg viewBox="0 0 900 262" role="img" aria-label="Economia lineal: extreure, fabricar, emprar i llençar. Economia circular: de l'ús es torna a l'ús reparant, a la fabricació transformant i als materials reciclant" style="background:none">
+    <defs><marker id="fxg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#666"/></marker><marker id="fxv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#38761d"/></marker></defs>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle"><text x="8" y="38" text-anchor="start" fill="#990000">Lineal</text><text x="190" y="38">Extreure</text><text x="400" y="38">Fabricar</text><text x="610" y="38">Emprar</text><text x="810" y="38">Llençar</text><text x="8" y="158" text-anchor="start" fill="#38761d">Circular</text><text x="190" y="158">Materials</text><text x="400" y="158">Fabricar</text><text x="610" y="158">Emprar</text><text x="810" y="158" fill="#777">Rebuig mínim</text></g>
+    <g stroke="#666" stroke-width="4" marker-end="url(#fxg)"><path d="M244 32H346"/><path d="M454 32H564"/><path d="M656 32H760"/><path d="M244 152H346"/><path d="M454 152H564"/></g><path d="M656 152H734" stroke="#aaa" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="none" stroke="#38761d" stroke-width="4" marker-end="url(#fxv)"><path d="M588 134c-24-50 68-50 44 0"/><path d="M596 172Q500 232 414 172"/><path d="M618 172Q420 290 200 174"/></g>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#274e13" text-anchor="middle"><text x="610" y="86">Reparar i reutilitzar</text><text x="505" y="183" stroke="#fff" stroke-width="5" paint-order="stroke">Transformar</text><text x="340" y="250" stroke="#fff" stroke-width="5" paint-order="stroke">Reciclar</text></g></svg><figcaption>Com més curt és el camí de tornada, més valor es conserva. Reparar torna l'objecte directament a l'ús; reciclar obliga a començar gairebé de nou.</figcaption></figure>
+  <p class="txt">Aquesta diferència importa sobretot en els aparells elèctrics i electrònics. El 2022 se'n generaren al món uns 62 milions de tones de residus, i només consta que se'n reciclàs correctament un 22 %. Reciclar és necessari, però també consumeix transport, aigua i energia, i una part del material es perd. Per això les accions tenen un ordre:</p>
   <div class="lab" id="labEsc">
-    <div class="esc net"><svg id="svgEsc" viewBox="0 0 480 330" role="group" aria-label="Escala de sis opcions, de la millor a la pitjor"></svg></div>
+    <div class="esc net"><svg id="svgEsc" viewBox="0 0 480 336" role="group" aria-label="Escala de set opcions, de la millor a la pitjor"></svg></div>
     <div class="pan" aria-live="polite">
       <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Explora - L'escala dels residus</p>
       <div class="casb" id="escB"></div>
@@ -810,9 +859,10 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <h3 class="sub" id="a1-co" style="margin-top:22px">1.5. Surt a compte reparar?</h3>
-  <p class="txt">Per comparar-ho bé no basta mirar el preu. Hem de repartir el que pagam entre els <b>anys que durarà</b>.</p>
+  <h3 class="sub" id="a1-co">1.7. Reparar o comprar</h3>
+  <p class="txt">Una reparació de 15 € pot semblar cara si un producte nou en costa 60. Per comparar-les de manera justa hem de tenir en compte quant de temps durarà cada opció. El <b>cost anual</b> reparteix el que pagam entre els anys d'ús:</p>
   <div class="fx"><div data-tex="\text{cost anual}=\dfrac{\text{doblers que pagam}}{\text{anys que durarà}}"></div></div>
+  <div class="def exm"><p><b>Exemple.</b> Uns auriculars es poden reparar per 15 € i durarien 3 anys més. Uns de nous costen 60 € i en durarien 5.</p><p>Reparar: 15 : 3 = 5 € cada any. Comprar: 60 : 5 = 12 € cada any.</p><p><b>Interpretació.</b> Reparar surt més a compte. A més, podem saber fins a quin preu ens convé: 12 € × 3 anys = 36 €. Si el pressupost de la reparació passa de 36 €, el cost anual ja és més alt que el d'uns de nous.</p></div>
   <div class="lab" id="labCost">
     <div class="esc net"><svg id="svgCost" viewBox="0 0 480 330" role="img" aria-label="Cost anual de reparar i de comprar de nou"></svg></div>
     <div class="pan">
@@ -824,16 +874,14 @@ sub,sup{font-size:72%;line-height:0}
       <div class="passos" id="coOut"></div>
     </div>
   </div>
-  <p class="nota"><b>El preu no ho explica tot.</b> Reparar també evita un residu i l'extracció de materials nous.</p>
+  <p class="txt">Els anys de durada són una estimació. Provau què passa si la reparació dura només un any: la decisió pot canviar. I recordau que el preu no ho recull tot, perquè reparar també evita un residu i l'extracció de materials nous.</p>
 
-  <h3 class="sub" id="a1-tr">1.6. Triar l'objecte</h3>
+  <h3 class="sub" id="a1-tr">1.8. Triar l'objecte</h3>
   <p class="txt">Cada grup en tria un. Ha de complir aquestes condicions:</p>
-  <div class="grid2">
-    <div class="caixeta ok"><b>Sí</b>Joguines i llanternes de piles, auriculars amb cable, paraigües, motxilles, rellotges de paret, estoigs, peces de bicicleta, cadires, caixes o llums solars petits.</div>
-    <div class="caixeta ko"><b>No</b>Res que es connecti a l'endoll, ni microones, televisors o carregadors. Tampoc bateries inflades o fetes malbé, aerosols, bombetes trencades ni objectes d'altres persones sense permís.</div>
-  </div>
+  <div class="grid2"><div class="caixeta ok"><b>Sí</b>Joguines i llanternes de piles, auriculars amb cable, paraigües, motxilles, rellotges de paret, estoigs, peces de bicicleta, cadires, caixes o llums solars petits.</div><div class="caixeta ko"><b>No</b>Res que es connecti a l'endoll, ni microones, televisors o carregadors. Tampoc bateries inflades o fetes malbé, aerosols, bombetes trencades ni objectes d'altres persones sense permís.</div></div>
   <p class="nota ko" style="margin-top:14px"><b>Seguretat.</b> Alguns aparells que van a la xarxa guarden energia perillosa <b>fins i tot desendollats</b>. No els obriu mai, tampoc a ca vostra.</p>
-  <p class="mini">Fonts: Global E-waste Monitor 2024; IEEE Spectrum, «The Great Lightbulb Conspiracy»; Directiva (UE) 2024/1799.</p>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>Averiat, en desús i obsolet no volen dir el mateix, i cada situació té una resposta diferent.</li><li>L'obsolescència pot ser funcional, tecnològica, percebuda o programada.</li><li>Una avaria o una bateria aferrada són indicis; per parlar d'obsolescència programada fan falta proves de la intenció.</li><li>Un producte reparable té unions desmuntables, mòduls, recanvis i informació.</li><li>Reparar conserva més valor que reciclar, i el cost anual ajuda a decidir si surt a compte.</li></ul></div></div>
+  <p class="mini">Fonts: Global E-waste Monitor 2024 (Nacions Unides); IEEE Spectrum, «The Great Lightbulb Conspiracy»; Directiva (UE) 2024/1799. Situació legal consultada el desembre de 2026.</p>
   <div data-exs="e1:1-9" data-apt="1" style="margin-top:20px"></div>
   <div data-feina="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
@@ -841,9 +889,10 @@ sub,sup{font-size:72%;line-height:0}
 
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <h2 class="sec"><span class="num">2.</span> <b>Analitzar</b> un producte</h2>
-  <div class="tind"><a href="#a2-pr"><b>2.1</b>Les sis preguntes</a><a href="#a2-ci"><b>2.2</b>El cicle de vida</a><a href="#a2-ve"><b>2.3</b>La vida al mercat</a><a href="#a2-ex"><b>2.4</b>Exemple guiat</a><a href="#a2-fi"><b>2.5</b>La teva fitxa</a></div>
+  <div class="tind"><a href="#a2-pr"><b>2.1</b>Les sis preguntes</a><a href="#a2-an"><b>2.2</b>Mirar com un tècnic</a><a href="#a2-ma"><b>2.3</b>Materials i fabricació</a><a href="#a2-ci"><b>2.4</b>El cicle de vida</a><a href="#a2-ve"><b>2.5</b>La vida al mercat</a><a href="#a2-ex"><b>2.6</b>Model: la llanterna</a><a href="#a2-fi"><b>2.7</b>La teva fitxa</a></div>
   <p class="def">L'<b>anàlisi d'un producte</b> estudia per què existeix, com està fet i quines conseqüències té, per <b>entendre'l i millorar-lo</b>.</p>
   <h3 class="sub" id="a2-pr">2.1. Les sis preguntes</h3>
+  <p class="txt">Cap objecte existeix per casualitat. Algú va detectar una necessitat, va triar uns materials i va decidir una forma, un preu i una durada. Analitzar-lo és fer el camí a la inversa: partir de l'objecte i deduir aquestes decisions. La vostra fitxa s'organitza en sis aspectes:</p>
   <table class="taula apila"><thead><tr><th scope="col">Aspecte</th><th scope="col">Què ens demanam?</th></tr></thead><tbody>
     <tr><td class="tip">Necessitat</td><td data-c="Què ens demanam?">Quin problema resol? Qui el té?</td></tr>
     <tr><td class="tip">Demanda</td><td data-c="Què ens demanam?">Qui el compra? Se'n venen més o menys que abans? Per què?</td></tr>
@@ -851,14 +900,30 @@ sub,sup{font-size:72%;line-height:0}
     <tr><td class="tip">Materials</td><td data-c="Què ens demanam?">De què està fet? Per què s'han triat aquests materials? Es poden separar?</td></tr>
     <tr><td class="tip">Fi de vida</td><td data-c="Què ens demanam?">Què en passa quan es descarta? Es pot reparar?</td></tr>
     <tr><td class="tip">Valoració ètica i inclusiva</td><td data-c="Què ens demanam?">El pot emprar tothom? Qui queda a fora? S'ha fet pensant en les persones i en l'entorn?</td></tr></tbody></table>
+  <p class="txt">Una <b>necessitat</b> no és el mateix que una <b>demanda</b>. La necessitat és el problema que tenen les persones: saber l'hora, per exemple. La demanda és la quantitat de gent disposada a comprar un producte concret per resoldre'l. La necessitat de despertar-se a l'hora continua existint, però la demanda de despertadors ha baixat perquè el mòbil fa la mateixa feina.</p>
 
-  <h3 class="sub" id="a2-ci">2.2. El cicle de vida: del material al residu</h3>
-  <p class="txt">El <b>cicle de vida ambiental</b> segueix l'objecte per cinc etapes. A cada una es gasten recursos i es generen residus.</p>
+  <h3 class="sub" id="a2-an">2.2. Mirar un objecte com un tècnic</h3>
+  <p class="txt">Per respondre les sis preguntes amb arguments convé examinar l'objecte des de punts de vista diferents:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Anàlisi</th><th scope="col">Què observa?</th><th scope="col">En una cadira d'escola</th></tr></thead><tbody>
+    <tr><td class="tip">Formal</td><td data-c="Què observa?">Forma, mides, colors i superfícies</td><td data-c="En una cadira d'escola">El respatller és corbat per adaptar-se a l'esquena; les potes són obertes perquè no bolqui.</td></tr>
+    <tr><td class="tip">Funcional</td><td data-c="Què observa?">Per a què serveix i què fa cada part</td><td data-c="En una cadira d'escola">El tac de goma evita que llenegui i redueix el renou.</td></tr>
+    <tr><td class="tip">Tècnica</td><td data-c="Què observa?">Materials, unions, fabricació i funcionament</td><td data-c="En una cadira d'escola">Tub d'acer doblegat i soldat; seient fixat amb reblons.</td></tr>
+    <tr><td class="tip">Econòmica</td><td data-c="Què observa?">Preu, durada i cost de reparar-lo</td><td data-c="En una cadira d'escola">És barata perquè se'n fan moltes d'iguals. Un tac nou costa molt poc.</td></tr>
+    <tr><td class="tip">Ambiental i social</td><td data-c="Què observa?">Recursos, residus i persones que hi queden a dins o a fora</td><td data-c="En una cadira d'escola">L'acer es pot reciclar. Una sola talla no va bé a tothom.</td></tr></tbody></table>
+  <p class="txt">Dues idees ajuden a fer la valoració inclusiva. L'<b>ergonomia</b> estudia com s'adapta un objecte al cos: si es pot agafar bé, si cansa, si es veu i s'entén. El <b>disseny universal</b> cerca que el pugui emprar el màxim de gent, sense adaptacions. Un interruptor gros i de color diferent va bé a una persona amb poca vista i també a qualsevol persona a les fosques.</p>
+
+  <h3 class="sub" id="a2-ma">2.3. Materials i fabricació</h3>
+  <p class="txt">«És de plàstic perquè és barat» és una resposta incompleta. Un material es tria per les seves <b>propietats</b>, i aquestes han de tenir relació amb la funció de la peça. El mànec d'una paella és d'un material que no condueix la calor; el cul, d'un que la condueix molt bé.</p>
+  <p class="txt">La manera de fabricar la peça també deixa senyals. Cercau-los en el vostre objecte:</p>
+  <div class="grid3"><div class="targ"><h4>Plàstic injectat</h4><div class="cos"><p>El plàstic fus s'introdueix dins un motlle i, en refredar-se, en pren la forma. Deixa una <b>línia fina</b> on s'ajunten les dues meitats del motlle i, sovint, un símbol de reciclatge.</p></div></div><div class="targ"><h4>Metall</h4><div class="cos"><p>Les planxes es tallen i es dobleguen; els tubs es corben. Cercau <b>arestes doblegades</b>, punts de soldadura i cantells polits.</p></div></div><div class="targ"><h4>Fusta</h4><div class="cos"><p>Es talla, es poleix i s'uneix. Mirau la <b>direcció de la veta</b>: la fusta resisteix més al llarg que de través.</p></div></div></div>
+
+  <h3 class="sub" id="a2-ci" style="margin-top:22px">2.4. El cicle de vida ambiental</h3>
+  <p class="txt">El <b>cicle de vida ambiental</b> segueix l'objecte des que s'obtenen els materials fins que es descarta. A cada etapa es gasten recursos i es generen residus.</p>
   <div class="fluxe"><span>Matèries primeres</span><i>→</i><span>Fabricació</span><i>→</i><span>Transport</span><i>→</i><span>Ús</span><i>→</i><span class="ko">Fi de vida</span></div>
-  <p class="txt" style="margin-top:12px">Quan reparam o reutilitzam, <b>tornam de la fi de vida a l'ús</b> i ens estalviam les tres primeres etapes. Si l'objecte no consumeix energia mentre s'empra, com una cadira, és allà on hi ha gairebé tot l'impacte.</p>
+  <p class="txt" style="margin-top:12px">No tots els objectes concentren l'impacte al mateix lloc. En una bombeta de filament, l'etapa més important és l'ús, perquè gasta electricitat cada dia. En una cadira, que no consumeix res mentre s'empra, l'impacte és gairebé tot a les primeres etapes. Per això allargar la vida d'una cadira té tant de sentit: quan la reparam o la reutilitzam, <b>tornam de la fi de vida a l'ús</b> i ens estalviam una cadira nova.</p>
 
-  <h3 class="sub" id="a2-ve">2.3. La vida al mercat</h3>
-  <p class="txt">Un producte també té una vida comercial, que es representa amb una corba de vendes. Aquesta corba respon les preguntes sobre la <b>demanda</b> i l'<b>evolució</b>.</p>
+  <h3 class="sub" id="a2-ve">2.5. La vida al mercat</h3>
+  <div class="grid2 foto-txt"><div><p class="txt">Un producte també té un <b>cicle de vida comercial</b>, que es representa amb una corba de vendes. Els tres despertadors en són un exemple. El primer funciona amb corda i dues campanes; el segon és més petit i més barat de fabricar; el tercer canvia la maquinària per un circuit electrònic i una pantalla.</p><p class="txt">La necessitat no ha canviat: despertar-se a una hora. Han canviat la <b>tecnologia</b>, els <b>materials</b> i el <b>preu</b>. Avui la mateixa funció la fa el mòbil, i els despertadors han entrat en declivi.</p></div><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-despertador.webp" alt="Despertador de metall amb campanes, despertador mecànic vermell i despertador digital (imatge creada amb IA)" width="900" height="600"><figcaption>Tres solucions per a una mateixa necessitat</figcaption></figure></div>
   <div class="lab" id="labCor">
     <div class="esc net"><svg id="svgCor" viewBox="0 0 480 330" role="img" aria-label="Corba de vendes d'un producte en cinc etapes"></svg></div>
     <div class="pan" aria-live="polite">
@@ -867,12 +932,23 @@ sub,sup{font-size:72%;line-height:0}
       <h4 class="vidt" id="corT"></h4><p id="corD"></p><p class="nota" id="corE" style="margin:0"></p>
     </div>
   </div>
-  <p class="mini">No confongueu les dues idees: un producte pot estar en declivi al mercat i, alhora, el teu exemplar pot funcionar perfectament.</p>
+  <p class="mini">No confongueu les dues idees: un producte pot estar en declivi al mercat i, alhora, el vostre exemplar pot funcionar perfectament.</p>
 
-  <h3 class="sub" id="a2-ex">2.4. Exemple guiat: una llanterna de piles</h3>
+  
+  <h3 class="sub" id="a2-ex">2.6. Model complet: una llanterna de piles</h3>
+  <p class="txt">Primer recorreu els cinc passos. Després llegiu la fitxa acabada i fixau-vos que cada resposta diu <b>què</b> i <b>per què</b>.</p>
   <div class="guiat" id="guiaLla" data-guia="Anàlisi d'una llanterna de piles"></div>
+  <table class="taula apila"><thead><tr><th scope="col">Aspecte</th><th scope="col">Fitxa de la llanterna</th></tr></thead><tbody>
+    <tr><td class="tip">Necessitat</td><td data-c="Fitxa de la llanterna">Fer llum on no hi ha electricitat. La tenen les persones que fan excursions, que treballen de nit o que pateixen un tall de corrent.</td></tr>
+    <tr><td class="tip">Demanda</td><td data-c="Fitxa de la llanterna">Se'n compren menys per a ús quotidià, perquè el mòbil ja fa llum. Es mantenen les de muntanya i les frontals, que deixen les mans lliures i duren més hores.</td></tr>
+    <tr><td class="tip">Evolució</td><td data-c="Fitxa de la llanterna">Les antigues duien una bombeta de filament, que gastava molt i es fonia. El LED fa més llum amb menys energia i dura molt més; per això les actuals poden ser petites i dur menys piles.</td></tr>
+    <tr><td class="tip">Materials</td><td data-c="Fitxa de la llanterna">Carcassa de plàstic injectat, perquè és lleugera, aïllant i resisteix l'aigua. Contactes metàl·lics, perquè condueixen el corrent. Reflector brillant, perquè concentra la llum cap endavant.</td></tr>
+    <tr><td class="tip">Funcionament</td><td data-c="Fitxa de la llanterna">Les piles, l'interruptor i el LED formen un circuit en sèrie. Si s'interromp en un sol punt, no passa corrent i no fa llum.</td></tr>
+    <tr><td class="tip">Fi de vida</td><td data-c="Fitxa de la llanterna">Sovint es llença perquè una pila ha perdut líquid i ha corroït un contacte. La capa que s'hi forma condueix malament, encara que el LED estigui bé. Es pot netejar. Si no té solució, les piles van al seu contenidor i la resta, a la deixalleria.</td></tr>
+    <tr><td class="tip">Valoració ètica i inclusiva</td><td data-c="Fitxa de la llanterna">L'interruptor és petit i dur: costa a persones amb poca força a les mans o amb guants. És barata, i això la fa accessible, però també fa que molta gent la llenci abans de reparar-la.</td></tr>
+    <tr><td class="tip">Millora</td><td data-c="Fitxa de la llanterna">Un botó més gros i de color contrastat, i una tapa amb caragols en lloc de cola per poder netejar els contactes.</td></tr></tbody></table>
 
-  <h3 class="sub" id="a2-fi">2.5. Prepara la teva fitxa</h3>
+  <h3 class="sub" id="a2-fi">2.7. Prepara la teva fitxa</h3>
   <p class="txt">La fitxa d'anàlisi és <b>individual</b>, encara que compartiu l'objecte. Fes aquí un esborrany: es guarda en aquest navegador i el pots copiar al document.</p>
   <div class="full1" id="labFit">
     <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Esborrany de la fitxa</p>
@@ -880,27 +956,57 @@ sub,sup{font-size:72%;line-height:0}
     <div class="prch" id="fitO" aria-live="polite"></div>
     <div class="fila" style="margin:0"><button type="button" class="boto prim" id="fitK">📋 Copia l'esborrany</button><button type="button" class="boto" id="fitZ">Esborra-ho tot</button><span id="fitKo" role="status"></span></div>
   </div>
-  <div data-exs="e2:1-9" data-apt="2" style="margin-top:20px"></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>La necessitat és el problema; la demanda, la gent que en compra una solució.</li><li>Un material es justifica per les propietats que necessita la peça.</li><li>El cicle ambiental i el comercial són dues coses diferents.</li><li>Una bona anàlisi diu què hi ha i per què.</li></ul></div></div><div data-exs="e2:1-9" data-apt="2" style="margin-top:20px"></div>
   <div data-feina="a2"></div>
   <div class="segapt" data-ant="a1" data-seg="a3"></div>
 </section>
 
 <section class="vista" id="v-a3" data-vista="a3" hidden>
-  <h2 class="sec"><span class="num">3.</span> <b>Desmuntar</b> i dissenyar</h2>
-  <div class="tind"><a href="#a3-se"><b>3.1</b>Seguretat</a><a href="#a3-de"><b>3.2</b>Desmuntar bé</a><a href="#a3-qu"><b>3.3</b>Què en feim?</a><a href="#a3-di"><b>3.4</b>El disseny</a></div>
-  <h3 class="sub" id="a3-se">3.1. Abans de començar</h3>
-  <ol class="claus"><li><b>Llevau les piles</b> i guardau-les a part.</li><li><b>Ulleres de protecció</b> per tallar, foradar o fer palanca, i cabells recollits.</li><li><b>L'eina adequada</b>: un tornavís de la mida justa, mai un ganivet.</li><li><b>Peça fermada</b> al caragol de banc abans de serrar o foradar.</li><li><b>Si hi ha una bateria</b> aferrada, inflada o foradada, no la toqueu i avisau el professorat.</li></ol>
-  <h3 class="sub" id="a3-de">3.2. Desmuntar per poder tornar a muntar</h3>
-  <p class="txt">Desmuntar no és rompre. Si seguiu un ordre, sabreu com funciona l'objecte i podreu desfer el camí.</p>
-  <div class="grid4">
-    <div class="targ"><h4>📷 Fotografia</h4><div class="cos"><p>Una foto <b>abans de cada pas</b>. La primera és l'«abans» de la presentació.</p></div></div>
-    <div class="targ"><h4>🔩 Ordena</h4><div class="cos"><p>Els caragols, en una safata i <b>en l'ordre</b> en què surten.</p></div></div>
-    <div class="targ"><h4>🏷️ Identifica</h4><div class="cos"><p>Anota cada peça, el <b>material</b> i la funció.</p></div></div>
-    <div class="targ"><h4>🔎 Diagnostica</h4><div class="cos"><p>Què falla? Comença pel més senzill: piles, contactes, cables i soldadures.</p></div></div>
+  <h2 class="sec"><span class="num">3.</span> <b>Diagnosticar</b> i dissenyar</h2>
+  <div class="tind"><a href="#a3-dg"><b>3.1</b>El diagnòstic</a><a href="#a3-ro"><b>3.2</b>La roda punxada</a><a href="#a3-se"><b>3.3</b>Seguretat</a><a href="#a3-de"><b>3.4</b>Desmuntar</a><a href="#a3-qu"><b>3.5</b>Decidir</a><a href="#a3-di"><b>3.6</b>El disseny</a></div>
+  <h3 class="sub" id="a3-dg">3.1. El diagnòstic en nou passos</h3>
+  <p class="def">El <b>diagnòstic</b> és la recerca de la causa d'una avaria. Es fa <b>abans de desmuntar</b>, perquè moltes avaries es troben sense obrir res.</p>
+  <p class="txt">Qui agafa el tornavís abans de pensar sovint espatlla peces que anaven bé. Un bon diagnòstic comença pel més senzill i descarta causes una per una:</p>
+  <ol class="claus"><li><b>Identificar el problema.</b> Què hauria de fer i no fa?</li><li><b>Observar els símptomes.</b> Quan passa? Fa renou, olor, moviment?</li><li><b>Pensar causes possibles.</b> Feis-ne una llista, sense descartar-ne cap encara.</li><li><b>Fer comprovacions senzilles.</b> Primer les ràpides i que no obliguen a desmuntar.</li><li><b>Identificar l'avaria.</b> Quina causa explica tots els símptomes?</li><li><b>Triar la solució.</b> Reparar, canviar la peça o transformar l'objecte.</li><li><b>Reparar o transformar.</b></li><li><b>Provar.</b> En les mateixes condicions en què fallava.</li><li><b>Avaluar.</b> Ha quedat bé? Què faríeu diferent?</li></ol>
+  <p class="txt">Una hipòtesi es pot equivocar, i no passa res. Una comprovació que surt negativa també és útil, perquè <b>elimina una causa</b>.</p>
+  <div class="full1" id="labDg">
+    <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Diagnosticau l'avaria</p>
+    <div class="fila" style="margin:0" id="dgC"></div>
+    <p class="pregr" id="dgQ" style="min-height:0"></p>
+    <div><p><b>1. La vostra hipòtesi:</b> quina causa us sembla més probable?</p><div class="dgc" id="dgH" style="margin-top:6px"></div></div>
+    <div><p><b>2. Comprovacions:</b> cada una demana un temps. Trobau la causa amb el mínim de minuts.</p><div class="dgc" id="dgP" style="margin-top:6px"></div></div>
+    <p class="nota" id="dgR" role="status" style="max-width:none">Triau primer una hipòtesi.</p>
+    <div class="fila" style="margin:0"><button type="button" class="boto prim" id="dgN">Una altra avaria</button><span class="mini" id="dgT"></span></div>
   </div>
-  <p class="nota" style="margin-top:14px">Fixau-vos en les <b>unions</b>. Un objecte amb caragols està pensat per obrir-se; un d'aferrat amb cola, no. Aquesta observació va molt bé per a la fitxa d'anàlisi.</p>
 
-  <h3 class="sub" id="a3-qu">3.3. Què en feim?</h3>
+  <h3 class="sub" id="a3-ro">3.2. Exemple complet: la roda punxada</h3>
+  <p class="txt">Una bicicleta fa setmanes que no s'empra i la roda és desinflada. Seguiu els nou passos:</p>
+  <div class="gfot"><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-roda.webp" alt="Roda de bicicleta desinflada (imatge creada amb IA)" width="900" height="600"><figcaption><b>1 i 2. Problema i símptomes.</b> La roda no té aire i, si s'infla, el torna a perdre</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-fuita.webp" alt="Cambra dins aigua amb bombolles (imatge creada amb IA)" width="900" height="600"><figcaption><b>4 i 5. Comprovació.</b> Les bombolles indiquen el punt exacte de la fuita</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-pegat.webp" alt="Pegat damunt la cambra (imatge creada amb IA)" width="900" height="600"><figcaption><b>7. Reparació.</b> El pegat s'aferra a la goma neta, seca i polida</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-roda-be.webp" alt="Roda inflada devora una manxa (imatge creada amb IA)" width="900" height="600"><figcaption><b>8. Prova.</b> S'infla i es comprova, una estona després, que manté la pressió</figcaption></figure></div>
+  <table class="taula apila"><thead><tr><th scope="col">Pas</th><th scope="col">Què feim i què en deduïm</th></tr></thead><tbody>
+    <tr><td class="tip">3. Causes possibles</td><td data-c="Què feim i què en deduïm">La vàlvula està mal tancada; la cambra té un forat; hi ha un objecte clavat a la coberta; la coberta està tallada.</td></tr>
+    <tr><td class="tip">4. Comprovacions</td><td data-c="Què feim i què en deduïm">Primer mullam la vàlvula: si no hi surten bombolles, no és ella. Després miram la coberta per fora. Només llavors desmuntam la roda, treim la cambra i la posam dins aigua.</td></tr>
+    <tr><td class="tip">5. Avaria</td><td data-c="Què feim i què en deduïm">La cambra té un forat petit. Miram al mateix punt de la coberta i hi trobam una espina.</td></tr>
+    <tr><td class="tip">6. Solució</td><td data-c="Què feim i què en deduïm">Un pegat, perquè el forat és petit. Si fos un tall llarg, canviaríem la cambra.</td></tr>
+    <tr><td class="tip">7. Reparació</td><td data-c="Què feim i què en deduïm">Treim l'espina. Netejam i polim la goma, hi posam la cola, esperam i pitjam el pegat.</td></tr>
+    <tr><td class="tip">9. Avaluació</td><td data-c="Què feim i què en deduïm">Si no haguéssim tret l'espina, la roda s'hauria tornat a punxar. <b>Reparar l'efecte no basta: s'ha d'eliminar la causa.</b></td></tr></tbody></table>
+
+  <h3 class="sub" id="a3-se">3.3. Seguretat abans de desmuntar</h3>
+  <ol class="claus"><li><b>Llevau les piles</b> i guardau-les a part.</li><li><b>Ulleres de protecció</b> per tallar, foradar o fer palanca, i cabells recollits.</li><li><b>L'eina adequada</b>: un tornavís de la mida justa, mai un ganivet.</li><li><b>Peça fermada</b> al caragol de banc abans de serrar o foradar.</li><li><b>Si hi ha una bateria</b> aferrada, inflada o foradada, no la toqueu i avisau el professorat.</li></ol>
+
+  <h3 class="sub" id="a3-de">3.4. Desmuntar per poder tornar a muntar</h3>
+  <p class="txt">Desmuntar no és rompre. Si seguiu un ordre, entendreu com funciona l'objecte i podreu desfer el camí. Feis una <b>foto abans de cada pas</b>, guardau els caragols en una safata en l'ordre en què surten i anotau de cada peça el material i la funció.</p>
+  <div class="gfot" style="grid-template-columns:minmax(0,620px)"><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-desmuntatge.webp" alt="Llistons, muntants i caragols ordenats damunt un tauler (imatge creada amb IA)" width="900" height="600"><figcaption>Peces d'una caixa desmuntada, ordenades per mides. Així es veu de seguida què es pot aprofitar</figcaption></figure></div>
+  <p class="txt">Abans de fer força, mirau <b>com estan unides</b> les peces. Les unions desmuntables es poden desfer sense rompre res; les fixes, no.</p>
+  <table class="taula apila"><thead><tr><th scope="col">Unió</th><th scope="col">Tipus</th><th scope="col">Com es desfà?</th><th scope="col">Eina</th></tr></thead><tbody>
+    <tr><td class="tip">Caragol</td><td data-c="Tipus">Desmuntable</td><td data-c="Com es desfà?">Girant a l'esquerra, amb el tornavís ben encaixat</td><td data-c="Eina">Tornavís pla o d'estrella</td></tr>
+    <tr><td class="tip">Pern i femella</td><td data-c="Tipus">Desmuntable</td><td data-c="Com es desfà?">Aguantant un costat i girant l'altre</td><td data-c="Eina">Dues claus fixes</td></tr>
+    <tr><td class="tip">Clip de plàstic</td><td data-c="Tipus">Desmuntable, si no és vell</td><td data-c="Com es desfà?">Pitjant la pestanya i obrint a poc a poc</td><td data-c="Eina">Palanca de plàstic</td></tr>
+    <tr><td class="tip">Clau</td><td data-c="Tipus">Es pot treure, però fa malbé la fusta</td><td data-c="Com es desfà?">Fent palanca amb un tac de fusta davall</td><td data-c="Eina">Martell d'orella o estenalles</td></tr>
+    <tr><td class="tip">Cola</td><td data-c="Tipus">Fixa</td><td data-c="Com es desfà?">Normalment es romp la peça</td><td data-c="Eina">Consultau el professorat</td></tr>
+    <tr><td class="tip">Rebló o soldadura</td><td data-c="Tipus">Fixa</td><td data-c="Com es desfà?">S'ha de destruir la unió: només si és imprescindible</td><td data-c="Eina">Consultau el professorat</td></tr></tbody></table>
+  <p class="nota">El tipus d'unió us dona informació per a la fitxa: un objecte amb caragols normals es pot reparar amb facilitat; un d'encolat, no.</p>
+
+  <h3 class="sub" id="a3-qu">3.5. Decidir què en feim</h3>
   <p class="txt">Responeu les preguntes pensant en el vostre objecte. El resultat és una proposta: l'última paraula la té el grup.</p>
   <div class="lab" id="labQue">
     <div class="esc net"><svg id="svgQue" viewBox="0 0 480 330" role="img" aria-label="Camí de decisió per a l'objecte"></svg></div>
@@ -911,22 +1017,23 @@ sub,sup{font-size:72%;line-height:0}
     </div>
   </div>
 
-  <h3 class="sub" id="a3-di" style="margin-top:22px">3.4. El disseny, en un full</h3>
+  <h3 class="sub" id="a3-di" style="margin-top:22px">3.6. El disseny, en un full</h3>
   <p class="txt">Teniu <b>una sessió de taller</b> per fer-ho. Per això el disseny ha de ser senzill i ha de quedar clar abans d'agafar cap eina.</p>
+  <div class="grid2 foto-txt"><div><p class="txt">Un <b>esbós</b> es dibuixa a mà alçada, però ha de respectar les proporcions. Hi heu de poder llegir les mides principals i com s'uneixen les peces. Si una altra persona no el pot construir sense demanar-vos res, hi falta informació.</p></div><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-esbos.webp" alt="Esbós a llapis d'un portaeines de fusta amb nansa (imatge creada amb IA)" width="900" height="600"><figcaption>Esbós d'un portaeines. Quines mides hi afegiríeu?</figcaption></figure></div>
   <ol class="claus"><li><b>Esbós</b> amb les mides principals i el nom de les peces.</li><li><b>Llista de materials</b>: què aprofitam de l'objecte i què hi afegim, millor si també és reutilitzat.</li><li><b>Passos</b> en ordre, amb l'eina i la persona responsable.</li><li><b>Prova</b>: com sabrem que ha quedat bé?</li></ol>
   <table class="taula apila"><thead><tr><th scope="col">Objecte</th><th scope="col">Reparació</th><th scope="col">Nou ús</th></tr></thead><tbody>
     <tr><td class="tip">Paraigües romput</td><td data-c="Reparació">Reforçar una barnilla amb filferro.</td><td data-c="Nou ús">Bossa impermeable amb la tela.</td></tr>
     <tr><td class="tip">Joguina de piles</td><td data-c="Reparació">Netejar els contactes i tornar a soldar un cable.</td><td data-c="Nou ús">Ventilador petit amb el motor.</td></tr>
     <tr><td class="tip">Rellotge de paret</td><td data-c="Reparació">Canviar la maquinària de pila.</td><td data-c="Nou ús">Rellotge nou amb una altra base.</td></tr>
     <tr><td class="tip">Calaix de fusta</td><td data-c="Reparació">Encolar i reforçar les unions.</td><td data-c="Nou ús">Prestatge o organitzador d'eines.</td></tr></tbody></table>
-  <div data-exs="e3:1-9" data-apt="3"></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>El diagnòstic va abans del desmuntatge i comença per les comprovacions més senzilles.</li><li>Una comprovació negativa també serveix: descarta una causa.</li><li>S'ha d'eliminar la causa de l'avaria, no només l'efecte.</li><li>Les unions desmuntables permeten reparar; les fixes ho dificulten.</li></ul></div></div><div data-exs="e3:1-9" data-apt="3"></div>
   <div data-feina="a3"></div>
   <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
 
 <section class="vista" id="v-a4" data-vista="a4" hidden>
   <h2 class="sec"><span class="num">4.</span> <b>Reparar</b> i presentar</h2>
-  <div class="tind"><a href="#a4-ta"><b>4.1</b>La sessió de taller</a><a href="#a4-re"><b>4.2</b>Els residus</a><a href="#a4-pr"><b>4.3</b>L'abans i el després</a><a href="#a4-co"><b>4.4</b>Compartir-ho</a></div>
+  <div class="tind"><a href="#a4-ta"><b>4.1</b>La sessió de taller</a><a href="#a4-ca"><b>4.2</b>De caixa a portaeines</a><a href="#a4-qu"><b>4.3</b>Prova i qualitat</a><a href="#a4-re"><b>4.4</b>Els residus</a><a href="#a4-pr"><b>4.5</b>L'abans i el després</a><a href="#a4-co"><b>4.6</b>Compartir-ho</a></div>
   <h3 class="sub" id="a4-ta">4.1. La sessió de taller</h3>
   <p class="txt">Els 55 minuts passen aviat. Aquest repartiment és orientatiu:</p>
   <table class="taula apila"><thead><tr><th scope="col">Temps</th><th scope="col">Què feis?</th></tr></thead><tbody>
@@ -936,7 +1043,23 @@ sub,sup{font-size:72%;line-height:0}
     <tr><td class="tip">10 min</td><td data-c="Què feis?">Classificau els residus i deixau el taller net.</td></tr></tbody></table>
   <p class="nota"><b>I si no surt?</b> Una reparació que no funciona també es pot presentar bé: explicau què heu provat, què heu descobert i què faríeu d'una altra manera.</p>
 
-  <h3 class="sub" id="a4-re">4.2. On va cada residu?</h3>
+  <h3 class="sub" id="a4-ca">4.2. Exemple complet: de caixa vella a portaeines</h3>
+  <p class="txt">Reparar torna l'objecte a la seva funció; <b>transformar</b> li'n dona una de nova. Aquesta caixa es podia haver reparat clavant-hi el llistó, però ningú no la necessitava com a caixa. El taller, en canvi, necessitava ordenar el material.</p>
+  <div class="gfot cinc"><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-caixa-abans.webp" alt="Caixa de fusta vella amb un llistó desclavat (imatge creada amb IA)" width="900" height="600"><figcaption><b>Abans.</b> La fusta és sana; un llistó s'ha desclavat i la pintura està gastada</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-desmuntatge.webp" alt="Peces de la caixa ordenades (imatge creada amb IA)" width="900" height="600"><figcaption><b>Desmuntar.</b> Es classifiquen les peces i es descarten les corcades o clivellades</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-esbos.webp" alt="Esbós a llapis del portaeines (imatge creada amb IA)" width="900" height="600"><figcaption><b>Dissenyar.</b> Laterals més alts, una barra i tres compartiments</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-muntatge.webp" alt="Alumna amb ulleres que colla un caragol a la caixa (imatge creada amb IA)" width="900" height="600"><figcaption><b>Muntar.</b> Ulleres, peça fermada amb un serjant i tornavís de la mida justa</figcaption></figure><figure class="ifig cob"><img loading="lazy" src="unitat-segona-vida/n-caixa-despres.webp" alt="Portaeines acabat amb pinzells, regles i llapis (imatge creada amb IA)" width="900" height="600"><figcaption><b>Després.</b> Organitzador de material amb nansa</figcaption></figure></div>
+  <p class="txt">Comparau l'esbós amb el resultat: el dibuix té els costats tancats i l'objecte acabat conserva els <b>llistons</b> de la caixa. Durant la construcció es va veure que aprofitar-los estalviava fusta nova. Canviar el pla no és un error, si es pot explicar per què.</p>
+  <p class="txt">S'han aprofitat els llistons i els muntants. S'hi han afegit la barra, els separadors i caragols nous. Com més petita sigui aquesta segona llista, més sentit té la transformació.</p>
+
+  <h3 class="sub" id="a4-qu">4.3. Prova i control de qualitat</h3>
+  <p class="txt">Una feina no està acabada quan s'acaba el temps, sinó quan compleix el que s'havia previst. Abans de fer la foto final, comprovau aquests cinc punts:</p>
+  <table class="taula apila"><thead><tr><th scope="col">Criteri</th><th scope="col">Com es comprova?</th><th scope="col">Al portaeines</th></tr></thead><tbody>
+    <tr><td class="tip">Funciona</td><td data-c="Com es comprova?">S'empra com s'emprarà de veritat</td><td data-c="Al portaeines">S'omple i es trasllada per la nansa</td></tr>
+    <tr><td class="tip">És resistent</td><td data-c="Com es comprova?">Es carrega una mica més del previst, a poc a poc i a prop de terra</td><td data-c="Al portaeines">Si ha de dur 3 kg, es prova amb 4</td></tr>
+    <tr><td class="tip">És segur</td><td data-c="Com es comprova?">Es passa un drap i s'hi cerquen puntes, estelles i caragols que surtin</td><td data-c="Al portaeines">Si el drap s'enganxa, falta polir</td></tr>
+    <tr><td class="tip">És estable</td><td data-c="Com es comprova?">Es posa damunt una superfície plana</td><td data-c="Al portaeines">No balla ni bolca amb un costat buit</td></tr>
+    <tr><td class="tip">Està ben acabat</td><td data-c="Com es comprova?">Es mira de prop i de lluny</td><td data-c="Al portaeines">Peces alineades i cola neta</td></tr></tbody></table>
+  <p class="txt">Si un punt falla, encara sou a temps de corregir-lo. Si no hi ha temps, anotau-ho: serà una millora per a la presentació.</p>
+
+  <h3 class="sub" id="a4-re">4.4. On va cada residu?</h3>
   <p class="txt">Encara que aprofiteu molt, sempre queda alguna cosa. Triau on va cada peça:</p>
   <div class="full1" id="labRes">
     <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Classificau les restes</p>
@@ -948,7 +1071,7 @@ sub,sup{font-size:72%;line-height:0}
   </div>
   <p class="mini">Les normes de recollida poden canviar segons el municipi. En cas de dubte, consultau la del vostre.</p>
 
-  <h3 class="sub" id="a4-pr">4.3. L'abans i el després</h3>
+  <h3 class="sub" id="a4-pr">4.5. L'abans i el després</h3>
   <p class="txt">La presentació és <b>breu</b> i hi parla tothom. Aquest ordre funciona bé:</p>
   <ol class="claus"><li><b>L'objecte</b>: què era i per què s'havia descartat.</li><li><b>El que hem descobert</b> en analitzar-lo i desmuntar-lo.</li><li><b>El que hem fet</b>: les decisions, les eines i una dificultat.</li><li><b>L'abans i el després</b>, amb les fotos o amb l'objecte a la mà.</li><li><b>Què hem evitat llençar</b> i què milloraríem.</li></ol>
   <div class="full1">
@@ -957,9 +1080,9 @@ sub,sup{font-size:72%;line-height:0}
     <div class="fila" style="margin:0"><button type="button" class="boto prim" id="regB">🎲 Una altra pregunta</button></div>
   </div>
 
-  <h3 class="sub" id="a4-co">4.4. Compartir el que sabeu</h3>
+  <h3 class="sub" id="a4-co">4.6. Compartir el que sabeu</h3>
   <p class="txt">Arreu del món hi ha <b>cafès de reparació</b>, on persones voluntàries ajuden els altres a arreglar objectes, i webs on tothom pot publicar guies. Si la vostra reparació ha sortit bé, amb quatre fotos i quatre frases ja en teniu una.</p>
-  <div data-exs="e4:1-9" data-apt="4"></div>
+  <div class="targ resu"><h4>Resum de l'apartat</h4><div class="cos"><ul class="txt"><li>Reparar recupera la funció; transformar en crea una de nova.</li><li>L'acabat es comprova amb proves, no a ull.</li><li>El que no s'aprofita s'ha de separar per materials.</li><li>Una bona presentació explica decisions i dificultats.</li></ul></div></div><div data-exs="e4:1-9" data-apt="4"></div>
   <div data-feina="a4"></div>
   <div class="segapt" data-ant="a3" data-seg="glossari"></div>
 </section>
@@ -1019,25 +1142,28 @@ const SV = {
 
 
 const EX = {
-  e1: {nom: 'Per què ho llençam?', l: [
-    {n: 1, e: "<p>Digues quin tipus d'obsolescència hi ha en cada cas.</p><ol><li>Un mòbil que funciona, però que ja no rep actualitzacions.</li><li>Unes sabatilles en bon estat que ja no estan de moda.</li><li>Uns auriculars amb la bateria esgotada que no es poden obrir.</li></ol>", r: 'a) tecnològica ; b) percebuda ; c) funcional'},
+  e1: {nom: "L'obsolescència i la reparació", l: [
+    {n: 1, e: "<p>Digues quin tipus d'obsolescència hi ha en cada cas.</p><ol><li>Un mòbil que funciona, però que ja no rep actualitzacions.</li><li>Unes sabatilles en bon estat que ja no estan de moda.</li><li>Una motxilla en bon estat on ja no caben els llibres i l'ordinador que hi heu de dur.</li><li>Una llanterna que no encén perquè té un contacte brut.</li></ol>", r: "a) tecnològica ; b) percebuda ; c) funcional ; d) no és obsolescència: és una avaria"},
     {n: 2, e: "<p>Reparar una motxilla costa 12 € i durarà 3 anys més. Una de nova costa 45 € i durarà 5 anys.</p><ol><li>Quin és el cost anual de cada opció?</li><li>Quina surt més a compte?</li></ol>", r: 'a) reparar: 4 €/any ; comprar: 9 €/any ; b) reparar-la'},
     {n: 3, e: "<p>Uns altaveus nous costen 40 € i duraran 4 anys. Si els reparau, duraran 2 anys més. Quin és el preu màxim que pagaries per la reparació perquè el cost anual no sigui més alt?</p>", r: '40 : 4 = 10 €/any ; 10 × 2 = 20 €'},
     {n: 4, e: "<p>Ordena aquestes accions de la més recomanable a la menys: reciclar una cadira, reparar-la, dur-la a l'abocador, no comprar-ne una que no fa falta.</p>", r: "no comprar-ne una que no fa falta ; reparar-la ; reciclar-la ; dur-la a l'abocador"},
     {n: 5, e: "<p>Una bombeta durava 2000 hores i el càrtel Phoebus la va limitar a 1000. Si l'encenem 4 hores cada dia, quants dies dura en cada cas? Què hi guanyava el fabricant?</p>", r: '2000 : 4 = 500 dies ; 1000 : 4 = 250 dies. En venia el doble'},
-    {n: 6, e: "<p>Cerca a ca teva un objecte amb una pista d'obsolescència programada. Quina pista és? Com el redissenyaries perquè durés més?</p>", r: "resposta oberta. Per exemple: uns auriculars sense fils amb la bateria aferrada. Hi posaria una tapa amb caragols i una bateria estàndard"},
+    {n: 6, e: "<p>Cerca a ca teva un objecte amb un indici d'obsolescència programada. Quin indici és? Quines altres explicacions pot tenir? Com el redissenyaries perquè durés més?</p>", r: "resposta oberta. Per exemple: uns auriculars sense fils amb la bateria aferrada. Pot ser per fer-los més petits o per dificultar-ne la reparació. Hi posaria una tapa amb caragols i una bateria estàndard"},
   ]},
   e2: {nom: 'Analitzar un producte', l: [
     {n: 1, e: "<p>Relaciona cada frase amb un dels sis aspectes de l'anàlisi.</p><ol><li>«Abans anava amb corda i ara, amb pila.»</li><li>«Els botons són massa petits per a persones amb poca mobilitat a les mans.»</li><li>«És d'alumini perquè pesi poc.»</li><li>«Serveix per saber l'hora d'una ullada.»</li></ol>", r: 'a) evolució ; b) valoració ètica i inclusiva ; c) materials ; d) necessitat'},
     {n: 2, e: "<p>A quina etapa del mercat diries que es troba cada producte? Justifica-ho.</p><ol><li>El reproductor de DVD.</li><li>La nevera.</li></ol>", r: "a) declivi: se'n venen cada vegada menys, perquè hi ha altres maneres de veure pel·lícules ; b) maduresa: gairebé totes les cases en tenen i les vendes són estables"},
     {n: 3, e: "<p>Quines etapes del cicle de vida ens estalviam quan reparam una cadira en lloc de comprar-ne una de nova?</p>", r: "l'obtenció de matèries primeres, la fabricació i el transport de la cadira nova. La reparació en pot necessitar una part petita, per la cola o els caragols"},
     {n: 4, e: "<p>Millora aquesta frase d'una fitxa: «Està fet de plàstic perquè és bo».</p>", r: "resposta oberta. Per exemple: la carcassa és de plàstic perquè pesa poc, aïlla de l'electricitat i es pot emmotllar amb formes complexes"},
+    {n: 5, e: "<p>Digues quin tipus d'anàlisi hi ha darrere de cada observació: formal, funcional, tècnica, econòmica o ambiental i social.</p><ol><li>«La carcassa té una línia fina que indica que es va fer amb un motlle.»</li><li>«Reparar-la costa 4 € i una de nova, 15.»</li><li>«La vora arrodonida evita que es clavi a la mà.»</li></ol>", r: 'a) tècnica ; b) econòmica ; c) formal o funcional: explica la forma i també per a què serveix'},
   ]},
-  e3: {nom: 'Desmuntar i dissenyar', l: [
+  e3: {nom: 'Diagnosticar i dissenyar', l: [
     {n: 1, e: "<p>Ordena els passos: treure els caragols, llevar les piles, identificar les peces, fer una foto.</p>", r: 'fer una foto ; llevar les piles ; treure els caragols, amb una foto a cada pas ; identificar les peces'},
     {n: 2, e: "<p>Una llanterna no encén. Escriu tres comprovacions, de la més senzilla a la més complicada.</p>", r: 'resposta oberta. Per exemple: provar amb piles noves i ben posades ; mirar si els contactes estan bruts o rovellats i netejar-los ; comprovar amb el polímetre la continuïtat dels cables i de l\'interruptor'},
     {n: 3, e: "<p>Voleu fer un prestatge amb un calaix de 40 cm d'amplada. Hi heu de posar 2 separadors verticals de 1 cm de gruix, a la mateixa distància. L'amplada interior és de 38 cm. Quant fa cada espai?</p>", r: '38 − 2 = 36 cm ; 36 : 3 = 12 cm'},
     {n: 4, e: "<p>Un grup vol obrir un microones vell per aprofitar-ne el motor. Què els diries?</p>", r: "que no ho facin mai. És un aparell de xarxa i pot guardar energia perillosa fins i tot desendollat. S'ha de dur a la deixalleria"},
+    {n: 5, e: "<p>Un ventilador de piles no gira. Has comprovat que les piles són noves i que els contactes estan nets. Quines dues causes has descartat? Quines dues mires ara?</p>", r: "descartades: piles gastades i contactes bruts. Ara, per exemple: l'interruptor i els cables del motor. Si l'eix està embossat amb cabells o pols, també pot ser la causa"},
+    {n: 6, e: "<p>Per què convé cercar l'espina a la coberta abans de tornar a muntar la roda?</p>", r: "perquè, si hi queda, tornarà a foradar la cambra. El pegat repara l'efecte, però no elimina la causa"},
   ]},
   e4: {nom: 'Reparar i presentar', l: [
     {n: 1, e: "<p>L'objecte pesava 850 g. N'heu reutilitzat 680 g. Quin percentatge heu aprofitat? Quants grams són residu?</p>", r: '80 % ; 170 g'},
@@ -1048,10 +1174,10 @@ const EX = {
 
 Object.values(EX).forEach(b => b.l.forEach(x => { x.e = x.e.replace(/(\d) (kWh|kW|kg|km|cm|m|g|L|W|h|°C|%|€)(?![\wàèéíòóú])/g, '$1\u00a0$2'); }));
 
-const CAMI = [['a1', 'Per què ho llençam?', 'Obsolescència programada i tria'], ['a2', 'Analitzar un producte', 'Sis preguntes i la teva fitxa'], ['a3', 'Desmuntar i dissenyar', "Seguretat, avaria i esbós"], ['a4', 'Reparar i presentar', 'Taller, residus i presentació']];
+const CAMI = [['a1', "L'obsolescència i la reparació", "Causes, indicis i cost d'ús"], ['a2', 'Analitzar un producte', 'Sis preguntes i la teva fitxa'], ['a3', 'Diagnosticar i dissenyar', "Avaria, seguretat i esbós"], ['a4', 'Reparar i presentar', 'Taller, residus i presentació']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'glossari', 'documents', 'avaluacio'];
-const TITOL = {inici: 'Portada', a1: '1. Per què ho llençam?', a2: '2. Analitzar un producte', a3: '3. Desmuntar i dissenyar', a4: '4. Reparar i presentar', glossari: 'Glossari visual', documents: 'Documents', avaluacio: 'Avaluació'};
+const TITOL = {inici: 'Portada', a1: "1. Obsolescència i reparació", a2: '2. Analitzar un producte', a3: '3. Diagnosticar i dissenyar', a4: '4. Reparar i presentar', glossari: 'Glossari visual', documents: 'Documents', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
@@ -1132,7 +1258,7 @@ const check = l => l.map(([ok, t]) => `<p class="${ok ? 'si' : 'no'}">${ok ? '�
 const FEINA = {
   a1: ["Tenim l'objecte i permís per obrir-lo", 'No es connecta a la xarxa elèctrica', "Sabem per què s'havia descartat", 'Hem decidit qui el du a classe'],
   a2: ['He respost les sis preguntes', "He consultat almenys dues fonts i les he anotat", 'He explicat per què té aquests materials', 'He pensat qui no el pot emprar bé'],
-  a3: ["Tenim la foto de l'«abans»", 'Hem identificat les peces i els materials', "L'esbós té les mides principals", 'Cada pas té una eina i una persona'],
+  a3: ["Tenim la foto de l'«abans» i el diagnòstic", 'Hem identificat les peces i els materials', "L'esbós té les mides principals", 'Cada pas té una eina i una persona'],
   a4: ["Hem provat el resultat", 'Tenim la foto del «després»', 'Hem classificat els residus', 'Tothom sap quina part explica'],
 };
 $$('[data-feina]').forEach(d => {
@@ -1154,7 +1280,8 @@ function explora(p, R, dib) {
 
 /* ---------- 1. Casos d'obsolescència ---------- */
 (() => {
-  const O = ['Sí, sembla a posta', 'Depèn, fa falta saber més', 'No, és normal'];
+  const O = ['Sí, hi ha proves', 'Falten dades', 'No, és desgast o bon disseny'];
+  const COMP = ["Els documents de l'acord i les multes que s'imposaren.", "Quants quilòmetres s'han fet i quant duren unes sabatilles semblants.", 'Si es ven la bateria i què costa el canvi.', "Quanta tinta queda i què diu el fabricant.", 'Si els recanvis encara es venen.', "Quants anys d'actualitzacions s'anunciaven."];
   const Q = [
     ['Uns fabricants acorden multar qui faci bombetes que durin més de 1000 hores.', 0, "És el càrtel Phoebus. Hi havia un acord escrit i multes: la intenció és clara, encara que ells la justificassin per la qualitat de la llum."],
     ["Unes sabatilles de córrer perden la sola després de dos anys d'emprar-les cada dia.", 2, 'Tot es gasta amb l\'ús. Seria diferent si es rompessin al cap de poques setmanes.'],
@@ -1165,7 +1292,7 @@ function explora(p, R, dib) {
   ];
   let k = 0;
   const pinta = () => { $('#obsQ').textContent = Q[k][0]; $('#obsS').textContent = `Cas ${k + 1} de ${Q.length}`; $('#obsR').hidden = true; $$('#obsB button').forEach(b => b.setAttribute('aria-pressed', 'false')); };
-  $('#obsB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; premut($$('#obsB button'), b); const ok = +b.dataset.v === Q[k][1]; $('#obsR').hidden = false; $('#obsR').innerHTML = `<b>${ok ? 'Hi estam d\'acord.' : `Nosaltres diríem: «${O[Q[k][1]].toLowerCase()}».`}</b> ${Q[k][2]}`; });
+  $('#obsB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; premut($$('#obsB button'), b); const ok = +b.dataset.v === Q[k][1]; $('#obsR').hidden = false; $('#obsR').innerHTML = `<b>${ok ? 'Hi estam d\'acord.' : `Nosaltres diríem: «${O[Q[k][1]].toLowerCase()}».`}</b> ${Q[k][2]}<br><b>Què hauríeu de comprovar:</b> ${COMP[k]}`; });
   $('#obsN').addEventListener('click', () => { k = (k + 1) % Q.length; pinta(); }); pinta();
 })();
 
@@ -1176,9 +1303,9 @@ const ESC = [
   ['Reutilitzar', "L'objecte sencer té un altre propietari o un altre ús, amb pocs canvis.", 'Exemple: un pot de vidre que serveix per guardar caragols.'],
   ['Transformar', "Se n'aprofiten les peces o el material per fer-ne un objecte nou.", "Exemple: una bossa feta amb la tela d'un paraigües."],
   ['Reciclar', "L'objecte es destrueix i se'n recupera el material.", "Exemple: fondre una llauna per fer-ne alumini nou. Fa falta energia, però molta menys que per partir del mineral."],
-  ['Eliminar', "Es crema o es du a un abocador. És l'última opció.", 'El material es perd. Com a màxim, se\'n recupera una part de l\'energia.'],
+  ['Valoritzar', "Es crema el rebuig i s'aprofita la calor per produir electricitat.", "A Mallorca, el rebuig que no es pot reciclar va a la planta de Son Reus. Se'n recupera energia, però el material es perd."], ['Eliminar', "Es du a un abocador. És l'última opció.", "No se'n recupera res."],
 ];
-explora('esc', ESC, k => ESC.map((r, i) => { const y = 16 + i * 51, w = 430 - i * 50; return `<g data-i="${i}" style="cursor:pointer">${rc(24, y, w, 43, i === k ? '#ffd966' : ['#6aa84f', '#93c47d', '#b6d7a8', '#fff2cc', '#f4cccc', '#e06666'][i], '#000', i === k ? 4.5 : 2.5)}${SV.t(40, y + 28, `${i + 1}. ${r[0]}`, {a: 'start', fs: 18})}</g>`; }).join('') + fl(462, 312, 462, 26, VD, 7));
+explora('esc', ESC, k => ESC.map((r, i) => { const y = 12 + i * 45, w = 430 - i * 42; return `<g data-i="${i}" style="cursor:pointer">${rc(24, y, w, 38, i === k ? '#ffd966' : ['#6aa84f', '#93c47d', '#b6d7a8', '#d9ead3', '#fff2cc', '#f4cccc', '#e06666'][i], '#000', i === k ? 4.5 : 2.5)}${SV.t(40, y + 25, `${i + 1}. ${r[0]}`, {a: 'start', fs: 18})}</g>`; }).join('') + fl(462, 312, 462, 26, VD, 7));
 
 /* ---------- 1. Reparar o comprar ---------- */
 llisca(['#coR', '#coA', '#coN', '#coB'], () => {
@@ -1210,6 +1337,41 @@ explora('cor', COR, k => { const X = [30, 116, 202, 288, 374, 460]; return rc(X[
   $('#fitZ').addEventListener('click', () => { if (!confirm("Vols esborrar tot l'esborrany?")) return; T.forEach(t => { t.value = ''; }); desa('fitxa', []); pinta(); });
   $('#fitK').addEventListener('click', async () => { try { await navigator.clipboard.writeText(C.map(([q], i) => `${q}: ${T[i].value.trim()}`).join('\n')); $('#fitKo').textContent = '✔ Copiat. Aferra-ho al document.'; } catch (e) { $('#fitKo').textContent = "No s'ha pogut copiar en aquest navegador."; } });
   pinta();
+})();
+
+/* ---------- 3. Diagnòstic ---------- */
+(() => {
+  /* cas: nom, problema, [causa, comprovació, minuts, negatiu, positiu] */
+  const D = [
+    ['Llanterna', 'Una llanterna de piles no encén. El LED i la carcassa es veuen sencers per fora.', [
+      ['Les piles estan gastades', 'Posar-hi piles noves, ben orientades', 1, 'Continua sense encendre: les piles no eren el problema.', 'Encén! Les piles estaven gastades.'],
+      ['Un contacte està brut o corroït', 'Mirar els contactes i netejar-los', 3, 'Els contactes estan nets i brillants.', 'Hi havia una crosta blanca. Un cop neta, encén.'],
+      ["L'interruptor està romput", "Mesurar la continuïtat de l'interruptor, sense piles", 6, 'El polímetre marca continuïtat quan està tancat: va bé.', "No hi ha continuïtat ni obert ni tancat: l'interruptor està romput."],
+      ['El LED s\'ha fus', 'Desmuntar el capçal i provar el LED a part', 12, 'El LED fa llum: no era ell.', 'El LED no fa llum: s\'ha de canviar.']]],
+    ['Bicicleta', "La roda davantera perd l'aire en unes hores. S'infla bé, però l'endemà torna a ser plana.", [
+      ['La vàlvula no tanca bé', 'Mullar la vàlvula i mirar si fa bombolles', 1, 'No hi ha bombolles: la vàlvula tanca bé.', "Hi surten bombolles: s'ha de collar o canviar l'obús."],
+      ['La coberta té un tall gros', 'Mirar tota la coberta per fora', 2, 'La coberta no té cap tall.', 'Hi ha un tall que deixa sortir la cambra: s\'ha de canviar la coberta.'],
+      ['Hi ha una espina clavada', 'Passar un drap per dins la coberta', 9, 'El drap no s\'enganxa enlloc.', "El drap s'enganxa: hi ha una espina que ha foradat la cambra. S'ha de treure i posar-hi un pegat."],
+      ['La cambra té un porus', 'Treure la cambra i posar-la dins aigua', 12, 'No fa bombolles.', 'Un raig de bombolles marca el porus: un pegat ho resol.']]]];
+  let c = 0, av = 0, hip = -1, fets = [], fi = false;
+  const nova = () => { let n; do n = Math.floor(Math.random() * 4); while (n === av); av = n; hip = -1; fets = []; fi = false; pinta('Triau primer una hipòtesi.'); };
+  const temps = () => fets.reduce((s, i) => s + D[c][2][i][2], 0);
+  const pinta = msg => {
+    const P = D[c][2];
+    $('#dgC').innerHTML = D.map((d, i) => `<button type="button" class="boto" data-c="${i}" aria-pressed="${i === c}">${d[0]}</button>`).join('');
+    $('#dgQ').textContent = D[c][1];
+    $('#dgH').innerHTML = P.map((p, i) => `<button type="button" data-h="${i}" aria-pressed="${i === hip}" class="${fets.includes(i) ? (i === av ? 'si' : 'no') : ''}" ${fets.length ? 'disabled' : ''}>${p[0]}</button>`).join('');
+    $('#dgP').innerHTML = P.map((p, i) => `<button type="button" data-p="${i}" ${hip < 0 || fets.includes(i) || fi ? 'disabled' : ''}>${p[1]}<small>${p[2]} min${fets.includes(i) ? ' - feta' : ''}</small></button>`).join('');
+    $('#dgR').innerHTML = msg; $('#dgR').className = 'nota' + (fi ? ' ok' : ''); $('#dgT').textContent = `Temps: ${temps()} min`;
+  };
+  $('#dgC').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { c = +b.dataset.c; nova(); } });
+  $('#dgH').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { hip = +b.dataset.h; pinta('Ara triau una comprovació. Quina és més ràpida? Quina no obliga a desmuntar?'); } });
+  $('#dgP').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.p, p = D[c][2][i]; fets.push(i); fi = i === av;
+    const ordre = D[c][2].slice(0, av + 1).reduce((s, x) => s + x[2], 0), t = temps();
+    pinta(fi ? `${p[4]} Heu trobat la causa en ${plural(t, 'minut', 'minuts')}. ${hip === av ? 'La vostra hipòtesi era bona.' : 'No era la vostra primera hipòtesi, però les comprovacions us hi han duit.'} ${t < ordre ? 'Aquesta vegada heu encertat aviat; no sempre passa.' : t > ordre ? `Començant pel més ràpid n'hauria bastat amb ${plural(ordre, 'minut', 'minuts')}.` : 'Heu seguit l\'ordre de més senzill a més complicat.'}` : `${p[3]} Causa descartada. Què comprovau ara?`);
+  });
+  $('#dgN').addEventListener('click', nova); nova();
 })();
 
 /* ---------- 3. Camí de l'objecte ---------- */
@@ -1266,7 +1428,7 @@ explora('cor', COR, k => { const X = [30, 116, 202, 288, 374, 460]; return rc(X[
 (() => {
   const cx = (x, y, f, t) => `<path d="M${x} ${y}h40v34h-40z" fill="${f}" stroke="#000" stroke-width="3"/>` + (t ? SV.t(x + 20, y + 24, t, {fs: 18}) : '');
   $('#glos').innerHTML = [
-    ['Obsolescència', "Procés pel qual deixam d'emprar un producte, encara que pugui funcionar.", 'a1-ob', '<circle cx="70" cy="42" r="26" fill="#fff" stroke="#000" stroke-width="3"/><path d="M70 24v18l12 8" fill="none" stroke="#000" stroke-width="4"/>' + fl(106, 42, 146, 42, '#c00', 6) + '<path d="M154 24h28l-4 46h-20zM150 22h36" fill="#d9d9d9" stroke="#000" stroke-width="3"/>'],
+    ['Obsolescència', "Pèrdua d'utilitat d'un producte per causes que no són una avaria concreta.", 'a1-ob', '<circle cx="70" cy="42" r="26" fill="#fff" stroke="#000" stroke-width="3"/><path d="M70 24v18l12 8" fill="none" stroke="#000" stroke-width="4"/>' + fl(106, 42, 146, 42, '#c00', 6) + '<path d="M154 24h28l-4 46h-20zM150 22h36" fill="#d9d9d9" stroke="#000" stroke-width="3"/>'],
     ['Obsolescència programada', "Dissenyar un producte a posta perquè duri menys del que podria.", 'a1-pg', '<path d="M70 58q-22-14-16-34 8-18 28-18t28 18q6 20-16 34z" fill="#fff2cc" stroke="#000" stroke-width="3"/><path d="M70 60h24v14H70z" fill="#bdbdbd" stroke="#000" stroke-width="3"/>' + SV.t(146, 38, '1000 h', {fs: 18, c: '#c00'}) + '<path d="M118 48H174" stroke="#c00" stroke-width="4"/>'],
     ['Reparar', 'Arreglar un objecte perquè torni a fer la seva funció.', 'a1-or', cx(30, 26, '#f4cccc', '✘') + fl(80, 43, 120, 43, '#38761d', 6) + cx(130, 26, '#d9ead3', '✔')],
     ['Transformar', "Fer un objecte nou amb les peces o el material d'un altre.", 'a1-or', cx(26, 26, '#9fc5e8') + fl(76, 43, 116, 43, '#38761d', 6) + '<path d="M128 66l24-46 24 46z" fill="#9fc5e8" stroke="#000" stroke-width="3"/>'],
@@ -1274,7 +1436,7 @@ explora('cor', COR, k => { const X = [30, 116, 202, 288, 374, 460]; return rc(X[
     ['Demanda', "Quantitat d'un producte que la gent vol comprar.", 'a2-pr', [40, 76, 112, 148].map((x, i) => `<path d="M${x} ${64 - i * 14}h22V74h-22z" fill="#ea9999" stroke="#000" stroke-width="3"/>`).join('') + '<path d="M24 74H184" stroke="#000" stroke-width="3"/>'],
     ['Cicle de vida', "Etapes d'un producte, des de les matèries primeres fins que es descarta.", 'a2-ci', '<circle cx="100" cy="42" r="28" fill="none" stroke="#38761d" stroke-width="6"/>' + [[100, 14], [128, 42], [100, 70], [72, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#ffd966" stroke="#000" stroke-width="3"/>`).join('')],
     ['Declivi', "Etapa en què les vendes d'un producte baixen.", 'a2-ve', '<path d="M30 8V74H180" fill="none" stroke="#000" stroke-width="3"/><path d="M34 20Q90 14 116 34T174 66" fill="none" stroke="#c00" stroke-width="5"/>'],
-    ['Diagnosi', "Recerca de la causa d'una avaria, pas a pas.", 'a3-de', '<path d="M50 24h70v38H50z" fill="#d9d9d9" stroke="#000" stroke-width="3"/><circle cx="116" cy="44" r="20" fill="#fff" fill-opacity=".8" stroke="#c00" stroke-width="5"/><path d="M130 58l18 18" stroke="#c00" stroke-width="7"/>'],
+    ['Diagnosi', "Recerca de la causa d'una avaria, pas a pas.", 'a3-dg', '<path d="M50 24h70v38H50z" fill="#d9d9d9" stroke="#000" stroke-width="3"/><circle cx="116" cy="44" r="20" fill="#fff" fill-opacity=".8" stroke="#c00" stroke-width="5"/><path d="M130 58l18 18" stroke="#c00" stroke-width="7"/>'],
     ['Esbós', "Dibuix ràpid a mà alçada, amb les mides principals.", 'a3-di', '<path d="M60 12h80v62H60z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M76 56V32h40v24z" fill="none" stroke="#595959" stroke-width="3" stroke-dasharray="7 3"/><path d="M76 64H116" stroke="#c00" stroke-width="3"/>'],
     ['Deixalleria', "Lloc on es duen els residus que no van als contenidors del carrer.", 'a4-re', '<path d="M20 74H180" stroke="#000" stroke-width="3"/>' + ['#bdbdbd', '#6fa8dc', '#93c47d'].map((c, i) => `<path d="M${30 + i * 50} 36h40l-4 38h-32z" fill="${c}" stroke="#000" stroke-width="3"/>`).join('')],
   ].map(([t, d, a, s]) => `<div class="targ"><h4>${t}</h4><svg viewBox="0 0 200 84" aria-hidden="true">${s}</svg><div class="cos"><p>${d}</p><p><a href="#${a}">Ves a l'apartat</a></p></div></div>`).join('');
