@@ -1,0 +1,97 @@
+/* Menú lateral amb les fotos dels apartats. Llegeix els enllaços de .nav i de .tind, i les fotos cap-<vista>.jpg.
+   Ús, després de lib/unitat.js: <script src="../lib/menu-unitat.js" data-fotos="unitat-nom/"></script> */
+(() => {
+  const NAV = document.querySelector('.nav'), B = document.body; if (!NAV) return;
+  const FOTOS = document.currentScript.dataset.fotos || 'unitat-secure-the-egg/', CLAU = 's4-menu-tancat';
+  const TX = c => { const k = c.cloneNode(true); k.querySelectorAll('.nn,.emo,b').forEach(x => x.remove()); return k.textContent.trim(); };
+  const items = [...NAV.querySelectorAll('a[data-v]')].map(a => ({v: a.dataset.v, n: a.querySelector('.nn')?.textContent || '', e: a.querySelector('.emoc')?.textContent || '', t: TX(a), subs: [...document.querySelectorAll(`#v-${a.dataset.v} .tind a`)].map(s => ({h: s.getAttribute('href'), n: s.querySelector('b')?.textContent || '', t: TX(s)}))}));
+  const apart = items.filter(i => i.n), extra = items.filter(i => !i.n && i.v !== 'inici');
+  const udp = (document.querySelector('.capu .strong')?.textContent.match(/UdP\s*\d+/) || [''])[0];
+  const titol = document.querySelector('#v-inici .sec .tit, #v-inici .sec')?.innerHTML || 'Portada';
+
+  const css = document.createElement('style');
+  css.textContent = `
+  .nav{display:none!important}
+  .lm{position:fixed;inset:0 auto 0 0;width:306px;z-index:45;background:#900;color:#fff;font:300 18px/1.15 var(--font);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column}
+  .lm::-webkit-scrollbar{display:none}.lm *{box-sizing:border-box}.lm a{color:inherit;text-decoration:none}.lm ul{list-style:none;margin:0;padding:0}
+  .lm a:focus-visible,.lm button:focus-visible{outline:3px solid #fff2cc;outline-offset:-4px}
+  .lm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+  .lm .por{position:relative;flex:none;display:flex;align-items:flex-end;height:172px;padding:0 18px 14px;overflow:hidden;font-size:27px;line-height:1.04}
+  .lm .por::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(153,0,0,0) 15%,rgba(153,0,0,.72) 62%,#900)}
+  .lm .por span{position:relative;z-index:1;text-shadow:0 1px 8px rgba(80,0,0,.55)}.lm .por b{display:block;font-weight:700}.lm .por small{display:table;margin:0 0 8px;padding:4px 10px;background:var(--t);color:#900;font-size:17px;font-weight:700;line-height:1.1;text-shadow:none}
+  .lm .tanca{position:absolute;right:8px;top:8px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(80,0,0,.62);color:#fff;font:300 27px/38px var(--font);cursor:pointer}.lm .tanca:hover{background:#fff;color:#900}
+  .lm .ap{flex:1 0 auto;display:flex;flex-direction:column;gap:4px;padding:0 0 4px}
+  .lm .ap li{flex:1 0 auto;display:flex;flex-direction:column}
+  .lm .ap li{transition:margin .42s var(--ob)}.lm{--ob:cubic-bezier(.22,.9,.3,1)}
+  .lm .ap li>a{position:relative;flex:1 0 auto;min-height:58px;display:flex;align-items:center;gap:15px;padding:0 18px;overflow:hidden;border-left:0 solid #fff;transition:min-height .42s var(--ob),border-left-width .3s,padding .42s var(--ob)}
+  .lm .ap li>a::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;background:linear-gradient(rgba(153,0,0,0) 12%,rgba(130,0,0,.88) 88%);transition:opacity .42s}
+  .lm .ap li>a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#900 20%,rgba(153,0,0,.82) 48%,rgba(153,0,0,.18) 100%);transition:opacity .42s}
+  .lm .ap .n,.lm .ap .t{position:relative;z-index:2;transition:font-size .42s var(--ob),transform .42s var(--ob)}.lm .ap .n{width:25px;font-size:35px;line-height:1;text-align:center}.lm .ap .t{font-size:20px;text-shadow:0 1px 5px rgba(80,0,0,.5)}
+  .lm .ap li>a:hover img,.lm .por:hover img{transform:scale(1.07)}.lm .ap li:not(.on)>a:hover::after{opacity:.8}.lm .ap li:not(.on)>a:hover .t{font-weight:700}
+  .lm .ap li.on{margin:4px 0}
+  .lm .ap li.on>a{min-height:118px;border-left-width:8px;padding-left:14px}
+  .lm .ap li.on>a::after{opacity:0}.lm .ap li.on>a::before{opacity:1}.lm .ap li.on>a .n,.lm .ap li.on>a .t{transform:translateY(24px)}.lm .ap li.on>a img{animation:lmz 1.1s var(--ob)}@keyframes lmz{from{transform:scale(1.28)}}
+  .lm .ap li.on .n{font-size:50px;font-weight:700;width:auto}.lm .ap li.on .t{font-size:26px;font-weight:700}
+  .lm .sb{display:grid;grid-template-rows:0fr;flex:none;visibility:hidden;background:#fff;color:#000;border-left:8px solid var(--s);transition:grid-template-rows .42s var(--ob),visibility .42s}.lm .sb>div{overflow:hidden;min-height:0}.lm .sb a:first-child{margin-top:7px}.lm .sb a:last-child{margin-bottom:7px}
+  .lm .on .sb{grid-template-rows:1fr;visibility:visible}.lm .on .sb a{animation:lme .4s var(--ob) backwards;animation-delay:calc(.1s + var(--i)*.045s)}@keyframes lme{from{opacity:0;transform:translateX(-22px)}}
+  .vista.entra>.capfoto{animation:vcap .5s cubic-bezier(.22,.9,.3,1)}.vista.entra>.capfoto img{animation:vim .9s cubic-bezier(.22,.9,.3,1)}.vista.entra>:not(.capfoto){animation:vcos .5s .08s cubic-bezier(.22,.9,.3,1) backwards}.capfoto{overflow:hidden}
+  @keyframes vcap{from{opacity:0;transform:translateX(-36px)}}@keyframes vim{from{transform:scale(1.14)}}@keyframes vcos{from{opacity:0;transform:translateY(20px)}}
+  .lm .sb a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;padding:6px 14px;font-size:16px}.lm .sb a b{font-weight:700;color:var(--s)}
+  .lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
+  .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#900;padding:4px 8px 10px}
+  .lm .ex a{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px;font-size:16px}.lm .ex a i{font-style:normal;font-size:19px}
+  .lm .ex a:hover{background:#b30000}.lm .ex a[aria-current]{background:#fff;color:#900;font-weight:700}
+  .obm{position:fixed;left:0;top:18px;z-index:44;display:none;align-items:center;gap:12px;min-height:52px;padding:0 18px 0 16px;border:0;background:#900;color:#fff;font:700 17px var(--font);cursor:pointer}.obm:hover{background:var(--s)}
+  .obm i,.lmb .m i{width:22px;height:16px;background:linear-gradient(currentColor 0 2px,transparent 2px 7px,currentColor 7px 9px,transparent 9px 14px,currentColor 14px)}
+  .lmb{display:none}
+  @media(min-width:1000px){
+    body{padding-left:306px!important}html{scroll-padding-top:18px!important}.tind{display:none}
+    .lmc .lm{display:none}.lmc .obm{display:flex}body.lmc{padding-left:0!important}.lmc .tind{display:flex}
+  }
+  @media(max-width:999px){
+    .lmb{display:block;position:sticky;top:0;z-index:40}
+    .lmb button{position:relative;display:flex;align-items:center;gap:14px;width:100%;height:62px;padding:0 18px;border:0;background:#900;color:#fff;font:700 21px var(--font);text-align:left;cursor:pointer;overflow:hidden}
+    .lmb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lmb button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#900 25%,rgba(153,0,0,.75) 60%,rgba(153,0,0,.45))}
+    .lmb span{position:relative;z-index:1}.lmb .q{font-size:36px;font-weight:300}.lmb .q:empty{display:none}.lmb .m{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:300}
+    .lm{width:min(306px,88vw);transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s}
+    .lmo .lm{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}html{scroll-padding-top:76px!important}
+  }
+  @media(prefers-reduced-motion:reduce){.lm,.lm *,.lm *::before,.lm *::after,.vista.entra>*,.vista.entra img{transition:none!important;animation:none!important}}
+  @media print{.lm,.lmb,.obm{display:none!important}body{padding:0!important}}`;
+  document.head.append(css);
+
+  const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
+  const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
+  lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú">×</button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
+  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
+  <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}"><i aria-hidden="true">${i.e}</i>${i.t}</a>`).join('')}</div>`;
+  const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
+  const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.innerHTML = '<i></i>Menú';
+  B.prepend(lm, barra, obre);
+  const bb = barra.firstChild, ampla = () => innerWidth >= 1000;
+  const calaix = si => { B.classList.toggle('lmo', si); bb.setAttribute('aria-expanded', si); };
+  const amaga = si => { B.classList.toggle('lmc', si); try { localStorage.setItem(CLAU, si ? '1' : ''); } catch (e) { /* sense emmagatzematge */ } };
+  try { if (localStorage.getItem(CLAU)) B.classList.add('lmc'); } catch (e) { /* sense emmagatzematge */ }
+  lm.querySelector('.tanca').addEventListener('click', () => ampla() ? amaga(true) : calaix(false)); obre.addEventListener('click', () => amaga(false)); bb.addEventListener('click', () => calaix(true));
+  lm.addEventListener('click', e => { if (e.target.closest('a')) calaix(false); });
+  document.addEventListener('click', e => { if (B.classList.contains('lmo') && !lm.contains(e.target) && !barra.contains(e.target)) calaix(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
+
+  function llegint() {
+    const L = [...lm.querySelectorAll('.on .sb a')]; let k = 0;
+    L.forEach((a, i) => { const t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top < innerHeight * .3) k = i; });
+    L.forEach((a, i) => a.classList.toggle('ara', i === k));
+  }
+  let vista = null, rellotge = 0;
+  function ara() {
+    const a = NAV.querySelector('a[aria-current=page]'), v = a ? a.dataset.v : 'inici', i = items.find(x => x.v === v) || items[0];
+    lm.querySelectorAll('[data-v]').forEach(e => { const on = e.dataset.v === v, l = e.matches('a') ? e : e.firstChild; e.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); });
+    bb.querySelector('img').src = `${FOTOS}cap-${i.n ? v : 'inici'}.jpg`; bb.querySelector('.q').textContent = i.n; bb.querySelector('.nm').textContent = i.t;
+    if (vista !== null && vista !== v) { const w = document.getElementById('v-' + v); document.querySelectorAll('.vista.entra').forEach(x => x.classList.remove('entra')); if (w) { w.classList.add('entra'); setTimeout(() => w.classList.remove('entra'), 1000); } }
+    clearTimeout(rellotge); rellotge = setTimeout(() => { const p = lm.querySelector('li.on'); if (p) { const t = p.getBoundingClientRect(), m = lm.getBoundingClientRect(); if (t.top < m.top || t.bottom > m.bottom) lm.scrollBy({top: t.top - m.top - 64, behavior: 'smooth'}); } else if (v === 'inici') lm.scrollTo({top: 0, behavior: 'smooth'}); }, vista === null ? 0 : 460);
+    vista = v;
+    llegint();
+  }
+  let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; llegint(); }); }, {passive: true});
+  addEventListener('hashchange', () => setTimeout(ara, 0)); ara();
+})();

@@ -77,10 +77,10 @@
     '.pc-btn:hover{background:var(--pc-c);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}' +
     '.pc-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}' +
     '.pc-btn:focus-visible{outline:3px solid var(--pc-c);outline-offset:3px}' +
-    '.pc-casa{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#1f1f1f;transition:color .15s,background .15s}' +
-    '.pc-casa svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.pc-casa{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 16px 0 12px;border-radius:24px;color:#1f1f1f;text-decoration:none;white-space:nowrap;font:300 17px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;transition:color .15s,background .15s}' +
+    '.pc-casa b{font-weight:700}.pc-casa svg{display:block;flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '.pc-casa:hover,.pc-casa:focus-visible{color:var(--pc-c);background:var(--pc-t)}.pc-casa:focus-visible{outline:3px solid var(--pc-c);outline-offset:2px}' +
-    '@media (max-width:560px){.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
+    '@media (max-width:560px){.pc-casa{font-size:15px;gap:7px;padding:0 10px 0 8px}.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
     '@media print{.pc-barra,.pc-sola{display:none!important}}' +
     ':fullscreen{background:#fff;overflow:auto}';
   doc.head.appendChild(css);
@@ -107,8 +107,7 @@
     var inici = boto('a', '🏠', 'Inici');
     if (nomesInici) { /* A les unitats, icona de línia com les de la portada */
       inici.className = 'pc-casa';
-      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.750 21v-6.500h4.500V21"/></svg>';
-      inici.setAttribute('aria-label', 'Inici');
+      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.750 21v-6.500h4.500V21"/></svg><span>Torna a l\'<b>inici</b></span>';
     }
     inici.href = portal;
     inici.title = opcions.portal ? 'Torna a totes les unitats' : 'Torna a la pàgina inicial dels simuladors';
