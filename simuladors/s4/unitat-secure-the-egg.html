@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UdP 1 - Missió Secure The Egg! (S4)</title>
-<meta name="description" content="Unitat interactiva de 4t d'ESO: com es fa un projecte de taller, del procés de disseny a l'exposició oral, amb el projecte Secure The Egg!">
+<meta name="description" content="Unitat interactiva de 4t d'ESO: com es fa un projecte de taller, del procés tecnològic a l'exposició oral, amb el projecte Secure The Egg!">
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
 <script src="../lib/katex/katex.min.js"></script>
 <style>
@@ -668,7 +668,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
-  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Entendre</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Introducció</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Investigar</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Representar</a></li>
   <li><a href="#a4" data-v="a4"><b class="nn">4</b> Organitzar</a></li>
@@ -710,7 +710,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 
 <!-- 1 -->
 <section class="vista" id="v-a1" data-vista="a1" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Entendre</b> el projecte i el procés de disseny</h2></div>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Introducció</b> al projecte</h2></div>
   <div class="tind"><a href="#a1-mi"><b>1.1</b>La missió</a><a href="#a1-fa"><b>1.2</b>Les fases</a><a href="#a1-id"><b>1.3</b>Tenir idees</a><a href="#a1-ma"><b>1.4</b>Triar la millor</a></div>
   <h3 class="sub" id="a1-mi">1.1. La missió</h3>
   <div class="dosimg">
@@ -731,8 +731,8 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     <figure class="ifig omple"><img loading="lazy" decoding="async" src="unitat-secure-the-egg/f-caiguda.jpg" alt="Dispositiu amb un ou que cau per l'atri d'un institut mentre l'alumnat mira" width="687" height="1024"><figcaption>La prova final: tots els equips, des de la mateixa altura</figcaption></figure>
   </div>
 
-  <h3 class="sub" id="a1-fa">1.2. Les fases del procés de disseny</h3>
-  <p class="txt">El <b>procés de disseny</b>, o procés tecnològic, és el conjunt de passos ordenats que ens duen del problema a la solució. És un procés <b>iteratiu</b>, és a dir, els passos es poden repetir. Si l'ou es romp a la primera prova, no hem fracassat: ara sabem quina part falla. Tornam al disseny, la canviam i ho provam una altra vegada. Clica cada fase per veure què s'hi fa:</p>
+  <h3 class="sub" id="a1-fa">1.2. Les fases del procés tecnològic</h3>
+  <p class="txt">El <b>procés tecnològic</b> és el conjunt de passos ordenats que ens duen del problema a la solució. És un procés <b>iteratiu</b>, és a dir, els passos es poden repetir. Si l'ou es romp a la primera prova, no hem fracassat: ara sabem quina part falla. Tornam al disseny, la canviam i ho provam una altra vegada. Clica cada fase per veure què s'hi fa:</p>
   <div class="lab" id="labFas">
     <div class="esc"><svg id="svgFas" viewBox="0 0 560 360" role="group" aria-label="Les sis fases del projecte"></svg></div>
     <div class="pan" id="fasOut" aria-live="polite"></div>
@@ -1406,11 +1406,11 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d});
 const eur = x => (+x).toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
 
-const CAMI = [['a1', 'Entendre', 'El projecte, les fases i com triar el disseny'], ['a2', 'Investigar', 'Els conceptes i la vostra recerca'], ['a3', 'Representar', 'Plànols: vistes, escala i cotes'], ['a4', 'Organitzar', 'Rols, acords, Gantt i Kanban'], ['a5', 'Construir', 'Full de processos, seguretat i proves'], ['a6', 'Pressupostar', 'Quant costa i com es calcula'], ['a7', 'Documentar', 'La memòria tècnica, apartat per apartat'], ['a8', 'Difondre', 'Infografia, presentació i exposició oral']];
+const CAMI = [['a1', 'Introducció', 'El projecte, les fases i com triar el disseny'], ['a2', 'Investigar', 'Els conceptes i la vostra recerca'], ['a3', 'Representar', 'Plànols: vistes, escala i cotes'], ['a4', 'Organitzar', 'Rols, acords, Gantt i Kanban'], ['a5', 'Construir', 'Full de processos, seguretat i proves'], ['a6', 'Pressupostar', 'Quant costa i com es calcula'], ['a7', 'Documentar', 'La memòria tècnica, apartat per apartat'], ['a8', 'Difondre', 'Infografia, presentació i exposició oral']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'mes', 'glossari', 'documents', 'avaluacio'];
-const TITOL = {inici: 'Portada', a1: '1. Entendre', a2: '2. Investigar', a3: '3. Representar', a4: '4. Organitzar', a5: '5. Construir', a6: '6. Pressupostar', a7: '7. Documentar', a8: '8. Difondre', mes: 'Per anar més enllà', glossari: 'Glossari visual', documents: 'Documents', avaluacio: 'Avaluació'};
+const TITOL = {inici: 'Portada', a1: '1. Introducció', a2: '2. Investigar', a3: '3. Representar', a4: '4. Organitzar', a5: '5. Construir', a6: '6. Pressupostar', a7: '7. Documentar', a8: '8. Difondre', mes: 'Per anar més enllà', glossari: 'Glossari visual', documents: 'Documents', avaluacio: 'Avaluació'};
 
 /* ---------- Navegació ---------- */
 function mostra() {
