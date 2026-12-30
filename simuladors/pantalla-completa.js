@@ -111,7 +111,7 @@
     var inici = boto('a', '🏠', 'Inici');
     if (nomesInici) { /* A les unitats, icona de línia com les de la portada */
       inici.className = 'pc-casa';
-      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="teu" d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.500 21v-7h5v7"/><g class="porta"><path d="M9.500 14h5v7h-5z" fill="currentColor"/></g></svg><span>Torna a l\'<b>inici</b></span>';
+      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="teu" d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.500 21v-7h5v7"/><g class="porta"><path d="M9.500 14h5v7h-5z" fill="currentColor"/></g></svg><span>Totes les <b>unitats</b></span>';
     }
     inici.href = portal;
     inici.title = opcions.portal ? 'Torna a totes les unitats' : 'Torna a la pàgina inicial dels simuladors';
