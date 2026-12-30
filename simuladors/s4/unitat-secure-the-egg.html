@@ -693,6 +693,8 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 @media(max-width:900px){.tria3{grid-template-columns:minmax(0,1fr)}.tria3>div:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;margin:0 0 0 -13px;border:13px solid transparent;border-bottom:0;border-top:14px solid var(--s)}}
 .mx h5{margin:4px 0 0;font-size:17px;font-weight:700}
 .mxp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mxp label{background:#fff;padding:9px 12px 5px;border-top:7px solid var(--k)}
+.mxp input{appearance:none;background:none}.mxp input::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--k) var(--v),#e2e2e2 var(--v))}.mxp input::-moz-range-track{height:10px;background:linear-gradient(90deg,var(--k) var(--v),#e2e2e2 var(--v))}
+.mxp input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-6px;border:3px solid #000;border-radius:50%;background:var(--k)}.mxp input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border:3px solid #000;border-radius:50%;background:var(--k)}
 .mxi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mxi fieldset{margin:0;min-width:0;border:3px solid transparent;background:#fff;padding:10px 12px 12px;display:grid;gap:9px;align-content:start}
 .mxi .cp{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px;font-weight:700}.mxi .cp em{font-style:normal;font-size:14px;padding:2px 8px;background:var(--ok-t);color:var(--ok)}.mxi .cp em:empty{display:none}
 .mxi .fl{display:grid;gap:3px;font-size:14.500px}.mxi .fl>span:first-child::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--k)}
@@ -1670,13 +1672,13 @@ function guiat(root, P, dib) {
   const D = ['Idea A', 'Idea B', 'Idea C'];
   const C = [['Protecció de l\'ou', 5, [3, 5, 4], '#f0776c'], ['Lleugeresa', 3, [5, 3, 2], '#fbcf4b'], ['Facilitat de construcció', 2, [3, 2, 5], '#6bb8ea'], ['Sostenibilitat', 3, [2, 4, 2], '#b79bea']];
   const ok = [true, true, false];
-  $('#mxP').innerHTML = C.map((c, i) => `<label class="lliscador" style="--k:${c[3]}">${c[0]}<input type="range" min="1" max="5" value="${c[1]}" data-p="${i}" style="accent-color:${c[3]}"><output></output></label>`).join('');
+  $('#mxP').innerHTML = C.map((c, i) => `<label class="lliscador" style="--k:${c[3]}">${c[0]}<input type="range" min="1" max="5" value="${c[1]}" data-p="${i}"><output></output></label>`).join('');
   $('#mxI').innerHTML = D.map((d, j) => `<fieldset aria-label="${d}"><div class="cp"><b>${d}</b><em></em></div>${C.map((c, i) => `<div class="fl" style="--k:${c[3]}"><span>${c[0]}</span><span class="pt5" role="radiogroup" aria-label="${c[0]}, ${d}">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="mx${i}${j}" value="${n}" data-v="${i},${j}"${n === c[2][j] ? ' checked' : ''}>${n}</label>`).join('')}</span></div>`).join('')}<label class="co"><input type="checkbox" data-o="${j}"${ok[j] ? ' checked' : ''}> Compleix totes les condicions</label></fieldset>`).join('');
   $('#mxR').innerHTML = D.map(d => `<div><span>${d}</span><span class="bb" aria-hidden="true">${C.map(c => `<i style="--k:${c[3]}"></i>`).join('')}</span><output></output></div>`).join('');
   function pinta() {
     const T = D.map((_, j) => C.reduce((s, c) => s + c[1] * c[2][j], 0)), val = T.filter((_, j) => ok[j]), mx = val.length ? Math.max(...val) : -1;
     const g = D.filter((_, j) => ok[j] && T[j] === mx), fora = D.filter((_, j) => !ok[j]), MX = C.reduce((s, c) => s + c[1] * 5, 0);
-    $$('#mxP output').forEach((o, i) => { o.textContent = C[i][1]; });
+    $$('#mxP output').forEach((o, i) => { o.textContent = C[i][1]; o.previousElementSibling.style.setProperty('--v', (C[i][1] - 1) * 25 + '%'); });
     $$('#mxI fieldset').forEach((f, j) => {
       const w = ok[j] && T[j] === mx; f.className = !ok[j] ? 'fora' : w ? 'guanya' : ''; f.querySelector('em').textContent = !ok[j] ? 'Descartada' : w ? (g.length > 1 ? 'Empat' : '🏆 Guanya') : '';
       f.querySelectorAll('.pt5').forEach((r, i) => [...r.children].forEach((l, n) => l.classList.toggle('p', n < C[i][2][j])));
