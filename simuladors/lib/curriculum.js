@@ -163,6 +163,38 @@
         D2: [["Aplicació de sistemes i tecnologies eficients que optimitzin l'ús d'energia en la construcció i funcionament dels espais o habitatges.", 'a4']]
       }
     },
+    'segona-vida': {
+      ca: ['2.1', '2.2', '3.2', '6.1'],
+      sb: {
+        A1: [["Tècniques d'ideació clàssiques: pluja d'idees, anàlisi d'objectes, veig-pens-em deman, capells per pensar, debat, role-playing… entre d'altres.", 'a2 a3']],
+        A2: [
+          ["Cicle de vida d'un producte.", 'a2'],
+          ['Etapes del cicle: desenvolupament, introducció, creixement, maduresa i declivi.', 'a2'],
+          ["Objectiu de l'anàlisi del cicle de vida d'un producte.", 'a2']
+        ],
+        A3: [['Fabricació manual i mecànica.', 'a3 a4']],
+        A4: [['Presentació i difusió del projecte. Elements, tècniques i eines.', 'a4']],
+        D1: [["Creació de productes que integrin l'ecodisseny, facilitant-ne la reparació, reutilització i el reciclatge.", 'a1 a3 a4']]
+      }
+    },
+    'gegant-de-vidre': {
+      ca: ['1.1', '3.2', '5.1', '6.1', '6.2', '6.3'],
+      sb: {
+        A1: [
+          ["Estratègies de gestió de projectes col·laboratius que incentivin la participació, l'aportació d'idees i el repartiment de rols.", 'a1 a4'],
+          ["Estudi de necessitats del centre, locals, regionals, etc. Plantejament de projectes col·laboratius o cooperatius.", 'a4']
+        ],
+        A4: [["Habilitats comunicatives com l'ús d'una entonació adequada, gestió del temps, adaptació del discurs a l'audiència, i l'ús d'un llenguatge inclusiu, evitant estereotips sexistes i promovent la igualtat.", 'a6']],
+        C2: [['Introducció a la intel·ligència artificial: aplicacions bàsiques.', 'a6']],
+        D1: [['Sostenibilitat i accessibilitat en la selecció de materials i disseny de processos, de productes i sistemes tecnològics.', 'a2 a3']],
+        D2: [["Aplicació de sistemes i tecnologies eficients que optimitzin l'ús d'energia en la construcció i funcionament dels espais o habitatges.", 'a2 a5']],
+        D3: [["Ús eficient i responsable de recursos energètics i materials, per minimitzar l'impacte ambiental i promoure solucions com els transports nets (elèctrics, híbrids, etc.) i el foment del transport públic o altres alternatives sostenibles.", 'a3']],
+        D4: [
+          ['Col·laboració en projectes tecnològics a través de plataformes obertes, on qualsevol persona pot contribuir, compartir coneixements i desenvolupar solucions.', 'a4'],
+          ["Aplicació dels coneixements tecnològics en activitats de voluntariat per millorar la comunitat, com ara l'ensenyament de competències digitals o la creació de solucions tecnològiques que responguin a necessitats socials (Objectius de Desenvolupament Sostenible).", 'a4']
+        ]
+      }
+    },
     'ciutats-segle-xxi': {
       ca: ['3.2', '6.2', '6.3'],
       sb: {D3: [
@@ -330,6 +362,41 @@
         ["Anàlisi d'un producte, en una pàgina", "La necessitat que resol, el cicle de vida, l'impacte i una millora.", 'En parella', '2.1']
       ]
     },
+    'segona-vida': {
+      dem: {
+        '2.1': "Analitzar un producte real: per què existeix, com ha evolucionat i què en passa quan es descarta.",
+        '2.2': "Reparar o transformar l'objecte amb les eines i els materials adequats.",
+        '3.2': "Presentar l'abans i el després amb claredat i un llenguatge inclusiu.",
+        '6.1': "Allargar la vida dels objectes, reduir els residus i treballar amb seguretat."
+      },
+      act: [
+        ["Fitxa d'anàlisi del producte", "La necessitat, la demanda, l'evolució, els materials, la fi de vida i la valoració.", 'Individual', '2.1',
+          {pes: 40, ico: '🔍', fas: "Analitzes l'objecte que ha triat el grup i justifiques cada resposta amb motius i fonts.", mira: 'a1 a2', rub: 'fitxa'}],
+        ['Projecte «Una segona vida»', "El disseny, el resultat, l'ús de les eines i la reducció de residus.", 'En equip', '2.2 6.1',
+          {pes: 40, ico: '🔧', fas: "Reparau o transformau l'objecte segons el vostre disseny.", mira: 'a3 a4', rub: 'projecte'}],
+        ['Presentació i feina personal', "L'exposició oral, les respostes i l'aportació al grup.", 'Individual', '2.2 3.2 6.1',
+          {pes: 20, ico: '🎤', fas: "Expliques la teva part de l'abans i el després, i respons les preguntes.", mira: 'a4', rub: 'individual'}]
+      ]
+    },
+    'gegant-de-vidre': {
+      dem: {
+        '1.1': "Observar un edifici real i el seu entorn, i idear una proposta que aporti valor a la ciutat.",
+        '3.2': "Defensar l'oferta amb claredat, dins del temps i amb un llenguatge inclusiu.",
+        '5.1': "Fer servir el full de càlcul, els mapes digitals i la IA per resoldre el pla.",
+        '6.1': "Aplicar criteris de sostenibilitat i accessibilitat a les decisions.",
+        '6.2': "Analitzar els beneficis de l'arquitectura bioclimàtica i del transport ecològic.",
+        '6.3': "Valorar com una comunitat oberta o el voluntariat poden donar vida a l'edifici."
+      },
+      act: [
+        ["Oferta de l'empresa", "La diagnosi, els usos, les mesures, el pressupost i les normes.", 'En equip', '1.1 5.1 6.1 6.2 6.3',
+          {pes: 40, ico: '🏢', fas: "Presentau una oferta curta amb les cinc parts, damunt un alçat i una vista aèria, i amb el full de càlcul.", mira: 'a2 a3 a4 a5', rub: 'oferta'}],
+        ['Informe individual i defensa oral', "La justificació de la teva part, amb dades, i com la defenses davant el ple.", 'Individual', '3.2 6.1',
+          {pes: 30, ico: '🎤', fas: "L'informe val un 15 % i la defensa, un altre 15 %. Expliques què has decidit com a responsable i respons les preguntes dels regidors i regidores.", mira: 'a6', rub: 'defensa'}],
+        ['Qüestionari final', "Transport sostenible, arquitectura bioclimàtica i interpretació d'un pressupost.", 'Individual', '6.2',
+          {pes: 30, ico: '📝', fas: "Preguntes breus sobre la teoria i un pressupost senzill. Els exercicis de cada apartat t'hi preparen.", mira: 'a2 a3 a5'}]
+      ],
+      nota: "El resultat del concurs no modifica la nota de cap grup."
+    },
     'ciutats-segle-xxi': {
       dem: {
         '3.2': "Presentar una proposta per millorar la ciutat amb claredat i un llenguatge inclusiu.",
@@ -361,13 +428,13 @@
     const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
     const url = 'https://docs.google.com/document/d/';
     caixa.innerHTML = `<h3 class="sub">Com es calcula la nota?</h3>
-      <p class="txt">La nota surt de quatre parts.</p>
+      <p class="txt">La nota surt de ${['', 'una', 'dues', 'tres', 'quatre', 'cinc'][A.length]} parts.</p>
       <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
       <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
       <h3 class="sub">Què es valora a cada part?</h3>
       ${A.map((a, i) => `<details class="ap-part" id="ap-${i}"><summary><span class="ap-ico ap-s${i}" aria-hidden="true">${ic(a[4].ico)}</span><span class="ap-t"><b>${a[0]}</b><small>${ic(a[2] === 'En equip' ? '👥' : '👤')}${a[2]}</small></span><span class="ap-pes">${a[4].pes} %</span>${fletxa}</summary>
         <div class="ap-cos"><p>${a[4].fas}</p><p><b>T'hi ajuda:</b> ${a[4].mira.split(' ').map(v => `<a href="#${v}">${(document.querySelector(`.nav a[data-v=${v}]`)?.textContent || v.slice(1)).trim().replace(/^(\d)\s*/, '$1. ')}</a>`).join(', ')}.</p>${rubrica(a)}
-        <div class="fila"><a class="boto prim" target="_blank" rel="noopener" href="${url}${a[4].doc}/view">Obre la rúbrica</a><a class="boto" target="_blank" rel="noopener" href="${url}${a[4].doc}/export?format=pdf">PDF</a></div></div></details>`).join('')}
+        ${a[4].doc ? `<div class="fila"><a class="boto prim" target="_blank" rel="noopener" href="${url}${a[4].doc}/view">Obre la rúbrica</a><a class="boto" target="_blank" rel="noopener" href="${url}${a[4].doc}/export?format=pdf">PDF</a></div>` : ''}</div></details>`).join('')}
       ${av.nota ? `<p class="callout">${av.nota}</p>` : ''}
       <h3 class="sub">Concreció curricular</h3>
       <details class="ap-part"><summary><span class="ap-ico">${ic('🎯')}</span><span class="ap-t"><b>Criteris d'avaluació</b><small>${u.ca.map(c => 'CA ' + c).join('; ')}</small></span>${fletxa}</summary>
