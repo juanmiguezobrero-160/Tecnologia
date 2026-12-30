@@ -132,6 +132,11 @@
     const a = e.target.closest?.('.lm a,.cami a,.finals a'); if (!a) return; calaix(false); if (!ampla() || !a.hash || a.matches('.cas,.por')) return;
     B.classList.add('lmr', 'lmc'); setTimeout(() => B.classList.remove('lmr'), 500); if (!e.detail) obre.focus();
   });
+  /* També es tanca en clicar qualsevol part de la unitat; el que s'ha clicat no es mou de lloc */
+  document.addEventListener('click', e => {
+    const x = e.target; if (!ampla() || B.classList.contains('lmc') || !x.isConnected || x.closest('.lm,.obm,.obc,.cer,#acB,#acP') || !x.closest('.vista,.capu,.pc-fila,.llic-peu') && x !== B && x !== document.documentElement) return;
+    const y = x.getBoundingClientRect().top; B.classList.add('lmr', 'lmc'); scrollBy({top: x.getBoundingClientRect().top - y, behavior: 'instant'}); setTimeout(() => B.classList.remove('lmr'), 500);
+  });
   document.addEventListener('click', e => { if (B.classList.contains('lmo') && !lm.contains(e.target) && !barra.contains(e.target)) calaix(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') calaix(false); });
 
