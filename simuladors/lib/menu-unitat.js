@@ -37,7 +37,9 @@
   .vista.entra>.capfoto{animation:vcap .5s cubic-bezier(.22,.9,.3,1)}.vista.entra>.capfoto img{animation:vim .9s cubic-bezier(.22,.9,.3,1)}.vista.entra>:not(.capfoto){animation:vcos .5s .08s cubic-bezier(.22,.9,.3,1) backwards}.capfoto{overflow:hidden}
   @keyframes vcap{from{opacity:0;transform:translateX(-36px)}}@keyframes vim{from{transform:scale(1.14)}}@keyframes vcos{from{opacity:0;transform:translateY(20px)}}
   .lm .sb a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;padding:6px 14px;font-size:16px}.lm .sb a b{font-weight:700;color:var(--s)}
-  .lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
+  /* En passar-hi, negreta; el text ja té reservat el lloc i no es mou */
+  .lm .sb a span{display:grid}.lm .sb a i{grid-area:1/1;font-style:normal}.lm .sb a span::after{grid-area:1/1;content:attr(data-t);visibility:hidden;font-weight:700;pointer-events:none}
+  .lm .sb a:is(:hover,:focus-visible),.lm .ex a:is(:hover,:focus-visible){font-weight:700}.lm .sb a:hover{background:#fbe4e4}.lm .sb a.ara{background:var(--t);color:var(--c);font-weight:700}
   .lm .ex{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
   .lm .ex a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 6px;background:#fbe4e4;color:#900;font-size:15.500px;line-height:1.12;font-weight:700;text-wrap:balance;text-align:center;transition:background .2s,color .2s}
   .lm .ex svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.lm .ex a i{font-style:normal;font-size:21px}
@@ -114,7 +116,7 @@
   const foto = v => `<img src="${FOTOS}cap-${v}.jpg" alt="">`;
   const lm = document.createElement('nav'); lm.className = 'lm'; lm.id = 'lm'; lm.setAttribute('aria-label', 'Apartats de la unitat');
   lm.innerHTML = `<button type="button" class="tanca" aria-label="Amaga el menú" title="Amaga el menú"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 2.500l13 13M15.500 2.500l-13 13"/></svg></button><a class="por" href="#inici" data-v="inici">${foto('inici')}<span>${udp ? `<small>${udp}</small>` : ''}${titol}</span></a>
-  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}${s.n ? '.' : ''}</b><span>${s.t}</span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
+  <ul class="ap">${apart.map(i => `<li data-v="${i.v}"><a href="#${i.v}">${foto(i.v)}<span class="n">${i.n}</span><span class="t">${i.t}</span></a>${i.subs.length ? `<div class="sb"><div>${i.subs.map((s, k) => `<a href="${s.h}" style="--i:${k}"><b>${s.n}${s.n ? '.' : ''}</b><span data-t="${s.t.replace(/"/g, '&quot;')}"><i>${s.t}</i></span></a>`).join('')}</div></div>` : ''}</li>`).join('')}</ul>
   <div class="ex">${extra.map(i => `<a href="#${i.v}" data-v="${i.v}">${ICO[i.v] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i.v]}</svg>` : `<i aria-hidden="true">${i.e}</i>`}<span class="et">${i.t}</span></a>`).join('')}</div>`;
   const barra = document.createElement('div'); barra.className = 'lmb'; barra.innerHTML = `<button type="button" aria-controls="lm" aria-expanded="false"><img alt=""><span class="q"></span><span class="nm"></span><span class="m">Menú <i></i></span></button>`;
   const obre = document.createElement('button'); obre.type = 'button'; obre.className = 'obm'; obre.setAttribute('aria-label', 'Obre el menú'); obre.title = 'Obre el menú'; obre.innerHTML = '<img alt=""><i></i><span>Menú</span>';
