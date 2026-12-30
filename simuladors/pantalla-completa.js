@@ -74,22 +74,16 @@
     'cursor:pointer;box-shadow:3px 3px 0 #000;transition:transform .12s,box-shadow .12s,background .12s,color .12s;white-space:nowrap}' +
     '.pc-btn .pc-emo{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #000;background:#fff;' +
     'font-size:15px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}' +
-    '.pc-btn .pc-emo:has(svg){width:auto;height:auto;border:0;background:none}.pc-btn .pc-emo svg{display:block}.pc-btn .teulada{fill:var(--pc-c)}.pc-btn .porta{fill:var(--pc-t)}' +
-    '.pc-btn:hover .teulada{fill:var(--pc-t)}.pc-btn:hover .porta{fill:var(--pc-c)}' +
     '.pc-btn:hover{background:var(--pc-c);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}' +
     '.pc-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}' +
     '.pc-btn:focus-visible{outline:3px solid var(--pc-c);outline-offset:3px}' +
-    '@media (max-width:560px){.pc-btn .pc-emo svg{width:29px;height:27px}.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
+    '.pc-casa{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#1f1f1f;transition:color .15s,background .15s}' +
+    '.pc-casa svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.pc-casa:hover,.pc-casa:focus-visible{color:var(--pc-c);background:var(--pc-t)}.pc-casa:focus-visible{outline:3px solid var(--pc-c);outline-offset:2px}' +
+    '@media (max-width:560px){.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
     '@media print{.pc-barra,.pc-sola{display:none!important}}' +
     ':fullscreen{background:#fff;overflow:auto}';
   doc.head.appendChild(css);
-
-  /* Casa d'«Inici»: la teulada agafa el color del curs */
-  var CASA = '<svg viewBox="0 0 44 42" width="36" height="34" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' +
-    '<path d="M30 14V5h5v13" fill="#fff"/><path d="M8 20v18.500h28V20L22 8z" fill="#fff"/>' +
-    '<path class="teulada" d="M22 3.500L3 20l3.700 4.200L22 11l15.300 13.200L41 20z"/>' +
-    '<path d="M12.500 38.500V28a4.500 4.500 0 0 1 9 0v10.500z" class="porta"/><circle cx="18.600" cy="32.500" r=".7" fill="#000" stroke-width="1"/>' +
-    '<path d="M25.500 25.500h6.500v6.500h-6.500z" fill="#ffd966" stroke-width="2.200"/><path d="M28.750 25.500V32M25.500 28.750H32" stroke-width="1.300"/><path d="M4 38.500h36"/></svg>';
 
   function boto(tag, emo, text) {
     var b = doc.createElement(tag);
@@ -110,7 +104,12 @@
     barra.style.setProperty('--pc-c', c);
     barra.style.setProperty('--pc-t', t);
 
-    var inici = boto('a', CASA, 'Inici');
+    var inici = boto('a', '🏠', 'Inici');
+    if (nomesInici) { /* A les unitats, icona de línia com les de la portada */
+      inici.className = 'pc-casa';
+      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.750 21v-6.500h4.500V21"/></svg>';
+      inici.setAttribute('aria-label', 'Inici');
+    }
     inici.href = portal;
     inici.title = opcions.portal ? 'Torna a totes les unitats' : 'Torna a la pàgina inicial dels simuladors';
     inici.addEventListener('click', function () { if (esPantallaCompleta()) surt(); });
