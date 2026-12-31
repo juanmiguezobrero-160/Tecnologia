@@ -715,8 +715,12 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
 .frn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:20px 0 0}.frn>div:first-child{display:flex;flex-direction:column;gap:10px}.frn p{margin:0}.frn .targ svg{display:block;width:100%;height:auto;border-bottom:var(--bt) solid var(--ink)}.frn .targ{margin:0}
 @container (max-width:900px){.frn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.frn>div:first-child{grid-column:1/-1}}@container (max-width:480px){.frn{grid-template-columns:minmax(0,1fr)}}
 .targ:has(>svg.esf)>.mfoto{aspect-ratio:2/1;object-position:50% 58%}.targ>svg.esf{padding:4px 0}
-.tri3{display:none}@media screen and (max-width:700px){.triG{display:none!important}.tri3{display:grid;border:var(--bt) solid var(--ink);margin:14px 0}.tri3 svg{display:block;width:min(100%,280px);margin:auto}.tri3 svg+svg{border-top:1px solid #bbb}}
 .pdis{background:#fdf0f0;border-left:5px solid var(--s);padding:6px 9px;margin:9px 0 0}
+.ani{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:14px auto 16px}.ani>div{background:#fff;border:var(--bt) solid var(--ink);text-align:center;padding:7px 8px 8px}.ani h5{margin:0 0 2px;font-size:15px;font-weight:700}.ani svg{display:block;width:100%;max-width:220px;height:auto;margin:auto}.ani p{margin:3px 0 0;font-size:15px;font-weight:700;transition:opacity .25s}.ani .no{color:var(--c)}.ani .si{color:var(--ok)}
+.ani.dues{grid-template-columns:minmax(0,1fr);margin:0;align-content:start}.ambani{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}.ambani .txt:first-child{margin-top:0}
+@media(max-width:1000px){.ambani{grid-template-columns:minmax(0,1fr)}.ani.dues{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:520px;margin:0 auto}}
+@media(max-width:560px){.ani:not(.dues){grid-template-columns:repeat(2,minmax(0,1fr))}.ani:not(.dues)>div:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.ani h5{font-size:14px}.ani p{font-size:14px}}
+.ppn .full1>svg{display:block;width:100%;max-height:190px;margin:auto}.targ>svg.esf{max-height:140px}
 </style>
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
@@ -938,7 +942,7 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
     </div>
     <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-secure-the-egg/c-triangulacio.jpg" alt="Una grua torre groga amb l'estructura feta de barres en triangle (imatge creada amb IA)" width="1200" height="800"><figcaption>Una grua torre està feta de triangles.</figcaption></figure>
   </div>
-  <div class="full1"><svg id="svgTri" viewBox="0 0 720 230" role="img" aria-label="Un quadrat es deforma, un quadrat amb diagonal no es deforma i un triangle tampoc"></svg></div>
+  <div class="ani" id="aniTri" role="img" aria-label="Una fletxa empeny tres figures de barres: el quadrat es deforma, el quadrat amb diagonal i el triangle mantenen la forma"></div>
   <p class="callout">Un triangle de barres no es pot deformar. <span>Només canvia de forma si una barra es doblega o es romp, o si falla una unió.</span></p>
   <p class="txt"><b>Tot el dispositiu ha de ser rígid?</b> No necessàriament. Una part rígida manté la forma, però quasi no es deforma en el xoc i s'atura en <b>molt poca distància</b>. Per això, s'ha de decidir quina funció fa cada part. Ho podeu repassar a <a href="#a2-fi">Energia i frenada</a>.</p>
   <a class="simx" href="../s2/triangulacio.html" target="_blank" rel="noopener">Triangulació</a>
@@ -946,17 +950,18 @@ ol.claus.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2
   </section>
   <section class="ppn" data-foto="unitat-secure-the-egg/c-estabilitat.jpg" data-peu="En quina posició arribarà el dispositiu a terra?">
   <h4 class="s3" id="a2-eq">Estabilitat</h4>
-  <div class="dosimg petita">
+  <div class="ambani">
     <div>
-      <p class="txt">El <b>centre de gravetat</b> és el punt on podem imaginar que es concentra tot el pes d'un objecte. Un objecte és <b>estable</b> si no bolca amb facilitat. Depèn de tres coses:</p>
-      <ol class="claus"><li>L'<b>amplada de la base</b>: com més ampla, més estable.</li><li>L'<b>altura</b> del centre de gravetat: com més avall, més estable. Per això un capgirell sempre torna a quedar dret.</li><li>La <b>posició</b> del centre de gravetat: si la vertical que hi passa surt de la base, l'objecte bolca.</li></ol>
-      <p class="txt"><b>I mentre cau?</b> Aleshores no hi ha cap base que l'aguanti. Si <b>la massa està mal repartida</b>, es pot <b>inclinar o girar</b>. Un volant de bàdminton sempre cau amb el suro per davant, perquè la massa és a un extrem i l'aire frena sobretot l'altre.</p>
+      <p class="txt">Un objecte és <b>estable</b> si, quan s'inclina un poc, <b>recupera la posició inicial</b>. Si no la recupera, bolca. Això depèn del seu <b>centre de gravetat (CG)</b>, que és el punt on es pot considerar aplicat tot el pes.</p>
+      <p class="txt">L'objecte no bolca mentre la <b>vertical del centre de gravetat</b> passa per dins la <b>base de sustentació</b>, és a dir, la zona compresa entre els punts de suport. Per tant, és més estable si té:</p>
+      <ol class="claus"><li>Una <b>base ampla</b>: s'ha d'inclinar més perquè la vertical en surti.</li><li>El <b>centre de gravetat baix</b>: per això un capgirell sempre torna a quedar dret.</li><li>La <b>massa ben repartida</b>: si es concentra a un costat, bolca amb més facilitat cap a aquell costat.</li></ol>
+    <p class="txt"><b>I durant la caiguda?</b> En l'aire no hi ha base de sustentació. La posició depèn de com es reparteixen <b>la massa i la superfície</b>. En un volant de bàdminton, el suro té quasi tota la massa i les plomes reben més resistència de l'aire. Per això, <b>sempre cau amb el suro per davant</b>.</p>
+      <p class="mini" style="margin:0">Al dibuix, el <b style="color:var(--c)">punt vermell</b> és el centre de gravetat i la <b style="color:var(--ok)">franja verda</b>, la base de sustentació.</p>
     </div>
-    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-secure-the-egg/c-estabilitat.jpg" alt="Un capgirell de fusta inclinat, amb la base rodona i més fosca (imatge creada amb IA)" width="1200" height="800"><figcaption>El capgirell sempre torna a quedar dret.</figcaption></figure>
+    <div class="ani dues" id="aniEst" role="img" aria-label="S'inclinen dos objectes: el de base estreta i centre de gravetat alt bolca, i el de base ampla i centre de gravetat baix torna al seu lloc"></div>
   </div>
-  <div class="full1"><svg id="svgEst" viewBox="0 0 720 250" role="img" aria-label="Un objecte alt i estret inclinat que bolca i un objecte baix i ample inclinat que torna al seu lloc"></svg></div>
-  <p class="callout">La posició en què el dispositiu toca a terra pot canviar-ho tot. <span>Un disseny pensat per caure dret pot fallar si arriba inclinat.</span></p>
-  <p class="def"><b>Per pensar:</b> sabeu amb quina cara tocarà a terra? Què passaria si toca amb una altra?</p>
+  <p class="callout" style="margin-top:18px">La posició en què el dispositiu arriba a terra influeix en el resultat. <span>Un disseny pensat per caure dret pot fallar si hi arriba inclinat.</span></p>
+  <p class="def"><b>Per pensar:</b> quina cara del vostre dispositiu tocarà a terra primer? Com ho podeu comprovar abans de la prova final?</p>
   </section>
   </div>
 
@@ -1754,32 +1759,47 @@ $('#svgPre').innerHTML = (() => {
 
 /* ---------- 2.4 Els tres esforços ---------- */
 
-/* ---------- 2.5 Triangulació ---------- */
-$('#svgTri').innerHTML = (() => {
-  const bar = (p, c = '#7a5230', w = 10) => SV.w(p, c, w), n = (...P) => P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#000" stroke-width="2.5"/>`).join('');
-  let h = '<rect width="720" height="230" fill="#fff"/>';
-  h += `<path d="M60 60H170V170H60Z" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="7 6"/>` + bar('M60 170L100 68H210L170 170Z') + n([60, 170], [100, 68], [210, 68], [170, 170]) + fletxa(28, 84, 86, 84, V) + SV.t(125, 32, 'Quadrat', {fs: 18}) + SV.t(125, 212, '✘ Es deforma', {fs: 18, c: V});
-  h += bar('M310 60H420V170H310Z') + bar('M310 170L420 60', V, 8) + n([310, 60], [420, 60], [420, 170], [310, 170]) + fletxa(254, 84, 298, 84, V) + SV.t(365, 32, 'Quadrat amb diagonal', {fs: 18}) + SV.t(365, 212, '✔ Manté la forma', {fs: 18, c: OK});
-  h += bar('M550 170L610 64 670 170Z') + n([550, 170], [610, 64], [670, 170]) + fletxa(526, 84, 588, 84, V) + SV.t(610, 32, 'Triangle', {fs: 18}) + SV.t(610, 212, '✔ Manté la forma', {fs: 18, c: OK});
-  return h + linia(240, 14, 240, 218, '#999', 1.5, '6 5') + linia(494, 14, 494, 218, '#999', 1.5, '6 5');
-})();
-/* Al mòbil, les tres figures van una davall l'altra */
+/* ---------- 2.2 Animacions automàtiques: triangulació i estabilitat ---------- */
 (() => {
-  const o = $('#svgTri'), c = o.parentNode, d = document.createElement('div'); d.className = 'tri3'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', o.getAttribute('aria-label'));
-  d.innerHTML = [[0, 240], [240, 248], [494, 226]].map(([x, w]) => `<svg viewBox="${x + 4} 0 ${w - 8} 230" aria-hidden="true">${o.innerHTML}</svg>`).join(''); c.after(d); c.classList.add('triG');
-})();
-
-/* ---------- 2.6 Estabilitat ---------- */
-$('#svgEst').innerHTML = (() => {
-  /* Caixa w x H inclinada a graus, que es recolza a la cantonada inferior dreta (px, T) */
-  const T = 196, G = 18, obj = (px, w, H, k, f) => {
-    const a = G * Math.PI / 180, dx = -w / 2, dy = H * k, gx = px + dx * Math.cos(a) + dy * Math.sin(a), gy = T + dx * Math.sin(a) - dy * Math.cos(a), dins = gx < px;
-    return `<rect x="${px - w}" y="${T - H}" width="${w}" height="${H}" transform="rotate(${G} ${px} ${T})" fill="${f}" stroke="#000" stroke-width="2.5"/>` + linia(gx, gy, gx, T + 14, V, 2.5, '6 4') + `<circle cx="${gx}" cy="${gy}" r="7" fill="${V}" stroke="#000" stroke-width="2"/>` + `<circle cx="${px}" cy="${T}" r="5" fill="#000"/>` + SV.t(gx + (dins ? -14 : 40), gy - 2, 'CG', {fs: 16, c: V, a: dins ? 'end' : 'start'});
+  const suau = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  /* Fletxa de bloc amb la punta a (x, y) */
+  const empeny = (x, y, o = 1) => `<path d="M${x - 46} ${y - 6}H${x - 19}V${y - 14}L${x} ${y}L${x - 19} ${y + 14}V${y + 6}H${x - 46}Z" fill="#cc0000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" opacity="${o}"/>`;
+  const barra = (a, b, c = '#8a6036') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#000" stroke-width="11" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="7.5" stroke-linecap="round"/>`;
+  const cargol = P => P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`).join('');
+  const terra = (y, w) => `<path d="M0 ${y}H${w}" stroke="#000" stroke-width="2.5"/>`;
+  /* Triangulació: e = quant s'empeny (0 a 1) */
+  const forca = t => suau((t - .12) / .22) * (1 - suau((t - .78) / .16));
+  const fig = tipus => t => {
+    const e = forca(t), ve = suau(t / .12), tr = tipus === 'q' ? 0 : e * 1.2 * Math.sin(t * 160), Y = 122, X = 76, L = 78, o = tipus === 'q' ? 40 * e : tr;
+    if (tipus === 't') { const A = [X - 4, Y], B = [X + 86, Y], C = [X + 41 + tr, Y - 80]; return terra(Y + 8, 220) + barra(A, B) + barra(A, C) + barra(C, B) + cargol([A, B, C]) + empeny(C[0] - 10 - 16 * (1 - ve), C[1], ve); }
+    const y = Y - Math.sqrt(L * L - o * o), A = [X, Y], B = [X + L, Y], C = [X + L + o, y], D = [X + o, y];
+    return terra(Y + 8, 220) + (tipus === 'q' ? `<path d="M${X} ${Y}V${Y - L}H${X + L}V${Y}" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>` : barra(A, C, '#e06666')) + barra(A, B) + barra(B, C) + barra(C, D) + barra(D, A) + cargol([A, B, C, D]) + empeny(D[0] - 10 - 16 * (1 - ve), D[1], ve);
   };
-  return '<rect width="720" height="250" fill="#fff"/>' + `<rect y="${T}" width="720" height="8" fill="#d9d9d9"/>` + linia(0, T, 720, T, '#000', 2.5) + obj(170, 44, 140, .78, '#f4cccc') + obj(590, 160, 84, .4, '#d9ead3')
-    + SV.t(24, 30, 'Estret i amb el pes amunt', {a: 'start', fs: 17}) + SV.t(384, 30, 'Ample i amb el pes avall', {a: 'start', fs: 17}) + SV.t(180, 238, '✘ La vertical surt de la base: bolca', {fs: 16, c: V}) + SV.t(540, 238, '✔ Cau a dins: torna al seu lloc', {fs: 16, c: OK}) + linia(360, 14, 360, 240, '#999', 1.5, '6 5');
+  /* Estabilitat: s'inclina 18 graus, s'amolla i bolca o torna */
+  const caixa = (w, H, k, px, col, bolca) => t => {
+    const T = 128, G = 18, puja = suau((t - .1) / .22) * G, u = (t - .48) / .2;
+    let a = puja; if (t > .48) a = bolca ? G + (90 - G) * Math.min(1, Math.max(0, u)) ** 2 : t < .9 ? G * Math.exp(-3.2 * Math.max(0, u)) * Math.abs(Math.cos(Math.max(0, u) * 4.5)) : 0;
+    const op = bolca && t > .94 ? 1 - suau((t - .94) / .06) : bolca && t < .05 ? suau(t / .05) : 1, r = a * Math.PI / 180, dx = -w / 2, dy = H * k, gx = px + dx * Math.cos(r) + dy * Math.sin(r), gy = T + dx * Math.sin(r) - dy * Math.cos(r);
+    const ex = px - w * Math.cos(r) + H * .85 * Math.sin(r), ey = T - w * Math.sin(r) - H * .85 * Math.cos(r), fo = t < .48 ? suau(t / .1) : 1 - suau((t - .48) / .06);
+    return `<g opacity="${op}"><path d="M${px - w} ${T + 7}H${px}" stroke="#38761d" stroke-width="6"/><rect x="${px - w}" y="${T - H}" width="${w}" height="${H}" transform="rotate(${a} ${px} ${T})" fill="${col}" stroke="#000" stroke-width="2.5"/>` + (a < 60 ? `<path d="M${gx} ${gy}V${T + 12}" stroke="#cc0000" stroke-width="2.5" stroke-dasharray="5 4"/>` : '') + `<circle cx="${gx}" cy="${gy}" r="6" fill="#cc0000" stroke="#000" stroke-width="1.8"/></g>` + terra(T, 240).replace('2.5', '2') + empeny(ex - 3 - 12 * (1 - suau(t / .1)), ey, fo);
+  };
+  const G = {
+    aniTri: [['Quadrat', '0 14 220 122', fig('q'), 'no', 'Es deforma', .3], ['Quadrat amb diagonal', '0 14 220 122', fig('d'), 'si', 'Manté la forma', .3], ['Triangle', '0 14 220 122', fig('t'), 'si', 'Manté la forma', .3]],
+    aniEst: [['Base estreta i CG alt', '0 8 240 134', caixa(34, 106, .7, 104, '#f4cccc', true), 'no', 'Bolca', .6], ['Base ampla i CG baix', '0 8 240 134', caixa(116, 58, .4, 176, '#d9ead3', false), 'si', 'Torna al seu lloc', .6]],
+  };
+  const quiet = matchMedia('(prefers-reduced-motion:reduce)').matches, D = quiet ? 0 : 5200;
+  Object.entries(G).forEach(([id, L]) => {
+    const h = document.getElementById(id); if (!h) return;
+    h.innerHTML = L.map(([n, vb, , c, v]) => `<div><h5>${n}</h5><svg viewBox="${vb}" aria-hidden="true"></svg><p class="${c}">${c === 'si' ? '✔' : '✘'} ${v}</p></div>`).join('');
+    const S = [...h.querySelectorAll('svg')], P = [...h.querySelectorAll('p')];
+    const pinta = t => L.forEach((l, i) => { S[i].innerHTML = l[2](t); P[i].style.opacity = t > l[5] && t < .95 ? 1 : 0; });
+    pinta(.45); P.forEach(p => { p.style.opacity = 1; }); if (quiet) return;
+    let viu = false, id0 = 0, t0 = 0;
+    const pas = n => { if (!viu) return; t0 = t0 || n; pinta((n - t0) % D / D); id0 = requestAnimationFrame(pas); };
+    new IntersectionObserver(E => { const v = E[E.length - 1].isIntersecting; if (v === viu) return; viu = v; cancelAnimationFrame(id0); t0 = 0; if (v) id0 = requestAnimationFrame(pas); }, {threshold: .25}).observe(h);
+    addEventListener('beforeprint', () => { viu = false; pinta(.45); P.forEach(p => { p.style.opacity = 1; }); });
+  });
 })();
-
 /* ---------- 2.4 Preguntes del plantejament i quadern de recerca ---------- */
 const PREG = ['Què li passa a la velocitat d\'un objecte mentre cau?', 'Com influeixen la massa i l\'altura en l\'energia de l\'impacte?', 'Per què es trenca un ou quan colpeja una superfície?', 'Què podríeu fer perquè l\'impacte sobre l\'ou fos menys intens?', 'Com es podria repartir la força de l\'impacte en lloc de concentrar-la en un sol punt?', 'Quines propietats haurien de tenir els materials utilitzats?', 'Com influeixen la forma, el pes i les dimensions del dispositiu en el seu funcionament?', 'Quina funció hauria de complir cadascuna de les parts de l\'estructura?', 'Com podeu mantenir l\'ou protegit i, al mateix temps, visible i fàcil d\'extreure?', 'Com podríeu comprovar algunes de les vostres idees abans de fer la prova definitiva?'];
 $('#preg').innerHTML = PREG.map(p => `<li>${p}</li>`).join('');
