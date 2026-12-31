@@ -434,7 +434,7 @@
       const T = window.TITOLSC, CURT = ['Construcció', 'Memòria', 'Taller', 'Exposició'], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
       const nomAp = v => (document.querySelector(`.nav a[data-v=${v}]`)?.textContent || '').trim().replace(/^\d+\s*/, '');
       const graella = (id, nom, sub, L, of) => `<section class="tc ${id}"><header><h4>${nom}</h4><span>${sub}</span></header>
-        <div class="tc-g">${L.map(([c, tit, frase, peu]) => `<article><b>${c}</b><h5>${tit}</h5><p>${frase}</p><footer>${peu}</footer></article>`).join('')}<button type="button" aria-expanded="false" aria-controls="${id}-of"><span>Text oficial</span>Llegiu-lo tal com surt al currículum</button></div>
+        <div class="tc-g">${L.map(([c, tit, frase, peu]) => `<article title="${frase.replace(/"/g, '&quot;')}"><b>${c}</b><h5>${tit}</h5><p>${frase}</p><footer>${peu}</footer></article>`).join('')}<button type="button" aria-expanded="false" aria-controls="${id}-of"><span>Text oficial</span>Mostra el text</button></div>
         <div class="tc-o" id="${id}-of" hidden>${of}</div></section>`;
       return graella('tc-ca', "Criteris d'avaluació", "Què s'ha de saber fer", u.ca.map(c => [c, T.ca[c], av.dem[c], junta(A.flatMap((a, i) => a[3].split(' ').includes(c) ? [`<a href="#ap-${i}" title="${a[0]}">${CURT[i]}</a>`] : [])).replace(/^/, "S'avalua a: ")]), u.ca.map(c => `<p><b>CA ${c}.</b> ${CA[c]}</p>`).join('')) +
         graella('tc-sb', 'Sabers bàsics', "Què s'ha d'aprendre", Object.entries(u.sb).map(([c, l]) => { const V = [...new Set(l.flatMap(x => x[1].split(' ')))].sort(); return [c, T.sb[c][0], T.sb[c][1], (V.length > 1 ? 'Apartats ' : 'Apartat ') + junta(V.map(v => `<a href="#${v}" title="${nomAp(v)}">${v.slice(1)}</a>`))]; }), Object.entries(u.sb).map(([c, l]) => `<p><b>SB.${c}. ${SB[c].replace(/\.$/, '')}</b></p><ul>${l.map(x => `<li>${x[0]}</li>`).join('')}</ul>`).join('')) +
@@ -456,7 +456,7 @@
         <div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div></details>
       <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
     /* Els enllaços de la barra i dels criteris obrin la part sense canviar d'apartat */
-    caixa.querySelectorAll('.tc-g>button').forEach(b => { b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); b.lastChild.textContent = d.hidden ? 'Llegiu-lo tal com surt al currículum' : 'Amaga el text'; }; });
+    caixa.querySelectorAll('.tc-g>button').forEach(b => { b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); b.lastChild.textContent = d.hidden ? 'Mostra el text' : 'Amaga el text'; }; });
     caixa.addEventListener('click', e => {
       const l = e.target.closest('a[href^="#ap-"]'); if (!l) return;
       e.preventDefault(); const d = document.querySelector(l.getAttribute('href')); if ('open' in d) d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary, button, a').focus({preventScroll: true});
