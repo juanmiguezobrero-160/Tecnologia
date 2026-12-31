@@ -7,531 +7,46 @@
 <meta name="description" content="Unitat interactiva de 4t d'ESO: repàs d'electricitat i circuits elèctrics amb teoria, simuladors, exercicis per apartat, exercicis de repàs i activitats lliurables.">
 <link rel="stylesheet" href="../lib/katex/katex.min.css">
 <script src="../lib/katex/katex.min.js"></script>
-<style>
-:root{color-scheme:only light;
-  --c:#990000;--t:#f4cccc;--s:#cc0000;--m:#e06666;--tit:#990000;--deep:#660000;--t2:#fbe4e4;--t3:#ea9999;
-  --grey:#d9d9d9;--card:#efefef;--ink:#000;--paper:#fff;--soft:#595959;
-  --ok:#38761d;--ok-t:#d9ead3;--ko:#990000;--ko-t:#f4cccc;--yel:#fff2cc;--yel-i:#7f6000;
-  --bt:2px;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.4 var(--font);overflow-x:clip}
-b,strong{font-weight:700}
-.full{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
-.logo{display:block;height:clamp(28px,3.8vw,34px);width:auto;margin:0 0 18px}
-.cap{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 18px}
-.cap td{border:var(--bt) solid var(--ink);padding:9px 7px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.15}
-.cap .lbl{background:var(--t);color:var(--c);font-weight:700;width:34%}
-.cap .strong{background:var(--s);color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,22px)}
-/* Navegació */
-.nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;margin:0 0 22px;border-bottom:var(--bt) solid var(--ink)}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0;border:var(--bt) solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:thin}
-.nav li{flex:0 0 auto}
-.nav a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-right:var(--bt) solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:var(--paper)}
-.nav li:last-child a{border-right:0}
-.nav a:hover{background:var(--t)}
-.nav a[aria-current=page]{background:var(--m);color:#fff}
-.nav a:focus-visible,.boto:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
-/* Seccions */
-.vista[hidden]{display:none}
-.sec{font-size:26.67px;line-height:1.15;color:var(--tit);font-weight:300;margin:30px 0 12px}
-.sec:first-child{margin-top:0}
-.sec .num{background:var(--t2);font-weight:700;padding:0 6px}
-.sub{display:inline-block;background:var(--t);color:var(--c);font-weight:700;font-size:16px;line-height:1.2;padding:2px 5px;margin:14px 0 8px}
-.callout{background:var(--t);color:var(--c);font-weight:700;line-height:1.4;padding:9px 13px;margin:0 0 16px;max-width:86ch}
-.callout span{font-weight:300}
-p.txt,ul.txt,ol.txt{max-width:82ch;margin:0 0 12px}
-ul.txt,ol.txt{padding-left:28px}
-ul.txt li,ol.txt li{margin:0 0 5px}
-.def{border-left:6px solid var(--s);background:#fdf0f0;padding:8px 12px;margin:0 0 14px;max-width:82ch}
-.formula{display:inline-block;border:var(--bt) solid var(--ink);background:var(--yel);font-weight:700;font-size:21px;padding:6px 16px;margin:4px 0 12px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.targ{border:var(--bt) solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
-.targ h4{margin:0;padding:8px 10px;background:var(--t);color:var(--c);font-size:16px;font-weight:700;border-bottom:var(--bt) solid var(--ink)}
-.targ .cos{padding:10px;font-size:15px}
-.targ .cos p{margin:0 0 6px}
-.taula{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
-.taula th,.taula td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:middle}
-.taula th{background:var(--t);color:var(--c);font-weight:700}
-.taula td.sim{width:110px;text-align:center;background:#fff}
-.taula td.foto{width:170px;background:#fff;text-align:center;padding:4px}.taula td.foto img{max-width:140px;max-height:64px;width:auto;height:auto;display:block;margin:0 auto}@media(max-width:600px){.taula.simb{font-size:13px}.taula.simb td.sim svg{width:70px;height:40px}.taula.simb td.sim,.taula.simb td.foto{width:auto}.taula.simb td.foto img{max-width:76px;max-height:44px}}
-.taula td.tip{width:26%;background:var(--t2);font-weight:700;color:var(--deep)}
-.boto{min-height:42px;padding:0 14px;background:var(--paper);color:var(--ink);border:var(--bt) solid var(--ink);border-radius:0;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.boto:hover{background:var(--t)}
-.boto.prim{background:var(--m);color:#fff}
-.boto.prim:hover{background:var(--c)}
-.boto[aria-pressed=true],.boto.actiu{background:var(--m);color:#fff}
-.boto:disabled{opacity:.45;cursor:default}
-.seg{display:flex;flex-wrap:wrap;border:var(--bt) solid var(--ink);width:max-content;max-width:100%}
-.seg button{min-height:42px;padding:0 12px;background:var(--paper);border:0;border-right:var(--bt) solid var(--ink);font:700 15px var(--font);cursor:pointer;color:var(--ink)}
-.seg button:last-child{border-right:0}
-.seg button:hover{background:var(--t)}
-.seg button[aria-pressed=true]{background:var(--m);color:#fff}
-.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
-.nota{margin:8px 0;font-size:15px;padding:7px 11px;background:var(--card);max-width:82ch}
-.nota.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
-.nota.ko{background:var(--ko-t);color:var(--ko);font-weight:700}
-.nota.av{background:var(--yel);color:var(--yel-i);font-weight:700}
-input[type=text],input[type=number],select{min-height:42px;border:var(--bt) solid var(--ink);border-radius:0;font:700 16px var(--font);padding:0 8px;background:#fff;color:var(--ink)}
-input[type=number]{width:110px}
-label.camp{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
-label.camp span.u{display:flex;gap:6px}
-/* Widgets */
-.ifig{margin:0;border:var(--bt) solid var(--ink);background:#fff;display:flex;flex-direction:column}
-.ifig img{width:100%;height:auto;display:block;cursor:zoom-in}
-.ifig figcaption{border-top:var(--bt) solid var(--ink);background:var(--t);color:var(--c);font-weight:700;font-size:14px;padding:5px 9px;margin-top:auto}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0 18px;align-items:stretch}
-.figs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
-.minis figure{margin:0;border:1px solid #999;background:#fff;text-align:center}
-.minis img{width:100%;height:64px;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
-.minis figcaption{font-size:12px;font-weight:700;color:var(--c);background:var(--t);padding:2px;overflow-wrap:anywhere;hyphens:auto}
-@media(max-width:600px){.minis figcaption{font-size:10.5px}}
-.targ .ifig{border-width:0 0 var(--bt) 0}
-.com{border:var(--bt) solid var(--ink);background:#fffbe6;margin:0 0 4px}
-.com .comt{margin:0;padding:5px 10px;background:#ffd966;font-weight:700;border-bottom:var(--bt) solid var(--ink);font-size:15px}
-.com ol{margin:0;padding:8px 10px 8px 0;list-style:none;counter-reset:pas}
-.com li{counter-increment:pas;position:relative;padding:3px 0 3px 40px;font-size:15px;line-height:1.35}
-.com li::before{content:counter(pas);position:absolute;left:8px;top:2px;width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.simc{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;background:#fff;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);margin:0 0 22px}
-.simc .ct{grid-column:1/-1;background:var(--s);color:#fff;font-weight:700;font-size:19px;padding:8px 12px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:10px;align-items:center}
-.simc .im{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;background:#fdf0f0}
-.simc .im img{width:100%;border:var(--bt) solid var(--ink);display:block}
-.simc .cos{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.simc .cos p{margin:0}
-.simc .obre{align-self:flex-start;text-decoration:none}
-.simc .teo{font-size:14px}
-@media(max-width:760px){.simc{grid-template-columns:minmax(0,1fr)}.simc .im{border-right:0;border-bottom:var(--bt) solid var(--ink)}.figs.dos{grid-template-columns:minmax(0,1fr)}}
-.practica{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:20px 0 18px}
-.practica>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
-.practica .pc{padding:10px 12px;display:grid;gap:12px}
-.practica h4{margin:0 0 6px;font-size:15px;color:var(--c)}
-.practica .rq{list-style:none;margin:0;padding:0}
-.practica .rq>li{border:1px solid #999;padding:8px 10px;margin:0 0 8px;background:#fdf0f0}
-.practica .rq .q{font-weight:700;margin:0 0 6px}
-.practica .exl{display:flex;flex-direction:column;gap:6px}
-.practica .exl a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid #999;padding:6px 9px;background:#fff}
-.practica .exl a:hover{background:var(--t)}
-.practica .exl .et{font-weight:700;color:#fff;background:var(--s);padding:1px 7px;white-space:nowrap;font-size:14px}
-.practica .exl .tx{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ex.marca{outline:4px solid #ffd966;outline-offset:4px;transition:outline-color 2s}
-#tornaTeo[hidden]{display:none}
-#tornaTeo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;box-shadow:4px 4px 0 #000}
-.lab{border:var(--bt) solid var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:6px 0 18px}
-.lab .esc{border-right:var(--bt) solid var(--ink);padding:12px;display:flex;align-items:center;justify-content:center;
-  background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px),linear-gradient(var(--card) 1px,transparent 1px),linear-gradient(90deg,var(--card) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-.lab .esc svg{width:100%;height:auto;max-height:340px;display:block}
-.lab .pan{padding:14px;display:flex;flex-direction:column;gap:10px}
-.lab .pan .sub{margin:0;align-self:flex-start}
-.lab .pan p{margin:0}
-.wire{stroke:#000;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.flux{stroke:#f1c232;stroke-width:3;fill:none;stroke-dasharray:4 14;stroke-linecap:round;animation:flux .7s linear infinite}
-@keyframes flux{to{stroke-dashoffset:-18}}
-.clic{cursor:pointer}
-.res{font-size:18px;font-weight:700;color:var(--c)}
-.passos{font-size:16px;line-height:1.6;margin:0;padding:8px 12px;background:var(--t2);border-left:6px solid var(--s)}
-/* Diapositives */
-.dies{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
-.dies button{border:var(--bt) solid var(--ink);padding:0;background:#fff;cursor:zoom-in;width:170px;line-height:0;box-shadow:3px 3px 0 #000}
-.dies button img{width:100%;height:auto;display:block}
-.dies button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
-dialog.caixa{border:var(--bt) solid var(--ink);padding:0;max-width:min(1100px,96vw);width:96vw;background:#fff;box-shadow:6px 6px 0 #000}
-dialog.caixa::backdrop{background:rgba(0,0,0,.6)}
-dialog.caixa img{width:100%;height:auto;display:block}
-dialog.caixa .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-top:var(--bt) solid var(--ink);background:var(--t)}
-/* Apartats de teoria */
-.tind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tind a{display:inline-flex;gap:6px;align-items:center;border:var(--bt) solid var(--ink);padding:6px 10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;background:#fff}
-.tind a b{background:var(--t2);color:var(--c);padding:0 5px}
-.tind a:hover{background:var(--t)}
-.apartat{border-top:var(--bt) solid var(--ink);padding-top:6px;margin-top:26px}
-/* Exercicis */
-.fitxa{border-collapse:collapse;width:100%;table-layout:fixed;margin:0 0 16px}
-.fitxa td{border:var(--bt) solid var(--ink);padding:8px 7px;text-align:center;font-size:16px;line-height:1.2}
-.fitxa .u{background:var(--t);color:var(--c);width:34%}
-.fitxa .d{background:var(--m);color:#fff;font-weight:700}
-ol.exs{list-style:none;margin:0;padding:0;border-top:var(--bt) solid var(--ink)}
-.ex{padding:14px 0;border-bottom:1px solid var(--grey);display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px}
-.ex>.n{font-weight:700;color:var(--c);font-size:20px;line-height:1.2}
-.ex .enun p{margin:0 0 8px;max-width:84ch}
-.ex .enun ol{margin:0 0 8px;padding-left:28px;max-width:84ch;list-style:lower-alpha}
-.ex .enun ol li{margin:0 0 3px}
-.ex .enun ol li::marker{font-weight:700}
-.ex .fig{display:block;max-width:100%;height:auto;margin:6px 0 10px;border:1px solid var(--grey)}
-.ex .fig.m{max-width:min(100%,620px)}.ex .fig.s{max-width:min(100%,360px)}.ex .fig.xs{max-width:160px}
-.ex .r{display:inline-block;font-style:italic;font-weight:700;color:var(--deep);background:var(--t2);padding:1px 6px;margin:2px 0 6px}
-.ex .acc{margin-top:4px}
-.ex .sol{margin-top:10px;border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:10px 12px;background:#fbfdf9}
-.ex .sol p{margin:0 0 8px;max-width:84ch}
-.sol img.solimg,.solpag img.solimg{display:block;max-width:100%;height:auto;border:1px solid var(--grey);margin:4px 0 10px}
-.sol svg.esq,.solpag svg.esq{display:block;width:100%;max-width:420px;height:auto;margin:4px 0 12px;background:#fff}
-.solpag{border:var(--bt) solid var(--ink);border-left:8px solid var(--ok);padding:12px;margin:14px 0;background:#fbfdf9}
-.nivell{font-size:14px;margin-right:4px}
-.subt{font-size:21.33px;color:var(--c);margin:22px 0 8px;font-weight:300}
-.subt b{background:var(--t2);padding:0 5px}
-/* Panell de codi */
-.pany{border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000;padding:16px;max-width:760px;background:#fff;margin:0 0 20px}
-.pany h3{margin:0 0 10px;font-size:20px;color:var(--c)}
-.blocs{list-style:none;padding:0;margin:14px 0 0;border-top:var(--bt) solid var(--ink)}
-.blocs li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--grey)}
-.blocs .est{font-weight:700}
-.blocs .est.obert{color:var(--ok)}.blocs .est.tancat{color:var(--ko)}
-dialog.codi{border:var(--bt) solid var(--ink);box-shadow:6px 6px 0 #000;padding:18px;max-width:440px;width:92vw}
-dialog.codi::backdrop{background:rgba(0,0,0,.55)}
-dialog.codi h3{margin:0 0 8px;color:var(--c)}
-/* Cartes d'inici i simuladors */
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 18px}
-.carta{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
-.carta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
-.carta .ct{background:var(--t);color:var(--c);font-weight:700;padding:8px 10px;border-bottom:var(--bt) solid var(--ink);display:flex;gap:8px;align-items:center}
-.carta .ct .e{font-size:20px}
-.carta .cd{padding:10px;font-size:14.5px;flex:1}
-.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
-.portada img{width:100%;height:auto;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 #000}
-/* Quiz */
-.quiz{list-style:none;margin:0;padding:0}
-.quiz>li{border:var(--bt) solid var(--ink);padding:10px 12px;margin:0 0 10px;background:#fff}
-.quiz .q{font-weight:700;margin:0 0 8px}
-.quiz .ops{display:flex;flex-wrap:wrap;gap:8px}
-.quiz .ops button{min-height:40px;padding:0 12px;border:var(--bt) solid var(--ink);background:#fff;font:400 15px var(--font);cursor:pointer}
-.quiz .ops button:hover{background:var(--t)}
-.quiz .ops button.ok{background:var(--ok-t);color:var(--ok);font-weight:700}
-.quiz .ops button.ko{background:var(--ko-t);color:var(--ko);text-decoration:line-through}
-.joc{border:var(--bt) solid var(--ink);padding:12px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 16px;background:#fff}
-.joc .simb{border:var(--bt) solid var(--ink);height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
-.joc .simb svg{width:150px;height:90px}
-.peu{margin-top:40px;font-size:14px;color:var(--soft);border-top:var(--bt) solid var(--ink);padding-top:10px}
-@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.lab .esc{border-right:0;border-bottom:var(--bt) solid var(--ink)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.portada{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.cap .lbl{width:40%}.fitxa .u{width:42%}.ex{grid-template-columns:32px minmax(0,1fr)}.joc{grid-template-columns:minmax(0,1fr)}.dies button{width:140px}.sec{font-size:23px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.nav,.acc,.dies,.boto{display:none!important}}
-.nav a[aria-current=page],.boto.prim,.boto[aria-pressed=true],.boto.actiu,.seg button[aria-pressed=true]{background:var(--s);color:#fff}
-.boto.prim:hover{background:var(--c)}
-.nav a .nn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--t);color:var(--c);font-size:13px}
-.nav a[aria-current=page] .nn{background:#fff}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
-.frac>span:first-child{border-bottom:2px solid #000;padding:0 4px}
-.formula{margin-right:10px}
-.formula.petita{font-size:16px;padding:2px 8px;margin:0}
-.llegenda{margin:0!important;font-size:15px;padding-left:20px!important}
-.llegenda li{margin:0 0 2px!important}
-ol.claus{list-style:none;margin:0 0 14px;padding:0;counter-reset:k;max-width:86ch}
-ol.claus>li{counter-increment:k;position:relative;padding:6px 0 6px 42px;border-bottom:1px solid var(--grey)}
-ol.claus>li::before{content:counter(k);position:absolute;left:0;top:5px;width:28px;height:28px;background:var(--t);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center;border:var(--bt) solid var(--ink)}
-.calc{border:var(--bt) solid var(--ink);padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 #000}
-.calc .sub{margin:0;align-self:flex-start}
-.calc input[type=number]{width:120px}
-.ohm{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.ohm .fila{margin:0}
-.ohm label.calcula input{background:var(--yel)}
-.mini{font-size:14.5px;color:var(--soft);margin:0}
-select{min-height:42px}
-.lliscador{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t o" "r r";align-items:center;gap:2px 10px;font-weight:700;font-size:14px}
-.lliscador input{grid-area:r;width:100%;height:32px;margin:0;accent-color:var(--c);cursor:pointer}
-.lliscador output{grid-area:o;font-size:16px;text-align:right;white-space:nowrap}
-.taula.fx th{width:38%;font-size:14px}
-.taula.fx td{font-weight:700}
-.targ .ifig{border-width:var(--bt) 0 0 0;margin-top:auto}
-/* Simuladors */
-.sims{border:var(--bt) solid var(--ink);margin:22px 0 18px;background:#fdf0f0}
-.sims>h3{margin:0;padding:7px 12px;background:var(--s);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
-.sims .llista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px}
-.simk{border:var(--bt) solid var(--ink);background:#fff;display:grid;grid-template-columns:150px minmax(0,1fr);box-shadow:3px 3px 0 #000}
-.simk img{width:150px;height:98px;object-fit:cover;display:block;border-right:var(--bt) solid var(--ink)}
-.simk .cs{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
-.simk .cs b{color:var(--c)}
-.simk .cs p{margin:0;font-size:14px}
-.simk .bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.simk .bts .boto{min-height:36px;font-size:14px;padding:0 10px}
-.simk .marc{grid-column:1/-1;border-top:var(--bt) solid var(--ink);background:#fff}
-.simk .marc iframe{display:block;width:100%;height:min(82vh,760px);border:0}
-.simk.obert{grid-column:1/-1}
-@media(max-width:520px){.simk{grid-template-columns:minmax(0,1fr)}.simk img{width:100%;height:140px;border-right:0;border-bottom:var(--bt) solid var(--ink)}}
-/* Exercicis */
-.ex .r{display:block;width:max-content;max-width:100%}
-.ex .acc .boto{min-height:36px;font-size:14px}
-.ex .figs{margin:6px 0 10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.ex .figs figure{margin:0;border:1px solid var(--grey);background:#fff;display:flex;flex-direction:column}
-.ex .figs img{width:100%;height:150px;object-fit:contain;padding:4px;cursor:zoom-in}
-.ex .figs figcaption{font-weight:700;color:var(--c);background:var(--t);padding:2px 8px;font-size:14px;margin-top:auto}
-.ex .tema{font-size:13px;font-weight:700;color:var(--c);background:var(--t);padding:1px 6px;margin-left:6px;text-decoration:none;white-space:nowrap}
-.ex .nou{font-size:13px;font-weight:700;color:var(--yel-i);background:var(--yel);padding:1px 6px;margin-left:6px}
-.avis{font-size:14px;color:var(--yel-i);background:var(--yel);padding:4px 8px;margin:4px 0 6px;max-width:84ch}
-/* Quiz */
-.qz{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:24px 0 16px}
-.qz>h3{margin:0;padding:7px 12px;background:var(--c);color:#fff;font-size:18px;border-bottom:var(--bt) solid var(--ink)}
-.qz .quiz{padding:10px 12px 2px}
-.qz .quiz>li{border-width:1px;background:#fdf0f0}
-.qz .exp{margin:8px 0 0;font-size:14.5px}
-/* Navegació entre apartats */
-.segapt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding-top:14px;border-top:var(--bt) solid var(--ink)}
-/* Exemple guiat */
-.guiat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border:var(--bt) solid var(--ink);padding:12px;background:#fff;margin:0 0 16px}
-.guiat .ifig img{cursor:zoom-in}
-ol.passosg{list-style:none;margin:0 0 10px;padding:0;counter-reset:g}
-ol.passosg li{counter-increment:g;border:1px solid #999;margin:0 0 8px;background:#fdf0f0}
-ol.passosg li .pt{font-weight:700;padding:6px 10px 6px 44px;position:relative}
-ol.passosg li .pt::before{content:counter(g);position:absolute;left:8px;top:5px;width:25px;height:25px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
-ol.passosg li .pc{padding:0 10px 8px 44px;line-height:1.6}
-ol.passosg li .pc[hidden]{display:none}
-ol.passosg li.tancat .pt{color:var(--soft)}
-@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}}
-/* Models */
-.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
-.model{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;display:flex;flex-direction:column}
-.model .ml{background:var(--s);color:#fff;font-weight:700;font-size:44px;line-height:1;text-align:center;padding:14px 0 10px;border-bottom:var(--bt) solid var(--ink)}
-.model .ml small{display:block;font-size:14px;font-weight:700;margin-top:4px}
-.model .mb{padding:10px;display:flex;flex-direction:column;gap:8px}
-.model .mb .boto{justify-content:center}
-.ex .r[hidden]{display:none}
-.nav a{padding:0 10px;font-size:14.5px;gap:5px}
-#calcI label.camp{min-width:150px}
-/* v2 */
-.nav svg.ic{width:20px;height:20px;color:#000}
-.nav a[aria-current=page] svg.ic{color:#fff}
-.sec .ic-t{width:34px;height:34px;vertical-align:-6px;color:#000}
-.portada .sec{font-size:34px}
-.ordre{display:grid;gap:8px;margin:0 0 16px}
-.ordre>div{display:flex;align-items:center;gap:12px;border:var(--bt) solid var(--ink);padding:8px 12px;background:#fff;font-size:16px}
-.ordre>div>b,.ordre svg{width:34px;height:34px;flex:none;font-size:26px;line-height:34px;text-align:center;color:#000}
-.cami{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
-.cami::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:6px;background:var(--s)}
-.cami a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 6px 10px;text-decoration:none;color:var(--ink)}
-.cami .nod{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--s);color:var(--c);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
-.cami a:hover .nod{background:var(--s);color:#fff;transform:scale(1.08)}
-.cami b{font-size:16px;color:var(--c);line-height:1.15}
-.cami .dsc{font-size:13.5px;color:var(--soft);line-height:1.25}
-.cami .ff{font-size:14px;background:var(--yel);border:1.5px solid #000;padding:2px 6px}
-.finals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.final{display:flex;gap:14px;align-items:center;border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fdf0f0}
-.final:hover{background:var(--t)}
-.final svg{width:52px;height:52px;flex:none;color:#000}
-.final b{display:block;color:var(--c);font-size:18px}
-@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr);gap:10px}.cami::before{left:29px;right:auto;width:6px;top:10px;bottom:10px;height:auto}.cami a{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:0}.cami .dsc{flex-basis:100%;padding-left:74px;margin-top:-10px}.cami .ff{margin-left:74px}.finals{grid-template-columns:minmax(0,1fr)}}
-/* Capçalera d'apartat amb diapositives petites a la dreta */
-.capapt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 6px}
-.capapt .sec{margin:6px 0 10px}
-.capapt .dies{margin:0;gap:6px;flex-wrap:nowrap}
-.capapt .dies button{width:92px;box-shadow:2px 2px 0 #000;border-width:1.5px}
-/* Títol de simulador */
-.tsim{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--c);font-size:16px}
-.tsim svg{width:30px;height:30px;color:#000;flex:none}
-.sims>h3{display:flex;align-items:center;gap:10px}
-.sims>h3 svg{width:30px;height:30px;color:#000;background:#fff;padding:2px;border:1.5px solid #000}
-/* Magnituds */
-.magn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start;margin:30px 0 14px;padding-top:14px;border-top:var(--bt) solid var(--ink)}
-.magn .lletra{width:86px;height:86px;border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000}
-.magn h3{margin:0 0 6px;font-size:22px;color:var(--c);font-weight:700}
-.ficha{display:flex;flex-wrap:wrap;gap:8px}
-.ficha span{border:1.5px solid #000;background:#fff;padding:3px 10px;font-size:15px}
-.ficha b{color:var(--c);margin-right:4px}
-.fx{border:var(--bt) solid var(--ink);background:var(--yel);padding:10px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.fx>div[data-tex]{font-size:20px}
-.fx .katex-display{margin:4px 0}
-.fx .llegenda{list-style:none;padding:0!important}
-.taula.fx{display:table;background:none;padding:0}
-.taula.fx td{background:#fffbea;font-weight:400}
-.analog{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid #000;background:#eef6fb;padding:8px;margin:0 0 12px}
-.analog img{width:100%;height:auto;display:block;background:#fff}
-.analog p{margin:0;font-size:15px}
-.clau{border:var(--bt) solid var(--ink);box-shadow:4px 4px 0 #000;background:#fff;margin:0 0 16px}
-.clau .ct{margin:0;padding:7px 12px;font-weight:700;font-size:17px;border-bottom:var(--bt) solid var(--ink)}
-.clau.mesura .ct{background:#cfe2f3;color:#0b5394}
-.clau.depen .ct{background:#d9ead3;color:#274e13}
-.clau .cc{display:flex;gap:12px;align-items:center;padding:10px 12px}
-.clau .cc img{width:120px;height:auto;flex:none}
-.clau .cc p{margin:0 0 6px}
-.claus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
-.factor{border:3px solid var(--c);background:#fff;padding:0 14px 10px;box-shadow:4px 4px 0 #000}
-.factor .ct{margin:0 -14px 10px;padding:7px 14px;background:var(--c);color:#fff;font-weight:700;font-size:17px}
-.factor p{margin:6px 0}
-.factor .katex-display{margin:6px 0;font-size:1.02em;overflow-x:auto;overflow-y:hidden;padding:4px 0}
-.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
-.mats figure{margin:0;border:1.5px solid #000;background:#fff;text-align:center}
-.mats img{width:100%;height:96px;object-fit:contain;display:block;padding:4px}
-.mats figcaption{font-size:13.5px;padding:4px;background:#fdf0f0;line-height:1.3}
-.mats figcaption b{display:block;color:var(--c);font-size:15px}
-.factors{display:grid;gap:8px}
-.factors>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid #000;padding:6px 8px;background:#fff}
-.factors p{margin:0;font-size:14.5px}
-.factors b{display:block;color:var(--c)}
-.graf{border:var(--bt) solid var(--ink);padding:10px;background:#fff}
-#svgLED{width:100%;max-width:420px;height:auto;border:var(--bt) solid var(--ink);background:#fff}
-@media(max-width:760px){.claus2{grid-template-columns:minmax(0,1fr)}.magn{grid-template-columns:60px minmax(0,1fr)}.magn .lletra{width:60px;height:60px;font-size:40px}}
-/* Corrent animat */
-.elec{fill:none;stroke:#f1c232;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 18;animation:flux .9s linear infinite}
-.elec.rapid{stroke:#ff4d4d;animation-duration:.25s}
-/* Bloc d'exercicis */
-.exbloc{border:3px solid var(--ink);box-shadow:6px 6px 0 #000;margin:30px 0 18px;background:#fff}
-.exbloc .exh{display:flex;gap:14px;align-items:center;background:var(--s);color:#fff;padding:10px 14px;border-bottom:3px solid var(--ink)}
-.exbloc .exh svg{width:48px;height:48px;flex:none;color:#000;background:#fff;border:2px solid #000;padding:3px}
-.exbloc .exh b{display:block;font-size:22px}
-.exbloc .exh span{font-size:15px}
-.exbloc ol.exs{border-top:0;padding:0 14px}
-/* Sèrie i paral·lel: imatges iguals */
-.sp .targ{height:100%}
-.ifig.igual{border-width:0 0 var(--bt) 0;margin:0}
-.ifig.igual img{height:200px;object-fit:contain;padding:8px;cursor:zoom-in}
-.sp .targ .cos ol.claus{margin:8px 0 12px}
-/* Exemple guiat */
-.guiat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;gap:0}
-.gesq{border-right:var(--bt) solid var(--ink);background-color:#fff;background-image:linear-gradient(var(--grey) 1px,transparent 1px),linear-gradient(90deg,var(--grey) 1px,transparent 1px);background-size:20px 20px;padding:10px;display:flex;align-items:center}
-.gesq svg{width:100%;height:auto;display:block}
-.gtx{padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:340px}
-.gtx h4{margin:0;font-size:20px;color:var(--c)}
-.gtx p{margin:0 0 6px}
-.gtx .katex-display{margin:6px 0;text-align:left;overflow-x:auto;overflow-y:hidden}
-.gtx .katex-display>.katex{text-align:left}
-.gfase{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
-.gpunts{display:flex;flex-wrap:wrap;gap:5px}
-.gpunts button{width:32px;height:32px;border:2px solid #000;background:#fff;font:700 14px var(--font);cursor:pointer}
-.gpunts button.fet{background:var(--t)}
-.gpunts button[aria-current=true]{background:var(--s);color:#fff}
-.barres{display:grid;gap:4px;margin:6px 0}
-.barres div{display:grid;grid-template-columns:30px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px}
-.barres i{display:block;height:14px;background:var(--m);border:1.5px solid #000;min-width:3px}
-@media(max-width:760px){.guiat{grid-template-columns:minmax(0,1fr)}.gesq{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
-.models{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:760px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.cami .ff{white-space:nowrap}
-#calcI label.camp{white-space:nowrap}
-
-.emo{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;flex:none}
-.nav .emo.ic{font-size:17px;width:20px}
-.sec .emo.ic-t{font-size:30px;width:38px;vertical-align:-4px}
-.ordre .emo{width:34px;height:34px;font-size:26px}
-.final .emo{width:52px;height:52px;font-size:42px}
-.exbloc .exh .emo{width:48px;height:48px;font-size:30px;background:#fff;border:2px solid #000}
-
-.kl{margin:4px 0;font-size:16px;overflow-x:auto}
-.kl .katex{font-size:1.12em}
-.calc .fila .camp{flex:1 1 220px}
-/* Capçalera de la unitat */
-.capu .strong{background-color:var(--s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h40v30h50V10h40v40h30M0 65h70v-15M120 80V60h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.18'%3E%3Ccircle cx='40' cy='20' r='4'/%3E%3Ccircle cx='90' cy='50' r='4'/%3E%3Ccircle cx='130' cy='10' r='4'/%3E%3Ccircle cx='70' cy='65' r='4'/%3E%3C/g%3E%3C/svg%3E")}
-/* Menú centrat i repartit */
-.nav ul{width:100%;max-width:100%;justify-content:center}
-.nav li{flex:1 1 auto}
-.nav a{justify-content:center;padding:0 8px}
-.nav li.sep a{border-left:4px solid #000}
-@media(max-width:900px){.nav ul{justify-content:flex-start}.nav li{flex:0 0 auto}}
-/* Retocs estètics generals */
-h3.sub{font-size:18px;padding:5px 12px 5px 10px;border-left:6px solid var(--s);margin:30px 0 12px}
-.vista>h3.sub:first-of-type{margin-top:18px}
-.vista .callout,.vista .txt{line-height:1.55}
-.exbloc{margin-top:34px}
-.exbloc .ex{transition:background .15s}
-.exbloc .ex:hover{background:#fffafa}
-.boto,.mres{transition:transform .08s,box-shadow .08s}
-.boto:active,.mres:active{transform:translate(2px,2px)}
-.final{transition:transform .12s}
-.final:hover{transform:translate(-2px,-2px)}
-.cami a:hover .nod{background:var(--s);color:#fff}
-.cami .nod{transition:background .15s,color .15s}
-/* Inici amb 8 apartats */
-.cami .nod{width:54px;height:54px;font-size:24px}
-.cami a b{font-size:15px}
-/* ---------- Apartat 5: la factura ---------- */
-.fparts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
-.fp{border:var(--bt) solid var(--ink);background:#fff;padding:12px 10px 10px;position:relative;display:flex;flex-direction:column;gap:6px}
-.fp h4{margin:0;font-size:16px;color:var(--c);padding-left:34px;min-height:28px;display:flex;align-items:center}
-.fp p{margin:0;font-size:14px;line-height:1.45}
-.fp .fpn{position:absolute;left:10px;top:12px;width:26px;height:26px;background:var(--s);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.fp>div[data-tex]{margin-top:auto;background:var(--t2);border-top:2px solid var(--ink);margin:auto -10px -10px;padding:6px 4px;font-size:12px;overflow-x:auto}
-.fp .katex-display{margin:0}
-.fp.iva{background:#fffbea}
-.franja{display:flex;border:var(--bt) solid var(--ink);margin:8px 0 10px;min-height:62px}
-.fh{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid var(--ink);padding:4px 2px;text-align:center;min-width:0}
-.fh:last-child{border-right:0}
-.fh b{font-size:15px}.fh span{font-size:12px;font-weight:600}
-.pu,.sf-pu{background:#f4cccc}.pl,.sf-pl{background:#fff2cc}.va,.sf-va{background:#d9ead3}.sf-tot{background:#e8eef7}
-.fh.pu b{color:#990000}.fh.pl b{color:#7f6000}.fh.va b{color:#274e13}
-.preus{gap:10px;margin:0 0 10px}
-.pr{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column}
-.pr b{font-size:16px}.pr span{font-size:24px;font-weight:800}.pr small{font-size:13px}
-.rebut{background:#fff;border:var(--bt) solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;font-variant-numeric:tabular-nums;background-image:repeating-linear-gradient(#fff 0 27px,#fafafa 27px 28px)}
-.rebut .rcap{margin:0 0 8px;font-weight:800;color:var(--c);border-bottom:3px double var(--ink);padding-bottom:6px;letter-spacing:.03em}
-.rebut .rcap small{display:block;font-weight:600;color:#444;letter-spacing:0;font-size:13px}
-.rebut dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:0}
-.rebut dt{font-size:14.5px}.rebut dt small{color:#666;font-size:12px;margin-left:4px}
-.rebut dd{margin:0;text-align:right;font-weight:700}
-.rebut .sb{border-top:1.5px dashed #999;padding-top:5px}
-.rebut .tot{border-top:3px solid var(--ink);padding-top:7px;font-size:20px;font-weight:800;color:var(--c)}
-.simfac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:var(--bt) solid var(--ink);margin:6px 0 18px;background:#fff}
-.sfa{padding:14px;border-right:var(--bt) solid var(--ink);min-width:0}
-.sfb{padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--t2);min-width:0}
-.sfop{display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap}
-.sfop .camp select,.sfop .camp input{display:block;margin-top:3px}
-.sftaula{width:100%;border-collapse:collapse;font-size:14px}
-.sftaula th{background:var(--t);color:var(--c);text-align:left;padding:5px 6px;border-bottom:2px solid var(--ink)}
-.sftaula td{padding:3px 6px;border-bottom:1px solid #ddd;vertical-align:middle}
-.sftaula tr.off td{opacity:.45}
-.sftaula input[type=number]{width:62px;padding:3px 5px;font:inherit;border:2px solid var(--ink)}
-.sftaula select{font:inherit;font-size:13px;padding:3px;border:2px solid var(--ink)}
-.sftaula .sfw{white-space:nowrap;font-weight:600}
-.sfon{display:flex;align-items:center;gap:6px;cursor:pointer}
-.sfon input{width:18px;height:18px;accent-color:#cc0000}
-.sfe{font-size:18px}
-.icp{border:var(--bt) solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.icp.ok{background:#d9ead3}.icp.ko{background:#f4cccc}
-.icp>b{font-size:16px}
-.icpb{position:relative;height:14px;border:2px solid var(--ink);background:#fff;margin-top:4px}
-.icpb i{display:block;height:100%;background:var(--m)}
-.icp.ok .icpb i{background:#6aa84f}
-.icpb em{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
-.sfbar{display:grid;gap:4px}
-.sfbar .sbt{margin:0 0 2px;font-weight:800;color:var(--c)}
-.sfbar div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
-.sfbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sfbar i{display:block;height:14px;border:1.5px solid #000;min-width:3px}
-.sfbar b{text-align:right}
-.consell{margin:0;font-size:14px;background:#fff;border-left:5px solid #6aa84f;padding:8px 10px}
-/* ---------- Apartat 8: Kirchhoff ---------- */
-.kdef{gap:12px;margin-bottom:6px}
-.klei{border:var(--bt) solid var(--ink);background:#fff;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
-.klei .kt{margin:0 0 6px;background:var(--s);color:#fff;display:inline-block;padding:3px 10px;font-size:16px}
-.klei p{margin:0 0 6px}
-@media(max-width:1000px){.fparts{grid-template-columns:repeat(2,minmax(0,1fr))}.simfac{grid-template-columns:minmax(0,1fr)}.sfa{border-right:0;border-bottom:var(--bt) solid var(--ink)}}
-@media(max-width:760px){.cami{grid-template-columns:minmax(0,1fr)}.fparts{grid-template-columns:minmax(0,1fr)}.fh span{display:none}}
-.fxfac{display:block;padding:10px 16px;overflow-x:auto}
-.fxfac .katex-display{margin:4px 0;text-align:left}
-.fxfac .katex{font-size:1.08em}
-.fp h4{padding-left:34px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
-.chip{border:2px solid var(--ink);background:#fff;font:600 13px var(--font);padding:4px 8px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--s);color:#fff}
-.icp .icpr{font-size:15px;margin-top:2px}
-button{color:var(--ink)}
-.sfa,#taulaSimb{overflow-x:auto}
-@media(max-width:600px){.analog{grid-template-columns:minmax(0,1fr)}.analog img{max-width:260px;margin:0 auto}}
-@media(max-width:600px){.taula.apila thead{display:none}.ampla .taula.apila{min-width:0}.taula.apila,.taula.apila tbody,.taula.apila tr,.taula.apila td{display:block;width:auto}.taula.apila{border:0;font-size:14px}.taula.apila tr{border:1.5px solid var(--ink);margin:0 0 10px}.taula.apila td{border:0;padding:6px 10px}.taula.apila td.tip{width:auto;border-bottom:1.5px solid var(--ink)}.taula.apila td[data-c]::before{content:attr(data-c);display:block;font-weight:700;color:var(--c)}}
-</style>
+<link rel="stylesheet" href="../lib/disseny-base.css">
 <link rel="stylesheet" href="../lib/unitat.css">
 <link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
+<style>
+/* ---------- Només d'aquesta unitat ---------- */
+.analog{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:14px;align-items:center;background:#fdf0f0;padding:10px;margin:0 0 12px}.analog img{width:100%;height:auto;display:block;background:#fff}
+.sfa{overflow-x:auto}.dies{display:none!important}
+/* Elements d'un circuit: una fila per grup */
+.elg{display:grid;grid-template-columns:215px minmax(0,1fr);margin:0 0 12px;background:#fdf0f0}.elg>header{background:var(--k);color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.elg h4{margin:0;font-size:20px;font-weight:700;line-height:1.15}.elg header p{margin:0;font-size:14.500px;line-height:1.35}
+.elg>div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:10px}.elm{background:#fff;padding:0 0 11px;display:flex;flex-direction:column}.elm .fo{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:84px;border-bottom:2px solid #fdf0f0}.elm .fo img{width:100%;height:58px;object-fit:contain;padding:0 5px;box-sizing:border-box}.elm .fo svg{width:100%;height:58px;border-left:2px solid #fdf0f0}
+.elm h5{margin:9px 12px 2px;font-size:16.500px;font-weight:700;color:#000}.elm p{margin:0 12px;font-size:14.500px;line-height:1.38}.elg[style*="--n:4"] .fo,.elg[style*="--n:3"] .fo{grid-template-columns:1fr}.elg[style*="--n:4"] .fo svg,.elg[style*="--n:3"] .fo svg{border-left:0;border-top:2px solid #fdf0f0;padding:7px 0;box-sizing:content-box;height:46px}.elg[style*="--n:4"] .fo img,.elg[style*="--n:3"] .fo img{height:66px;padding:5px}
+@media(max-width:900px){.elg{grid-template-columns:minmax(0,1fr)}.elg>header{padding:10px 14px}}
+@media(max-width:620px){.elg>div{grid-template-columns:minmax(0,1fr);gap:7px;padding:7px}.elm{display:grid;grid-template-columns:104px minmax(0,1fr);padding:0;align-items:center}.elg .elm .fo{grid-row:1/3;grid-template-columns:1fr;border-bottom:0;border-right:2px solid #fdf0f0;min-height:0}.elg .elm .fo img{height:50px;padding:5px}.elg .elm .fo svg{height:38px;border-left:0;border-top:2px solid #fdf0f0;padding:4px 0}.elm h5{margin:8px 11px 0;align-self:end}.elm p{margin:0 11px 8px;align-self:start}}
+.carac{margin-bottom:20px}.exn.q4{grid-template-columns:repeat(4,minmax(0,1fr))}.exn.q4 p{margin:0;font-size:15px;line-height:1.35}@media(max-width:900px){.exn.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ccca .targ>svg.esf{max-height:none;padding:0}
+/* Simuladors del portal, amb la franja comuna */
+.sims{border:0;background:none;margin:22px 0 6px}.sims>h3{background:none;color:#000;border:0;padding:0;font-size:21px}.sims>h3 svg{display:none}.sims .llista{padding:12px 0 0;gap:18px}.full1.simk{display:block;margin:0 7px 14px 0}.simk .simc{display:grid;grid-template-columns:150px minmax(0,1fr);background:#fff}.full1.simk>.tsim{margin-bottom:12px}.simk .simc .cs{padding:8px 10px}.simk .simc p{font-size:15px}.simk .marc{margin:12px -14px -14px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </svg>
 <main class="full">
-<img class="logo" src="unitat-electricitat/logo-s4.png" width="534" height="138" alt="Tecnologia, S4">
-<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 2 - Electricitat i circuits elèctrics (repàs de S3)</td></tr></table>
+<p class="rotol"><b>Tecnologia</b> 4t d'ESO</p>
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 2 - Electricitat i circuits elèctrics</td></tr></table>
 
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Circuits</a></li>
   <li><a href="#a2" data-v="a2"><b class="nn">2</b> Magnituds</a></li>
   <li><a href="#a3" data-v="a3"><b class="nn">3</b> Llei d'Ohm</a></li>
-  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Potència</a></li>
-  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Factura</a></li>
-  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Joule</a></li>
-  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Resolució</a></li>
-  <li><a href="#a8" data-v="a8"><b class="nn">8</b> Kirchhoff</a></li>
-  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true">🔁</span> Repàs</a></li>
-  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true">📩</span> Lliurables</a></li>
-  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true">📊</span> Avaluació</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Potència i energia</a></li>
+  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Factura de la llum</a></li>
+  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Efecte Joule</a></li>
+  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Resoldre circuits</a></li>
+  <li><a href="#mes" data-v="mes"><span class="emo ic" aria-hidden="true"><span class="emoc">🚀</span></span> Per anar més enllà</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true"><span class="emoc">🔁</span></span> Exercicis de repàs</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true"><span class="emoc">📩</span></span> Activitats lliurables</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true"><span class="emoc">📊</span></span> Avaluació i qualificació</a></li>
 </ul></nav>
 
 <!-- ================= INICI ================= -->
@@ -539,23 +54,23 @@ button{color:var(--ink)}
   <div class="portada">
     <div>
       <h2 class="sec"><b>Electricitat</b> i circuits elèctrics</h2>
-      <p class="callout">Començam 4t repassant l'electricitat de 3r. <span>Primer veuràs com funciona un circuit i com es calculen les seves magnituds. Després ho faràs servir per entendre la factura de la llum. Com a ampliació, aprendràs les lleis de Kirchhoff.</span></p>
-      <div class="ordre">
-        <div><b>📘</b><span>Llegeix la <b>teoria</b> de l'apartat</span></div>
-        <div><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Practica amb els <b>simuladors</b></span></div>
-        <div><span class="emo" aria-hidden="true">✏️</span><span>Fes els <b>exercicis</b> i comprova el resultat</span></div>
-      </div>
+      <p class="callout"><strong>Què passa dins un circuit quan pitjam un interruptor?</strong></p>
+      <p>En aquesta unitat recordarem l'<b>electricitat de 3r d'ESO</b>: com funciona un circuit, quines <b>magnituds</b> hi intervenen i com es relacionen amb la <b>llei d'Ohm</b>.</p>
+      <p>Després ho aplicarem a casa: calcularem la <b>potència</b> i l'<b>energia</b> que gasten els aparells i entendrem la <b>factura de la llum</b>.</p>
+      <p>Finalment, resoldrem circuits en <b>sèrie</b>, en <b>paral·lel</b> i <b>mixtos</b>. Tot això ens farà falta a la unitat següent, la d'electrònica.</p>
       <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
     </div>
     <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-electricitat.webp 420w, unitat-electricitat/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-electricitat/cap-inici.jpg" alt="Bombeta amb el filament encès sobre un fons blau fosc (imatge creada amb IA)" width="1586" height="992">
   </div>
 
-  <h3 class="sub">Apartats de la unitat</h3>
+  <h3 class="sub">Apartats de la unitat.</h3>
+  <p class="txt" style="max-width:none">La unitat té <b>set apartats</b>. A cada un hi ha la teoria, simuladors, exercicis amb el resultat i unes preguntes ràpides. S'han de <b>seguir en ordre</b>, perquè cada un us prepara per al següent.</p>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
-    <a class="final" href="#repas"><span class="emo" aria-hidden="true">🔁</span><span><b>Exercicis de repàs</b>7 exercicis amb resultat per preparar la prova.</span></a>
-    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true">📩</span><span><b>Activitats lliurables</b>Els 4 models (A, B, C i D) de l'Activitat lliurable 1.</span></a>
-    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true">📊</span><span><b>Avaluació</b>Què has de saber fer i amb què s'avalua.</span></a>
+    <a class="final" href="#mes"><span class="emo" aria-hidden="true"><span class="emoc">🚀</span></span><span><b>Per anar més enllà</b>Les lleis de Kirchhoff: circuits amb dues piles.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true"><span class="emoc">🔁</span></span><span><b>Exercicis de repàs</b>Per preparar la prova escrita, amb el resultat.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true"><span class="emoc">📩</span></span><span><b>Activitats lliurables</b>Què s'ha d'entregar i què s'hi demana.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true"><span class="emoc">📊</span></span><span><b>Avaluació i qualificació</b>Què s'avalua i quant val cada part.</span></a>
   </div>
   <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
 </section>
@@ -563,47 +78,58 @@ button{color:var(--ink)}
 <!-- ================= 1 ================= -->
 <section class="vista" id="v-a1" data-vista="a1" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Fonaments</b> dels circuits elèctrics</h2><div class="dies" data-dies="2,3,4,5"></div></div>
-  <div class="grid2">
+  <div class="tind"><a href="#a1-qu"><b>1.1</b>Què és un circuit?</a><a href="#a1-el"><b>1.2</b>Elements i símbols</a><a href="#a1-ob"><b>1.3</b>Obert, tancat o curtcircuit</a><a href="#a1-cc"><b>1.4</b>Corrent continu i altern</a><a href="#a1-pr"><b>1.5</b>Proteccions de casa</a></div>
+  <h3 class="sub" id="a1-qu"><span class="sn">1.1.</span> <span class="st">Què és un circuit elèctric?</span></h3>
+  <div class="dosimg">
     <div>
-      <p class="def">Un <b>circuit elèctric</b> és un conjunt d'elements connectats entre si per on pot circular un corrent elèctric. Quan hi circula corrent, podem obtenir <b>llum</b>, <b>calor</b>, <b>so</b> o <b>moviment</b>.</p>
+      <p class="def">Un <b>circuit elèctric</b> és un conjunt d'elements connectats entre si per on pot circular un <b>corrent elèctric</b>. Gràcies al corrent podem obtenir <b>llum</b>, <b>calor</b>, <b>so</b> o <b>moviment</b>.</p>
       <p class="txt">El <b>corrent elèctric</b> és un moviment ordenat de càrregues. En un cable de coure, les càrregues que es mouen són els <b>electrons</b>, unes partícules molt petites que formen part dels àtoms.</p>
-      <p class="txt">Per dibuixar un circuit no representam cada element tal com és, sinó amb un <b>símbol</b>. Així, qualsevol persona pot entendre l'esquema i muntar-lo. Els elements es classifiquen en cinc grups: els <b>generadors</b>, els <b>receptors</b>, els <b>conductors</b>, els <b>elements de control</b> i els <b>elements de protecció</b>.</p>
+      <p class="txt">Els electrons no s'acaben a la bombeta: <b>fan la volta sencera</b> al circuit, una vegada i una altra. El que es gasta és l'<b>energia</b> que transporten, no els electrons.</p>
     </div>
-    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-circuit.png" alt="Circuit amb generador, conductor, element de control i receptor" width="628" height="398"><figcaption>Els elements d'un circuit</figcaption></figure>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-circuit.png" alt="Circuit amb generador, conductor, element de control i receptor" width="628" height="398"><figcaption>El corrent surt de la pila i hi torna.</figcaption></figure>
   </div>
 
-  <h3 class="sub">1.1. Elements d'un circuit elèctric</h3>
+  <h3 class="sub" id="a1-el"><span class="sn">1.2.</span> <span class="st">Elements i símbols.</span></h3>
+  <p class="txt">Per representar un circuit no es dibuixa cada element tal com és, sinó amb un <b>símbol normalitzat</b>. Així, qualsevol persona pot entendre l'<b>esquema</b> i muntar-lo. Els elements es classifiquen en <b>cinc grups</b>, segons la funció que fan:</p>
   <div id="taulaSimb"></div>
+  <div class="exb" data-ex="Els elements d'una llanterna">
+    <p class="txt">Una llanterna és un circuit complet. Hi podem trobar un element de gairebé tots els grups:</p>
+    <div class="exn q4"><div><h5>Les piles</h5><p>Són el <b>generador</b>.</p></div><div><h5>Les peces de metall</h5><p>Són els <b>conductors</b>: uneixen les piles amb el LED.</p></div><div><h5>El botó</h5><p>És l'<b>element de control</b>.</p></div><div><h5>El LED</h5><p>És el <b>receptor</b>: transforma l'energia elèctrica en llum.</p></div></div>
+  </div>
 
-  <p class="txt" style="margin-top:16px">Una llanterna és un bon exemple, perquè té gairebé tots aquests elements. Les piles són el generador, el LED és el receptor, les peces de metall que els uneixen són els conductors i el botó és l'element de control.</p>
-
-  <h3 class="sub">1.2. Característiques dels circuits elèctrics</h3>
-  <ol class="claus">
-    <li>Per conveni, deim que el <b>corrent elèctric surt del pol positiu de la pila i arriba al pol negatiu</b>. En realitat, els electrons es mouen al revés, però aquest acord es va fer abans de descobrir-los i s'ha mantingut.</li>
-    <li>Un circuit <b>només funciona si està tancat</b>, és a dir, si hi ha un camí continu que surt de la pila i hi torna. Si el camí es talla en qualsevol punt, el circuit està obert i no hi circula corrent.</li>
-    <li>Un <b>curtcircuit</b> es produeix quan un cable uneix directament dos punts que haurien d'estar separats per un receptor. Com que el cable gairebé no té resistència, hi passa una intensitat molt elevada, que pot espatllar els components o provocar un incendi.</li>
-    <li>Les <b>resistències</b> <b>limiten la intensitat</b> que circula pel circuit. Per això serveixen per <b>protegir altres elements</b>, com ara un LED.</li>
-  </ol>
+  <h3 class="sub" id="a1-ob"><span class="sn">1.3.</span> <span class="st">Circuit obert, tancat o en curtcircuit.</span></h3>
+  <p class="txt">Abans de fer cap càlcul, s'han de recordar quatre idees sobre els circuits:</p>
+  <div class="fiab carac">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h16M15 5l4 4-4 4M21 17H5M9 13l-4 4 4 4"/></svg><h5>El sentit del corrent</h5><p>Per conveni, el corrent va del <b>pol positiu al negatiu</b>. Els electrons, en realitat, van al revés.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM9 12l2.500 2.500L16 9.500"/></svg><h5>Només funciona tancat</h5><p>Hi ha d'haver un <b>camí continu</b> que surti de la pila i hi torni. Si es talla, no hi passa corrent.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></svg><h5>El curtcircuit</h5><p>Si un cable uneix els dos pols <b>sense cap receptor</b>, la intensitat és enorme i pot provocar un incendi.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 4 10 4-10 2 5h4"/></svg><h5>Les resistències</h5><p><b>Limiten la intensitat</b>. Per això serveixen per protegir altres elements, com un LED.</p></div>
+  </div>
   <div class="lab" id="labCurt">
-    <div class="esc"><svg id="svgCurt" viewBox="0 0 460 300" role="img" aria-label="Circuit amb pila, interruptor, bombeta i amperímetre"></svg></div>
+    <div class="esc"><svg id="svgCurt" viewBox="-20 0 480 300" role="img" aria-label="Circuit amb pila, interruptor, bombeta i amperímetre"></svg></div>
     <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Obert, tancat o curtcircuit</p>
-      <p style="margin:0">Tria l'estat del circuit i mira la bombeta i l'amperímetre.</p>
+      <p class="tsim">Simulador - Obert, tancat o curtcircuit</p>
+      <p style="margin:0">Podeu triar l'estat del circuit i mirar què fan la <b>bombeta</b> i l'<b>amperímetre</b>.</p>
       <div class="seg" role="group" aria-label="Estat del circuit"><button type="button" data-e="obert" aria-pressed="true">Obert</button><button type="button" data-e="tancat">Tancat</button><button type="button" data-e="curt">Curtcircuit</button></div>
       <p id="txCurt" class="nota"></p>
     </div>
   </div>
-  <h3 class="sub">1.3. Corrent continu i corrent altern</h3>
-  <p class="txt">Hi ha dos tipus de corrent, segons si les càrregues es mouen sempre en el mateix sentit o no:</p>
-  <table class="taula apila"><thead><tr><th scope="col">Tipus</th><th scope="col">Com es mouen les càrregues?</th><th scope="col">D'on l'obtenim?</th></tr></thead><tbody><tr><td class="tip">Corrent continu (CC)</td><td data-c="Com es mouen les càrregues?">Sempre en el mateix sentit.</td><td data-c="D'on l'obtenim?">De les piles, les bateries i les plaques solars. És el que farem servir als circuits d'aquesta unitat.</td></tr><tr><td class="tip">Corrent altern (CA)</td><td data-c="Com es mouen les càrregues?">Canvien de sentit moltes vegades cada segon.</td><td data-c="D'on l'obtenim?">Dels endolls. A Europa té una tensió de 230 V i una freqüència de 50 Hz, és a dir, fa 50 cicles cada segon.</td></tr></tbody></table>
-  <p class="txt" style="margin-top:16px">Molts d'aparells funcionen amb corrent continu encara que els endollem. El carregador del mòbil, per exemple, transforma els 230 V de corrent altern en uns pocs volts de corrent continu.</p>
-  <h3 class="sub">1.4. Les proteccions de casa</h3>
-  <p class="txt">Els circuits de casa treballen a 230 V, una tensió que pot ser mortal. Per això, al quadre elèctric que hi ha a prop de l'entrada hi trobam dos tipus d'elements de protecció:</p>
-  <div class="grid2">
-    <div class="targ"><h4>Interruptor magnetotèrmic</h4><div class="cos"><p>Protegeix els <b>cables i els aparells</b>. Talla el corrent si hi ha un curtcircuit o si connectam massa aparells al mateix circuit. A diferència del fusible, no s'ha de canviar: basta tornar a pujar la palanca.</p></div></div>
-    <div class="targ"><h4>Interruptor diferencial</h4><div class="cos"><p>Protegeix les <b>persones</b>. Compara el corrent que entra a la casa amb el que en surt. Si no són iguals, vol dir que una part s'escapa, potser a través d'una persona, i talla el corrent molt de pressa.</p></div></div>
+
+  <h3 class="sub" id="a1-cc"><span class="sn">1.4.</span> <span class="st">Corrent continu i corrent altern.</span></h3>
+  <p class="txt">Hi ha <b>dos tipus de corrent</b>, segons si les càrregues es mouen sempre en el mateix sentit o no:</p>
+  <div class="grid2 ccca">
+    <div class="targ"><h4>Corrent continu (CC)</h4><svg class="esf" viewBox="0 0 400 134" role="img" aria-label="Gràfica de la tensió contínua: una recta horitzontal"><path d="M46 14V122M34 70H388" stroke="#434343" stroke-width="2" fill="none"/><path d="M41 22l5-9 5 9M380 65l9 5-9 5" stroke="#434343" stroke-width="2" fill="none"/><text x="26" y="26" font-size="17" font-weight="700">V</text><text x="386" y="92" font-size="17" font-weight="700" text-anchor="end">t</text><path d="M46 34H366" stroke="#cc0000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cos"><p>Les càrregues es mouen <b>sempre en el mateix sentit</b>.</p><p>El donen les <b>piles</b>, les <b>bateries</b> i les <b>plaques solars</b>. És el que farem servir als circuits d'aquesta unitat.</p></div></div>
+    <div class="targ"><h4>Corrent altern (CA)</h4><svg class="esf" viewBox="0 0 400 134" role="img" aria-label="Gràfica de la tensió alterna: una ona que puja i baixa"><path d="M46 14V122M34 70H388" stroke="#434343" stroke-width="2" fill="none"/><path d="M41 22l5-9 5 9M380 65l9 5-9 5" stroke="#434343" stroke-width="2" fill="none"/><text x="26" y="26" font-size="17" font-weight="700">V</text><text x="386" y="92" font-size="17" font-weight="700" text-anchor="end">t</text><path d="M46.0 70.0 L49.2 61.8 L52.4 53.8 L55.6 46.4 L58.8 39.9 L62.0 34.4 L65.2 30.2 L68.4 27.4 L71.6 26.1 L74.8 26.3 L78.0 28.2 L81.2 31.4 L84.4 36.1 L87.6 42.0 L90.8 48.8 L94.0 56.4 L97.2 64.5 L100.4 72.8 L103.6 80.9 L106.8 88.7 L110.0 95.9 L113.2 102.1 L116.4 107.2 L119.6 110.9 L122.8 113.2 L126.0 114.0 L129.2 113.2 L132.4 110.9 L135.6 107.2 L138.8 102.1 L142.0 95.9 L145.2 88.7 L148.4 80.9 L151.6 72.8 L154.8 64.5 L158.0 56.4 L161.2 48.8 L164.4 42.0 L167.6 36.1 L170.8 31.4 L174.0 28.2 L177.2 26.3 L180.4 26.1 L183.6 27.4 L186.8 30.2 L190.0 34.4 L193.2 39.9 L196.4 46.4 L199.6 53.8 L202.8 61.8 L206.0 70.0 L209.2 78.2 L212.4 86.2 L215.6 93.6 L218.8 100.1 L222.0 105.6 L225.2 109.8 L228.4 112.6 L231.6 113.9 L234.8 113.7 L238.0 111.8 L241.2 108.6 L244.4 103.9 L247.6 98.0 L250.8 91.2 L254.0 83.6 L257.2 75.5 L260.4 67.2 L263.6 59.1 L266.8 51.3 L270.0 44.1 L273.2 37.9 L276.4 32.8 L279.6 29.1 L282.8 26.8 L286.0 26.0 L289.2 26.8 L292.4 29.1 L295.6 32.8 L298.8 37.9 L302.0 44.1 L305.2 51.3 L308.4 59.1 L311.6 67.2 L314.8 75.5 L318.0 83.6 L321.2 91.2 L324.4 98.0 L327.6 103.9 L330.8 108.6 L334.0 111.8 L337.2 113.7 L340.4 113.9 L343.6 112.6 L346.8 109.8 L350.0 105.6 L353.2 100.1 L356.4 93.6 L359.6 86.2 L362.8 78.2 L366.0 70.0" stroke="#cc0000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cos"><p>Les càrregues <b>canvien de sentit</b> moltes vegades cada segon.</p><p>El donen els <b>endolls</b>. A Europa té una tensió de <b>230 V</b> i una freqüència de <b>50 Hz</b>: fa 50 cicles cada segon.</p></div></div>
   </div>
-  <p class="nota av">No toquis mai cap instal·lació de 230 V, ni aparells endollats amb les mans banyades. Al taller treballam amb piles i fonts d'alimentació de pocs volts, que no són perilloses.</p>
+  <p class="txt" style="margin-top:16px">Molts d'aparells funcionen amb corrent continu encara que els endollem. El <b>carregador del mòbil</b>, per exemple, transforma els 230 V de corrent altern en uns pocs volts de corrent continu.</p>
+
+  <h3 class="sub" id="a1-pr"><span class="sn">1.5.</span> <span class="st">Les proteccions de casa.</span></h3>
+  <p class="txt">Els circuits de casa treballen a 230 V, una tensió que <b>pot ser mortal</b>. Per això, al quadre elèctric de l'entrada hi ha dos tipus de protecció:</p>
+  <div class="grid2">
+    <div class="targ"><h4>Interruptor magnetotèrmic</h4><div class="cos"><p>Protegeix els <b>cables i els aparells</b>. Talla el corrent si hi ha un curtcircuit o si es connecten massa aparells alhora.</p><p>A diferència del fusible, no s'ha de canviar: basta tornar a pujar la palanca.</p></div></div>
+    <div class="targ"><h4>Interruptor diferencial</h4><div class="cos"><p>Protegeix les <b>persones</b>. Compara el corrent que entra a la casa amb el que en surt.</p><p>Si no són iguals, vol dir que una part s'escapa, potser a través d'una persona, i talla el corrent molt de pressa.</p></div></div>
+  </div>
+  <p class="nota av"><b>No s'ha de tocar mai</b> cap instal·lació de 230 V, ni aparells endollats amb les mans banyades. Al taller es treballa amb piles i fonts d'alimentació de pocs volts, que no són perilloses.</p>
 
   <div data-quiz="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
@@ -660,8 +186,8 @@ button{color:var(--ink)}
     <div class="clau mesura"><p class="ct">🔎 Com es mesura?</p><div class="cc"><img loading="lazy" decoding="async" src="unitat-electricitat/t-amper.png" alt="Amperímetre connectat en sèrie" width="212" height="226"><p>Amb un <b>amperímetre</b> connectat <b>en sèrie</b> amb el component. S'ha d'obrir el circuit i posar-hi l'amperímetre enmig, perquè hi passi el mateix corrent que pel component. No el connectis mai en paral·lel: gairebé no té resistència i faria un curtcircuit.</p></div></div>
     <div class="clau depen"><p class="ct">❓ De què depèn?</p><div class="cc"><div><p>Depèn de dues coses. Com <b>més gran és la tensió</b>, més gran és la intensitat. En canvi, com <b>més gran és la resistència</b> del circuit, més petita és la intensitat.</p><p>La relació exacta entre les tres magnituds és la <a href="#a3">llei d'Ohm</a>, que veurem a l'apartat 3.</p></div></div></div>
   </div>
-  <div class="calc" id="calcI">
-    <p class="tsim">🧮 Calculadora - D'electrons a amperes</p>
+  <div class="full1 calc" id="calcI">
+    <p class="tsim">Eina - D'electrons a amperes</p>
     <div class="fila">
       <label class="camp">Electrons (×10¹⁸)<input type="number" id="ciE" value="2" min="0" step="0.1"></label>
       <label class="camp">Temps (s)<input type="number" id="ciT" value="10" min="0.1" step="0.1"></label>
@@ -702,7 +228,7 @@ button{color:var(--ink)}
   <div class="lab">
     <div class="esc"><svg id="svgFil" viewBox="0 0 440 200" role="img" aria-label="Fil conductor amb longitud i gruix variables"></svg></div>
     <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - La resistència d'un fil</p>
+      <p class="tsim">Simulador - La resistència d'un fil</p>
       <label class="camp">Material<select id="rfM"><option value="0.016">Plata (0,016)</option><option value="0.017" selected>Coure (0,017)</option><option value="0.028">Alumini (0,028)</option><option value="0.0565">Wolframi (0,0565)</option><option value="1.10">Nicrom (1,10)</option></select></label>
       <label class="lliscador">Longitud L <input type="range" id="rfL" min="1" max="600" value="100"><output id="rfLo"></output></label>
       <label class="lliscador">Secció S <input type="range" id="rfS" min="0" max="7" value="3"><output id="rfSo"></output></label>
@@ -733,7 +259,7 @@ button{color:var(--ink)}
   <p class="txt" style="margin-top:16px">Per exemple, si connectam una resistència de 30 Ω a una pila de 9 V, la intensitat és I = 9 / 30 = 0,3 A. Si la canviam per una de 60 Ω, la intensitat baixa a la meitat: I = 9 / 60 = 0,15 A.</p>
   <p class="nota">Abans de fer servir la fórmula, passa sempre les unitats a volts, amperes i ohms. Per exemple, 20 mA són 0,02 A i 4,7 kΩ són 4700 Ω.</p>
 
-  <h3 class="sub">La resistència com a element de protecció</h3>
+  <h3 class="sub" id="a3-pr"><span class="sn">3.1.</span> <span class="st">La resistència com a element de protecció.</span></h3>
   <div class="grid2" style="align-items:center">
     <div>
       <p class="txt">Un LED funciona amb una tensió i una intensitat petites, per exemple <b>2 V</b> i <b>20 mA</b>. Si el connectam directament a una pila de 9 V, hi passa massa corrent i es crema. Per protegir-lo, hi connectam una <b>resistència en sèrie</b>, que limita la intensitat.</p>
@@ -763,8 +289,8 @@ button{color:var(--ink)}
     </div>
     <div>
       <figure class="ifig" style="margin:0 0 14px"><img loading="lazy" decoding="async" src="unitat-electricitat/t-bombetes.jpg" alt="Bombeta incandescent i bombeta LED (imatge creada amb IA)" width="1200" height="920"><figcaption>La mateixa llum amb menys potència: menys consum</figcaption></figure>
-      <div class="calc" id="calcP">
-        <p class="tsim">🧮 Calculadora - Potència, consum i cost</p>
+      <div class="full1 calc" id="calcP">
+        <p class="tsim">Eina - Potència, consum i cost</p>
         <div class="fila">
           <label class="camp">V (volts)<input type="number" id="cpV" value="230" step="any"></label>
           <label class="camp">I (amperes)<input type="number" id="cpI" value="8.7" step="any"></label>
@@ -790,7 +316,7 @@ button{color:var(--ink)}
   <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>La factura</b> de la llum</h2></div>
   <p class="def">Cada mes (o cada dos mesos) la companyia elèctrica ens envia la <b>factura de la llum</b>. No hi pagam només els kWh que hem consumit, perquè la factura té altres conceptes. Els principals són cinc i els pots calcular amb el que ja saps de <b>potència</b> i <b>energia</b>.</p>
 
-  <h3 class="sub" id="a5-parts">5.1. Les parts de la factura</h3>
+  <h3 class="sub" id="a5-parts"><span class="sn">5.1.</span> <span class="st">Les parts de la factura.</span></h3>
   <div class="fparts">
     <div class="fp"><span class="fpn">1</span><h4>Terme de potència</h4><p>Es paga cada dia per la <b>potència contractada</b>, encara que no encenguem res. És el màxim de kW que podem fer servir <b>alhora</b>.</p></div>
     <div class="fp"><span class="fpn">2</span><h4>Terme d'energia</h4><p>Es paga per l'<b>energia consumida</b>, en kWh. En moltes tarifes, el preu canvia segons l'<b>hora</b>: punta, pla o vall.</p></div>
@@ -801,7 +327,7 @@ button{color:var(--ink)}
   <div class="fx fxfac"><div data-tex="\begin{aligned}\textcolor{#cc0000}{\textbf{1}}\ \ \text{Potència}&=P_{contractada}\,(\text{kW})\cdot \text{dies}\cdot 0{,}10\ \text{€}\\ \textcolor{#cc0000}{\textbf{2}}\ \ \text{Energia}&=E_{punta}\cdot0{,}24+E_{pla}\cdot0{,}16+E_{vall}\cdot0{,}10\\ \textcolor{#cc0000}{\textbf{3}}\ \ \text{Impost elèctric}&=(\text{Potència}+\text{Energia})\cdot 0{,}0511\\ \textcolor{#cc0000}{\textbf{4}}\ \ \text{Comptador}&=\text{dies}\cdot 0{,}027\ \text{€}\\ \textcolor{#cc0000}{\textbf{5}}\ \ \text{Total}&=(\text{Potència}+\text{Energia}+\text{IE}+\text{Comptador})\cdot 1{,}21\end{aligned}"></div></div>
   <p class="nota">💡 Els preus d'aquesta unitat són <b>orientatius</b> (potència 0,10 €/kW·dia; energia: punta 0,24 €/kWh, pla 0,16 €/kWh i vall 0,10 €/kWh). Els preus reals canvien segons la companyia i el mes. Els pots consultar en una factura de casa.</p>
 
-  <h3 class="sub" id="a5-hores">5.2. Les franges horàries: punta, pla i vall</h3>
+  <h3 class="sub" id="a5-hores"><span class="sn">5.2.</span> <span class="st">Les franges horàries: punta, pla i vall.</span></h3>
   <p class="txt">Amb la tarifa domèstica, que s'anomena 2.0TD, el kWh pot costar més o menys segons l'hora. L'objectiu és repartir el consum, perquè no tothom gasti alhora. De dilluns a divendres hi ha tres franges. <b>Els dissabtes, diumenges i festius tot el dia és vall.</b></p>
   <div class="franja" aria-label="Franges horàries de dilluns a divendres">
     <div class="fh va" style="flex:8"><b>Vall</b><span>0 h - 8 h</span></div>
@@ -818,7 +344,7 @@ button{color:var(--ink)}
   </div>
   <p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si els programam a la franja <b>vall</b>, gasten la mateixa energia, però pagam menys. En canvi, la gelera ha de funcionar tot el dia i no la podem moure d'hora.</p>
 
-  <h3 class="sub" id="a5-pot">5.3. La potència contractada i l'ICP</h3>
+  <h3 class="sub" id="a5-pot"><span class="sn">5.3.</span> <span class="st">La potència contractada i l'ICP.</span></h3>
   <div class="grid2">
     <div>
       <p class="txt">La <b>potència contractada</b> ha de ser igual o més gran que la suma de les potències dels aparells que feim funcionar <b>alhora</b>. Si la superam massa estona, l'<b>interruptor de control de potència (ICP)</b>, que sol estar dins el comptador, talla el corrent. Aleshores deim que <i>«ha saltat la llum»</i>. Per recuperar-la, hem d'apagar algun aparell.</p>
@@ -827,7 +353,7 @@ button{color:var(--ink)}
     <div class="fx" style="align-self:start"><div data-tex="\sum P_{aparells\ alhora} \le P_{contractada}"></div><ul class="llegenda"><li>Forn 2,2 kW + placa 2 kW = <b>4,2 kW</b></li><li>Amb 3,45 kW: <b>salta</b> ✘</li><li>Amb 4,6 kW: <b>funciona</b> ✔</li></ul></div>
   </div>
 
-  <h3 class="sub" id="a5-ex">5.4. Exemple: una factura de 30 dies</h3>
+  <div class="exb" data-resolt data-ex="La factura de 30 dies d'una família" id="a5-ex">
   <div class="grid2">
     <div>
       <p class="txt">Una família té <b>4,6 kW</b> contractats i en 30 dies consumeix <b>250 kWh</b>: 70 kWh en punta, 80 kWh en pla i 100 kWh en vall.</p>
@@ -852,11 +378,13 @@ button{color:var(--ink)}
       </dl>
     </div>
   </div>
+  </div>
 
-  <h3 class="sub" id="a5-sim">5.5. Simulador: la factura de casa teva</h3>
+  <h3 class="sub" id="a5-sim"><span class="sn">5.4.</span> <span class="st">La factura de casa vostra.</span></h3>
+  <div class="full1">
+  <p class="tsim">Simulador - Quant costarà la llum aquest mes?</p>
   <div class="simfac" id="simFac">
     <div class="sfa">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Quant costarà la llum aquest mes?</p>
       <p class="mini">Activa els aparells que fas servir, posa quantes hores al dia funcionen i a quina franja. Mira com canvia la factura.</p>
       <div class="sfop">
         <label class="camp">Potència contractada<select id="sfP"><option value="3.45">3,45 kW</option><option value="4.6" selected>4,6 kW</option><option value="5.75">5,75 kW</option><option value="6.9">6,9 kW</option></select></label>
@@ -871,6 +399,7 @@ button{color:var(--ink)}
       <p class="consell" id="sfCons"></p>
       <button type="button" class="boto" id="sfVall">🌙 Passa a la vall tot el que pugui esperar</button>
     </div>
+  </div>
   </div>
   <div data-sims="consum-factura"></div>
   <div data-exs="fac:1-3" data-apt="5"></div>
@@ -897,7 +426,7 @@ button{color:var(--ink)}
   <div class="lab">
     <div class="esc"><svg id="svgJoule" viewBox="0 0 440 220" role="img" aria-label="Resistència que s'escalfa segons la intensitat"></svg></div>
     <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Quanta calor fa una resistència?</p>
+      <p class="tsim">Simulador - Quanta calor fa una resistència?</p>
       <label class="lliscador">Intensitat I <input type="range" id="jI" min="0" max="100" value="30"><output id="jIo"></output></label>
       <label class="lliscador">Resistència R <input type="range" id="jR" min="1" max="100" value="20"><output id="jRo"></output></label>
       <label class="lliscador">Temps t <input type="range" id="jT" min="1" max="600" value="60"><output id="jTo"></output></label>
@@ -944,7 +473,7 @@ button{color:var(--ink)}
   <p class="txt" style="margin-top:16px">Els llums i els endolls d'una casa estan connectats <b>en paral·lel</b>. Així, tots reben 230 V i podem apagar el llum de la cuina sense que s'apagui la gelera. En canvi, un interruptor es connecta <b>en sèrie</b> amb el llum que controla, perquè en obrir-lo talli el corrent.</p>
   <p class="txt">Hi ha una manera ràpida de comprovar la resistència equivalent. En sèrie, sempre és <b>més gran</b> que la resistència més gran, perquè el corrent les ha de travessar totes. En paral·lel, sempre és <b>més petita</b> que la més petita, perquè el corrent té més camins per passar.</p>
 
-  <h3 class="sub" id="a7-m">7.3. Circuits mixtos</h3>
+  <h3 class="sub" id="a7-m"><span class="sn">7.3.</span> <span class="st">Circuits mixtos.</span></h3>
   <p class="txt">Un <b>circuit mixt</b> té alguns elements connectats en sèrie i d'altres en paral·lel. Per resoldre'l, el simplificam <b>per parts</b> fins que només queda una resistència. Després desfeim el camí per saber què passa a cada element:</p>
   <ol class="claus">
     <li><b>Calcula la resistència equivalent</b> del circuit, R<sub>eq</sub>. Per fer-ho, substitueix cada grup en sèrie o en paral·lel per una sola resistència.</li>
@@ -953,7 +482,7 @@ button{color:var(--ink)}
   </ol>
   <p class="txt">Per comprovar que el circuit està ben resolt, fes el <b>balanç de potències</b>. L'energia no es perd: la potència que dona la pila, <span data-tex="P_T=V_T\cdot I_T"></span>, ha de ser igual a la suma de les potències de totes les resistències.</p>
 
-  <h3 class="sub" id="a7-g">👣 Exemple guiat pas a pas - Exercicis (II), exercici 2 d)</h3>
+  <div class="exb" data-resolt data-ex="Un circuit mixt, pas a pas" id="a7-g">
   <div class="guiat">
     <div class="gesq"><svg id="svgG" viewBox="0 0 540 300" role="img" aria-label="Esquema del circuit de l'exemple guiat"></svg></div>
     <div class="gtx">
@@ -964,31 +493,32 @@ button{color:var(--ink)}
       <div class="fila" style="margin-top:auto"><button type="button" class="boto" id="gAnt">◀ Anterior</button><button type="button" class="boto prim" id="gSeg">Pas següent ▶</button></div>
     </div>
   </div>
+  </div>
   <div data-sims="laboratori-circuits,resolutor-circuits-mixtos"></div>
   <div data-exs="ex2:1-3" data-apt="7" id="a7-ex"></div>
   <div data-quiz="a7"></div>
-  <div class="segapt" data-ant="a6" data-seg="a8"></div>
+  <div class="segapt" data-ant="a6" data-seg="mes"></div>
 </section>
 
 <!-- ================= 8 KIRCHHOFF (ampliació) ================= -->
-<section class="vista" id="v-a8" data-vista="a8" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">8.</span> <b>Ampliació:</b> les lleis de Kirchhoff</h2></div>
+<section class="vista" id="v-mes" data-vista="mes" hidden>
+  <div class="capapt"><h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">🚀</span></span> <b>Per anar més enllà:</b> les lleis de Kirchhoff</h2></div>
   <p class="def">Hi ha circuits que <b>no es poden reduir</b> a una sola resistència equivalent. Passa, per exemple, quan tenen <b>dues piles en branques diferents</b>. Per resoldre'ls feim servir les <b>lleis de Kirchhoff</b>. En aquest curs només veurem circuits senzills de <b>dues malles</b>.</p>
 
-  <h3 class="sub" id="a8-def">8.1. Nusos, branques i malles</h3>
+  <h3 class="sub" id="mes-def"><span class="sn">1.</span> <span class="st">Nusos, branques i malles.</span></h3>
   <div class="grid3 kdef">
     <div class="targ"><h4>🔵 Nus</h4><div class="cos"><p>És un punt on s'uneixen <b>tres conductors o més</b>. En aquest punt, el corrent es divideix o s'ajunta.</p></div></div>
     <div class="targ"><h4>〰️ Branca</h4><div class="cos"><p>És el tros de circuit que va d'<b>un nus a un altre</b>. Per tota la branca passa la <b>mateixa intensitat</b>.</p></div></div>
     <div class="targ"><h4>🔁 Malla</h4><div class="cos"><p>És un camí <b>tancat</b>: surt d'un punt i hi torna sense passar dues vegades pel mateix lloc.</p></div></div>
   </div>
 
-  <h3 class="sub" id="a8-lleis">8.2. Les dues lleis</h3>
+  <h3 class="sub" id="mes-lleis"><span class="sn">2.</span> <span class="st">Les dues lleis.</span></h3>
   <div class="grid2">
     <div class="klei"><p class="kt"><b>1a llei</b> - Llei dels nusos</p><p>La suma de les intensitats que <b>entren</b> a un nus és igual a la suma de les que en <b>surten</b>. És com una cruïlla de canonades: tota l'aigua que hi arriba n'ha de sortir, perquè no es perd ni s'acumula.</p><div data-tex="\sum I_{entren}=\sum I_{surten}"></div><p class="mini">Exemple: si entren 2 A i 1 A, en surten 3 A.</p></div>
     <div class="klei"><p class="kt"><b>2a llei</b> - Llei de les malles</p><p>En cada malla, la suma de les <b>tensions de les piles</b> és igual a la suma de les <b>caigudes de tensió</b> a les resistències (<span data-tex="I\cdot R"></span>).</p><div data-tex="\sum V_{piles}=\sum I\cdot R"></div><p class="mini">Vol dir que tota la tensió que donen les piles es gasta a les resistències de la malla. Cada producte I × R és la llei d'Ohm.</p></div>
   </div>
 
-  <h3 class="sub" id="a8-metode">8.3. Com es resol un circuit de dues malles</h3>
+  <h3 class="sub" id="mes-metode"><span class="sn">3.</span> <span class="st">Com es resol un circuit de dues malles.</span></h3>
   <ol class="claus">
     <li><b>Dibuixa una intensitat a cada branca</b> (I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>) amb el sentit que et sembli. Si no és el sentit real, no passa res: la intensitat et sortirà negativa.</li>
     <li>Escriu la <b>llei dels nusos</b> en un dels nusos: 1 equació.</li>
@@ -997,7 +527,7 @@ button{color:var(--ink)}
     <li><b>Comprova</b> el resultat: fes el balanç de potències o comprova una malla.</li>
   </ol>
 
-  <h3 class="sub" id="a8-g">👣 Exemple guiat pas a pas</h3>
+  <div class="exb" data-resolt data-ex="Un circuit de dues malles, pas a pas" id="mes-g">
   <div class="guiat">
     <div class="gesq"><svg id="svgK" viewBox="0 0 540 300" role="img" aria-label="Circuit de dues malles amb dues piles i tres resistències"></svg></div>
     <div class="gtx">
@@ -1008,12 +538,13 @@ button{color:var(--ink)}
       <div class="fila" style="margin-top:auto"><button type="button" class="boto" id="kAnt">◀ Anterior</button><button type="button" class="boto prim" id="kSeg">Pas següent ▶</button></div>
     </div>
   </div>
+  </div>
 
-  <h3 class="sub" id="a8-sim">8.4. Simulador</h3>
+  <h3 class="sub" id="mes-sim"><span class="sn">4.</span> <span class="st">Simulador.</span></h3>
   <div class="lab">
     <div class="esc"><svg id="svgKs" viewBox="0 0 540 300" role="img" aria-label="Circuit de dues malles amb les intensitats calculades"></svg></div>
     <div class="pan">
-      <p class="tsim"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador - Circuit de dues malles</p>
+      <p class="tsim">Simulador - Circuit de dues malles</p>
       <label class="lliscador">Pila V₁ <input type="range" id="kV1" min="1" max="24" value="9"><output id="kV1o"></output></label>
       <label class="lliscador">Pila V₂ <input type="range" id="kV2" min="1" max="24" value="5"><output id="kV2o"></output></label>
       <label class="lliscador">R₁ <input type="range" id="kR1" min="1" max="20" value="3"><output id="kR1o"></output></label>
@@ -1023,22 +554,22 @@ button{color:var(--ink)}
       <p class="nota">Prova-ho: posa V₁ = 2 V i V₂ = 20 V. Què passa amb I₁? Si una intensitat surt <b>negativa</b>, el corrent va al revés de la fletxa que havíem dibuixat.</p>
     </div>
   </div>
-  <div data-exs="kir:1-2" data-apt="8"></div>
-  <div data-quiz="a8"></div>
+  <div data-exs="kir:1-2" data-tit="Exercicis per anar més enllà"></div>
+  <div data-quiz="mes"></div>
   <div class="segapt" data-ant="a7" data-seg="repas"></div>
 </section>
 
 <!-- ================= REPÀS ================= -->
 <section class="vista" id="v-repas" data-vista="repas" hidden>
-  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">🔁</span> <b>Exercicis</b> de repàs</h2>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">🔁</span></span> <b>Exercicis</b> de repàs</h2>
   <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
   <div data-exs="repas:1-7"></div>
-  <div class="segapt" data-ant="a8" data-seg="lliurables"></div>
+  <div class="segapt" data-ant="mes" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLES ================= -->
 <section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
-  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📩</span> <b>Activitats</b> lliurables</h2>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📩</span></span> <b>Activitats</b> lliurables</h2>
   <p class="callout">Activitat lliurable 1 - Intensitat, càrrega, resistivitat, resistència, potència i consum. <span>Hi ha quatre models (A, B, C i D). Cada alumne fa el model que li assigna el professor i l'entrega a Classroom.</span></p>
   <div class="grid2">
     <div>
@@ -1065,12 +596,12 @@ button{color:var(--ink)}
 
 <!-- AVALUACIÓ -->
 <section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
-  <h2 class="sec"><span class="emo ic-t" aria-hidden="true">📊</span> <b>Avaluació</b></h2>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📊</span></span> Procés d'<b>avaluació</b> i <b>qualificació</b> de la UdP</h2>
   <div class="avalua" id="curriculum" data-unitat="electricitat"></div>
   <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 
-<p class="peu">Tecnologia - 4t ESO - UdP 2 - Electricitat i circuits elèctrics (repàs de S3)</p>
+<p class="peu"><b>Tecnologia 4t d'ESO</b><br>UdP 2 - Electricitat i circuits elèctrics</p>
 </main>
 
 <dialog class="caixa" id="dlgDia"><img id="imgDia" alt=""><div class="barra"><button type="button" class="boto" id="diaAnt">◀ Anterior</button><span id="diaNum" style="font-weight:700"></span><button type="button" class="boto" id="diaSeg">Següent ▶</button><button type="button" class="boto prim" id="diaTanca">✕ Tanca</button></div></dialog>
@@ -1165,7 +696,7 @@ const QZ = {
   a5: [["Què pagam en el terme de potència?", ["La potència contractada, cada dia, encara que no la usem", "Els kWh que hem consumit", "L'IVA de la factura"], "Es paga cada dia per cada kW contractat, encara que no hi hagi cap aparell encès."],
     ["A quina franja surt més barat posar la rentadora un dimarts?", ["De 0 h a 8 h (vall)", "De 10 h a 14 h (punta)", "De 18 h a 22 h (punta)"], "La vall és la franja més barata. Els dies feiners va de 0 h a 8 h."],
     ["Si encens alhora aparells que sumen 5 kW i tens 4,6 kW contractats, què passa?", ["Salta l'ICP i es talla el corrent", "Paga més energia però funciona", "No passa res"], "Els 5 kW superen els 4,6 kW contractats i, per això, l'ICP talla el corrent."]],
-  a8: [["Si a un nus hi entren 3 A i 2 A, quanta intensitat en surt?", ["5 A", "1 A", "6 A"], "1a llei de Kirchhoff: el que entra és igual al que surt, 3 + 2 = 5 A."],
+  mes: [["Si a un nus hi entren 3 A i 2 A, quanta intensitat en surt?", ["5 A", "1 A", "6 A"], "1a llei de Kirchhoff: el que entra és igual al que surt, 3 + 2 = 5 A."],
     ["Què diu la llei de les malles?", ["La suma de tensions de les piles és igual a la suma de I · R de la malla", "Totes les intensitats són iguals", "La resistència equivalent és la suma"], "En un camí tancat, tota la tensió que donen les piles es reparteix entre les resistències."],
     ["Si en resoldre el sistema una intensitat surt negativa, què vol dir?", ["Que el corrent va al revés del sentit que havíem dibuixat", "Que hem fet malament el problema", "Que no circula corrent"], "El càlcul és correcte. El signe negatiu només indica que el corrent va en sentit contrari al de la fletxa."]],
   a6: [["Si la intensitat es duplica, què passa amb la calor per efecte Joule?", ["Es multiplica per 4", "Es duplica", "No canvia"], "A la fórmula, la intensitat està elevada al quadrat. Si es multiplica per 2, la calor es multiplica per 2², que són 4."],
@@ -1180,12 +711,12 @@ const QZ = {
 const MODELS = [['A', '12bzMP0t9hR0r5C8zV2IXsBCOH8cizyIWP06qoioK_6M'], ['B', '1xnkQK1DwDNzpnXt40lJb3FbvXVUHNcc7-MPUC78KWFo'], ['C', '1kfYzv6Z_b41wVJdG_GRo24qG3-5JHHPMgJSJ5ufgGp4'], ['D', '1qkQO4PxUCLNqVgrgy4pNKO4UMcKODGw97SB8ovcxsKk']];
 
 /* ---------- Camí de la unitat (inici) ---------- */
-const CAMI = [['a1', 'Circuits elèctrics', 'Elements, símbols, circuit obert, tancat i curtcircuit'], ['a2', 'Magnituds elèctriques', 'Voltatge, intensitat i resistència'], ['a3', "Llei d'Ohm", 'La relació entre V, I i R'], ['a4', 'Potència i energia', 'Watts i kWh'], ['a5', 'La factura de la llum', 'Parts, franges horàries i simulador'], ['a6', 'Efecte Joule', 'Quan el corrent escalfa'], ['a7', 'Resolució de circuits', 'Sèrie, paral·lel i mixt'], ['a8', 'Lleis de Kirchhoff', 'Ampliació: circuits de dues malles']];
+const CAMI = [['a1', 'Circuits', 'Elements, símbols i proteccions'], ['a2', 'Magnituds', 'Voltatge, intensitat i resistència'], ['a3', "Llei d'Ohm", 'La relació entre V, I i R'], ['a4', 'Potència i energia', 'Watts i kilowatts hora'], ['a5', 'Factura de la llum', 'Què pagam i com es pot estalviar'], ['a6', 'Efecte Joule', 'Quan el corrent escalfa'], ['a7', 'Resoldre circuits', 'Sèrie, paral·lel i mixt']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 /* ---------- Navegació ---------- */
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'repas', 'lliurables', 'avaluacio'];
-const TITOL = {inici: 'Portada', a1: '1. Circuits elèctrics', a2: '2. Magnituds elèctriques', a3: "3. Llei d'Ohm", a4: '4. Potència i energia', a5: '5. La factura de la llum', a6: '6. Efecte Joule', a7: '7. Resolució de circuits', a8: '8. Lleis de Kirchhoff', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'mes', 'repas', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Circuits', a2: '2. Magnituds', a3: "3. Llei d'Ohm", a4: '4. Potència i energia', a5: '5. Factura de la llum', a6: '6. Efecte Joule', a7: '7. Resoldre circuits', mes: 'Per anar més enllà', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació i qualificació'};
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
   let vista = h, ancora = null;
@@ -1199,7 +730,7 @@ function mostra() {
 addEventListener('hashchange', mostra);
 $$('.segapt').forEach(d => {
   const a = d.dataset.ant, s = d.dataset.seg;
-  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? '🏠 Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
 });
 
 /* ---------- Diapositives i figures ---------- */
@@ -1234,14 +765,14 @@ document.addEventListener('click', e => {
 $$('[data-sims]').forEach(d => {
   const ks = d.dataset.sims.split(',');
   d.className = 'sims';
-  d.innerHTML = `<h3><svg aria-hidden="true"><use href="#i-sim"/></svg>Practica amb ${ks.length > 1 ? 'els simuladors' : 'el simulador'}</h3><div class="llista">${ks.map(k => { const [t, ds, u, th] = SIMS[k]; return `<article class="simk" data-u="${u}"><img src="../../img/miniatures/${th}" alt="Captura del simulador ${t}" loading="lazy" width="480" height="314"><div class="cs"><b>${t}</b><p>${ds}</p><div class="bts"><button type="button" class="boto prim prova">▶ Prova'l aquí</button><a class="boto" href="${u}" target="_blank" rel="noopener">↗ Pestanya nova</a></div></div></article>`; }).join('')}</div>`;
+  d.innerHTML = `<h3>Més simuladors per practicar</h3><div class="llista">${ks.map(k => { const [t, ds, u, th] = SIMS[k]; return `<article class="full1 simk" data-u="${u}" data-t="${t}"><p class="tsim">Simulador - ${t}</p><div class="simc"><img src="../../img/miniatures/${th}" alt="Captura del simulador ${t}" loading="lazy" width="480" height="314"><div class="cs"><p>${ds}</p><div class="bts"><button type="button" class="boto prim prova">Prova'l aquí</button><a class="boto" href="${u}" target="_blank" rel="noopener">Pantalla completa</a></div></div></div></article>`; }).join('')}</div>`;
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('.simk .prova'); if (!b) return;
   const k = b.closest('.simk'); let m = k.querySelector('.marc');
-  if (m) { m.remove(); k.classList.remove('obert'); b.textContent = "▶ Prova'l aquí"; return; }
+  if (m) { m.remove(); k.classList.remove('obert'); b.textContent = "Prova'l aquí"; return; }
   m = document.createElement('div'); m.className = 'marc';
-  m.innerHTML = `<iframe src="${k.dataset.u}" title="${k.querySelector('b').textContent}" loading="lazy" allow="fullscreen"></iframe>`;
+  m.innerHTML = `<iframe src="${k.dataset.u}" title="${k.dataset.t}" loading="lazy" allow="fullscreen"></iframe>`;
   k.appendChild(m); k.classList.add('obert'); b.textContent = '✕ Tanca el simulador';
   k.scrollIntoView({block: 'start', behavior: 'smooth'});
 });
@@ -1258,7 +789,7 @@ $$('[data-exs]').forEach(d => {
     return `<li class="ex" id="${id}"><span class="n">${x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
   }).join('');
   const n = B.l.filter(x => x.n >= a && x.n <= b).length;
-  const tit = d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
   d.className = 'exbloc';
   d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt ? B.nom + (bloc === 'joule' ? '' : `: ${a === b ? a : a + ' a ' + b}`) + ' - ' : ''}${n} exercicis. Fes-los a la llibreta i després comprova el resultat.</span></div></div><ol class="exs">${h}</ol>`;
 });
@@ -1271,7 +802,7 @@ document.addEventListener('click', e => {
 /* ---------- Preguntes ràpides ---------- */
 $$('[data-quiz]').forEach(d => {
   const qs = QZ[d.dataset.quiz]; d.className = 'qz';
-  d.innerHTML = '<h3>✅ Comprova-ho - preguntes ràpides</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
+  d.innerHTML = '<h3>Comprova què has après</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
     const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
     return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" role="status" hidden>${exp}</p></li>`;
   }).join('') + '</ol>';
@@ -1296,23 +827,18 @@ const SIMB = {
   interruptor: `<path ${sw} d="M10,45h45M100,45h40"/><circle cx="58" cy="45" r="4" ${sw}/><circle cx="96" cy="45" r="4" ${sw}/><path ${sw} d="M61,43L98,22"/>`,
   polsador: `<path ${sw} d="M10,48h45M100,48h40"/><circle cx="58" cy="48" r="4" ${sw}/><circle cx="96" cy="48" r="4" ${sw}/><path ${sw} d="M52,36h50M77,36v-14M67,22h20"/>`,
   commutador: `<path ${sw} d="M10,40h40M104,22h36M104,58h36"/><circle cx="53" cy="40" r="4" ${sw}/><circle cx="100" cy="22" r="4" ${sw}/><circle cx="100" cy="58" r="4" ${sw}/><path ${sw} d="M56,38L96,24"/>`,
+  conductor: `<path ${sw} d="M10,40h130"/>`,
   fusible: `<path ${sw} d="M10,40h130"/><rect x="45" y="30" width="60" height="20" ${sw}/>`,
 };
 const svgS = k => `<svg viewBox="0 0 150 80" width="110" height="60" aria-hidden="true">${SIMB[k]}</svg>`;
 const ELEM = [
-  ['Generadors','Donen als electrons l\'energia que necessiten per moure\'s pel circuit.',[['pila','Pila','Produeix corrent elèctric gràcies a una reacció química.'],['bateria','Bateria','Està formada per diverses piles connectades.']]],
+  ['Generadors','Donen als electrons l\'energia que necessiten per moure\'s.',[['pila','Pila','Produeix corrent elèctric gràcies a una reacció química.'],['bateria','Bateria','Està formada per diverses piles connectades.']]],
   ['Receptors','Transformen l\'energia elèctrica en un altre tipus d\'energia que ens és útil.',[['bombeta','Bombeta o làmpada','Produeix llum.'],['resistencia','Resistència','Produeix calor.'],['motor','Motor','Produeix moviment.'],['brunzidor','Brunzidor','Produeix so.']]],
   ['Elements de control','Permeten decidir quan passa el corrent i per on.',[['interruptor','Interruptor','Deixa passar el corrent o el talla. Es queda en la posició on el deixam.'],['polsador','Polsador','Funciona com un interruptor, però només actua mentre el premem, com el timbre d\'una casa.'],['commutador','Commutador','Tria per quin de dos camins passa el corrent. Permet encendre un llum des de dos llocs.']]],
   ['Elements de protecció','Eviten que el circuit s\'espatlli o que algú prengui mal.',[['fusible','Fusible','Conté un fil molt prim que es fon i talla el corrent quan la intensitat és massa alta.']]],
 ];
-(function () {
-  const COL = [['#a4c2f4','#c9daf8'],['#d5a6bd','#ead1dc'],['#ffe599','#fff2cc'],['#a2c4c9','#d0e0e3']];
-  let h = '<table class="taula simb"><tr><th>Tipus</th><th>Element i funció</th><th>Símbol</th><th>Imatge</th></tr>';
-  ELEM.forEach(([t, d, els], g) => els.forEach(([k, n, f], i) => {
-    h += '<tr>' + (i === 0 ? `<td class="tip" rowspan="${els.length}" style="background:${COL[g][0]};color:#000">${t}<br><span style="font-weight:300;font-size:13.5px">${d}</span></td>` : '') + `<td style="background:${COL[g][1]}"><b>${n}</b><br>${f}</td><td class="sim">${svgS(k)}</td><td class="foto"><img src="${DIR}foto-${k}.svg" alt="${n}" loading="lazy" width="300" height="120"></td></tr>`;
-  }));
-  $('#taulaSimb').innerHTML = h + '</table>';
-})();
+ELEM.splice(2, 0, ['Conductors', 'Uneixen els elements i deixen passar el corrent.', [['conductor', 'Cable', 'És un fil de metall, gairebé sempre de coure, amb una funda de plàstic que el fa segur.']]]);
+$('#taulaSimb').innerHTML = ELEM.map(([t, d, els], g) => `<section class="elg" style="--n:${els.length};--k:${['#990000', '#cc0000', '#5c5c5c', '#ae3232', '#434343'][g]}"><header><h4>${t}</h4><p>${d}</p></header><div>${els.map(([k, n, f]) => `<div class="elm"><div class="fo"><img src="${DIR}foto-${k}.svg" alt="${n}" loading="lazy" width="300" height="120">${svgS(k)}</div><h5>${n}</h5><p>${f}</p></div>`).join('')}</div></section>`).join('');
 /* ---------- Dibuix d'esquemes ---------- */
 function lampSVG(x, y, on, fora) {
   if (fora) return `<g><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#999" stroke-width="2.5" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#999" font-family="Helvetica">fora</text></g>`;
@@ -1683,7 +1209,13 @@ renderTex(document);
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js?v=10" data-fotos="unitat-electricitat/"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-electricitat/" data-sense="mes repas lliurables avaluacio"></script>
+<script src="../lib/simulador.js"></script>
+<script src="../lib/exemple.js"></script>
+<script src="../lib/pestanyes.js"></script>
+<script src="../lib/mobil.js"></script>
+<script src="../lib/acces.js?v=1"></script>
 <script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+<script src="../lib/menu-unitat.js" data-fotos="unitat-electricitat/"></script>
 </body>
 </html>

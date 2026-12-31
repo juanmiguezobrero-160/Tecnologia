@@ -80,7 +80,7 @@
     'electricitat': {
       ca: ['3.1'],
       sb: {B1: [
-        ['Components bàsics, simbologia, anàlisi i muntatge físic i simulat de circuits elementals.', 'a1 a3 a7 a8'],
+        ['Components bàsics, simbologia, anàlisi i muntatge físic i simulat de circuits elementals.', 'a1 a3 a7 mes'],
         ['Instruments de mesura.', 'a2']
       ]}
     },
@@ -411,7 +411,7 @@
   };
   /* La portada en fa el mapa del currículum (mapa-curriculum.js) */
   window.CURRICULUM = {CA, SB, UNITATS};
-  const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
+  const NOM = {mes: 'Per anar més enllà', practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
   const caixa = document.querySelector('.avalua[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
   if (!u) return;
   const av = AVALUACIO[caixa.dataset.unitat];
