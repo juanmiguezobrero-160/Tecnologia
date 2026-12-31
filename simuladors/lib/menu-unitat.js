@@ -164,37 +164,56 @@
   /* Les icones també es mouen en obrir l'apartat, per a les pantalles tàctils */
   lm.querySelector('.ex').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; a.classList.remove('toc'); void a.offsetWidth; a.classList.add('toc'); setTimeout(() => a.classList.remove('toc'), 2400); });
 
+  /* El llibre gros de la capçalera. Cada full és una corba en l'espai (x, z) vista un poc des de dalt: gira de 0 (dreta) a pi (esquerra) */
+  function llibre(svg) {
+    const PI = Math.PI, K = .4, H = 4.6, YT = 5.200, YB = 18.200, N = v => v.toFixed(2), S = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); };
+    /* Punts d'un full: w amplada, g gir, c corba en repòs, z altura del llom */
+    const corba = (w, g, c, z, fl = 0) => { const P = [[12, z]], n = 14; for (let i = 0; i < n; i++) { const s = (i + .5) / n, a = g + c * (1 - 1.7 * s) * Math.cos(g) - fl * Math.sin(g) * (s - .25), [x, y] = P[i]; P.push([x + Math.cos(a) * w / n, y + Math.sin(a) * w / n]); } return P; };
+    const punt = (P, s, y) => { const q = s * (P.length - 1), i = Math.min(P.length - 2, q | 0), k = q - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, y - K * (P[i][1] + (P[i + 1][1] - P[i][1]) * k)]; };
+    const linia = (P, a, b, y) => { let d = ''; for (let i = 0; i <= 8; i++) { const [x, v] = punt(P, a + (b - a) * i / 8, y); d += (i ? 'L' : 'M') + N(x) + ' ' + N(v); } return d; };
+    const cara = (P, y1, y2) => 'M' + P.map(([x, z]) => N(x) + ' ' + N(y1 - K * z)).join('L') + 'L' + [...P].reverse().map(([x, z]) => N(x) + ' ' + N(y2 - K * z)).join('L') + 'z';
+    const p = (d, f, s = '#6d0000', w = .5) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+    const text = P => { const a = P[P.length - 1][0] - 12, v = l => a < 0 ? [.84, .84 - l] : [.2, .2 + l]; /* de cantell no es llegeix; a l'esquerra comença per la vora */
+      return Math.abs(a) < 2.200 ? '' : p(linia(P, ...v(.42), 8.300), 'none', '#cc0000', 1.100) + [10.700, 12.700, 14.700].map((y, i) => p(linia(P, ...v(i === 2 ? .38 : .62), y), 'none', '#a6a6a6', .65)).join(''); };
+    const full = (P, llum = 0) => p(cara(P, YT, YB), `rgb(${[255, 255, 255].map((v, i) => Math.round(v - llum * [26, 32, 44][i]))})`, '#6d0000', .35) + text(P);
+    const FULLS = 5, FI = 8600;
+    const escena = t => {
+      const tanca = S((t - 6300) / 1300), o = S((t - 900) / 1200) - tanca, g = o * PI, dav = g < PI / 2, z = H * (1 - o) + 1.100 * o, sura = Math.sin(t / FI * 2 * PI * 2) * .25;
+      const base = corba(10.600, 0, 0, 0), dreta = corba(9.900, 0, .5 * o, z), tapa = corba(10.600, g, 0, z * (1 - o)), esq = corba(9.900, g, .5 * o, z * (1 - o) + 1.100 * o);
+      const passa = [...Array(FULLS)].map((_, i) => S((t - 1750 - i * 520) / 1050));
+      let h = `<ellipse cx="${N(17.300 - 5.300 * o)}" cy="21.300" rx="${N(6.500 + 5.500 * o)}" ry="1.200" fill="#000" opacity=".12" stroke="none"/>`;
+      const c = 1.500 * Math.sin(t / 420) * o * .35; h += p(`M13 17v6.200l${N(.9 + c)} -.9l.9 .9V17z`, '#f1b400', '#6d0000', .4);
+      h += p(cara(base, YT - .6, YB + .8), '#b30000');
+      const gruix = P => p('M' + P.map(([x, a]) => N(x) + ' ' + N(YB - K * a)).join('L') + 'L' + [...P].reverse().map(([x]) => N(x) + ' ' + N(YB + .1)).join('L') + 'z', '#efe5cf', '#6d0000', .35);
+      h += gruix(dreta);
+      const cob = () => p(cara(tapa, YT - .6, YB + .8), dav ? '#cc0000' : '#b30000') + (dav ? p(linia([[...punt(tapa, .13, 0)].map((v, i) => i ? -v / K : v), [...punt(tapa, .13, 0)].map((v, i) => i ? -v / K : v)], 0, 1, YT) + 'V' + N(punt(tapa, .13, YB + .2)[1]), 'none', '#ffd34d', .8) + p(linia(tapa, .32, .82, 8.600) + linia(tapa, .32, .82, 11) + linia(tapa, .44, .7, 15.300), 'none', '#ffd34d', .95) : '');
+      h += full(dreta); if (!dav) h += cob() + (o > .97 ? gruix(esq) : '') + full(esq, 1 - o);
+      if (o > .5) passa.map((q, i) => [q, i]).filter(([q]) => q > 0 && q < 1).reverse().sort((a, b) => Math.abs(b[0] - .5) - Math.abs(a[0] - .5)).forEach(([q]) => { const a = q * PI; h += full(corba(9.900, a, .5, 1.100, 1.150), Math.sin(a) * (q < .5 ? .45 : .9)); });
+      if (dav) h += cob();
+      return `<g transform="translate(${N(-5.300 * (1 - o))} ${N(sura)})">${h}</g>`;
+    };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { svg.innerHTML = escena(5800); return; }
+    let t0 = 0; const pas = ara => { if (!svg.getClientRects().length) { t0 = 0; setTimeout(() => requestAnimationFrame(pas), 300); return; } t0 = t0 || ara; svg.innerHTML = escena((ara - t0) % FI); requestAnimationFrame(pas); };
+    svg.innerHTML = escena(0); svg.escena = escena; requestAnimationFrame(pas);
+  }
+
   /* El llibre del glossari: s'obre pel llom, passen tres fulles i queda obert. Cada full és una corba que gira de 0 a pi */
   document.querySelectorAll('.llib').forEach(g => {
+    if (g.closest('.ict')) return llibre(g.ownerSVGElement);
     const a = g.closest('a'); const P = [...g.children], [dreta, ld, f1, f2, f3, tapa, lt] = P, quiet = matchMedia('(prefers-reduced-motion:reduce)');
     const N = v => v.toFixed(2), M = (x, y, k) => x + (y - x) * k, S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-    const full = (g, o, z = 0) => { /* g: gir; o: 0 tancat, 1 obert; z: el que surten les tapes */
-      const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), w = M(14.5, 9.8, o) + z, x = 12 + w * c, m = 12 + w * .52 * d, y1 = M(3.5, 6, o) - z, y2 = M(20.5, 20.2, o) + z, e1 = M(3.5, 5, o) - 1.5 * s - z, e2 = M(20.5, 19.2, o) - 1.5 * s + z, m1 = M(3.5, 3.6, o) - .3 * s - z, m2 = M(20.5, 17.8, o) - .3 * s + z;
+    const full = (g, o) => { /* g: gir; o: 0 tancat, 1 obert */
+      const c = Math.cos(g), s = Math.sin(g), d = Math.cos(Math.min(Math.PI, g + .5 * s)), w = M(14.5, 9.8, o), x = 12 + w * c, m = 12 + w * .52 * d, y1 = M(3.5, 6, o), y2 = M(20.5, 20.2, o), e1 = M(3.5, 5, o) - 1.5 * s, e2 = M(20.5, 19.2, o) - 1.5 * s, m1 = M(3.5, 3.6, o) - .3 * s, m2 = M(20.5, 17.8, o) - .3 * s;
       return `M12 ${N(y1)}Q${N(m)} ${N(m1)} ${N(x)} ${N(e1)}V${N(e2)}Q${N(m)} ${N(m2)} 12 ${N(y2)}z`;
     };
     const ratlles = (k, o) => `M${N(12 + 3.2 * k)} ${N(M(8.5, 8.3, o))}L${N(12 + 6.6 * k)} ${N(M(8.5, 8.4, o))}` + (o > .5 ? `M${N(12 + 3.2 * k)} 12L${N(12 + 6.6 * k)} 12.100` : '');
     const titolT = k => { const x = n => N(12 + n * k); return `M${x(3.2)} 3.500V20.500M${x(6.6)} 8.500H${x(11.1)}M${x(6.6)} 12H${x(11.1)}`; }; /* llom i títol de la tapa */
     let p = 0, t = 0, meta = 0, ant = 0, id = 0;
-    /* A la capçalera es veu gros: tapes vermelles, lletres daurades, gruix de fulls, cinta i text a les pàgines */
-    const gros = !!g.closest('.ict'), cr = (at, abans) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); for (const k in at) e.setAttribute(k, at[k]); g.insertBefore(e, abans); return e; };
-    const cinta = gros && cr({fill: '#f1b400', stroke: '#6d0000', 'stroke-width': .45}, dreta), td = gros && cr({fill: '#cc0000'}, dreta), te = gros && cr({fill: '#cc0000'}, dreta), gruix = gros && cr({fill: '#f3ead6', 'stroke-width': .45}, dreta), tit = gros && cr({stroke: '#cc0000', 'stroke-width': 1.5, fill: 'none'}, null);
-    if (gros) { g.setAttribute('stroke', '#6d0000'); g.setAttribute('stroke-width', '.6'); [dreta, f1, f2, f3].forEach(e => { e.setAttribute('stroke-width', '.4'); e.style.fill = '#fff'; }); }
-    const color = (o, gir) => {
-      const q = 1 - o, dav = gir < Math.PI / 2, tx = k => [11, 13.2, 15.4].map((y, i) => `M${N(12 + 2.4 * k)} ${N(y - .1)}L${N(12 + (i === 2 ? 5.6 : 7.8) * k)} ${N(y - .5)}`).join(''), cab = k => `M${N(12 + 2.4 * k)} 8.300L${N(12 + 6 * k)} 7.900`, cg = Math.cos(gir);
-      const x = M(21, 12.6, o); const cy = M(27, 25, o); cinta.setAttribute('d', `M${N(x)} 18V${N(cy)}L${N(x + 1.1)} ${N(cy - 1.1)}L${N(x + 2.2)} ${N(cy)}V18z`);
-      td.setAttribute('d', full(0, o, M(.5, 1.2, o))); td.setAttribute('transform', `translate(0 ${N(3 * q)})`); te.setAttribute('d', dav ? '' : full(gir, o, 1.2));
-      gruix.setAttribute('d', q > .02 ? full(0, o, -.5) : ''); gruix.setAttribute('transform', `translate(0 ${N(2.7 * q)})`);
-      tapa.setAttribute('d', full(gir, o, dav ? M(.5, 1.2, o) : 0)); tapa.style.fill = dav ? '#cc0000' : '#fff'; tapa.setAttribute('stroke-width', dav ? .6 : .4);
-      ld.setAttribute('d', o > .55 ? tx(1) : ''); ld.setAttribute('stroke', '#9a9a9a'); ld.setAttribute('stroke-width', .8);
-      if (dav) { lt.setAttribute('d', Math.abs(cg) > .4 ? `M${N(12 + 2.6 * cg)} 3.300V20.700M${N(12 + 5.6 * cg)} 8H${N(12 + 11.6 * cg)}M${N(12 + 5.6 * cg)} 11H${N(12 + 11.6 * cg)}M${N(12 + 7 * cg)} 16.500H${N(12 + 10.200 * cg)}` : ''); lt.setAttribute('stroke', '#ffd34d'); lt.setAttribute('stroke-width', 1); }
-      else { lt.setAttribute('d', Math.abs(cg) > .6 ? tx(cg) : ''); lt.setAttribute('stroke', '#9a9a9a'); lt.setAttribute('stroke-width', .8); }
-      tit.setAttribute('d', (o > .55 && !dav ? cab(1) : '') + (!dav && cg < -.6 ? cab(cg) : ''));
-    };
     const pinta = () => {
-      const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-7.25 * (1 - o))} ${g.closest('.ict') ? N(-1.5 * (1 - o)) : 0})`);
+      const o = S(p), gir = o * Math.PI; g.setAttribute('transform', `translate(${N(-7.25 * (1 - o))} 0)`);
       dreta.setAttribute('d', full(0, o)); ld.setAttribute('d', o > .55 ? ratlles(1, 1) : ''); tapa.setAttribute('d', full(gir, o));
-      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? (gir < 1.5 ? titolT : ratlles)(Math.cos(gir), 1) : ''); if (gros) color(o, gir);
-      [f1, f2, f3].forEach((f, i) => { const q = (t - i * 330) / 760; const r = S(q) * Math.PI, k = Math.cos(r); f.setAttribute('d', q > 0 && q < 1 ? full(r, 1) + (Math.abs(k) > .6 && !gros ? ratlles(k, 1) : '') : ''); });
+      lt.setAttribute('d', Math.abs(Math.cos(gir)) > .55 ? (gir < 1.5 ? titolT : ratlles)(Math.cos(gir), 1) : '');
+      [f1, f2, f3].forEach((f, i) => { const q = (t - i * 330) / 760; const r = S(q) * Math.PI, k = Math.cos(r); f.setAttribute('d', q > 0 && q < 1 ? full(r, 1) + (Math.abs(k) > .6 ? ratlles(k, 1) : '') : ''); });
     };
     const pas = ara => {
       const dt = Math.min(40, ara - ant); ant = ara; p = Math.max(0, Math.min(1, p + (meta ? dt : -dt) / 520)); if (meta && p === 1) t += dt; if (!meta) t = 0;
@@ -202,7 +221,6 @@
     };
     const va = (m, passa) => { if (passa && m && p === 1 && t >= 1450) t = 0; meta = m; if (quiet.matches) { p = m; t = 9999; pinta(); return; } if (!id) { ant = performance.now(); id = requestAnimationFrame(pas); } };
     P.splice(2, 3).forEach(f => g.append(f)); /* les fulles, damunt de tot */
-    if (gros) g.insertBefore(tit, f1);
     if (!a) { /* a la capçalera de l'apartat, el moviment és continu */
       pinta(); if (quiet.matches) return; let k = 0; setInterval(() => { if (g.getClientRects().length && !document.hidden) { va(++k % 2, true); } }, 2600); return;
     }
