@@ -13,28 +13,52 @@
     const G = '<defs><linearGradient id="faM" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset=".25" stop-color="#f6f8f9"/><stop offset=".6" stop-color="#a3adb5"/><stop offset="1" stop-color="#535c64"/></linearGradient><linearGradient id="faB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#cfd6db"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#eef1f3"/><stop offset="1" stop-color="#b3bdc5"/></linearGradient></defs>';
     const comptador = (v, u) => `<svg viewBox="0 0 150 122" aria-hidden="true">${G}<rect x="22" y="4" width="106" height="112" rx="9" fill="url(#faB)" stroke="#5e6a73" stroke-width="2"/><rect x="34" y="18" width="82" height="38" rx="4" fill="#b9cbb0" stroke="#4b555d" stroke-width="2"/><text x="111" y="45" text-anchor="end" font-family="'Courier New',monospace" font-size="24" font-weight="700" fill="#16210f">${v}</text><text x="75" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#434343">${u}</text><circle cx="42" cy="84" r="5" fill="#e06666" stroke="#7a0000"/><path d="M58 80h48M58 88h36" stroke="#9aa5ad" stroke-width="3"/><rect x="40" y="98" width="70" height="18" fill="#3a4046"/>${[50, 66, 84, 100].map(x => `<circle cx="${x}" cy="107" r="4" fill="url(#faM)" stroke="#000"/>`).join('')}</svg>`;
     const palanca = `<svg viewBox="0 0 150 122" aria-hidden="true">${G}<rect x="34" y="4" width="82" height="114" rx="7" fill="url(#faB)" stroke="#5e6a73" stroke-width="2"/><rect x="54" y="30" width="42" height="56" rx="4" fill="#3a4046"/><rect x="58" y="33" width="34" height="27" rx="3" fill="#1f66b5" stroke="#0c2f5c"/><path d="M64 41h22M64 47h22M64 53h22" stroke="#8fc0f0" stroke-width="2"/><text x="75" y="22" text-anchor="middle" font-size="14" font-weight="700">ICP</text><text x="75" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#990000">4,6 kW</text></svg>`;
+    const suma = `<svg viewBox="0 0 150 122" aria-hidden="true">${G}<path d="M30 4H120V112l-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6z" fill="#fff" stroke="#5e6a73" stroke-width="2"/>${[[13.8, '#2f75b5'], [39.6, '#c96a00'], [2.73, '#6a4fa0'], [.81, '#38761d'], [11.96, '#b3261e']].reduce(([s, y], [v, c]) => [s + `<rect x="42" y="${f(y)}" width="66" height="${f(v * 1.28)}" fill="${c}"/>`, y + v * 1.28], ['', 12])[0]}</svg>`;
     const P = [
+      {t: 'Dades del contracte', c: '#434343', l: '#ececec', d: 'Aquí hi ha els <b>dies</b> que es cobren i la <b>potència contractada</b>. No es calculen: surten del contracte amb la companyia.', s: palanca, o: `<div class="ops">${bl('4,6 kW', 'potència contractada')}${bl('30 dies', 'període de la factura')}</div>`},
+      {t: 'Lectures del comptador', c: '#00707d', l: '#d5eef1', d: "El comptador no torna mai a zero. Per saber el <b>consum</b>, s'ha de restar la lectura anterior de l'actual.", s: comptador('8482', 'kWh a la punta'), o: [['pu', 'punta', 8482, 8412], ['pl', 'pla', 6310, 6230], ['va', 'vall', 9805, 9705]].map(([k, t, x, y]) => `<div class="ops">${bl(x, 'actual', k)}${op('−')}${bl(y, 'anterior', k)}${op('=')}${bl(x - y + ' kWh', t, k)}</div>`).join('')},
       {k: 'p1', t: 'Terme de potència', v: 13.80, c: '#2f75b5', l: '#dbe9f6', d: "Es paga per tenir <b>4,6 kW</b> a punt cada dia, encara que no s'encengui res.", s: palanca, o: `<div class="ops">${bl('4,6', 'kW')}${op('×')}${bl('30', 'dies')}${op('×')}${bl('0,10 €', 'preu')}${op('=')}${bl('13,80 €', '', 'r')}</div>`},
       {k: 'p2', t: "Terme d'energia", v: 39.60, c: '#c96a00', l: '#fde8cf', d: "Es paga pels <b>kWh consumits</b>. És la part que canvia més d'un mes a l'altre i el preu depèn de l'hora.", s: comptador('250', 'kWh'), o: `<div class="ops">${bl('70', 'kWh punta', 'pu')}${op('×')}${bl('0,24 €', '', 'pu')}${op('=')}${bl('16,80 €', '', 'pu')}</div><div class="ops">${bl('80', 'kWh pla', 'pl')}${op('×')}${bl('0,16 €', '', 'pl')}${op('=')}${bl('12,80 €', '', 'pl')}</div><div class="ops">${bl('100', 'kWh vall', 'va')}${op('×')}${bl('0,10 €', '', 'va')}${op('=')}${bl('10,00 €', '', 'va')}</div>`},
       {k: 'p3', t: 'Impost elèctric', v: 2.73, c: '#6a4fa0', l: '#e7e0f3', d: 'És un impost de l\'Estat: <b>5,11 €</b> de cada 100 € de potència i energia.', s: cent(5.11, '#6a4fa0'), o: `<div class="ops">${bl('53,40 €', 'potència + energia')}${op('×')}${bl('5,11 %', '')}${op('=')}${bl('2,73 €', '', 'r')}</div>`},
       {k: 'p4', t: 'Lloguer del comptador', v: .81, c: '#38761d', l: '#dfeeda', d: "L'aparell que mesura el consum sol ser de l'<b>empresa distribuïdora</b>, i se'n paga el lloguer cada dia.", s: comptador('250', 'kWh'), o: `<div class="ops">${bl('30', 'dies')}${op('×')}${bl('0,027 €', 'preu')}${op('=')}${bl('0,81 €', '', 'r')}</div>`},
-      {k: 'p5', t: 'IVA', v: 11.96, c: '#b3261e', l: '#f8dcda', d: "S'afegeix al final, damunt de tot: <b>21 €</b> de cada 100 €.", s: cent(21, '#b3261e'), o: `<div class="ops">${bl('56,94 €', "suma d'1 a 4")}${op('×')}${bl('21 %', '')}${op('=')}${bl('11,96 €', '', 'r')}</div>`}
+      {k: 'p5', t: 'IVA', v: 11.96, c: '#b3261e', l: '#f8dcda', d: "S'afegeix al final, damunt de tot: <b>21 €</b> de cada 100 €.", s: cent(21, '#b3261e'), o: `<div class="ops pet">${bl('13,80', 'potència')}${op('+')}${bl('39,60', 'energia')}${op('+')}${bl('2,73', 'impost')}${op('+')}${bl('0,81', 'comptador')}${op('=')}${bl('56,94 €', 'base')}</div><div class="ops">${bl('56,94 €', 'base imposable')}${op('×')}${bl('21 %', '')}${op('=')}${bl('11,96 €', '', 'r')}</div>`},
+      {t: 'Total a pagar', c: '#990000', l: '#f4cccc', d: "És la suma de la <b>base imposable</b> i l'<b>IVA</b>. Aquest import també surt a dalt de la factura.", s: suma, o: `<div class="ops">${bl('56,94 €', 'base imposable')}${op('+')}${bl('11,96 €', 'IVA')}${op('=')}${bl('68,90 €', '', 'r')}</div>`}
     ];
-    const lin = (i, extra) => `<button type="button" data-p="${i}" style="--c:${P[i].c};--l:${P[i].l}"><em>${i + 1}</em><span>${P[i].t}${extra ? `<small>${extra}</small>` : ''}</span><b>${eu(P[i].v)}</b></button>`;
-    $('.fp1').innerHTML = `<div class="ff"><div class="ffc"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd966"/><path d="M22 6L10 23h8l-2 12 13-18h-8z" fill="#7a0000"/></svg><div><b>Llum de Mestral</b><small>Factura d'exemple, inventada per a classe</small></div></div>
-      <div class="ffd"><p><b>Família Exemple</b><br>Carrer de l'Escola, 4<br>Del 3 d'octubre al 1 de novembre</p><p class="fft">Total a pagar<b>${eu(TOT)}</b></p></div>
-      <div class="ffb" aria-hidden="true">${P.map((p, i) => `<i data-p="${i}" style="flex:${p.v};background:${p.c}">${p.v > 5 ? i + 1 : ''}</i>`).join('')}</div>
-      <p class="ffh">Detall de la factura</p>${lin(0, '4,6 kW contractats, 30 dies')}${lin(1, '250 kWh consumits')}${lin(2, '5,11 %')}${lin(3, '30 dies')}<p class="ffs"><span>Base imposable</span><b>56,94 €</b></p>${lin(4, '21 %')}<p class="ffs t"><span>Total</span><b>${eu(TOT)}</b></p></div>`;
-    let a = 0;
-    function posa(i) {
-      a = (i + 5) % 5; const p = P[a], pc = p.v / TOT * 100;
-      L.querySelectorAll('.fp1 [data-p]').forEach(e => { const s = +e.dataset.p === a; e.classList.toggle('ac', s); if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', s); });
-      const o = $('.fp2'); o.style.setProperty('--c', p.c); o.style.setProperty('--l', p.l);
-      o.innerHTML = `<div class="pc"><em>${a + 1}</em><b>${p.t}</b></div><div class="pm"><div class="pi">${p.s}</div><p>${p.d}</p></div><div class="po">${p.o}</div><p class="pq">De cada 100 € de la factura, <b>${n(Math.round(pc))} €</b> són d'aquesta part.</p><div class="pn"><button type="button" data-d="-1">Anterior</button><span>${a + 1} de 5</span><button type="button" data-d="1">Següent</button></div>`;
-      o.classList.remove('nou'); void o.offsetWidth; o.classList.add('nou');
+    const N = P.length, bar = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1, 1, 2, 1, 2, 3, 1].reduce(([s, x], w, k) => [s + (k % 2 ? '' : `<rect x="${x}" width="${w}" height="26"/>`), x + w], ['', 0])[0];
+    const z = (i, x, c = '') => `<button type="button" class="fz ${c}" data-p="${i}" style="--c:${P[i].c};--l:${P[i].l}" aria-label="${i + 1}. ${P[i].t}"><em>${i + 1}</em>${x}</button>`;
+    const li = (t, d, v) => `<span class="fl"><span>${t}</span><span>${d}</span><b>${v}</b></span>`;
+    const lec = (t, x, y) => `<span class="lc"><span>${t}</span><span>${y}</span><span>${x}</span><b>${x - y} kWh</b></span>`;
+    const his = [231, 244, 262, 238, 214, 196, 189, 247, 271, 222, 208, 250], mes = 'DGFMAMJJASON';
+    $('.fp1').innerHTML = `<div class="fulf">
+      <div class="fuc"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd966"/><path d="M22 6L10 23h8l-2 12 13-18h-8z" fill="#7a0000"/></svg><div><b>Llum de Mestral</b><small>Comercialitzadora d'energia</small></div><p>FACTURA D'ELECTRICITAT<br>Núm. 2026-11-00482<br>Data: 4 de novembre de 2026</p></div>
+      <div class="fua"><p class="fut">Import de la factura<b>${eu(TOT)}</b><small>Es cobrarà el 12 de novembre de 2026</small></p><p class="fud"><b>Família Exemple</b><br>Carrer de l'Escola, 4, 2n B<br>07000 Vila Exemple<br>Illes Balears</p></div>
+      ${z(0, '<h6>Dades del contracte</h6><span class="fuk"><span>Període<b>Del 3 d\'octubre a l\'1 de novembre (30 dies)</b></span><span>Potència contractada<b>4,6 kW</b></span><span>Tarifa<b>2.0TD</b></span></span>')}
+      ${z(1, `<h6>Lectures del comptador</h6><span class="lc cp"><span>Franja</span><span>Anterior</span><span>Actual</span><b>Consum</b></span>${lec('Punta', 8482, 8412)}${lec('Pla', 6310, 6230)}${lec('Vall', 9805, 9705)}<span class="lc tt"><span>Consum total</span><b>250 kWh</b></span>`)}
+      <p class="fuh">Detall de la factura</p>
+      ${z(2, li('Terme de potència', '4,6 kW × 30 dies × 0,10 €', '13,80 €'))}
+      ${z(3, li("Terme d'energia, punta", '70 kWh × 0,24 €', '16,80 €') + li("Terme d'energia, pla", '80 kWh × 0,16 €', '12,80 €') + li("Terme d'energia, vall", '100 kWh × 0,10 €', '10,00 €'))}
+      ${z(4, li('Impost elèctric', '5,11 % de 53,40 €', '2,73 €'))}
+      ${z(5, li('Lloguer del comptador', '30 dies × 0,027 €', '0,81 €'))}
+      <p class="fub"><span>Base imposable</span><b>56,94 €</b></p>
+      ${z(6, li('IVA', '21 % de 56,94 €', '11,96 €'))}
+      ${z(7, '<span class="fl"><span>TOTAL A PAGAR</span><span></span><b>68,90 €</b></span>', 'ft')}
+      <div class="fup"><div><h6>Consum dels darrers 12 mesos, en kWh</h6><div class="fuhi" aria-hidden="true">${his.map((v, i) => `<span><i style="height:${f(v / 271 * 34)}px"></i>${mes[i]}</span>`).join('')}</div></div><div class="fucb"><svg viewBox="0 0 66 26" preserveAspectRatio="none" aria-hidden="true">${bar}</svg><small>Factura inventada per a classe</small></div></div></div>`;
+    let a = 0; const ample = matchMedia('(min-width: 701px)');
+    /* el requadre es posa a l'altura de la zona triada, unit amb una línia */
+    function lloc() {
+      const o = $('.fp2'), b = $('.fz.ac'), q = $('.fpar'), u = $('.funi'); if (!ample.matches || !q.offsetHeight) { o.style.marginTop = ''; return; }
+      const R = q.getBoundingClientRect(), B = b.getBoundingClientRect(), y = B.top - R.top + B.height / 2; o.style.marginTop = Math.max(0, Math.min(q.offsetHeight - o.offsetHeight, y - o.offsetHeight / 2)) + 'px';
+      u.style.top = y - 2 + 'px'; u.style.left = B.right - R.left + 'px'; u.style.width = o.getBoundingClientRect().left - B.right + 'px'; u.style.background = P[a].c;
     }
-    L.addEventListener('click', e => { const b = e.target.closest('.fp1 [data-p]'), d = e.target.closest('[data-d]'); if (b) posa(+b.dataset.p); if (d) { const k = d.dataset.d; posa(a + +k); L.querySelector(`[data-d="${k}"]`).focus({preventScroll: true}); } });
-    posa(0);
+    function posa(i) {
+      a = (i + N) % N; const p = P[a];
+      L.querySelectorAll('.fz').forEach(e => { const s = +e.dataset.p === a; e.classList.toggle('ac', s); e.setAttribute('aria-pressed', s); });
+      const o = $('.fp2'); o.style.setProperty('--c', p.c); o.style.setProperty('--l', p.l);
+      o.innerHTML = `<div class="pc"><em>${a + 1}</em><b>${p.t}</b></div><div class="pm"><div class="pi">${p.s}</div><p>${p.d}</p></div><div class="po"><h6>${a ? "Com es calcula?" : "D'on surt?"}</h6>${p.o}</div>${p.v ? `<p class="pq">De cada 100 € de la factura, <b>${n(Math.round(p.v / TOT * 100))} €</b> són d'aquesta part.</p>` : ''}<div class="pn"><button type="button" data-d="-1">Anterior</button><span>${a + 1} de ${N}</span><button type="button" data-d="1">Següent</button></div>`;
+      lloc(); o.classList.remove('nou'); void o.offsetWidth; o.classList.add('nou');
+    }
+    L.addEventListener('click', e => { const b = e.target.closest('.fz'), d = e.target.closest('[data-d]'); if (b) { posa(+b.dataset.p); if (!ample.matches) $('.fp2').scrollIntoView({block: 'center', behavior: quiet ? 'auto' : 'smooth'}); } if (d) { const k = d.dataset.d; posa(a + +k); L.querySelector(`[data-d="${k}"]`).focus({preventScroll: true}); } });
+    posa(2); new ResizeObserver(lloc).observe($('.fp1'));
   }
 
   /* ============ 3.2. El preu del kWh al llarg del dia ============ */
