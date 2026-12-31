@@ -19,6 +19,7 @@
 @media(max-width:700px){.taula.simb,.taula.simb tbody{display:block}.taula.simb thead{display:none}.taula.simb tr{display:grid;grid-template-columns:minmax(0,1fr) 78px 88px}.taula.simb .tip{grid-column:1/-1;width:auto}.taula.simb .sim,.taula.simb .foto{width:auto;display:grid;place-items:center;padding:4px}.taula.simb .sim svg{width:70px;height:40px}.taula.simb .foto img{max-width:78px;max-height:46px}}
 @media(max-width:760px){.dosimg .ifig>img:is([src$=".svg"],[src$="t-circuit.png"]){max-height:none!important;height:auto!important;object-fit:contain!important}.mgs{font-size:14px}.mgs :is(td,th){padding:5px 6px!important}.fxfac{overflow-x:auto}.fxfac>div[data-tex]{font-size:13px!important}}
 @media(max-width:700px){.taula.simb :is(.sim,.foto){height:auto!important;align-self:stretch}.taula.simb tr>td{box-sizing:border-box}}
+.fot{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:center;margin:16px 0}.fot .ifig img{aspect-ratio:3/2;object-fit:cover;max-height:none}.fot p:last-child{margin-bottom:0}@media(max-width:760px){.fot{grid-template-columns:minmax(0,1fr);gap:12px}}
 /* Lliurables i avaluació */
 #v-lliurables .dcs.prt>section h4 small{background:#fff;padding:3px 8px}.dcs .lliu:not(.boll)::before{display:none}
 .dcs>section h4:not(:has(img)){background:#990000}.dcs>section h4:not(:has(img))::after{display:none}.dcs>section .punts{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.punts li{margin:0;padding:4px 10px;background:#fff;border:1px solid #e0b4b4;font-size:15px}
@@ -81,7 +82,7 @@
 <!-- ================= 1 ================= -->
 <section class="vista" id="v-a1" data-vista="a1" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Fonaments</b> dels circuits elèctrics</h2><div class="dies" data-dies="2,3,4,5"></div></div>
-  <div class="tind"><a href="#a1-qu"><b>1.1</b>Què és un circuit?</a><a href="#a1-el"><b>1.1.1</b>Elements i símbols</a><a href="#a1-ob"><b>1.1.2</b>Obert, tancat o curtcircuit</a><a href="#a1-cc"><b>1.2</b>Corrent continu i altern</a><a href="#a1-pr"><b>1.3</b>Proteccions de casa</a></div>
+  <div class="tind"><a href="#a1-qu"><b>1.1</b>Què és un circuit?</a><a href="#a1-cc"><b>1.2</b>Corrent continu i altern</a><a href="#a1-pr"><b>1.3</b>Proteccions de casa</a></div>
   <h3 class="sub" id="a1-qu"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">1.1.</span> <span class="st">Què és un circuit elèctric?</span></h3>
   <div class="dosimg">
     <div>
@@ -123,7 +124,10 @@
   <p class="txt" style="margin-top:16px">Molts d'aparells funcionen amb corrent continu encara que els endollem. El <b>carregador del mòbil</b>, per exemple, transforma els 230 V de corrent altern en uns pocs volts de corrent continu.</p>
 
   <h3 class="sub" id="a1-pr"><span class="sn">1.3.</span> <span class="st">Les proteccions de casa.</span></h3>
-  <p class="txt">Els circuits de casa treballen a 230 V, una tensió que <b>pot ser mortal</b>. Per això, al quadre elèctric de l'entrada hi ha dos tipus de protecció:</p>
+  <div class="fot">
+    <div><p class="txt">Els circuits de casa treballen a 230 V, una tensió que <b>pot ser mortal</b>. Per això, al quadre elèctric de l'entrada hi ha dos tipus de protecció: els <b>magnetotèrmics</b> i el <b>diferencial</b>.</p><p class="txt">El diferencial té un <b>botó de prova</b>. S'ha de pitjar de tant en tant per comprovar que funciona: si està bé, la palanca baixa i es talla el corrent.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-quadre.jpg" alt="Quadre elèctric d'una casa, amb un dit damunt el botó de prova del diferencial (imatge creada amb IA)" width="1080" height="720"><figcaption>El botó de prova del diferencial</figcaption></figure>
+  </div>
   <div class="grid2">
     <div class="targ"><h4>Interruptor magnetotèrmic</h4><div class="cos"><p>Protegeix els <b>cables i els aparells</b>. Talla el corrent si hi ha un curtcircuit o si es connecten massa aparells alhora.</p><p>A diferència del fusible, no s'ha de canviar: basta tornar a pujar la palanca.</p></div></div>
     <div class="targ"><h4>Interruptor diferencial</h4><div class="cos"><p>Protegeix les <b>persones</b>. Compara el corrent que entra a la casa amb el que en surt.</p><p>Si no són iguals, vol dir que una part s'escapa, potser a través d'una persona, i talla el corrent molt de pressa.</p></div></div>
@@ -202,6 +206,10 @@
     <div class="fx"><div data-tex="R=\rho\cdot\dfrac{L}{S}"></div><ul class="llegenda"><li><b>R</b>: resistència, en ohms (Ω)</li><li><b>ρ</b>: resistivitat, en Ω·mm²/m</li><li><b>L</b>: longitud, en metres (m)</li><li><b>S</b>: secció, en mm². Si el fil és rodó: <span data-tex="S=\dfrac{\pi\cdot d^2}{4}"></span></li></ul></div>
     <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-fil.svg" alt="Fil conductor amb la secció, la longitud i la resistivitat" width="832" height="330"><figcaption>Les mides que s'han de conèixer d'un fil</figcaption></figure>
   </div>
+  <div class="fot">
+    <div><p class="txt">Els cables d'una casa són de coure perquè té una <b>resistivitat baixa</b>. Els que han de dur més intensitat, com el del forn, són <b>més gruixats</b> que els dels llums. Així tenen menys resistència i no s'encalenteixen tant.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-cables.jpg" alt="Un cable prim i un cable molt gruixat amb el coure a la vista (imatge creada amb IA)" width="1080" height="720"><figcaption>A més secció, menys resistència</figcaption></figure>
+  </div>
   <div class="exb" data-resolt data-ex="La resistència d'un rotlle de cable">
     <p class="txt">Un rotlle de cable de <b>coure</b> fa 100 m i té 2 mm de diàmetre. Quina resistència té? <b>Dada:</b> ρ = 0,017 Ω·mm²/m.</p>
     <ol class="claus">
@@ -233,6 +241,10 @@
       <p class="mini">La gràfica és una <b>recta</b>. Amb la mateixa tensió, com més gran és la resistència, més petita és la intensitat.</p>
     </div>
   </div>
+  <div class="fot">
+    <div><p class="txt">Amb la llei d'Ohm es pot saber, per exemple, quina <b>resistència</b> necessita un LED. Si es connecta directament a una pila de 9 V, hi passa massa intensitat i <b>es crema</b>. La resistència, posada en sèrie, <b>limita la intensitat</b>.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-led.jpg" alt="LED vermell encès en sèrie amb una resistència (imatge creada amb IA)" width="1080" height="720"><figcaption>La resistència protegeix el LED</figcaption></figure>
+  </div>
   <div class="exb" data-resolt data-ex="La resistència que protegeix un LED" id="a2-pr">
     <div class="grid2" style="align-items:center">
       <div>
@@ -259,6 +271,10 @@
       <div class="fx"><div data-tex="E = P\cdot t"></div><ul class="llegenda"><li><b>E</b>: energia, en <b>kWh</b></li><li><b>P</b>: potència, en <b>kW</b> (1 kW = 1000 W)</li><li><b>t</b>: temps, en <b>hores (h)</b></li></ul></div>
       <p class="txt">Per saber quant <b>costa</b>, els kWh s'han de multiplicar pel preu de cada kWh.</p>
     </div>
+  </div>
+  <div class="fot">
+    <div><p class="txt">Un assecador de cabells de <b>2000 W</b> connectat a <b>230 V</b> fa passar uns <b>8,7 A</b>. És un dels aparells de més potència de casa, però gasta poca energia perquè només funciona <b>uns minuts</b>.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-assecador.jpg" alt="Una al·lota s'eixuga els cabells amb un assecador (imatge creada amb IA)" width="1080" height="720"><figcaption>Molta potència, però poca estona</figcaption></figure>
   </div>
   <div class="exb" data-ex="Potència i energia no són el mateix">
     <p class="txt">Un aparell de molta potència pot gastar poc si funciona <b>poca estona</b>. Un de poca potència pot gastar més si està <b>sempre encès</b>:</p>
@@ -311,7 +327,10 @@
     <div class="pr pl"><b>Pla</b><span>0,16 €/kWh</span><small>Té un preu intermedi.</small></div>
     <div class="pr va"><b>Vall</b><span>0,10 €/kWh</span><small>És la més barata: nits i caps de setmana.</small></div>
   </div>
-  <p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si es programen a la franja <b>vall</b>, gasten la mateixa energia, però es paga menys.</p>
+  <div class="fot">
+    <div><p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si es programen a la franja <b>vall</b>, gasten la mateixa energia, però es paga menys.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-rentadora.jpg" alt="Una dona posa la rentadora de nit (imatge creada amb IA)" width="1080" height="720"><figcaption>Rentar de nit surt més barat</figcaption></figure>
+  </div>
 
   <h3 class="sub" id="a3-pot"><span class="sn">3.3.</span> <span class="st">La potència contractada i l'ICP.</span></h3>
   <div class="grid2">
@@ -402,7 +421,10 @@
     </div></div>
   </div>
 
-  <p class="txt" style="margin-top:16px">Els llums i els endolls d'una casa estan connectats <b>en paral·lel</b>. Així, tots reben 230 V i podem apagar el llum de la cuina sense que s'apagui la gelera. En canvi, un interruptor es connecta <b>en sèrie</b> amb el llum que controla, perquè en obrir-lo talli el corrent.</p>
+  <div class="fot">
+    <div><p class="txt">Els llums i els endolls d'una casa estan connectats <b>en paral·lel</b>. Així, tots reben 230 V i es pot apagar el llum de la cuina sense que s'apagui la gelera. En canvi, un interruptor es connecta <b>en sèrie</b> amb el llum que controla, perquè en obrir-lo talli el corrent.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-llums.jpg" alt="Tira de bombetes enceses amb una de fosa enmig (imatge creada amb IA)" width="1080" height="720"><figcaption>Una està fosa i les altres continuen enceses</figcaption></figure>
+  </div>
   <p class="txt">Hi ha una manera ràpida de comprovar la resistència equivalent. En sèrie, sempre és <b>més gran</b> que la resistència més gran, perquè el corrent les ha de travessar totes. En paral·lel, sempre és <b>més petita</b> que la més petita, perquè el corrent té més camins per passar.</p>
 
   <h3 class="sub" id="a4-m"><span class="sn">4.3.</span> <span class="st">Circuits mixtos.</span></h3>
@@ -506,11 +528,11 @@
       <article><h5>Presentació de teoria</h5><p>Són les diapositives que s'expliquen a classe.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/view" aria-label="Obre: Presentació de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/export/pdf" aria-label="PDF: Presentació de teoria">PDF</a></p></article>
       <article><h5>Apunts de teoria</h5><p>És el document més explicat, per repassar a casa.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/view" aria-label="Obre: Apunts de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/export?format=pdf" aria-label="PDF: Apunts de teoria">PDF</a></p></article>
     </div></section>
-    <section><h4><img src="unitat-electricitat/cap-a4.jpg" alt="" loading="lazy" decoding="async"><small>Apartats 2 i 4</small><span>Per practicar</span></h4><div>
+    <section><h4><img src="unitat-electricitat/av-lliurables.jpg" alt="" loading="lazy" decoding="async"><small>Apartats 2 i 4</small><span>Per practicar</span></h4><div>
       <article><h5>Exercicis (I) - Magnituds elèctriques</h5><p>Càrrega, resistència, llei d'Ohm, potència i energia. S'han de fer amb l'<b>apartat 2</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/view" aria-label="Obre: Exercicis (I) - Magnituds elèctriques">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/export?format=pdf" aria-label="PDF: Exercicis (I) - Magnituds elèctriques">PDF</a></p></article>
       <article><h5>Exercicis (II) - Resolució de circuits</h5><p>Resistència equivalent i circuits en sèrie, en paral·lel i mixtos. S'han de fer amb l'<b>apartat 4</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/view" aria-label="Obre: Exercicis (II) - Resolució de circuits">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/export?format=pdf" aria-label="PDF: Exercicis (II) - Resolució de circuits">PDF</a></p></article>
     </div></section>
-    <section><h4><img src="unitat-electricitat/cap-a2.jpg" alt="" loading="lazy" decoding="async"><small>Abans de la prova</small><span>Per repassar</span></h4><div>
+    <section><h4><img src="unitat-electricitat/av-prova.jpg" alt="" loading="lazy" decoding="async"><small>Abans de la prova</small><span>Per repassar</span></h4><div>
       <article><h5>Exercicis de repàs</h5><p>Hi ha un poc de tot. Són els mateixos que podeu trobar a l'apartat <a href="#repas">Exercicis de repàs</a>, amb el resultat.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/view" aria-label="Obre: Exercicis de repàs">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/export?format=pdf" aria-label="PDF: Exercicis de repàs">PDF</a></p></article>
     </div></section>
   </div>
@@ -530,7 +552,7 @@
       <article><h5>Resolució de circuits</h5><p class="lliu boll">S'entrega a Classroom</p>
         <p>Són <b>2 circuits</b> (10 punts). El primer s'ha d'analitzar. El segon s'ha de resoldre al complet, amb el balanç de potències.</p>
         <p><b>S'explica a l'apartat:</b> <a href="#a4">4</a>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/view" aria-label="Obre: Lliurable 2">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/export?format=pdf" aria-label="PDF: Lliurable 2">PDF</a></p></article></div></section>
-    <section id="ll-3"><h4><img src="unitat-electricitat/cap-a1.jpg" alt="" loading="lazy" decoding="async"><small>Per parelles</small><span>Pissarres verticals</span></h4><div>
+    <section id="ll-3"><h4><img src="unitat-electricitat/av-pissarres.jpg" alt="" loading="lazy" decoding="async"><small>Per parelles</small><span>Pissarres verticals</span></h4><div>
       <article><h5>Problemes a la pissarra</h5><p class="lliu">No s'entrega a Classroom: es fa a classe</p>
         <p>Cada parella ha de resoldre problemes, dreta davant d'una pissarra, amb <b>un sol retolador</b>. Un membre explica què s'ha de fer i l'altre ho escriu. A cada problema <b>es canvia de rol</b>.</p>
         <p>No fa falta acabar-los tots: és més important que tots dos <b>entengueu cada pas</b>.</p></article></div></section>
@@ -559,7 +581,7 @@
   <h3 class="sub" id="av-pa">Com es valora cada part?</h3>
   <div class="dcs prt" id="parts">
     <section id="ap-0">
-      <h4><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>70 %</b>Prova escrita</span></h4>
+      <h4><img src="unitat-electricitat/av-prova.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>70 %</b>Prova escrita</span></h4>
       <div><article>
         <p class="lliu">Es fa a classe, al final de la unitat</p>
         <p>S'han de resoldre problemes de magnituds elèctriques i circuits, com els dels <a href="#repas">exercicis de repàs</a>. Es valora:</p>
@@ -568,7 +590,7 @@
       </article></div>
     </section>
     <section id="ap-1">
-      <h4><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>20 %</b>Exercicis lliurables</span></h4>
+      <h4><img src="unitat-electricitat/av-lliurables.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>20 %</b>Exercicis lliurables</span></h4>
       <div><article>
         <p class="lliu boll">S'entreguen a Classroom</p>
         <p>Són el <a href="#ll-1">lliurable 1</a> i el <a href="#ll-2">lliurable 2</a>. Es torna cada activitat amb els errors assenyalats, i <b>corregir-los també puntua</b>.</p><p class="obr"><button type="button" class="obRu" data-r="lliurables" aria-expanded="false" aria-controls="ru-lliurables">Mira la rúbrica</button></p>
@@ -576,7 +598,7 @@
     </section>
     <div class="rub" id="ru-lliurables" hidden></div>
     <section id="ap-2">
-      <h4><small title="S'avalua per parelles"><svg class="qe" viewBox="0 0 40 40" role="img" aria-label="S'avalua per parelles"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg></small><span><b>10 %</b>Pissarres verticals</span></h4>
+      <h4><img src="unitat-electricitat/av-pissarres.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua per parelles"><svg class="qe" viewBox="0 0 40 40" role="img" aria-label="S'avalua per parelles"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg></small><span><b>10 %</b>Pissarres verticals</span></h4>
       <div><article>
         <p class="lliu">No s'entrega a Classroom: s'avalua a classe</p>
         <p>La qualificació és <b>la mateixa per als dos membres</b> de la parella. Es valora com heu fet els problemes, no quants n'heu acabat.</p><p class="obr"><button type="button" class="obRu" data-r="pissarres" aria-expanded="false" aria-controls="ru-pissarres">Mira la rúbrica</button></p>
