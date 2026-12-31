@@ -428,21 +428,19 @@
     const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
     const url = 'https://docs.google.com/document/d/';
     const curr = caixa.dataset.nomes === 'curriculum';
-    /* Només la concreció curricular: dues pestanyes amb una quadrícula cadascuna. Les files s'obren per llegir el text oficial */
-    function quadre() {
-      const CURTS = ['Construcció', 'Memòria', 'Taller', 'Exposició'], vist = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>', fl = '<svg class="cu-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500l7 7 7-7"/></svg>';
-      const AP = [...document.querySelectorAll('.nav a[data-v]')].map(a => a.dataset.v).filter(v => /^a\d+$/.test(v)), nomAp = v => document.querySelector(`.nav a[data-v=${v}]`).textContent.trim().replace(/^\d+\s*/, '');
-      const tab = (id, d, nom, sub, n, on) => `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${on}"><span class="cu-i"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span><span><b>${nom}</b>${sub}</span><em>${n}</em></button>`;
-      return `<div class="cu-t" role="tablist" aria-label="Concreció curricular">${tab('cu-ca', '<path d="M4 12.500l5 5L20 6.500"/>', "Criteris d'avaluació", "Què s'ha de saber fer", u.ca.length, true)}${tab('cu-sb', '<path d="M12 6.500C9.500 4.500 6 4.200 3 5v13.500c3-.8 6.500-.5 9 1.500 2.500-2 6-2.300 9-1.500V5c-3-.8-6.500-.5-9 1.500zM12 6.500V20"/>', 'Sabers bàsics', "Què s'ha d'aprendre", Object.keys(u.sb).length, false)}</div>
-      <div class="cu-p cu-ca" id="cu-ca" role="tabpanel" aria-labelledby="t-cu-ca"><p>Cada criteri s'avalua amb les parts <b>marcades</b>. Podeu obrir una fila per llegir el text oficial.</p>
-        <div class="cu-h"><span></span><span></span>${A.map((a, i) => `<a class="p${i}" href="#ap-${i}"><b>${a[4].pes} %</b>${CURTS[i]}</a>`).join('')}<span></span></div>
-        ${u.ca.map(c => `<details><summary><b class="cu-c">${c}</b><span class="cu-n">${av.dem[c]}</span><span class="cu-m">${A.map((a, i) => a[3].split(' ').includes(c) ? `<i class="si p${i}" data-n="${CURTS[i]}" role="img" aria-label="S'avalua amb: ${a[0]}">${vist}</i>` : '<i></i>').join('')}</span>${fl}</summary><p><b>Criteri ${c}.</b> ${CA[c]}</p></details>`).join('')}</div>
-      <div class="cu-p cu-sb" id="cu-sb" role="tabpanel" aria-labelledby="t-cu-sb" hidden><p>Els números són els <b>apartats</b> de la unitat on es treballa cada bloc. Podeu obrir una fila per llegir els sabers oficials.</p>
-        <div class="cu-h"><span></span><span></span>${AP.map(v => `<a href="#${v}" title="${nomAp(v)}"><b>${v.slice(1)}</b></a>`).join('')}<span></span></div>
-        ${Object.entries(u.sb).map(([c, l]) => { const V = l.flatMap(x => x[1].split(' ')); return `<details><summary><b class="cu-c">${c}</b><span class="cu-n">${SB[c].replace(/\.$/, '')}</span><span class="cu-m">${AP.map(v => V.includes(v) ? `<i class="si" role="img" aria-label="Apartat ${v.slice(1)}">${v.slice(1)}</i>` : '<i></i>').join('')}</span>${fl}</summary><ul>${l.map(([x, v, n]) => `<li><span>${x}${n ? ` <small>${n}</small>` : ''}</span><span class="cu-a">${v.split(' ').map(y => `<a href="#${y}"${AP.includes(y) ? ` title="${nomAp(y)}"` : ''}>${NOM[y] || y.slice(1)}</a>`).join('')}</span></li>`).join('')}</ul></details>`; }).join('')}</div>
-      <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
+    /* Només la concreció curricular: targetes amb el codi, un títol curt i una frase. Els textos oficials s'obren tots plegats.
+       La unitat dona els títols: window.TITOLSC = {ca: {codi: títol}, sb: {codi: [títol, frase]}} */
+    function targetes() {
+      const T = window.TITOLSC, CURT = ['Construcció', 'Memòria', 'Taller', 'Exposició'], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
+      const nomAp = v => (document.querySelector(`.nav a[data-v=${v}]`)?.textContent || '').trim().replace(/^\d+\s*/, '');
+      const graella = (id, nom, sub, L, of) => `<section class="tc ${id}"><header><h4>${nom}</h4><span>${sub}</span></header>
+        <div class="tc-g">${L.map(([c, tit, frase, peu]) => `<article><b>${c}</b><h5>${tit}</h5><p>${frase}</p><footer>${peu}</footer></article>`).join('')}<button type="button" aria-expanded="false" aria-controls="${id}-of"><span>Text oficial</span>Llegiu-lo tal com surt al currículum</button></div>
+        <div class="tc-o" id="${id}-of" hidden>${of}</div></section>`;
+      return graella('tc-ca', "Criteris d'avaluació", "Què s'ha de saber fer", u.ca.map(c => [c, T.ca[c], av.dem[c], junta(A.flatMap((a, i) => a[3].split(' ').includes(c) ? [`<a href="#ap-${i}" title="${a[0]}">${CURT[i]}</a>`] : [])).replace(/^/, "S'avalua a: ")]), u.ca.map(c => `<p><b>CA ${c}.</b> ${CA[c]}</p>`).join('')) +
+        graella('tc-sb', 'Sabers bàsics', "Què s'ha d'aprendre", Object.entries(u.sb).map(([c, l]) => { const V = [...new Set(l.flatMap(x => x[1].split(' ')))].sort(); return [c, T.sb[c][0], T.sb[c][1], (V.length > 1 ? 'Apartats ' : 'Apartat ') + junta(V.map(v => `<a href="#${v}" title="${nomAp(v)}">${v.slice(1)}</a>`))]; }), Object.entries(u.sb).map(([c, l]) => `<p><b>SB.${c}. ${SB[c].replace(/\.$/, '')}</b></p><ul>${l.map(x => `<li>${x[0]}</li>`).join('')}</ul>`).join('')) +
+        '<p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>';
     }
-    caixa.innerHTML = curr ? quadre() : `<h3 class="sub">Com es calcula la nota?</h3>
+    caixa.innerHTML = curr ? targetes() : `<h3 class="sub">Com es calcula la nota?</h3>
       <p class="txt">La nota surt de ${['', 'una', 'dues', 'tres', 'quatre', 'cinc'][A.length]} parts.</p>
       <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
       <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
@@ -458,8 +456,7 @@
         <div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div></details>
       <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
     /* Els enllaços de la barra i dels criteris obrin la part sense canviar d'apartat */
-    const T = [...caixa.querySelectorAll('.cu-t button')], tria = b => T.forEach(x => { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !s; });
-    if (T.length) { tria(T[0]); T.forEach((b, i) => { b.onclick = () => tria(b); b.onkeydown = e => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const n = T[1 - i]; tria(n); n.focus(); }; }); }
+    caixa.querySelectorAll('.tc-g>button').forEach(b => { b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); b.lastChild.textContent = d.hidden ? 'Llegiu-lo tal com surt al currículum' : 'Amaga el text'; }; });
     caixa.addEventListener('click', e => {
       const l = e.target.closest('a[href^="#ap-"]'); if (!l) return;
       e.preventDefault(); const d = document.querySelector(l.getAttribute('href')); if ('open' in d) d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary, button, a').focus({preventScroll: true});
