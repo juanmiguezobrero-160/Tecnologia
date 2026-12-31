@@ -190,7 +190,6 @@
         : k === 'S' ? tallat(p, 44, 306, 42, 22, 'blau') + T(196, 48, 'Gruixat', {fs: 15, c: '#fff', h: '#0c2f5c'}) + et(150, 96, 'Menys resistència', 1) + tallat(p, 44, 306, 133, 8, 'blau') + dada(196, 116, 'Prim') + et(150, 172, 'Més resistència')
         : espiral(54, 238, 36, 17, 5.5, 'cou', 9) + et(150, 80, 'Coure: menys resistència', 1) + `<ellipse cx="150" cy="126" rx="140" ry="42" fill="url(#${p}cal)"/>` + espiral(54, 238, 126, 17, 5.5, 'foc', 9) + et(150, 172, 'Nicrom: més resistència'));
   });
-  window.DIBUIX = {f, T, gr, bola, defsFil, PELL, cos, ombra, rotlle, tallat, espiral, electro, fila};
   if ($('#labRE')) (() => {
     const A = capa('#svgRa', 'ra'), E = capa('#svgRe', 're'); let m = 'coure', L = 50, k = 2, x = 0, t = 0;
     const R = () => MAT[m][1] * L / SEC[k], vel = () => 150 / (1 + Math.pow(R() / .35, .62) * 1.6);
