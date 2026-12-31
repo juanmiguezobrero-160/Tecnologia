@@ -83,18 +83,45 @@
   /* ================= 2. Intensitat ================= */
   if ($('#labQT')) (() => {
     const A = capa('#svgQa', 'qa'), E = capa('#svgQe', 'qe'), R = $('#qtI'), TT = 5; let I = 2, x = 0, t = 0, tc = 0, corre = false, fet = false;
+    const Gx = '<defs>' + gr('qaR', 0, [[0, '#2b7fb8', .85], [.16, '#8ccdf0', .6], [.38, '#f4fcff', .9], [.55, '#a9dcf5', .55], [.82, '#5fb0de', .7], [1, '#1f6da5', .9]])
+      + gr('qaP', 1, [[0, '#8f999f'], [.12, '#d9dfe3'], [.7, '#b4bdc3'], [1, '#8b959c']]) + gr('qaS', 1, [[0, '#aab4ba'], [.4, '#e9edef'], [1, '#b9c2c8']])
+      + gr('qaW', 0, [[0, '#1d6ea8', .9], [.14, '#5db4e4', .75], [.5, '#8fd2f4', .62], [.86, '#4aa3d8', .75], [1, '#175f95', .92]]) + gr('qaV', 0, [[0, '#8fb0c2', .55], [.08, '#fff', .55], [.2, '#e8f4fa', .12], [.8, '#e8f4fa', .1], [.93, '#fff', .45], [1, '#7f9fb2', .6]])
+      + '<pattern id="qaT" width="74" height="58" patternUnits="userSpaceOnUse"><rect width="74" height="58" fill="#cdd9df"/><rect x="1.500" y="1.500" width="71" height="55" rx="2" fill="#f1f6f8"/><path d="M3 55V3H71" fill="none" stroke="#fff" stroke-width="2"/></pattern></defs>';
+    const crom = (d, w) => [['#3f4950', w + 3, 0], ['#89949b', w, 0], ['#c9d1d6', w * .74, -1], ['#6d7880', w * .16, w * .2], ['#fff', w * .22, -w * .2]].map(([c, k, o]) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${f(k)}" stroke-linejoin="round" transform="translate(${f(o)} ${f(o)})"/>`).join('');
+    const az = i => { const s = Math.sin(i * 127.1) * 43758.5; return s - Math.floor(s); };
     function aigua() {
-      const p = 'qa', w = 9 + I * 5, d = 'M0 66H262V120', Q = I * tc, y0 = 292, yQ = y0 - Q * 6.1; let h = base(p) + `<rect y="296" width="440" height="26" fill="url(#${p}fus)"/>`;
-      h += tub(d, 40) + `<path d="${d}" fill="none" stroke="#2f86c8" stroke-width="37"/>`.replace('stroke="#2f86c8"', 'stroke="#58b2ea" stroke-opacity=".25"') + [-12, 0, 12].map((k, i) => `<g transform="translate(${-k * .9} ${k})">${flux(d, 15, x + i * 11)}</g>`).join('');
-      /* aixeta */
-      h += fila(p, 118, 40, 34, 52, 1) + fila(p, 131, 20, 8, 22) + `<g transform="translate(135 18) rotate(${f(I * 22)})"><rect x="-34" y="-6" width="68" height="12" rx="6" fill="#d62d20" stroke="#6d0000" stroke-width="1.5"/><rect x="-28" y="-4" width="56" height="3" rx="1.500" fill="#ff9a90"/></g>` + fila(p, 236, 112, 52, 12, 1);
-      /* raig i gerra */
-      const compta = corre || fet; if (!compta) h += `<ellipse cx="262" cy="300" rx="44" ry="8" fill="#20262b"/><ellipse cx="262" cy="299" rx="${f(w * 1.1)}" ry="4" fill="#8fd3f7"/>`;
-      if (corre || !fet) h += `<path d="M262 124V${f(corre ? yQ : 299)}" stroke="#58b2ea" stroke-width="${f(w)}" opacity=".9"/><path d="M${f(262 - w * .2)} 124V${f(corre ? yQ : 292)}" stroke="#fff" stroke-width="${f(w * .22)}" opacity=".65" stroke-dasharray="14 6" stroke-dashoffset="${f(-x * 2)}"/>`;
-      if (Q > .05) { const o = ona(196, 328, yQ, corre ? 2.2 : .4, t); h += `<path d="${o}V${y0}H196Z" fill="url(#${p}aig)" opacity=".93"/><path d="${o}" fill="none" stroke="#e2f6ff" stroke-width="2.500"/>` + (corre ? `<ellipse cx="262" cy="${f(yQ)}" rx="${f(w)}" ry="4" fill="#fff" opacity=".65"/>` : ''); }
-      if (compta) { h += `<path d="M194 150V${y0 + 2}H330V150" fill="none" stroke="#50606d" stroke-width="6" stroke-linejoin="round"/><path d="M194 150V${y0 + 2}H330V150" fill="none" stroke="#e6f0f6" stroke-width="2.500" stroke-linejoin="round"/><path d="M330 178H356Q368 178 368 190V240Q368 252 356 252H330" fill="none" stroke="#50606d" stroke-width="9"/><path d="M330 178H356Q368 178 368 190V240Q368 252 356 252H330" fill="none" stroke="#dbe8f1" stroke-width="4"/><rect x="203" y="156" width="7" height="130" rx="3.500" fill="#fff" opacity=".5"/>`;
-      for (let l = 0; l <= 20; l += 5) h += `<path d="M197 ${f(y0 - l * 6.1)}h${l % 10 ? 9 : 15}" stroke="#1a1a1a" stroke-width="2"/>` + T(186, f(y0 - l * 6.1 + 5), l + ' L', {a: 'end', fs: 13}); }
-      A(h + T(60, 122, 'Aigua', {fs: 14}));
+      const p = 'qa', w = 7 + I * 4.6, Q = I * tc, y0 = 292, yQ = y0 - Q * 6.1, compta = corre || fet, cau = corre || !fet, X = 262, yF = corre ? yQ : 303;
+      let h = Gx + '<rect width="440" height="322" fill="url(#qaT)"/><rect width="440" height="322" fill="url(#qamur)" opacity=".35"/>';
+      /* taulell i pica d'acer */
+      h += '<rect y="234" width="440" height="88" fill="#7b6a5a"/><rect y="234" width="440" height="7" fill="#b39d88"/><path d="M112 236H432L414 322H130Z" fill="url(#qaP)"/><path d="M128 292H420L414 322H130Z" fill="url(#qaS)"/><path d="M112 236L128 292M432 236L420 292M128 292H420" stroke="#7d878e" stroke-width="1.500" fill="none"/><rect x="104" y="231" width="336" height="9" rx="4" fill="url(#qamv)" stroke="#5e686f"/>';
+      h += `<ellipse cx="${X}" cy="306" rx="26" ry="7" fill="#6b757c"/><ellipse cx="${X}" cy="306" rx="21" ry="5" fill="#2a3137"/>`;
+      /* aixeta: columna, coll corb, airejador i maneta */
+      h += '<ellipse cx="66" cy="237" rx="30" ry="6" fill="#000" opacity=".25"/>' + crom('M62 236V92Q62 34 120 34H204Q262 34 262 92V104', 25) + fila(p, 38, 222, 48, 14, 1) + fila(p, 244, 100, 36, 20) + '<path d="M248 107h28M248 113h28" stroke="#59646c" stroke-width="1.500"/>';
+      h += `<g transform="translate(62 166)">` + fila(p, -21, -17, 42, 34) + `<g transform="rotate(${f(cau ? 24 - I * 15 : 34)})"><path d="M0 0L50 -4" stroke="#3f4950" stroke-width="14" stroke-linecap="round"/><path d="M0 0L50 -4" stroke="#c8d0d5" stroke-width="11" stroke-linecap="round"/><path d="M4 -3L49 -6.500" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle r="10" fill="#e7ecef" stroke="#59646c" stroke-width="1.500"/><path d="M-10 0A10 10 0 0 0 10 0Z" fill="#2f7fd0"/><circle r="10" fill="none" stroke="#59646c" stroke-width="1.500"/></g>`;
+      /* gerra, part de darrere, i aigua que conté */
+      if (compta) {
+        h += `<ellipse cx="${X}" cy="300" rx="78" ry="10" fill="#000" opacity=".22"/><path d="M329 178C378 168 384 262 329 252" fill="none" stroke="#7e9db0" stroke-width="13"/><path d="M329 178C378 168 384 262 329 252" fill="none" stroke="#eef7fb" stroke-width="9"/><path d="M332 175C372 168 378 252 340 254" fill="none" stroke="#fff" stroke-width="2.500"/><ellipse cx="${X}" cy="147" rx="68" ry="9" fill="#dfeef5" fill-opacity=".5" stroke="#7e9db0" stroke-width="2"/>`;
+        if (Q > .05) {
+          const a = corre ? 1.6 : 0; h += `<path d="M196 ${f(yQ)}V${y0 - 3}Q196 ${y0 + 6} ${X} ${y0 + 6}Q328 ${y0 + 6} 328 ${y0 - 3}V${f(yQ)}Z" fill="url(#qaW)"/><ellipse cx="${X}" cy="${f(yQ)}" rx="66" ry="8.500" fill="#a9ddf6" stroke="#e9f9ff" stroke-width="1.500"/>`;
+          if (corre) { for (let i = 0; i < 3; i++) { const k = (t * 1.3 + i / 3) % 1; h += `<ellipse cx="${X}" cy="${f(yQ)}" rx="${f(w * .6 + k * (60 - w * .6))}" ry="${f(1.5 + k * 6.500)}" fill="none" stroke="#fff" stroke-width="1.800" opacity="${f((1 - k) * .9)}"/>`; }
+            const fons = Math.min(y0 - yQ - 6, 34 + I * 14); if (fons > 8) for (let i = 0; i < 9 + I * 5; i++) { const k = (t * (.7 + az(i) * .6) + az(i + 40)) % 1, s = Math.sin(k * Math.PI); h += `<circle cx="${f(X + (az(i + 9) - .5) * (w + 34 * k))}" cy="${f(yQ + 6 + fons * s * (.4 + .6 * az(i + 3)))}" r="${f(1.2 + az(i + 5) * 2.4)}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>`; } }
+        }
+      }
+      /* raig: s'estreny quan cau, perquè l'aigua s'accelera */
+      if (cau) {
+        const yA = 120, L = yF - yA, m = 16, bord = s => [...Array(m + 1)].map((_, i) => { const k = i / m, a = w / 2 * (1 - .34 * Math.sqrt(k)) + Math.sin(k * 13 - t * 15 + s) * .5 * I * k; return [X + s * a, yA + L * k]; });
+        const e = bord(-1), r = bord(1).reverse(); h += `<path d="M${[...e, ...r].map(q => f(q[0]) + ' ' + f(q[1])).join('L')}Z" fill="url(#qaR)"/>`;
+        for (let i = 0; i < 5; i++) { const k = (t * 1.7 + i / 5) % 1, y1 = yA + L * k * k, y2 = Math.min(yF, y1 + 12 + 26 * k), a = X + (az(i + 2) - .5) * w * .5; h += `<path d="M${f(a)} ${f(y1)}Q${f(a + 1.500)} ${f((y1 + y2) / 2)} ${f(a - .5)} ${f(y2)}" stroke="#fff" stroke-width="${f(1.2 + I * .3)}" stroke-linecap="round" opacity=".75" fill="none"/>`; }
+        if (!corre) for (let i = 0; i < 3; i++) { const k = (t * 1.5 + i / 3) % 1; h += `<ellipse cx="${X}" cy="305" rx="${f(8 + k * (34 + I * 10))}" ry="${f(2 + k * 9)}" fill="none" stroke="#d9f2ff" stroke-width="2" opacity="${f(1 - k)}"/>`; }
+        h += `<ellipse cx="${X}" cy="${f(yF)}" rx="${f(w * .8)}" ry="${f(2 + I * .5)}" fill="#fff" opacity=".8"/>`;
+        for (let i = 0; i < 4 + I * 4; i++) { const k = (t * (1.7 + az(i) * .7) + az(i + 20)) % 1, vx = (az(i + 30) - .5) * (30 + I * 11), alt = 8 + az(i + 50) * (7 + I * 5); h += `<circle cx="${f(X + (vx > 0 ? 1 : -1) * w * .35 + vx * k)}" cy="${f(yF - 4 * alt * k * (1 - k))}" r="${f(1 + az(i + 60) * 1.5)}" fill="#bfe6fa" stroke="#3d93c9" stroke-width=".6"/>`; }
+      }
+      /* gerra, vidre de davant i escala */
+      if (compta) {
+        h += `<path d="M194 147V${y0 - 2}Q194 ${y0 + 9} ${X} ${y0 + 9}Q330 ${y0 + 9} 330 ${y0 - 2}V147A68 9 0 0 1 194 147Z" fill="url(#qaV)" stroke="#6d8ea2" stroke-width="2"/><path d="M194 147A68 9 0 0 0 330 147" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M206 166V276" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/><path d="M318 170V240" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".6"/>`;
+        for (let l = 0; l <= 20; l += 5) h += `<path d="M196 ${f(y0 - l * 6.1)}h${l % 10 ? 13 : 20}" stroke="#b00000" stroke-width="2.500"/>` + T(188, f(y0 - l * 6.1 + 5), l + ' L', {a: 'end', fs: 13});
+      }
+      A(h);
     }
     function corrent() {
       const p = 'qe', y = 100, r = 46, sp = 26, N = 20; let h = base(p) + `<rect y="${y - r + 6}" width="440" height="${2 * r + 2}" fill="#000" opacity=".12"/><rect y="${y - r}" width="440" height="${2 * r}" fill="url(#${p}cou)"/><rect y="${y - r + 8}" width="440" height="${2 * r - 16}" fill="#ffd9b0" opacity=".45"/>`
