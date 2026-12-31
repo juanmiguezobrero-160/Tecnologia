@@ -50,7 +50,7 @@
     boto(h, [t, h], !f && !i);
   }));
   /* Un enllaç, el menú o el cercador obren el plec on hi ha el que es cerca */
-  window.obrePlecs = e => { e?.closest('.ppn')?.obre?.(); if (e?.plec) e.plec(); for (let d = e?.parentElement?.closest('.plec,.plg'); d; d = d.parentElement.closest('.plec,.plg')) d.plec(); };
+  window.obrePlecs = e => { e?.closest('.ppn')?.obre?.(); const x = e?.closest('.exb'); if (x && x !== e) x.obreEx?.(); if (e?.plec) e.plec(); for (let d = e?.parentElement?.closest('.plec,.plg'); d; d = d.parentElement.closest('.plec,.plg')) d.plec(); };
   const vaA = h => { const e = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1))); if (!e) return; const ocult = !e.offsetParent; obrePlecs(e); if (ocult || e.closest('.ppn')) setTimeout(() => e.scrollIntoView({block: 'start'}), 30); };
   addEventListener('hashchange', () => vaA(location.hash), true);
   document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a) vaA(a.hash); }, true);

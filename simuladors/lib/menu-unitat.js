@@ -267,7 +267,7 @@
       const v = document.getElementById('v-' + i.v); if (!v) return;
       let g = {v: i.v, i, n: i.n, t: i.t, h: i.v, el: null, bl: []}; IDX.push(g);
       v.querySelectorAll(SEL).forEach(e => {
-        if (e.querySelector(SEL) || e.closest('.tind,.segapt,.capu,svg,button') || /^Concreció curricular/.test(e.closest('details')?.textContent.trim() || '')) return; const oc = e.closest('[hidden]:not(.ppn)'); if (oc && oc !== v) return;
+        if (e.querySelector(SEL) || e.closest('.tind,.segapt,.capu,svg,button') || /^Concreció curricular/.test(e.closest('details')?.textContent.trim() || '')) return; const oc = e.closest('[hidden]:not(.ppn):not(.exd)'); if (oc && oc !== v) return;
         const k = e.cloneNode(true); k.querySelectorAll('.katex,svg,.emo,script').forEach(x => x.remove()); k.querySelector('.rec')?.remove(); k.querySelectorAll('br,div,small,span,strong').forEach(x => { if (x.previousSibling?.nodeType === 1 || x.matches('br')) x.before(' '); }); const tx = k.textContent.replace(/\s+/g, ' ').trim(); if (!tx) return;
         if (e.matches('h2')) { if (!g.el) g.el = e; return; }
         if (e.matches('h3,h4.s3')) { const m = tx.match(/^([\d.]+)\.\s+(.*)/); g = {v: i.v, i, n: m ? m[1] : i.n, t: (m ? m[2] : tx).replace(/\.$/, ''), h: e.id || i.v, el: e, bl: []}; IDX.push(g); return; }
