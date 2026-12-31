@@ -39,7 +39,7 @@ window.ESQ = (() => {
     let bat = ''; for (let i = 0; i < piles; i++) bat += `<path d="M${b0 + i * 24} ${by - 17}v34" stroke="#000" stroke-width="2.500"/><path d="M${b0 + 11 + i * 24} ${by - 10}v20" stroke="#000" stroke-width="7"/>` + (i ? '' : piles > 1 ? `<path d="M${b0 + 11} ${by}h13" stroke="#000" stroke-width="2.500"/>` : '');
     const fil = `M${x} ${f(y)}H${L}V${f(by)}H${f(b0)}M${f(b0 + bw)} ${f(by)}H${f(R)}V${f(y)}H${f(x + n.w)}`;
     const E = o.it ? 100 : 0;
-    return `<svg viewBox="${-E} 0 ${f(ww + E)} ${f(hh)}" width="${f(ww + E)}" height="${f(hh)}" role="img" aria-label="${o.alt || 'Esquema del circuit'}">${q.fons.join('')}<path d="${fil}${q.fil.join('')}" fill="none" stroke="#000" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>${bat}${sub(b0 - 12, by + 17, '+', {fs: 17})}${o.V ? sub(cx, by + 37, o.V.toLocaleString('ca-ES') + ' V', {fs: 15}) : ''}${o.it ? `<path d="M${L - 5.5} ${f((y + by) / 2 + 6)}l5.500 -11 5.500 11z" fill="#cc0000"/>` + sub(L - 11, (y + by) / 2 + 6, o.it, {fs: 14, a: 'end', c: '#cc0000'}) : ''}${cos}</svg>`;
+    return `<svg viewBox="${-E} 0 ${f(ww + E)} ${f(hh)}" width="${f(ww + E)}" height="${f(hh)}" style="--w:${Math.round(ww + E)}px" role="img" aria-label="${o.alt || 'Esquema del circuit'}">${q.fons.join('')}<path d="${fil}${q.fil.join('')}" fill="none" stroke="#000" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>${bat}${sub(b0 - 12, by + 17, '+', {fs: 17})}${o.V ? sub(cx, by + 37, o.V.toLocaleString('ca-ES') + ' V', {fs: 15}) : ''}${o.it ? `<path d="M${L - 5.5} ${f((y + by) / 2 + 6)}l5.500 -11 5.500 11z" fill="#cc0000"/>` + sub(L - 11, (y + by) / 2 + 6, o.it, {fs: 14, a: 'end', c: '#cc0000'}) : ''}${cos}</svg>`;
   }
   /* escala amb dos borns: files de dalt, escalons i files de baix; 0 vol dir fil */
   function escala(d, e, b) {
@@ -47,7 +47,7 @@ window.ESQ = (() => {
     const r = (x, y, v, vt) => { h.push(vt ? `<rect x="${x - 13}" y="${y - 32}" width="26" height="64" rx="2" fill="#fff" stroke="#000" stroke-width="2.500"/><text transform="translate(${x + 5} ${y}) rotate(-90)" text-anchor="middle" font-size="14" ${FN}>${num(v)}</text>` : `<rect x="${x - 33}" y="${y - 13}" width="66" height="26" rx="2" fill="#fff" stroke="#000" stroke-width="2.500"/>` + sub(x, y + 5, num(v), {fs: 14})); };
     d.forEach((v, i) => { w += `M${X(i)} ${y1}V${y2}`; if (v) r(X(i) - P / 2, y1, v); if (b[i]) r(X(i) - P / 2, y2, b[i]); if (e[i]) r(X(i), 71, e[i], 1); });
     const ww = X(d.length - 1) + 20;
-    return `<svg viewBox="0 0 ${ww} 142" width="${ww}" height="142" role="img" aria-label="Esquema amb dos borns"><path d="${w}" fill="none" stroke="#000" stroke-width="2.500" stroke-linejoin="round"/>${[y1, y2].map(y => `<circle cx="${x0}" cy="${y}" r="5" fill="#cc0000" stroke="#000" stroke-width="1.500"/>`).join('')}${h.join('')}</svg>`;
+    return `<svg viewBox="0 0 ${ww} 142" width="${ww}" height="142" style="--w:${ww}px" role="img" aria-label="Esquema amb dos borns"><path d="${w}" fill="none" stroke="#000" stroke-width="2.500" stroke-linejoin="round"/>${[y1, y2].map(y => `<circle cx="${x0}" cy="${y}" r="5" fill="#cc0000" stroke="#000" stroke-width="1.500"/>`).join('')}${h.join('')}</svg>`;
   }
   const reqEsc = (d, e, b) => { let r = 0; for (let i = d.length - 1; i >= 0; i--) { const u = i === d.length - 1 ? e[i] : (e[i] ? 1 / (1 / e[i] + 1 / r) : r); r = u + d[i] + b[i]; } return r; };
   return {svg, escala, llegeix, req, reqEsc, sub};
