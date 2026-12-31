@@ -161,6 +161,7 @@
   const PELL = {verm: ['#5e0a0a', '#c4201c', '#ee5a4e', '#ffc2b8'], blau: ['#0c2f5c', '#1f66b5', '#5a9ee0', '#cfe6ff'], cou: ['#6b3210', '#c97434', '#f0ae78', '#ffe9d6'], nic: ['#35322a', '#8d8672', '#bdb69f', '#f2eedf'], foc: ['#7a1c00', '#e8480c', '#ff9a2e', '#fff0b0']};
   const cos = (d, w, c, cap) => [[w + 1.6, 0, 0], [w, 1, 0], [w * .6, 2, -w * .1], [w * .2, 3, -w * .22]].map(([k, i, o]) => `<path d="${d}" fill="none" stroke="${PELL[c][i]}" stroke-width="${f(k)}" stroke-linecap="${cap || 'butt'}" stroke-linejoin="round" transform="translate(0 ${f(o)})"/>`).join('');
   const ombra = (x, y, a, b = 5) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#000" opacity=".16"/>`;
+  const defsFil = p => defs(p) + '<defs>' + ['verm', 'blau'].map(c => gr(p + 'f' + c, 1, [[0, PELL[c][0]], [.28, PELL[c][2]], [.55, PELL[c][1]], [1, PELL[c][0]]])).join('') + gr(p + 'cara', 0, [[0, '#ffe3c8'], [.6, '#eda66b'], [1, '#b8632a']], bola) + gr(p + 'cal', 0, [[0, '#ff8a1e', .55], [1, '#ff8a1e', 0]], 'cx=".5" cy=".5" r=".5"') + '</defs>';
   /* rotlle de cable vist un poc des de dalt */
   function rotlle(x, y, rx, ry, w, nv) {
     const arc = (a, b, dy, s) => `M${f(x - a)} ${f(y - dy)}A${f(a)} ${f(b)} 0 0 ${s} ${f(x + a)} ${f(y - dy)}`; let h = ombra(x, y + ry + 5, rx + 8, 9);
@@ -170,10 +171,10 @@
     return h;
   }
   /* cable tallat: conductor amb la secció a la vista i funda */
-  function tallat(p, x0, x1, y, r, c) {
+  function tallat(p, x0, x1, y, r, c, m) {
     const g = r * 1.42, e = r * .5, eg = g * .5, xf = x0 + 46;
     return ombra((x0 + x1) / 2 + 12, y + g + 5, (x1 - x0) / 2, 5) + `<path d="M${xf} ${f(y - g)}H${x1}V${f(y + g)}H${xf}Z" fill="url(#${p}f${c})"/><rect x="${xf}" y="${f(y - g * .62)}" width="${x1 - xf}" height="${f(g * .2)}" fill="#fff" opacity=".45"/><ellipse cx="${xf}" cy="${y}" rx="${f(eg)}" ry="${f(g)}" fill="${PELL[c][2]}" stroke="${PELL[c][0]}"/><ellipse cx="${xf}" cy="${y}" rx="${f(e * 1.08)}" ry="${f(r * 1.08)}" fill="${PELL[c][0]}"/>`
-      + `<path d="M${x0} ${f(y - r)}H${xf}A${f(e)} ${f(r)} 0 0 1 ${xf} ${f(y + r)}H${x0}Z" fill="url(#${p}cou)"/><ellipse cx="${x0}" cy="${y}" rx="${f(e)}" ry="${f(r)}" fill="url(#${p}cara)" stroke="#cc0000" stroke-width="2.500"/>`;
+      + `<path d="M${x0} ${f(y - r)}H${xf}A${f(e)} ${f(r)} 0 0 1 ${xf} ${f(y + r)}H${x0}Z" fill="url(#${p}${m || 'cou'})"/><ellipse cx="${x0}" cy="${y}" rx="${f(e)}" ry="${f(r)}" fill="url(#${p}${m || 'cara'})" stroke="#cc0000" stroke-width="2.500"/>`;
   }
   /* espiral de filament */
   function espiral(x0, x1, y, h, w, c, nv) {
@@ -183,12 +184,13 @@
   }
   $$('svg[data-fac]').forEach((s, i) => {
     const p = 'fc' + i, k = s.dataset.fac, et = (x, y, q, c) => T(x, y, q, {fs: 15, c: c ? '#38761d' : '#cc0000'}), dada = (x, y, q, a) => T(x, y, q, {fs: 15, a});
-    s.innerHTML = defs(p) + '<defs>' + ['verm', 'blau'].map(c => gr(p + 'f' + c, 1, [[0, PELL[c][0]], [.28, PELL[c][2]], [.55, PELL[c][1]], [1, PELL[c][0]]])).join('') + gr(p + 'cara', 0, [[0, '#ffe3c8'], [.6, '#eda66b'], [1, '#b8632a']], bola) + gr(p + 'cal', 0, [[0, '#ff8a1e', .55], [1, '#ff8a1e', 0]], 'cx=".5" cy=".5" r=".5"') + `</defs><rect width="300" height="190" fill="url(#${p}mur)"/>`
+    s.innerHTML = defsFil(p) + `<rect width="300" height="190" fill="url(#${p}mur)"/>`
       + (k === 'L' ? ombra(92, 42, 56, 4) + cos('M34 34C50 24 66 24 84 32S120 40 148 30', 5, 'cou') + cos('M50 27C62 24 72 27 84 32S112 38 132 35', 9, 'verm') + dada(166, 38, 'Curt', 'start') + et(150, 68, 'Menys resistència', 1)
           + rotlle(120, 130, 66, 24, 8, 4) + cos('M176 146C200 160 214 152 236 156', 9, 'verm') + cos('M235 156L252 157', 5, 'cou') + dada(200, 120, 'Llarg', 'start') + et(150, 183, 'Més resistència')
         : k === 'S' ? tallat(p, 44, 306, 42, 22, 'blau') + T(196, 48, 'Gruixat', {fs: 15, c: '#fff', h: '#0c2f5c'}) + et(150, 96, 'Menys resistència', 1) + tallat(p, 44, 306, 133, 8, 'blau') + dada(196, 116, 'Prim') + et(150, 172, 'Més resistència')
         : espiral(54, 238, 36, 17, 5.5, 'cou', 9) + et(150, 80, 'Coure: menys resistència', 1) + `<ellipse cx="150" cy="126" rx="140" ry="42" fill="url(#${p}cal)"/>` + espiral(54, 238, 126, 17, 5.5, 'foc', 9) + et(150, 172, 'Nicrom: més resistència'));
   });
+  window.DIBUIX = {f, T, gr, bola, defsFil, PELL, cos, ombra, rotlle, tallat, espiral, electro, fila};
   if ($('#labRE')) (() => {
     const A = capa('#svgRa', 'ra'), E = capa('#svgRe', 're'); let m = 'coure', L = 50, k = 2, x = 0, t = 0;
     const R = () => MAT[m][1] * L / SEC[k], vel = () => 150 / (1 + Math.pow(R() / .35, .62) * 1.6);
