@@ -14,12 +14,16 @@
 /* ---------- Només d'aquesta unitat ---------- */
 .analog{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:14px;align-items:center;background:#fdf0f0;padding:10px;margin:0 0 12px}.analog img{width:100%;height:auto;display:block;background:#fff}
 .sfa{overflow-x:auto}.dies{display:none!important}
-/* Elements d'un circuit: una fila per grup */
-.elg{display:grid;grid-template-columns:215px minmax(0,1fr);margin:0 0 12px;background:#fdf0f0}.elg>header{background:var(--k);color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.elg h4{margin:0;font-size:20px;font-weight:700;line-height:1.15}.elg header p{margin:0;font-size:14.500px;line-height:1.35}
-.elg>div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:10px}.elm{background:#fff;padding:0 0 11px;display:flex;flex-direction:column}.elm .fo{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:84px;border-bottom:2px solid #fdf0f0}.elm .fo img{width:100%;height:58px;object-fit:contain;padding:0 5px;box-sizing:border-box}.elm .fo svg{width:100%;height:58px;border-left:2px solid #fdf0f0}
-.elm h5{margin:9px 12px 2px;font-size:16.500px;font-weight:700;color:#000}.elm p{margin:0 12px;font-size:14.500px;line-height:1.38}.elg[style*="--n:4"] .fo,.elg[style*="--n:3"] .fo{grid-template-columns:1fr}.elg[style*="--n:4"] .fo svg,.elg[style*="--n:3"] .fo svg{border-left:0;border-top:2px solid #fdf0f0;padding:7px 0;box-sizing:content-box;height:46px}.elg[style*="--n:4"] .fo img,.elg[style*="--n:3"] .fo img{height:66px;padding:5px}
-@media(max-width:900px){.elg{grid-template-columns:minmax(0,1fr)}.elg>header{padding:10px 14px}}
-@media(max-width:620px){.elg>div{grid-template-columns:minmax(0,1fr);gap:7px;padding:7px}.elm{display:grid;grid-template-columns:104px minmax(0,1fr);padding:0;align-items:center}.elg .elm .fo{grid-row:1/3;grid-template-columns:1fr;border-bottom:0;border-right:2px solid #fdf0f0;min-height:0}.elg .elm .fo img{height:50px;padding:5px}.elg .elm .fo svg{height:38px;border-left:0;border-top:2px solid #fdf0f0;padding:4px 0}.elm h5{margin:8px 11px 0;align-self:end}.elm p{margin:0 11px 8px;align-self:start}}
+/* Elements d'un circuit: el quadre de la presentació */
+.taula.simb{display:table;width:100%;font-size:16px;margin:0 0 18px}.taula.simb svg{border:0;background:none}.taula.simb thead th{background:#595959;color:#fff}.taula.simb .tip{width:25%;color:#000;text-align:left;vertical-align:middle;font-size:17px}.taula.simb .tip span{display:block;font-weight:300;font-size:15px;line-height:1.35;margin-top:3px}.taula.simb td{vertical-align:middle}.taula.simb .sim,.taula.simb .foto{background:#fff;text-align:center}.taula.simb .sim{width:130px}.taula.simb .foto{width:160px}.taula.simb .foto img{max-width:130px;max-height:60px;width:auto;height:auto;display:block;margin:0 auto}
+@media(max-width:700px){.taula.simb,.taula.simb tbody{display:block}.taula.simb thead{display:none}.taula.simb tr{display:grid;grid-template-columns:minmax(0,1fr) 78px 88px}.taula.simb .tip{grid-column:1/-1;width:auto}.taula.simb .sim,.taula.simb .foto{width:auto;display:grid;place-items:center;padding:4px}.taula.simb .sim svg{width:70px;height:40px}.taula.simb .foto img{max-width:78px;max-height:46px}}
+@media(max-width:760px){.dosimg .ifig>img:is([src$=".svg"],[src$="t-circuit.png"]){max-height:none!important;height:auto!important;object-fit:contain!important}.mgs{font-size:14px}.mgs :is(td,th){padding:5px 6px!important}.fxfac{overflow-x:auto}.fxfac>div[data-tex]{font-size:13px!important}}
+@media(max-width:700px){.taula.simb :is(.sim,.foto){height:auto!important;align-self:stretch}.taula.simb tr>td{box-sizing:border-box}}
+/* Lliurables i avaluació */
+#v-lliurables .dcs.prt>section h4 small{background:#fff;padding:3px 8px}.dcs .lliu:not(.boll)::before{display:none}
+.dcs>section h4:not(:has(img)){background:#990000}.dcs>section h4:not(:has(img))::after{display:none}.dcs>section .punts{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.punts li{margin:0;padding:4px 10px;background:#fff;border:1px solid #e0b4b4;font-size:15px}
+.cc2{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px}.cc2 img{width:100%;height:110px;object-fit:contain}.cc2 p{margin:0;font-size:16px;line-height:1.42}
+.pes4.p721 .ind a+a{background:#5c5c5c}.pes4.p721 .ind a{background:#434343}@media(max-width:700px){.pes4.p721>div{flex:none!important}}
 .carac{margin-bottom:20px}.exn.q4{grid-template-columns:repeat(4,minmax(0,1fr))}.exn.q4 p{margin:0;font-size:15px;line-height:1.35}@media(max-width:900px){.exn.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ccca .targ>svg.esf{max-height:none;padding:0}
 /* Simuladors del portal, amb la franja comuna */
@@ -37,14 +41,12 @@
 <nav class="nav" aria-label="Parts de la unitat"><ul>
   <li><a href="#inici" data-v="inici">Portada</a></li>
   <li><a href="#a1" data-v="a1"><b class="nn">1</b> Circuits</a></li>
-  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Magnituds</a></li>
-  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Llei d'Ohm</a></li>
-  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Potència i energia</a></li>
-  <li><a href="#a5" data-v="a5"><b class="nn">5</b> Factura de la llum</a></li>
-  <li><a href="#a6" data-v="a6"><b class="nn">6</b> Efecte Joule</a></li>
-  <li><a href="#a7" data-v="a7"><b class="nn">7</b> Resoldre circuits</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Magnituds elèctriques</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Factura de la llum</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Resoldre circuits</a></li>
   <li><a href="#mes" data-v="mes"><span class="emo ic" aria-hidden="true"><span class="emoc">🚀</span></span> Per anar més enllà</a></li>
   <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true"><span class="emoc">🔁</span></span> Exercicis de repàs</a></li>
+  <li><a href="#documents" data-v="documents"><span class="emo ic" aria-hidden="true"><span class="emoc">📁</span></span> Documents</a></li>
   <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true"><span class="emoc">📩</span></span> Activitats lliurables</a></li>
   <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true"><span class="emoc">📊</span></span> Avaluació i qualificació</a></li>
 </ul></nav>
@@ -64,11 +66,12 @@
   </div>
 
   <h3 class="sub">Apartats de la unitat.</h3>
-  <p class="txt" style="max-width:none">La unitat té <b>set apartats</b>. A cada un hi ha la teoria, simuladors, exercicis amb el resultat i unes preguntes ràpides. S'han de <b>seguir en ordre</b>, perquè cada un us prepara per al següent.</p>
+  <p class="txt" style="max-width:none">La unitat té <b>quatre apartats</b>, amb la teoria, simuladors i exercicis amb el resultat. S'han de <b>seguir en ordre</b>, perquè cada un us prepara per al següent.</p>
   <ol class="cami" id="cami"></ol>
   <div class="finals">
     <a class="final" href="#mes"><span class="emo" aria-hidden="true"><span class="emoc">🚀</span></span><span><b>Per anar més enllà</b>Les lleis de Kirchhoff: circuits amb dues piles.</span></a>
     <a class="final" href="#repas"><span class="emo" aria-hidden="true"><span class="emoc">🔁</span></span><span><b>Exercicis de repàs</b>Per preparar la prova escrita, amb el resultat.</span></a>
+    <a class="final" href="#documents"><span class="emo" aria-hidden="true"><span class="emoc">📁</span></span><span><b>Documents</b>La teoria i els fulls d'exercicis.</span></a>
     <a class="final" href="#lliurables"><span class="emo" aria-hidden="true"><span class="emoc">📩</span></span><span><b>Activitats lliurables</b>Què s'ha d'entregar i què s'hi demana.</span></a>
     <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true"><span class="emoc">📊</span></span><span><b>Avaluació i qualificació</b>Què s'avalua i quant val cada part.</span></a>
   </div>
@@ -92,10 +95,6 @@
   <h3 class="sub" id="a1-el"><span class="sn">1.2.</span> <span class="st">Elements i símbols.</span></h3>
   <p class="txt">Per representar un circuit no es dibuixa cada element tal com és, sinó amb un <b>símbol normalitzat</b>. Així, qualsevol persona pot entendre l'<b>esquema</b> i muntar-lo. Els elements es classifiquen en <b>cinc grups</b>, segons la funció que fan:</p>
   <div id="taulaSimb"></div>
-  <div class="exb" data-ex="Els elements d'una llanterna">
-    <p class="txt">Una llanterna és un circuit complet. Hi podem trobar un element de gairebé tots els grups:</p>
-    <div class="exn q4"><div><h5>Les piles</h5><p>Són el <b>generador</b>.</p></div><div><h5>Les peces de metall</h5><p>Són els <b>conductors</b>: uneixen les piles amb el LED.</p></div><div><h5>El botó</h5><p>És l'<b>element de control</b>.</p></div><div><h5>El LED</h5><p>És el <b>receptor</b>: transforma l'energia elèctrica en llum.</p></div></div>
-  </div>
 
   <h3 class="sub" id="a1-ob"><span class="sn">1.3.</span> <span class="st">Circuit obert, tancat o en curtcircuit.</span></h3>
   <p class="txt">Abans de fer cap càlcul, s'han de recordar quatre idees sobre els circuits:</p>
@@ -131,99 +130,84 @@
   </div>
   <p class="nota av"><b>No s'ha de tocar mai</b> cap instal·lació de 230 V, ni aparells endollats amb les mans banyades. Al taller es treballa amb piles i fonts d'alimentació de pocs volts, que no són perilloses.</p>
 
-  <div data-quiz="a1"></div>
   <div class="segapt" data-ant="inici" data-seg="a2"></div>
 </section>
 
 <!-- ================= 2 ================= -->
 <section class="vista" id="v-a2" data-vista="a2" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Magnituds</b> elèctriques</h2><div class="dies" data-dies="6,7"></div></div>
-  <div class="tind"><a href="#a2-v"><b>2.1</b>Voltatge</a><a href="#a2-i"><b>2.2</b>Intensitat</a><a href="#a2-r"><b>2.3</b>Resistivitat i resistència</a><a href="#a2-ex"><b>✏️</b>Exercicis 1 a 7</a></div>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Magnituds</b> elèctriques</h2><div class="dies" data-dies="6,7,8,9,10"></div></div>
+  <div class="tind"><a href="#a2-v"><b>2.1</b>Tensió</a><a href="#a2-i"><b>2.2</b>Intensitat</a><a href="#a2-r"><b>2.3</b>Resistència</a><a href="#a2-o"><b>2.4</b>Llei d'Ohm</a><a href="#a2-p"><b>2.5</b>Potència i energia</a><a href="#a2-ex"><b>✏️</b>Exercicis (I)</a></div>
+  <p class="txt">Una <b>magnitud</b> és tot allò que es pot mesurar. Per resoldre un circuit, se n'han de conèixer cinc:</p>
+  <table class="taula mgs"><thead><tr><th scope="col">Magnitud</th><th scope="col">Símbol</th><th scope="col">Unitat</th><th scope="col">Què indica?</th></tr></thead><tbody>
+    <tr><td class="tip">Tensió</td><td data-c="Símbol">V</td><td data-c="Unitat">volt (V)</td><td data-c="Què indica?">L'energia que rep cada unitat de càrrega.</td></tr>
+    <tr><td class="tip">Intensitat</td><td data-c="Símbol">I</td><td data-c="Unitat">ampere (A)</td><td data-c="Què indica?">La càrrega que passa cada segon.</td></tr>
+    <tr><td class="tip">Resistència</td><td data-c="Símbol">R</td><td data-c="Unitat">ohm (Ω)</td><td data-c="Què indica?">L'oposició al pas del corrent.</td></tr>
+    <tr><td class="tip">Potència</td><td data-c="Símbol">P</td><td data-c="Unitat">watt (W)</td><td data-c="Què indica?">L'energia que transforma un aparell cada segon.</td></tr>
+    <tr><td class="tip">Energia</td><td data-c="Símbol">E</td><td data-c="Unitat">kilowatt hora (kWh)</td><td data-c="Què indica?">El consum total de l'aparell.</td></tr>
+  </tbody></table>
 
-  <div class="magn" id="a2-v">
-    <div class="lletra" aria-hidden="true">V</div>
+  <h3 class="sub" id="a2-v"><span class="sn">2.1.</span> <span class="st">Tensió.</span></h3>
+  <div class="dosimg">
     <div>
-      <h3>2.1. Voltatge, tensió o diferència de potencial</h3>
-      <p class="txt">Les càrregues no es mouen totes soles: necessiten alguna cosa que les empenyi. Això ho fa la <b>diferència de potencial entre dos punts</b>, que també s'anomena <b>voltatge</b> o <b>tensió</b>. Indica quanta energia rep cada unitat de càrrega. Els <b>generadors</b>, com les piles, mantenen aquesta diferència entre els seus dos pols.</p>
-      <p class="txt">Alguns valors habituals són 1,5 V en una pila petita, 5 V en un port USB, 12 V a la bateria d'un cotxe i 230 V als endolls de casa.</p>
-      <div class="ficha"><span><b>Símbol</b> V</span><span><b>Unitat SI</b> volt (V)</span><span><b>Altres</b> mV, kV</span></div>
+      <p class="def">La <b>tensió</b>, <b>voltatge</b> o <b>diferència de potencial</b> (V) és la diferència d'energia que hi ha entre dos punts per a cada unitat de càrrega. És el que <b>fa moure les càrregues</b>.</p>
+      <p class="txt">Els <b>generadors</b>, com les piles, mantenen aquesta diferència entre els seus dos pols. Passa com amb dos dipòsits d'aigua units per una canonada: com més gran és el <b>desnivell</b>, més aigua passa cada segon.</p>
+      <p class="txt">Alguns valors habituals són <b>1,5 V</b> en una pila petita, <b>5 V</b> en un port USB, <b>12 V</b> a la bateria d'un cotxe i <b>230 V</b> als endolls de casa.</p>
     </div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-aigua-v.svg" alt="Dos dipòsits d'aigua a diferent altura units per una canonada" width="400" height="400"><figcaption>El desnivell de l'aigua és com la tensió</figcaption></figure>
   </div>
+
+  <h3 class="sub" id="a2-i"><span class="sn">2.2.</span> <span class="st">Intensitat de corrent.</span></h3>
+  <div class="dosimg">
+    <div>
+      <p class="def">La <b>intensitat de corrent</b> (I) és la <b>quantitat de càrrega</b> que passa per un punt del circuit <b>cada segon</b>.</p>
+      <div class="fx"><div data-tex="I=\dfrac{Q}{t}"></div><ul class="llegenda"><li><b>I</b>: intensitat, en <b>amperes (A)</b></li><li><b>Q</b>: càrrega, en <b>coulombs (C)</b></li><li><b>t</b>: temps, en <b>segons (s)</b></li></ul></div>
+      <p class="txt">La càrrega d'<b>un electró</b> és molt petita, <span data-tex="1{,}6\cdot10^{-19}\ \text{C}"></span>. Per això, en fan falta uns 6 trilions per arribar a 1 C.</p>
+      <p class="txt">Un LED petit funciona amb uns <b>20 mA</b>. Per una estufa hi poden passar uns <b>8 A</b>, que és 400 vegades més.</p>
+    </div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-aigua-i.svg" alt="Dues canonades: per la prima passa poc cabal i per la gruixada, molt" width="400" height="400"><figcaption>El cabal de l'aigua és com la intensitat</figcaption></figure>
+  </div>
+  <div class="exb" data-resolt data-ex="D'electrons a amperes">
+    <p class="txt">Per un cable passen <span data-tex="2\cdot10^{20}"></span> electrons en 10 segons. Quina intensitat hi circula?</p>
+    <ol class="claus">
+      <li>Primer, s'han de passar els electrons a coulombs amb un <b>factor de conversió</b>. A baix s'hi ha de posar la unitat que es vol eliminar: <div data-tex="Q = 2\cdot10^{20}\ \cancel{\text{electrons}}\cdot\dfrac{1{,}6\cdot10^{-19}\ \text{C}}{1\ \cancel{\text{electró}}} = 32\ \text{C}"></div></li>
+      <li>Després, s'ha d'aplicar la fórmula de la intensitat: <div data-tex="I=\dfrac{Q}{t}=\dfrac{32\ \text{C}}{10\ \text{s}}=3{,}2\ \text{A}"></div></li>
+    </ol>
+    <p class="nota">A la calculadora, 1,6 · 10⁻¹⁹ s'ha d'escriure <b>1.6 EXP −19</b>, o amb la tecla ×10<sup>x</sup>.</p>
+  </div>
+  <p class="txt">La tensió i la intensitat es mesuren amb un <b>polímetre</b>, però no es connecta igual:</p>
   <div class="grid2">
-    <div>
-      <div class="analog"><img loading="lazy" decoding="async" src="unitat-electricitat/t-aigua-v.svg" alt="Dos dipòsits d'aigua a diferent altura units per una canonada: el desnivell és com la tensió" width="400" height="400"><p><b>Com podem entendre la tensió?</b> Imagina dos dipòsits d'aigua units per una canonada. Si un és més alt que l'altre, l'aigua circula a causa de la <b>diferència d'altura</b>. Com més gran és el desnivell, més aigua passa cada segon. Amb la tensió passa el mateix: si la resistència no canvia, <b>una tensió més gran produeix un corrent més intens</b>.</p></div>
-      <p class="nota av">⚠️ Si una resistència té la mateixa tensió als dos extrems, no hi passa corrent, igual que l'aigua no circula entre dos dipòsits a la mateixa altura.</p>
-    </div>
-    <div class="clau mesura"><p class="ct">🔎 Com es mesura?</p><div class="cc"><img loading="lazy" decoding="async" src="unitat-electricitat/t-volt.png" alt="Voltímetre connectat en paral·lel amb una resistència" width="272" height="218"><p>Amb un <b>voltímetre</b> (o un polímetre) connectat <b>en paral·lel</b> amb el component. Cada punta del voltímetre toca un dels dos extrems, perquè volem saber la diferència que hi ha entre ells.</p></div></div>
+    <div class="targ"><h4>Mesurar la tensió</h4><div class="cc2"><img loading="lazy" decoding="async" src="unitat-electricitat/t-volt.png" alt="Voltímetre connectat en paral·lel amb una resistència" width="272" height="218"><p>El <b>voltímetre</b> s'ha de connectar <b>en paral·lel</b>: cada punta toca un extrem del component.</p></div></div>
+    <div class="targ"><h4>Mesurar la intensitat</h4><div class="cc2"><img loading="lazy" decoding="async" src="unitat-electricitat/t-amper.png" alt="Amperímetre connectat en sèrie" width="212" height="226"><p>L'<b>amperímetre</b> s'ha de connectar <b>en sèrie</b>: s'ha d'obrir el circuit i posar-lo enmig. En paral·lel faria un <b>curtcircuit</b>.</p></div></div>
   </div>
 
-  <div class="magn" id="a2-i">
-    <div class="lletra" aria-hidden="true">I</div>
-    <div>
-      <h3>2.2. Intensitat de corrent</h3>
-      <p class="txt">La <b>intensitat de corrent</b> indica quina <b>quantitat de càrrega elèctrica passa per un punt del circuit cada segon</b>. És com el cabal d'una canonada: si hi passen 2 litres d'aigua cada segon, el cabal és de 2 L/s. De la mateixa manera, si per un cable passen 2 coulombs cada segon, la intensitat és de 2 A.</p>
-      <p class="txt">Un LED petit funciona amb uns 20 mA, mentre que per una estufa hi poden passar uns 8 A, que és 400 vegades més.</p>
-      <div class="ficha"><span><b>Símbol</b> I</span><span><b>Unitat SI</b> ampere (A)</span><span><b>Altres</b> mA</span></div>
-    </div>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="fx"><div data-tex="I=\dfrac{Q}{t}"></div><ul class="llegenda"><li><b>I</b>: intensitat, en <b>amperes (A)</b></li><li><b>Q</b>: càrrega elèctrica, en <b>coulombs (C)</b></li><li><b>t</b>: temps, en <b>segons (s)</b></li></ul></div>
-      <div class="analog"><img loading="lazy" decoding="async" src="unitat-electricitat/t-aigua-i.svg" alt="Dues canonades: per la prima passa poc cabal i per la gruixada, molt" width="400" height="400"><p>Per una canonada ampla passa més aigua cada segon que per una d'estreta. Amb el corrent passa el mateix: com <b>més càrrega</b> passa cada segon, <b>més gran és la intensitat</b>.</p></div>
-    </div>
-    <div class="factor">
-      <p class="ct">🔁 D'electrons a coulombs: el factor de conversió</p>
-      <p>El <b>coulomb (C)</b> és la unitat de càrrega. La càrrega d'<b>un electró</b> és tan petita que en fan falta uns 6 trilions per arribar a 1 C:</p>
-      <div data-tex="1\ \text{electró} = 1{,}6\cdot10^{-19}\ \text{C}"></div>
-      <p>Per passar d'electrons a coulombs multiplicam pel <b>factor de conversió</b>, que és una fracció que val 1. Hi escrivim a baix la unitat que volem eliminar, en aquest cas els electrons:</p>
-      <div data-tex="Q = 2\cdot10^{20}\ \cancel{\text{electrons}}\cdot\dfrac{1{,}6\cdot10^{-19}\ \text{C}}{1\ \cancel{\text{electró}}} = 32\ \text{C}"></div>
-      <p>També ho podem fer al revés. Per saber <b>quants electrons</b> formen una càrrega, escrivim els coulombs a baix:</p>
-      <div data-tex="n = 32\ \cancel{\text{C}}\cdot\dfrac{1\ \text{electró}}{1{,}6\cdot10^{-19}\ \cancel{\text{C}}} = 2\cdot10^{20}\ \text{electrons}"></div>
-      <p class="mini">💡 A la calculadora, 1,6·10⁻¹⁹ s'escriu <b>1.6 EXP −19</b> (o amb la tecla ×10<sup>x</sup>).</p>
-    </div>
-  </div>
-  <div class="claus2">
-    <div class="clau mesura"><p class="ct">🔎 Com es mesura?</p><div class="cc"><img loading="lazy" decoding="async" src="unitat-electricitat/t-amper.png" alt="Amperímetre connectat en sèrie" width="212" height="226"><p>Amb un <b>amperímetre</b> connectat <b>en sèrie</b> amb el component. S'ha d'obrir el circuit i posar-hi l'amperímetre enmig, perquè hi passi el mateix corrent que pel component. No el connectis mai en paral·lel: gairebé no té resistència i faria un curtcircuit.</p></div></div>
-    <div class="clau depen"><p class="ct">❓ De què depèn?</p><div class="cc"><div><p>Depèn de dues coses. Com <b>més gran és la tensió</b>, més gran és la intensitat. En canvi, com <b>més gran és la resistència</b> del circuit, més petita és la intensitat.</p><p>La relació exacta entre les tres magnituds és la <a href="#a3">llei d'Ohm</a>, que veurem a l'apartat 3.</p></div></div></div>
-  </div>
-  <div class="full1 calc" id="calcI">
-    <p class="tsim">Eina - D'electrons a amperes</p>
-    <div class="fila">
-      <label class="camp">Electrons (×10¹⁸)<input type="number" id="ciE" value="2" min="0" step="0.1"></label>
-      <label class="camp">Temps (s)<input type="number" id="ciT" value="10" min="0.1" step="0.1"></label>
-    </div>
-    <p class="passos" id="ciOut"></p>
-  </div>
-  <div data-sims="analogia-hidraulica"></div>
-
-  <div class="magn" id="a2-r">
-    <div class="lletra" aria-hidden="true">R</div>
-    <div>
-      <h3>2.3. Resistivitat, ρ, i resistència, R</h3>
-      <p class="txt">Quan els electrons avancen per un cable, xoquen amb els àtoms del material i perden part de l'energia. Aquesta <b>oposició al pas del corrent</b> s'anomena <b>resistència elèctrica</b>. És com una canonada estreta, que dificulta el pas de l'aigua.</p>
-      <p class="txt">Els dos noms s'assemblen, però no volen dir el mateix: la <b>resistivitat</b> és una propietat d'un material, com el coure, i la <b>resistència</b> és d'un objecte concret, com un cable de coure de 10 metres.</p>
-      <div class="ficha"><span><b>Símbol</b> R</span><span><b>Unitat SI</b> ohm (Ω)</span><span><b>Altres</b> kΩ, MΩ</span></div>
-    </div>
-  </div>
+  <h3 class="sub" id="a2-r"><span class="sn">2.3.</span> <span class="st">Resistència i resistivitat.</span></h3>
+  <p class="def">La <b>resistència elèctrica</b> (R) és l'<b>oposició al pas del corrent</b>. Els electrons xoquen amb els àtoms del material i perden part de l'energia.</p>
+  <p class="txt">Hi ha dos noms que s'assemblen, però que <b>no volen dir el mateix</b>:</p>
   <div class="grid2">
     <div class="targ"><h4>La resistivitat, ρ, és del material</h4><div class="cos">
-      <p>Indica si un <b>material</b> dificulta molt o poc el pas del corrent. També depèn de la <b>temperatura</b>: en els metalls, augmenta quan s'escalfen.</p>
+      <p>Indica si un <b>material</b> dificulta molt o poc el pas del corrent:</p>
       <div class="mats">
         <figure><img loading="lazy" decoding="async" src="unitat-electricitat/t-conductors.jpg" alt="Puntes de dos cables amb els fils de coure a la vista (imatge creada amb IA)" width="570" height="510" style="object-fit:cover;padding:0;height:150px"><figcaption><b>Conductors</b>coure, alumini, plata<br>resistivitat <b>baixa</b></figcaption></figure>
         <figure><img loading="lazy" decoding="async" src="unitat-electricitat/t-aillants.jpg" alt="Funda de plàstic vermella i negra de dos cables (imatge creada amb IA)" width="620" height="555" style="object-fit:cover;padding:0;height:150px"><figcaption><b>Aïllants</b>plàstic, vidre, fusta seca<br>resistivitat <b>molt elevada</b></figcaption></figure>
-      </div>
-      <p class="mini">Unitat SI: <b>Ω·m</b>. Als cables farem servir sovint <b>Ω·mm²/m</b> (<span data-tex="1\ \Omega\cdot\text{mm}^2/\text{m}=10^{-6}\ \Omega\cdot\text{m}"></span>).</p></div></div>
-    <div class="targ"><h4>La resistència, R, és de cada fil o component</h4><div class="cos">
-      <p>Depèn de com és el fil. Hi influeixen tres factors:</p>
+      </div></div></div>
+    <div class="targ"><h4>La resistència, R, és de cada fil</h4><div class="cos">
+      <p>Depèn de <b>com és el fil</b>. Hi influeixen tres factors:</p>
       <div class="factors">
         <div><svg viewBox="0 0 120 40" aria-hidden="true"><rect x="6" y="14" width="50" height="12" rx="6" fill="#d97b29" stroke="#000" stroke-width="1.5"/><rect x="66" y="14" width="50" height="12" rx="6" fill="#8e8e6b" stroke="#000" stroke-width="1.5"/></svg><p><b>Material</b>Si té més resistivitat, <b>més R</b></p></div>
         <div><svg viewBox="0 0 120 40" aria-hidden="true"><rect x="6" y="6" width="34" height="10" rx="5" fill="#d97b29" stroke="#000" stroke-width="1.5"/><rect x="6" y="24" width="108" height="10" rx="5" fill="#d97b29" stroke="#000" stroke-width="1.5"/></svg><p><b>Longitud, L</b>Si és més llarg, <b>més R</b></p></div>
-        <div><svg viewBox="0 0 120 40" aria-hidden="true"><rect x="6" y="15" width="108" height="6" rx="3" fill="#d97b29" stroke="#000" stroke-width="1.5"/><rect x="6" y="25" width="108" height="14" rx="7" fill="#d97b29" stroke="#000" stroke-width="1.5"/></svg><p><b>Secció, S</b>Si és més gruixut, <b>menys R</b></p></div>
+        <div><svg viewBox="0 0 120 40" aria-hidden="true"><rect x="6" y="15" width="108" height="6" rx="3" fill="#d97b29" stroke="#000" stroke-width="1.5"/><rect x="6" y="25" width="108" height="14" rx="7" fill="#d97b29" stroke="#000" stroke-width="1.5"/></svg><p><b>Secció, S</b>Si és més gruixat, <b>menys R</b></p></div>
       </div></div></div>
   </div>
   <div class="grid2" style="margin-top:14px;align-items:center">
-    <div class="fx"><div data-tex="R=\rho\cdot\dfrac{L}{S}"></div><ul class="llegenda"><li><b>R</b>: resistència, en ohms (Ω)</li><li><b>ρ</b>: resistivitat del material</li><li><b>L</b>: longitud del conductor</li><li><b>S</b>: secció. Si el fil és rodó: <span data-tex="S=\dfrac{\pi\cdot d^2}{4}"></span></li></ul></div>
-    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-fil.svg" alt="Fil conductor amb la secció, la longitud i la resistivitat" width="832" height="330"><figcaption>Un cable llarg i prim té més resistència que un de curt i gruixut</figcaption></figure>
+    <div class="fx"><div data-tex="R=\rho\cdot\dfrac{L}{S}"></div><ul class="llegenda"><li><b>R</b>: resistència, en ohms (Ω)</li><li><b>ρ</b>: resistivitat, en Ω·mm²/m</li><li><b>L</b>: longitud, en metres (m)</li><li><b>S</b>: secció, en mm². Si el fil és rodó: <span data-tex="S=\dfrac{\pi\cdot d^2}{4}"></span></li></ul></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-fil.svg" alt="Fil conductor amb la secció, la longitud i la resistivitat" width="832" height="330"><figcaption>Les mides que s'han de conèixer d'un fil</figcaption></figure>
+  </div>
+  <div class="exb" data-resolt data-ex="La resistència d'un rotlle de cable">
+    <p class="txt">Un rotlle de cable de <b>coure</b> fa 100 m i té 2 mm de diàmetre. Quina resistència té? <b>Dada:</b> ρ = 0,017 Ω·mm²/m.</p>
+    <ol class="claus">
+      <li>Primer, s'ha de calcular la secció: <div data-tex="S=\dfrac{\pi\cdot d^2}{4}=\dfrac{\pi\cdot 2^2}{4}=3{,}14\ \text{mm}^2"></div></li>
+      <li>Després, s'ha d'aplicar la fórmula de la resistència: <div data-tex="R=\rho\cdot\dfrac{L}{S}=0{,}017\cdot\dfrac{100}{3{,}14}=0{,}54\ \Omega"></div></li>
+    </ol>
   </div>
   <div class="lab">
     <div class="esc"><svg id="svgFil" viewBox="0 0 440 200" role="img" aria-label="Fil conductor amb longitud i gruix variables"></svg></div>
@@ -235,88 +219,73 @@
       <p class="passos" id="rfOut"></p>
     </div>
   </div>
-  <p class="txt" style="margin-top:16px">Aquesta fórmula explica com es trien els cables d'una casa. Els dels llums poden ser prims, perquè hi passa poca intensitat. Els del forn o de la placa han de ser més gruixuts: així tenen menys resistència i no s'escalfen massa.</p>
 
-  <div data-exs="ex1:1-7" data-apt="2" id="a2-ex"></div>
-  <div data-quiz="a2"></div>
-  <div class="segapt" data-ant="a1" data-seg="a3"></div>
-</section>
-
-<!-- ================= 3 ================= -->
-<section class="vista" id="v-a3" data-vista="a3" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>Llei</b> d'Ohm</h2><div class="dies" data-dies="8"></div></div>
+  <h3 class="sub" id="a2-o"><span class="sn">2.4.</span> <span class="st">Llei d'Ohm.</span></h3>
   <div class="grid2">
     <div>
-      <p class="def">La <b>llei d'Ohm</b> relaciona les tres magnituds bàsiques d'un circuit. Diu que la <b>intensitat</b> que circula per un conductor és <b>directament proporcional al voltatge</b> que hi ha entre els seus extrems. Per tant, si el voltatge es duplica, la intensitat també es duplica.</p>
-      <div class="fx"><div data-tex="V = I\cdot R"></div><ul class="llegenda"><li><b>V</b>: voltatge, en volts (V)</li><li><b>I</b>: intensitat, en amperes (A)</li><li><b>R</b>: resistència, en ohms (Ω)</li></ul></div>
-      <p class="txt">Si coneixem dues magnituds, podem calcular la tercera. Basta aïllar-la: <span data-tex="I=\dfrac{V}{R}"></span> &nbsp; i &nbsp; <span data-tex="R=\dfrac{V}{I}"></span></p>
+      <p class="def">La <b>llei d'Ohm</b> diu que la intensitat que circula per un conductor és <b>directament proporcional a la tensió</b> entre els seus extrems. Si la tensió es duplica, la intensitat també.</p>
+      <div class="fx"><div data-tex="V = I\cdot R"></div><ul class="llegenda"><li><b>V</b>: tensió, en volts (V)</li><li><b>I</b>: intensitat, en amperes (A)</li><li><b>R</b>: resistència, en ohms (Ω)</li></ul></div>
+      <p class="txt">Amb dues magnituds es pot calcular la tercera, si s'aïlla: <span data-tex="I=\dfrac{V}{R}"></span> &nbsp; i &nbsp; <span data-tex="R=\dfrac{V}{I}"></span></p>
+      <p class="nota">Abans de fer cap càlcul, les unitats s'han de passar a <b>volts, amperes i ohms</b>. Per exemple, 20 mA són 0,02 A i 4,7 kΩ són 4700 Ω.</p>
     </div>
     <div class="graf">
       <svg id="svgVI" viewBox="0 0 360 250" role="img" aria-label="Gràfica V-I: rectes per a tres resistències"></svg>
-      <p class="mini">La gràfica d'una resistència és una <b>recta</b> que passa per l'origen, perquè el voltatge i la intensitat són directament proporcionals. Amb el mateix voltatge, si la resistència és més gran, la intensitat és més petita.</p>
+      <p class="mini">La gràfica és una <b>recta</b>. Amb la mateixa tensió, com més gran és la resistència, més petita és la intensitat.</p>
     </div>
   </div>
-  <p class="txt" style="margin-top:16px">Per exemple, si connectam una resistència de 30 Ω a una pila de 9 V, la intensitat és I = 9 / 30 = 0,3 A. Si la canviam per una de 60 Ω, la intensitat baixa a la meitat: I = 9 / 60 = 0,15 A.</p>
-  <p class="nota">Abans de fer servir la fórmula, passa sempre les unitats a volts, amperes i ohms. Per exemple, 20 mA són 0,02 A i 4,7 kΩ són 4700 Ω.</p>
-
-  <h3 class="sub" id="a3-pr"><span class="sn">3.1.</span> <span class="st">La resistència com a element de protecció.</span></h3>
-  <div class="grid2" style="align-items:center">
-    <div>
-      <p class="txt">Un LED funciona amb una tensió i una intensitat petites, per exemple <b>2 V</b> i <b>20 mA</b>. Si el connectam directament a una pila de 9 V, hi passa massa corrent i es crema. Per protegir-lo, hi connectam una <b>resistència en sèrie</b>, que limita la intensitat.</p>
-      <p class="txt">Per calcular-la, pensam que la pila dona 9 V i el LED en necessita 2. Els altres 7 V han de quedar a la resistència. Com que hi passen els mateixos 20 mA que pel LED, només hem d'aplicar la llei d'Ohm:</p>
-      <div class="fx"><div data-tex="R=\dfrac{V_{pila}-V_{LED}}{I_{LED}}=\dfrac{9-2}{0{,}02}=350\ \Omega"></div></div>
+  <div class="exb" data-resolt data-ex="La resistència que protegeix un LED" id="a2-pr">
+    <div class="grid2" style="align-items:center">
+      <div>
+        <p class="txt">Un LED necessita <b>2 V</b> i <b>20 mA</b>. Si es connecta directament a una pila de 9 V, es crema. Quina <b>resistència en sèrie</b> s'hi ha de posar?</p>
+        <ol class="claus">
+          <li>El LED en necessita 2 V. Els altres <b>7 V</b> han de quedar a la resistència.</li>
+          <li>Per la resistència hi passen els <b>mateixos 20 mA</b>. Per tant: <div data-tex="R=\dfrac{V_{pila}-V_{LED}}{I_{LED}}=\dfrac{9-2}{0{,}02}=350\ \Omega"></div></li>
+        </ol>
+      </div>
+      <svg id="svgLED" viewBox="0 -14 360 224" role="img" aria-label="Pila de 9 V, resistència de protecció de 350 ohms i LED en sèrie"></svg>
     </div>
-    <svg id="svgLED" viewBox="0 -14 360 224" role="img" aria-label="Pila de 9 V, resistència de protecció de 350 ohms i LED en sèrie"></svg>
   </div>
-  <div data-sims="llei-ohm"></div>
-  <div data-exs="ex1:8-9" data-apt="3"></div>
-  <div data-quiz="a3"></div>
-  <div class="segapt" data-ant="a2" data-seg="a4"></div>
-</section>
+  <div data-sims="llei-ohm,analogia-hidraulica"></div>
 
-<!-- ================= 4 ================= -->
-<section class="vista" id="v-a4" data-vista="a4" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Potència</b> i energia elèctrica</h2><div class="dies" data-dies="9,10"></div></div>
+  <h3 class="sub" id="a2-p"><span class="sn">2.5.</span> <span class="st">Potència i energia.</span></h3>
   <div class="grid2">
     <div>
-      <p class="def">La <b>potència elèctrica (P)</b> indica quanta <b>energia transforma un aparell cada segon</b>. La unitat del SI és el <b>watt (W)</b>. Per als aparells grans es fa servir el kilowatt: 1 kW = 1000 W.</p>
-      <p class="txt">Per exemple, un assecador de 2000 W transforma cada segon molta més energia que un llum LED de 10 W. Per això asseca els cabells en pocs minuts, però també gasta molt més.</p>
-      <div class="fx"><div data-tex="P = V\cdot I"></div><ul class="llegenda"><li><b>P</b>: potència, en watts (W)</li><li><b>V</b>: voltatge, en volts (V)</li><li><b>I</b>: intensitat, en amperes (A)</li></ul></div>
-      <p class="txt">Si la combinam amb la llei d'Ohm, obtenim dues fórmules més: <span data-tex="P=I^2\cdot R"></span> &nbsp; i &nbsp; <span data-tex="P=\dfrac{V^2}{R}"></span></p>
-      <p class="def">L'<b>energia elèctrica o consum elèctric (E)</b> és tota l'energia que ha transformat un aparell mentre ha estat encès. Depèn de la seva potència i del temps que funciona. La unitat del SI és el <b>joule (J)</b>, però per al consum dels aparells es fa servir el <b>kilowatt hora (kWh)</b>.</p>
-      <div class="fx"><div data-tex="E = P\cdot t"></div><ul class="llegenda"><li><b>E</b>: energia, en <b>kWh</b></li><li><b>P</b>: potència, en <b>kW</b></li><li><b>t</b>: temps, en <b>hores (h)</b></li></ul></div>
-      <p class="nota">💡 <span data-tex="1\ \text{kWh}=1000\ \text{W}\cdot 3600\ \text{s}=3{,}6\cdot10^{6}\ \text{J}"></span>. El <b>cost</b> és <span data-tex="\text{Cost}=E\,(\text{kWh})\cdot \text{preu}\,(\text{€/kWh})"></span>.</p>
+      <p class="def">La <b>potència</b> (P) és l'energia que transforma un aparell <b>cada segon</b>.</p>
+      <div class="fx"><div data-tex="P = V\cdot I"></div><ul class="llegenda"><li><b>P</b>: potència, en watts (W)</li><li><b>V</b>: tensió, en volts (V)</li><li><b>I</b>: intensitat, en amperes (A)</li></ul></div>
+      <p class="txt">Amb la llei d'Ohm surten dues fórmules més: <span data-tex="P=I^2\cdot R"></span> &nbsp; i &nbsp; <span data-tex="P=\dfrac{V^2}{R}"></span></p>
     </div>
     <div>
-      <figure class="ifig" style="margin:0 0 14px"><img loading="lazy" decoding="async" src="unitat-electricitat/t-bombetes.jpg" alt="Bombeta incandescent i bombeta LED (imatge creada amb IA)" width="1200" height="920"><figcaption>La mateixa llum amb menys potència: menys consum</figcaption></figure>
-      <div class="full1 calc" id="calcP">
-        <p class="tsim">Eina - Potència, consum i cost</p>
-        <div class="fila">
-          <label class="camp">V (volts)<input type="number" id="cpV" value="230" step="any"></label>
-          <label class="camp">I (amperes)<input type="number" id="cpI" value="8.7" step="any"></label>
-          <label class="camp">Hores<input type="number" id="cpT" value="2" step="any"></label>
-          <label class="camp">€/kWh<input type="number" id="cpC" value="0.18" step="any"></label>
-        </div>
-        <p class="passos" id="cpOut"></p>
-      </div>
+      <p class="def">L'<b>energia</b> o <b>consum</b> (E) és tota l'energia que ha transformat l'aparell <b>mentre ha estat encès</b>.</p>
+      <div class="fx"><div data-tex="E = P\cdot t"></div><ul class="llegenda"><li><b>E</b>: energia, en <b>kWh</b></li><li><b>P</b>: potència, en <b>kW</b> (1 kW = 1000 W)</li><li><b>t</b>: temps, en <b>hores (h)</b></li></ul></div>
+      <p class="txt">Per saber quant <b>costa</b>, els kWh s'han de multiplicar pel preu de cada kWh.</p>
     </div>
   </div>
-  <p class="txt" style="margin-top:16px">La potència i l'energia no són el mateix. Un aparell de molta potència pot gastar poc si funciona poca estona, i un de poca potència pot gastar molt si està sempre encès:</p>
-  <table class="taula apila"><thead><tr><th scope="col">Aparell</th><th scope="col">Potència</th><th scope="col">Temps cada dia</th><th scope="col">Energia cada dia</th></tr></thead><tbody><tr><td class="tip">Microones</td><td data-c="Potència">800 W = 0,8 kW</td><td data-c="Temps cada dia">15 minuts = 0,25 h</td><td data-c="Energia cada dia">0,8 × 0,25 = 0,2 kWh</td></tr><tr><td class="tip">Encaminador Wi-Fi</td><td data-c="Potència">10 W = 0,01 kW</td><td data-c="Temps cada dia">24 h</td><td data-c="Energia cada dia">0,01 × 24 = 0,24 kWh</td></tr></tbody></table>
-  <p class="txt" style="margin-top:16px">L'encaminador té una potència 80 vegades més petita, però al final del dia ha gastat més energia que el microones. Per estalviar s'han de mirar les dues coses: triar aparells eficients i apagar els que no feim servir.</p>
-  <p class="nota">Molts d'aparells gasten una mica d'energia encara que estiguin apagats, perquè esperen l'ordre del comandament. És el <b>consum en espera</b>. Es pot evitar amb una regleta que tengui interruptor.</p>
+  <div class="exb" data-ex="Potència i energia no són el mateix">
+    <p class="txt">Un aparell de molta potència pot gastar poc si funciona <b>poca estona</b>. Un de poca potència pot gastar més si està <b>sempre encès</b>:</p>
+    <table class="taula apila"><thead><tr><th scope="col">Aparell</th><th scope="col">Potència</th><th scope="col">Temps cada dia</th><th scope="col">Energia cada dia</th></tr></thead><tbody><tr><td class="tip">Microones</td><td data-c="Potència">800 W = 0,8 kW</td><td data-c="Temps cada dia">15 minuts = 0,25 h</td><td data-c="Energia cada dia">0,8 × 0,25 = 0,2 kWh</td></tr><tr><td class="tip">Encaminador Wi-Fi</td><td data-c="Potència">10 W = 0,01 kW</td><td data-c="Temps cada dia">24 h</td><td data-c="Energia cada dia">0,01 × 24 = 0,24 kWh</td></tr></tbody></table>
+  </div>
+  <div class="full1 calc" id="calcP">
+    <p class="tsim">Eina - Potència, consum i cost</p>
+    <div class="fila">
+      <label class="camp">V (volts)<input type="number" id="cpV" value="230" step="any"></label>
+      <label class="camp">I (amperes)<input type="number" id="cpI" value="8.7" step="any"></label>
+      <label class="camp">Hores<input type="number" id="cpT" value="2" step="any"></label>
+      <label class="camp">€/kWh<input type="number" id="cpC" value="0.18" step="any"></label>
+    </div>
+    <p class="passos" id="cpOut"></p>
+  </div>
 
-  <div data-exs="ex1:10-13" data-apt="4"></div>
-  <div data-quiz="a4"></div>
-  <div class="segapt" data-ant="a3" data-seg="a5"></div>
+  <div data-exs="ex1:1-13" data-apt="2" id="a2-ex"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
 </section>
 
-<!-- ================= 5 FACTURA ================= -->
-<section class="vista" id="v-a5" data-vista="a5" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">5.</span> <b>La factura</b> de la llum</h2></div>
-  <p class="def">Cada mes (o cada dos mesos) la companyia elèctrica ens envia la <b>factura de la llum</b>. No hi pagam només els kWh que hem consumit, perquè la factura té altres conceptes. Els principals són cinc i els pots calcular amb el que ja saps de <b>potència</b> i <b>energia</b>.</p>
 
-  <h3 class="sub" id="a5-parts"><span class="sn">5.1.</span> <span class="st">Les parts de la factura.</span></h3>
+<!-- ================= 3 FACTURA ================= -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>La factura</b> de la llum</h2></div>
+  <p class="def">Cada mes (o cada dos mesos) la companyia elèctrica ens envia la <b>factura de la llum</b>. No hi pagam només els kWh que hem consumit, perquè la factura té altres conceptes. Els principals són <b>cinc</b> i es poden calcular amb el que ja sabeu de <b>potència</b> i <b>energia</b>.</p>
+
+  <h3 class="sub" id="a3-parts"><span class="sn">3.1.</span> <span class="st">Les parts de la factura.</span></h3>
   <div class="fparts">
     <div class="fp"><span class="fpn">1</span><h4>Terme de potència</h4><p>Es paga cada dia per la <b>potència contractada</b>, encara que no encenguem res. És el màxim de kW que podem fer servir <b>alhora</b>.</p></div>
     <div class="fp"><span class="fpn">2</span><h4>Terme d'energia</h4><p>Es paga per l'<b>energia consumida</b>, en kWh. En moltes tarifes, el preu canvia segons l'<b>hora</b>: punta, pla o vall.</p></div>
@@ -325,9 +294,9 @@
     <div class="fp iva"><span class="fpn">5</span><h4>IVA</h4><p>Al final se sumen les quatre parts anteriors i s'hi afegeix un <b>21 %</b> d'IVA.</p></div>
   </div>
   <div class="fx fxfac"><div data-tex="\begin{aligned}\textcolor{#cc0000}{\textbf{1}}\ \ \text{Potència}&=P_{contractada}\,(\text{kW})\cdot \text{dies}\cdot 0{,}10\ \text{€}\\ \textcolor{#cc0000}{\textbf{2}}\ \ \text{Energia}&=E_{punta}\cdot0{,}24+E_{pla}\cdot0{,}16+E_{vall}\cdot0{,}10\\ \textcolor{#cc0000}{\textbf{3}}\ \ \text{Impost elèctric}&=(\text{Potència}+\text{Energia})\cdot 0{,}0511\\ \textcolor{#cc0000}{\textbf{4}}\ \ \text{Comptador}&=\text{dies}\cdot 0{,}027\ \text{€}\\ \textcolor{#cc0000}{\textbf{5}}\ \ \text{Total}&=(\text{Potència}+\text{Energia}+\text{IE}+\text{Comptador})\cdot 1{,}21\end{aligned}"></div></div>
-  <p class="nota">💡 Els preus d'aquesta unitat són <b>orientatius</b> (potència 0,10 €/kW·dia; energia: punta 0,24 €/kWh, pla 0,16 €/kWh i vall 0,10 €/kWh). Els preus reals canvien segons la companyia i el mes. Els pots consultar en una factura de casa.</p>
+  <p class="nota">💡 Els preus d'aquesta unitat són <b>orientatius</b> (potència 0,10 €/kW·dia; energia: punta 0,24 €/kWh, pla 0,16 €/kWh i vall 0,10 €/kWh). Els preus reals canvien segons la companyia i el mes. Els podeu consultar en una factura de casa.</p>
 
-  <h3 class="sub" id="a5-hores"><span class="sn">5.2.</span> <span class="st">Les franges horàries: punta, pla i vall.</span></h3>
+  <h3 class="sub" id="a3-hores"><span class="sn">3.2.</span> <span class="st">Les franges horàries: punta, pla i vall.</span></h3>
   <p class="txt">Amb la tarifa domèstica, que s'anomena 2.0TD, el kWh pot costar més o menys segons l'hora. L'objectiu és repartir el consum, perquè no tothom gasti alhora. De dilluns a divendres hi ha tres franges. <b>Els dissabtes, diumenges i festius tot el dia és vall.</b></p>
   <div class="franja" aria-label="Franges horàries de dilluns a divendres">
     <div class="fh va" style="flex:8"><b>Vall</b><span>0 h - 8 h</span></div>
@@ -342,18 +311,18 @@
     <div class="pr pl"><b>Pla</b><span>0,16 €/kWh</span><small>Té un preu intermedi.</small></div>
     <div class="pr va"><b>Vall</b><span>0,10 €/kWh</span><small>És la més barata: nits i caps de setmana.</small></div>
   </div>
-  <p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si els programam a la franja <b>vall</b>, gasten la mateixa energia, però pagam menys. En canvi, la gelera ha de funcionar tot el dia i no la podem moure d'hora.</p>
+  <p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si es programen a la franja <b>vall</b>, gasten la mateixa energia, però es paga menys.</p>
 
-  <h3 class="sub" id="a5-pot"><span class="sn">5.3.</span> <span class="st">La potència contractada i l'ICP.</span></h3>
+  <h3 class="sub" id="a3-pot"><span class="sn">3.3.</span> <span class="st">La potència contractada i l'ICP.</span></h3>
   <div class="grid2">
     <div>
-      <p class="txt">La <b>potència contractada</b> ha de ser igual o més gran que la suma de les potències dels aparells que feim funcionar <b>alhora</b>. Si la superam massa estona, l'<b>interruptor de control de potència (ICP)</b>, que sol estar dins el comptador, talla el corrent. Aleshores deim que <i>«ha saltat la llum»</i>. Per recuperar-la, hem d'apagar algun aparell.</p>
+      <p class="txt">La <b>potència contractada</b> ha de ser igual o més gran que la suma de les potències dels aparells que feim funcionar <b>alhora</b>. Si la superam massa estona, l'<b>interruptor de control de potència (ICP)</b>, que sol estar dins el comptador, talla el corrent. Per recuperar la llum, s'ha d'apagar algun aparell.</p>
       <p class="txt">Les potències més habituals a casa són <b>3,45 kW</b>, <b>4,6 kW</b>, <b>5,75 kW</b> i <b>6,9 kW</b>. No convé contractar-ne més del compte, perquè es paga cada dia de l'any encara que no es faci servir.</p>
     </div>
     <div class="fx" style="align-self:start"><div data-tex="\sum P_{aparells\ alhora} \le P_{contractada}"></div><ul class="llegenda"><li>Forn 2,2 kW + placa 2 kW = <b>4,2 kW</b></li><li>Amb 3,45 kW: <b>salta</b> ✘</li><li>Amb 4,6 kW: <b>funciona</b> ✔</li></ul></div>
   </div>
 
-  <div class="exb" data-resolt data-ex="La factura de 30 dies d'una família" id="a5-ex">
+  <div class="exb" data-resolt data-ex="La factura de 30 dies d'una família" id="a3-ex">
   <div class="grid2">
     <div>
       <p class="txt">Una família té <b>4,6 kW</b> contractats i en 30 dies consumeix <b>250 kWh</b>: 70 kWh en punta, 80 kWh en pla i 100 kWh en vall.</p>
@@ -380,12 +349,12 @@
   </div>
   </div>
 
-  <h3 class="sub" id="a5-sim"><span class="sn">5.4.</span> <span class="st">La factura de casa vostra.</span></h3>
+  <h3 class="sub" id="a3-sim"><span class="sn">3.4.</span> <span class="st">La factura de casa vostra.</span></h3>
   <div class="full1">
   <p class="tsim">Simulador - Quant costarà la llum aquest mes?</p>
   <div class="simfac" id="simFac">
     <div class="sfa">
-      <p class="mini">Activa els aparells que fas servir, posa quantes hores al dia funcionen i a quina franja. Mira com canvia la factura.</p>
+      <p class="mini">Podeu activar els aparells que feis servir i posar quantes hores al dia funcionen i a quina franja. La factura canvia tota sola.</p>
       <div class="sfop">
         <label class="camp">Potència contractada<select id="sfP"><option value="3.45">3,45 kW</option><option value="4.6" selected>4,6 kW</option><option value="5.75">5,75 kW</option><option value="6.9">6,9 kW</option></select></label>
         <label class="camp">Dies<input type="number" id="sfD" value="30" min="1" max="62"></label>
@@ -401,53 +370,16 @@
     </div>
   </div>
   </div>
-  <div data-sims="consum-factura"></div>
-  <div data-exs="fac:1-3" data-apt="5"></div>
-  <div data-quiz="a5"></div>
-  <div class="segapt" data-ant="a4" data-seg="a6"></div>
+  <div data-exs="fac:1-3" data-apt="3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
 </section>
 
-<!-- ================= 6 JOULE ================= -->
-<section class="vista" id="v-a6" data-vista="a6" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">6.</span> <b>Efecte Joule</b> - energia tèrmica</h2><div class="dies" data-dies="11"></div></div>
-  <div class="grid2">
-    <div>
-      <p class="def">Quan el corrent circula per un conductor, els electrons xoquen amb els àtoms del material i una part de l'energia elèctrica es transforma en <b>calor</b>. Aquest fenomen s'anomena <b>efecte Joule</b>.</p>
-      <p class="txt">Ho pots notar si toques el carregador del mòbil quan fa estona que funciona: està calent, perquè una part de l'energia s'ha perdut en forma de calor.</p>
-      <div class="fx"><div data-tex="Q = I^2\cdot R\cdot t"></div><ul class="llegenda"><li><b>Q</b>: energia tèrmica, en <b>joules (J)</b></li><li><b>I</b>: intensitat, en amperes (A)</li><li><b>R</b>: resistència, en ohms (Ω)</li><li><b>t</b>: temps, en <b>segons (s)</b></li></ul></div>
-      <p class="txt">Aquesta fórmula no és nova. És la mateixa que <span data-tex="E=P\cdot t"></span> amb <span data-tex="P=I^2\cdot R"></span>. L'única diferència és que aquí el temps va en segons i l'energia surt en joules.</p>
-      <div class="grid2" style="gap:12px">
-        <div class="targ"><h4>👎 Un inconvenient</h4><div class="cos"><p>Els cables s'escalfen i es <b>perd energia</b>, sobretot quan es <b>transporta electricitat</b> a molts de kilòmetres.</p></div></div>
-        <div class="targ"><h4>👍 Un avantatge</h4><div class="cos"><p>Serveix per <b>produir calor</b>. Les torradores, les planxes, els forns i els assecadors tenen a dins una <b>resistència</b> que s'escalfa.</p></div></div>
-      </div>
-    </div>
-    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-joule.jpg" alt="Resistències d'una torradora de color taronja per la calor, amb una llesca de pa (imatge creada amb IA)" width="1125" height="750"><figcaption>La resistència d'una torradora: efecte Joule aprofitat</figcaption></figure>
-  </div>
-  <div class="lab">
-    <div class="esc"><svg id="svgJoule" viewBox="0 0 440 220" role="img" aria-label="Resistència que s'escalfa segons la intensitat"></svg></div>
-    <div class="pan">
-      <p class="tsim">Simulador - Quanta calor fa una resistència?</p>
-      <label class="lliscador">Intensitat I <input type="range" id="jI" min="0" max="100" value="30"><output id="jIo"></output></label>
-      <label class="lliscador">Resistència R <input type="range" id="jR" min="1" max="100" value="20"><output id="jRo"></output></label>
-      <label class="lliscador">Temps t <input type="range" id="jT" min="1" max="600" value="60"><output id="jTo"></output></label>
-      <p class="passos" id="jOut"></p>
-      <p class="nota">Prova-ho: si <b>dobles la intensitat</b>, la calor es multiplica per <b>4</b>. Si dobles la resistència o el temps, només es duplica.</p>
-    </div>
-  </div>
-  <p class="txt" style="margin-top:16px">L'efecte Joule explica per què l'electricitat viatja en <b>alta tensió</b>. La potència és P = V × I. Per tant, per transportar la mateixa potència podem pujar la tensió i baixar la intensitat. Com que la calor depèn del quadrat de la intensitat, si la intensitat és 10 vegades més petita, es perd 100 vegades menys energia als cables.</p>
-  <p class="txt">Per això, les línies principals de la Península funcionen a 400 000 V i les de les Balears, a 220 000 V. Abans d'arribar a les cases, uns aparells anomenats <b>transformadors</b> redueixen la tensió fins a 230 V.</p>
-
-  <div data-exs="joule:1-2" data-apt="6"></div>
-  <div data-quiz="a6"></div>
-  <div class="segapt" data-ant="a5" data-seg="a7"></div>
-</section>
-
-<!-- ================= 6 ================= -->
-<section class="vista" id="v-a7" data-vista="a7" hidden>
-  <div class="capapt"><h2 class="sec"><span class="num">7.</span> <b>Resolució</b> de circuits elèctrics</h2><div class="dies" data-dies="12,13,14"></div></div>
-  <div class="tind"><a href="#a7-s"><b>7.1</b>Sèrie</a><a href="#a7-p"><b>7.2</b>Paral·lel</a><a href="#a7-m"><b>7.3</b>Mixt</a><a href="#a7-g"><b>👣</b>Exemple guiat</a><a href="#a7-ex"><b>✏️</b>Exercicis (II)</a></div>
+<!-- ================= 4 CIRCUITS ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Resolució</b> de circuits elèctrics</h2><div class="dies" data-dies="12,13,14"></div></div>
+  <div class="tind"><a href="#a4-s"><b>4.1</b>Sèrie</a><a href="#a4-p"><b>4.2</b>Paral·lel</a><a href="#a4-m"><b>4.3</b>Mixt</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-ex"><b>✏️</b>Exercicis (II)</a></div>
   <div class="grid2 sp">
-    <div class="targ" id="a7-s"><h4>7.1. Circuits en sèrie</h4>
+    <div class="targ" id="a4-s"><h4>4.1. Circuits en sèrie</h4>
       <figure class="ifig igual"><img loading="lazy" decoding="async" src="unitat-electricitat/t-serie.png" alt="Circuit en sèrie amb dues bombetes" width="826" height="538"></figure>
       <div class="cos">
       <p>Els receptors estan connectats <b>un darrere l'altre</b>. Per tant, el corrent <b>només té un camí</b> i passa per tots.</p>
@@ -457,7 +389,7 @@
       </ol>
       <table class="taula fx"><tr><th>Resistència equivalent</th><td data-tex="R_{eq}=R_1+R_2+R_3+\dots"></td></tr><tr><th>Intensitat (la mateixa)</th><td data-tex="I_T=I_1=I_2=I_3=\dots"></td></tr><tr><th>Voltatge (es reparteix)</th><td data-tex="V_T=V_1+V_2+V_3+\dots\quad V_i=I\cdot R_i"></td></tr></table>
     </div></div>
-    <div class="targ" id="a7-p"><h4>7.2. Circuits en paral·lel</h4>
+    <div class="targ" id="a4-p"><h4>4.2. Circuits en paral·lel</h4>
       <figure class="ifig igual"><img loading="lazy" decoding="async" src="unitat-electricitat/t-parallel.png" alt="Circuit en paral·lel amb dues bombetes" width="912" height="538"></figure>
       <div class="cos">
       <p>Els receptors estan connectats als <b>mateixos dos punts</b>. Per tant, el corrent té diversos camins i <b>es reparteix</b> entre les branques.</p>
@@ -473,16 +405,16 @@
   <p class="txt" style="margin-top:16px">Els llums i els endolls d'una casa estan connectats <b>en paral·lel</b>. Així, tots reben 230 V i podem apagar el llum de la cuina sense que s'apagui la gelera. En canvi, un interruptor es connecta <b>en sèrie</b> amb el llum que controla, perquè en obrir-lo talli el corrent.</p>
   <p class="txt">Hi ha una manera ràpida de comprovar la resistència equivalent. En sèrie, sempre és <b>més gran</b> que la resistència més gran, perquè el corrent les ha de travessar totes. En paral·lel, sempre és <b>més petita</b> que la més petita, perquè el corrent té més camins per passar.</p>
 
-  <h3 class="sub" id="a7-m"><span class="sn">7.3.</span> <span class="st">Circuits mixtos.</span></h3>
-  <p class="txt">Un <b>circuit mixt</b> té alguns elements connectats en sèrie i d'altres en paral·lel. Per resoldre'l, el simplificam <b>per parts</b> fins que només queda una resistència. Després desfeim el camí per saber què passa a cada element:</p>
+  <h3 class="sub" id="a4-m"><span class="sn">4.3.</span> <span class="st">Circuits mixtos.</span></h3>
+  <p class="txt">Un <b>circuit mixt</b> té alguns elements connectats en sèrie i d'altres en paral·lel. Per resoldre'l, s'ha de simplificar <b>per parts</b> fins que només queda una resistència. Després s'ha de desfer el camí per saber què passa a cada element:</p>
   <ol class="claus">
-    <li><b>Calcula la resistència equivalent</b> del circuit, R<sub>eq</sub>. Per fer-ho, substitueix cada grup en sèrie o en paral·lel per una sola resistència.</li>
-    <li>Aplica la llei d'Ohm per <b>determinar la intensitat o el voltatge total</b>, I<sub>T</sub> o V<sub>T</sub>.</li>
-    <li><b>Determina els voltatges i les intensitats</b> de cada element. Torna enrere, pas a pas, fins al circuit original.</li>
+    <li>S'ha de <b>calcular la resistència equivalent</b> del circuit, R<sub>eq</sub>. Per fer-ho, s'ha de substituir cada grup en sèrie o en paral·lel per una sola resistència.</li>
+    <li>S'ha d'aplicar la llei d'Ohm per <b>trobar la intensitat o la tensió total</b>, I<sub>T</sub> o V<sub>T</sub>.</li>
+    <li>S'han de <b>calcular les tensions i les intensitats</b> de cada element, tornant enrere pas a pas fins al circuit original.</li>
   </ol>
-  <p class="txt">Per comprovar que el circuit està ben resolt, fes el <b>balanç de potències</b>. L'energia no es perd: la potència que dona la pila, <span data-tex="P_T=V_T\cdot I_T"></span>, ha de ser igual a la suma de les potències de totes les resistències.</p>
+  <p class="txt">Per comprovar que el circuit està ben resolt, s'ha de fer el <b>balanç de potències</b>. L'energia no es perd: la potència que dona la pila, <span data-tex="P_T=V_T\cdot I_T"></span>, ha de ser igual a la suma de les potències de totes les resistències.</p>
 
-  <div class="exb" data-resolt data-ex="Un circuit mixt, pas a pas" id="a7-g">
+  <div class="exb" data-resolt data-ex="Un circuit mixt, pas a pas" id="a4-g">
   <div class="guiat">
     <div class="gesq"><svg id="svgG" viewBox="0 0 540 300" role="img" aria-label="Esquema del circuit de l'exemple guiat"></svg></div>
     <div class="gtx">
@@ -495,9 +427,8 @@
   </div>
   </div>
   <div data-sims="laboratori-circuits,resolutor-circuits-mixtos"></div>
-  <div data-exs="ex2:1-3" data-apt="7" id="a7-ex"></div>
-  <div data-quiz="a7"></div>
-  <div class="segapt" data-ant="a6" data-seg="mes"></div>
+  <div data-exs="ex2:1-3" data-apt="4" id="a4-ex"></div>
+  <div class="segapt" data-ant="a3" data-seg="mes"></div>
 </section>
 
 <!-- ================= 8 KIRCHHOFF (ampliació) ================= -->
@@ -555,49 +486,107 @@
     </div>
   </div>
   <div data-exs="kir:1-2" data-tit="Exercicis per anar més enllà"></div>
-  <div data-quiz="mes"></div>
-  <div class="segapt" data-ant="a7" data-seg="repas"></div>
+  <div class="segapt" data-ant="a4" data-seg="repas"></div>
 </section>
 
 <!-- ================= REPÀS ================= -->
 <section class="vista" id="v-repas" data-vista="repas" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">🔁</span></span> <b>Exercicis</b> de repàs</h2>
-  <p class="callout">Abans de la prova, fes aquests exercicis a la llibreta. <span>Mostra les fórmules, les operacions i les unitats. Després comprova el resultat amb el botó de cada exercici. Si t'equivoques, torna a l'apartat de teoria que s'indica.</span></p>
+  <p class="callout">Abans de la prova, s'han de fer aquests exercicis a la llibreta. <span>Hi ha de sortir la fórmula, les operacions i les unitats. Després podeu comprovar el resultat amb el botó de cada exercici. Si no surt, podeu tornar a l'apartat de teoria que s'indica.</span></p>
   <div data-exs="repas:1-7"></div>
-  <div class="segapt" data-ant="mes" data-seg="lliurables"></div>
+  <div class="segapt" data-ant="mes" data-seg="documents"></div>
+</section>
+
+<!-- ================= DOCUMENTS ================= -->
+<section class="vista" id="v-documents" data-vista="documents" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📁</span></span> <b>Documents</b></h2>
+  <p class="txt">Aquí teniu la <b>teoria</b> i els <b>fulls d'exercicis</b> de la unitat. Els podeu obrir o descarregar en PDF, i també són <b>a Classroom</b>.</p>
+  <div class="dcs">
+    <section><h4><img src="unitat-electricitat/cap-a1.jpg" alt="" loading="lazy" decoding="async"><small>A cada sessió</small><span>Per estudiar</span></h4><div>
+      <article><h5>Presentació de teoria</h5><p>Són les diapositives que s'expliquen a classe.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/view" aria-label="Obre: Presentació de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/export/pdf" aria-label="PDF: Presentació de teoria">PDF</a></p></article>
+      <article><h5>Apunts de teoria</h5><p>És el document més explicat, per repassar a casa.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/view" aria-label="Obre: Apunts de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/export?format=pdf" aria-label="PDF: Apunts de teoria">PDF</a></p></article>
+    </div></section>
+    <section><h4><img src="unitat-electricitat/cap-a4.jpg" alt="" loading="lazy" decoding="async"><small>Apartats 2 i 4</small><span>Per practicar</span></h4><div>
+      <article><h5>Exercicis (I) - Magnituds elèctriques</h5><p>Càrrega, resistència, llei d'Ohm, potència i energia. S'han de fer amb l'<b>apartat 2</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/view" aria-label="Obre: Exercicis (I) - Magnituds elèctriques">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/export?format=pdf" aria-label="PDF: Exercicis (I) - Magnituds elèctriques">PDF</a></p></article>
+      <article><h5>Exercicis (II) - Resolució de circuits</h5><p>Resistència equivalent i circuits en sèrie, en paral·lel i mixtos. S'han de fer amb l'<b>apartat 4</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/view" aria-label="Obre: Exercicis (II) - Resolució de circuits">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/export?format=pdf" aria-label="PDF: Exercicis (II) - Resolució de circuits">PDF</a></p></article>
+    </div></section>
+    <section><h4><img src="unitat-electricitat/cap-a2.jpg" alt="" loading="lazy" decoding="async"><small>Abans de la prova</small><span>Per repassar</span></h4><div>
+      <article><h5>Exercicis de repàs</h5><p>Hi ha un poc de tot. Són els mateixos que podeu trobar a l'apartat <a href="#repas">Exercicis de repàs</a>, amb el resultat.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/view" aria-label="Obre: Exercicis de repàs">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/export?format=pdf" aria-label="PDF: Exercicis de repàs">PDF</a></p></article>
+    </div></section>
+  </div>
+  <div class="segapt" data-ant="repas" data-seg="lliurables"></div>
 </section>
 
 <!-- ================= LLIURABLES ================= -->
 <section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📩</span></span> <b>Activitats</b> lliurables</h2>
-  <p class="callout">Activitat lliurable 1 - Intensitat, càrrega, resistivitat, resistència, potència i consum. <span>Hi ha quatre models (A, B, C i D). Cada alumne fa el model que li assigna el professor i l'entrega a Classroom.</span></p>
-  <div class="grid2">
-    <div>
-      <p class="txt"><b>Què hi trobaràs?</b> Cada model té 4 exercicis (10 punts) amb les mateixes preguntes i dades diferents:</p>
-      <ol class="claus">
-        <li><b>Intensitat i càrrega</b> (<span data-tex="I=\frac{Q}{t}"></span>). Repassa l'<a href="#a2-i">apartat 2.2</a>.</li>
-        <li><b>Electrons, càrrega, intensitat i resistivitat</b>. Repassa els apartats <a href="#a2-i">2.2</a> i <a href="#a2-r">2.3</a>.</li>
-        <li><b>Secció i resistència d'un cable</b> (<span data-tex="R=\rho\cdot\frac{L}{S}"></span>). Repassa l'<a href="#a2-r">apartat 2.3</a>.</li>
-        <li><b>Intensitat, resistència i consum d'un aparell</b> a partir de la seva etiqueta. Repassa els apartats <a href="#a3">3</a> i <a href="#a4">4</a>.</li>
-      </ol>
-      <p class="nota">🔑 Per obrir els models has d'haver iniciat la sessió amb el teu <b>compte del centre</b> (@iesjoanalcover.cat).</p>
-    </div>
-    <div class="targ"><h4>✅ Abans d'entregar</h4><div class="cos">
-      <ol class="claus">
-        <li>Escriu la <b>fórmula</b> abans de substituir.</li>
-        <li>Passa les dades a les <b>unitats del SI</b> (minuts a segons, mA a A…).</li>
-        <li>Posa la <b>unitat</b> a cada resultat i encercla'l.</li>
-        <li>Mira si el resultat té sentit (una pila no dona 500 A!).</li>
-      </ol></div></div>
+  <p class="txt">Hi ha <b>dos lliurables individuals</b> i una sessió de <b>pissarres verticals</b> per parelles. Els lliurables tenen <b>quatre models</b> (A, B, C i D) i cada alumne ha de fer el que li assigni el professorat.</p>
+  <div class="dcs prt">
+    <section id="ll-1"><h4><img src="unitat-electricitat/cap-a2.jpg" alt="" loading="lazy" decoding="async"><small>Individual</small><span>Lliurable 1</span></h4><div>
+      <article><h5>Magnituds elèctriques</h5><p class="lliu boll">S'entrega a Classroom</p>
+        <p>Són <b>4 exercicis</b> (10 punts) de càrrega i intensitat, resistència d'un cable, potència i consum d'un aparell.</p>
+        <p><b>S'explica a l'apartat:</b> <a href="#a2">2</a>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1BR9aDtVAJACq8kT3XIC_Bu5jnof9_W-_SIWQqF_ve-s/view" aria-label="Obre: Lliurable 1">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1BR9aDtVAJACq8kT3XIC_Bu5jnof9_W-_SIWQqF_ve-s/export?format=pdf" aria-label="PDF: Lliurable 1">PDF</a></p></article></div></section>
+    <section id="ll-2"><h4><img src="unitat-electricitat/cap-a4.jpg" alt="" loading="lazy" decoding="async"><small>Individual</small><span>Lliurable 2</span></h4><div>
+      <article><h5>Resolució de circuits</h5><p class="lliu boll">S'entrega a Classroom</p>
+        <p>Són <b>2 circuits</b> (10 punts). El primer s'ha d'analitzar. El segon s'ha de resoldre al complet, amb el balanç de potències.</p>
+        <p><b>S'explica a l'apartat:</b> <a href="#a4">4</a>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/view" aria-label="Obre: Lliurable 2">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/export?format=pdf" aria-label="PDF: Lliurable 2">PDF</a></p></article></div></section>
+    <section id="ll-3"><h4><img src="unitat-electricitat/cap-a1.jpg" alt="" loading="lazy" decoding="async"><small>Per parelles</small><span>Pissarres verticals</span></h4><div>
+      <article><h5>Problemes a la pissarra</h5><p class="lliu">No s'entrega a Classroom: es fa a classe</p>
+        <p>Cada parella ha de resoldre problemes, dreta davant d'una pissarra, amb <b>un sol retolador</b>. Un membre explica què s'ha de fer i l'altre ho escriu. A cada problema <b>es canvia de rol</b>.</p>
+        <p>No fa falta acabar-los tots: és més important que tots dos <b>entengueu cada pas</b>.</p></article></div></section>
   </div>
-  <div class="models" id="models"></div>
-  <div class="segapt" data-ant="repas" data-seg="avaluacio"></div>
+  <h3 class="sub">Abans d'entregar</h3>
+  <ol class="claus">
+    <li>S'ha d'escriure la <b>fórmula</b> abans de substituir les dades.</li>
+    <li>Les dades s'han de passar a les <b>unitats correctes</b>, com els minuts a segons o els mA a A.</li>
+    <li>Cada resultat ha de tenir la <b>unitat</b> i ha d'estar destacat.</li>
+    <li>S'ha de comprovar que el resultat <b>té sentit</b>. Una pila no pot donar 500 A!</li>
+  </ol>
+  <div class="avc"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v15.500h-17zM3.500 9.500h17M8 2.500v4M16 2.500v4M8 14.500l2.500 2.500 5-5"/></svg></span><div><b>Les dates són a Classroom</b><p>Els lliurables s'han d'entregar a les bústies que tenen la bolla vermella davant el títol. S'hi ha d'entrar amb el compte del centre.</p></div></div>
+  <div class="segapt" data-ant="documents" data-seg="avaluacio"></div>
 </section>
 
 <!-- AVALUACIÓ -->
 <section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
   <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📊</span></span> Procés d'<b>avaluació</b> i <b>qualificació</b> de la UdP</h2>
-  <div class="avalua" id="curriculum" data-unitat="electricitat"></div>
+  <p class="txt">Aquí podeu veure <b>què s'avalua</b> en aquesta unitat i <b>com es valora</b> cada part.</p>
+  <h3 class="sub" id="av-no">Què s'avalua?</h3>
+  <p class="txt">S'avaluen <b>tres parts</b>: dues individualment i una per parelles. El percentatge és el pes de cada part dins la <b>qualificació de la UdP</b>:</p>
+  <div class="pes4 p721">
+    <div class="ind" style="flex:80"><h4><svg class="qi" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg>Individualment</h4><p><a href="#ap-0" style="flex:57"><b>70 %</b>Prova escrita</a><a href="#ap-1" style="flex:23"><b>20 %</b>Exercicis lliurables</a></p></div>
+    <div style="flex:20"><h4><svg class="qe" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg>Per parelles</h4><p><a href="#ap-2" style="flex:1"><b>10 %</b>Pissarres verticals</a></p></div>
+  </div>
+  <h3 class="sub" id="av-pa">Com es valora cada part?</h3>
+  <div class="dcs prt" id="parts">
+    <section id="ap-0">
+      <h4><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>70 %</b>Prova escrita</span></h4>
+      <div><article>
+        <p class="lliu">Es fa a classe, al final de la unitat</p>
+        <p>S'han de resoldre problemes de magnituds elèctriques i circuits, com els dels <a href="#repas">exercicis de repàs</a>. Es valora:</p>
+        <ul class="punts"><li>El <b>plantejament</b></li><li>Els <b>càlculs</b></li><li>Les <b>unitats</b></li><li>La <b>interpretació</b> dels resultats</li></ul>
+        <p><b>S'explica als apartats:</b> <a href="#a2">2</a> i <a href="#a4">4</a>.</p>
+      </article></div>
+    </section>
+    <section id="ap-1">
+      <h4><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>20 %</b>Exercicis lliurables</span></h4>
+      <div><article>
+        <p class="lliu boll">S'entreguen a Classroom</p>
+        <p>Són el <a href="#ll-1">lliurable 1</a> i el <a href="#ll-2">lliurable 2</a>. Es torna cada activitat amb els errors assenyalats, i <b>corregir-los també puntua</b>.</p><p class="obr"><button type="button" class="obRu" data-r="lliurables" aria-expanded="false" aria-controls="ru-lliurables">Mira la rúbrica</button></p>
+      </article></div>
+    </section>
+    <div class="rub" id="ru-lliurables" hidden></div>
+    <section id="ap-2">
+      <h4><small title="S'avalua per parelles"><svg class="qe" viewBox="0 0 40 40" role="img" aria-label="S'avalua per parelles"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg></small><span><b>10 %</b>Pissarres verticals</span></h4>
+      <div><article>
+        <p class="lliu">No s'entrega a Classroom: s'avalua a classe</p>
+        <p>La qualificació és <b>la mateixa per als dos membres</b> de la parella. Es valora com heu fet els problemes, no quants n'heu acabat.</p><p class="obr"><button type="button" class="obRu" data-r="pissarres" aria-expanded="false" aria-controls="ru-pissarres">Mira la rúbrica</button></p>
+      </article></div>
+    </section>
+    <div class="rub" id="ru-pissarres" hidden></div>
+  </div>
+  <h3 class="sub" id="av-cu">Concreció curricular</h3>
+  <p class="txt">Són els <b>referents</b> del currículum oficial: el criteri amb què s'avalua la unitat i els sabers que s'hi treballen.</p>
+  <div class="avalua" id="curriculum" data-unitat="electricitat" data-nomes="curriculum"></div>
   <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
 </section>
 
@@ -642,12 +631,8 @@ const EX = {
     {n: 12, e: '<p>Determina la potència i l\'energia consumida en 30 minuts per un petit motor dels que s\'utilitzen a l\'aula de Tecnologia, sabent que hi circula una intensitat de 15 mA quan es connecta a una tensió de 4,5 V.</p>', r: '67,5 mW ; 33,75 · 10<sup>−6</sup> kWh'},
     {n: 13, e: '<p>Un carregador d\'un mòbil funciona amb una intensitat de corrent de 25 mA connectat a la xarxa (230 V).</p><ol><li>Calcula la potència elèctrica i la resistència associada al carregador.</li><li>Si posam a carregar el mòbil tota la nit durant 8 hores durant un any, quanta energia consumeix en kWh?</li><li>Si el cost és 0,13 € cada kWh, quant costa tenir el carregador funcionant tot l\'any, 8 hores diàries?</li></ol>', r: '5,75 W ; 9,2 kΩ ; 16,8 kWh ; 2,18 €'},
   ]},
-  joule: {nom: 'Exercicis nous de l\'efecte Joule', l: [
-    {n: 1, nou: 1, e: '<p>La resistència d\'una torradora val 40 Ω i, connectada a la xarxa, hi circulen 5,75 A.</p><ol><li>Quina calor produeix en 2 minuts? Expressa-la en J i en kJ.</li><li>Comprova que el resultat és el mateix si calcules primer la potència (P = I² · R) i després E = P · t.</li></ol>', r: '158 700 J = 158,7 kJ ; P = 1322,5 W'},
-    {n: 2, nou: 1, e: '<p>Un allargador té uns cables amb una resistència total de 0,2 Ω i hi passen 10 A durant 1 hora.</p><ol><li>Quanta energia es perd en forma de calor? Expressa-la en J i en kWh.</li><li>Què passaria amb aquesta pèrdua si la intensitat fos la meitat? Per què les companyies elèctriques transporten l\'electricitat a tensions molt altes i intensitats baixes?</li></ol>', r: '72 000 J = 0,02 kWh ; amb la meitat d\'intensitat, 4 vegades menys (18 000 J)'},
-  ]},
   fac: {nom: 'Exercicis nous de la factura de la llum', l: [
-    {n: 1, nou: 1, e: '<p>Una família té <b>3,45 kW</b> contractats. En una factura de <b>31 dies</b> ha consumit 60 kWh en punta, 50 kWh en pla i 90 kWh en vall. Fes servir els preus de l\'apartat 5.</p><ol><li>Calcula el terme de potència i el terme d\'energia.</li><li>Calcula l\'impost elèctric (5,11 %) i el lloguer del comptador (0,027 €/dia).</li><li>Calcula la base imposable, l\'IVA (21 %) i el total de la factura.</li></ol>', r: 'a) Potència 10,70 € ; energia 14,40 + 8,00 + 9,00 = 31,40 € ; b) IE 2,15 € ; comptador 0,84 € ; c) base 45,09 € ; IVA 9,47 € ; total 54,56 €'},
+    {n: 1, nou: 1, e: '<p>Una família té <b>3,45 kW</b> contractats. En una factura de <b>31 dies</b> ha consumit 60 kWh en punta, 50 kWh en pla i 90 kWh en vall. Fes servir els preus de l\'apartat 3.</p><ol><li>Calcula el terme de potència i el terme d\'energia.</li><li>Calcula l\'impost elèctric (5,11 %) i el lloguer del comptador (0,027 €/dia).</li><li>Calcula la base imposable, l\'IVA (21 %) i el total de la factura.</li></ol>', r: 'a) Potència 10,70 € ; energia 14,40 + 8,00 + 9,00 = 31,40 € ; b) IE 2,15 € ; comptador 0,84 € ; c) base 45,09 € ; IVA 9,47 € ; total 54,56 €'},
     {n: 2, nou: 1, e: '<p>Una rentadora de <b>2000 W</b> fa una rentada d\'<b>1 hora</b> cada dia durant 30 dies.</p><ol><li>Quina energia consumeix en un mes?</li><li>Quant costa aquesta energia si la posen sempre en hora <b>punta</b> (0,24 €/kWh)? I si la posen en hora <b>vall</b> (0,10 €/kWh)?</li><li>Quant estalvien en un any (12 mesos) si la passen a la vall? (Sense impostos.)</li></ol>', r: 'a) 60 kWh ; b) punta 14,40 € ; vall 6,00 € ; c) 8,40 € al mes → 100,80 € a l\'any'},
     {n: 3, nou: 1, e: '<p>A una cuina es poden fer funcionar alhora el forn (2200 W), la placa d\'inducció (2000 W), la rentadora (2000 W) i els llums (200 W). Les potències que es poden contractar són 3,45 kW, 4,6 kW, 5,75 kW i 6,9 kW, i el terme de potència costa 0,10 €/kW·dia.</p><ol><li>Quina potència necessiten si ho volen poder encendre tot alhora? Quina potència han de contractar?</li><li>Quant paguen en un any (365 dies) pel terme de potència?</li><li>Si decideixen no posar mai la rentadora mentre cuinen, quina potència poden contractar? Quant estalvien a l\'any?</li></ol>', r: 'a) 6,4 kW → 6,9 kW ; b) 251,85 € ; c) 4,4 kW → 4,6 kW (167,90 €/any) ; estalvien 83,95 € a l\'any'},
   ]},
@@ -661,7 +646,7 @@ const EX = {
     {n: 2, e: '<p>Resol els circuits elèctrics següents. Per això:</p><ol><li>Determina la resistència equivalent del circuit, R<sub>eq</sub>.</li><li>Determina la tensió i la intensitat de corrent total, V<sub>T</sub> i I<sub>T</sub>.</li><li>Calcula la tensió i la intensitat de corrent a cada resistència, V<sub>Ri</sub> i I<sub>Ri</sub>.</li><li>Realitza el balanç de potències: P<sub>subministrada per la font</sub> = P<sub>consumida per les R</sub>.</li></ol>',
       figs: [F('ex2-2a.png', 'a)', 'Tres resistències en sèrie de 50, 100 i 25 ohms amb una pila de 7 V'), F('ex2-2b.png', 'b)', 'Dues resistències en paral·lel de 20 i 10 ohms amb una pila de 4,5 V'), F('ex2-2c.png', 'c)', 'R1 de 20 i R2 de 10 ohms en paral·lel, en sèrie amb R3 de 5 ohms, pila de 9 V'), F('ex2-2d.png', 'd)', 'R1 de 100 ohms en sèrie amb R2 de 50 en paral·lel amb R3 i R4 de 100 en sèrie, pila de 12 V')],
       r: 'a) R<sub>eq</sub> = 175 Ω ; I<sub>T</sub> = 40 mA ; V<sub>1</sub> = 2 V, V<sub>2</sub> = 4 V, V<sub>3</sub> = 1 V ; P<sub>font</sub> = 0,28 W ; P<sub>R1</sub> = 0,08 W, P<sub>R2</sub> = 0,16 W, P<sub>R3</sub> = 0,04 W<br>b) R<sub>eq</sub> = 6,67 Ω ; I<sub>1</sub> = 0,225 A, I<sub>2</sub> = 0,45 A ; I<sub>T</sub> = 0,675 A ; P<sub>font</sub> = 3,03 W ; P<sub>R1</sub> = 1,01 W, P<sub>R2</sub> = 2,02 W<br>c) R<sub>eq</sub> = 11,67 Ω ; I<sub>1</sub> = 0,257 A, I<sub>2</sub> = 0,514 A, I<sub>3</sub> = 0,771 A ; V<sub>1</sub> = V<sub>2</sub> = 5,14 V, V<sub>3</sub> = 3,86 V ; P<sub>font</sub> = 6,94 W ; P<sub>R1</sub> = 1,32 W, P<sub>R2</sub> = 2,64 W, P<sub>R3</sub> = 2,98 W<br>d) R<sub>eq</sub> = 140 Ω ; I<sub>T</sub> = I<sub>1</sub> = 0,086 A, I<sub>2</sub> = 0,069 A, I<sub>3</sub> = I<sub>4</sub> = 0,017 A ; V<sub>1</sub> = 8,57 V, V<sub>2</sub> = 3,43 V, V<sub>3</sub> = V<sub>4</sub> = 1,71 V ; P<sub>font</sub> = 1,03 W ; P<sub>R1</sub> = 0,735 W, P<sub>R2</sub> = 0,235 W, P<sub>R3</sub> = P<sub>R4</sub> = 0,03 W',
-      nota: 'L\'apartat d) el tens resolt pas a pas a l\'<a href="#a7-g">exemple guiat</a>.'},
+      nota: 'L\'apartat d) el tens resolt pas a pas a l\'<a href="#a4-g">exemple guiat</a>.'},
     {n: 3, e: '<p>Resol els circuits elèctrics següents al complet i comprova el seu balanç de potències.</p>',
       figs: [F('ex2-3a.png', 'a) R1 = 5 Ω, R2 = 10 Ω, R3 = 15 Ω', 'Circuit a amb pila de 3 V'), F('ex2-3b.png', 'b) R1 = 3 Ω, R2 = 2 Ω, R3 = 25 Ω, R4 = 5 Ω, R5 = 6 Ω', 'Circuit b amb pila de 9 V'), F('ex2-3c.png', 'c) R1 = 10 Ω, R2 = 2 Ω, R3 = 4 Ω, R4 = 6 Ω, R5 = 5 Ω, R6 = 15 Ω, R7 = 20 Ω', 'Circuit c amb pila de 9 V'), F('ex2-3d.png', 'd) R1 = 2 Ω, R2 = 4 Ω, R3 = 6 Ω, R4 = 5 Ω, R5 = 10 Ω, R6 = 12 Ω, R7 = 22 Ω, R8 = 2 Ω', 'Circuit d amb pila de 9 V'), F('ex2-3e.png', 'e) R1 = 100 Ω, R2 = 30 Ω, R3 = 160 Ω, R4 = 75 Ω, R5 = 150 Ω, R6 = 80 Ω, R7 = 16 Ω, R8 = 14 Ω, R9 = 50 Ω, R10 = 100 Ω', 'Circuit e amb pila de 220 V')],
       r: 'Per comprovar els primers passos: a) R<sub>eq</sub> = 11 Ω ; I<sub>T</sub> = 0,273 A<br>b) R<sub>eq</sub> = 10,82 Ω ; I<sub>T</sub> = 0,832 A<br>c) R<sub>eq</sub> = 22,98 Ω ; I<sub>T</sub> = 0,392 A<br>d) R<sub>eq</sub> = 17,57 Ω ; I<sub>T</sub> = 0,512 A<br>e) R<sub>eq</sub> = 190,5 Ω ; I<sub>T</sub> = 1,155 A'},
@@ -671,52 +656,21 @@ const EX = {
     {n: 2, t: 'a2-i', tt: '2.2 Intensitat', e: '<p>Per una secció d\'un conductor passen 4,5 · 10<sup>20</sup> electrons en 3 minuts.</p><ol><li>Determina la càrrega total transportada.</li><li>Calcula la intensitat de corrent.</li><li>Quants electrons passarien en 1 segon si la intensitat es manté constant?</li></ol>', r: '72 C ; 0,40 A ; 2,5 · 10<sup>18</sup> electrons/s'},
     {n: 3, t: 'a2-r', tt: '2.3 Resistència', e: '<p>Volem fabricar un fil de coure de 25 m de longitud que tengui una resistència màxima de 0,40 Ω. <b>Dada:</b> ρ<sub>Cu</sub> = 0,017 Ω·mm²/m.</p><ol><li>Calcula la secció mínima que ha de tenir el conductor.</li><li>Si el fil té secció circular, determina el seu diàmetre.</li><li>Explica què passaria amb la resistència si empràssim un conductor del mateix material i longitud però amb el doble de diàmetre.</li></ol>', r: '1,06 mm² ; 1,16 mm ; 0,10 Ω (la quarta part)'},
     {n: 4, t: 'a2-r', tt: '2.3 Resistència', e: '<p>Tenim dos fils de la mateixa longitud, 80 m: el <b>fil A</b>, de coure, de secció 1,5 mm², i el <b>fil B</b>, d\'alumini, de secció 2,5 mm². <b>Dades:</b> ρ<sub>Cu</sub> = 0,017 Ω·mm²/m ; ρ<sub>Al</sub> = 0,028 Ω·mm²/m.</p><ol><li>Calcula la resistència de cada fil.</li><li>El resultat depèn únicament de la resistivitat del material? Justifica-ho a partir dels càlculs.</li><li>Quina secció hauria de tenir el fil d\'alumini perquè tingués exactament la mateixa resistència que el de coure?</li></ol>', r: 'R<sub>A</sub> ≈ 0,907 Ω, R<sub>B</sub> ≈ 0,896 Ω ; 2,47 mm²'},
-    {n: 5, t: 'a4', tt: '4 Potència i energia', e: '<p>Un dispositiu elèctric consumeix 24 W quan es connecta a una font de 12 V.</p><ol><li>Calcula la intensitat que circula pel dispositiu.</li><li>Determina la seva resistència.</li><li>Calcula l\'energia consumida durant 45 minuts en kWh.</li><li>Si funciona 45 minuts cada dia durant 30 dies i l\'energia costa 0,22 €/kWh, calcula el cost mensual.</li></ol>', r: '2 A ; 6 Ω ; 0,018 kWh ; 0,12 €'},
-    {n: 6, t: 'a4', tt: '4 Potència i energia', e: '<p>Una gelera té un cost anual de 12,74 €, considerant un preu mitjà de l\'electricitat de 0,13 €/kWh. La gelera està connectada a la xarxa elèctrica de 230 V. Tot i que està connectada les 24 hores del dia, el compressor només funciona durant el 35 % del temps.</p><ol><li>Calcula el consum elèctric de la gelera durant un any, en kWh.</li><li>Determina la potència elèctrica mitjana de la gelera al llarg de l\'any.</li><li>Calcula el nombre d\'hores que funciona el compressor durant un any i determina la seva potència elèctrica quan està en funcionament.</li><li>Calcula la intensitat del corrent elèctric que circula pel compressor quan funciona.</li><li>Determina la resistència elèctrica equivalent del compressor.</li><li>Si la tensió disminueix de 230 V a 115 V, el consum es redueix a la meitat?</li></ol>', r: '98 kWh ; 11,19 W ; 3066 h i 31,96 W ; 0,139 A ; 1655 Ω ; no: amb la meitat de tensió, la potència és la quarta part (P = V² / R)'},
-    {n: 7, t: 'a7', tt: '7 Resolució de circuits', e: '<p>Resol els circuits elèctrics següents i realitza el balanç de potències.</p>',
+    {n: 5, t: 'a2-p', tt: '2.5 Potència i energia', e: '<p>Un dispositiu elèctric consumeix 24 W quan es connecta a una font de 12 V.</p><ol><li>Calcula la intensitat que circula pel dispositiu.</li><li>Determina la seva resistència.</li><li>Calcula l\'energia consumida durant 45 minuts en kWh.</li><li>Si funciona 45 minuts cada dia durant 30 dies i l\'energia costa 0,22 €/kWh, calcula el cost mensual.</li></ol>', r: '2 A ; 6 Ω ; 0,018 kWh ; 0,12 €'},
+    {n: 6, t: 'a2-p', tt: '2.5 Potència i energia', e: '<p>Una gelera té un cost anual de 12,74 €, considerant un preu mitjà de l\'electricitat de 0,13 €/kWh. La gelera està connectada a la xarxa elèctrica de 230 V. Tot i que està connectada les 24 hores del dia, el compressor només funciona durant el 35 % del temps.</p><ol><li>Calcula el consum elèctric de la gelera durant un any, en kWh.</li><li>Determina la potència elèctrica mitjana de la gelera al llarg de l\'any.</li><li>Calcula el nombre d\'hores que funciona el compressor durant un any i determina la seva potència elèctrica quan està en funcionament.</li><li>Calcula la intensitat del corrent elèctric que circula pel compressor quan funciona.</li><li>Determina la resistència elèctrica equivalent del compressor.</li><li>Si la tensió disminueix de 230 V a 115 V, el consum es redueix a la meitat?</li></ol>', r: '98 kWh ; 11,19 W ; 3066 h i 31,96 W ; 0,139 A ; 1655 Ω ; no: amb la meitat de tensió, la potència és la quarta part (P = V² / R)'},
+    {n: 7, t: 'a4', tt: '4 Resolució de circuits', e: '<p>Resol els circuits elèctrics següents i realitza el balanç de potències.</p>',
       figs: [F('rep-7a.png', 'a) R1 = 1 Ω, R2 = 2 Ω, R3 = 4 Ω', 'Circuit a amb pila de 4,5 V'), F('rep-7b.png', 'b) R1 = R3 = 200 Ω, R2 = R4 = 400 Ω', 'Circuit b amb pila de 9 V'), F('rep-7c.png', 'c) R1 = R2 = 100 Ω, R3 = 300 Ω, R4 = 400 Ω, R5 = 50 Ω', 'Circuit c amb pila de 9 V')],
       r: 'Per comprovar els primers passos: a) R<sub>eq</sub> = 4,67 Ω ; I<sub>T</sub> = 0,964 A<br>b) R<sub>eq</sub> = 266,7 Ω ; I<sub>T</sub> = 33,75 mA<br>c) R<sub>eq</sub> = 350 Ω ; I<sub>T</sub> = 25,7 mA'},
   ]},
 };
 
-/* ---------- Dades: preguntes ràpides ---------- */
-const QZ = {
-  a1: [["Què passa si el circuit està obert?", ["No circula corrent i els receptors no funcionen", "Circula més corrent", "Es produeix un curtcircuit"], "Els elements només funcionen si hi ha un camí continu: el circuit ha d'estar tancat."],
-       ["Quin element transforma l'energia elèctrica en moviment?", ["El motor", "El fusible", "El commutador"], "El motor és un receptor que produeix moviment."],
-       ["Per què és perillós un curtcircuit?", ["Perquè hi passa una intensitat molt elevada", "Perquè no hi passa corrent", "Perquè la pila es carrega"], "Com que gairebé no hi ha resistència, la intensitat és molt gran. Els cables s'escalfen i es poden espatllar els components."]],
-  a2: [["Amb quin aparell es mesura la intensitat i com es connecta?", ["Amb un amperímetre, en sèrie", "Amb un voltímetre, en sèrie", "Amb un amperímetre, en paral·lel"], "L'amperímetre va en sèrie perquè hi passi el mateix corrent que pel component."],
-       ["Què passa amb la resistència d'un fil si el feim el doble de llarg?", ["Es duplica", "Es redueix a la meitat", "No canvia"], "La resistència és proporcional a la longitud. Si el fil és el doble de llarg, té el doble de resistència."],
-       ["Si tallam un fil per la meitat, què passa amb la seva resistivitat?", ["No canvia, perquè depèn del material", "Es redueix a la meitat", "Es duplica"], "El material continua essent el mateix i, per tant, la resistivitat no canvia. El que es redueix a la meitat és la resistència del fil."]],
-  a3: [["Una resistència de 100 Ω està connectada a 5 V. Quina intensitat hi passa?", ["0,05 A", "500 A", "20 A"], "I = V / R = 5 / 100 = 0,05 A = 50 mA."],
-       ["Si dobles el voltatge i la resistència no canvia, què passa amb la intensitat?", ["Es duplica", "Es redueix a la meitat", "No canvia"], "La intensitat és directament proporcional al voltatge. Si un es duplica, l'altra també."],
-       ["Un LED de 2 V i 20 mA es connecta a una pila de 9 V. Quina resistència de protecció cal?", ["350 Ω", "450 Ω", "100 Ω"], "R = (9 − 2) / 0,02 = 350 Ω."]],
-  a4: [["Una estufa de 2000 W funciona 3 hores. Quina energia consumeix?", ["6 kWh", "6000 kWh", "0,67 kWh"], "E = P · t = 2 kW · 3 h = 6 kWh."],
-       ["Amb quina unitat es factura el consum elèctric?", ["El kWh", "El W", "El V"], "El consum és energia i es mesura en kWh. El watt és la unitat de potència i el volt, la de tensió."],
-       ["Per un aparell connectat a 230 V hi passen 2 A. Quina potència té?", ["460 W", "115 W", "232 W"], "P = V · I = 230 · 2 = 460 W."]],
-  a5: [["Què pagam en el terme de potència?", ["La potència contractada, cada dia, encara que no la usem", "Els kWh que hem consumit", "L'IVA de la factura"], "Es paga cada dia per cada kW contractat, encara que no hi hagi cap aparell encès."],
-    ["A quina franja surt més barat posar la rentadora un dimarts?", ["De 0 h a 8 h (vall)", "De 10 h a 14 h (punta)", "De 18 h a 22 h (punta)"], "La vall és la franja més barata. Els dies feiners va de 0 h a 8 h."],
-    ["Si encens alhora aparells que sumen 5 kW i tens 4,6 kW contractats, què passa?", ["Salta l'ICP i es talla el corrent", "Paga més energia però funciona", "No passa res"], "Els 5 kW superen els 4,6 kW contractats i, per això, l'ICP talla el corrent."]],
-  mes: [["Si a un nus hi entren 3 A i 2 A, quanta intensitat en surt?", ["5 A", "1 A", "6 A"], "1a llei de Kirchhoff: el que entra és igual al que surt, 3 + 2 = 5 A."],
-    ["Què diu la llei de les malles?", ["La suma de tensions de les piles és igual a la suma de I · R de la malla", "Totes les intensitats són iguals", "La resistència equivalent és la suma"], "En un camí tancat, tota la tensió que donen les piles es reparteix entre les resistències."],
-    ["Si en resoldre el sistema una intensitat surt negativa, què vol dir?", ["Que el corrent va al revés del sentit que havíem dibuixat", "Que hem fet malament el problema", "Que no circula corrent"], "El càlcul és correcte. El signe negatiu només indica que el corrent va en sentit contrari al de la fletxa."]],
-  a6: [["Si la intensitat es duplica, què passa amb la calor per efecte Joule?", ["Es multiplica per 4", "Es duplica", "No canvia"], "A la fórmula, la intensitat està elevada al quadrat. Si es multiplica per 2, la calor es multiplica per 2², que són 4."],
-       ["Quin d'aquests aparells aprofita l'efecte Joule?", ["Una torradora", "Un ventilador", "Un brunzidor"], "La torradora té una resistència que s'escalfa i torra el pa. El ventilador produeix moviment i el brunzidor, so."],
-       ["Si a Q = I² · R · t el temps està en segons, en quina unitat surt Q?", ["En joules (J)", "En kWh", "En watts (W)"], "Si feim servir amperes, ohms i segons, que són unitats del SI, l'energia surt en joules."]],
-  a7: [["Tres resistències de 30 Ω en sèrie. Quina és la R<sub>eq</sub>?", ["90 Ω", "10 Ω", "30 Ω"], "En sèrie se sumen: 30 + 30 + 30 = 90 Ω."],
-       ["Dues resistències de 30 Ω en paral·lel. Quina és la R<sub>eq</sub>?", ["15 Ω", "60 Ω", "30 Ω"], "R<sub>eq</sub> = 30 · 30 / (30 + 30) = 15 Ω. En paral·lel sempre és menor que la més petita."],
-       ["En un circuit en paral·lel, què tenen igual tots els receptors?", ["El voltatge", "La intensitat", "La potència"], "Tots estan connectats als mateixos dos punts, i per tant tenen la tensió de la pila."]],
-};
-
-/* ---------- Dades: models lliurables ---------- */
-const MODELS = [['A', '12bzMP0t9hR0r5C8zV2IXsBCOH8cizyIWP06qoioK_6M'], ['B', '1xnkQK1DwDNzpnXt40lJb3FbvXVUHNcc7-MPUC78KWFo'], ['C', '1kfYzv6Z_b41wVJdG_GRo24qG3-5JHHPMgJSJ5ufgGp4'], ['D', '1qkQO4PxUCLNqVgrgy4pNKO4UMcKODGw97SB8ovcxsKk']];
-
 /* ---------- Camí de la unitat (inici) ---------- */
-const CAMI = [['a1', 'Circuits', 'Elements, símbols i proteccions'], ['a2', 'Magnituds', 'Voltatge, intensitat i resistència'], ['a3', "Llei d'Ohm", 'La relació entre V, I i R'], ['a4', 'Potència i energia', 'Watts i kilowatts hora'], ['a5', 'Factura de la llum', 'Què pagam i com es pot estalviar'], ['a6', 'Efecte Joule', 'Quan el corrent escalfa'], ['a7', 'Resoldre circuits', 'Sèrie, paral·lel i mixt']];
+const CAMI = [['a1', 'Circuits', 'Elements, símbols i proteccions'], ['a2', 'Magnituds elèctriques', "Tensió, intensitat, resistència, llei d'Ohm, potència i energia"], ['a3', 'Factura de la llum', 'Què pagam i com es pot estalviar'], ['a4', 'Resoldre circuits', 'Sèrie, paral·lel i mixt']];
 $('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
 
 /* ---------- Navegació ---------- */
-const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'mes', 'repas', 'lliurables', 'avaluacio'];
-const TITOL = {inici: 'Portada', a1: '1. Circuits', a2: '2. Magnituds', a3: "3. Llei d'Ohm", a4: '4. Potència i energia', a5: '5. Factura de la llum', a6: '6. Efecte Joule', a7: '7. Resoldre circuits', mes: 'Per anar més enllà', repas: 'Exercicis de repàs', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació i qualificació'};
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'mes', 'repas', 'documents', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Circuits', a2: '2. Magnituds elèctriques', a3: '3. Factura de la llum', a4: '4. Resoldre circuits', mes: 'Per anar més enllà', repas: 'Exercicis de repàs', documents: 'Documents', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació i qualificació'};
 function mostra() {
   const h = (location.hash || '#inici').slice(1);
   let vista = h, ancora = null;
@@ -799,22 +753,6 @@ document.addEventListener('click', e => {
   b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
 });
 
-/* ---------- Preguntes ràpides ---------- */
-$$('[data-quiz]').forEach(d => {
-  const qs = QZ[d.dataset.quiz]; d.className = 'qz';
-  d.innerHTML = '<h3>Comprova què has après</h3><ol class="quiz">' + qs.map(([q, ops, exp], i) => {
-    const ord = ops.map((o, j) => [o, j]).sort(() => Math.random() - .5);
-    return `<li><p class="q">${i + 1}. ${q}</p><div class="ops">${ord.map(([o, j]) => `<button type="button" data-ok="${j === 0 ? 1 : 0}">${o}</button>`).join('')}</div><p class="exp nota" role="status" hidden>${exp}</p></li>`;
-  }).join('') + '</ol>';
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('.quiz .ops button'); if (!b || b.disabled) return;
-  const li = b.closest('li'), ok = b.dataset.ok === '1';
-  b.classList.add(ok ? 'ok' : 'ko');
-  if (ok) { li.querySelectorAll('button').forEach(x => x.disabled = true); }
-  const p = li.querySelector('.exp'); p.hidden = false; p.className = 'exp nota ' + (ok ? 'ok' : 'ko');
-  p.innerHTML = (ok ? '✔ Correcte! ' : '✘ Torna-ho a provar. ') + QZ[li.closest('[data-quiz]').dataset.quiz][[...li.parentNode.children].indexOf(li)][2];
-});
 /* ---------- Símbols ---------- */
 const sw = 'stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"';
 const SIMB = {
@@ -838,7 +776,11 @@ const ELEM = [
   ['Elements de protecció','Eviten que el circuit s\'espatlli o que algú prengui mal.',[['fusible','Fusible','Conté un fil molt prim que es fon i talla el corrent quan la intensitat és massa alta.']]],
 ];
 ELEM.splice(2, 0, ['Conductors', 'Uneixen els elements i deixen passar el corrent.', [['conductor', 'Cable', 'És un fil de metall, gairebé sempre de coure, amb una funda de plàstic que el fa segur.']]]);
-$('#taulaSimb').innerHTML = ELEM.map(([t, d, els], g) => `<section class="elg" style="--n:${els.length};--k:${['#990000', '#cc0000', '#5c5c5c', '#ae3232', '#434343'][g]}"><header><h4>${t}</h4><p>${d}</p></header><div>${els.map(([k, n, f]) => `<div class="elm"><div class="fo"><img src="${DIR}foto-${k}.svg" alt="${n}" loading="lazy" width="300" height="120">${svgS(k)}</div><h5>${n}</h5><p>${f}</p></div>`).join('')}</div></section>`).join('');
+/* Els colors són els de la presentació de teoria: [tipus, element] */
+(() => {
+  const COL = [['#a4c2f4', '#c9daf8'], ['#d5a6bd', '#ead1dc'], ['#b6d7a8', '#d9ead3'], ['#ffe599', '#fff2cc'], ['#a2c4c9', '#d0e0e3']];
+  $('#taulaSimb').innerHTML = '<table class="taula simb"><thead><tr><th scope="col">Tipus</th><th scope="col">Element i funció</th><th scope="col">Símbol</th><th scope="col">Imatge</th></tr></thead>' + ELEM.map(([t, d, els], g) => `<tbody>${els.map(([k, n, f], i) => `<tr>${i ? '' : `<th scope="rowgroup" class="tip" rowspan="${els.length}" style="background:${COL[g][0]}">${t}<span>${d}</span></th>`}<td style="background:${COL[g][1]}"><b>${n}</b><br>${f}</td><td class="sim">${svgS(k)}</td><td class="foto"><img src="${DIR}foto-${k}.svg" alt="${n}" loading="lazy" width="300" height="120"></td></tr>`).join('')}</tbody>`).join('') + '</table>';
+})();
 /* ---------- Dibuix d'esquemes ---------- */
 function lampSVG(x, y, on, fora) {
   if (fora) return `<g><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#999" stroke-width="2.5" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#999" font-family="Helvetica">fora</text></g>`;
@@ -907,17 +849,6 @@ const SV = {
   dibuixa('obert');
 })();
 
-/* ---------- Calculadora d'intensitat ---------- */
-(function () {
-  function f() {
-    const n = +$('#ciE').value * 1e18, t = +$('#ciT').value;
-    if (!(t > 0)) { $('#ciOut').textContent = 'Escriu un temps més gran que 0.'; return; }
-    const Q = n * 1.6e-19, I = Q / t;
-    $('#ciOut').innerHTML = K(`Q=${sT(n)}\\ \\cancel{${tx('electrons')}}\\cdot\\dfrac{1{,}6\\cdot10^{-19}\\ ${tx('C')}}{1\\ \\cancel{${tx('electró')}}}=\\mathbf{${sT(Q)}\\ C}`, `I=\\dfrac{Q}{t}=\\dfrac{${sT(Q)}\\ ${tx('C')}}{${nT(t)}\\ ${tx('s')}}=\\mathbf{${sT(I)}\\ A}=${nT(I * 1000, 2)}\\ ${tx('mA')}`);
-  }
-  ['#ciE', '#ciT'].forEach(i => $(i).addEventListener('input', f)); f();
-})();
-
 /* ---------- Simulador: resistència d'un fil ---------- */
 (function () {
   const SEC = [0.25, 0.5, 0.75, 1, 1.5, 2.5, 4, 6];
@@ -973,26 +904,6 @@ const SV = {
   ['#cpV', '#cpI', '#cpT', '#cpC'].forEach(i => $(i).addEventListener('input', f)); f();
 })();
 
-/* ---------- Simulador: efecte Joule ---------- */
-(function () {
-  function f() {
-    const I = +$('#jI').value / 10, R = +$('#jR').value, t = +$('#jT').value;
-    $('#jIo').textContent = num(I, 1) + ' A'; $('#jRo').textContent = num(R) + ' Ω'; $('#jTo').textContent = num(t) + ' s';
-    const P = I * I * R, Q = P * t;
-    const k = Math.min(1, P / 2000);
-    const col = k < .02 ? '#555' : `rgb(${Math.round(90 + 165 * Math.min(1, k * 3))},${Math.round(60 + 140 * Math.max(0, k * 2 - .6))},${Math.round(30 + 120 * Math.max(0, k - .7))})`;
-    let h = '<path class="wire" d="M20 110 H90 M350 110 H420"/>';
-    let z = 'M90 110'; for (let i = 0; i < 12; i++) z += ` L${100 + i * 20} ${i % 2 ? 140 : 80}`; z += ' L350 110';
-    if (k > .02) h += `<path d="${z}" stroke="${col}" stroke-width="18" fill="none" opacity="${.25 + .5 * k}" stroke-linejoin="round"/>`;
-    h += `<path d="${z}" stroke="${col}" stroke-width="7" fill="none" stroke-linejoin="round"/>`;
-    const n = Math.round(k * 8); for (let i = 0; i < n; i++) h += `<path d="M${120 + i * 28} 70 q-8 -12 0 -24 q8 -12 0 -24" stroke="#e06666" stroke-width="2.5" fill="none" opacity=".8"/>`;
-    h += `<text x="220" y="190" text-anchor="middle" font-size="16" font-family="Helvetica" font-weight="700">P = I² · R = ${num(P, 1)} W</text>`;
-    $('#svgJoule').innerHTML = h;
-    $('#jOut').innerHTML = K(`Q=I^2\\cdot R\\cdot t=${nT(I, 1)}^2\\cdot ${nT(R)}\\cdot ${nT(t)}=\\mathbf{${nT(Q, 0)}\\ J}${Q >= 1000 ? `=${nT(Q / 1000, 2)}\\ ${tx('kJ')}` : ''}`);
-  }
-  ['#jI', '#jR', '#jT'].forEach(i => $(i).addEventListener('input', f)); f();
-})();
-
 /* ---------- Exemple guiat (Exercicis II, 2 d) ---------- */
 (function () {
   /* Esquemes de cada fase de la reducció */
@@ -1044,11 +955,6 @@ const SV = {
   $('#gSeg').addEventListener('click', () => { k++; pinta(); });
   pinta();
 })();
-
-/* ---------- Models lliurables ---------- */
-$('#models').innerHTML = MODELS.map(([m, id]) => `<article class="model"><div class="ml">${m}<small>Model ${m}</small></div><div class="mb">
-  <a class="boto prim" href="https://docs.google.com/document/d/${id}/edit" target="_blank" rel="noopener">📄 Obre el model ${m}</a>
-  <a class="boto" href="https://docs.google.com/document/d/${id}/export?format=pdf" target="_blank" rel="noopener">⬇️ Descarrega en PDF</a></div></article>`).join('');
 
 /* ---------- Simulador: la factura de la llum ---------- */
 (function () {
@@ -1209,7 +1115,9 @@ renderTex(document);
 mostra();
 </script>
 <script src="../lib/curriculum.js"></script>
-<script src="../lib/unitat.js?v=10" data-fotos="unitat-electricitat/" data-sense="mes repas lliurables avaluacio"></script>
+<script src="unitat-electricitat/rubriques.js"></script>
+<script src="../lib/avaluacio.js"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-electricitat/" data-sense="mes repas documents lliurables avaluacio"></script>
 <script src="../lib/simulador.js"></script>
 <script src="../lib/exemple.js"></script>
 <script src="../lib/pestanyes.js"></script>
