@@ -4,7 +4,7 @@
   const NAV = document.querySelector('.nav'), B = document.body; if (!NAV) return;
   const FOTOS = document.currentScript.dataset.fotos || 'unitat-secure-the-egg/', CLAU = 's4-menu-tancat';
   const TX = c => { const k = c.cloneNode(true); k.querySelectorAll('.nn,.emo,b').forEach(x => x.remove()); return k.textContent.trim(); };
-  const items = [...NAV.querySelectorAll('a[data-v]')].map(a => ({v: a.dataset.v, n: a.querySelector('.nn')?.textContent || '', e: a.querySelector('.emoc')?.textContent || '', t: TX(a), subs: [...document.querySelectorAll(`#v-${a.dataset.v} .tind a`)].map(s => ({h: s.getAttribute('href'), n: s.querySelector('b')?.textContent || '', t: TX(s)}))}));
+  const items = [...NAV.querySelectorAll('a[data-v]')].map(a => ({v: a.dataset.v, n: a.querySelector('.nn')?.textContent || '', e: a.querySelector('.emoc')?.textContent || '', t: TX(a), subs: [...document.querySelectorAll(`#v-${a.dataset.v} .tind a`)].map(s => { /* El títol i el número surten de la pàgina, i així el menú sempre hi coincideix */ const h = document.getElementById(s.hash.slice(1)), T = h?.querySelector('.st')?.textContent.trim().replace(/\.$/, ''), N = h?.querySelector('.sn')?.textContent.trim().replace(/\.$/, ''); return {h: s.getAttribute('href'), n: N || s.querySelector('b')?.textContent || '', t: T || TX(s)}; })}));
   const apart = items.filter(i => i.n), extra = items.filter(i => !i.n && i.v !== 'inici');
   const udp = (document.querySelector('.capu .strong')?.textContent.match(/UdP\s*\d+/) || [''])[0];
   const titol = document.querySelector('#v-inici .sec .tit, #v-inici .sec')?.innerHTML || 'Portada';
