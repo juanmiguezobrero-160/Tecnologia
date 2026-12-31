@@ -428,19 +428,20 @@
     const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
     const url = 'https://docs.google.com/document/d/';
     const curr = caixa.dataset.nomes === 'curriculum';
-    /* Només la concreció curricular: targetes amb el codi, un títol curt i una frase. Els textos oficials s'obren tots plegats.
-       La unitat dona els títols: window.TITOLSC = {ca: {codi: títol}, sb: {codi: [títol, frase]}} */
-    function targetes() {
-      const T = window.TITOLSC, CURT = ['Construcció', 'Memòria', 'Taller', 'Exposició'], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
-      const nomAp = v => (document.querySelector(`.nav a[data-v=${v}]`)?.textContent || '').trim().replace(/^\d+\s*/, '');
-      const graella = (id, nom, sub, L, of) => `<section class="tc ${id}"><header><h4>${nom}</h4><span>${sub}</span></header>
-        <div class="tc-g">${L.map(([c, tit, frase, peu]) => `<article title="${frase.replace(/"/g, '&quot;')}"><b>${c}</b><h5>${tit}</h5><p>${frase}</p><footer>${peu}</footer></article>`).join('')}<button type="button" aria-expanded="false" aria-controls="${id}-of"><span>Text oficial</span>Mostra el text</button></div>
+    /* Només la concreció curricular: dues files amb el format de «Com es valora cada part?» (bloc de color i llista de codis).
+       On s'avalua cada criteri i on es treballa cada saber surt amb el text oficial. Títols: window.TITOLSC = {ca: {codi: títol}, sb: {codi: títol}} */
+    function files() {
+      const T = window.TITOLSC, PART = ['Construcció del dispositiu', 'Memòria tècnica', 'Treball al taller', 'Exposició oral'], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' i ' + l.at(-1) : l[0];
+      const nomAp = v => (document.querySelector(`.nav a[data-v=${v}]`)?.textContent || '').trim();
+      const fila = (id, nom, L, of) => `<section class="tc ${id}"><h4><b>${L.length}</b>${nom}</h4>
+        <div class="tc-d"><ul>${L.map(([c, tit]) => `<li><b>${c}</b>${tit}</li>`).join('')}</ul>
+        <button type="button" aria-expanded="false" aria-controls="${id}-of">Mira el text oficial</button></div>
         <div class="tc-o" id="${id}-of" hidden>${of}</div></section>`;
-      return graella('tc-ca', "Criteris d'avaluació", "Què s'ha de saber fer", u.ca.map(c => [c, T.ca[c], av.dem[c], junta(A.flatMap((a, i) => a[3].split(' ').includes(c) ? [`<a href="#ap-${i}" title="${a[0]}">${CURT[i]}</a>`] : [])).replace(/^/, "S'avalua a: ")]), u.ca.map(c => `<p><b>CA ${c}.</b> ${CA[c]}</p>`).join('')) +
-        graella('tc-sb', 'Sabers bàsics', "Què s'ha d'aprendre", Object.entries(u.sb).map(([c, l]) => { const V = [...new Set(l.flatMap(x => x[1].split(' ')))].sort(); return [c, T.sb[c][0], T.sb[c][1], (V.length > 1 ? 'Apartats ' : 'Apartat ') + junta(V.map(v => `<a href="#${v}" title="${nomAp(v)}">${v.slice(1)}</a>`))]; }), Object.entries(u.sb).map(([c, l]) => `<p><b>SB.${c}. ${SB[c].replace(/\.$/, '')}</b></p><ul>${l.map(x => `<li>${x[0]}</li>`).join('')}</ul>`).join('')) +
+      return fila('tc-ca', "Criteris d'avaluació", u.ca.map(c => [c, T.ca[c]]), u.ca.map(c => `<p><b>CA ${c}.</b> ${CA[c]} <span>S'avalua a: ${junta(A.flatMap((a, i) => a[3].split(' ').includes(c) ? [`<a href="#ap-${i}">${PART[i]}</a>`] : []))}.</span></p>`).join('')) +
+        fila('tc-sb', 'Sabers bàsics', Object.keys(u.sb).map(c => [c, T.sb[c]]), Object.entries(u.sb).map(([c, l]) => `<p><b>SB.${c}. ${SB[c].replace(/\.$/, '')}.</b> <span>Es treballa a: ${junta([...new Set(l.flatMap(x => x[1].split(' ')))].sort().map(v => `<a href="#${v}">${nomAp(v)}</a>`))}.</span></p><ul>${l.map(x => `<li>${x[0]}</li>`).join('')}</ul>`).join('')) +
         '<p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>';
     }
-    caixa.innerHTML = curr ? targetes() : `<h3 class="sub">Com es calcula la nota?</h3>
+    caixa.innerHTML = curr ? files() : `<h3 class="sub">Com es calcula la nota?</h3>
       <p class="txt">La nota surt de ${['', 'una', 'dues', 'tres', 'quatre', 'cinc'][A.length]} parts.</p>
       <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
       <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
@@ -456,7 +457,7 @@
         <div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div></details>
       <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
     /* Els enllaços de la barra i dels criteris obrin la part sense canviar d'apartat */
-    caixa.querySelectorAll('.tc-g>button').forEach(b => { b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); b.lastChild.textContent = d.hidden ? 'Mostra el text' : 'Amaga el text'; }; });
+    caixa.querySelectorAll('.tc-d>button').forEach(b => { b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); b.textContent = d.hidden ? 'Mira el text oficial' : 'Amaga el text oficial'; }; });
     caixa.addEventListener('click', e => {
       const l = e.target.closest('a[href^="#ap-"]'); if (!l) return;
       e.preventDefault(); const d = document.querySelector(l.getAttribute('href')); if ('open' in d) d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary, button, a').focus({preventScroll: true});
