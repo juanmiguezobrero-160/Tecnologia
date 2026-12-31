@@ -48,8 +48,8 @@
   
   :is(.lm .ex,.finals) .solapa{transform-origin:12px 20px;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a[aria-current]) .solapa{transform:translateX(1px) skewX(-24deg) scaleY(.72)}
   :is(.lm .ex,.finals) .vist{stroke-dasharray:1}:is(.lm .ex,.finals) a:is(:hover,:focus-visible) .vist,:is(.lm .ex,.finals) a.toc .vist{animation:xvi .26s ease-out backwards}:is(.lm .ex,.finals) svg .vist:nth-child(2){animation-delay:.12s}:is(.lm .ex,.finals) svg .vist:nth-child(3){animation-delay:.38s}:is(.lm .ex,.finals) svg .vist:nth-child(4){animation-delay:.68s}:is(.lm .ex,.finals) svg .vist:nth-child(5){animation-delay:.94s}
-  :is(.lm .ex,.finals) .volta{transform-origin:12px 12px}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .volta{animation:xvu .9s cubic-bezier(.5,0,.2,1)}:is(.lm .ex,.finals) .fet{stroke-dasharray:1}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .fet{animation:xvi .3s .75s ease-out backwards}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .llan{animation:xca 1.150s}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .sbr{animation:xca 1.150s .09s both}
-  @keyframes xvu{from{transform:none}to{transform:rotate(-360deg)}}@keyframes xca{0%{transform:none;animation-timing-function:ease-out}18%{transform:translateX(-3px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}45%{transform:translate(34px,-3px);opacity:1;animation-timing-function:step-end}46%{transform:translateX(-26px);opacity:0}52%{transform:translateX(-26px);opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}100%{transform:none}}
+  :is(.lm .ex,.finals) .volta{transform-origin:12px 12px}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .volta{animation:xvu .9s cubic-bezier(.5,0,.2,1)}:is(.lm .ex,.finals) .fet{stroke-dasharray:1}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .fet{animation:xvi .3s .75s ease-out backwards}:is(.lm .ex,.finals) .lli{stroke-dasharray:1}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .sbr{animation:xsb 1s both}:is(.lm .ex,.finals) :is(a:is(:hover,:focus-visible),a.toc) .lli{animation:xvi .3s .95s ease-out backwards}
+  @keyframes xvu{from{transform:none}to{transform:rotate(-360deg)}}@keyframes xsb{0%{transform:none;animation-timing-function:ease-out}16%{transform:translateX(-3px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}44%{transform:translateX(30px);opacity:0;animation-timing-function:step-end}45%{transform:translateX(-30px);opacity:0;animation-timing-function:cubic-bezier(.1,.7,.3,1)}70%{opacity:1}100%{transform:none;opacity:1}}
   @keyframes xvo{0%{transform:none;animation-timing-function:ease-out}14%{transform:translateY(3.500px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}48%{transform:translateY(-52px);animation-timing-function:step-end}50%{transform:translateY(52px);animation-timing-function:cubic-bezier(.1,.6,.3,1)}88%{transform:translateY(-2.500px);animation-timing-function:ease-in-out}100%{transform:none}}@keyframes xfo{from{transform:scaleY(.6)}to{transform:scaleY(1.35)}}
   @keyframes xvi{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
   .lm .ex{grid-template-columns:minmax(0,1fr);gap:0;margin-top:4px;padding:8px 0 10px;background:#fff}.lm .ex a{flex-direction:row;justify-content:flex-start;gap:15px;min-height:46px;padding:0 18px;background:none;color:#900;font-size:19px;font-weight:300;text-align:left}.lm .ex svg,.lm .ex a>i{flex:none;width:25px;height:25px}
@@ -114,7 +114,7 @@
     glossari: '<g class="llib" transform="translate(-7.250 0)"><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d=""/><path class="dav" d="M12 3.500h14.500v17h-14.500z"/><path class="ll" d="M15.200 3.500v17M18.600 8.500h4.500M18.600 12h4.500"/></g>',
     documents: '<path d="M3.500 20V4.500h6l2.500 3h8.500v3.500"/><path class="solapa" d="M3.500 11h17v9h-17z"/>',
     avaluacio: '<path d="M4.500 2.500h15v19h-15z"/><path class="vist" pathLength="1" d="M7.500 8 9 9.500l2.500-3"/><path class="vist" pathLength="1" d="M13.500 8.500h3"/><path class="vist" pathLength="1" d="M7.500 15.500 9 17l2.500-3"/><path class="vist" pathLength="1" d="M13.500 16h3"/>',
-    exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<g class="volta"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200M3.500 3.500v4.800h4.800"/></g><path class="fet" pathLength="1" d="M8.300 12.400l2.700 2.700 4.800-5.400"/>', lliurables: '<g class="sbr"><path d="M1.500 9h15v11.500h-15zM1.500 9.500l7.500 5.700 7.500-5.700"/></g><path class="llan" d="M11 4.500h11M18.500 1l3.500 3.500L18.500 8"/>'};
+    exercicis: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', repas: '<g class="volta"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200M3.500 3.500v4.800h4.800"/></g><path class="fet" pathLength="1" d="M8.300 12.400l2.700 2.700 4.800-5.400"/>', lliurables: '<path class="sbr" d="M13 19H4.500a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V11M3 6l9 6.500L21 6"/><path class="lli" pathLength="1" d="M15.500 18.500l2.500 2.500 4.500-5"/>'};
   document.querySelectorAll('.finals .final').forEach(a => { const e = a.querySelector('.emo'), k = ICO[a.hash.slice(1)]; if (e && k) e.outerHTML = `<span class="icf" aria-hidden="true"><svg viewBox="0 0 24 24">${k}</svg></span>`; });
   /* La mateixa icona a la capçalera de l'apartat */
   /* A la capçalera el coet es veu gros: hi va una versió amb color i més detall */
@@ -224,28 +224,27 @@
     svg.innerHTML = escena(0); requestAnimationFrame(pas);
   });
 
-  /* La carta grossa de Lliurables: hi entra el full, es tanca, surt disparada amb la fletxa i queda entregada */
+  /* La bústia grossa de Lliurables: arriba la carta, hi entra, es tanca la porta i puja la bandereta */
   document.querySelectorAll('#v-lliurables .ict svg').forEach(svg => {
-    const FI = 7000, N = v => v.toFixed(2), S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, B = x => { x = Math.max(0, Math.min(1, x)); return x === 0 ? 0 : x === 1 ? 1 : 1 + 2.700 * (x - 1) ** 3 + 1.700 * (x - 1) ** 2; };
-    const p = (d, f, w = .5, c = '#6d0000') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`, sobre = (full, tapa, segell) => {
-      const y = 9.500 + 7 * tapa, sol = p(`M3.200 9.500L12 ${N(y)}L20.800 9.500z`, tapa > 0 ? '#e04848' : '#a81010');
-      return p('M3 9.500H21V20.500H3z', '#a81010') + (tapa <= 0 ? sol : '') + (full > -14 ? `<g transform="translate(0 ${N(full)})">${p('M5 10H19V20H5z', '#fff', .45, '#777')}${p('M7 12.200H12', 'none', 1, '#cc0000')}${p('M7 14.400H17M7 16.200H17M7 18H14', 'none', .6, '#a6a6a6')}</g>` : '')
-        + p('M3 9.500L12 16L21 9.500V20.500H3z', '#cc0000') + p('M3.200 20.300L9.700 14.600M20.800 20.300L14.300 14.600', 'none', .5) + (tapa > 0 ? sol : '') + (segell > .02 ? `<g transform="translate(12 15.200) scale(${N(segell)})">${p('M-2.300 0a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0 -4.600 0z', '#ffd34d')}${p('M-1 .1l.7 .8 1.400-1.600', 'none', .6)}</g>` : '');
-    };
+    const FI = 7200, N = v => v.toFixed(2), S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, B = x => { x = Math.max(0, Math.min(1, x)); return x === 0 ? 0 : x === 1 ? 1 : 1 + 2.700 * (x - 1) ** 3 + 1.700 * (x - 1) ** 2; };
+    const p = (d, f, w = .5, c = '#6d0000') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`, ARC = 'M5.200 16.200V10.200A3.400 4 0 0 1 12 10.200V16.200z';
     const escena = t => {
-      const sura = Math.sin(t / FI * 4 * Math.PI) * .2, agafa = S((t - 2900) / 300) - S((t - 3200) / 120), u = Math.max(0, Math.min(1, (t - 3200) / 480)), fora = u * u * 34, torna = 1 - S((t - 6100) / 700);
-      let h = '';
-      if (t < 3700) {
-        const full = -15 + 15.300 * B((t - 500) / 850), tapa = -1 + 2 * S((t - 1500) / 600), seg = B((t - 2250) / 380), x = -2.600 * agafa + fora;
-        h += `<ellipse cx="${N(12 + x)}" cy="22" rx="8.500" ry=".9" fill="#000" opacity=".12" stroke="none"/><g transform="translate(${N(x)} ${N(sura - fora * .1)}) rotate(${N(-5 * agafa - 6 * Math.min(1, u * 3))} 12 15)">${sobre(t < 480 ? -20 : full, tapa, seg)}</g>`;
-        if (u > 0) { const a = fora - 7; h += `<g transform="translate(${N(a)} ${N(-fora * .1)}) rotate(-6 6 15)">${p('M-9 13.500H1V10.500L7 15.300 1 20.100V17.100H-9z', '#ffd34d')}</g>` + [[8, 5], [12.500, 9], [18.500, 6]].map(([y, l]) => p(`M${N(fora * .55 - l)} ${y}H${N(fora * .55)}`, 'none', .8, '#e06666')).join(''); }
-      }
-      const ok = B((t - 3800) / 500) - S((t - 5700) / 350);
-      if (ok > .02) { const k = S((t - 4050) / 350), q = k * 9.400; h += `<ellipse cx="12" cy="22" rx="${N(6 * ok)}" ry=".9" fill="#000" opacity=".12" stroke="none"/><g transform="translate(12 ${N(12 + sura)}) scale(${N(ok)})">${p('M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z', '#38761d', .6, '#1c3d0e')}<path d="${q < 3.700 ? `M-4 .3L${N(-4 + q / 3.700 * 2.700)} ${N(.3 + q / 3.700 * 2.900)}` : `M-4 .3L-1.300 3.200L${N(-1.300 + (q - 3.700) / 5.700 * 5.400)} ${N(3.200 - (q - 3.700) / 5.700 * 6.200)}`}" fill="none" stroke="#fff" stroke-width="2.200"/></g>`; }
-      if (t >= 6100) h += `<g transform="translate(${N(-30 * torna)} ${N(sura)})"><ellipse cx="12" cy="22" rx="8.500" ry=".9" fill="#000" opacity=".12" stroke="none"/>${sobre(-20, -1, 0)}</g>`;
-      return h;
+      const porta = B((t - 2560) / 420) - S((t - 6400) / 450), ban = B((t - 2950) / 620) - S((t - 5850) / 420), vist = S((t - 3500) / 420), esb = 1 - S((t - 5800) / 300);
+      const cop = Math.max(0, 1 - Math.abs(t - 2380) / 170), arriba = S((t - 250) / 1250), dins = S((t - 1700) / 850), lx = -17 + 14.800 * arriba + 17.800 * dins, ly = 12.300 - Math.sin(arriba * Math.PI) * 3.200 + Math.sin(t / 260) * .22 * (1 - dins), lr = -10 * (1 - arriba) + Math.sin(arriba * Math.PI) * 7;
+      let h = '<ellipse cx="13.500" cy="22.700" rx="6.500" ry=".8" fill="#000" opacity=".13" stroke="none"/>' + p('M12.600 16H15.400V22.600H12.600z', '#8a5a2b', .5, '#4a2c0f') + p('M13.300 16.500V22.200', 'none', .4, '#b98a58');
+      h += `<g transform="translate(${N(cop * .5)} 0) rotate(${N(cop * 2)} 14 22)">`;
+      h += p(ARC, '#4a0000');
+      if (t > 200 && dins < 1) h += `<g><g transform="translate(${N(lx)} ${N(ly)}) rotate(${N(lr)}) scale(${N(1 - .16 * dins)})">${p('M-4.300 -3H4.300V3H-4.300z', '#fff')}${p('M-4.300 3L-1.100 .1M4.300 3L1.100 .1', 'none', .4)}${p('M-4.300 -3L0 .9L4.300 -3z', '#f4cccc')}</g>${arriba < 1 ? [[-1.500, 4], [.3, 6], [2.100, 3.500]].map(([y, l]) => `<path d="M${N(lx - 5.600 - l * (1 - arriba))} ${N(ly + y)}H${N(lx - 5.600)}" stroke="#e06666" stroke-width=".55" opacity="${N(1 - arriba)}"/>`).join('') : ''}</g>`;
+      h += p('M8.600 6.200H19.400A3.400 4 0 0 1 22.800 10.200V16.200H12V10.200A3.400 4 0 0 0 8.600 6.200z', '#cc0000') + '<path d="M11 7.300H19.300" stroke="#f0807a" stroke-width=".9" fill="none"/>' + p('M5.200 16.200H22.800', 'none', .9);
+      /* bandereta, clavada al costat */
+      h += `<g transform="translate(18.800 11.600) rotate(${N(90 * (1 - ban))})">${p('M-.45 .4V-9.600H3.900V-6.300H.450V.4z', '#ffd34d', .45)}</g>` + p('M18.100 11.600a.7 .7 0 1 0 1.400 0a.7 .7 0 1 0 -1.400 0z', '#fff', .4);
+      if (vist > 0 && esb > 0) h += `<path d="M13.500 12.700l1.300 1.400 2.300-2.900" pathLength="1" stroke-dasharray="${N(vist)} 2" fill="none" stroke="#fff" stroke-width="1.250" opacity="${N(esb)}"/>`;
+      /* porta: penja oberta i es tanca cap amunt */
+      const k = -.42 + 1.420 * porta;
+      h += `<g transform="translate(0 16.200) scale(1 ${N(Math.abs(k) < .03 ? .03 : k)}) translate(0 -16.200)">${p(ARC, k > 0 ? '#e23b3b' : '#a81010')}${k > .5 ? p('M7.400 10.600H9.800', 'none', .9) : ''}</g></g>`;
+      return `<g transform="translate(-1.800 -.8)">${h}</g>`;
     };
-    svg.escena = escena; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { svg.innerHTML = escena(2700); return; }
+    svg.escena = escena; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { svg.innerHTML = escena(4600); return; }
     let t0 = 0; const pas = ara => { if (!svg.getClientRects().length) { t0 = 0; setTimeout(() => requestAnimationFrame(pas), 300); return; } t0 = t0 || ara; svg.innerHTML = escena((ara - t0) % FI); requestAnimationFrame(pas); };
     svg.innerHTML = escena(0); requestAnimationFrame(pas);
   });
