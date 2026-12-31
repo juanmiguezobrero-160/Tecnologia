@@ -67,7 +67,8 @@ div.fx:not(:has(.v)):has(.llegenda){display:block}div.fx:not(:has(.v)) .llegenda
 .exbloc .enun{flex:1;align-self:stretch;max-width:none;padding:9px 13px 10px;font-size:15px;line-height:1.45}.exbloc .enun p{max-width:96ch;margin:0 0 6px}.exbloc .enun>ol{margin:4px 0 2px;list-style:apartat}.exbloc .enun li{margin:2px 0}.exbloc .enun>:last-child{margin-bottom:0}
 @counter-style apartat{system:extends lower-alpha;suffix:") "}
 .exr{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 13px 11px}
-.exbloc .mres{flex:none;padding:4px 10px;border:1.500px solid #990000;background:#fff;color:#990000;font-family:inherit;font-size:13.500px;font-weight:700;line-height:1.3;cursor:pointer}.exbloc .mres::after{content:"";display:inline-block;width:5px;height:5px;margin:0 1px 3px 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.exbloc .mres[aria-expanded=true]{background:#990000;color:#fff}.exbloc .mres[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}.exbloc .mres:hover{background:#cc0000;color:#fff}.exbloc .mres:focus-visible{outline:3px solid #ffd966;outline-offset:2px}
+.exbloc .mres svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.exbloc .mres .tx{display:none}.exbloc .mres[aria-expanded=true] .tx{display:block}
+.exbloc .mres{display:inline-flex;align-items:center;gap:7px;flex:none;padding:4px 10px 4px 8px;border:1.500px solid #990000;background:#fff;color:#990000;font-family:inherit;font-size:13.500px;font-weight:700;line-height:1.3;cursor:pointer}.exbloc .mres[aria-expanded=true]{background:#990000;color:#fff}.exbloc .mres:hover{background:#cc0000;color:#fff}.exbloc .mres:focus-visible{outline:3px solid #ffd966;outline-offset:2px}
 .exbloc .exr .r{min-width:0;margin:0;padding:4px 11px;border:0;background:#d9ead3;color:#1e4d10;font-size:14.500px;font-weight:700;font-style:normal;line-height:1.45}.exbloc .exr .r[hidden]{display:none}
 @container (min-width:680px){.exbloc ol.exs{grid-template-columns:repeat(2,minmax(0,1fr))}.exbloc .ex.ample{grid-column:1/-1}}
 @media(max-width:600px){.exq{gap:10px;padding-right:9px}.exq .exi{width:62px}.exq .exi svg{width:50px;height:40px}.exq .ti b{font-size:17px}.exq .toca{padding:6px}.exq .toca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.exbloc ol.exs{padding:9px;gap:10px}.exaj{padding:9px 9px 0}.exbloc .mres{padding:8px 12px}}
@@ -837,7 +838,7 @@ $$('[data-exs]').forEach(d => {
   };
   const fila = (x, ample) => {
     const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}${f.c.endsWith(')') ? '' : '.'}</figcaption></figure>`).join('')}</div>` : '';
-    return `<li class="ex${ample ? ' ample' : ''}" id="${bloc}-${x.n}"><span class="n">Exercici ${x.n}</span><div class="enun">${fort(x)}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}</div><div class="exr"><button type="button" class="mres" aria-expanded="false">Resultat</button><p class="r" hidden>${x.r}</p></div></li>`;
+    return `<li class="ex${ample ? ' ample' : ''}" id="${bloc}-${x.n}"><span class="n">Exercici ${x.n}</span><div class="enun">${fort(x)}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}</div><div class="exr"><button type="button" class="mres" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-14 20 0q-10 14-20 0z"/><circle cx="12" cy="12" r="3"/><path class="tx" d="M4 21L20 3"/></svg><span>Mostra el resultat</span></button><p class="r" hidden>${x.r}</p></div></li>`;
   };
   /* Ocupen tot l'ample els que duen figures i els que quedarien sense parella */
   const ajuda = () => { const tot = L.map(fort).join(''), b = (k, t) => tot.includes(`class="${k}"`) ? `<button type="button" data-dest="${k}" aria-pressed="false"><i aria-hidden="true"></i>${t}</button>` : ''; return `<div class="exaj" role="group" aria-label="Ajudes per llegir els enunciats">${b('dd', 'Destaca les dades')}${b('qd1', 'Destaca què es demana')}</div>`; };
@@ -854,7 +855,7 @@ document.addEventListener('click', e => {
   const m = e.target.closest('[data-dest]'); if (m) { const k = m.dataset.dest, on = document.body.classList.toggle('veu-' + k); $$(`[data-dest="${k}"]`).forEach(o => o.setAttribute('aria-pressed', on)); return; }
   const b = e.target.closest('.mres'); if (!b) return;
   const x = b.closest('.ex'), r = x.querySelector('.r'); r.hidden = !r.hidden; x.classList.toggle('vist', !r.hidden);
-  b.setAttribute('aria-expanded', !r.hidden); 
+  b.setAttribute('aria-expanded', !r.hidden); b.querySelector('span').textContent = r.hidden ? 'Mostra el resultat' : 'Amaga el resultat';
 });
 
 /* ---------- Símbols ---------- */
