@@ -315,4 +315,7 @@
     $('#peB').addEventListener('click', () => { hora = 0; corre = true; if (quiet) { hora = 24; corre = false; } posa(); });
     posa(); if (!quiet) bucle($('#labPE'), d => { t += d; if (corre) { const lent = hora >= INI - .001 && hora < FI; hora += d * (lent ? .11 : 3.2); if (!lent && hora > INI && hora - d * 3.2 < INI) hora = INI; if (hora >= 24) { hora = 24; corre = false; } posa(); } else { micro(); router(); } });
   })();
+
+  /* Eines de dibuix per als altres simuladors de la unitat */
+  window.EINES = {T, gr, bola, defs, pila, cami, bucle, electro, f, n, quiet};
 })();
