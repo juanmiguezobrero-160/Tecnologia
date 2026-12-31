@@ -157,31 +157,82 @@
     return `<ellipse cx="${(x0 + x1) / 2}" cy="${y + r + 7}" rx="${L / 2}" ry="5" fill="#000" opacity=".13"/><path d="M${x0} ${y - r}H${x1}A${e} ${r} 0 0 1 ${x1} ${y + r}H${x0}Z" fill="${g}"/>` + (o.dins || '') + `<ellipse cx="${x0}" cy="${y}" rx="${e}" ry="${r}" fill="${o.s ? '#ffb3b3' : g}" stroke="${o.s ? '#cc0000' : '#3b2412'}" stroke-width="${o.s ? 3 : 1.2}"/>`;
   }
   /* els tres factors */
+  /* fil doblegat: funda de color o metall nu */
+  const PELL = {verm: ['#5e0a0a', '#c4201c', '#ee5a4e', '#ffc2b8'], blau: ['#0c2f5c', '#1f66b5', '#5a9ee0', '#cfe6ff'], cou: ['#6b3210', '#c97434', '#f0ae78', '#ffe9d6'], nic: ['#35322a', '#8d8672', '#bdb69f', '#f2eedf'], foc: ['#7a1c00', '#e8480c', '#ff9a2e', '#fff0b0']};
+  const cos = (d, w, c, cap) => [[w + 1.6, 0, 0], [w, 1, 0], [w * .6, 2, -w * .1], [w * .2, 3, -w * .22]].map(([k, i, o]) => `<path d="${d}" fill="none" stroke="${PELL[c][i]}" stroke-width="${f(k)}" stroke-linecap="${cap || 'butt'}" stroke-linejoin="round" transform="translate(0 ${f(o)})"/>`).join('');
+  const ombra = (x, y, a, b = 5) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#000" opacity=".16"/>`;
+  /* rotlle de cable vist un poc des de dalt */
+  function rotlle(x, y, rx, ry, w, nv) {
+    const arc = (a, b, dy, s) => `M${f(x - a)} ${f(y - dy)}A${f(a)} ${f(b)} 0 0 ${s} ${f(x + a)} ${f(y - dy)}`; let h = ombra(x, y + ry + 5, rx + 8, 9);
+    const cap = [0, 1, 2].map(i => [rx - i * w * .95, ry - i * w * .62]);
+    for (let j = 0; j < nv; j++) for (const [a, b] of [...cap].reverse()) h += cos(arc(a, b, j * w * .82, 1), w, 'verm');
+    for (let j = 0; j < nv; j++) for (const [a, b] of [...cap].reverse()) h += cos(arc(a, b, j * w * .82, 0), w, 'verm');
+    return h;
+  }
+  /* cable tallat: conductor amb la secció a la vista i funda */
+  function tallat(p, x0, x1, y, r, c) {
+    const g = r * 1.42, e = r * .5, eg = g * .5, xf = x0 + 46;
+    return ombra((x0 + x1) / 2 + 12, y + g + 5, (x1 - x0) / 2, 5) + `<path d="M${xf} ${f(y - g)}H${x1}V${f(y + g)}H${xf}Z" fill="url(#${p}f${c})"/><rect x="${xf}" y="${f(y - g * .62)}" width="${x1 - xf}" height="${f(g * .2)}" fill="#fff" opacity=".45"/><ellipse cx="${xf}" cy="${y}" rx="${f(eg)}" ry="${f(g)}" fill="${PELL[c][2]}" stroke="${PELL[c][0]}"/><ellipse cx="${xf}" cy="${y}" rx="${f(e * 1.08)}" ry="${f(r * 1.08)}" fill="${PELL[c][0]}"/>`
+      + `<path d="M${x0} ${f(y - r)}H${xf}A${f(e)} ${f(r)} 0 0 1 ${xf} ${f(y + r)}H${x0}Z" fill="url(#${p}cou)"/><ellipse cx="${x0}" cy="${y}" rx="${f(e)}" ry="${f(r)}" fill="url(#${p}cara)" stroke="#cc0000" stroke-width="2.500"/>`;
+  }
+  /* espiral de filament */
+  function espiral(x0, x1, y, h, w, c, nv) {
+    const pt = a => [x0 + (x1 - x0) * a / nv + 7 * Math.cos(a * 2 * Math.PI), y + h * Math.sin(a * 2 * Math.PI)], tram = (a, b) => 'M' + [...Array(13)].map((_, i) => pt(a + (b - a) * i / 12).map(f).join(' ')).join('L');
+    let dr = '', dv = ''; for (let i = 0; i < nv; i++) { dr += cos(tram(i + .23, i + .77), w, c, 'round'); dv += cos(tram(i - .25 < 0 ? 0 : i - .26, i + .26), w, c, 'round'); } dv += cos(tram(nv - .25, nv), w, c, 'round');
+    const pun = cos(`M14 ${y}H${x0 + 7}M${x1 + 7} ${y}H286`, w, c); return `<g opacity=".88">${dr}</g>` + pun + dv;
+  }
   $$('svg[data-fac]').forEach((s, i) => {
-    const p = 'fc' + i, k = s.dataset.fac, fl = (y, q) => T(150, y, q, {fs: 15, c: q[0] === 'M' && q[1] === 'e' ? '#38761d' : '#cc0000'});
-    s.innerHTML = defs(p) + `<rect width="300" height="190" fill="url(#${p}mur)"/>` + (k === 'L' ? fil(p, 'coure', 30, 80, 34, 13) + fl(74, 'Menys resistència') + fil(p, 'coure', 30, 236, 124, 13) + fl(164, 'Més resistència')
-      : k === 'S' ? fil(p, 'coure', 50, 200, 42, 26, {s: 1}) + fl(92, 'Menys resistència') + fil(p, 'coure', 50, 200, 130, 8, {s: 1}) + fl(164, 'Més resistència')
-      : fil(p, 'coure', 40, 210, 34, 17) + T(148, 40, 'Coure', {fs: 15, c: '#fff', h: '#5a2c0c'}) + fl(76, 'Menys resistència') + fil(p, 'nicrom', 40, 210, 120, 17) + T(148, 126, 'Nicrom', {fs: 15, c: '#fff', h: '#2b281f'}) + fl(164, 'Més resistència'));
+    const p = 'fc' + i, k = s.dataset.fac, et = (x, y, q, c) => T(x, y, q, {fs: 15, c: c ? '#38761d' : '#cc0000'}), dada = (x, y, q, a) => T(x, y, q, {fs: 15, a});
+    s.innerHTML = defs(p) + '<defs>' + ['verm', 'blau'].map(c => gr(p + 'f' + c, 1, [[0, PELL[c][0]], [.28, PELL[c][2]], [.55, PELL[c][1]], [1, PELL[c][0]]])).join('') + gr(p + 'cara', 0, [[0, '#ffe3c8'], [.6, '#eda66b'], [1, '#b8632a']], bola) + gr(p + 'cal', 0, [[0, '#ff8a1e', .55], [1, '#ff8a1e', 0]], 'cx=".5" cy=".5" r=".5"') + `</defs><rect width="300" height="190" fill="url(#${p}mur)"/>`
+      + (k === 'L' ? ombra(92, 42, 56, 4) + cos('M34 34C50 24 66 24 84 32S120 40 148 30', 5, 'cou') + cos('M50 27C62 24 72 27 84 32S112 38 132 35', 9, 'verm') + dada(166, 38, 'Curt', 'start') + et(150, 68, 'Menys resistència', 1)
+          + rotlle(120, 130, 66, 24, 8, 4) + cos('M176 146C200 160 214 152 236 156', 9, 'verm') + cos('M235 156L252 157', 5, 'cou') + dada(200, 120, 'Llarg', 'start') + et(150, 183, 'Més resistència')
+        : k === 'S' ? tallat(p, 44, 306, 42, 22, 'blau') + T(196, 48, 'Gruixat', {fs: 15, c: '#fff', h: '#0c2f5c'}) + et(150, 96, 'Menys resistència', 1) + tallat(p, 44, 306, 133, 8, 'blau') + dada(196, 116, 'Prim') + et(150, 172, 'Més resistència')
+        : espiral(54, 238, 36, 17, 5.5, 'cou', 9) + et(150, 80, 'Coure: menys resistència', 1) + `<ellipse cx="150" cy="126" rx="140" ry="42" fill="url(#${p}cal)"/>` + espiral(54, 238, 126, 17, 5.5, 'foc', 9) + et(150, 172, 'Nicrom: més resistència'));
   });
   if ($('#labRE')) (() => {
     const A = capa('#svgRa', 'ra'), E = capa('#svgRe', 're'); let m = 'coure', L = 50, k = 2, x = 0, t = 0;
     const R = () => MAT[m][1] * L / SEC[k], vel = () => 150 / (1 + Math.pow(R() / .35, .62) * 1.6);
-    const mida = () => ({l: 90 + L * 2.5, r: 13 + k * 6.4});
-    const pedres = (l, r) => PED.slice(0, Math.round(MAT[m][3] * (l * r) / (215 * 32) + 1));
+    const mida = () => ({l: 84 + L * 2.35, r: 13 + k * 6.4});
+    const ROC = PED.map((_, i) => { const q = [...Array(8)].map((_, j) => { const a = j / 8 * 2 * Math.PI, r = .78 + rnd() * .3; return [Math.cos(a) * r * 1.15, Math.sin(a) * r * .9]; }); return {q, c: i % 3}; });
+    const pedra = (a, b, r, i) => { const o = ROC[i % ROC.length], P = k => o.q.map(([u, v]) => `${f(a + u * r * k)} ${f(b + v * r * k)}`); return `<path d="M${P(1).join('L')}Z" fill="${['#8f8578', '#7a7268', '#a3917b'][o.c]}" stroke="#3c362e" stroke-width="1.200" stroke-linejoin="round"/><path d="M${P(.78).slice(4).concat(`${f(a + r * .1)} ${f(b - r * .05)}`).join('L')}Z" fill="#d9d0c2" opacity=".7"/>`; };
+    const G2 = '<defs>' + gr('raV', 1, [[0, '#6f93a8', .75], [.1, '#fff', .75], [.24, '#eaf6fc', .1], [.8, '#eaf6fc', .05], [.93, '#fff', .4], [1, '#5d8197', .8]]) + gr('raW', 1, [[0, '#a5dcf7'], [.3, '#62b7e6'], [1, '#1f74b3']]) + gr('raB', 1, [[0, '#8b979f'], [1, '#4f5a62']]) + '</defs>';
+    const cab = () => Math.max(.06, Math.min(1, 1 - (Math.log10(R()) + 1.8) / 4));
     function aigua() {
-      const p = 'ra', {l, r} = mida(), x0 = 30, y = 112, x1 = x0 + l; let h = base(p) + `<clipPath id="raC"><rect x="${x0}" y="${y - r}" width="${l}" height="${2 * r}"/></clipPath><ellipse cx="${x0 + l / 2}" cy="${y + r + 12}" rx="${l / 2 + 10}" ry="5" fill="#000" opacity=".13"/><rect x="${x0}" y="${y - r - 4}" width="${l}" height="${2 * r + 8}" fill="#46535e"/><rect x="${x0}" y="${y - r - 2}" width="${l}" height="${2 * r + 4}" fill="#d6e6f0"/><rect x="${x0}" y="${y - r}" width="${l}" height="${2 * r}" fill="url(#${p}aig)"/><g clip-path="url(#raC)">`;
-      const nf = Math.max(1, Math.round(r / 9)); for (let i = 0; i < nf; i++) { const yy = y - r + (2 * r) * (i + .5) / nf; h += flux(`M${x0 - 30} ${f(yy)}H${x1 + 30}`, 14, x + i * 13); }
-      pedres(l, r).forEach(([a, b, c]) => { h += `<ellipse cx="${f(x0 + 8 + a * (l - 16))}" cy="${f(y - r + b * 2 * r)}" rx="${f(8 * c)}" ry="${f(6.5 * c)}" fill="url(#${p}ped)" stroke="#40392f" stroke-width="1"/>`; });
-      h += `</g><rect x="${x0}" y="${y - r + 3}" width="${l}" height="${f(Math.max(2.5, r * .16))}" fill="#fff" opacity=".5"/>` + fila(p, x0 - 7, y - r - 8, 12, 2 * r + 16, 1) + fila(p, x1 - 5, y - r - 8, 12, 2 * r + 16, 1);
-      A(h + T(220, 200, m === 'coure' ? 'Canonada gairebé neta' : m === 'nicrom' ? 'Canonada plena de pedres' : 'Canonada amb pedres', {fs: 14, fw: 600}));
+      const p = 'ra', l = 64 + L * 2.1, r = mida().r, x0 = 22, y = 92, x1 = x0 + l, q = cab(), y9 = 205, wq = 3 + q * (r * 1.1), ab = 14 + q * 34; let h = base(p) + G2;
+      /* canal que recull l'aigua i suports */
+      h += `<rect y="196" width="440" height="24" fill="url(#raB)"/><path d="${ona(0, 440, 203, .8 + q * 1.6, t)}V220H0Z" fill="#4aa6dc" opacity=".9"/><rect y="194" width="440" height="4" fill="#cfd8de"/>`;
+      h += [x0 + 22, x1 - 26].map(a => `<path d="M${f(a - 9)} 196L${f(a - 5)} ${f(y + r)}h10L${f(a + 9)} 196Z" fill="url(#${p}mh)" stroke="#59646c"/>`).join('');
+      /* raig que surt: més o menys segons la resistència */
+      const yb = y + r - wq * .5, sx = x1 + 6, corba = o => `M${f(sx)} ${f(yb + o)}C${f(sx + ab * .55 - o * .4)} ${f(yb + o)} ${f(sx + ab - o * .7)} ${f(yb + 34 + o)} ${f(sx + ab + 5 - o * .8)} ${y9}`;
+      h += `<path d="${corba(0)}" fill="none" stroke="#2f86bd" stroke-width="${f(wq + 1.6)}"/><path d="${corba(0)}" fill="none" stroke="#7cc8ee" stroke-width="${f(wq)}"/><path d="${corba(-wq * .22)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${f(Math.max(1, wq * .16))}" stroke-dasharray="22 9 9 7" stroke-dashoffset="${f(-x * 1.6)}"/><path d="${corba(wq * .2)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${f(Math.max(.8, wq * .1))}" stroke-dasharray="14 12" stroke-dashoffset="${f(-x * 1.4)}"/>`;
+      for (let i = 0; i < 4 + q * 12; i++) { const k = (t * (1.6 + (i % 5) * .15) + i * .37) % 1, vx = ((i * 7) % 11 - 5) * (2 + q * 5), al = 6 + ((i * 5) % 7) * (1 + q * 3); h += `<circle cx="${f(sx + ab + 5 + vx * k)}" cy="${f(y9 - 4 * al * k * (1 - k))}" r="${f(1 + (i % 3) * .6)}" fill="#c9ebfb" stroke="#3d93c9" stroke-width=".5"/>`; }
+      /* canonada: aigua, grava i vidre */
+      h += `<clipPath id="raC"><rect x="${x0}" y="${f(y - r)}" width="${f(l)}" height="${f(2 * r)}"/></clipPath><g clip-path="url(#raC)"><rect x="${x0}" y="${f(y - r)}" width="${f(l)}" height="${f(2 * r)}" fill="url(#raW)"/>`;
+      const nf = Math.max(2, Math.round(r / 6)); for (let i = 0; i < nf; i++) { const yy = y - r + 2 * r * (i + .5) / nf; let d = ''; for (let a = x0 - 10; a <= x1 + 10; a += 12) d += `${d ? 'L' : 'M'}${f(a)} ${f(yy + Math.sin(a * .06 + i * 1.7 - x * .05) * r * .07)}`; h += `<path d="${d}" fill="none" stroke="${i % 2 ? '#e6f7ff' : '#0f5c99'}" stroke-opacity="${i % 2 ? .55 : .25}" stroke-width="${i % 2 ? 1.8 : 2.6}" stroke-dasharray="${26 + i * 5} ${16 + i * 3}" stroke-dashoffset="${f(-x * (1 + i * .06))}"/>`; }
+      for (let i = 0; i < 6 + l / 24; i++) { const a = x0 + ((i * 53 + x * (.8 + (i % 4) * .12)) % l), b = y - r * .85 + ((i * 37) % 100) / 100 * r * 1.6; h += `<circle cx="${f(a)}" cy="${f(b)}" r="${f(1.2 + (i % 3) * .7)}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width=".7"/>`; }
+      const alt = {coure: 0, alumini: .24, ferro: .5, nicrom: .96}[m], files = Math.max(1, Math.round(alt * 2 * r / 10.5)), nc = Math.ceil(l / 14);
+      for (let fi = files - 1; fi >= 0; fi--) for (let c = 0; c < nc; c++) { const w = PED[(fi * 13 + c * 7) % 60]; if (m === 'coure' ? c % 5 !== 2 : fi === files - 1 && files > 1 && w[0] < .35) continue; h += pedra(x0 + 6 + c * 14 + (fi % 2) * 7 + (w[0] - .5) * 5, y + r - 5.5 - fi * 10.5 + (w[1] - .5) * 3, 7.8 * w[2], fi * 5 + c); }
+      h += `</g><rect x="${x0}" y="${f(y - r - 3)}" width="${f(l)}" height="${f(2 * r + 6)}" fill="url(#raV)" stroke="#5d7888" stroke-width="1.500"/><rect x="${x0 + 12}" y="${f(y - r + 2)}" width="${f(l - 26)}" height="${f(Math.max(2, r * .13))}" rx="2" fill="#fff" opacity=".8"/>`;
+      h += [x0 - 8, x1 - 6].map(a => fila(p, a, f(y - r - 10), 14, f(2 * r + 20), 1) + [y - r - 5, y + r + 5].map(b => `<circle cx="${a + 7}" cy="${f(b)}" r="3" fill="#dfe5e9" stroke="#444e55"/>`).join('')).join('');
+      A(h + T(430, 26, m === 'coure' ? 'Canonada gairebé neta' : m === 'nicrom' ? 'Canonada plena de grava' : 'Canonada amb grava', {fs: 14, a: 'end'}));
     }
+    const ATO = {coure: ['#ffd2ab', '#b25f28', 4.2], alumini: ['#ffffff', '#7f8b95', 5], ferro: ['#c3c9d0', '#3e454d', 6.2], nicrom: ['#e4dcc0', '#5b5442', 7.4]};
     function corrent() {
-      const p = 're', {l, r} = mida(), x0 = 30, y = 112, x1 = x0 + l; let d = `<clipPath id="reC"><rect x="${x0}" y="${y - r}" width="${l + 3}" height="${2 * r}"/></clipPath><g clip-path="url(#reC)">`;
-      const ob = pedres(l, r); ob.forEach(([a, b, c], i) => { const j = Math.sin(t * 9 + i * 2) * 1.6; d += `<circle cx="${f(x0 + 8 + a * (l - 16) + j)}" cy="${f(y - r + b * 2 * r)}" r="${f(8.5 * c)}" fill="url(#${p}ato)" stroke="#3b2412" stroke-opacity=".6"/>`; });
-      const nf = Math.max(1, Math.round(r / 12)), ne = Math.ceil(l / 46) + 1, z = Math.min(5, MAT[m][3] * .16);
-      for (let i = 0; i < nf; i++) for (let q = 0; q < ne; q++) { const a = ((q * 46 + i * 21 + x) % (ne * 46)) - 14, b = y - r + 2 * r * (i + .5) / nf + Math.sin(a * .13 + i * 2 + q) * z; d += `<circle cx="${f(x0 + a)}" cy="${f(b)}" r="7" fill="url(#${p}e)" stroke="#0b1f47" stroke-width=".8"/><path d="M${f(x0 + a - 3.2)} ${f(b)}h6.4" stroke="#fff" stroke-width="1.8"/>`; }
-      let h = base(p) + fil(p, m, x0, l, y, r, {dins: d + '</g>', s: 1});
-      h += `<path d="M${x0} ${y + r + 18}v12M${x1} ${y + r + 18}v12M${x0 + 4} ${y + r + 24}H${x1 - 4}" stroke="#1a1a1a" stroke-width="2"/><path d="M${x0 + 1} ${y + r + 24}l9 -5v10zM${x1 - 1} ${y + r + 24}l-9 -5v10z"/>` + T(x0 + l / 2, y + r + 46, `L = ${L} m`, {fs: 15}) + T(x0 - 14, y - r - 14, `S = ${n(SEC[k])} mm²`, {fs: 15, a: 'start', c: '#cc0000'}) + T(424, 30, `${MAT[m][0]}: ρ = ${n(MAT[m][1], 3)}`, {fs: 15, a: 'end', c: '#7a4a10'});
+      const p = 're', {l, r} = mida(), x0 = 32, y = 104, x1 = x0 + l, e = Math.max(5, r * .42), g = r + 5 + r * .16, xf = x1 - Math.min(44, l * .24), at = ATO[m], z = Math.min(5, MAT[m][3] * .16);
+      let h = base(p) + '<defs>' + gr('reA', 0, [[0, at[0]], [1, at[1]]], bola) + gr('reN', 0, [[0, '#cfe3ea'], [1, '#4c6672']], bola) + gr('reFu', 1, [[0, PELL.verm[0]], [.28, PELL.verm[2]], [.55, PELL.verm[1]], [1, PELL.verm[0]]]) + gr('reX', 0, [[0, '#fff6c9', 1], [.4, '#ffc83d', .8], [1, '#ff8a00', 0]], 'cx=".5" cy=".5" r=".5"') + `</defs><rect y="196" width="440" height="24" fill="url(#${p}fus)"/>` + ombra(f((x0 + x1) / 2), 200, f(l / 2), 4);
+      h += `<path d="M${f(xf)} ${f(y - g)}H${f(x1)}A${f(g * .42)} ${f(g)} 0 0 1 ${f(x1)} ${f(y + g)}H${f(xf)}Z" fill="url(#reFu)" stroke="#5e0a0a"/><path d="M${f(xf + e * .6)} ${f(y - g * .62)}H${f(x1 + e * .5)}" stroke="#fff" stroke-width="${f(g * .13)}" opacity=".5"/><ellipse cx="${f(xf)}" cy="${y}" rx="${f(g * .42)}" ry="${f(g)}" fill="#ee6a5e" stroke="#5e0a0a"/>`;
+      const forma = `M${x0} ${f(y - r)}H${f(xf)}A${f(e)} ${f(r)} 0 0 1 ${f(xf)} ${f(y + r)}H${x0}Z`;
+      h += `<path d="${forma}" fill="url(#${p}${MAT[m][2]})" stroke="#2b1a10" stroke-opacity=".5"/><clipPath id="reC"><path d="${forma}"/></clipPath><g clip-path="url(#reC)"><rect x="${x0}" y="${f(y - r * .86)}" width="${f(xf - x0 + e)}" height="${f(r * 1.72)}" fill="#2b1a10" opacity=".34"/>`;
+      /* xarxa d'àtoms: ordenada als metalls purs, desordenada al nicrom */
+      const nr = Math.max(1, Math.round(r * 1.7 / 19)), pas = 25, na = Math.ceil((xf - x0 + e) / pas) + 1, yr = i => y - r * .86 + r * 1.72 * (i + .5) / nr, des = m === 'nicrom' ? 5 : 0, xoc = [];
+      for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const w = PED[(i * 17 + j * 7) % 60], a = x0 + 12 + j * pas + (i % 2) * pas / 2 + (w[0] - .5) * des * 2 + Math.sin(t * 11 + i * 3 + j * 5) * z * .3, b = yr(i) + (w[1] - .5) * des + Math.cos(t * 13 + i * 5 + j * 2) * z * .3; h += `<circle cx="${f(a)}" cy="${f(b)}" r="${f(at[2] * (des ? w[2] : 1))}" fill="url(#${des && (i + j) % 3 === 0 ? 'reN' : 'reA'})" stroke="#1d120a" stroke-opacity=".5" stroke-width=".7"/>`; }
+      const ny = nr + 1, ne = Math.ceil(l / 58) + 1;
+      for (let i = 0; i < ny; i++) for (let q = 0; q < ne; q++) { const a = x0 + ((q * 58 + i * 23 + x) % (ne * 58)) - 14, u = (ny === 1 ? 0 : i / (ny - 1) * 2 - 1) * r * .7, s = Math.sin(a * .125 + i * 2 + q), b = y + u + s * z; if (z > .9 && Math.abs(s) > .93 && a > x0 && (i * 3 + q) % 2 === 0) xoc.push([a, b + Math.sign(s) * 6]); h += `<path d="M${f(a - 22)} ${f(b - Math.cos(a * .125 + i * 2 + q) * z * .8)}L${f(a - 6)} ${f(b)}" stroke="#9cc7ff" stroke-width="3" stroke-opacity=".45" stroke-linecap="round"/><circle cx="${f(a)}" cy="${f(b)}" r="6" fill="url(#${p}e)" stroke="#0b1f47" stroke-width=".8"/><path d="M${f(a - 2.8)} ${f(b)}h5.600" stroke="#fff" stroke-width="1.600"/>`; }
+      xoc.forEach(([a, b]) => { h += `<circle cx="${f(a)}" cy="${f(b)}" r="${f(6 + z * 1.6)}" fill="url(#reX)"/>`; });
+      h += `</g><rect x="${x0}" y="${f(y - r + r * .1)}" width="${f(xf - x0)}" height="${f(Math.max(2, r * .13))}" fill="#fff" opacity=".6"/>`;
+      /* cara del tall */
+      h += `<ellipse cx="${x0}" cy="${y}" rx="${f(e)}" ry="${f(r)}" fill="url(#reA)" stroke="#cc0000" stroke-width="3"/><path d="M${f(x0 - e * .5)} ${f(y - r * .45)}A${f(e * .6)} ${f(r * .6)} 0 0 1 ${f(x0 + e * .3)} ${f(y - r * .55)}" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>`;
+      const yl = Math.max(y + g + 14, 164); h += `<path d="M${x0} ${f(yl - 6)}v12M${f(x1)} ${f(yl - 6)}v12M${x0 + 4} ${f(yl)}H${f(x1 - 4)}" stroke="#1a1a1a" stroke-width="2"/><path d="M${x0 + 1} ${f(yl)}l9 -5v10zM${f(x1 - 1)} ${f(yl)}l-9 -5v10z"/>` + T(f(x0 + l / 2), f(yl + 21), `L = ${L} m`, {fs: 15}) + T(12, 26, `S = ${n(SEC[k])} mm²`, {fs: 15, a: 'start', c: '#cc0000'}) + `<path d="M${x0} 33V${f(y - r - 4)}" stroke="#cc0000" stroke-width="1.500" stroke-dasharray="4 3"/>` + T(428, 26, `${MAT[m][0]}: ρ = ${n(MAT[m][1], 3)}`, {fs: 15, a: 'end', c: '#7a4a10'});
       E(h);
     }
     const N = v => n(v, 3).replace(',', '{,}'), pinta = () => { aigua(); corrent(); };
@@ -257,7 +308,7 @@
       const a = em(), b = er(), fi = hora >= 24; micro(); router(); $('#peH').textContent = hm();
       for (const [i, v] of [['m', a], ['r', b]]) { $('#peb' + i).style.width = f(v / .25 * 100) + '%'; $('#pev' + i).textContent = n(v, 2) + ' kWh'; }
       $('#peB').textContent = corre ? 'Passant el dia...' : fi ? 'Torna a començar' : 'Passa un dia'; $('#peB').disabled = corre;
-      const m = fi ? "Al final del dia, l'encaminador ha gastat <b>més energia</b>, tot i que té 80 vegades menys potència. La diferència és el <b>temps</b>." : corre && hora >= INI && hora < FI ? 'El microones està encès: en pocs minuts gasta <b>molta energia</b>.' : corre && hora < INI ? "L'encaminador gasta molt poc, però <b>no s'atura mai</b>." : corre ? "El microones ja està apagat, però l'encaminador <b>continua sumant</b>." : 'Qui creis que gastarà més energia en un dia?';
+      const m = fi ? "Al final del dia, el router ha gastat <b>més energia</b>, tot i que té 80 vegades menys potència. La diferència és el <b>temps</b>." : corre && hora >= INI && hora < FI ? 'El microones està encès: en pocs minuts gasta <b>molta energia</b>.' : corre && hora < INI ? "El router gasta molt poc, però <b>no s'atura mai</b>." : corre ? "El microones ja està apagat, però el router <b>continua sumant</b>." : 'Qui creis que gastarà més energia en un dia?';
       if ($('#peM').innerHTML !== m) $('#peM').innerHTML = m;
     }
     $('#peB').addEventListener('click', () => { hora = 0; corre = true; if (quiet) { hora = 24; corre = false; } posa(); });
