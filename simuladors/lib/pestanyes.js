@@ -17,6 +17,7 @@
 .ppn{padding:20px 0 0}.ppn[hidden]{display:none}
 .ppn>h4:first-child{position:relative;z-index:-1;height:1px;margin:0 0 -1px;overflow:hidden;opacity:0;scroll-margin-top:270px}
 .ppn>.psg{display:flex;margin:18px 0 0 auto;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:0;background:#fbe4e4;color:#900;font:300 16px var(--font);text-align:left;cursor:pointer}.psg b{font-weight:700}.psg:hover{background:#ae3232;color:#fff}.psg svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+@media screen and (min-width:701px) and (max-width:1200px){.ptl button{font-size:16px;padding:0 10px 11px}.ptl [aria-selected=true]{flex-grow:4;font-size:26px;padding:0 18px 36px}.ptl small{left:18px;right:10px;font-size:13.500px}}
 /* Al mòbil, cada concepte s'obre just davall de la seva foto */
 @media screen and (max-width:700px){.pst{display:flex;flex-direction:column;gap:6px}.ptl{display:contents}.ptl button{flex:none;width:100%;height:62px;order:var(--o)}.ptl small{left:16px;right:8px;bottom:12px;font-size:13px}.ptl [aria-selected=true]{padding:0 16px 32px}.ptl [aria-selected=true]{height:150px;font-size:25px;border-bottom:7px solid var(--s,#cc0000)}.ptl button:hover:not([aria-selected=true]){height:62px}.ppn{order:var(--o);padding:12px 0 18px}.ppn>h4:first-child{scroll-margin-top:230px}}
 @media(prefers-reduced-motion:reduce){.ptl *,.ptl button{transition:none!important}}
