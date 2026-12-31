@@ -68,14 +68,10 @@
         <g style="transform:translateY(${f(-y)}px);transition:transform .5s">${plat(160, blc(110, 212 - h0, 100, h0, '#434343', n(PT, 1) + ' W'))}</g><g style="transform:translateY(${f(y)}px);transition:transform .5s">${plat(660, blc(610, 212 - h2, 100, h2, '#c96a00', n(P2, 1) + ' W') + blc(610, 212 - h2 - h1, 100, h1, '#2f75b5', n(P1, 1) + ' W'))}</g>
         <g style="transform:rotate(${f(a)}deg);transform-origin:410px 74px;transition:transform .5s"><path d="M160 74Q410 34 660 74Q410 58 160 74Z" fill="url(#baT)" stroke="#7a5a00" stroke-width="2"/><path d="M405 70h10l-5 54z" fill="#990000"/></g><circle cx="410" cy="66" r="13" fill="#f0b400" stroke="#7a5a00" stroke-width="2"/>
         <text x="160" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">Dona la pila</text><text x="660" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">Gasten R₁ i R₂</text>`;
-      const b = (v, t, c = '') => `<span class="${c}"><b>${v}</b>${t}</span>`, o = s => `<i>${s}</i>`;
-      const I1 = par ? V / R1 : IT, I2 = par ? V / R2 : IT, V1 = I1 * R1, V2 = I2 * R2;
-      $('.bop').innerHTML = `<div class="ops" style="--c:#434343">${b('Pila', 'P = V · I')}${o('→')}${b(n(V) + ' V', 'V')}${o('×')}${b(n(IT, 2) + ' A', 'I')}${o('=')}${b(n(PT, 1) + ' W', '', 'r')}</div><div class="ops" style="--c:#2f75b5">${b('R₁', n(R1) + ' Ω')}${o('→')}${b(n(V1, 1) + ' V', 'V₁')}${o('×')}${b(n(I1, 2) + ' A', 'I₁')}${o('=')}${b(n(P1, 1) + ' W', '', 'r')}</div><div class="ops" style="--c:#c96a00">${b('R₂', n(R2) + ' Ω')}${o('→')}${b(n(V2, 1) + ' V', 'V₂')}${o('×')}${b(n(I2, 2) + ' A', 'I₂')}${o('=')}${b(n(P2, 1) + ' W', err ? 'error' : '', 'r')}</div>`;
-      const d = $('.bdi'); d.className = 'bdi ' + (err ? 'ko' : 'ok'); d.innerHTML = err ? `<b>${n(P1, 1)} + ${n(P2, 1)} = ${n(S, 1)} W</b>, i la pila en dona ${n(PT, 1)}. La balança s'inclina: <b>hi ha algun error</b> i s'han de repassar els càlculs.` : `<b>${n(P1, 1)} + ${n(P2, 1)} = ${n(PT, 1)} W</b>, igual que la pila. La balança està equilibrada: <b>el circuit està ben resolt</b>.`;
-      $('.o1').textContent = R1 + ' Ω'; $('.o2').textContent = R2 + ' Ω'; B.querySelectorAll('[data-t]').forEach(e => e.setAttribute('aria-pressed', (e.dataset.t === 'p') === par)); B.querySelector('[data-err]').setAttribute('aria-pressed', err);
+      const d = $('.bdi'); d.className = 'bdi ' + (err ? 'ko' : 'ok'); d.innerHTML = err ? `<b>${n(P1, 1)} + ${n(P2, 1)} = ${n(S, 1)} W</b>, i la pila en dona ${n(PT, 1)}. <b>Hi ha algun error</b>.` : `<b>${n(P1, 1)} + ${n(P2, 1)} = ${n(PT, 1)} W</b>, igual que la pila. <b>Està ben resolt</b>.`;
+      B.querySelector('[data-err]').setAttribute('aria-pressed', err);
     }
-    B.addEventListener('input', e => { if (e.target.dataset.r === '1') R1 = +e.target.value; if (e.target.dataset.r === '2') R2 = +e.target.value; pinta(); });
-    B.addEventListener('click', e => { const t = e.target.closest('[data-t]'); if (t) { par = t.dataset.t === 'p'; pinta(); } if (e.target.closest('[data-err]')) { err = !err; pinta(); } });
+    B.addEventListener('click', e => { if (e.target.closest('[data-err]')) { err = !err; pinta(); } });
     pinta();
   }
 
@@ -96,6 +92,7 @@
   /* ================= Exemples resolts: circuit i taula a l'esquerra, càlcul a la dreta ================= */
   const K = ['#2f75b5', '#c96a00', '#6a4fa0', '#38761d'], X = '#0b6b5f', PIL = '#434343', sb = t => t.replace(/_(\w+)/g, '<sub>$1</sub>');
   const ops = (t, c = PIL) => `<div class="ops" style="--c:${c}">${t.split(/ ([=×+÷]) /).map((q, i, a) => i % 2 ? `<i>${q}</i>` : (([v, u = '']) => `<span class="${i === a.length - 1 && i ? 'r' : ''}"><b>${sb(v)}</b><small>${sb(u.replace(/~/g, '\u00a0'))}</small></span>`)(q.split('|'))).join('')}</div>`;
+  window.EINES.ops = ops;
   const RR = (i, r, o = {}) => Object.assign({r, n: 'R_' + i, c: K[i - 1]}, o), G = (n, r, o = {}) => Object.assign({r, n: 'R_' + n, c: '#434343'}, o);
   const EX = {
     exS: {V: 12, R: [10, 20, 30], P: [
@@ -139,6 +136,23 @@
     L.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { const k = +b.dataset.d; posa(a + k); const q = L.querySelector(`[data-d="${k}"]`); (q.disabled ? L.querySelector(`[data-d="${-k}"]`) : q).focus({preventScroll: true}); } });
     posa(0);
   });
+
+  /* ================= Taula resum: sèrie i paral·lel ================= */
+  const Z = D.querySelector('#resSP');
+  if (Z) {
+    const ic = {c: '<path d="M4 12h7M29 12h7M4 30h32M4 12v18M36 12v18"/><rect x="11" y="7" width="18" height="10"/>', f: '<path d="M14 26c0-4-5-6-5-12a11 11 0 0 1 22 0c0 6-5 8-5 12zM15 31h10M17 35h6"/><path d="M8 4l24 32" stroke="#cc0000"/>', v: '<rect x="11" y="8" width="18" height="28" rx="2"/><path d="M16 4h8v4h-8zM20 15v8M16 19h8M16 30h8"/>', i: '<path d="M4 20h28M23 10l10 10-10 10"/>', r: '<path d="M2 20h7M31 20h7"/><rect x="9" y="13" width="22" height="14"/>'};
+    const rh = (k, t) => `<div class="rh"><svg viewBox="0 0 40 40" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[k]}</svg>${t}</div>`;
+    const b = (t, l, m) => { const q = l.reduce((a, [v]) => a + v, 0); return `<div class="vb"><span>${t}</span><p>${l.map(([v, u, c]) => `<i style="flex:${v / m} 0 0;background:${c}">${u}</i>`).join('')}${q < m - .001 ? `<i class="bu" style="flex:${1 - q / m} 0 0"></i>` : ''}</p></div>`; };
+    const bo = (x, on, fosa) => (on ? `<circle cx="${x}" cy="33" r="29" fill="#ffd94d" opacity=".45"/>` : '') + `<path d="M${x - 7} 49C${x - 7} 41 ${x - 17} 39 ${x - 17} 27A17 17 0 0 1 ${x + 17} 27C${x + 17} 39 ${x + 7} 41 ${x + 7} 49Z" fill="${on ? '#fff3b0' : '#dfe5e9'}" stroke="#5b656d" stroke-width="2"/><path d="M${x - 6} 53h12M${x - 5} 58h10" stroke="#5b656d" stroke-width="3.500"/>` + (fosa ? `<path d="M${x - 15} 12l30 32M${x + 15} 12l-30 32" stroke="#cc0000" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${x - 6} 34l3-6 3 6 3-6 3 6" fill="none" stroke="${on ? '#e69500' : '#8b969e'}" stroke-width="2.500"/>`);
+    const fos = on => `<svg class="fos" viewBox="0 0 220 66" aria-hidden="true">${bo(40, on)}${bo(110, 0, 1)}${bo(180, on)}</svg>`, F = t => `<div class="vf">${tex(t)}</div>`, K3 = v => CB.map(c => [v[0], v[1], c]);
+    const esq = p => `<svg class="esqp" data-esq="${p}" viewBox="0 0 330 196" aria-hidden="true"></svg>`;
+    Z.innerHTML = `<div class="h0"></div><div class="hs">En sèrie</div><div class="hp">En paral·lel</div>`
+      + rh('c', 'Camí del corrent') + `<div class="cs">${esq('s')}<p><b>Un de sol</b> per a tots</p></div><div class="cp">${esq('p')}<p><b>Un per a cada</b> receptor</p></div>`
+      + rh('f', 'Si una es fon') + `<div class="cs">${fos(0)}<p>S'apaguen <b>totes</b></p></div><div class="cp">${fos(1)}<p>Les altres <b>continuen</b></p></div>`
+      + rh('v', 'Tensió') + `<div class="cs"><p><b>Es reparteix</b></p>${b('Pila', [[9, '9 V', '#434343']], 9)}${b('Bombetes', K3([3, '3 V']), 9)}${F('V_T=V_1+V_2+V_3')}</div><div class="cp"><p>És <b>la mateixa</b></p>${b('Pila', [[9, '9 V', '#434343']], 9)}${CB.map((c, i) => b('R' + '₁₂₃'[i], [[9, '9 V', c]], 9)).join('')}${F('V_T=V_1=V_2=V_3')}</div>`
+      + rh('i', 'Intensitat') + `<div class="cs"><p>És <b>la mateixa</b></p>${b('Pila', [[.3, '0,3 A', '#434343']], .9)}${CB.map((c, i) => b('R' + '₁₂₃'[i], [[.3, '0,3 A', c]], .9)).join('')}${F('I_T=I_1=I_2=I_3')}</div><div class="cp"><p><b>Es reparteix</b></p>${b('Pila', [[2.7, '2,7 A', '#434343']], 2.7)}${b('Bombetes', K3([.9, '0,9 A']), 2.7)}${F('I_T=I_1+I_2+I_3')}</div>`
+      + rh('r', 'Resistència equivalent') + `<div class="cs"><p>Més <b>gran</b> que la més gran</p>${b('Cada una', [[10, '10 Ω', CB[0]]], 30)}${b('Totes', [[30, '30 Ω', '#434343']], 30)}${F('R_{eq}=R_1+R_2+R_3')}</div><div class="cp"><p>Més <b>petita</b> que la més petita</p>${b('Cada una', [[10, '10 Ω', CB[0]]], 30)}${b('Totes', [[3.33, '', '#434343']], 30).replace('class="bu" style="', 'class="bu" style="color:#1a1a1a;justify-content:start;padding-left:6px;').replace(/(padding-left:6px;[^>]*>)/, '$13,33 Ω')}${F('\\dfrac{1}{R_{eq}}=\\dfrac{1}{R_1}+\\dfrac{1}{R_2}+\\dfrac{1}{R_3}')}</div>`;
+  }
 
   /* ================= Esquemes amb el corrent en moviment ================= */
   D.querySelectorAll('svg[data-esq]').forEach(s => {
