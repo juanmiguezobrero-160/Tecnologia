@@ -427,7 +427,8 @@
       (niv ? `<div class="ap-niv">${niv.map((n, i) => `<div><b>${n}</b><p>${f[3][i]}</p></div>`).join('')}</div>` : `<ul class="ap-ind">${f[3].map(x => `<li>${x}</li>`).join('')}</ul>`) + '</details>';
     const rubrica = a => { const r = R[a[4].rub]; if (!r) return ''; return `<h5>Què es valora?</h5><p class="ap-aj">${r.niv ? 'Obre cada ítem per veure què es demana a cada nivell.' : "Cada ítem té 5 indicadors. Si n'hi ha 5 de ben fets, té el 100 % dels punts; si n'hi ha 4, el 80 %; 3, el 60 %; 2, el 50 %; i 1, el 30 %."}</p>${r.files.map(f => item(f, r.niv)).join('')}`; };
     const url = 'https://docs.google.com/document/d/';
-    caixa.innerHTML = `<h3 class="sub">Com es calcula la nota?</h3>
+    const curr = caixa.dataset.nomes === 'curriculum', dib = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    caixa.innerHTML = (curr ? '' : `<h3 class="sub">Com es calcula la nota?</h3>
       <p class="txt">La nota surt de ${['', 'una', 'dues', 'tres', 'quatre', 'cinc'][A.length]} parts.</p>
       <div class="ap-tot">${A.map((a, i) => `<a href="#ap-${i}" class="ap-s${i}" style="flex:${a[4].pes}"><span>${ic(a[4].ico)}</span><b>${a[4].pes} %</b><em>${a[0]}</em></a>`).join('')}</div>
       <div class="ap-qui" aria-hidden="true"><span style="flex:${per('En equip')}">${ic('👥')}Nota d'equip: ${per('En equip')} %</span><span style="flex:${per('Individual')}">${ic('👤')}Nota individual: ${per('Individual')} %</span></div>
@@ -436,16 +437,16 @@
         <div class="ap-cos"><p>${a[4].fas}</p><p><b>T'hi ajuda:</b> ${a[4].mira.split(' ').map(v => `<a href="#${v}">${(document.querySelector(`.nav a[data-v=${v}]`)?.textContent || v.slice(1)).trim().replace(/^(\d)\s*/, '$1. ')}</a>`).join(', ')}.</p>${rubrica(a)}
         ${a[4].doc ? `<div class="fila"><a class="boto prim" target="_blank" rel="noopener" href="${url}${a[4].doc}/view">Obre la rúbrica</a><a class="boto" target="_blank" rel="noopener" href="${url}${a[4].doc}/export?format=pdf">PDF</a></div>` : ''}</div></details>`).join('')}
       ${av.nota ? `<p class="callout">${av.nota}</p>` : ''}
-      <h3 class="sub">Concreció curricular</h3>
-      <details class="ap-part"><summary><span class="ap-ico">${ic('🎯')}</span><span class="ap-t"><b>Criteris d'avaluació</b><small>${u.ca.map(c => 'CA ' + c).join('; ')}</small></span>${fletxa}</summary>
-        <div class="ap-cos ap-ca">${u.ca.map(c => `<div><b class="av-ca">CA ${c}</b><p>${av.dem[c]}</p><div class="ap-amb">${A.map((a, i) => a[3].split(' ').includes(c) ? `<a href="#ap-${i}">${ic(a[4].ico)}${a[0]}</a>` : '').join('')}</div><details><summary>Text oficial</summary><p>${CA[c]}</p></details></div>`).join('')}</div></details>
-      <details class="ap-part"><summary><span class="ap-ico">${ic('🧩')}</span><span class="ap-t"><b>Sabers bàsics</b><small>${Object.keys(u.sb).map(c => 'SB.' + c).join('; ')}</small></span>${fletxa}</summary>
+      <h3 class="sub">Concreció curricular</h3>`) + `
+      <details class="ap-part"><summary><span class="ap-ico">${curr ? dib('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>') : ic('🎯')}</span><span class="ap-t"><b>Criteris d'avaluació</b><small>${u.ca.map(c => 'CA ' + c).join('; ')}</small></span>${fletxa}</summary>
+        <div class="ap-cos ap-ca">${u.ca.map(c => `<div><b class="av-ca">CA ${c}</b><p>${av.dem[c]}</p><div class="ap-amb">${A.map((a, i) => a[3].split(' ').includes(c) ? `<a href="#ap-${i}">${curr ? '' : ic(a[4].ico)}${a[0]}</a>` : '').join('')}</div><details><summary>Text oficial</summary><p>${CA[c]}</p></details></div>`).join('')}</div></details>
+      <details class="ap-part"><summary><span class="ap-ico">${curr ? dib('<path d="M4 5h6c1.200 0 2 .8 2 2v13c0-1.200-.8-2-2-2H4zM20 5h-6c-1.200 0-2 .8-2 2v13c0-1.200.8-2 2-2h6z"/>') : ic('🧩')}</span><span class="ap-t"><b>Sabers bàsics</b><small>${Object.keys(u.sb).map(c => 'SB.' + c).join('; ')}</small></span>${fletxa}</summary>
         <div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div></details>
       <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
     /* Els enllaços de la barra i dels criteris obrin la part sense canviar d'apartat */
     caixa.addEventListener('click', e => {
       const l = e.target.closest('a[href^="#ap-"]'); if (!l) return;
-      e.preventDefault(); const d = caixa.querySelector(l.getAttribute('href')); d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary').focus({preventScroll: true});
+      e.preventDefault(); const d = document.querySelector(l.getAttribute('href')); if ('open' in d) d.open = true; d.scrollIntoView({block: 'start'}); d.querySelector('summary, button, a').focus({preventScroll: true});
     });
   }
   /* Si l'únic saber d'un bloc té el mateix text que el títol del bloc, només s'escriu una vegada */
