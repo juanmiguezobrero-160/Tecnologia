@@ -77,7 +77,14 @@
     '.pc-btn:hover{background:var(--pc-c);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}' +
     '.pc-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}' +
     '.pc-btn:focus-visible{outline:3px solid var(--pc-c);outline-offset:3px}' +
-    '@media (max-width:560px){.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
+    '.pc-casa{display:inline-flex;align-items:center;gap:9px;min-height:44px;box-sizing:border-box;padding:0 15px 0 11px;border:2px solid #000;background:#fff;color:#1f1f1f;text-decoration:none;white-space:nowrap;font:300 17px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;transition:color .15s,background .15s,border-color .15s}' +
+    '.pc-casa b{font-weight:700}.pc-casa svg{display:block;flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.pc-casa:hover,.pc-casa:focus-visible{color:var(--pc-c);background:var(--pc-t);border-color:var(--pc-c)}.pc-casa:focus-visible{outline:3px solid var(--pc-c);outline-offset:2px}' +
+    /* La teulada fa un botet i la porta s'obre */
+    '.pc-casa svg{overflow:visible}.pc-casa .teu{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.pc-casa .porta{transform-origin:9.500px 17.500px;transition:transform .4s cubic-bezier(.4,0,.2,1)}' +
+    '.pc-casa:hover .teu,.pc-casa:focus-visible .teu{transform:translateY(-2.500px)}.pc-casa:hover .porta,.pc-casa:focus-visible .porta{transform:scaleX(0)}' +
+    '@media (prefers-reduced-motion:reduce){.pc-casa .teu,.pc-casa .porta{transition:none}}' +
+    '@media (max-width:560px){.pc-casa{font-size:15px;gap:7px;min-height:40px;padding:0 10px 0 8px}.pc-btn{font-size:13px;min-height:34px;padding:4px 10px 4px 6px}.pc-btn .pc-emo{width:22px;height:22px;font-size:13px}}' +
     '@media print{.pc-barra,.pc-sola{display:none!important}}' +
     ':fullscreen{background:#fff;overflow:auto}';
   doc.head.appendChild(css);
@@ -102,6 +109,10 @@
     barra.style.setProperty('--pc-t', t);
 
     var inici = boto('a', '🏠', 'Inici');
+    if (nomesInici) { /* A les unitats, icona de línia com les de la portada */
+      inici.className = 'pc-casa';
+      inici.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="teu" d="M2.500 11.500 12 3l9.500 8.500"/><path d="M5 9.500V21h14V9.500"/><path d="M9.500 21v-7h5v7"/><g class="porta"><path d="M9.500 14h5v7h-5z" fill="currentColor"/></g></svg><span>Totes les <b>unitats</b></span>';
+    }
     inici.href = portal;
     inici.title = opcions.portal ? 'Torna a totes les unitats' : 'Torna a la pàgina inicial dels simuladors';
     inici.addEventListener('click', function () { if (esPantallaCompleta()) surt(); });
