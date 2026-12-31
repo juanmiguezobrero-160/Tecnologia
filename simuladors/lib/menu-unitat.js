@@ -197,6 +197,51 @@
     svg.innerHTML = escena(0); svg.escena = escena; requestAnimationFrame(pas);
   }
 
+  /* La carpeta grossa de Documents: s'inclina la tapa, en surten tres fulls un darrere l'altre i es torna a tancar */
+  document.querySelectorAll('#v-documents .ict svg').forEach(svg => {
+    const FI = 6800, N = v => v.toFixed(2), S = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); }, B = x => { x = Math.max(0, Math.min(1, x)); return x === 0 ? 0 : x === 1 ? 1 : 1 + 2.200 * (x - 1) ** 3 + 1.200 * (x - 1) ** 2; };
+    const p = (d, f, w = .5, c = '#6d0000') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`, g = '#a6a6a6';
+    const DINS = [p('M1.500 2.300H5.500', 'none', 1, '#cc0000') + p('M1.500 4.500H8.500M1.500 6.200H8.500M1.500 7.900H6', 'none', .6, g), p('M1.500 2.200H8.500V6.200H1.500z', '#cfe2f3', .35) + p('M1.700 6L4 3.800 5.500 5.200 6.500 4.300 8.300 6', '#8fb98a', .3) + p('M1.500 8H8.500', 'none', .6, g), p('M1.500 2H8.500V8.500H1.500zM1.500 4.200H8.500M1.500 6.400H8.500M5 2V8.500', 'none', .4, '#777') + p('M5.700 7.500H7.900', 'none', .9, '#cc0000')];
+    const escena = t => {
+      const tanca = S((t - 5000) / 800), o = S((t - 700) / 700) - tanca, sura = Math.sin(t / FI * 4 * Math.PI) * .2;
+      let h = `<ellipse cx="12" cy="21.600" rx="${N(9 + o)}" ry="1.100" fill="#000" opacity=".12" stroke="none"/>` + p('M2.600 20.500V6.400Q2.600 5.400 3.600 5.400H8.600L10.800 7.700H20.400Q21.400 7.700 21.400 8.700V20.500z', '#a81010');
+      [[2.700, -9], [11.300, 9], [7, 0]].forEach(([x, r], i) => { const q = B((t - 1150 - i * 380) / 750) - S((t - 4350 + i * 160) / 650), u = Math.max(0, q); h += `<g transform="translate(${N(x + (7 - x) * (1 - u) * .55)} ${N(9.300 - 6.600 * q)}) rotate(${N(r * u + Math.sin(t / 380 + i * 2) * u * .8)} 5 12)">${p('M0 0H7.600L10 2.400V10.800H0z', '#fff', .4)}${p('M7.600 0V2.400H10', '#e9e2d4', .35)}${DINS[i]}</g>`; });
+      const y = 9 + 4 * o, a = 2.600 - 1.700 * o, b = 24 - a;
+      h += p(`M3 20.500L${N(a)} ${N(y + .8)}Q${N(a - .1)} ${N(y)} ${N(a + .8)} ${N(y)}H${N(b - .8)}Q${N(b + .1)} ${N(y)} ${N(b)} ${N(y + .8)}L21 20.500z`, '#cc0000') + p(`M${N(7.500 - .6 * o)} ${N(12.400 + 2.700 * o)}H${N(16.500 + .6 * o)}`, 'none', 1.100, '#ffd34d') + p(`M9.500 ${N(15.200 + 1.700 * o)}H14.500`, 'none', .9, '#ffd34d');
+      return `<g transform="translate(0 ${N(sura)})">${h}</g>`;
+    };
+    svg.escena = escena; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { svg.innerHTML = escena(3600); return; }
+    let t0 = 0; const pas = ara => { if (!svg.getClientRects().length) { t0 = 0; setTimeout(() => requestAnimationFrame(pas), 300); return; } t0 = t0 || ara; svg.innerHTML = escena((ara - t0) % FI); requestAnimationFrame(pas); };
+    svg.innerHTML = escena(0); requestAnimationFrame(pas);
+  });
+
+  /* La rúbrica grossa d'Avaluació: el llapis marca tres criteris, cau la medalla i es torna a començar */
+  document.querySelectorAll('#v-avaluacio .ict svg').forEach(svg => {
+    const FI = 7400, N = v => v.toFixed(2), S = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, B = x => { x = Math.max(0, Math.min(1, x)); return x === 0 ? 0 : x === 1 ? 1 : 1 + 2.700 * (x - 1) ** 3 + 1.700 * (x - 1) ** 2; };
+    const p = (d, f, w = .5, c = '#6d0000') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`, Y = [8.600, 12.400, 16.200], M = (a, b, k) => a + (b - a) * k;
+    const vist = (y, k) => { const A = [5, y], C = [6, y + 1.200], D = [8.100, y - 1.600], q = k * 3.400; return q < 1.100 ? [[A, [M(A[0], C[0], q / 1.100), M(A[1], C[1], q / 1.100)]]] : [[A, C, [M(C[0], D[0], (q - 1.100) / 2.300), M(C[1], D[1], (q - 1.100) / 2.300)]]]; };
+    const estrella = (x, y, r) => 'M' + [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; return N(x + q * Math.cos(a)) + ' ' + N(y + q * Math.sin(a)); }).join('L') + 'z';
+    const escena = t => {
+      const buida = S((t - 6500) / 600), sura = Math.sin(t / FI * 4 * Math.PI) * .2, INI = 800, PAS = 950;
+      let h = '<ellipse cx="11.500" cy="22.400" rx="9" ry="1" fill="#000" opacity=".12" stroke="none"/>' + p('M3.600 3H17.400Q18.400 3 18.400 4V20.700Q18.400 21.700 17.400 21.700H3.600Q2.600 21.700 2.600 20.700V4Q2.600 3 3.600 3z', '#cc0000') + p('M4 5H17V20.300H4z', '#fff', .4) + p('M7.300 4.300V3Q7.300 2.300 8 2.300H9.200Q9.300 .8 10.500 .8 11.700 .8 11.800 2.300H13Q13.700 2.300 13.700 3V4.300Q13.700 5 13 5H8Q7.300 5 7.300 4.300z', '#d9d9d9', .45);
+      let lx = 21, ly = 6, la = 0;
+      Y.forEach((y, i) => {
+        const k = S((t - INI - i * PAS - 350) / 420), L = [5.200, 4, 4.700][i];
+        h += p(`M4.900 ${N(y - 1.300)}H7.500V${N(y + 1.300)}H4.900z`, k > .95 && buida < 1 ? '#d9ead3' : '#fff', .35, '#777') + p(`M9 ${y - .6}H${9 + L}M9 ${y + .9}H${N(9 + L * .7)}`, 'none', .65, '#a6a6a6');
+        if (k > 0 && buida < 1) h += `<g opacity="${N(1 - buida)}">${vist(y, k).map(P => p('M' + P.map(q => N(q[0]) + ' ' + N(q[1])).join('L'), 'none', .95, '#38761d')).join('')}</g>`;
+        const u = t - INI - i * PAS; if (u > 0) { const e = S(u / 350), P = vist(y, Math.max(.001, k))[0].slice(-1)[0], x0 = i ? 8.100 : 21, y0 = i ? Y[i - 1] - 1.600 : 6; lx = M(x0, P[0], e); ly = M(y0, P[1], e) - Math.sin(Math.min(1, u / 350) * Math.PI) * 1; la = e; }
+      });
+      const fora = S((t - INI - 3 * PAS) / 500); lx = M(lx, 24, fora); ly = M(ly, 0, fora);
+      const m = B((t - INI - 3 * PAS - 250) / 650) - S((t - 6400) / 450);
+      if (m > .02) { const r = Math.sin(t / 500) * 4; h += `<g transform="translate(17.300 16.700) rotate(${N(r)}) scale(${N(Math.max(0, m))})">${p('M-2.600 2.200L-4 7.200 -2.200 6.500 -1.100 8 .2 3.200zM2.600 2.200L4 7.200 2.200 6.500 1.100 8 -.2 3.200z', '#cc0000', .4)}${p('M0 -4.600A4.600 4.600 0 1 1 -.01 -4.600z', '#f1b400', .5)}${p('M0 -3.400A3.400 3.400 0 1 1 -.01 -3.400z', '#ffd34d', .3)}${p(estrella(0, .1, 2.500), '#fff', .35)}</g>`; }
+      const vis = Math.min(S((t - INI + 250) / 250), 1 - fora); if (vis > .01) h += `<g opacity="${N(vis)}" transform="translate(${N(lx)} ${N(ly)}) rotate(38)">${p('M0 0L-1.100 -2.400H1.100z', '#f0d2a0', .35)}${p('M-1.100 -2.400H1.100V-9H-1.100z', '#f1c232', .4)}${p('M-1.100 -9H1.100V-10.600Q0 -11.300 -1.100 -10.600z', '#e06666', .35)}${p('M0 0L-.45 -.95H.45z', '#333', .2, '#333')}</g>`;
+      return `<g transform="translate(.8 ${N(sura)})">${h}</g>`;
+    };
+    svg.escena = escena; if (matchMedia('(prefers-reduced-motion:reduce)').matches) { svg.innerHTML = escena(5600); return; }
+    let t0 = 0; const pas = ara => { if (!svg.getClientRects().length) { t0 = 0; setTimeout(() => requestAnimationFrame(pas), 300); return; } t0 = t0 || ara; svg.innerHTML = escena((ara - t0) % FI); requestAnimationFrame(pas); };
+    svg.innerHTML = escena(0); requestAnimationFrame(pas);
+  });
+
   /* El llibre del glossari: s'obre pel llom, passen tres fulles i queda obert. Cada full és una corba que gira de 0 a pi */
   document.querySelectorAll('.llib').forEach(g => {
     if (g.closest('.ict')) return llibre(g.ownerSVGElement);
