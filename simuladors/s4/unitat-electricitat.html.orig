@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UdP 2 - Electricitat i circuits elèctrics (S4)</title>
+<meta name="description" content="Unitat interactiva de 4t d'ESO: repàs d'electricitat i circuits elèctrics amb teoria, simuladors, exercicis per apartat, exercicis de repàs i activitats lliurables.">
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script src="../lib/katex/katex.min.js"></script>
+<link rel="stylesheet" href="../lib/disseny-base.css">
+<link rel="stylesheet" href="../lib/unitat.css">
+<link rel="stylesheet" id="aula-css" href="../lib/aula-s4.css?v=8">
+<style>
+/* ---------- Només d'aquesta unitat ---------- */
+.analog{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:14px;align-items:center;background:#fdf0f0;padding:10px;margin:0 0 12px}.analog img{width:100%;height:auto;display:block;background:#fff}
+.sfa{overflow-x:auto}.dies{display:none!important}
+/* Elements d'un circuit: el quadre de la presentació */
+.taula.simb{display:table;width:100%;font-size:16px;margin:0 0 18px}.taula.simb svg{border:0;background:none}.taula.simb thead th{background:#595959;color:#fff}.taula.simb .tip{width:25%;color:#000;text-align:left;vertical-align:middle;font-size:17px}.taula.simb .tip span{display:block;font-weight:300;font-size:15px;line-height:1.35;margin-top:3px}.taula.simb td{vertical-align:middle}.taula.simb .sim,.taula.simb .foto{background:#fff;text-align:center}.taula.simb .sim{width:130px}.taula.simb .foto{width:160px}.taula.simb .foto img{max-width:130px;max-height:60px;width:auto;height:auto;display:block;margin:0 auto}
+@media(max-width:700px){.taula.simb,.taula.simb tbody{display:block}.taula.simb thead{display:none}.taula.simb tr{display:grid;grid-template-columns:minmax(0,1fr) 78px 88px}.taula.simb .tip{grid-column:1/-1;width:auto}.taula.simb .sim,.taula.simb .foto{width:auto;display:grid;place-items:center;padding:4px}.taula.simb .sim svg{width:70px;height:40px}.taula.simb .foto img{max-width:78px;max-height:46px}}
+@media(max-width:760px){.dosimg .ifig>img:is([src$=".svg"],[src*="t-circuit"]){max-height:none!important;height:auto!important;object-fit:contain!important}.mgs{font-size:14px}.mgs :is(td,th){padding:5px 6px!important}.fxfac{overflow-x:auto}.fxfac>div[data-tex]{font-size:13px!important}}
+@media(max-width:700px){.taula.simb :is(.sim,.foto){height:auto!important;align-self:stretch}.taula.simb tr>td{box-sizing:border-box}}
+.fot{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:center;margin:16px 0}.fot .ifig img{aspect-ratio:3/2;object-fit:cover;max-height:none}.fot p:last-child{margin-bottom:0}@media(max-width:760px){.fot{grid-template-columns:minmax(0,1fr);gap:12px}}
+.lab .esc svg{max-height:230px}
+.viatge{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.viatge li{position:relative;margin:0;padding:12px;background:#fdf0f0;border-top:5px solid #cc0000;font-size:15px;line-height:1.35}.viatge li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:12px solid #434343;border-right:0}.viatge svg{display:block;width:34px;height:34px;margin-bottom:6px;fill:none;stroke:#cc0000;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.viatge b{display:block;font-size:16px;line-height:1.2}.viatge .v{display:block;margin:3px 0 5px;color:#990000;font-weight:700}.viatge p{margin:0}
+@media(max-width:900px){.viatge{grid-template-columns:minmax(0,1fr);gap:20px}.viatge li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;border-top:0;border-left:5px solid #cc0000}.viatge svg{grid-row:1/4}.viatge li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;margin:0 0 0 -9px;border:9px solid transparent;border-top:12px solid #434343;border-bottom:0}}
+.targ .cos ul.txt{margin:6px 0 8px;padding-left:20px;font-size:inherit}.targ .cos ul.txt li{margin:3px 0}.seg.seg.q4b{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;padding:2px;border:0;background:#000}.seg.seg.q4b button{border:0;margin:0}
+.apar h4 small{display:block;font-size:15px;font-weight:300;color:#000}.apar>svg{display:block;width:100%;height:auto;background:#fff;border-bottom:2px solid #000}.apar dl{margin:0}.apar dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 12px}.apar dl>div+div{border-top:1px solid #efcaca}.apar dt{font-weight:700;color:#990000;font-size:15px;line-height:1.4}.apar dd{margin:0;font-size:16px;line-height:1.4}
+.qreal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin:24px 0 40px}.qreal figure svg{display:block;width:100%;height:auto}.qreal>.ifig>img{max-height:none}.clq{display:grid;grid-template-columns:134px minmax(0,1fr);gap:12px;align-items:start;margin:20px 0 0;font-size:16px;line-height:1.45}.clq>b{padding:4px 8px;color:#fff;text-align:center;font-size:15px}
+@media(max-width:760px){.qreal{grid-template-columns:minmax(0,1fr)}.qreal>.ifig>img{max-height:420px;object-fit:cover}.clq{grid-template-columns:minmax(0,1fr);gap:5px}.clq>b{justify-self:start}}
+div.fx{width:fit-content;max-width:100%;box-sizing:border-box;border:0;padding:14px 20px;margin:16px 0 18px;gap:0 24px;flex-wrap:nowrap}div.fx>div[data-tex]{flex:none;font-size:22px}div.fx .katex-display{margin:0}div.fx .llegenda{border-left:2px solid #d6b656;padding:2px 0 2px 20px!important;font-size:16px;line-height:1.5}div.fx .llegenda .v{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+@media(max-width:600px){div.fx{padding:12px 14px;gap:0 14px}div.fx .llegenda{padding-left:14px!important;font-size:15px}div.fx>div[data-tex]{font-size:18px}div.fxfac{display:block}}
+div.fx:not(:has(.v)):has(.llegenda){display:block}div.fx:not(:has(.v)) .llegenda{border-left:0;border-top:2px solid #d6b656;margin-top:10px!important;padding:8px 0 0!important}
+.mesu{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center;margin:20px 0 24px;padding:14px 18px;background:#fff;border:2px solid #000}.mesu img{width:100%;height:130px;object-fit:contain}.mesu h4{margin:0 0 5px;font-size:18px;color:#990000}.mesu p{margin:0}@media(max-width:600px){.mesu{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px}.mesu img{height:100px}}
+.comp .targ{background:#fff}.comp .targ>svg{display:block;width:100%;height:auto}.comp .ara{margin:0;padding:7px 12px;min-height:48px;box-sizing:border-box;display:grid;place-items:center;text-align:center;font-size:16px;line-height:1.3;background:#cfe2f3;border-top:2px solid #000}.comp .avb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px;align-items:center}.comp .avb .lliscador{margin:0;font-size:17px}@media(max-width:760px){.comp .avb{grid-template-columns:minmax(0,1fr)}.comp .seg button{padding:0 9px}}
+.txt>[data-tex]{white-space:nowrap;display:inline-block}.ifig>img[src$="t-fil.svg"]{width:100%;height:auto!important;max-height:none!important;object-fit:contain!important}#v-a2 :is(.grid2,.fot,.dosimg){margin-top:20px;margin-bottom:22px}
+#v-a2 .full1>.grid2{margin:2px 0}.comp .avb.tres{grid-template-columns:minmax(0,1fr) auto minmax(200px,auto)}.comp .avb .passos{margin:0;min-height:58px;display:flex;align-items:center}.ohm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 18px}.ohm3>div{background:#fff2cc;padding:12px 14px;text-align:center}.ohm3 h4{margin:0 0 6px;padding:0 0 7px;border-bottom:2px solid #d6b656;font-size:16px}.ohm3 div[data-tex]{font-size:22px;min-height:62px;display:grid;place-items:center}.ohm3 .katex-display{margin:0}.rec3.ohmc{align-items:center;grid-template-columns:minmax(0,1fr) auto auto}.rec3 .passos{margin:0}.pie .cos{display:grid;grid-template-rows:auto auto 1fr;height:100%}.pie .targ{display:grid;grid-template-rows:auto 1fr}.pie div.fx{margin:12px 0;padding:14px;gap:0 14px}.pie .fx .llegenda{padding-left:14px!important}.pie .cos p{margin:0}
+.pev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}.pec p{margin:8px 0 0;text-align:center;font-size:17px}.pec b{font-variant-numeric:tabular-nums}.pev dl{margin:0;display:grid;gap:8px}.pev dl>div{display:grid;grid-template-columns:104px minmax(0,1fr) 86px;gap:10px;align-items:center}.pev dt{font-weight:700;font-size:16px}.pev dd{margin:0;height:26px;background:#fff;border:2px solid #000}.pev dd i{display:block;height:100%;background:#cc0000}.pev #pebr{background:#1c5fa8}.pev .v{height:auto;border:0;background:none;font-weight:700;font-variant-numeric:tabular-nums}#peM{margin:0;max-width:none;background:#cfe2f3;font-size:16px;min-height:44px;display:flow-root}
+.op3{display:flex;align-items:stretch;gap:10px;margin:12px 0}.op3 span{flex:1;background:#fdf0f0;border-top:4px solid #cc0000;padding:8px 6px;text-align:center;font-size:15px}.op3 b{display:block;font-size:21px}.op3 i{align-self:center;font:700 24px Inter,Arial,sans-serif}.op3 .r{background:#fff2cc;border-color:#d6b656}
+@media(max-width:700px){.ohm3{gap:6px}.ohm3>div{padding:9px 5px}.ohm3 h4{font-size:13.5px}.ohm3 div[data-tex]{font-size:17px}.pev{grid-template-columns:minmax(0,1fr)}.pev dl>div{grid-template-columns:98px minmax(0,1fr) 72px;gap:6px}.pev dt,.pev .v{font-size:15px}.op3{gap:5px}.op3 b{font-size:17px}}
+.facs .targ>svg{display:block;width:100%;height:auto;border-bottom:2px solid #000}.facs{margin:18px 0 22px}.rec3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px 24px;align-items:start}.rec3 .lliscador{margin:0;font-size:17px}.rec3 .et{display:block;margin-bottom:5px;font-size:17px}.recr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}.recr .passos{margin:0}.mesr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:15px}.mesr>div{height:24px;background:#fff;border:2px solid #000}.mesr i{display:block;height:100%;background:linear-gradient(90deg,#6aa84f,#f1c232,#cc0000);background-size:100% 100%;transition:width .25s}#reM{margin:0;max-width:none;background:#cfe2f3;font-size:16px}
+@media(max-width:900px){.comp .avb.tres,.rec3,.rec3.ohmc,.recr{grid-template-columns:minmax(0,1fr)}.rec3 .seg button{padding:0 9px}}
+/* Lliurables i avaluació */
+#v-lliurables .dcs.prt>section h4 small{background:#fff;padding:3px 8px}.dcs .lliu:not(.boll)::before{display:none}
+.dcs>section h4:not(:has(img)){background:#990000}.dcs>section h4:not(:has(img))::after{display:none}.dcs>section .punts{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.punts li{margin:0;padding:4px 10px;background:#fff;border:1px solid #e0b4b4;font-size:15px}
+.cc2{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px}.cc2 img{width:100%;height:110px;object-fit:contain}.cc2 p{margin:0;font-size:16px;line-height:1.42}
+.pes4.p721 .ind a+a{background:#5c5c5c}.pes4.p721 .ind a{background:#434343}@media(max-width:700px){.pes4.p721>div{flex:none!important}}
+.carac{margin-bottom:20px}@media(min-width:701px){.fiab.carac{grid-template-columns:repeat(3,minmax(0,1fr))}}.exn.q4{grid-template-columns:repeat(4,minmax(0,1fr))}.exn.q4 p{margin:0;font-size:15px;line-height:1.35}@media(max-width:900px){.exn.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#labCA .targ{background:#fff}#labCA .targ>svg.esf{max-height:none;padding:0}#labCA .targ .cos{border-top:0}#labCA .ara{margin:0;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:17px;background:#cfe2f3;border-block:2px solid #000}#labCA .ara::after{content:"→";font-size:22px;line-height:1;font-weight:700}#labCA .ara.e{background:#fce5cd}#labCA .ara.e::after{content:"←"}#labCA .ara.z{background:#eee}#labCA .ara.z::after{content:"↔"}.cabar{display:flex;align-items:center;gap:12px}.cabar .seg{flex:none}.cabar p{font-size:15px;line-height:1.4}@media(max-width:700px){.cabar{display:grid;gap:10px}}
+/* Simuladors del portal, amb la franja comuna */
+.sims{border:0;background:none;margin:22px 0 6px}.sims>h3{background:none;color:#000;border:0;padding:0;font-size:21px}.sims>h3 svg{display:none}.sims .llista{padding:12px 0 0;gap:18px}.full1.simk{display:block;margin:0 7px 14px 0}.simk .simc{display:grid;grid-template-columns:150px minmax(0,1fr);background:#fff}.full1.simk>.tsim{margin-bottom:12px}.simk .simc .cs{padding:8px 10px}.simk .simc p{font-size:15px}.simk .marc{margin:12px -14px -14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sim" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="23" rx="2" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M14 34h12M20 28v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 20h5l3-8 4 12 3-8 2 4h7" fill="none" stroke="#cc0000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<main class="full">
+<p class="rotol"><b>Tecnologia</b> 4t d'ESO</p>
+<table class="cap capu"><tr><td class="lbl">Unitat interactiva</td><td class="strong">UdP 2 - Electricitat i circuits elèctrics</td></tr></table>
+
+<nav class="nav" aria-label="Parts de la unitat"><ul>
+  <li><a href="#inici" data-v="inici">Portada</a></li>
+  <li><a href="#a1" data-v="a1"><b class="nn">1</b> Circuits</a></li>
+  <li><a href="#a2" data-v="a2"><b class="nn">2</b> Magnituds elèctriques</a></li>
+  <li><a href="#a3" data-v="a3"><b class="nn">3</b> Factura de la llum</a></li>
+  <li><a href="#a4" data-v="a4"><b class="nn">4</b> Resoldre circuits</a></li>
+  <li><a href="#mes" data-v="mes"><span class="emo ic" aria-hidden="true"><span class="emoc">🚀</span></span> Per anar més enllà</a></li>
+  <li class="sep"><a href="#repas" data-v="repas"><span class="emo ic" aria-hidden="true"><span class="emoc">🔁</span></span> Exercicis de repàs</a></li>
+  <li><a href="#documents" data-v="documents"><span class="emo ic" aria-hidden="true"><span class="emoc">📁</span></span> Documents</a></li>
+  <li><a href="#lliurables" data-v="lliurables"><span class="emo ic" aria-hidden="true"><span class="emoc">📩</span></span> Activitats lliurables</a></li>
+  <li><a href="#avaluacio" data-v="avaluacio"><span class="emo ic" aria-hidden="true"><span class="emoc">📊</span></span> Avaluació i qualificació</a></li>
+</ul></nav>
+
+<!-- ================= INICI ================= -->
+<section class="vista" id="v-inici" data-vista="inici">
+  <div class="portada">
+    <div>
+      <h2 class="sec"><b>Electricitat</b> i circuits elèctrics</h2>
+      <p class="callout"><strong>Què passa dins un circuit quan pitjam un interruptor?</strong></p>
+      <p>En aquesta unitat recordarem l'<b>electricitat de 3r d'ESO</b>: com funciona un circuit, quines <b>magnituds</b> hi intervenen i com es relacionen amb la <b>llei d'Ohm</b>.</p>
+      <p>Després ho aplicarem a casa: calcularem la <b>potència</b> i l'<b>energia</b> que gasten els aparells i entendrem la <b>factura de la llum</b>.</p>
+      <p>Finalment, resoldrem circuits en <b>sèrie</b>, en <b>paral·lel</b> i <b>mixtos</b>. Tot això ens farà falta a la unitat següent, la d'electrònica.</p>
+      <div class="fila"><a class="boto prim" href="#a1">📘 Comença per l'apartat 1</a></div>
+    </div>
+    <img fetchpriority="high" srcset="../../unitats/img/petites/unitat-electricitat.webp 420w, unitat-electricitat/cap-inici.webp 1280w" sizes="(max-width: 700px) 95vw, 65vw" src="unitat-electricitat/cap-inici.jpg" alt="Bombeta amb el filament encès sobre un fons blau fosc (imatge creada amb IA)" width="1586" height="992">
+  </div>
+
+  <h3 class="sub">Apartats de la unitat.</h3>
+  <p class="txt" style="max-width:none">La unitat té <b>quatre apartats</b>, amb la teoria, simuladors i exercicis amb el resultat. S'han de <b>seguir en ordre</b>, perquè cada un us prepara per al següent.</p>
+  <ol class="cami" id="cami"></ol>
+  <div class="finals">
+    <a class="final" href="#mes"><span class="emo" aria-hidden="true"><span class="emoc">🚀</span></span><span><b>Per anar més enllà</b>Les lleis de Kirchhoff: circuits amb dues piles.</span></a>
+    <a class="final" href="#repas"><span class="emo" aria-hidden="true"><span class="emoc">🔁</span></span><span><b>Exercicis de repàs</b>Per preparar la prova escrita, amb el resultat.</span></a>
+    <a class="final" href="#documents"><span class="emo" aria-hidden="true"><span class="emoc">📁</span></span><span><b>Documents</b>La teoria i els fulls d'exercicis.</span></a>
+    <a class="final" href="#lliurables"><span class="emo" aria-hidden="true"><span class="emoc">📩</span></span><span><b>Activitats lliurables</b>Què s'ha d'entregar i què s'hi demana.</span></a>
+    <a class="final" href="#avaluacio"><span class="emo" aria-hidden="true"><span class="emoc">📊</span></span><span><b>Avaluació i qualificació</b>Què s'avalua i quant val cada part.</span></a>
+  </div>
+  <p class="avis-ia">Aquesta unitat té imatges creades amb IA.</p>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="vista" id="v-a1" data-vista="a1" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">1.</span> <b>Fonaments</b> dels circuits elèctrics</h2><div class="dies" data-dies="2,3,4,5"></div></div>
+  <div class="tind"><a href="#a1-qu"><b>1.1</b>Què és un circuit?</a><a href="#a1-cc"><b>1.2</b>Corrent continu i altern</a><a href="#a1-pr"><b>1.3</b>Proteccions elèctriques</a></div>
+  <h3 class="sub" id="a1-qu"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">1.1.</span> <span class="st">Què és un circuit elèctric?</span></h3>
+  <div class="dosimg">
+    <div>
+      <p class="def">Un <b>circuit elèctric</b> és un <b>camí tancat</b> format per elements connectats entre si, per on circula el <b>corrent elèctric</b>.</p>
+      <p class="txt">El <b>corrent elèctric</b> és el moviment ordenat de càrregues elèctriques. En els cables, que solen ser de coure, aquestes càrregues són els <b>electrons</b>. La <b>pila</b> els dona energia i els fa circular. Quan travessen la <b>bombeta</b>, aquesta energia es transforma en <b>llum</b> i <b>calor</b>. Després, els electrons tornen a la pila i el recorregut torna a començar. Per tant, una bombeta <b>no gasta electrons</b>: en surten tants com n'hi entren. El que s'esgota és l'<b>energia de la pila</b>.</p>
+    </div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-circuit-corrent.png" alt="Circuit amb generador, element de control, receptor i conductor. Les fletxes del corrent surten del pol positiu de la pila i tornen al negatiu" width="628" height="398"><figcaption>El corrent va del pol positiu al negatiu, passant per la bombeta.</figcaption></figure>
+  </div>
+
+  <h4 class="sub s3" id="a1-el"><span class="sn">1.1.1.</span> <span class="st">Elements i símbols.</span></h4>
+  <p class="txt">Tots els circuits tenen, com a mínim, un <b>generador</b>, un <b>receptor</b> i uns <b>conductors</b> que els uneixen. A més, s'hi solen afegir elements de <b>control</b> i de <b>protecció</b>. Per dibuixar un circuit es fa un <b>esquema</b>, on cada element es representa amb un <b>símbol normalitzat</b>. Com que els símbols són iguals per a tothom, qualsevol persona pot entendre l'esquema i muntar el circuit.</p>
+  <div id="taulaSimb"></div>
+
+  <h4 class="sub s3" id="a1-ob"><span class="sn">1.1.2.</span> <span class="st">Circuit obert, tancat o en curtcircuit.</span></h4>
+  <p class="txt">Un circuit pot estar <b>obert</b>, <b>tancat</b> o en <b>curtcircuit</b>. Per entendre què passa en cada cas, s'han de recordar tres idees:</p>
+  <div class="fiab carac">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h16M15 5l4 4-4 4M21 17H5M9 13l-4 4 4 4"/></svg><h5>El sentit del corrent</h5><p>En els esquemes es dibuixa del <b>pol positiu al negatiu</b>. És un conveni: els electrons, en realitat, van en sentit contrari.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM9 12l2.500 2.500L16 9.500"/></svg><h5>Obert o tancat</h5><p>Només circula corrent si el camí està <b>tancat</b>. Si s'obre per qualsevol punt, el corrent s'atura a <b>tot el circuit</b>.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></svg><h5>El curtcircuit</h5><p>Es produeix quan els dos pols s'uneixen <b>sense cap receptor</b> enmig. La intensitat puja tant que els cables es poden cremar.</p></div>
+  </div>
+  <div class="lab" id="labCurt">
+    <div class="esc"><svg id="svgCurt" viewBox="-20 0 480 300" role="img" aria-label="Circuit amb pila, interruptor, bombeta i amperímetre"></svg></div>
+    <div class="pan">
+      <p class="tsim">Simulador - Circuit obert, tancat o curtcircuit</p>
+      <p style="margin:0">Podeu triar l'estat del circuit i mirar què fan la <b>bombeta</b> i l'<b>amperímetre</b>.</p>
+      <div class="seg" role="group" aria-label="Estat del circuit"><button type="button" data-e="obert" aria-pressed="true">Obert</button><button type="button" data-e="tancat">Tancat</button><button type="button" data-e="curt">Curtcircuit</button></div>
+      <p id="txCurt" class="nota"></p>
+    </div>
+  </div>
+
+  <h3 class="sub" id="a1-cc"><span class="sn">1.2.</span> <span class="st">Corrent continu i corrent altern.</span></h3>
+  <p class="txt">El corrent d'una pila i el d'un endoll fan funcionar aparells, però els electrons <b>no s'hi mouen igual</b>. Amb la pila, avancen sempre cap al mateix costat: és el <b>corrent continu</b>. Amb l'endoll, van i venen sense parar: és el <b>corrent altern</b>.</p>
+  <div class="full1" id="labCA">
+    <p class="tsim">Simulador - Tipus de corrent: altern i continu</p>
+    <div class="grid2">
+      <div class="targ"><h4>Corrent continu (CC)</h4><svg id="svgCC" class="esf" viewBox="0 0 400 196" role="img" aria-label="Els electrons avancen sempre cap a la dreta i la gràfica de la tensió és una línia recta"></svg><p class="ara" id="txCC"><span>Van sempre cap a la <b>dreta</b></span></p><div class="cos"><p>La tensió és <b>sempre la mateixa</b>, i per això la gràfica és una línia recta. Els electrons <b>avancen sempre en el mateix sentit</b>, com l'aigua d'un riu. És el corrent de les <b>piles</b>, les <b>bateries</b> i les <b>plaques solars</b>.</p></div></div>
+      <div class="targ"><h4>Corrent altern (CA)</h4><svg id="svgCA" class="esf" viewBox="0 0 400 196" role="img" aria-label="Els electrons van i venen i la gràfica de la tensió és una ona"></svg><p class="ara" id="txCA"></p><div class="cos"><p>La tensió <b>puja i baixa</b>. Quan la gràfica passa per davall de l'eix, els electrons <b>van en sentit contrari</b>. Per això van i venen, com una serra que talla fusta. És el corrent dels <b>endolls</b>: a Europa té <b>230 V</b> i l'ona es repeteix <b>50 vegades cada segon</b> (50 Hz).</p></div></div>
+    </div>
+    <div class="cabar"><div class="seg" role="group" aria-label="Velocitat"><button type="button" data-vel="r" aria-pressed="true">Ràpid</button><button type="button" data-vel="l" aria-pressed="false">Lent</button></div><div class="seg"><button type="button" id="caPlay" aria-pressed="true">Pausa</button><button type="button" id="caPas">Avança un poc</button></div><p>Podeu seguir l'electró <b>vermell</b> i el <b>punt</b> de la gràfica. En un endoll de veritat encara va molt més de pressa: els electrons canvien de sentit <b>100 vegades cada segon</b>.</p></div>
+  </div>
+  <p class="txt">Si els electrons van i venen, com pot funcionar una torradora? Perquè per transformar energia no fa falta que arribin enlloc: basta que <b>es moguin</b>. Una serra també talla quan va i quan ve. Amb el corrent altern passa el mateix: l'aparell rep energia en els dos sentits.</p>
+
+  <h4 class="sub s3" id="a1-per"><span class="sn">1.2.1.</span> <span class="st">Per què necessitam el corrent altern?</span></h4>
+  <p class="txt">Seria més senzill tenir corrent continu a tot arreu, però hi ha un problema: les centrals elèctriques poden ser a <b>molts quilòmetres</b> de casa nostra. Els cables s'encalenteixen quan hi passa corrent i, com més <b>intensitat</b> hi circula, més energia es perd pel camí.</p>
+  <p class="txt">La solució és transportar la mateixa energia amb <b>molta tensió i poca intensitat</b>. Després, abans d'arribar a les cases, la tensió s'ha de tornar a abaixar, perquè seria massa perillosa. El <b>transformador</b> fa aquests canvis de manera senzilla i barata, però <b>només funciona amb corrent altern</b>. Per això tenim corrent altern als endolls.</p>
+  <ol class="viatge">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9V4M12 15l-4.500 3M12 15l4.500 3M12 9a3 3 0 100 6 3 3 0 000-6zM12 2a10 10 0 100 20 10 10 0 000-20z"/></svg><b>Central elèctrica</b><span class="v">uns 20.000 V</span><p>Un generador gira i produeix corrent altern.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><b>Transformador</b><span class="v">apuja la tensió</span><p>Així hi ha menys intensitat i es perd menys energia.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L6 22M12 2l6 20M4 8h16M7 14h10M9 12l6 6M15 12l-6 6"/></svg><b>Línies d'alta tensió</b><span class="v">fins a 400.000 V</span><p>L'energia recorre molts quilòmetres.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg><b>Transformador</b><span class="v">abaixa la tensió</span><p>És a prop de les cases, sovint dins una caseta.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500L12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"/></svg><b>Casa</b><span class="v">230 V</span><p>Arriba als endolls i als llums.</p></li>
+  </ol>
+  <p class="txt">Tot i així, el corrent continu també és necessari. Els mòbils, els ordinadors i els LED <b>només funcionen amb corrent continu</b>, i les bateries només poden guardar energia d'aquesta manera. Per això els carregadors tenen dues feines: <b>abaixen la tensió</b> i <b>converteixen el corrent altern en continu</b>.</p>
+
+  <h3 class="sub" id="a1-pr"><span class="sn">1.3.</span> <span class="st">Proteccions elèctriques de l'habitatge.</span></h3>
+  <div class="fot">
+    <div><p class="txt">La instal·lació elèctrica d'una casa funciona a <b>230 V</b> i presenta dos riscs principals. El primer és l'<b>electrocució</b>: el cos humà condueix el corrent, i unes desenes de mil·liamperes poden bastar per aturar el cor. Amb una pila de 4,5 V no sol passar, perquè la tensió és massa baixa per fer circular pel cos una intensitat perillosa. El segon risc és l'<b>incendi</b>: si per un cable passa massa intensitat, s'encalenteix i pot calar foc. Per reduir aquests riscs, a l'entrada de cada habitatge hi ha un <b>quadre elèctric</b> amb <b>interruptors automàtics</b>, que tallen el corrent quan detecten una anomalia.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-quadre.jpg" alt="Quadre elèctric d'una casa, amb un dit damunt el botó de prova del diferencial (imatge creada amb IA)" width="1080" height="720"><figcaption>El botó de prova del diferencial.</figcaption></figure>
+  </div>
+  <p class="txt">N'hi ha de dos tipus. Estan un devora l'altre i s'assemblen, però <b>no vigilen el mateix</b>. El magnetotèrmic mira si passa <b>massa corrent</b> i el diferencial mira si <b>es perd corrent</b>:</p>
+  <div class="grid2">
+    <div class="targ apar"><h4>Interruptor magnetotèrmic<small>Protegeix la instal·lació</small></h4><svg viewBox="0 0 400 232" role="img" aria-label="Magnetotèrmic estret amb la inscripció C16 i un comptador amb l'agulla per damunt del límit de 16 amperes"><path d="M46 34h56v32h-0v104h0v32h-56z" fill="#f7f7f5" stroke="#434343" stroke-width="2.500" stroke-linejoin="round"/><path d="M46 66h56M46 170h56" stroke="#9a9a96" stroke-width="1.500"/><circle cx="74" cy="50" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M69 50h10" stroke="#434343" stroke-width="2"/><circle cx="74" cy="186" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M69 186h10" stroke="#434343" stroke-width="2"/><text x="74" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="#cc0000" font-family="Helvetica,Arial,sans-serif">C16</text><rect x="63" y="92" width="22" height="50" rx="3" fill="#dcdcd8" stroke="#434343" stroke-width="1.500"/><rect x="60" y="88" width="28" height="25" rx="3" fill="#1c1c1c"/><path d="M66 95h16M66 101h16" stroke="#777" stroke-width="1.500"/><text x="74" y="160" text-anchor="middle" font-size="10" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">230 V</text><text x="74" y="222" text-anchor="middle" font-size="13" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">Hi diu C i el límit</text><path d="M202.0 150.0A74 74 0 0 1 303.2 81.2" fill="none" stroke="#6aa84f" stroke-width="20"/><path d="M303.2 81.2A74 74 0 0 1 350.0 150.0" fill="none" stroke="#cc0000" stroke-width="20"/><path d="M297.0 97.0L310.6 62.6" stroke="#000" stroke-width="3.500"/><text x="300" y="50" text-anchor="start" font-size="14" font-weight="700" fill="#cc0000" font-family="Helvetica,Arial,sans-serif">Límit: 16 A</text><path d="M276 150L328.6 121.1" stroke="#000" stroke-width="5" stroke-linecap="round"/><circle cx="276" cy="150" r="8"/><text x="214" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#000" font-family="Helvetica,Arial,sans-serif">0 A</text><text x="350" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#000" font-family="Helvetica,Arial,sans-serif">25 A</text><text x="276" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#cc0000" font-family="Helvetica,Arial,sans-serif">Massa intensitat!</text><text x="276" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">Talla el corrent</text></svg><dl><div><dt>Què mira?</dt><dd><b>Quanta intensitat</b> passa pel cable.</dd></div><div><dt>Quan salta?</dt><dd>Quan supera el límit que duu escrit. Pot ser per una <b>sobrecàrrega</b> (massa aparells alhora) o per un <b>curtcircuit</b> (dos cables que es toquen).</dd></div><div><dt>Què evita?</dt><dd>Que els cables s'encalenteixin i <b>calin foc</b>.</dd></div><div><dt>Quants n'hi ha?</dt><dd><b>Un per a cada circuit</b> de la casa: llums, endolls, cuina...</dd></div></dl></div>
+    <div class="targ apar"><h4>Interruptor diferencial<small>Protegeix les persones</small></h4><svg viewBox="0 0 400 232" role="img" aria-label="Diferencial ample amb un botó de prova i una balança desequilibrada: entren 8 amperes i en surten 7,95"><path d="M18 34h112v32h-0v104h0v32h-112z" fill="#f7f7f5" stroke="#434343" stroke-width="2.500" stroke-linejoin="round"/><path d="M18 66h112M18 170h112" stroke="#9a9a96" stroke-width="1.500"/><circle cx="46" cy="50" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M41 50h10" stroke="#434343" stroke-width="2"/><circle cx="46" cy="186" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M41 186h10" stroke="#434343" stroke-width="2"/><circle cx="102" cy="50" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M97 50h10" stroke="#434343" stroke-width="2"/><circle cx="102" cy="186" r="8" fill="#b9b9b5" stroke="#434343" stroke-width="1.500"/><path d="M97 186h10" stroke="#434343" stroke-width="2"/><text x="74" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="#cc0000" font-family="Helvetica,Arial,sans-serif">30 mA</text><rect x="38" y="92" width="26" height="50" rx="3" fill="#dcdcd8" stroke="#434343" stroke-width="1.500"/><rect x="35" y="88" width="32" height="25" rx="3" fill="#1c1c1c"/><path d="M41 95h20M41 101h20" stroke="#777" stroke-width="1.500"/><rect x="86" y="98" width="28" height="28" rx="3" fill="#f1c232" stroke="#434343" stroke-width="1.500"/><text x="100" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#000" font-family="Helvetica,Arial,sans-serif">T</text><text x="100" y="143" text-anchor="middle" font-size="11" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">Test</text><text x="74" y="222" text-anchor="middle" font-size="13" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">30 mA i botó de prova</text><path d="M276 58V178M244 180h64" stroke="#434343" stroke-width="6" stroke-linecap="round"/><path d="M214 78L338 46" stroke="#434343" stroke-width="6" stroke-linecap="round"/><circle cx="276" cy="62" r="8"/><path d="M214 78l-34 40h68z" fill="none" stroke="#434343" stroke-width="1.800"/><path d="M174 118h80q-6 16-40 16t-40-16z" fill="#d9d9d9" stroke="#000" stroke-width="2"/><rect x="185" y="91" width="58" height="26" rx="3" fill="#7f4a1e" stroke="#000" stroke-width="1.500"/><text x="214" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">8 A</text><text x="214" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#000" font-family="Helvetica,Arial,sans-serif">Entra</text><path d="M338 46l-34 40h68z" fill="none" stroke="#434343" stroke-width="1.800"/><path d="M298 86h80q-6 16-40 16t-40-16z" fill="#d9d9d9" stroke="#000" stroke-width="2"/><rect x="309" y="59" width="58" height="26" rx="3" fill="#1c4587" stroke="#000" stroke-width="1.500"/><text x="338" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">7,95 A</text><text x="338" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#000" font-family="Helvetica,Arial,sans-serif">Surt</text><text x="276" y="200" text-anchor="middle" font-size="16" font-weight="700" fill="#cc0000" font-family="Helvetica,Arial,sans-serif">No són iguals!</text><text x="276" y="218" text-anchor="middle" font-size="14" font-weight="400" fill="#000" font-family="Helvetica,Arial,sans-serif">Talla el corrent</text></svg><dl><div><dt>Què mira?</dt><dd>Si <b>surt</b> de la casa el mateix corrent que hi <b>entra</b>.</dd></div><div><dt>Quan salta?</dt><dd>Quan en falten <b>0,03 A</b> o més (30 mA). Vol dir que el corrent <b>s'escapa</b> pel cos d'una persona o per la carcassa d'un aparell avariat.</dd></div><div><dt>Què evita?</dt><dd>Que algú s'<b>electrocuti</b>. Talla en menys de mig segon.</dd></div><div><dt>Quants n'hi ha?</dt><dd><b>Un per a tota la casa</b>, com a mínim. Als edificis grans n'hi ha més.</dd></div></dl></div>
+  </div>
+  <p class="txt" style="margin:36px 0 24px">En un quadre de veritat, tots dos poden tenir la mateixa mida. Per distingir-los, s'ha de mirar <b>què duen escrit</b>. A la fotografia hi ha una filera ampliada amb <b>cinc magnetotèrmics</b> i <b>un diferencial</b>:</p>
+  <div class="qreal">
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-quadre-real.jpg" alt="Quadre elèctric real obert, amb quatre fileres d'interruptors i els cables a la vista" width="700" height="1300"><figcaption>Un quadre elèctric real.</figcaption></figure>
+    <div>
+      <figure class="ifig"><svg viewBox="0 0 660 250" role="img" aria-label="Filera ampliada: C10, C16, diferencial de 30 mA, C10, C16 i C16"><image href="unitat-electricitat/t-quadre-filera.jpg" width="660" height="250"/><rect x="20" y="48" width="102" height="148" fill="none" stroke="#cc0000" stroke-width="5"/><rect x="39.0" y="202" width="64" height="30" fill="#cc0000"/><text x="71.0" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">C10</text><rect x="124" y="48" width="104" height="148" fill="none" stroke="#cc0000" stroke-width="5"/><rect x="144.0" y="202" width="64" height="30" fill="#cc0000"/><text x="176.0" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">C16</text><rect x="332" y="48" width="98" height="148" fill="none" stroke="#cc0000" stroke-width="5"/><rect x="349.0" y="202" width="64" height="30" fill="#cc0000"/><text x="381.0" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">C10</text><rect x="434" y="48" width="96" height="148" fill="none" stroke="#cc0000" stroke-width="5"/><rect x="450.0" y="202" width="64" height="30" fill="#cc0000"/><text x="482.0" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">C16</text><rect x="534" y="48" width="104" height="148" fill="none" stroke="#cc0000" stroke-width="5"/><rect x="554.0" y="202" width="64" height="30" fill="#cc0000"/><text x="586.0" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">C16</text><rect x="230" y="48" width="100" height="148" fill="none" stroke="#0b5394" stroke-width="6"/><rect x="232" y="202" width="96" height="30" fill="#0b5394"/><text x="280" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">30 mA</text><circle cx="309" cy="180" r="18" fill="none" stroke="#0b5394" stroke-width="5"/></svg><figcaption>La segona filera, ampliada.</figcaption></figure>
+      <p class="clq"><b style="background:#cc0000">Magnetotèrmic</b><span>Duu una <b>C</b> i un número, que és el <b>límit en amperes</b>. Un C10 salta si passen més de 10 A i un C16, si en passen més de 16.</span></p>
+      <p class="clq"><b style="background:#0b5394">Diferencial</b><span>Duu escrit <b>30 mA</b>, que són els 0,03 A que el fan saltar, i té un <b>botó de prova</b> (el cercle).</span></p>
+    </div>
+  </div>
+  <div class="lab" id="labQ">
+    <div class="esc"><svg id="svgQ" viewBox="0 0 460 236" role="img" aria-label="Quadre elèctric amb un diferencial i un magnetotèrmic"></svg></div>
+    <div class="pan">
+      <p class="tsim">Simulador - Tipus de proteccions elèctriques d'un habitatge: magnetotèrmic i diferencial</p>
+      <p>Podeu triar què passa a la casa i mirar <b>quina palanca baixa</b>. El magnetotèrmic d'aquest circuit és de <b>16 A</b>.</p>
+      <div class="seg q4b" role="group" aria-label="Situació"><button type="button" data-q="be" aria-pressed="true">Tot va bé</button><button type="button" data-q="sobre">Massa aparells</button><button type="button" data-q="curt">Curtcircuit</button><button type="button" data-q="fuga">Algú toca un cable</button></div>
+      <p id="txQ" class="nota"></p>
+    </div>
+  </div>
+  <p class="txt">Si salta una protecció, <b>no basta tornar a pujar la palanca</b>. Primer s'ha de trobar la causa: desendollar aparells si n'hi havia massa, o desconnectar el que està avariat. El diferencial també té un <b>botó de prova</b>, que s'ha de pitjar de tant en tant. Si funciona bé, la palanca baixa.</p>
+  <p class="nota av"><b>Les proteccions no ho eviten tot.</b> Si algú toca els dos cables d'un endoll alhora, el corrent li passa pel cos i torna: el diferencial no nota cap diferència i no salta. Per això no s'ha de manipular mai cap instal·lació de 230 V, ni tocar aparells endollats amb les mans banyades. Al taller es treballa amb piles i fonts de pocs volts.</p>
+
+  <div class="segapt" data-ant="inici" data-seg="a2"></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="vista" id="v-a2" data-vista="a2" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Magnituds</b> elèctriques</h2><div class="dies" data-dies="6,7,8,9,10"></div></div>
+  <div class="tind"><a href="#a2-v"><b>2.1</b>Tensió</a><a href="#a2-i"><b>2.2</b>Intensitat</a><a href="#a2-r"><b>2.3</b>Resistència</a><a href="#a2-o"><b>2.4</b>Llei d'Ohm</a><a href="#a2-p"><b>2.5</b>Potència i energia</a><a href="#a2-ex"><b>✏️</b>Exercicis (I)</a></div>
+  <p class="txt">Una <b>magnitud</b> és una propietat que es pot <b>mesurar</b> i que s'expressa amb un número i una unitat. Per saber què passa dins un circuit se'n necessiten cinc. La <b>tensió</b>, la <b>intensitat</b> i la <b>resistència</b> descriuen com circula el corrent. La <b>potència</b> i l'<b>energia</b> diuen què se'n treu: llum, calor, moviment...</p>
+
+  <h3 class="sub" id="a2-v"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">2.1.</span> <span class="st">Tensió, voltatge o diferència de potencial.</span></h3>
+  <p class="def">La <b>tensió</b> (V), també anomenada <b>voltatge</b> o <b>diferència de potencial</b>, és la <b>diferència d'energia</b> que hi ha entre dos punts d'un circuit per a cada unitat de càrrega. És el que <b>fa moure els electrons</b>.</p>
+  <p class="txt">Es pot imaginar amb dos dipòsits d'aigua units per una canonada. Si un és més amunt que l'altre, l'aigua baixa. Si tots dos són a la mateixa altura, l'aigua no es mou. En un circuit passa igual: <b>sense tensió no hi ha corrent</b>. La pila fa la feina d'una bomba, perquè manté el <b>desnivell</b> entre els seus dos pols. Com més gran és, més s'empenyen els electrons. Una pila petita dona <b>1,5 V</b>; un port USB, <b>5 V</b>; la bateria d'un cotxe, <b>12 V</b>, i un endoll, <b>230 V</b>.</p>
+  <div class="full1 comp" id="labAV">
+    <p class="tsim">Simulador - La tensió és com un desnivell d'aigua</p>
+    <div class="grid2">
+      <div class="targ"><h4>Amb aigua</h4><svg id="svgAg" viewBox="0 0 440 322" role="img" aria-label="Dos dipòsits units per una canonada amb una roda. Com més amunt és el primer, més de pressa va l'aigua"></svg><p class="ara" id="txAg"></p></div>
+      <div class="targ"><h4>Amb electricitat</h4><svg id="svgEl" viewBox="0 0 440 322" role="img" aria-label="Circuit amb una pila i una bombeta. Com més tensió té la pila, més de pressa van els electrons i més llum fa la bombeta"></svg><p class="ara" id="txEl"></p></div>
+    </div>
+    <div class="avb"><label class="lliscador">Desnivell = tensió <input type="range" id="avV" min="0" max="12" step="0.5" value="4.5"><output id="avVo"></output></label><div class="seg" role="group" aria-label="Piles habituals"><button type="button" data-av="0">Sense pila</button><button type="button" data-av="1.5">1,5 V</button><button type="button" data-av="4.5">4,5 V</button><button type="button" data-av="9">9 V</button><button type="button" data-av="12">12 V</button></div></div>
+  </div>
+  <div class="mesu"><img loading="lazy" decoding="async" src="unitat-electricitat/t-volt.png" alt="Voltímetre connectat en paral·lel amb una resistència" width="272" height="218"><div><h4>Com es mesura la tensió?</h4><p>Amb un <b>voltímetre</b>, o amb un <b>polímetre</b> en la posició de volts. Com que la tensió és una diferència entre dos punts, cada punta de l'aparell ha de tocar <b>un extrem del component</b>. Això és connectar-lo <b>en paral·lel</b>, i no fa falta desmuntar res.</p></div></div>
+
+  <h3 class="sub" id="a2-i"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">2.2.</span> <span class="st">Intensitat de corrent.</span></h3>
+  <p class="def">La <b>intensitat de corrent</b> (I) és la <b>quantitat de càrrega</b> que passa per un punt del circuit <b>cada segon</b>.</p>
+  <div class="fx"><div data-tex="I=\dfrac{Q}{t}"></div><ul class="llegenda"><li class="v"><b>I</b><span>intensitat, en <b>amperes (A)</b></span></li><li class="v"><b>Q</b><span>càrrega, en <b>coulombs (C)</b></span></li><li class="v"><b>t</b><span>temps, en <b>segons (s)</b></span></li></ul></div>
+  <p class="txt">Si la tensió és el desnivell de l'aigua, la intensitat és el <b>cabal</b>: la quantitat que passa cada segon per la canonada. En un cable no es compten litres, sinó <b>càrrega</b>. Com que la d'un electró és petitíssima <span style="white-space:nowrap">(<span data-tex="1{,}6\cdot10^{-19}\ \text{C}"></span>)</span>, es fa servir una unitat molt més gran, el <b>coulomb</b>, que equival a uns 6 trilions d'electrons. Per un LED petit circulen uns <b>20 mA</b> i per una estufa, uns <b>8 A</b>: 400 vegades més.</p>
+  <div class="full1 comp" id="labQT">
+    <p class="tsim">Simulador - La intensitat és com el cabal d'aigua</p>
+    <div class="grid2">
+      <div class="targ"><h4>Amb aigua</h4><svg id="svgQa" viewBox="0 0 440 322" role="img" aria-label="Una canonada amb aixeta omple una gerra graduada"></svg><p class="ara" id="txQa"></p></div>
+      <div class="targ"><h4>Amb electricitat</h4><svg id="svgQe" viewBox="0 0 440 322" role="img" aria-label="Electrons que passen per dins un cable i un comptador de càrrega i de temps"></svg><p class="ara" id="txQe"></p></div>
+    </div>
+    <div class="avb tres"><label class="lliscador">Cabal = intensitat <input type="range" id="qtI" min="0.5" max="4" step="0.5" value="2"><output id="qtIo">2 A</output></label><button type="button" class="boto prim" id="qtB">Compta 5 segons</button><p class="passos" id="qtF"></p></div>
+  </div>
+  <div class="exb" data-resolt data-ex="D'electrons a amperes">
+    <p class="txt">Per un cable passen <span data-tex="2\cdot10^{20}"></span> electrons en 10 segons. Quina intensitat hi circula?</p>
+    <ol class="claus">
+      <li>Primer, s'han de passar els electrons a coulombs amb un <b>factor de conversió</b>. A baix s'hi ha de posar la unitat que es vol eliminar: <div data-tex="Q = 2\cdot10^{20}\ \cancel{\text{electrons}}\cdot\dfrac{1{,}6\cdot10^{-19}\ \text{C}}{1\ \cancel{\text{electró}}} = 32\ \text{C}"></div></li>
+      <li>Després, s'ha d'aplicar la fórmula de la intensitat: <div data-tex="I=\dfrac{Q}{t}=\dfrac{32\ \text{C}}{10\ \text{s}}=3{,}2\ \text{A}"></div></li>
+    </ol>
+    <p class="nota">A la calculadora, 1,6 · 10⁻¹⁹ s'ha d'escriure <b>1.6 EXP −19</b>, o amb la tecla ×10<sup>x</sup>.</p>
+  </div>
+  <div class="mesu"><img loading="lazy" decoding="async" src="unitat-electricitat/t-amper.png" alt="Amperímetre connectat en sèrie" width="212" height="226"><div><h4>Com es mesura la intensitat?</h4><p>Amb un <b>amperímetre</b>, o amb un <b>polímetre</b> en la posició d'amperes. Per comptar el corrent, aquest ha de <b>passar per dins</b> l'aparell. Per això s'ha d'obrir el circuit i posar-lo enmig, <b>en sèrie</b>. Si es connecta en paral·lel, com un voltímetre, fa un <b>curtcircuit</b>.</p></div></div>
+
+  <h3 class="sub" id="a2-r"><span class="sn">2.3.</span> <span class="st">Resistència i resistivitat.</span></h3>
+  <p class="def">La <b>resistència elèctrica</b> (R) és la <b>dificultat</b> que troba el corrent per passar per un element del circuit.</p>
+  <p class="txt">Quan els electrons avancen per un fil, <b>xoquen amb els àtoms</b> del material i perden part de l'energia, que es transforma en calor. Com més xocs hi ha, més resistència té el fil. Per saber si en té molta o poca, s'han de mirar <b>tres coses</b>:</p>
+  <div class="grid3 facs">
+    <div class="targ"><h4>1. És llarg o curt?</h4><svg data-fac="L" viewBox="0 0 300 190" role="img" aria-label="Un fil curt té menys resistència i un de llarg en té més"></svg><div class="cos"><p>La <b>longitud</b> (L) és quant fa de llarg, en metres. En un fil llarg, els electrons han de fer més camí i <b>xoquen més vegades</b>.</p></div></div>
+    <div class="targ"><h4>2. És gruixat o prim?</h4><svg data-fac="S" viewBox="0 0 300 190" role="img" aria-label="Un fil gruixat té menys resistència i un de prim en té més"></svg><div class="cos"><p>La <b>secció</b> (S) és l'<b>àrea del cercle</b> que es veu si es talla el fil, en mm². En un fil gruixat hi ha <b>més espai</b> per passar.</p></div></div>
+    <div class="targ"><h4>3. De què està fet?</h4><svg data-fac="M" viewBox="0 0 300 190" role="img" aria-label="Un fil de coure té menys resistència que un d'igual de nicrom"></svg><div class="cos"><p>La <b>resistivitat</b> (ρ, es llegeix «ro») és un número que diu <b>quant frena el corrent cada material</b>. El coure frena molt poc; el plàstic, moltíssim.</p></div></div>
+  </div>
+  <p class="txt">Per tant, <b>resistència</b> i <b>resistivitat</b> no són el mateix. La resistivitat és del <b>material</b>: tot el coure té la mateixa. La resistència és de <b>cada fil</b>: dos fils de coure en poden tenir una de diferent, si no tenen les mateixes mides. La fórmula ajunta les tres coses:</p>
+  <div class="grid2" style="align-items:center">
+    <div class="fx"><div data-tex="R=\rho\cdot\dfrac{L}{S}"></div><ul class="llegenda"><li class="v"><b>R</b><span>resistència, en ohms (Ω)</span></li><li class="v"><b>ρ</b><span>resistivitat, en Ω·mm²/m</span></li><li class="v"><b>L</b><span>longitud, en metres (m)</span></li><li class="v"><b>S</b><span>secció, en mm²</span></li></ul></div>
+    <p class="txt" style="margin:0">Les dues magnituds que <b>fan pujar</b> la resistència, ρ i L, són <b>a dalt</b>. La que la <b>fa baixar</b>, S, és <b>a baix</b>. Si el fil és rodó i se'n coneix el diàmetre, la secció és <span data-tex="S=\dfrac{\pi\cdot d^2}{4}"></span></p>
+  </div>
+  <div class="full1 comp" id="labRE">
+    <p class="tsim">Simulador - De què depèn la resistència d'un fil?</p>
+    <div class="grid2">
+      <div class="targ"><h4>Amb aigua: una canonada</h4><svg id="svgRa" viewBox="0 0 440 216" role="img" aria-label="Canonada amb pedres. La llargada, el gruix i les pedres canvien amb els controls"></svg></div>
+      <div class="targ"><h4>Amb electricitat: un fil</h4><svg id="svgRe" viewBox="0 0 440 216" role="img" aria-label="Fil elèctric amb electrons que xoquen amb els àtoms"></svg></div>
+    </div>
+    <div class="rec3"><label class="lliscador">Longitud, L <input type="range" id="reL" min="10" max="120" step="10" value="50"><output id="reLo"></output></label><label class="lliscador">Secció, S <input type="range" id="reS" min="0" max="5" step="1" value="2"><output id="reSo"></output></label><div><b class="et">Material, ρ</b><div class="seg" role="group" aria-label="Material"><button type="button" data-mat="coure">Coure</button><button type="button" data-mat="alumini">Alumini</button><button type="button" data-mat="ferro">Ferro</button><button type="button" data-mat="nicrom">Nicrom</button></div></div></div>
+    <div class="recr"><p class="passos" id="reF"></p><div class="mesr" aria-hidden="true"><span>Poca R</span><div><i id="reG"></i></div><span>Molta R</span></div></div>
+    <p class="nota" id="reM" aria-live="polite"></p>
+  </div>
+  <div class="fot">
+    <div><p class="txt">La fórmula explica com es trien els cables d'una casa. Són de <b>coure</b> perquè la seva resistivitat és baixa. A més, els que han de dur molta intensitat, com el del forn, són <b>més gruixats</b> que els dels llums. Amb més secció hi ha <b>menys resistència</b>, i el cable no s'encalenteix tant.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-cables.jpg" alt="Un cable prim i un cable molt gruixat amb el coure a la vista (imatge creada amb IA)" width="1080" height="720"><figcaption>A més secció, menys resistència.</figcaption></figure>
+  </div>
+  <div class="exb" data-resolt data-ex="La resistència d'un rotlle de cable">
+    <p class="txt">Un rotlle de cable de <b>coure</b> fa 100 m i té 2 mm de diàmetre. Quina resistència té? <b>Dada:</b> ρ = 0,017 Ω·mm²/m.</p>
+    <ol class="claus">
+      <li>Primer, s'ha de calcular la secció del fil, que és un cercle: <div data-tex="S=\dfrac{\pi\cdot d^2}{4}=\dfrac{\pi\cdot 2^2}{4}=3{,}14\ \text{mm}^2"></div></li>
+      <li>Després, s'ha d'aplicar la fórmula de la resistència: <div data-tex="R=\rho\cdot\dfrac{L}{S}=0{,}017\cdot\dfrac{100}{3{,}14}=0{,}54\ \Omega"></div></li>
+    </ol>
+  </div>
+
+  <h3 class="sub" id="a2-o"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">2.4.</span> <span class="st">Llei d'Ohm.</span></h3>
+  <p class="def">La <b>llei d'Ohm</b> relaciona les tres magnituds anteriors. La intensitat <b>augmenta</b> si hi ha més tensió i <b>disminueix</b> si hi ha més resistència.</p>
+  <div class="ohm3">
+    <div><h4>Per trobar la tensió</h4><div data-tex="V=I\cdot R"></div></div>
+    <div><h4>Per trobar la intensitat</h4><div data-tex="I=\dfrac{V}{R}"></div></div>
+    <div><h4>Per trobar la resistència</h4><div data-tex="R=\dfrac{V}{I}"></div></div>
+  </div>
+  <p class="txt">Les tres fórmules són la mateixa: només canvia la magnitud que s'aïlla. Basta conèixer-ne <b>dues</b> per calcular la tercera. Abans, però, les unitats s'han de passar a <b>volts</b>, <b>amperes</b> i <b>ohms</b>. Per exemple, 20 mA són 0,02 A i 4,7 kΩ són 4700 Ω.</p>
+  <div class="full1 comp" id="labOH">
+    <p class="tsim">Simulador - La llei d'Ohm</p>
+    <div class="grid2">
+      <div class="targ"><h4>El circuit</h4><svg id="svgOc" viewBox="0 0 440 322" role="img" aria-label="Circuit amb una pila, una resistència i un amperímetre"></svg><p class="ara" id="txOc"></p></div>
+      <div class="targ"><h4>La gràfica</h4><svg id="svgOg" viewBox="0 0 440 322" role="img" aria-label="Gràfica de la intensitat segons la tensió, amb una recta per a cada resistència"></svg><p class="ara" id="txOg"></p></div>
+    </div>
+    <div class="rec3 ohmc"><label class="lliscador">Tensió, V <input type="range" id="ohV" min="0" max="12" step="1" value="6"><output id="ohVo"></output></label><div><b class="et">Resistència, R</b><div class="seg" role="group" aria-label="Resistència"><button type="button" data-r="10">10 Ω</button><button type="button" data-r="20">20 Ω</button><button type="button" data-r="50">50 Ω</button></div></div><p class="passos" id="ohF"></p></div>
+  </div>
+  <div class="exb" data-resolt data-ex="La intensitat d'una torradora">
+    <p class="txt">Una torradora té una resistència de <b>46 Ω</b> i es connecta a un endoll de <b>230 V</b>. Quina intensitat hi passa?</p>
+    <ol class="claus">
+      <li>Es coneixen V i R. Per tant, s'ha d'aïllar la <b>intensitat</b>: <div data-tex="I=\dfrac{V}{R}"></div></li>
+      <li>Després, s'han de substituir les dades: <div data-tex="I=\dfrac{230\ \text{V}}{46\ \Omega}=5\ \text{A}"></div></li>
+    </ol>
+  </div>
+
+  <h3 class="sub" id="a2-p"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">2.5.</span> <span class="st">Potència i energia.</span></h3>
+  <p class="txt">Tots els aparells transformen energia elèctrica en llum, calor o moviment, però no tots al mateix ritme. Passa com amb un cotxe: la velocitat diu si va <b>de pressa</b> i els quilòmetres diuen <b>quant ha recorregut</b>. Amb l'electricitat, la <b>potència</b> és com la velocitat i l'<b>energia</b> és com els quilòmetres.</p>
+  <div class="grid2 pie">
+    <div class="targ"><h4>Potència (P)</h4><div class="cos"><p>És la <b>rapidesa</b> amb què un aparell transforma l'energia. És una característica de l'aparell i la duu <b>escrita a l'etiqueta</b>.</p><div class="fx"><div data-tex="P = V\cdot I"></div><ul class="llegenda"><li class="v"><b>P</b><span>potència, en watts (W)</span></li><li class="v"><b>V</b><span>tensió, en volts (V)</span></li><li class="v"><b>I</b><span>intensitat, en amperes (A)</span></li></ul></div><p>Si es combina amb la llei d'Ohm, surten dues fórmules més: <span data-tex="P=I^2\cdot R"></span> &nbsp;i&nbsp; <span data-tex="P=\dfrac{V^2}{R}"></span></p></div></div>
+    <div class="targ"><h4>Energia o consum (E)</h4><div class="cos"><p>És <b>tot el que ha gastat</b> l'aparell. Depèn de la potència i també del <b>temps</b> que ha estat encès.</p><div class="fx"><div data-tex="E = P\cdot t"></div><ul class="llegenda"><li class="v"><b>E</b><span>energia, en <b>kWh</b></span></li><li class="v"><b>P</b><span>potència, en <b>kW</b></span></li><li class="v"><b>t</b><span>temps, en <b>hores (h)</b></span></li></ul></div><p>La potència s'ha de passar a kW: <b>1 kW són 1000 W</b>. Per saber quant <b>costa</b>, l'energia s'ha de multiplicar pel preu de cada kWh.</p></div></div>
+  </div>
+  <div class="full1 comp" id="labPE">
+    <p class="tsim">Simulador - Qui gasta més energia en un dia?</p>
+    <div class="grid2">
+      <div class="targ"><h4>Microones: 800 W</h4><svg id="svgPm" viewBox="0 0 440 210" role="img" aria-label="Microones que només s'encén 15 minuts"></svg><p class="ara"><span>Molta potència, però només <b>15 minuts</b></span></p></div>
+      <div class="targ"><h4>Encaminador Wi-Fi: 10 W</h4><svg id="svgPr" viewBox="0 0 440 210" role="img" aria-label="Encaminador Wi-Fi encès tot el dia"></svg><p class="ara"><span>Poca potència, però <b>24 hores</b></span></p></div>
+    </div>
+    <div class="pev"><div class="pec"><button type="button" class="boto prim" id="peB">Passa un dia</button><p>Hora: <b id="peH">0:00</b></p></div><dl><div><dt>Microones</dt><dd><i id="pebm"></i></dd><dd class="v" id="pevm"></dd></div><div><dt>Encaminador</dt><dd><i id="pebr"></i></dd><dd class="v" id="pevr"></dd></div></dl></div>
+    <p class="nota" id="peM" aria-live="polite"></p>
+  </div>
+  <div class="fot asse">
+    <div><p class="txt">Amb la potència de l'etiqueta es pot saber quina <b>intensitat</b> necessita un aparell. Aquest assecador és de 2000 W i es connecta a 230 V:</p><div class="op3"><span><b>2000 W</b>potència</span><i>÷</i><span><b>230 V</b>tensió</span><i>=</i><span class="r"><b>8,7 A</b>intensitat</span></div><p class="txt">És molta intensitat, però gasta poca energia perquè només funciona <b>uns minuts</b>.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-assecador.jpg" alt="Una al·lota s'eixuga els cabells amb un assecador (imatge creada amb IA)" width="1080" height="720"><figcaption>Molta potència, però poca estona.</figcaption></figure>
+  </div>
+  <div class="full1 calc" id="calcP">
+    <p class="tsim">Eina - Potència, consum i cost</p>
+    <div class="fila">
+      <label class="camp">V (volts)<input type="number" id="cpV" value="230" step="any"></label>
+      <label class="camp">I (amperes)<input type="number" id="cpI" value="8.7" step="any"></label>
+      <label class="camp">Hores<input type="number" id="cpT" value="2" step="any"></label>
+      <label class="camp">€/kWh<input type="number" id="cpC" value="0.18" step="any"></label>
+    </div>
+    <p class="passos" id="cpOut"></p>
+  </div>
+
+  <div data-exs="ex1:1-13" data-apt="2" id="a2-ex"></div>
+  <div class="segapt" data-ant="a1" data-seg="a3"></div>
+</section>
+
+
+<!-- ================= 3 FACTURA ================= -->
+<section class="vista" id="v-a3" data-vista="a3" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">3.</span> <b>La factura</b> de la llum</h2></div>
+  <p class="def">Cada mes (o cada dos mesos) la companyia elèctrica ens envia la <b>factura de la llum</b>. No hi pagam només els kWh que hem consumit, perquè la factura té altres conceptes. Els principals són <b>cinc</b> i es poden calcular amb el que ja sabeu de <b>potència</b> i <b>energia</b>.</p>
+
+  <h3 class="sub" id="a3-parts"><span class="sn">3.1.</span> <span class="st">Les parts de la factura.</span></h3>
+  <div class="fparts">
+    <div class="fp"><span class="fpn">1</span><h4>Terme de potència</h4><p>Es paga cada dia per la <b>potència contractada</b>, encara que no encenguem res. És el màxim de kW que podem fer servir <b>alhora</b>.</p></div>
+    <div class="fp"><span class="fpn">2</span><h4>Terme d'energia</h4><p>Es paga per l'<b>energia consumida</b>, en kWh. En moltes tarifes, el preu canvia segons l'<b>hora</b>: punta, pla o vall.</p></div>
+    <div class="fp"><span class="fpn">3</span><h4>Impost elèctric</h4><p>És un impost especial. Es calcula com el <b>5,11 %</b> de la suma dels dos termes anteriors.</p></div>
+    <div class="fp"><span class="fpn">4</span><h4>Lloguer del comptador</h4><p>El comptador sol ser de l'empresa distribuïdora. Per fer-lo servir es paga una quantitat fixa, uns <b>0,81 €</b> al mes.</p></div>
+    <div class="fp iva"><span class="fpn">5</span><h4>IVA</h4><p>Al final se sumen les quatre parts anteriors i s'hi afegeix un <b>21 %</b> d'IVA.</p></div>
+  </div>
+  <div class="fx fxfac"><div data-tex="\begin{aligned}\textcolor{#cc0000}{\textbf{1}}\ \ \text{Potència}&=P_{contractada}\,(\text{kW})\cdot \text{dies}\cdot 0{,}10\ \text{€}\\ \textcolor{#cc0000}{\textbf{2}}\ \ \text{Energia}&=E_{punta}\cdot0{,}24+E_{pla}\cdot0{,}16+E_{vall}\cdot0{,}10\\ \textcolor{#cc0000}{\textbf{3}}\ \ \text{Impost elèctric}&=(\text{Potència}+\text{Energia})\cdot 0{,}0511\\ \textcolor{#cc0000}{\textbf{4}}\ \ \text{Comptador}&=\text{dies}\cdot 0{,}027\ \text{€}\\ \textcolor{#cc0000}{\textbf{5}}\ \ \text{Total}&=(\text{Potència}+\text{Energia}+\text{IE}+\text{Comptador})\cdot 1{,}21\end{aligned}"></div></div>
+  <p class="nota">💡 Els preus d'aquesta unitat són <b>orientatius</b> (potència 0,10 €/kW·dia; energia: punta 0,24 €/kWh, pla 0,16 €/kWh i vall 0,10 €/kWh). Els preus reals canvien segons la companyia i el mes. Els podeu consultar en una factura de casa.</p>
+
+  <h3 class="sub" id="a3-hores"><span class="sn">3.2.</span> <span class="st">Les franges horàries: punta, pla i vall.</span></h3>
+  <p class="txt">Amb la tarifa domèstica, que s'anomena 2.0TD, el kWh pot costar més o menys segons l'hora. L'objectiu és repartir el consum, perquè no tothom gasti alhora. De dilluns a divendres hi ha tres franges. <b>Els dissabtes, diumenges i festius tot el dia és vall.</b></p>
+  <div class="franja" aria-label="Franges horàries de dilluns a divendres">
+    <div class="fh va" style="flex:8"><b>Vall</b><span>0 h - 8 h</span></div>
+    <div class="fh pl" style="flex:2"><b>Pla</b><span>8-10</span></div>
+    <div class="fh pu" style="flex:4"><b>Punta</b><span>10 h - 14 h</span></div>
+    <div class="fh pl" style="flex:4"><b>Pla</b><span>14 h - 18 h</span></div>
+    <div class="fh pu" style="flex:4"><b>Punta</b><span>18 h - 22 h</span></div>
+    <div class="fh pl" style="flex:2"><b>Pla</b><span>22-24</span></div>
+  </div>
+  <div class="grid3 preus">
+    <div class="pr pu"><b>Punta</b><span>0,24 €/kWh</span><small>És la més cara, perquè és quan es gasta més.</small></div>
+    <div class="pr pl"><b>Pla</b><span>0,16 €/kWh</span><small>Té un preu intermedi.</small></div>
+    <div class="pr va"><b>Vall</b><span>0,10 €/kWh</span><small>És la més barata: nits i caps de setmana.</small></div>
+  </div>
+  <div class="fot">
+    <div><p class="txt">Hi ha aparells que poden esperar, com la <b>rentadora</b>, el <b>rentaplats</b> o el <b>termo</b>. Si es programen a la franja <b>vall</b>, gasten la mateixa energia, però es paga menys.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-rentadora.jpg" alt="Una dona posa la rentadora de nit (imatge creada amb IA)" width="1080" height="720"><figcaption>Rentar de nit surt més barat.</figcaption></figure>
+  </div>
+
+  <h3 class="sub" id="a3-pot"><span class="sn">3.3.</span> <span class="st">La potència contractada i l'ICP.</span></h3>
+  <div class="grid2">
+    <div>
+      <p class="txt">La <b>potència contractada</b> ha de ser igual o més gran que la suma de les potències dels aparells que feim funcionar <b>alhora</b>. Si la superam massa estona, l'<b>interruptor de control de potència (ICP)</b>, que sol estar dins el comptador, talla el corrent. Per recuperar la llum, s'ha d'apagar algun aparell.</p>
+      <p class="txt">Les potències més habituals a casa són <b>3,45 kW</b>, <b>4,6 kW</b>, <b>5,75 kW</b> i <b>6,9 kW</b>. No convé contractar-ne més del compte, perquè es paga cada dia de l'any encara que no es faci servir.</p>
+    </div>
+    <div class="fx" style="align-self:start"><div data-tex="\sum P_{aparells\ alhora} \le P_{contractada}"></div><ul class="llegenda"><li>Forn 2,2 kW + placa 2 kW = <b>4,2 kW</b></li><li>Amb 3,45 kW: <b>salta</b> ✘</li><li>Amb 4,6 kW: <b>funciona</b> ✔</li></ul></div>
+  </div>
+
+  <div class="exb" data-resolt data-ex="La factura de 30 dies d'una família" id="a3-ex">
+  <div class="grid2">
+    <div>
+      <p class="txt">Una família té <b>4,6 kW</b> contractats i en 30 dies consumeix <b>250 kWh</b>: 70 kWh en punta, 80 kWh en pla i 100 kWh en vall.</p>
+      <ol class="claus">
+        <li><b>Potència:</b> <span data-tex="4{,}6\cdot 30\cdot 0{,}10=13{,}80\ \text{€}"></span></li>
+        <li><b>Energia:</b> <span data-tex="70\cdot0{,}24+80\cdot0{,}16+100\cdot0{,}10=39{,}60\ \text{€}"></span></li>
+        <li><b>Impost elèctric:</b> <span data-tex="(13{,}80+39{,}60)\cdot0{,}0511=2{,}73\ \text{€}"></span></li>
+        <li><b>Comptador:</b> <span data-tex="30\cdot0{,}027=0{,}81\ \text{€}"></span></li>
+        <li><b>IVA:</b> <span data-tex="56{,}94\cdot0{,}21=11{,}96\ \text{€}"></span></li>
+      </ol>
+    </div>
+    <div class="rebut">
+      <p class="rcap">⚡ FACTURA D'ELECTRICITAT <small>30 dies - 4,6 kW</small></p>
+      <dl>
+        <dt>Terme de potència</dt><dd>13,80 €</dd>
+        <dt>Terme d'energia (250 kWh)</dt><dd>39,60 €</dd>
+        <dt>Impost elèctric (5,11 %)</dt><dd>2,73 €</dd>
+        <dt>Lloguer del comptador</dt><dd>0,81 €</dd>
+        <dt class="sb">Base imposable</dt><dd class="sb">56,94 €</dd>
+        <dt>IVA (21 %)</dt><dd>11,96 €</dd>
+        <dt class="tot">TOTAL</dt><dd class="tot">68,90 €</dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+
+  <h3 class="sub" id="a3-sim"><span class="sn">3.4.</span> <span class="st">La factura de casa vostra.</span></h3>
+  <div class="full1">
+  <p class="tsim">Simulador - Quant costarà la llum aquest mes?</p>
+  <div class="simfac" id="simFac">
+    <div class="sfa">
+      <p class="mini">Podeu activar els aparells que feis servir i posar quantes hores al dia funcionen i a quina franja. La factura canvia tota sola.</p>
+      <div class="sfop">
+        <label class="camp">Potència contractada<select id="sfP"><option value="3.45">3,45 kW</option><option value="4.6" selected>4,6 kW</option><option value="5.75">5,75 kW</option><option value="6.9">6,9 kW</option></select></label>
+        <label class="camp">Dies<input type="number" id="sfD" value="30" min="1" max="62"></label>
+      </div>
+      <table class="sftaula"><thead><tr><th>Aparell</th><th>Potència</th><th>h/dia</th><th>Franja</th></tr></thead><tbody id="sfApar"></tbody></table>
+    </div>
+    <div class="sfb">
+      <div class="icp" id="sfIcp"></div>
+      <div class="rebut" id="sfRebut"></div>
+      <div class="sfbar" id="sfBar"></div>
+      <p class="consell" id="sfCons"></p>
+      <button type="button" class="boto" id="sfVall">🌙 Passa a la vall tot el que pugui esperar</button>
+    </div>
+  </div>
+  </div>
+  <div data-exs="fac:1-3" data-apt="3"></div>
+  <div class="segapt" data-ant="a2" data-seg="a4"></div>
+</section>
+
+<!-- ================= 4 CIRCUITS ================= -->
+<section class="vista" id="v-a4" data-vista="a4" hidden>
+  <div class="capapt"><h2 class="sec"><span class="num">4.</span> <b>Resolució</b> de circuits elèctrics</h2><div class="dies" data-dies="12,13,14"></div></div>
+  <div class="tind"><a href="#a4-s"><b>4.1</b>Sèrie</a><a href="#a4-p"><b>4.2</b>Paral·lel</a><a href="#a4-m"><b>4.3</b>Mixt</a><a href="#a4-g"><b>👣</b>Exemple guiat</a><a href="#a4-ex"><b>✏️</b>Exercicis (II)</a></div>
+  <div class="grid2 sp">
+    <div class="targ" id="a4-s"><h4>4.1. Circuits en sèrie</h4>
+      <figure class="ifig igual"><img loading="lazy" decoding="async" src="unitat-electricitat/t-serie.png" alt="Circuit en sèrie amb dues bombetes" width="826" height="538"></figure>
+      <div class="cos">
+      <p>Els receptors estan connectats <b>un darrere l'altre</b>. Per tant, el corrent <b>només té un camí</b> i passa per tots.</p>
+      <ol class="claus">
+        <li>Si un element <b>es romp, els altres tampoc no funcionen</b>, perquè el circuit queda obert.</li>
+        <li>El voltatge de la pila <b>es reparteix</b> entre els receptors. Per això, dues bombetes en sèrie brillen menys que una de sola.</li>
+      </ol>
+      <table class="taula fx"><tr><th>Resistència equivalent</th><td data-tex="R_{eq}=R_1+R_2+R_3+\dots"></td></tr><tr><th>Intensitat (la mateixa)</th><td data-tex="I_T=I_1=I_2=I_3=\dots"></td></tr><tr><th>Voltatge (es reparteix)</th><td data-tex="V_T=V_1+V_2+V_3+\dots\quad V_i=I\cdot R_i"></td></tr></table>
+    </div></div>
+    <div class="targ" id="a4-p"><h4>4.2. Circuits en paral·lel</h4>
+      <figure class="ifig igual"><img loading="lazy" decoding="async" src="unitat-electricitat/t-parallel.png" alt="Circuit en paral·lel amb dues bombetes" width="912" height="538"></figure>
+      <div class="cos">
+      <p>Els receptors estan connectats als <b>mateixos dos punts</b>. Per tant, el corrent té diversos camins i <b>es reparteix</b> entre les branques.</p>
+      <ol class="claus">
+        <li>Si un element <b>es romp, els altres continuen funcionant</b>, perquè cadascun té el seu camí.</li>
+        <li><b>Tots tenen el voltatge de la pila</b>. Per això, cada bombeta <b>brilla igual</b> que si fos tota sola.</li>
+      </ol>
+      <table class="taula fx"><tr><th>Resistència equivalent</th><td data-tex="\dfrac{1}{R_{eq}}=\dfrac{1}{R_1}+\dfrac{1}{R_2}+\dfrac{1}{R_3}+\dots"></td></tr><tr><th>Intensitat (es reparteix)</th><td data-tex="I_T=I_1+I_2+I_3+\dots\quad I_i=\dfrac{V}{R_i}"></td></tr><tr><th>Voltatge (el mateix)</th><td data-tex="V_T=V_1=V_2=V_3=\dots"></td></tr></table>
+      <p class="mini">Truc per a dues resistències: <span data-tex="R_{eq}=\dfrac{R_1\cdot R_2}{R_1+R_2}"></span></p>
+    </div></div>
+  </div>
+
+  <div class="fot">
+    <div><p class="txt">Els llums i els endolls d'una casa estan connectats <b>en paral·lel</b>. Així, tots reben 230 V i es pot apagar el llum de la cuina sense que s'apagui la gelera. En canvi, un interruptor es connecta <b>en sèrie</b> amb el llum que controla, perquè en obrir-lo talli el corrent.</p></div>
+    <figure class="ifig"><img loading="lazy" decoding="async" src="unitat-electricitat/t-llums.jpg" alt="Tira de bombetes enceses amb una de fosa enmig (imatge creada amb IA)" width="1080" height="720"><figcaption>Una està fosa i les altres continuen enceses.</figcaption></figure>
+  </div>
+  <p class="txt">Hi ha una manera ràpida de comprovar la resistència equivalent. En sèrie, sempre és <b>més gran</b> que la resistència més gran, perquè el corrent les ha de travessar totes. En paral·lel, sempre és <b>més petita</b> que la més petita, perquè el corrent té més camins per passar.</p>
+
+  <h3 class="sub" id="a4-m"><span class="sn">4.3.</span> <span class="st">Circuits mixtos.</span></h3>
+  <p class="txt">Un <b>circuit mixt</b> té alguns elements connectats en sèrie i d'altres en paral·lel. Per resoldre'l, s'ha de simplificar <b>per parts</b> fins que només queda una resistència. Després s'ha de desfer el camí per saber què passa a cada element:</p>
+  <ol class="claus">
+    <li>S'ha de <b>calcular la resistència equivalent</b> del circuit, R<sub>eq</sub>. Per fer-ho, s'ha de substituir cada grup en sèrie o en paral·lel per una sola resistència.</li>
+    <li>S'ha d'aplicar la llei d'Ohm per <b>trobar la intensitat o la tensió total</b>, I<sub>T</sub> o V<sub>T</sub>.</li>
+    <li>S'han de <b>calcular les tensions i les intensitats</b> de cada element, tornant enrere pas a pas fins al circuit original.</li>
+  </ol>
+  <p class="txt">Per comprovar que el circuit està ben resolt, s'ha de fer el <b>balanç de potències</b>. L'energia no es perd: la potència que dona la pila, <span data-tex="P_T=V_T\cdot I_T"></span>, ha de ser igual a la suma de les potències de totes les resistències.</p>
+
+  <div class="exb" data-resolt data-ex="Un circuit mixt, pas a pas" id="a4-g">
+  <div class="guiat">
+    <div class="gesq"><svg id="svgG" viewBox="0 0 540 300" role="img" aria-label="Esquema del circuit de l'exemple guiat"></svg></div>
+    <div class="gtx">
+      <div class="gpunts" id="gPunts"></div>
+      <p class="gfase" id="gFase"></p>
+      <h4 id="gTit"></h4>
+      <div id="gCos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto" id="gAnt">◀ Anterior</button><button type="button" class="boto prim" id="gSeg">Pas següent ▶</button></div>
+    </div>
+  </div>
+  </div>
+  <div data-sims="laboratori-circuits,resolutor-circuits-mixtos"></div>
+  <div data-exs="ex2:1-3" data-apt="4" id="a4-ex"></div>
+  <div class="segapt" data-ant="a3" data-seg="mes"></div>
+</section>
+
+<!-- ================= 8 KIRCHHOFF (ampliació) ================= -->
+<section class="vista" id="v-mes" data-vista="mes" hidden>
+  <div class="capapt"><h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">🚀</span></span> <b>Per anar més enllà:</b> les lleis de Kirchhoff</h2></div>
+  <p class="def">Hi ha circuits que <b>no es poden reduir</b> a una sola resistència equivalent. Passa, per exemple, quan tenen <b>dues piles en branques diferents</b>. Per resoldre'ls feim servir les <b>lleis de Kirchhoff</b>. En aquest curs només veurem circuits senzills de <b>dues malles</b>.</p>
+
+  <h3 class="sub" id="mes-def"><span class="sn">1.</span> <span class="st">Nusos, branques i malles.</span></h3>
+  <div class="grid3 kdef">
+    <div class="targ"><h4>🔵 Nus</h4><div class="cos"><p>És un punt on s'uneixen <b>tres conductors o més</b>. En aquest punt, el corrent es divideix o s'ajunta.</p></div></div>
+    <div class="targ"><h4>〰️ Branca</h4><div class="cos"><p>És el tros de circuit que va d'<b>un nus a un altre</b>. Per tota la branca passa la <b>mateixa intensitat</b>.</p></div></div>
+    <div class="targ"><h4>🔁 Malla</h4><div class="cos"><p>És un camí <b>tancat</b>: surt d'un punt i hi torna sense passar dues vegades pel mateix lloc.</p></div></div>
+  </div>
+
+  <h3 class="sub" id="mes-lleis"><span class="sn">2.</span> <span class="st">Les dues lleis.</span></h3>
+  <div class="grid2">
+    <div class="klei"><p class="kt"><b>1a llei</b> - Llei dels nusos</p><p>La suma de les intensitats que <b>entren</b> a un nus és igual a la suma de les que en <b>surten</b>. És com una cruïlla de canonades: tota l'aigua que hi arriba n'ha de sortir, perquè no es perd ni s'acumula.</p><div data-tex="\sum I_{entren}=\sum I_{surten}"></div><p class="mini">Exemple: si entren 2 A i 1 A, en surten 3 A.</p></div>
+    <div class="klei"><p class="kt"><b>2a llei</b> - Llei de les malles</p><p>En cada malla, la suma de les <b>tensions de les piles</b> és igual a la suma de les <b>caigudes de tensió</b> a les resistències (<span data-tex="I\cdot R"></span>).</p><div data-tex="\sum V_{piles}=\sum I\cdot R"></div><p class="mini">Vol dir que tota la tensió que donen les piles es gasta a les resistències de la malla. Cada producte I × R és la llei d'Ohm.</p></div>
+  </div>
+
+  <h3 class="sub" id="mes-metode"><span class="sn">3.</span> <span class="st">Com es resol un circuit de dues malles.</span></h3>
+  <ol class="claus">
+    <li><b>Dibuixa una intensitat a cada branca</b> (I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>) amb el sentit que et sembli. Si no és el sentit real, no passa res: la intensitat et sortirà negativa.</li>
+    <li>Escriu la <b>llei dels nusos</b> en un dels nusos: 1 equació.</li>
+    <li>Escriu la <b>llei de les malles</b> per a cada malla: 2 equacions més.</li>
+    <li>Resol el <b>sistema de 3 equacions</b> (per substitució) i troba les tres intensitats.</li>
+    <li><b>Comprova</b> el resultat: fes el balanç de potències o comprova una malla.</li>
+  </ol>
+
+  <div class="exb" data-resolt data-ex="Un circuit de dues malles, pas a pas" id="mes-g">
+  <div class="guiat">
+    <div class="gesq"><svg id="svgK" viewBox="0 0 540 300" role="img" aria-label="Circuit de dues malles amb dues piles i tres resistències"></svg></div>
+    <div class="gtx">
+      <div class="gpunts" id="kPunts"></div>
+      <p class="gfase" id="kFase"></p>
+      <h4 id="kTit"></h4>
+      <div id="kCos"></div>
+      <div class="fila" style="margin-top:auto"><button type="button" class="boto" id="kAnt">◀ Anterior</button><button type="button" class="boto prim" id="kSeg">Pas següent ▶</button></div>
+    </div>
+  </div>
+  </div>
+
+  <h3 class="sub" id="mes-sim"><span class="sn">4.</span> <span class="st">Simulador.</span></h3>
+  <div class="lab">
+    <div class="esc"><svg id="svgKs" viewBox="0 0 540 300" role="img" aria-label="Circuit de dues malles amb les intensitats calculades"></svg></div>
+    <div class="pan">
+      <p class="tsim">Simulador - Circuit de dues malles</p>
+      <label class="lliscador">Pila V₁ <input type="range" id="kV1" min="1" max="24" value="9"><output id="kV1o"></output></label>
+      <label class="lliscador">Pila V₂ <input type="range" id="kV2" min="1" max="24" value="5"><output id="kV2o"></output></label>
+      <label class="lliscador">R₁ <input type="range" id="kR1" min="1" max="20" value="3"><output id="kR1o"></output></label>
+      <label class="lliscador">R₂ <input type="range" id="kR2" min="1" max="20" value="2"><output id="kR2o"></output></label>
+      <label class="lliscador">R₃ <input type="range" id="kR3" min="1" max="20" value="1"><output id="kR3o"></output></label>
+      <div class="passos" id="kOut"></div>
+      <p class="nota">Prova-ho: posa V₁ = 2 V i V₂ = 20 V. Què passa amb I₁? Si una intensitat surt <b>negativa</b>, el corrent va al revés de la fletxa que havíem dibuixat.</p>
+    </div>
+  </div>
+  <div data-exs="kir:1-2" data-tit="Exercicis per anar més enllà"></div>
+  <div class="segapt" data-ant="a4" data-seg="repas"></div>
+</section>
+
+<!-- ================= REPÀS ================= -->
+<section class="vista" id="v-repas" data-vista="repas" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">🔁</span></span> <b>Exercicis</b> de repàs</h2>
+  <p class="callout">Abans de la prova, s'han de fer aquests exercicis a la llibreta. <span>Hi ha de sortir la fórmula, les operacions i les unitats. Després podeu comprovar el resultat amb el botó de cada exercici. Si no surt, podeu tornar a l'apartat de teoria que s'indica.</span></p>
+  <div data-exs="repas:1-7"></div>
+  <div class="segapt" data-ant="mes" data-seg="documents"></div>
+</section>
+
+<!-- ================= DOCUMENTS ================= -->
+<section class="vista" id="v-documents" data-vista="documents" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📁</span></span> <b>Documents</b></h2>
+  <p class="txt">Aquí teniu la <b>teoria</b> i els <b>fulls d'exercicis</b> de la unitat. Els podeu obrir o descarregar en PDF, i també són <b>a Classroom</b>.</p>
+  <div class="dcs">
+    <section><h4><img src="unitat-electricitat/cap-a1.jpg" alt="" loading="lazy" decoding="async"><small>A cada sessió</small><span>Per estudiar</span></h4><div>
+      <article><h5>Presentació de teoria</h5><p>Són les diapositives que s'expliquen a classe.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/view" aria-label="Obre: Presentació de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1qmCvqRojN4-IZzHn35LUWGENcfbIJ-ztg-cTlf4LN9A/export/pdf" aria-label="PDF: Presentació de teoria">PDF</a></p></article>
+      <article><h5>Apunts de teoria</h5><p>És el document més explicat, per repassar a casa.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/view" aria-label="Obre: Apunts de teoria">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-0nBp8QvI7ByC81JvLoAxs_jYk6aUB6OFmDsp5wXRyM/export?format=pdf" aria-label="PDF: Apunts de teoria">PDF</a></p></article>
+    </div></section>
+    <section><h4><img src="unitat-electricitat/av-lliurables.jpg" alt="" loading="lazy" decoding="async"><small>Apartats 2 i 4</small><span>Per practicar</span></h4><div>
+      <article><h5>Exercicis (I) - Magnituds elèctriques</h5><p>Càrrega, resistència, llei d'Ohm, potència i energia. S'han de fer amb l'<b>apartat 2</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/view" aria-label="Obre: Exercicis (I) - Magnituds elèctriques">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1ujuOe4GqiYxcARyhBMULh1kgpjdgtxY2-C1Hw7djAto/export?format=pdf" aria-label="PDF: Exercicis (I) - Magnituds elèctriques">PDF</a></p></article>
+      <article><h5>Exercicis (II) - Resolució de circuits</h5><p>Resistència equivalent i circuits en sèrie, en paral·lel i mixtos. S'han de fer amb l'<b>apartat 4</b>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/view" aria-label="Obre: Exercicis (II) - Resolució de circuits">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1VcTT50cMY2BVMounTjGFG6R0A6JnouNEUDYya31BykU/export?format=pdf" aria-label="PDF: Exercicis (II) - Resolució de circuits">PDF</a></p></article>
+    </div></section>
+    <section><h4><img src="unitat-electricitat/av-prova.jpg" alt="" loading="lazy" decoding="async"><small>Abans de la prova</small><span>Per repassar</span></h4><div>
+      <article><h5>Exercicis de repàs</h5><p>Hi ha un poc de tot. Són els mateixos que podeu trobar a l'apartat <a href="#repas">Exercicis de repàs</a>, amb el resultat.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/view" aria-label="Obre: Exercicis de repàs">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1O-_v4rP-4NGXkh5KZExL7BMnGvuX6S0kUb1JrHVZFNk/export?format=pdf" aria-label="PDF: Exercicis de repàs">PDF</a></p></article>
+    </div></section>
+  </div>
+  <div class="segapt" data-ant="repas" data-seg="lliurables"></div>
+</section>
+
+<!-- ================= LLIURABLES ================= -->
+<section class="vista" id="v-lliurables" data-vista="lliurables" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📩</span></span> <b>Activitats</b> lliurables</h2>
+  <p class="txt">Hi ha <b>dos lliurables individuals</b> i una sessió de <b>pissarres verticals</b> per parelles. Els lliurables tenen <b>quatre models</b> (A, B, C i D) i cada alumne ha de fer el que li assigni el professorat.</p>
+  <div class="dcs prt">
+    <section id="ll-1"><h4><img src="unitat-electricitat/cap-a2.jpg" alt="" loading="lazy" decoding="async"><small>Individual</small><span>Lliurable 1</span></h4><div>
+      <article><h5>Magnituds elèctriques</h5><p class="lliu boll">S'entrega a Classroom</p>
+        <p>Són <b>4 exercicis</b> (10 punts) de càrrega i intensitat, resistència d'un cable, potència i consum d'un aparell.</p>
+        <p><b>S'explica a l'apartat:</b> <a href="#a2">2</a>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1BR9aDtVAJACq8kT3XIC_Bu5jnof9_W-_SIWQqF_ve-s/view" aria-label="Obre: Lliurable 1">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1BR9aDtVAJACq8kT3XIC_Bu5jnof9_W-_SIWQqF_ve-s/export?format=pdf" aria-label="PDF: Lliurable 1">PDF</a></p></article></div></section>
+    <section id="ll-2"><h4><img src="unitat-electricitat/cap-a4.jpg" alt="" loading="lazy" decoding="async"><small>Individual</small><span>Lliurable 2</span></h4><div>
+      <article><h5>Resolució de circuits</h5><p class="lliu boll">S'entrega a Classroom</p>
+        <p>Són <b>2 circuits</b> (10 punts). El primer s'ha d'analitzar. El segon s'ha de resoldre al complet, amb el balanç de potències.</p>
+        <p><b>S'explica a l'apartat:</b> <a href="#a4">4</a>.</p><p class="obr"><a target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/view" aria-label="Obre: Lliurable 2">Obre</a><a class="pdf" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1iqIqEBdoABVR3O77K8ojwHsI1_SFNLl956hnoNQetFw/export?format=pdf" aria-label="PDF: Lliurable 2">PDF</a></p></article></div></section>
+    <section id="ll-3"><h4><img src="unitat-electricitat/av-pissarres.jpg" alt="" loading="lazy" decoding="async"><small>Per parelles</small><span>Pissarres verticals</span></h4><div>
+      <article><h5>Problemes a la pissarra</h5><p class="lliu">No s'entrega a Classroom: es fa a classe</p>
+        <p>Cada parella ha de resoldre problemes, dreta davant d'una pissarra, amb <b>un sol retolador</b>. Un membre explica què s'ha de fer i l'altre ho escriu. A cada problema <b>es canvia de rol</b>.</p>
+        <p>No fa falta acabar-los tots: és més important que tots dos <b>entengueu cada pas</b>.</p></article></div></section>
+  </div>
+  <h3 class="sub">Abans d'entregar</h3>
+  <ol class="claus">
+    <li>S'ha d'escriure la <b>fórmula</b> abans de substituir les dades.</li>
+    <li>Les dades s'han de passar a les <b>unitats correctes</b>, com els minuts a segons o els mA a A.</li>
+    <li>Cada resultat ha de tenir la <b>unitat</b> i ha d'estar destacat.</li>
+    <li>S'ha de comprovar que el resultat <b>té sentit</b>. Una pila no pot donar 500 A!</li>
+  </ol>
+  <div class="avc"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v15.500h-17zM3.500 9.500h17M8 2.500v4M16 2.500v4M8 14.500l2.500 2.500 5-5"/></svg></span><div><b>Les dates són a Classroom</b><p>Els lliurables s'han d'entregar a les bústies que tenen la bolla vermella davant el títol. S'hi ha d'entrar amb el compte del centre.</p></div></div>
+  <div class="segapt" data-ant="documents" data-seg="avaluacio"></div>
+</section>
+
+<!-- AVALUACIÓ -->
+<section class="vista" id="v-avaluacio" data-vista="avaluacio" hidden>
+  <h2 class="sec"><span class="emo ic-t" aria-hidden="true"><span class="emoc">📊</span></span> Procés d'<b>avaluació</b> i <b>qualificació</b> de la UdP</h2>
+  <p class="txt">Aquí podeu veure <b>què s'avalua</b> en aquesta unitat i <b>com es valora</b> cada part.</p>
+  <h3 class="sub" id="av-no">Què s'avalua?</h3>
+  <p class="txt">S'avaluen <b>tres parts</b>: dues individualment i una per parelles. El percentatge és el pes de cada part dins la <b>qualificació de la UdP</b>:</p>
+  <div class="pes4 p721">
+    <div class="ind" style="flex:80"><h4><svg class="qi" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg>Individualment</h4><p><a href="#ap-0" style="flex:57"><b>70 %</b>Prova escrita</a><a href="#ap-1" style="flex:23"><b>20 %</b>Exercicis lliurables</a></p></div>
+    <div style="flex:20"><h4><svg class="qe" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg>Per parelles</h4><p><a href="#ap-2" style="flex:1"><b>10 %</b>Pissarres verticals</a></p></div>
+  </div>
+  <h3 class="sub" id="av-pa">Com es valora cada part?</h3>
+  <div class="dcs prt" id="parts">
+    <section id="ap-0">
+      <h4><img src="unitat-electricitat/av-prova.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>70 %</b>Prova escrita</span></h4>
+      <div><article>
+        <p class="lliu">Es fa a classe, al final de la unitat</p>
+        <p>S'han de resoldre problemes de magnituds elèctriques i circuits, com els dels <a href="#repas">exercicis de repàs</a>. Es valora:</p>
+        <ul class="punts"><li>El <b>plantejament</b></li><li>Els <b>càlculs</b></li><li>Les <b>unitats</b></li><li>La <b>interpretació</b> dels resultats</li></ul>
+        <p><b>S'explica als apartats:</b> <a href="#a2">2</a> i <a href="#a4">4</a>.</p>
+      </article></div>
+    </section>
+    <section id="ap-1">
+      <h4><img src="unitat-electricitat/av-lliurables.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua individualment"><svg class="qi" viewBox="0 0 40 40" role="img" aria-label="S'avalua individualment"><circle cx="20" cy="20" r="20" fill="#434343"/><g fill="#fff"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></svg></small><span><b>20 %</b>Exercicis lliurables</span></h4>
+      <div><article>
+        <p class="lliu boll">S'entreguen a Classroom</p>
+        <p>Són el <a href="#ll-1">lliurable 1</a> i el <a href="#ll-2">lliurable 2</a>. Es torna cada activitat amb els errors assenyalats, i <b>corregir-los també puntua</b>.</p><p class="obr"><button type="button" class="obRu" data-r="lliurables" aria-expanded="false" aria-controls="ru-lliurables">Mira la rúbrica</button></p>
+      </article></div>
+    </section>
+    <div class="rub" id="ru-lliurables" hidden></div>
+    <section id="ap-2">
+      <h4><img src="unitat-electricitat/av-pissarres.jpg" alt="" loading="lazy" decoding="async"><small title="S'avalua per parelles"><svg class="qe" viewBox="0 0 40 40" role="img" aria-label="S'avalua per parelles"><circle cx="20" cy="20" r="20" fill="#cc0000"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="3.300"/><circle cx="29.500" cy="15.500" r="3.300"/><path d="M4.500 27c0-8.500 12-8.500 12 0zM23.500 27c0-8.500 12-8.500 12 0z"/><g stroke="#cc0000" stroke-width="1.800"><circle cx="20" cy="13.500" r="5"/><path d="M10.800 30.500c0-14 18.400-14 18.400 0z"/></g></g></svg></small><span><b>10 %</b>Pissarres verticals</span></h4>
+      <div><article>
+        <p class="lliu">No s'entrega a Classroom: s'avalua a classe</p>
+        <p>La qualificació és <b>la mateixa per als dos membres</b> de la parella. Es valora com heu fet els problemes, no quants n'heu acabat.</p><p class="obr"><button type="button" class="obRu" data-r="pissarres" aria-expanded="false" aria-controls="ru-pissarres">Mira la rúbrica</button></p>
+      </article></div>
+    </section>
+    <div class="rub" id="ru-pissarres" hidden></div>
+  </div>
+  <h3 class="sub" id="av-cu">Concreció curricular</h3>
+  <p class="txt">Són els <b>referents</b> del currículum oficial: el criteri amb què s'avalua la unitat i els sabers que s'hi treballen.</p>
+  <div class="avalua" id="curriculum" data-unitat="electricitat" data-nomes="curriculum"></div>
+  <div class="segapt" data-ant="lliurables" data-seg="inici"></div>
+</section>
+
+<p class="peu"><b>Tecnologia 4t d'ESO</b><br>UdP 2 - Electricitat i circuits elèctrics</p>
+</main>
+
+<dialog class="caixa" id="dlgDia"><img id="imgDia" alt=""><div class="barra"><button type="button" class="boto" id="diaAnt">◀ Anterior</button><span id="diaNum" style="font-weight:700"></span><button type="button" class="boto" id="diaSeg">Següent ▶</button><button type="button" class="boto prim" id="diaTanca">✕ Tanca</button></div></dialog>
+<dialog class="caixa" id="dlgFig"><img id="imgFig" alt=""><div class="barra"><span></span><button type="button" class="boto prim" id="figTanca">✕ Tanca</button></div></dialog>
+<script>
+const DIR = 'unitat-electricitat/';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const num = (x, d = 3) => (+x).toLocaleString('ca-ES', {maximumFractionDigits: d});
+const sci = x => { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); if (e >= -2 && e < 6) return num(x, 3); const m = x / 10 ** e; return num(m, 2) + ' · 10<sup>' + e + '</sup>'; };
+
+/* ---------- Dades: simuladors del portal ---------- */
+const SIMS = {
+  'laboratori-circuits': ["Laboratori de circuits sèrie, paral·lel i mixt", "Podeu connectar bombetes en sèrie, en paral·lel o mixt, treure'n una i mirar quines s'apaguen.", '../s3/laboratori-circuits.html', 's3_laboratori-circuits.jpg'],
+  'analogia-hidraulica': ["Analogia hidràulica de la llei d'Ohm", "Dipòsits, bomba i canonades: la tensió és el desnivell; la resistència, l'estrenyiment, i la intensitat, el cabal.", '../s3/analogia-hidraulica.html', 's3_analogia-hidraulica.jpg'],
+  'codi-colors': ["Codi de colors de resistències", "Llegeix i forma el valor d'una resistència a partir de les bandes de colors.", 'codi-colors.html', 's4_codi-colors.jpg'],
+  'llei-ohm': ["Llei d'Ohm", "Podeu canviar la tensió i la resistència i observar com varia el corrent.", '../llei-ohm.html', 'llei-ohm.jpg'],
+  'funcions-resistencia': ["Funcions de la resistència", "La resistència com a limitadora de corrent d'un LED i com a divisor de tensió.", 'funcions-resistencia.html', 's4_funcions-resistencia.jpg'],
+  'consum-factura': ["Consum i factura elèctrica", "Tria aparells i hores d'ús, calcula els kWh (E = P · t) i mira quant costa la factura.", '../s3/consum-factura.html', 's3_consum-factura.jpg'],
+  'resolutor-circuits-mixtos': ["Resolutor de circuits mixtos pas a pas", "Circuits nous cada vegada per resoldre pas a pas, amb comprovació, pistes i solució de cada pas.", '../s3/resolutor-circuits-mixtos.html', 's3_resolutor-circuits-mixtos.jpg'],
+  'installacio-habitacio': ["Instal·lació elèctrica d'una habitació", "A casa tot va en paral·lel: interruptors, commutadors i endolls, amb la intensitat de cada aparell.", '../s3/installacio-habitacio.html', 's3_installacio-habitacio.jpg'],
+};
+
+/* ---------- Dades: exercicis ---------- */
+const F = (f, c, alt) => ({f, c, alt});
+const EX = {
+  ex1: {nom: 'Exercicis (I) - Magnituds elèctriques', l: [
+    {n: 1, e: '<p>Calcula la intensitat de corrent sabent que la càrrega elèctrica és de 3 kC i el temps que dura la mesura és de 5 min.</p>', r: '10 A'},
+    {n: 2, e: '<p>Quina intensitat de corrent circula per un fil conductor pel qual passen un trilió d\'electrons per segon? <b>Dada:</b> 1 electró = 1,6 · 10<sup>−19</sup> C.</p>', r: '0,16 A'},
+    {n: 3, e: '<p>Per un filament d\'una bombeta circula una intensitat de corrent de 270 mA. Quina càrrega travessa una secció del filament en 1 hora? Quants electrons passen, en aquest temps, per aquesta secció?</p>', r: '972 C ; 6,1 · 10<sup>21</sup> electrons'},
+    {n: 4, e: '<p>Determina quants electrons travessen una secció d\'un conductor durant 10 s si hi circula un corrent d\'intensitat 2 A.</p>', r: '1,25 · 10<sup>20</sup> electrons'},
+    {n: 5, e: '<p>Calcula la resistència a 20 °C d\'un conductor de coure de 600 m de longitud i 1,5 mm² de secció, sabent que la resistivitat del coure és ρ<sub>Cu</sub> = 0,017 Ω·mm²/m.</p>', r: '6,8 Ω'},
+    {n: 6, e: '<p>Calcula la resistència del filament d\'una bombeta incandescent sabent que el filament de wolframi té una longitud de 6,7 cm i un diàmetre de 0,02 mm. La resistivitat del wolframi és de ρ<sub>W</sub> = 0,0565 Ω·mm²/m.</p>', r: '12,05 Ω'},
+    {n: 7, e: '<p>Un fil de plata de 0,04 m de diàmetre té una resistència de 10,3 Ω a 20 °C. Calcula la longitud del fil, en kilòmetres, sabent que la resistivitat de la plata és ρ<sub>Ag</sub> = 10<sup>−8</sup> Ω·m.</p>', r: '1294 km'},
+    {n: 8, e: '<p>En un circuit alimentat per una bateria de 12 V, calcula el valor de la resistència de protecció sabent que la tensió als extrems d\'un LED és de 3 V i que la intensitat màxima és de 30 mA. Calcula també la potència dissipada per la resistència i la potència consumida pel LED.</p>', r: '300 Ω ; 270 mW ; 90 mW'},
+    {n: 9, e: '<p>Dos díodes LED es connecten en paral·lel i s\'alimenten amb una bateria de 10 V. Per protegir-los, es connecta una resistència de 200 Ω. Si la caiguda de tensió als díodes és de 2 V, calcula la intensitat que circula per cada LED, expressada en mA, i la potència dissipada per la resistència i consumida pels díodes conjuntament, expressada en mW.</p>', r: '20 mA ; 320 mW ; 40 mW ; 80 mW'},
+    {n: 10, e: '<p>Calcula la resistència interna d\'un dispositiu de 1200 W pel qual circula una intensitat de corrent de 1,6 A.</p>', r: '468,75 Ω'},
+    {n: 11, e: '<p>Calcula quant costarà tenir encès durant tota la nit, 8 hores, un radiador de 2500 W, sabent que el preu de l\'energia elèctrica és de 0,18 €/kWh.</p>', r: '3,60 €'},
+    {n: 12, e: '<p>Determina la potència i l\'energia consumida en 30 minuts per un petit motor dels que s\'utilitzen a l\'aula de Tecnologia, sabent que hi circula una intensitat de 15 mA quan es connecta a una tensió de 4,5 V.</p>', r: '67,5 mW ; 33,75 · 10<sup>−6</sup> kWh'},
+    {n: 13, e: '<p>Un carregador d\'un mòbil funciona amb una intensitat de corrent de 25 mA connectat a la xarxa (230 V).</p><ol><li>Calcula la potència elèctrica i la resistència associada al carregador.</li><li>Si posam a carregar el mòbil tota la nit durant 8 hores durant un any, quanta energia consumeix en kWh?</li><li>Si el cost és 0,13 € cada kWh, quant costa tenir el carregador funcionant tot l\'any, 8 hores diàries?</li></ol>', r: '5,75 W ; 9,2 kΩ ; 16,8 kWh ; 2,18 €'},
+  ]},
+  fac: {nom: 'Exercicis nous de la factura de la llum', l: [
+    {n: 1, nou: 1, e: '<p>Una família té <b>3,45 kW</b> contractats. En una factura de <b>31 dies</b> ha consumit 60 kWh en punta, 50 kWh en pla i 90 kWh en vall. Fes servir els preus de l\'apartat 3.</p><ol><li>Calcula el terme de potència i el terme d\'energia.</li><li>Calcula l\'impost elèctric (5,11 %) i el lloguer del comptador (0,027 €/dia).</li><li>Calcula la base imposable, l\'IVA (21 %) i el total de la factura.</li></ol>', r: 'a) Potència 10,70 € ; energia 14,40 + 8,00 + 9,00 = 31,40 € ; b) IE 2,15 € ; comptador 0,84 € ; c) base 45,09 € ; IVA 9,47 € ; total 54,56 €'},
+    {n: 2, nou: 1, e: '<p>Una rentadora de <b>2000 W</b> fa una rentada d\'<b>1 hora</b> cada dia durant 30 dies.</p><ol><li>Quina energia consumeix en un mes?</li><li>Quant costa aquesta energia si la posen sempre en hora <b>punta</b> (0,24 €/kWh)? I si la posen en hora <b>vall</b> (0,10 €/kWh)?</li><li>Quant estalvien en un any (12 mesos) si la passen a la vall? (Sense impostos.)</li></ol>', r: 'a) 60 kWh ; b) punta 14,40 € ; vall 6,00 € ; c) 8,40 € al mes → 100,80 € a l\'any'},
+    {n: 3, nou: 1, e: '<p>A una cuina es poden fer funcionar alhora el forn (2200 W), la placa d\'inducció (2000 W), la rentadora (2000 W) i els llums (200 W). Les potències que es poden contractar són 3,45 kW, 4,6 kW, 5,75 kW i 6,9 kW, i el terme de potència costa 0,10 €/kW·dia.</p><ol><li>Quina potència necessiten si ho volen poder encendre tot alhora? Quina potència han de contractar?</li><li>Quant paguen en un any (365 dies) pel terme de potència?</li><li>Si decideixen no posar mai la rentadora mentre cuinen, quina potència poden contractar? Quant estalvien a l\'any?</li></ol>', r: 'a) 6,4 kW → 6,9 kW ; b) 251,85 € ; c) 4,4 kW → 4,6 kW (167,90 €/any) ; estalvien 83,95 € a l\'any'},
+  ]},
+  kir: {nom: 'Exercicis nous de les lleis de Kirchhoff', l: [
+    {n: 1, nou: 1, e: '<p>Resol el circuit de la figura amb les lleis de Kirchhoff. Pren I<sub>1</sub> cap amunt per la pila V<sub>1</sub>, I<sub>2</sub> cap amunt per la pila V<sub>2</sub> i I<sub>3</sub> cap avall per R<sub>3</sub>.</p><ol><li>Escriu l\'equació del nus i les equacions de les dues malles.</li><li>Calcula I<sub>1</sub>, I<sub>2</sub> i I<sub>3</sub>.</li><li>Quina tensió hi ha a R<sub>3</sub>?</li></ol>', big: 1, figs: [F('kir-1.svg', 'V₁ = 12 V, V₂ = 9 V, R₁ = 4 Ω, R₂ = 6 Ω, R₃ = 3 Ω', 'Circuit de dues malles amb piles de 12 V i 9 V')], r: 'a) I₃ = I₁ + I₂ ; 12 = 4·I₁ + 3·I₃ ; 9 = 6·I₂ + 3·I₃ ; b) I₁ = 1,5 A ; I₂ = 0,5 A ; I₃ = 2 A ; c) V₃ = 6 V'},
+    {n: 2, nou: 1, e: '<p>Resol el circuit de la figura amb les lleis de Kirchhoff (mateix criteri de sentits que a l\'exercici anterior).</p><ol><li>Calcula les tres intensitats.</li><li>Calcula la potència que dona cada pila i la que consumeix cada resistència.</li><li>Comprova el balanç de potències.</li></ol>', big: 1, figs: [F('kir-2.svg', 'V₁ = 6 V, V₂ = 5 V, R₁ = 3 Ω, R₂ = 4 Ω, R₃ = 2 Ω', 'Circuit de dues malles amb piles de 6 V i 5 V')], r: 'a) I₁ = 1 A ; I₂ = 0,5 A ; I₃ = 1,5 A ; b) piles: 6 W i 2,5 W ; resistències: R₁ 3 W, R₂ 1 W, R₃ 4,5 W ; c) 8,5 W = 8,5 W ✔'},
+  ]},
+  ex2: {nom: 'Exercicis (II) - Resolució de circuits elèctrics', l: [
+    {n: 1, e: '<p>Determina la resistència equivalent, <b>R<sub>eq</sub></b>, de cada sistema d\'associació de resistències següent:</p>', figs: [F('ex2-1.png', 'A) a J)', 'Deu associacions de resistències, de la A a la J')], big: 1,
+      r: 'Resultats aproximats: A) 2,7 kΩ ; B) 5 kΩ ; C) 100 Ω ; D) 54,3 Ω ; E) 51 Ω ; F) 30 Ω ; G) 453 Ω ; H) 56,7 Ω ; I) 100 Ω ; J) 196,6 Ω'},
+    {n: 2, e: '<p>Resol els circuits elèctrics següents. Per això:</p><ol><li>Determina la resistència equivalent del circuit, R<sub>eq</sub>.</li><li>Determina la tensió i la intensitat de corrent total, V<sub>T</sub> i I<sub>T</sub>.</li><li>Calcula la tensió i la intensitat de corrent a cada resistència, V<sub>Ri</sub> i I<sub>Ri</sub>.</li><li>Realitza el balanç de potències: P<sub>subministrada per la font</sub> = P<sub>consumida per les R</sub>.</li></ol>',
+      figs: [F('ex2-2a.png', 'a)', 'Tres resistències en sèrie de 50, 100 i 25 ohms amb una pila de 7 V'), F('ex2-2b.png', 'b)', 'Dues resistències en paral·lel de 20 i 10 ohms amb una pila de 4,5 V'), F('ex2-2c.png', 'c)', 'R1 de 20 i R2 de 10 ohms en paral·lel, en sèrie amb R3 de 5 ohms, pila de 9 V'), F('ex2-2d.png', 'd)', 'R1 de 100 ohms en sèrie amb R2 de 50 en paral·lel amb R3 i R4 de 100 en sèrie, pila de 12 V')],
+      r: 'a) R<sub>eq</sub> = 175 Ω ; I<sub>T</sub> = 40 mA ; V<sub>1</sub> = 2 V, V<sub>2</sub> = 4 V, V<sub>3</sub> = 1 V ; P<sub>font</sub> = 0,28 W ; P<sub>R1</sub> = 0,08 W, P<sub>R2</sub> = 0,16 W, P<sub>R3</sub> = 0,04 W<br>b) R<sub>eq</sub> = 6,67 Ω ; I<sub>1</sub> = 0,225 A, I<sub>2</sub> = 0,45 A ; I<sub>T</sub> = 0,675 A ; P<sub>font</sub> = 3,03 W ; P<sub>R1</sub> = 1,01 W, P<sub>R2</sub> = 2,02 W<br>c) R<sub>eq</sub> = 11,67 Ω ; I<sub>1</sub> = 0,257 A, I<sub>2</sub> = 0,514 A, I<sub>3</sub> = 0,771 A ; V<sub>1</sub> = V<sub>2</sub> = 5,14 V, V<sub>3</sub> = 3,86 V ; P<sub>font</sub> = 6,94 W ; P<sub>R1</sub> = 1,32 W, P<sub>R2</sub> = 2,64 W, P<sub>R3</sub> = 2,98 W<br>d) R<sub>eq</sub> = 140 Ω ; I<sub>T</sub> = I<sub>1</sub> = 0,086 A, I<sub>2</sub> = 0,069 A, I<sub>3</sub> = I<sub>4</sub> = 0,017 A ; V<sub>1</sub> = 8,57 V, V<sub>2</sub> = 3,43 V, V<sub>3</sub> = V<sub>4</sub> = 1,71 V ; P<sub>font</sub> = 1,03 W ; P<sub>R1</sub> = 0,735 W, P<sub>R2</sub> = 0,235 W, P<sub>R3</sub> = P<sub>R4</sub> = 0,03 W',
+      nota: 'L\'apartat d) el tens resolt pas a pas a l\'<a href="#a4-g">exemple guiat</a>.'},
+    {n: 3, e: '<p>Resol els circuits elèctrics següents al complet i comprova el seu balanç de potències.</p>',
+      figs: [F('ex2-3a.png', 'a) R1 = 5 Ω, R2 = 10 Ω, R3 = 15 Ω', 'Circuit a amb pila de 3 V'), F('ex2-3b.png', 'b) R1 = 3 Ω, R2 = 2 Ω, R3 = 25 Ω, R4 = 5 Ω, R5 = 6 Ω', 'Circuit b amb pila de 9 V'), F('ex2-3c.png', 'c) R1 = 10 Ω, R2 = 2 Ω, R3 = 4 Ω, R4 = 6 Ω, R5 = 5 Ω, R6 = 15 Ω, R7 = 20 Ω', 'Circuit c amb pila de 9 V'), F('ex2-3d.png', 'd) R1 = 2 Ω, R2 = 4 Ω, R3 = 6 Ω, R4 = 5 Ω, R5 = 10 Ω, R6 = 12 Ω, R7 = 22 Ω, R8 = 2 Ω', 'Circuit d amb pila de 9 V'), F('ex2-3e.png', 'e) R1 = 100 Ω, R2 = 30 Ω, R3 = 160 Ω, R4 = 75 Ω, R5 = 150 Ω, R6 = 80 Ω, R7 = 16 Ω, R8 = 14 Ω, R9 = 50 Ω, R10 = 100 Ω', 'Circuit e amb pila de 220 V')],
+      r: 'Per comprovar els primers passos: a) R<sub>eq</sub> = 11 Ω ; I<sub>T</sub> = 0,273 A<br>b) R<sub>eq</sub> = 10,82 Ω ; I<sub>T</sub> = 0,832 A<br>c) R<sub>eq</sub> = 22,98 Ω ; I<sub>T</sub> = 0,392 A<br>d) R<sub>eq</sub> = 17,57 Ω ; I<sub>T</sub> = 0,512 A<br>e) R<sub>eq</sub> = 190,5 Ω ; I<sub>T</sub> = 1,155 A'},
+  ]},
+  repas: {nom: 'Exercicis de repàs', l: [
+    {n: 1, t: 'a2-i', tt: '2.2 Intensitat', e: '<p>Per un conductor circula un corrent constant de 350 mA durant 8 minuts.</p><ol><li>Calcula la càrrega elèctrica que ha travessat una secció del conductor.</li><li>Determina el nombre d\'electrons que hi han passat.</li><li>Si el temps es redueix a la meitat però volem que hi circuli la mateixa càrrega, quina intensitat seria necessària?</li></ol><p><b>Dada:</b> 1 electró = 1,6 · 10<sup>−19</sup> C.</p>', r: '168 C ; 1,05 · 10<sup>21</sup> electrons ; 0,70 A'},
+    {n: 2, t: 'a2-i', tt: '2.2 Intensitat', e: '<p>Per una secció d\'un conductor passen 4,5 · 10<sup>20</sup> electrons en 3 minuts.</p><ol><li>Determina la càrrega total transportada.</li><li>Calcula la intensitat de corrent.</li><li>Quants electrons passarien en 1 segon si la intensitat es manté constant?</li></ol>', r: '72 C ; 0,40 A ; 2,5 · 10<sup>18</sup> electrons/s'},
+    {n: 3, t: 'a2-r', tt: '2.3 Resistència', e: '<p>Volem fabricar un fil de coure de 25 m de longitud que tengui una resistència màxima de 0,40 Ω. <b>Dada:</b> ρ<sub>Cu</sub> = 0,017 Ω·mm²/m.</p><ol><li>Calcula la secció mínima que ha de tenir el conductor.</li><li>Si el fil té secció circular, determina el seu diàmetre.</li><li>Explica què passaria amb la resistència si empràssim un conductor del mateix material i longitud però amb el doble de diàmetre.</li></ol>', r: '1,06 mm² ; 1,16 mm ; 0,10 Ω (la quarta part)'},
+    {n: 4, t: 'a2-r', tt: '2.3 Resistència', e: '<p>Tenim dos fils de la mateixa longitud, 80 m: el <b>fil A</b>, de coure, de secció 1,5 mm², i el <b>fil B</b>, d\'alumini, de secció 2,5 mm². <b>Dades:</b> ρ<sub>Cu</sub> = 0,017 Ω·mm²/m ; ρ<sub>Al</sub> = 0,028 Ω·mm²/m.</p><ol><li>Calcula la resistència de cada fil.</li><li>El resultat depèn únicament de la resistivitat del material? Justifica-ho a partir dels càlculs.</li><li>Quina secció hauria de tenir el fil d\'alumini perquè tingués exactament la mateixa resistència que el de coure?</li></ol>', r: 'R<sub>A</sub> ≈ 0,907 Ω, R<sub>B</sub> ≈ 0,896 Ω ; 2,47 mm²'},
+    {n: 5, t: 'a2-p', tt: '2.5 Potència i energia', e: '<p>Un dispositiu elèctric consumeix 24 W quan es connecta a una font de 12 V.</p><ol><li>Calcula la intensitat que circula pel dispositiu.</li><li>Determina la seva resistència.</li><li>Calcula l\'energia consumida durant 45 minuts en kWh.</li><li>Si funciona 45 minuts cada dia durant 30 dies i l\'energia costa 0,22 €/kWh, calcula el cost mensual.</li></ol>', r: '2 A ; 6 Ω ; 0,018 kWh ; 0,12 €'},
+    {n: 6, t: 'a2-p', tt: '2.5 Potència i energia', e: '<p>Una gelera té un cost anual de 12,74 €, considerant un preu mitjà de l\'electricitat de 0,13 €/kWh. La gelera està connectada a la xarxa elèctrica de 230 V. Tot i que està connectada les 24 hores del dia, el compressor només funciona durant el 35 % del temps.</p><ol><li>Calcula el consum elèctric de la gelera durant un any, en kWh.</li><li>Determina la potència elèctrica mitjana de la gelera al llarg de l\'any.</li><li>Calcula el nombre d\'hores que funciona el compressor durant un any i determina la seva potència elèctrica quan està en funcionament.</li><li>Calcula la intensitat del corrent elèctric que circula pel compressor quan funciona.</li><li>Determina la resistència elèctrica equivalent del compressor.</li><li>Si la tensió disminueix de 230 V a 115 V, el consum es redueix a la meitat?</li></ol>', r: '98 kWh ; 11,19 W ; 3066 h i 31,96 W ; 0,139 A ; 1655 Ω ; no: amb la meitat de tensió, la potència és la quarta part (P = V² / R)'},
+    {n: 7, t: 'a4', tt: '4 Resolució de circuits', e: '<p>Resol els circuits elèctrics següents i realitza el balanç de potències.</p>',
+      figs: [F('rep-7a.png', 'a) R1 = 1 Ω, R2 = 2 Ω, R3 = 4 Ω', 'Circuit a amb pila de 4,5 V'), F('rep-7b.png', 'b) R1 = R3 = 200 Ω, R2 = R4 = 400 Ω', 'Circuit b amb pila de 9 V'), F('rep-7c.png', 'c) R1 = R2 = 100 Ω, R3 = 300 Ω, R4 = 400 Ω, R5 = 50 Ω', 'Circuit c amb pila de 9 V')],
+      r: 'Per comprovar els primers passos: a) R<sub>eq</sub> = 4,67 Ω ; I<sub>T</sub> = 0,964 A<br>b) R<sub>eq</sub> = 266,7 Ω ; I<sub>T</sub> = 33,75 mA<br>c) R<sub>eq</sub> = 350 Ω ; I<sub>T</sub> = 25,7 mA'},
+  ]},
+};
+
+/* ---------- Camí de la unitat (inici) ---------- */
+const CAMI = [['a1', 'Circuits', 'Elements, símbols i proteccions'], ['a2', 'Magnituds elèctriques', "Tensió, intensitat, resistència, llei d'Ohm, potència i energia"], ['a3', 'Factura de la llum', 'Què pagam i com es pot estalviar'], ['a4', 'Resoldre circuits', 'Sèrie, paral·lel i mixt']];
+$('#cami').innerHTML = CAMI.map(([h, t, d], i) => `<li><a href="#${h}"><span class="nod">${i + 1}</span><b>${t}</b><span class="dsc">${d}</span></a></li>`).join('');
+
+/* ---------- Navegació ---------- */
+const VISTES = ['inici', 'a1', 'a2', 'a3', 'a4', 'mes', 'repas', 'documents', 'lliurables', 'avaluacio'];
+const TITOL = {inici: 'Portada', a1: '1. Circuits', a2: '2. Magnituds elèctriques', a3: '3. Factura de la llum', a4: '4. Resoldre circuits', mes: 'Per anar més enllà', repas: 'Exercicis de repàs', documents: 'Documents', lliurables: 'Activitats lliurables', avaluacio: 'Avaluació i qualificació'};
+function mostra() {
+  const h = (location.hash || '#inici').slice(1);
+  let vista = h, ancora = null;
+  if (!VISTES.includes(h)) { const el = document.getElementById(h); const v = el && el.closest('.vista'); if (v) { vista = v.dataset.vista; ancora = el; } else vista = 'inici'; }
+  $$('.vista').forEach(v => v.hidden = v.dataset.vista !== vista);
+  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === vista ? 'page' : 'false'));
+  const cur = $('.nav a[aria-current=page]'); if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  if (ancora) { ancora.scrollIntoView({block: 'start'}); if (ancora.classList.contains('ex')) { ancora.classList.add('marca'); setTimeout(() => ancora.classList.remove('marca'), 2500); } }
+  else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', mostra);
+$$('.segapt').forEach(d => {
+  const a = d.dataset.ant, s = d.dataset.seg;
+  d.innerHTML = `<a class="boto" href="#${a}">◀ ${TITOL[a]}</a><a class="boto prim" href="#${s}">${s === 'inici' ? 'Torna a la portada' : TITOL[s] + ' ▶'}</a>`;
+});
+
+/* ---------- Diapositives i figures ---------- */
+let diaLlista = [], diaI = 0;
+$$('.dies').forEach(d => {
+  const ns = d.dataset.dies.split(',').map(Number);
+  ns.forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Amplia la diapositiva ' + n);
+    b.innerHTML = `<img src="${DIR}dia-${String(n).padStart(2, '0')}.jpg" alt="Diapositiva ${n}" loading="lazy" width="1280" height="720">`;
+    b.addEventListener('click', () => { diaLlista = ns; diaI = ns.indexOf(n); obreDia(); });
+    d.appendChild(b);
+  });
+});
+function obreDia() {
+  const n = diaLlista[diaI];
+  $('#imgDia').src = `${DIR}dia-${String(n).padStart(2, '0')}.jpg`; $('#imgDia').alt = `Diapositiva ${n}`;
+  $('#diaNum').textContent = `Diapositiva ${n}`;
+  $('#diaAnt').disabled = diaI === 0; $('#diaSeg').disabled = diaI === diaLlista.length - 1;
+  if (!$('#dlgDia').open) $('#dlgDia').showModal();
+}
+$('#diaAnt').addEventListener('click', () => { diaI--; obreDia(); });
+$('#diaSeg').addEventListener('click', () => { diaI++; obreDia(); });
+$('#diaTanca').addEventListener('click', () => $('#dlgDia').close());
+$('#figTanca').addEventListener('click', () => $('#dlgFig').close());
+['#dlgDia', '#dlgFig'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+document.addEventListener('click', e => {
+  const im = e.target.closest('.ex .figs img, .ifig img'); if (!im) return;
+  $('#imgFig').src = im.src; $('#imgFig').alt = im.alt; $('#dlgFig').showModal();
+});
+
+/* ---------- Simuladors ---------- */
+$$('[data-sims]').forEach(d => {
+  const ks = d.dataset.sims.split(',');
+  d.className = 'sims';
+  d.innerHTML = `<h3>Més simuladors per practicar</h3><div class="llista">${ks.map(k => { const [t, ds, u, th] = SIMS[k]; return `<article class="full1 simk" data-u="${u}" data-t="${t}"><p class="tsim">Simulador - ${t}</p><div class="simc"><img src="../../img/miniatures/${th}" alt="Captura del simulador ${t}" loading="lazy" width="480" height="314"><div class="cs"><p>${ds}</p><div class="bts"><button type="button" class="boto prim prova">Prova'l aquí</button><a class="boto" href="${u}" target="_blank" rel="noopener">Pantalla completa</a></div></div></div></article>`; }).join('')}</div>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.simk .prova'); if (!b) return;
+  const k = b.closest('.simk'); let m = k.querySelector('.marc');
+  if (m) { m.remove(); k.classList.remove('obert'); b.textContent = "Prova'l aquí"; return; }
+  m = document.createElement('div'); m.className = 'marc';
+  m.innerHTML = `<iframe src="${k.dataset.u}" title="${k.dataset.t}" loading="lazy" allow="fullscreen"></iframe>`;
+  k.appendChild(m); k.classList.add('obert'); b.textContent = '✕ Tanca el simulador';
+  k.scrollIntoView({block: 'start', behavior: 'smooth'});
+});
+
+/* ---------- Exercicis ---------- */
+$$('[data-exs]').forEach(d => {
+  const [bloc, rang] = d.dataset.exs.split(':'); const [a, b] = rang.split('-').map(Number);
+  const B = EX[bloc];
+  const h = B.l.filter(x => x.n >= a && x.n <= b).map(x => {
+    const id = `${bloc}-${x.n}`;
+    const figs = x.figs ? `<div class="figs"${x.big ? ' style="grid-template-columns:minmax(0,1fr)"' : ''}>${x.figs.map(f => `<figure><img src="${DIR}${f.f}" alt="${f.alt}" loading="lazy"${x.big ? ' style="height:auto;max-height:520px"' : ''}><figcaption>${f.c}${f.c.endsWith(')') ? '' : '.'}</figcaption></figure>`).join('')}</div>` : '';
+    const tema = x.t ? `<a class="tema" href="#${x.t}">📘 ${x.tt}</a>` : '';
+    const nou = x.nou ? '<span class="nou">Exercici nou</span>' : '';
+    return `<li class="ex" id="${id}"><span class="n">${x.n}.</span><div class="enun">${tema || nou ? `<p style="margin:0 0 6px">${tema}${nou}</p>` : ''}${x.e}${figs}${x.nota ? `<p class="nota">${x.nota}</p>` : ''}<div class="acc"><button type="button" class="boto mres" aria-expanded="false">👁 Mostra el resultat</button></div><p class="r" hidden><b>R:</b> ${x.r}</p></div></li>`;
+  }).join('');
+  const n = B.l.filter(x => x.n >= a && x.n <= b).length;
+  const tit = d.dataset.tit ? d.dataset.tit : d.dataset.apt ? `Exercicis de l'apartat ${d.dataset.apt}` : B.nom;
+  d.className = 'exbloc';
+  d.innerHTML = `<div class="exh"><span class="emo" aria-hidden="true">✏️</span><div><b>${tit}</b><span>${d.dataset.apt ? B.nom + (bloc === 'joule' ? '' : `: ${a === b ? a : a + ' a ' + b}`) + ' - ' : ''}${n} exercicis. S'han de fer a la llibreta. Després podeu comprovar el resultat.</span></div></div><ol class="exs">${h}</ol>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mres'); if (!b) return;
+  const r = b.closest('.enun').querySelector('.r'); r.hidden = !r.hidden;
+  b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? '👁 Mostra el resultat' : '🙈 Amaga el resultat';
+});
+
+/* ---------- Símbols ---------- */
+const sw = 'stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"';
+const SIMB = {
+  pila: `<path ${sw} d="M10,40h52M88,40h52"/><path stroke="#000" stroke-width="3" d="M62,20v40"/><path stroke="#000" stroke-width="7" d="M88,30v20"/><text x="52" y="18" font-size="16" font-family="Helvetica">+</text>`,
+  bateria: `<path ${sw} d="M10,40h30M110,40h30"/><path stroke="#000" stroke-width="3" d="M40,20v40M70,20v40"/><path stroke="#000" stroke-width="7" d="M55,30v20M85,30v20"/><path stroke="#000" stroke-width="3" stroke-dasharray="4 5" d="M88,40h14"/><path stroke="#000" stroke-width="3" d="M104,20v40"/><path stroke="#000" stroke-width="7" d="M110,30v20"/><text x="30" y="18" font-size="16" font-family="Helvetica">+</text>`,
+  bombeta: `<path ${sw} d="M10,40h46M94,40h46"/><circle cx="75" cy="40" r="19" ${sw}/><path ${sw} d="M62,27l26,26M88,27l-26,26"/>`,
+  resistencia: `<path ${sw} d="M10,40h35M105,40h35"/><rect x="45" y="30" width="60" height="20" ${sw}/>`,
+  motor: `<path ${sw} d="M10,40h46M94,40h46"/><circle cx="75" cy="40" r="19" ${sw}/><text x="75" y="48" text-anchor="middle" font-size="22" font-weight="700" font-family="Helvetica">M</text>`,
+  brunzidor: `<path ${sw} d="M10,30h55M10,50h55"/><path ${sw} d="M65,18v44"/><path ${sw} d="M65,18a22 22 0 0 1 0 44"/>`,
+  interruptor: `<path ${sw} d="M10,45h45M100,45h40"/><circle cx="58" cy="45" r="4" ${sw}/><circle cx="96" cy="45" r="4" ${sw}/><path ${sw} d="M61,43L98,22"/>`,
+  polsador: `<path ${sw} d="M10,48h45M100,48h40"/><circle cx="58" cy="48" r="4" ${sw}/><circle cx="96" cy="48" r="4" ${sw}/><path ${sw} d="M52,36h50M77,36v-14M67,22h20"/>`,
+  commutador: `<path ${sw} d="M10,40h40M104,22h36M104,58h36"/><circle cx="53" cy="40" r="4" ${sw}/><circle cx="100" cy="22" r="4" ${sw}/><circle cx="100" cy="58" r="4" ${sw}/><path ${sw} d="M56,38L96,24"/>`,
+  conductor: `<path ${sw} d="M10,40h130"/>`,
+  fusible: `<path ${sw} d="M10,40h130"/><rect x="45" y="30" width="60" height="20" ${sw}/>`,
+};
+const svgS = k => `<svg viewBox="0 0 150 80" width="110" height="60" aria-hidden="true">${SIMB[k]}</svg>`;
+const ELEM = [
+  ['Generadors','Donen energia als electrons i els fan circular.',[['pila','Pila','Obté l\'energia d\'una reacció química.'],['bateria','Bateria','És un conjunt de piles connectades entre si.']]],
+  ['Receptors','Transformen l\'energia elèctrica en una altra energia útil.',[['bombeta','Bombeta o làmpada','Dona llum.'],['resistencia','Resistència','Limita la intensitat i s\'encalenteix.'],['motor','Motor','Fa girar un eix.'],['brunzidor','Brunzidor','Emet un so.']]],
+  ['Elements de control','Decideixen quan passa el corrent i per on.',[['interruptor','Interruptor','Obre o tanca el circuit i es queda en la posició triada.'],['polsador','Polsador','Només actua mentre es pitja, com el timbre d\'una casa.'],['commutador','Commutador','Tria per quin de dos camins passa el corrent. Amb dos commutadors, un llum es pot encendre des de dos llocs.']]],
+  ['Elements de protecció','Protegeixen el circuit i les persones: tallen el corrent quan detecten una situació perillosa.',[['fusible','Fusible','Té un fil molt prim que es fon si la intensitat és massa alta. Després, s\'ha de canviar.']]],
+];
+ELEM.splice(2, 0, ['Conductors', 'Uneixen els elements i deixen passar el corrent amb facilitat.', [['conductor', 'Cable', 'És un fil de coure amb una funda de plàstic, que és aïllant.']]]);
+/* Els colors són els de la presentació de teoria: [tipus, element] */
+(() => {
+  const COL = [['#a4c2f4', '#c9daf8'], ['#d5a6bd', '#ead1dc'], ['#b6d7a8', '#d9ead3'], ['#ffe599', '#fff2cc'], ['#a2c4c9', '#d0e0e3']];
+  $('#taulaSimb').innerHTML = '<table class="taula simb"><thead><tr><th scope="col">Tipus</th><th scope="col">Element i funció</th><th scope="col">Símbol</th><th scope="col">Imatge</th></tr></thead>' + ELEM.map(([t, d, els], g) => `<tbody>${els.map(([k, n, f], i) => `<tr>${i ? '' : `<th scope="rowgroup" class="tip" rowspan="${els.length}" style="background:${COL[g][0]}">${t}<span>${d}</span></th>`}<td style="background:${COL[g][1]}"><b>${n}</b><br>${f}</td><td class="sim">${svgS(k)}</td><td class="foto"><img src="${DIR}foto-${k === 'conductor' ? 'cable' : k}.svg" alt="${n}" loading="lazy" width="300" height="120"></td></tr>`).join('')}</tbody>`).join('') + '</table>';
+})();
+/* ---------- Dibuix d'esquemes ---------- */
+function lampSVG(x, y, on, fora) {
+  if (fora) return `<g><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#999" stroke-width="2.5" stroke-dasharray="4 4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#999" font-family="Helvetica">fora</text></g>`;
+  return `<g>${on ? `<circle cx="${x}" cy="${y}" r="27" fill="#ffd966" opacity=".7"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/><path d="M${x-12},${y-12}l24,24M${x+12},${y-12}l-24,24" stroke="#000" stroke-width="3"/></g>`;
+}
+function battSVG(x, y) { return `<rect x="${x-26}" y="${y-10}" width="52" height="20" fill="#fff"/><path d="M${x-24},${y-7}h48" stroke="#000" stroke-width="3"/><path d="M${x-13},${y+7}h26" stroke="#000" stroke-width="7"/><text x="${x-36}" y="${y-10}" font-size="16" font-family="Helvetica">+</text>`; }
+
+/* KaTeX als resultats dels simuladors */
+const nT = (x, d = 3) => num(x, d).replace(/,/g, 'DEC').replace(/[.\s]/g, '\\,').replace(/DEC/g, '{,}');
+const sT = x => { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); if (e >= -2 && e < 6) return nT(x, 3); return nT(x / 10 ** e, 2) + '\\cdot 10^{' + e + '}'; };
+const K = (...ls) => ls.map(l => '<div class="kl">' + (window.katex ? katex.renderToString(l, {throwOnError: false}) : l) + '</div>').join('');
+const tx = s => '\\text{' + s + '}';
+
+/* ---------- Ajudes de dibuix d'esquemes ---------- */
+const SV = {
+  w: (d, c = '#000', sw = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  t: (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 15}" font-weight="${o.fw || 700}" fill="${o.c || '#000'}" font-family="Helvetica,Arial,sans-serif">${s}</text>`,
+  res: (x, y, lab, hl, vert) => { const [w, h] = vert ? [22, 60] : [60, 22]; return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${hl ? '#f4cccc' : '#fff'}" stroke="${hl ? '#cc0000' : '#000'}" stroke-width="3"/>` + (lab ? SV.t(vert ? x + 18 : x, vert ? y + 5 : y - 19, lab, {a: vert ? 'start' : 'middle', c: hl ? '#cc0000' : '#000'}) : ''); },
+  bat: (x, y, lab) => `<rect x="${x - 22}" y="${y - 14}" width="44" height="28" fill="#fff"/><path d="M${x - 20} ${y - 7}h40" stroke="#000" stroke-width="3"/><path d="M${x - 11} ${y + 7}h22" stroke="#000" stroke-width="8"/>` + SV.t(x + 28, y - 6, '+', {fs: 18}) + SV.t(x - 30, y + 6, lab, {a: 'end'}),
+  nod: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#000"/>`,
+  fl: (x, y, dir, lab, c = '#cc0000', pos = 'b') => {
+    const D = {r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1]}[dir]; const [dx, dy] = D;
+    const p = `M${x - dx * 12 - dy * 7} ${y - dy * 12 - dx * 7} L${x + dx * 8} ${y + dy * 8} L${x - dx * 12 + dy * 7} ${y - dy * 12 + dx * 7}`;
+    const tx = dy ? x + 12 : x, ty = dy ? y + 5 : (pos === 'b' ? y + 26 : y - 14);
+    return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>` + (lab ? SV.t(tx, ty, lab, {c, a: dy ? 'start' : 'middle', fs: 14}) : '');
+  },
+};
+
+/* ---------- Simulador: obert, tancat, curtcircuit ---------- */
+(function () {
+  const s = $('#svgCurt');
+  const TX = {
+    obert: ['nota', "<b>Circuit obert.</b> L'interruptor talla el camí. No circula corrent, l'amperímetre marca 0 A i la bombeta està apagada."],
+    tancat: ['nota ok', "<b>Circuit tancat.</b> L'interruptor completa el camí entre els dos pols de la pila. Circula corrent i la bombeta s'encén."],
+    curt: ['nota ko', "<b>Curtcircuit!</b> El cable vermell ofereix un camí gairebé sense resistència. El corrent hi passa i evita la bombeta, que s'apaga. La intensitat es dispara, el cable s'encalenteix i la pila es fa malbé. Per evitar-ho, s'hi pot posar un <b>fusible</b>."],
+  };
+  const I = {obert: '0,00 A', tancat: '0,30 A', curt: '30,0 A'};
+  function dibuixa(e) {
+    const on = e === 'tancat', curt = e === 'curt';
+    let h = '<defs><radialGradient id="glw"><stop offset="0" stop-color="#ffe599"/><stop offset="1" stop-color="#ffe599" stop-opacity="0"/></radialGradient></defs>';
+    h += SV.w('M60 134 V50 H140 M200 50 H242 M278 50 H400 V128 M400 172 V250 H60 V166');
+    /* corrent */
+    if (on) h += `<path class="elec" d="M60 134 V50 H400 V128 M400 172 V250 H60 V166"/>`;
+    if (curt) h += SV.w('M340 50 V250', '#cc0000', 6) + `<path class="elec rapid" d="M60 134 V50 H340 V250 H60 V166"/>`;
+    /* pila */
+    h += SV.bat(60, 150, '4,5 V');
+    /* interruptor */
+    h += `<circle cx="140" cy="50" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="200" cy="50" r="6" fill="#fff" stroke="#000" stroke-width="3"/>`;
+    h += e === 'obert' ? SV.w('M145 47 L194 20', '#000', 4) : SV.w('M145 49 L195 49', '#000', 4);
+    h += SV.t(170, 82, 'Interruptor', {fs: 13});
+    /* amperímetre */
+    h += `<circle cx="260" cy="50" r="18" fill="#fff" stroke="#000" stroke-width="3"/>` + SV.t(260, 56, 'A', {fs: 18});
+    h += `<rect x="215" y="88" width="90" height="34" rx="4" fill="#222" stroke="#000" stroke-width="2"/>` + SV.t(260, 112, I[e], {fs: 18, c: curt ? '#ff6b6b' : '#9fe870'});
+    h += SV.w('M260 68 V88', '#666', 1.5);
+    /* bombeta */
+    if (on) h += `<circle cx="400" cy="150" r="46" fill="url(#glw)"/>`;
+    h += `<circle cx="400" cy="150" r="22" fill="${on ? '#fff2cc' : '#fff'}" stroke="#000" stroke-width="3"/>` + SV.w('M385 135 L415 165 M415 135 L385 165');
+    h += SV.t(434, 155, 'L', {a: 'start'});
+    if (curt) h += SV.t(334, 158, '🔥', {fs: 26, a: 'end'}) + SV.t(332, 280, 'Curtcircuit', {c: '#cc0000', a: 'end'});
+    s.innerHTML = h;
+    $('#txCurt').className = TX[e][0]; $('#txCurt').innerHTML = TX[e][1];
+  }
+  $$('#labCurt .seg button').forEach(b => b.addEventListener('click', () => {
+    $$('#labCurt .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); dibuixa(b.dataset.e);
+  }));
+  dibuixa('obert');
+})();
+
+/* ---------- Simulador: electrons en CC i en CA ---------- */
+(() => {
+  const cc = $('#svgCC'), ca = $('#svgCA'), X0 = 16, W = 368, N = 7, D = W / N, GX = 40, GW = 336, Y = 34, G = 140, ON = 2, V = {r: [1, 90], l: [.2, 32]}; // ON: ones dibuixades; V: ones per segon i velocitat del continu
+  let fase = 0, x1 = 0, vel = 'r', viu = !matchMedia('(prefers-reduced-motion: reduce)').matches, ant = 0, ult = '';
+  const base = (id, corba) => `<clipPath id="${id}"><rect x="${X0 + 1}" y="${Y - 21}" width="${W - 2}" height="42" rx="21"/></clipPath><rect x="${X0}" y="${Y - 22}" width="${W}" height="44" rx="22" fill="#f6d9c0" stroke="#000" stroke-width="2"/>`
+    + SV.w(`M${GX} ${G - 46} V${G + 46} M${GX - 10} ${G} H${GX + GW + 12} m-8 -5 l9 5 -9 5 M${GX - 5} ${G - 39} l5 -8 5 8`, '#434343', 2) + SV.t(GX - 18, G - 34, 'V', {fs: 17}) + SV.t(GX + GW + 8, G + 24, 't', {fs: 17, a: 'end'}) + SV.w(corba, '#cc0000', 5);
+  let ona = ''; for (let i = 0; i <= 96; i++) ona += (i ? 'L' : 'M') + (GX + GW * i / 96).toFixed(1) + ' ' + (G - 38 * Math.sin(i / 96 * ON * 2 * Math.PI)).toFixed(1);
+  const E = (x, v) => `<circle cx="${x.toFixed(1)}" cy="${Y}" r="13" fill="${v ? '#cc0000' : '#1c4587'}" stroke="#fff" stroke-width="1.5"/><path d="M${(x - 6).toFixed(1)} ${Y}h12" stroke="#fff" stroke-width="3"/>`;
+  const B1 = base('tubCC', `M${GX} ${G - 30}H${GX + GW}`), B2 = base('tubCA', ona), punt = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#000" stroke="#fff" stroke-width="2"/>`;
+  function pinta() {
+    const f = fase % ON, a = f * 2 * Math.PI, v = Math.sin(a), px = GX + GW * f / ON; let e1 = '', e2 = '';
+    for (let i = 0; i <= N; i++) e1 += E(X0 - D / 2 + ((i * D + x1) % (W + D)), i === 0);
+    for (let i = -1; i <= N; i++) e2 += E(X0 + D * (i + .5) - 26 * Math.cos(a), i === 3);
+    cc.innerHTML = B1 + `<g clip-path="url(#tubCC)">${e1}</g>` + punt(px, G - 30);
+    ca.innerHTML = B2 + `<g clip-path="url(#tubCA)">${e2}</g>` + punt(px, G - 38 * v);
+    /* De pressa no es pot llegir cada canvi: el text en directe només surt en lent o en pausa */
+    const z = vel === 'r' && viu, q = z || Math.abs(v) < .14 ? ' z' : v < 0 ? ' e' : '';
+    const m = z ? 'Van i venen <b>sense parar</b>' : q === ' z' ? 'S\'aturen i <b>canvien de sentit</b>' : v > 0 ? 'Ara van cap a la <b>dreta</b>' : 'Ara van cap a l\'<b>esquerra</b>';
+    if (m !== ult) { ult = m; $('#txCA').innerHTML = `<span>${m}</span>`; $('#txCA').className = 'ara' + q; }
+  }
+  function volta(ara) { if (viu && !ca.closest('.vista').hidden) { const d = Math.min(.05, (ara - ant) / 1000); fase += d * V[vel][0]; x1 += d * V[vel][1]; pinta(); } ant = ara; requestAnimationFrame(volta); }
+  $$('#labCA [data-vel]').forEach(b => b.addEventListener('click', () => { vel = b.dataset.vel; viu = true; boto(); $$('#labCA [data-vel]').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); }));
+  const boto = () => { $('#caPlay').textContent = viu ? 'Pausa' : 'Engega'; $('#caPlay').setAttribute('aria-pressed', viu); };
+  $('#caPlay').addEventListener('click', () => { viu = !viu; boto(); pinta(); });
+  $('#caPas').addEventListener('click', () => { viu = false; boto(); fase += .125; x1 += 20; pinta(); });
+  boto(); pinta(); requestAnimationFrame(volta);
+})();
+/* ---------- Simulador: quina protecció salta ---------- */
+(() => {
+  const C = {
+    be: ['nota ok', '<b>No salta res.</b> Hi passen 8 A, menys dels 16 A que suporta el circuit. A més, surt el mateix corrent que entra.', '8 A', '8 A', '', '📺 💡'],
+    sobre: ['nota ko', '<b>Salta el magnetotèrmic.</b> El forn, la planxa i l\'estufa alhora demanen 25 A, i el circuit només en suporta 16. Els cables es començarien a encalentir. S\'ha de desendollar algun aparell.', '25 A', '25 A', 'm', '🍳 👕 🔥'],
+    curt: ['nota ko', '<b>Salta el magnetotèrmic.</b> Dos cables pelats es toquen i la intensitat es dispara. Ha de tallar a l\'instant, perquè els cables podrien calar foc.', '500 A', '500 A', 'm', '⚡'],
+    fuga: ['nota ko', '<b>Salta el diferencial.</b> Entren 8 A, però només en tornen 7,95. Els 0,05 A que falten passen pel cos d\'una persona. El magnetotèrmic no ho nota, perquè la intensitat total és normal.', '8 A', '7,95 A', 'd', '🧍'],
+  };
+  const pal = (x, nom, off) => `<rect x="${x}" y="62" width="74" height="100" rx="4" fill="#fff" stroke="${off ? '#cc0000' : '#000'}" stroke-width="${off ? 5 : 2.5}"/><rect x="${x + 25}" y="84" width="24" height="52" fill="#ddd" stroke="#000" stroke-width="1.5"/><rect x="${x + 21}" y="${off ? 114 : 82}" width="32" height="22" rx="3" fill="${off ? '#cc0000' : '#38761d'}" stroke="#000" stroke-width="2"/>` + (nom === 'Diferencial' ? `<rect x="${x + 54}" y="142" width="15" height="15" rx="2" fill="#f1c232" stroke="#000" stroke-width="1.2"/>` + SV.t(x + 61.5, 154, 'T', {fs: 11}) : SV.t(x + 37, 154, 'C16', {fs: 12, c: '#cc0000'})) + SV.t(x + 37, 184, nom, {fs: 14, c: off ? '#cc0000' : '#000'}) + SV.t(x + 37, 203, off ? 'ha saltat' : 'connectat', {fs: 13, fw: 400});
+  function dib(k) {
+    const [cl, tx, en, su, q, ic] = C[k];
+    $('#svgQ').innerHTML = SV.w('M10 92 H400', '#7f4a1e', 5) + SV.w('M10 140 H400', '#1c4587', 5) + '<rect x="88" y="44" width="216" height="172" rx="8" fill="#f3f3f3" stroke="#434343" stroke-width="2.5"/>'
+      + SV.t(196, 34, 'Quadre elèctric', {fs: 14}) + pal(106, 'Diferencial', q === 'd') + pal(212, 'Magnetotèrmic', q === 'm')
+      + SV.t(12, 80, 'Entra', {fs: 13, a: 'start', fw: 400}) + SV.t(12, 114, en, {fs: 17, a: 'start'}) + SV.t(12, 160, 'Surt', {fs: 13, a: 'start', fw: 400}) + SV.t(12, 180, su, {fs: 17, a: 'start', c: q === 'd' ? '#cc0000' : '#000'})
+      + '<path d="M326 88 L386 48 L446 88 V178 H326 Z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>' + SV.t(386, 142, ic, {fs: ic.length > 6 ? 22 : 34}) + SV.t(386, 203, 'Casa', {fs: 14});
+    $('#txQ').className = cl; $('#txQ').innerHTML = tx;
+  }
+  $$('#labQ .seg button').forEach(b => b.addEventListener('click', () => { $$('#labQ .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); dib(b.dataset.q); }));
+  dib('be');
+})();
+/* ---------- Calculadora de potència i consum ---------- */
+(function () {
+  function f() {
+    const V = +$('#cpV').value, I = +$('#cpI').value, t = +$('#cpT').value, c = +$('#cpC').value;
+    const P = V * I, E = P / 1000 * t;
+    $('#cpOut').innerHTML = K(`P=V\\cdot I=${nT(V)}\\ ${tx('V')}\\cdot ${nT(I)}\\ ${tx('A')}=\\mathbf{${nT(P, 1)}\\ W}=${nT(P / 1000, 3)}\\ ${tx('kW')}`, `E=P\\cdot t=${nT(P / 1000, 3)}\\ ${tx('kW')}\\cdot ${nT(t)}\\ ${tx('h')}=\\mathbf{${nT(E, 3)}\\ kWh}\\ (${sT(E * 3.6e6)}\\ ${tx('J')})`, `${tx('Cost')}=${nT(E, 3)}\\ ${tx('kWh')}\\cdot ${nT(c)}\\ ${tx('€/kWh')}=\\mathbf{${nT(E * c, 2)}\\ €}`);
+  }
+  ['#cpV', '#cpI', '#cpT', '#cpC'].forEach(i => $(i).addEventListener('input', f)); f();
+})();
+
+/* ---------- Exemple guiat (Exercicis II, 2 d) ---------- */
+(function () {
+  /* Esquemes de cada fase de la reducció */
+  function circ(fase, o = {}) {
+    const hl = o.hl || [], A = o.ann || '';
+    let h = '';
+    if (fase === 0 || fase === 1) {
+      h += SV.w('M50 140 V60 H120 M180 60 H340 M400 60 H490 V250 H50 V160 M250 60 V150 H' + (fase === 0 ? '290 M350 150 H390 M450 150 H490' : '340 M400 150 H490'));
+      h += SV.res(150, 60, 'R₁ = 100 Ω', hl.includes('R1')) + SV.res(370, 60, 'R₂ = 50 Ω', hl.includes('R2'));
+      if (fase === 0) h += SV.res(320, 150, 'R₃ = 100 Ω', hl.includes('R3')) + SV.res(420, 150, 'R₄ = 100 Ω', hl.includes('R4'));
+      else h += SV.res(370, 150, 'R₃₄ = 200 Ω', hl.includes('R34'));
+      h += SV.nod(250, 60) + SV.nod(490, 150);
+    } else if (fase === 2) {
+      h += SV.w('M50 140 V60 H120 M180 60 H340 M400 60 H490 V250 H50 V160');
+      h += SV.res(150, 60, 'R₁ = 100 Ω', hl.includes('R1')) + SV.res(370, 60, 'Rₚ = 40 Ω', hl.includes('Rp'));
+    } else {
+      h += SV.w('M50 140 V60 H240 M300 60 H490 V250 H50 V160');
+      h += SV.res(270, 60, 'R_eq = 140 Ω'.replace('R_eq', 'Rₑq'), hl.includes('Req'));
+    }
+    h += SV.bat(50, 150, '') + SV.t(78, 178, '12 V', {a: 'start'});
+    return h + A;
+  }
+  const T = (s, x, y, c = '#cc0000', a = 'middle') => SV.t(x, y, s, {c, a, fs: 14});
+  const P = [
+    ['El circuit', 'Dades', 0, {}, `<p>Tenim una pila de <b>12 V</b> i quatre resistències. Volem trobar R<sub>eq</sub>, I<sub>T</sub>, la tensió i la intensitat de cada resistència i fer el balanç de potències.</p><p>Primer <b>reduïm</b> el circuit fins a una sola resistència i després <b>desfem el camí</b>.</p>`],
+    ['Reduïm el circuit', 'R₃ i R₄ estan en sèrie', 1, {hl: ['R34']}, `<p>R<sub>3</sub> i R<sub>4</sub> estan una darrere l'altra, sense cap derivació entre elles: estan <b>en sèrie</b> i se sumen.</p><div data-tex="R_{34}=R_3+R_4=100+100=200\\ \\Omega"></div>`],
+    ['Reduïm el circuit', 'R₂ i R₃₄ estan en paral·lel', 2, {hl: ['Rp']}, `<p>R<sub>2</sub> i R<sub>34</sub> estan connectades als <b>mateixos dos punts</b> (els nodes negres): estan <b>en paral·lel</b>.</p><div data-tex="R_p=\\dfrac{R_2\\cdot R_{34}}{R_2+R_{34}}=\\dfrac{50\\cdot200}{50+200}=40\\ \\Omega"></div>`],
+    ['Reduïm el circuit', 'Resistència equivalent', 3, {hl: ['Req']}, `<p>Ara R<sub>1</sub> i R<sub>p</sub> estan <b>en sèrie</b>:</p><div data-tex="R_{eq}=R_1+R_p=100+40=140\\ \\Omega"></div><p>El circuit es comporta com una sola resistència de 140 Ω.</p>`],
+    ['Llei d\'Ohm', 'Intensitat total', 3, {hl: ['Req'], ann: SV.fl(420, 60, 'r', 'I_T = 85,7 mA'.replace('I_T', 'Iₜ'), '#cc0000', 'b')}, `<p>Amb la llei d'Ohm trobam la intensitat que surt de la pila:</p><div data-tex="I_T=\\dfrac{V_T}{R_{eq}}=\\dfrac{12}{140}=0{,}0857\\ \\text{A}=85{,}7\\ \\text{mA}"></div>`],
+    ['Desfem el camí', 'Tensions de R₁ i del paral·lel', 2, {hl: ['R1', 'Rp'], ann: SV.fl(90, 60, 'r', 'Iₜ', '#cc0000', 'b') + T('V₁ = 8,57 V', 150, 100) + T('Vₚ = 3,43 V', 370, 100)}, `<p>Tota la I<sub>T</sub> passa per R<sub>1</sub> i per R<sub>p</sub> (estan en sèrie):</p><div data-tex="V_1=I_T\\cdot R_1=0{,}0857\\cdot100=8{,}57\\ \\text{V}"></div><div data-tex="V_p=I_T\\cdot R_p=0{,}0857\\cdot40=3{,}43\\ \\text{V}"></div><p class="mini">Comprova: 8,57 + 3,43 = 12 V ✔</p>`],
+    ['Desfem el camí', 'Intensitats de les branques', 1, {hl: ['R2', 'R34'], ann: SV.fl(440, 60, 'r', 'I₂ = 68,6 mA', '#cc0000', 'b') + SV.fl(440, 150, 'r', 'I₃₄ = 17,1 mA', '#3d85c6', 'b')}, `<p>R<sub>2</sub> i R<sub>34</sub> tenen la mateixa tensió, V<sub>p</sub> = 3,43 V (paral·lel). Cada branca agafa la seva intensitat:</p><div data-tex="I_2=\\dfrac{V_p}{R_2}=\\dfrac{3{,}43}{50}=0{,}0686\\ \\text{A}"></div><div data-tex="I_3=I_4=\\dfrac{V_p}{R_{34}}=\\dfrac{3{,}43}{200}=0{,}0171\\ \\text{A}"></div><p class="mini">Comprova: 68,6 + 17,1 = 85,7 mA = I<sub>T</sub> ✔</p>`],
+    ['Desfem el camí', 'Tensions de R₃ i R₄', 0, {hl: ['R3', 'R4'], ann: T('V₃ = 1,71 V', 320, 190) + T('V₄ = 1,71 V', 420, 190) + SV.fl(375, 150, 'r', '', '#3d85c6')}, `<p>Per R<sub>3</sub> i R<sub>4</sub> passa la mateixa intensitat (sèrie), 0,0171 A:</p><div data-tex="V_3=V_4=0{,}0171\\cdot100=1{,}71\\ \\text{V}"></div><p class="mini">Comprova: 1,71 + 1,71 = 3,43 V = V<sub>p</sub> ✔</p>`],
+    ['Comprovam', 'Balanç de potències', 0, {}, `<p>La potència que dona la pila ha de ser igual a la que consumeixen les resistències:</p><div data-tex="P_{font}=V_T\\cdot I_T=12\\cdot0{,}0857=1{,}03\\ \\text{W}"></div><div class="barres" id="gBar"></div><p><b>Suma: 0,735 + 0,235 + 0,029 + 0,029 = 1,03 W</b> = P<sub>font</sub> ✔ Està ben resolt!</p>`],
+  ];
+  let k = 0;
+  $('#gPunts').innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  $$('#gPunts button').forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, c, o, cos] = P[k];
+    $('#svgG').innerHTML = circ(c, o);
+    $('#gFase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; $('#gTit').textContent = tit; $('#gCos').innerHTML = cos;
+    const bar = $('#gBar');
+    if (bar) bar.innerHTML = [['R₁', .735], ['R₂', .235], ['R₃', .029], ['R₄', .029]].map(([n, p]) => `<div><span>${n}</span><i style="width:${p / 1.03 * 100}%"></i><b>${num(p, 3)} W</b></div>`).join('');
+    renderTex($('#gCos'));
+    $$('#gPunts button').forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    $('#gAnt').disabled = k === 0; $('#gSeg').disabled = k === P.length - 1;
+  }
+  $('#gAnt').addEventListener('click', () => { k--; pinta(); });
+  $('#gSeg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+})();
+
+/* ---------- Simulador: la factura de la llum ---------- */
+(function () {
+  const PR = {pu: 0.24, pl: 0.16, va: 0.10, tot: 24.8 / 168}, PPOT = 0.10, IE = 0.0511, CMP = 0.027, IVA = 0.21;
+  const NOMF = {pu: 'Punta', pl: 'Pla', va: 'Vall', tot: 'Tot el dia'};
+  /* [emoji, nom, W, h/dia, franja, actiu, pot esperar a la vall] */
+  const AP = [
+    ['💡', 'Llums LED', 200, 5, 'pl', 1, 0], ['🧊', 'Frigorífic (mitjana)', 40, 24, 'tot', 1, 0], ['📺', 'Televisió', 100, 4, 'pu', 1, 0],
+    ['💻', 'Ordinador', 150, 3, 'pl', 1, 0], ['🎮', 'Videoconsola', 150, 2, 'pu', 1, 0], ['👕', 'Rentadora', 2000, 0.5, 'pu', 1, 1],
+    ['🍽️', 'Rentaplats', 1800, 0.5, 'pu', 1, 1], ['🔥', 'Placa d\'inducció', 2000, 0.75, 'pu', 1, 0], ['🍕', 'Forn', 2200, 0.25, 'pu', 1, 0],
+    ['🚿', 'Termo elèctric', 1500, 1.5, 'pu', 1, 1], ['❄️', 'Aire condicionat', 1200, 0, 'pu', 0, 0], ['💨', 'Assecador de cabells', 1800, 0.1, 'pl', 1, 0],
+    ['🔌', 'Carregador del mòbil', 10, 3, 'va', 1, 1],
+  ];
+  const eu = x => (+x).toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+  const ALH = new Set([7, 6]); /* aparells encesos alhora per provar l'ICP (placa i rentaplats) */
+  $('#sfApar').innerHTML = AP.map(([e, n, w, h, f, on], i) => `<tr data-i="${i}"${on ? '' : ' class="off"'}>
+    <td><label class="sfon"><input type="checkbox" ${on ? 'checked' : ''} data-k="on"> <span class="sfe">${e}</span> ${n}</label></td>
+    <td class="sfw">${w >= 1000 ? num(w / 1000, 2) + ' kW' : w + ' W'}</td>
+    <td><input type="number" min="0" max="24" step="0.5" value="${h}" data-k="h" aria-label="Hores al dia de ${n}"></td>
+    <td><select data-k="f" aria-label="Franja de ${n}" class="sf-${f}">${Object.keys(NOMF).map(k => `<option value="${k}"${k === f ? ' selected' : ''}>${NOMF[k]}</option>`).join('')}</select></td></tr>`).join('');
+  $('#sfApar').addEventListener('input', e => {
+    const tr = e.target.closest('tr'), a = AP[+tr.dataset.i], k = e.target.dataset.k;
+    if (k === 'on') { a[5] = e.target.checked ? 1 : 0; tr.classList.toggle('off', !a[5]); }
+    if (k === 'h') a[3] = Math.max(0, Math.min(24, +e.target.value || 0));
+    if (k === 'f') { a[4] = e.target.value; e.target.className = 'sf-' + a[4]; }
+    calc();
+  });
+  ['#sfP', '#sfD'].forEach(i => $(i).addEventListener('input', calc));
+  $('#sfIcp').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const i = +b.dataset.i; ALH.has(i) ? ALH.delete(i) : ALH.add(i); calc(); });
+  $('#sfVall').addEventListener('click', () => {
+    AP.forEach((a, i) => { if (a[6] && a[4] !== 'va') { a[4] = 'va'; const s = $(`#sfApar tr[data-i="${i}"] select`); s.value = 'va'; s.className = 'sf-va'; } });
+    calc();
+  });
+  function factura(ap, P, D) {
+    const pot = P * D * PPOT;
+    const ens = ap.map(a => a[5] ? a[2] / 1000 * a[3] * D * PR[a[4]] : 0);
+    const kwh = ap.reduce((s, a) => s + (a[5] ? a[2] / 1000 * a[3] * D : 0), 0);
+    const en = ens.reduce((s, x) => s + x, 0), ie = (pot + en) * IE, cm = D * CMP, base = pot + en + ie + cm, iva = base * IVA;
+    return {pot, en, ens, kwh, ie, cm, base, iva, tot: base + iva};
+  }
+  function calc() {
+    const P = +$('#sfP').value, D = Math.max(1, +$('#sfD').value || 30);
+    const f = factura(AP, P, D);
+    $('#sfRebut').innerHTML = `<p class="rcap">⚡ FACTURA D'ELECTRICITAT <small>${D} dies - ${num(P, 2)} kW - ${num(f.kwh, 1)} kWh</small></p><dl>
+      <dt>Terme de potència <small>${num(P, 2)} kW · ${D} dies · 0,10 €</small></dt><dd>${eu(f.pot)}</dd>
+      <dt>Terme d'energia <small>${num(f.kwh, 1)} kWh</small></dt><dd>${eu(f.en)}</dd>
+      <dt>Impost elèctric <small>5,11 %</small></dt><dd>${eu(f.ie)}</dd>
+      <dt>Lloguer del comptador</dt><dd>${eu(f.cm)}</dd>
+      <dt class="sb">Base imposable</dt><dd class="sb">${eu(f.base)}</dd>
+      <dt>IVA <small>21 %</small></dt><dd>${eu(f.iva)}</dd>
+      <dt class="tot">TOTAL</dt><dd class="tot">${eu(f.tot)}</dd></dl>`;
+    /* Barres: cost d'energia de cada aparell (amb impostos) */
+    const k = (1 + IE) * (1 + IVA);
+    const ll = AP.map((a, i) => [a, f.ens[i] * k]).filter(([a, c]) => a[5] && c > 0.005).sort((x, y) => y[1] - x[1]);
+    const mx = Math.max(...ll.map(x => x[1]), 0.01);
+    $('#sfBar').innerHTML = '<p class="sbt">Què et costa cada aparell aquest mes?</p>' + ll.map(([a, c]) => `<div><span>${a[0]} ${a[1]}</span><i class="sf-${a[4]}" style="width:${c / mx * 100}%"></i><b>${eu(c)}</b></div>`).join('');
+    /* ICP: els aparells marcats encesos alhora, més 0,5 kW de la resta de la casa */
+    const grans = AP.map((a, i) => [a, i]).filter(([a]) => a[2] >= 1000);
+    const sim = 0.5 + [...ALH].reduce((s, i) => s + AP[i][2], 0) / 1000;
+    const salta = sim > P, mI = Math.max(sim, P) * 1.05;
+    $('#sfIcp').className = 'icp ' + (salta ? 'ko' : 'ok');
+    $('#sfIcp').innerHTML = `<b>🔌 Prova l'ICP: què encens alhora?</b><div class="chips">${grans.map(([a, i]) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${ALH.has(i)}">${a[0]} ${a[1]}</button>`).join('')}</div>
+      <span>Encès alhora: <b>${num(sim, 2)} kW</b> (amb 0,5 kW de llums, nevera i altres) · Contractada: <b>${num(P, 2)} kW</b></span>
+      <div class="icpb"><i style="width:${sim / mI * 100}%"></i><em style="left:${P / mI * 100}%"></em></div>
+      <b class="icpr">${salta ? '⚠️ Salta l\'ICP! S\'ha tallat la llum de tota la casa.' : '✅ Tot funciona: no supera la potència contractada.'}</b>`;
+    /* Consell: estalvi si es passa a la vall el que pot esperar */
+    const ap2 = AP.map(a => a.slice()); ap2.forEach(a => { if (a[6]) a[4] = 'va'; });
+    const est = f.tot - factura(ap2, P, D).tot;
+    $('#sfCons').innerHTML = est > 0.01 ? `💡 Si poses la rentadora, el rentaplats, el termo i el carregador a la <b>vall</b>, estalviaries <b>${eu(est)}</b> aquest mes (uns <b>${eu(est * 365 / D)}</b> a l'any).` : '🌙 Ja ho tens tot ben programat a la vall. Bona feina!';
+    $('#sfVall').disabled = !(est > 0.01);
+  }
+  calc();
+})();
+
+/* ---------- Lleis de Kirchhoff: dibuix del circuit de dues malles ---------- */
+function kirSol(V1, V2, R1, R2, R3) {
+  /* V1 = I1·R1 + I3·R3 ; V2 = I2·R2 + I3·R3 ; I3 = I1 + I2 */
+  const a = R1 + R3, b = R3, d = R3, e = R2 + R3, det = a * e - b * d;
+  const I1 = (V1 * e - b * V2) / det, I2 = (a * V2 - V1 * d) / det;
+  return [I1, I2, I1 + I2];
+}
+function kirCirc(o) {
+  const {V1, V2, R1, R2, R3, I, hl = [], malla = 0} = o;
+  let h = '';
+  if (malla === 1) h += '<rect x="102" y="74" width="156" height="164" rx="14" fill="#f4cccc" opacity=".55"/>';
+  if (malla === 2) h += '<rect x="282" y="74" width="156" height="164" rx="14" fill="#cfe2f3" opacity=".7"/>';
+  if (malla) h += `<path d="${malla === 1 ? 'M150 120 a30 30 0 1 1 0 60' : 'M390 120 a30 30 0 1 0 0 60'}" fill="none" stroke="${malla === 1 ? '#cc0000' : '#3d85c6'}" stroke-width="3" marker-end="url(#mk${malla})"/><defs><marker id="mk${malla}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="${malla === 1 ? '#cc0000' : '#3d85c6'}"/></marker></defs>` + SV.t(malla === 1 ? 180 : 360, 228, malla === 1 ? 'Malla 1' : 'Malla 2', {fs: 13, c: malla === 1 ? '#cc0000' : '#3d85c6'});
+  h += SV.w('M90 136 V60 H450 V136 M90 164 V250 H450 V164 M270 60 V250');
+  h += SV.res(180, 60, `R₁ = ${num(R1)} Ω`, hl.includes('R1')) + SV.res(360, 60, `R₂ = ${num(R2)} Ω`, hl.includes('R2')) + SV.res(270, 155, `R₃ = ${num(R3)} Ω`, hl.includes('R3'), true);
+  h += SV.bat(90, 150, `${num(V1)} V`) + `<rect x="428" y="136" width="44" height="28" fill="#fff"/><path d="M430 143h40" stroke="#000" stroke-width="3"/><path d="M439 157h22" stroke="#000" stroke-width="8"/>` + SV.t(422, 144, '+', {fs: 18}) + SV.t(480, 156, `${num(V2)} V`, {a: 'start'});
+  h += `<circle cx="270" cy="60" r="6" fill="${hl.includes('nus') ? '#cc0000' : '#000'}"/>` + SV.nod(270, 250);
+  if (hl.includes('nus')) h += '<circle cx="270" cy="60" r="16" fill="none" stroke="#cc0000" stroke-width="3"/>' + SV.t(270, 30, 'Nus A', {fs: 13, c: '#cc0000'});
+  if (I) {
+    const [i1, i2, i3] = I, C = ['#cc0000', '#3d85c6', '#38761d'];
+    h += SV.fl(130, 60, i1 === null || i1 >= 0 ? 'r' : 'l', 'I₁', C[0], 'b');
+    h += SV.fl(410, 60, i2 === null || i2 >= 0 ? 'l' : 'r', 'I₂', C[1], 'b');
+    h += SV.fl(270, 215, i3 === null || i3 >= 0 ? 'd' : 'u', 'I₃', C[2]);
+    if (I.some(x => x !== null)) h += [i1, i2, i3].map((v, k) => SV.t(110 + k * 160, 285, `I${'₁₂₃'[k]} = ${v === null ? '?' : num(Math.abs(v), 3) + ' A'}`, {c: C[k], fs: 16})).join('');
+  }
+  return h;
+}
+
+/* Exemple guiat */
+(function () {
+  const D = {V1: 9, V2: 5, R1: 3, R2: 2, R3: 1};
+  const Q = [null, null, null];
+  const P = [
+    ['El circuit', 'Dades', {}, `<p>Tenim dues piles, <b>V<sub>1</sub> = 9 V</b> i <b>V<sub>2</sub> = 5 V</b>, i tres resistències: R<sub>1</sub> = 3 Ω, R<sub>2</sub> = 2 Ω i R<sub>3</sub> = 1 Ω.</p><p>Com que hi ha una pila a cada costat, <b>no podem fer sèrie i paral·lel</b>: ho resoldrem amb Kirchhoff.</p>`],
+    ['Pas 1', 'Dibuixam les intensitats', {I: Q}, `<p>Posam una intensitat a cada <b>branca</b>, amb el sentit que ens sembli lògic: cada pila empeny el corrent cap amunt (surt pel pol +).</p><p>I<sub>1</sub> passa per V<sub>1</sub> i R<sub>1</sub>; I<sub>2</sub> per V<sub>2</sub> i R<sub>2</sub>; I<sub>3</sub> baixa per R<sub>3</sub>.</p>`],
+    ['Pas 2', 'Llei dels nusos', {I: Q, hl: ['nus']}, `<p>Al <b>nus A</b> hi <b>entren</b> I<sub>1</sub> i I<sub>2</sub>, i en <b>surt</b> I<sub>3</sub>:</p><div data-tex="I_3=I_1+I_2\\qquad (1)"></div>`],
+    ['Pas 3', 'Llei de la malla 1', {I: Q, malla: 1, hl: ['R1', 'R3']}, `<p>Recorrem la malla de l'esquerra. La pila V<sub>1</sub> aporta 9 V, que cauen a R<sub>1</sub> i a R<sub>3</sub>:</p><div data-tex="V_1=I_1\\cdot R_1+I_3\\cdot R_3"></div><div data-tex="9=3\\,I_1+1\\cdot I_3\\qquad (2)"></div>`],
+    ['Pas 4', 'Llei de la malla 2', {I: Q, malla: 2, hl: ['R2', 'R3']}, `<p>Ara la malla de la dreta. La pila V<sub>2</sub> aporta 5 V, que cauen a R<sub>2</sub> i a R<sub>3</sub>:</p><div data-tex="V_2=I_2\\cdot R_2+I_3\\cdot R_3"></div><div data-tex="5=2\\,I_2+1\\cdot I_3\\qquad (3)"></div>`],
+    ['Pas 5', 'Substituïm I₃', {I: Q}, `<p>Posam (1) a dins de (2) i (3):</p><div data-tex="9=3I_1+(I_1+I_2)\\ \\Rightarrow\\ 9=4I_1+I_2"></div><div data-tex="5=2I_2+(I_1+I_2)\\ \\Rightarrow\\ 5=I_1+3I_2"></div><p>Ens queden <b>2 equacions amb 2 incògnites</b>.</p>`],
+    ['Pas 6', 'Resolem el sistema', {I: [2, 1, null]}, `<p>De la primera aïllam I<sub>2</sub>: <span data-tex="I_2=9-4I_1"></span>. La substituïm a la segona:</p><div data-tex="5=I_1+3(9-4I_1)=27-11I_1"></div><div data-tex="11I_1=22\\ \\Rightarrow\\ I_1=2\\ \\text{A}"></div><div data-tex="I_2=9-4\\cdot2=1\\ \\text{A}"></div>`],
+    ['Pas 7', 'Calculam I₃', {I: [2, 1, 3]}, `<p>Amb l'equació del nus (1):</p><div data-tex="I_3=I_1+I_2=2+1=3\\ \\text{A}"></div><p>Totes surten <b>positives</b>: els sentits que havíem dibuixat eren els correctes.</p>`],
+    ['Comprovam', 'Balanç de potències', {I: [2, 1, 3]}, `<p>Potència que donen les piles:</p><div data-tex="P_{piles}=9\\cdot2+5\\cdot1=23\\ \\text{W}"></div><p>Potència que consumeixen les resistències (<span data-tex="P=I^2R"></span>):</p><div data-tex="2^2\\cdot3+1^2\\cdot2+3^2\\cdot1=12+2+9=23\\ \\text{W}\\ ✔"></div>`],
+  ];
+  let k = 0;
+  $('#kPunts').innerHTML = P.map((_, i) => `<button type="button" aria-label="Pas ${i + 1}">${i + 1}</button>`).join('');
+  $$('#kPunts button').forEach((b, i) => b.addEventListener('click', () => { k = i; pinta(); }));
+  function pinta() {
+    const [fase, tit, o, cos] = P[k];
+    $('#svgK').innerHTML = kirCirc({...D, ...o});
+    $('#kFase').textContent = `Pas ${k + 1} de ${P.length} - ${fase}`; $('#kTit').textContent = tit; $('#kCos').innerHTML = cos;
+    renderTex($('#kCos'));
+    $$('#kPunts button').forEach((b, i) => { b.classList.toggle('fet', i < k); b.setAttribute('aria-current', i === k); });
+    $('#kAnt').disabled = k === 0; $('#kSeg').disabled = k === P.length - 1;
+  }
+  $('#kAnt').addEventListener('click', () => { k--; pinta(); });
+  $('#kSeg').addEventListener('click', () => { k++; pinta(); });
+  pinta();
+})();
+
+/* Simulador de dues malles */
+(function () {
+  const ids = ['V1', 'V2', 'R1', 'R2', 'R3'];
+  function f() {
+    const v = {}; ids.forEach(i => { v[i] = +$('#k' + i).value; $('#k' + i + 'o').textContent = num(v[i]) + (i[0] === 'V' ? ' V' : ' Ω'); });
+    const I = kirSol(v.V1, v.V2, v.R1, v.R2, v.R3);
+    $('#svgKs').innerHTML = kirCirc({...v, I});
+    const s = x => nT(x, 3);
+    const neg = I.map((x, i) => x < -1e-9 ? `I_${i + 1}` : null).filter(Boolean);
+    $('#kOut').innerHTML = K(`I_1=${s(I[0])}\\ ${tx('A')}\\quad I_2=${s(I[1])}\\ ${tx('A')}\\quad I_3=${s(I[2])}\\ ${tx('A')}`,
+      `${tx('Nus: ')}\\ I_1+I_2=${s(I[0] + I[1])}=I_3\\ ✔`,
+      `${tx('Malla 1: ')}\\ ${s(I[0])}\\cdot${v.R1}+${s(I[2])}\\cdot${v.R3}=${s(I[0] * v.R1 + I[2] * v.R3)}\\ ${tx('V')}=V_1\\ ✔`,
+      `${tx('Malla 2: ')}\\ ${s(I[1])}\\cdot${v.R2}+${s(I[2])}\\cdot${v.R3}=${s(I[1] * v.R2 + I[2] * v.R3)}\\ ${tx('V')}=V_2\\ ✔`) +
+      (neg.length ? `<p class="mini" style="color:#cc0000;margin-top:6px"><b>${neg.join(', ').replace(/_/g, '')}</b> surt negativa: el corrent va al revés (la fletxa del dibuix ja està girada).</p>` : '');
+  }
+  ids.forEach(i => $('#k' + i).addEventListener('input', f)); f();
+})();
+
+/* ---------- Fórmules (KaTeX) ---------- */
+function renderTex(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: e.tagName === 'DIV', throwOnError: false}); } catch (err) {} });
+}
+renderTex(document);
+mostra();
+</script>
+<script src="../lib/curriculum.js"></script>
+<script src="unitat-electricitat/rubriques.js"></script>
+<script src="../lib/avaluacio.js"></script>
+<script src="unitat-electricitat/aigua.js"></script>
+<script src="../lib/unitat.js?v=10" data-fotos="unitat-electricitat/" data-sense="mes repas documents lliurables avaluacio"></script>
+<script src="../lib/simulador.js"></script>
+<script src="../lib/exemple.js"></script>
+<script src="../lib/pestanyes.js"></script>
+<script src="../lib/mobil.js"></script>
+<script src="../lib/acces.js?v=1"></script>
+<script src="../pantalla-completa.js" data-portal="../../unitats/" data-nomes-inici></script>
+<script src="../lib/menu-unitat.js" data-fotos="unitat-electricitat/"></script>
+</body>
+</html>
