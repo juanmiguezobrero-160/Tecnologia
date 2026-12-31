@@ -80,7 +80,7 @@
     'electricitat': {
       ca: ['3.1'],
       sb: {B1: [
-        ['Components bàsics, simbologia, anàlisi i muntatge físic i simulat de circuits elementals.', 'a1 a3 a7 a8'],
+        ['Components bàsics, simbologia, anàlisi i muntatge físic i simulat de circuits elementals.', 'a1 a2 a4 mes'],
         ['Instruments de mesura.', 'a2']
       ]}
     },
@@ -247,11 +247,11 @@
       nota: "També fareu una autoavaluació i una coavaluació breus del treball en equip. Serveixen per millorar i no tenen un pes propi en la nota."
     },
     'electricitat': {
-      dem: {'3.1': "Resoldre problemes i circuits elèctrics amb els símbols, les fórmules i les unitats correctes, i explicar com ho has fet."},
+      dem: {'3.1': "Resoldre problemes i circuits elèctrics amb els símbols, les fórmules i les unitats correctes, i explicar com s'han resolt."},
       act: [
-        ['Exercicis lliurables individuals', "El plantejament, el procediment, els càlculs, les unitats i la correcció dels errors.", 'Individual', '3.1'],
-        ['Exercicis en pissarres verticals', "El plantejament, el procediment, els càlculs i la justificació de les respostes.", 'En equip', '3.1'],
-        ['Prova escrita', "La resolució de problemes, l'anàlisi de circuits, les unitats i la interpretació dels resultats.", 'Individual', '3.1']
+        ['Prova escrita', "La resolució de problemes, l'anàlisi de circuits, les unitats i la interpretació dels resultats.", 'Individual', '3.1', {pes: 70, curt: 'Prova escrita'}],
+        ['Exercicis lliurables individuals', "El plantejament, el procediment, els càlculs, les unitats i la correcció dels errors.", 'Individual', '3.1', {pes: 20, curt: 'Exercicis lliurables', rub: 'lliurables'}],
+        ['Exercicis en pissarres verticals', "El plantejament, el procediment, els càlculs i la justificació de les respostes.", 'En equip', '3.1', {pes: 10, curt: 'Pissarres verticals', rub: 'pissarres'}]
       ]
     },
     'electronica-analogica': {
@@ -411,7 +411,7 @@
   };
   /* La portada en fa el mapa del currículum (mapa-curriculum.js) */
   window.CURRICULUM = {CA, SB, UNITATS};
-  const NOM = {practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
+  const NOM = {mes: 'Per anar més enllà', practiques: 'Pràctiques', repte: 'Repte', debat: 'Debat', lliurables: 'Lliurable'};
   const caixa = document.querySelector('.avalua[data-unitat]'), u = caixa && UNITATS[caixa.dataset.unitat];
   if (!u) return;
   const av = AVALUACIO[caixa.dataset.unitat];
@@ -439,7 +439,7 @@
       ${av.nota ? `<p class="callout">${av.nota}</p>` : ''}
       <h3 class="sub">Concreció curricular</h3>`) + `
       <details class="ap-part"><summary><span class="ap-ico">${curr ? dib('<g stroke="#6d0000" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.500 19.500L4.500 23M16.500 19.500l2 3.500" stroke-width="1.700"/><circle cx="11.500" cy="12.500" r="9.500" fill="#cc0000"/><circle cx="11.500" cy="12.500" r="6.600" fill="#fff"/><circle cx="11.500" cy="12.500" r="3.800" fill="#cc0000"/><circle cx="11.500" cy="12.500" r="1.300" fill="#fff"/><path d="M11.500 12.500L20 4" stroke="#434343" stroke-width="1.500"/><path d="M18 6l.300-3.600L21 .600l.400 2.200 2.200.400-1.900 2.600z" fill="#ffd34d"/></g>') : ic('🎯')}</span><span class="ap-t"><b>Criteris d'avaluació</b><small>${u.ca.map(c => 'CA ' + c).join('; ')}</small></span>${fletxa}</summary>
-        ${curr ? `<div class="ap-cos cri">${u.ca.map(c => `<div><b class="cod"><small>CA</small>${c}</b><div><p>${av.dem[c]}</p><details><summary>Text oficial del currículum</summary><p>${CA[c]}</p></details></div><div class="amb"><small>S'avalua amb</small>${A.map((a, i) => a[3].split(' ').includes(c) ? `<a class="p${i}" href="#ap-${i}">${['Construcció del dispositiu', 'Memòria tècnica', 'Treball al taller', 'Exposició oral'][i]}</a>` : '').join('')}</div></div>`).join('')}</div>` : `<div class="ap-cos ap-ca">${u.ca.map(c => `<div><b class="av-ca">CA ${c}</b><p>${av.dem[c]}</p><div class="ap-amb">${A.map((a, i) => a[3].split(' ').includes(c) ? `<a href="#ap-${i}">${ic(a[4].ico)}${a[0]}</a>` : '').join('')}</div><details><summary>Text oficial</summary><p>${CA[c]}</p></details></div>`).join('')}</div>`}</details>
+        ${curr ? `<div class="ap-cos cri">${u.ca.map(c => `<div><b class="cod"><small>CA</small>${c}</b><div><p>${av.dem[c]}</p><details><summary>Text oficial del currículum</summary><p>${CA[c]}</p></details></div><div class="amb"><small>S'avalua amb</small>${A.map((a, i) => a[3].split(' ').includes(c) ? `<a class="p${i}" href="#ap-${i}">${a[4].curt || ['Construcció del dispositiu', 'Memòria tècnica', 'Treball al taller', 'Exposició oral'][i]}</a>` : '').join('')}</div></div>`).join('')}</div>` : `<div class="ap-cos ap-ca">${u.ca.map(c => `<div><b class="av-ca">CA ${c}</b><p>${av.dem[c]}</p><div class="ap-amb">${A.map((a, i) => a[3].split(' ').includes(c) ? `<a href="#ap-${i}">${ic(a[4].ico)}${a[0]}</a>` : '').join('')}</div><details><summary>Text oficial</summary><p>${CA[c]}</p></details></div>`).join('')}</div>`}</details>
       <details class="ap-part"><summary><span class="ap-ico">${curr ? dib('<g stroke="#6d0000" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 18.300h15.500v4H2q-1.300-2 0-4z" fill="#38761d"/><path d="M4 19.200h13.500v2.200H4z" fill="#fff" stroke-width=".4"/><path d="M4.500 13.700H21v4.600H4.500q-1.300-2.300 0-4.600z" fill="#cc0000"/><path d="M6.500 14.700H21v2.600H6.500z" fill="#fff" stroke-width=".4"/><path d="M9.500 9.700c0-1.100-1.800-1.900-1.800-4.400a4.400 4.400 0 0 1 8.800 0c0 2.500-1.800 3.300-1.800 4.400z" fill="#ffd34d"/><path d="M9.900 9.700h4.400v2.400q-2.200 1.700-4.400 0z" fill="#d9d9d9"/><path d="M10.900 9.500V6.900l1.200 1 1.200-1v2.600" fill="none" stroke-width=".6"/><path d="M4.600 2.300l1.300.900M19.600 2.300l-1.300.900M3.900 6.300h1.600M18.700 6.300h1.600" stroke="#e0a800" stroke-width="1"/></g>') : ic('🧩')}</span><span class="ap-t"><b>Sabers bàsics</b><small>${Object.keys(u.sb).map(c => 'SB.' + c).join('; ')}</small></span>${fletxa}</summary>
         ${curr ? `<div class="ap-cos sab">${Object.entries(u.sb).map(([c, l]) => `<div><h5><b class="cod"><small>SB</small>${c}</b>${SB[c].replace(/\.$/, '')}</h5><ul>${l.map(([t, v, n]) => `<li><span>${t}${n ? ` <small>${n}</small>` : ''}</span><span class="on"><small>${v.includes(' ') ? 'Apartats' : 'Apartat'}</small>${v.split(' ').map(x => `<a href="#${x}">${NOM[x] || x.slice(1)}</a>`).join('')}</span></li>`).join('')}</ul></div>`).join('')}</div>` : `<div class="ap-cos"><table class="av-sab"><thead><tr><th>Saber bàsic</th><th>Apartat</th></tr></thead><tbody>${Object.entries(u.sb).map(bloc).join('')}</tbody></table></div>`}</details>
       <p class="av-font"><em>Currículum de les Illes Balears, Decret 42/2025.</em></p>`;
