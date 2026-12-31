@@ -92,4 +92,59 @@
     const DADES = [['Circuit original', 'Les dues de 4\u00a0Ω estan <b>en paral·lel</b>: valen com una de 2\u00a0Ω.', 'I<sub>2</sub> = I<sub>3</sub> = 6 ÷ 4 = <b>1,5 A</b>'], ['Una mica més simple', 'Ara, les dues de 2\u00a0Ω estan <b>en sèrie</b>: sumen 4\u00a0Ω.', 'V<sub>1</sub> = 3 · 2 = <b>6 V</b> ; V<sub>p</sub> = 3 · 2 = <b>6 V</b>'], ['Una sola resistència', "Amb la <b>llei d'Ohm</b> es troba la intensitat total.", 'I<sub>T</sub> = 12 ÷ 4 = <b>3 A</b>']];
     M.innerHTML = `<p class="m1"><em>1</em><span><b>Simplificar</b> per parts fins que només quedi una resistència</span></p><div class="mg">${DADES.map(([t, d, r], i) => `<section><h5>${t}</h5>${G[i]}<p>${d}</p><div class="mr${i === 2 ? ' m2' : ''}">${i === 2 ? '<em>2</em>' : ''}<span>${r}</span></div></section>`).join('')}</div><p class="m3"><span><b>Tornar enrere</b> per trobar la tensió i la intensitat de cada resistència</span><em>3</em></p>`;
   }
+
+  /* ================= Exemples resolts: circuit i taula a l'esquerra, càlcul a la dreta ================= */
+  const K = ['#2f75b5', '#c96a00', '#6a4fa0', '#38761d'], X = '#0b6b5f', PIL = '#434343', sb = t => t.replace(/_(\w+)/g, '<sub>$1</sub>');
+  const ops = (t, c = PIL) => `<div class="ops" style="--c:${c}">${t.split(/ ([=×+÷]) /).map((q, i, a) => i % 2 ? `<i>${q}</i>` : (([v, u = '']) => `<span class="${i === a.length - 1 && i ? 'r' : ''}"><b>${sb(v)}</b><small>${sb(u.replace(/~/g, '\u00a0'))}</small></span>`)(q.split('|'))).join('')}</div>`;
+  const RR = (i, r, o = {}) => Object.assign({r, n: 'R_' + i, c: K[i - 1]}, o), G = (n, r, o = {}) => Object.assign({r, n: 'R_' + n, c: '#434343'}, o);
+  const EX = {
+    exS: {V: 12, R: [10, 20, 30], P: [
+      ['Resistència equivalent', 'Les tres resistències estan <b>en sèrie</b>. Per tant, se sumen:', () => ({s: [RR(1, 10), RR(2, 20), RR(3, 30)], g: X}), ops("10 Ω|R_1 + 20 Ω|R_2 + 30 Ω|R_3 = 60 Ω|R_eq", X), {RT: '60 Ω'}],
+      ['Intensitat total', "El circuit es comporta com una sola resistència de 60 Ω. S'ha d'aplicar la <b>llei d'Ohm</b>:", () => G('eq', 60), ops('12 V|V_T ÷ 60 Ω|R_eq = 0,2 A|I_T', X), {VT: '12 V', IT: '0,2 A'}, 1],
+      ['Tensió de cada resistència', "Per totes passa la <b>mateixa intensitat</b>, 0,2 A. La tensió es reparteix:", () => ({s: [RR(1, 10, {v: '2 V', i: '0,2 A'}), RR(2, 20, {v: '4 V', i: '0,2 A'}), RR(3, 30, {v: '6 V', i: '0,2 A'})]}), ops('0,2 A|I_1 × 10 Ω|R_1 = 2 V|V_1', K[0]) + ops('0,2 A|I_2 × 20 Ω|R_2 = 4 V|V_2', K[1]) + ops('0,2 A|I_3 × 30 Ω|R_3 = 6 V|V_3', K[2]) + '<p class="cok">2 + 4 + 6 = 12 V, com la pila.</p>', {I1: '0,2 A', I2: '0,2 A', I3: '0,2 A', V1: '2 V', V2: '4 V', V3: '6 V'}, 1],
+      ['Balanç de potències', "S'ha de calcular P = V · I a cada fila de la taula i s'han de comparar les dues bandes:", () => ({s: [RR(1, 10), RR(2, 20), RR(3, 30)]}), null, {P1: '0,4 W', P2: '0,8 W', P3: '1,2 W', PT: '2,4 W'}, 1, [[.4, .8, 1.2], 2.4, 1]]
+    ], IT: '0,2 A'},
+    exP: {V: 12, R: [20, 30], P: [
+      ['Resistència equivalent', 'Les dues resistències estan <b>en paral·lel</b>. Es pot fer servir la fórmula curta:', () => ({p: [RR(1, 20), RR(2, 30)], g: X}), ops('600|20~·~30 ÷ 50|20~+~30 = 12 Ω|R_eq', X) + '<p class="cok">12 Ω és menys que 20 Ω: té sentit.</p>', {RT: '12 Ω'}],
+      ['Intensitat total', "El circuit es comporta com una sola resistència de 12 Ω. S'ha d'aplicar la <b>llei d'Ohm</b>:", () => G('eq', 12), ops('12 V|V_T ÷ 12 Ω|R_eq = 1 A|I_T', X), {VT: '12 V', IT: '1 A'}, 1],
+      ['Intensitat de cada resistència', 'Totes tenen la <b>mateixa tensió</b>, 12 V. El corrent es reparteix:', () => ({p: [RR(1, 20, {v: '12 V', i: '0,6 A'}), RR(2, 30, {v: '12 V', i: '0,4 A'})]}), ops('12 V|V_1 ÷ 20 Ω|R_1 = 0,6 A|I_1', K[0]) + ops('12 V|V_2 ÷ 30 Ω|R_2 = 0,4 A|I_2', K[1]) + '<p class="cok">0,6 + 0,4 = 1 A, com la total.</p>', {V1: '12 V', V2: '12 V', I1: '0,6 A', I2: '0,4 A'}, 1],
+      ['Balanç de potències', "S'ha de calcular P = V · I a cada fila de la taula i s'han de comparar les dues bandes:", () => ({p: [RR(1, 20), RR(2, 30)]}), null, {P1: '7,2 W', P2: '4,8 W', PT: '12 W'}, 1, [[7.2, 4.8], 12, 1]]
+    ], IT: '1 A'},
+    exM: {V: 12, R: [100, 50, 100, 100], P: [
+      ['Simplificar: R₃ i R₄', 'R<sub>3</sub> i R<sub>4</sub> estan una darrere l\'altra: <b>en sèrie</b>. Se sumen:', () => ({s: [RR(1, 100), {p: [RR(2, 50), {s: [RR(3, 100), RR(4, 100)], g: X}]}]}), ops('100 Ω|R_3 + 100 Ω|R_4 = 200 Ω|R_34', X), {}],
+      ['Simplificar: R₂ i R₃₄', 'R<sub>2</sub> i R<sub>34</sub> estan connectades als mateixos dos punts: <b>en paral·lel</b>. S\'ha de dividir el producte entre la suma:', () => ({s: [RR(1, 100), {p: [RR(2, 50), G('34', 200)], g: X}]}), ops('10\u00a0000|50~·~200 ÷ 250|50~+~200 = 40 Ω|R_p', X), {}],
+      ['Simplificar: R₁ i Rₚ', 'R<sub>1</sub> i R<sub>p</sub> estan <b>en sèrie</b>. Ja només queda una resistència:', () => ({s: [RR(1, 100), G('p', 40)], g: X}), ops('100 Ω|R_1 + 40 Ω|R_p = 140 Ω|R_eq', X), {RT: '140 Ω'}],
+      ["Llei d'Ohm: intensitat total", "Amb la resistència equivalent es troba la intensitat que surt de la pila:", () => G('eq', 140), ops('12 V|V_T ÷ 140 Ω|R_eq = 0,0857 A|I_T', X), {VT: '12 V', IT: '0,0857 A'}, 1],
+      ['Tornar enrere: V₁ i Vₚ', 'R<sub>1</sub> i R<sub>p</sub> estan en sèrie: per les dues passa <b>tota la intensitat</b>.', () => ({s: [RR(1, 100, {v: '8,57 V', i: '0,0857 A'}), G('p', 40, {v: '3,43 V', i: '0,0857 A'})]}), ops('0,0857 A|I_T × 100 Ω|R_1 = 8,57 V|V_1', K[0]) + ops('0,0857 A|I_T × 40 Ω|R_p = 3,43 V|V_p') + '<p class="cok">8,57 + 3,43 = 12 V, com la pila.</p>', {V1: '8,57 V', I1: '0,0857 A'}, 1],
+      ['Tornar enrere: I₂ i I₃₄', 'R<sub>2</sub> i R<sub>34</sub> estan en paral·lel: tenen la <b>mateixa tensió</b>, 3,43 V.', () => ({s: [RR(1, 100), {p: [RR(2, 50, {v: '3,43 V', i: '0,0686 A'}), G('34', 200, {v: '3,43 V', i: '0,0171 A'})]}]}), ops('3,43 V|V_p ÷ 50 Ω|R_2 = 0,0686 A|I_2', K[1]) + ops('3,43 V|V_p ÷ 200 Ω|R_34 = 0,0171 A|I_34') + '<p class="cok">0,0686 + 0,0171 = 0,0857 A, com la total.</p>', {V2: '3,43 V', I2: '0,0686 A', I3: '0,0171 A', I4: '0,0171 A'}, 1],
+      ['Tornar enrere: V₃ i V₄', 'R<sub>3</sub> i R<sub>4</sub> estan en sèrie: per les dues passen <b>0,0171 A</b>.', () => ({s: [RR(1, 100), {p: [RR(2, 50), {s: [RR(3, 100, {v: '1,71 V', i: '0,0171 A'}), RR(4, 100, {v: '1,71 V', i: '0,0171 A'})]}]}]}), ops('0,0171 A|I_3 × 100 Ω|R_3 = 1,71 V|V_3', K[2]) + ops('0,0171 A|I_4 × 100 Ω|R_4 = 1,71 V|V_4', K[3]) + '<p class="cok">1,71 + 1,71 = 3,42 V, gairebé 3,43 V per l\'arrodoniment.</p>', {V3: '1,71 V', V4: '1,71 V'}, 1],
+      ['Balanç de potències', "S'ha de calcular P = V · I a cada fila de la taula i s'han de comparar les dues bandes:", () => ({s: [RR(1, 100), {p: [RR(2, 50), {s: [RR(3, 100), RR(4, 100)]}]}]}), null, {P1: '0,735 W', P2: '0,235 W', P3: '0,029 W', P4: '0,029 W', PT: '1,03 W'}, 1, [[.735, .235, .029, .029], 1.03, 2]]
+    ], IT: '0,0857 A'}
+  };
+  Object.entries(EX).forEach(([id, E]) => {
+    const L = D.getElementById(id); if (!L) return; let a = 0; const N = E.P.length;
+    L.innerHTML = '<div class="se"><div class="sc"></div><div class="st"></div></div><div class="fp2" aria-live="polite" style="--c:#0b6b5f;--l:#dff1ee"></div>';
+    const $ = s => L.querySelector(s);
+    function posa(i) {
+      a = Math.max(0, Math.min(N - 1, i)); const [t, d, arb, o, , it, bal] = E.P[a], C = {};
+      E.R.forEach((r, j) => { C['R' + (j + 1)] = [n(r) + ' Ω', 0]; }); E.P.slice(0, a + 1).forEach((p, j) => Object.entries(p[4]).forEach(([q, v]) => { C[q] = [v, j === a]; }));
+      $('.sc').innerHTML = ESQ.svg(arb(), {V: E.V, it: it ? 'I_T = ' + E.IT : '', alt: 'Circuit del pas ' + (a + 1) + ': ' + t});
+      const G0 = $('.sc svg'); G0.style.width = Math.round(G0.getAttribute('width') * Math.min(1.3, 280 / G0.getAttribute('height'))) + 'px';
+      const cel = q => C[q] ? `<td class="${C[q][1] ? 'nou' : ''}">${C[q][0]}</td>` : '<td class="bu"></td>';
+      $('.st').innerHTML = `<table><thead><tr><th></th><th>R</th><th>V</th><th>I</th><th>P</th></tr></thead><tbody>${E.R.map((_, j) => `<tr><th style="--c:${K[j]}">R<sub>${j + 1}</sub></th>${['R', 'V', 'I', 'P'].map(q => cel(q + (j + 1))).join('')}</tr>`).join('')}<tr class="tt"><th style="--c:#434343">Total</th>${['R', 'V', 'I', 'P'].map(q => cel(q + 'T')).join('')}</tr></tbody></table>`;
+      const w = (v, m) => `flex:${v / m} 0 0`, B = bal && `<div class="sbal"><p><b>Dona la pila</b><span><i style="background:${PIL};${w(1, 1)}">${E.P[a][4].PT}</i></span></p><p><b>Gasten les resistències</b><span>${bal[0].map((v, j) => `<i style="background:${K[j]};${w(v, bal[1])}">${v / bal[1] > .14 ? n(v, 3) + ' W' : ''}</i>`).join('')}</span></p></div><p class="cok">${bal[0].map(v => n(v, 3)).join(' + ')} ${bal[2] > 1 ? '≈' : '='} ${n(bal[1], 2)} W: està ben resolt.</p>`;
+      const P = $('.fp2'); P.innerHTML = `<div class="pc"><em>${a + 1}</em><b>${t}</b></div><p class="sd">${d.replace(/(\d) (V|A|Ω|W)\b/g, "$1\u00a0$2")}</p><div class="po">${o || B}</div><div class="pn"><button type="button" data-d="-1"${a ? '' : ' disabled'}>Anterior</button><span>${a + 1} de ${N}</span><button type="button" data-d="1"${a < N - 1 ? '' : ' disabled'}>Següent</button></div>`;
+      P.classList.remove('nou'); void P.offsetWidth; P.classList.add('nou');
+    }
+    L.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { const k = +b.dataset.d; posa(a + k); const q = L.querySelector(`[data-d="${k}"]`); (q.disabled ? L.querySelector(`[data-d="${-k}"]`) : q).focus({preventScroll: true}); } });
+    posa(0);
+  });
+
+  /* ================= Esquemes amb el corrent en moviment ================= */
+  D.querySelectorAll('svg[data-esq]').forEach(s => {
+    const par = s.dataset.esq === 'p', bo = (x, y, c, k) => `<circle cx="${x}" cy="${y}" r="19" fill="#fff6cf" stroke="${c}" stroke-width="3.500"/><path d="M${x - 13} ${y - 13}l26 26M${x + 13} ${y - 13}l-26 26" stroke="${c}" stroke-width="3"/>` + ESQ.sub(x + (par ? 27 : 0), y + (par ? 6 : -28), 'R_' + k, {c, a: par ? 'start' : 'middle', fs: 17});
+    const cam = par ? [['M50 92V26H170V174H50V108', K[0], 3.6], ['M50 92V26H270V174H50V108', K[1], 5.4]] : [['M50 92V44H290V174H50V108', X, 6]];
+    const pts = quiet ? '' : cam.map(([d, c, t], i) => [...Array(i || !par ? 6 : 4)].map((_, j, l) => `<circle r="5" fill="${c}" stroke="#fff" stroke-width="1.500"><animateMotion dur="${t}s" begin="${-(j * t / l.length).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')).join('');
+    s.innerHTML = cam.map(([d]) => `<path d="${d}" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>`).join('') + pts + '<path d="M30 92h40" stroke="#1a1a1a" stroke-width="3.500"/><path d="M39 107h22" stroke="#1a1a1a" stroke-width="9"/><text x="72" y="86" font-size="20" font-weight="700" font-family="Inter,Helvetica,Arial,sans-serif">+</text>' + (par ? bo(170, 100, K[0], 1) + bo(270, 100, K[1], 2) : bo(130, 44, K[0], 1) + bo(220, 44, K[1], 2));
+  });
 })();
