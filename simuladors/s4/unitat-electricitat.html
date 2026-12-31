@@ -902,7 +902,7 @@ const SV = {
 
 /* ---------- Simulador: electrons en CC i en CA ---------- */
 (() => {
-  const cc = $('#svgCC'), ca = $('#svgCA'), X0 = 16, W = 368, N = 7, D = W / N, GX = 40, GW = 336, Y = 34, G = 140, ON = 2, V = {r: [2, 150], l: [.25, 40]}; // ON: ones dibuixades; V: ones per segon i velocitat del continu
+  const cc = $('#svgCC'), ca = $('#svgCA'), X0 = 16, W = 368, N = 7, D = W / N, GX = 40, GW = 336, Y = 34, G = 140, ON = 2, V = {r: [1, 90], l: [.2, 32]}; // ON: ones dibuixades; V: ones per segon i velocitat del continu
   let fase = 0, x1 = 0, vel = 'r', viu = !matchMedia('(prefers-reduced-motion: reduce)').matches, ant = 0, ult = '';
   const base = (id, corba) => `<clipPath id="${id}"><rect x="${X0 + 1}" y="${Y - 21}" width="${W - 2}" height="42" rx="21"/></clipPath><rect x="${X0}" y="${Y - 22}" width="${W}" height="44" rx="22" fill="#f6d9c0" stroke="#000" stroke-width="2"/>`
     + SV.w(`M${GX} ${G - 46} V${G + 46} M${GX - 10} ${G} H${GX + GW + 12} m-8 -5 l9 5 -9 5 M${GX - 5} ${G - 39} l5 -8 5 8`, '#434343', 2) + SV.t(GX - 18, G - 34, 'V', {fs: 17}) + SV.t(GX + GW + 8, G + 24, 't', {fs: 17, a: 'end'}) + SV.w(corba, '#cc0000', 5);
