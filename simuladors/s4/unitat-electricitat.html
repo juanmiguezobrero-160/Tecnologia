@@ -203,11 +203,11 @@ div.fx:not(:has(.v)):has(.llegenda){display:block}div.fx:not(:has(.v)) .llegenda
 <section class="vista" id="v-a2" data-vista="a2" hidden>
   <div class="capapt"><h2 class="sec"><span class="num">2.</span> <b>Magnituds</b> elèctriques</h2><div class="dies" data-dies="6,7,8,9,10"></div></div>
   <div class="tind"><a href="#a2-v"><b>2.1</b>Tensió</a><a href="#a2-i"><b>2.2</b>Intensitat</a><a href="#a2-r"><b>2.3</b>Resistència</a><a href="#a2-o"><b>2.4</b>Llei d'Ohm</a><a href="#a2-p"><b>2.5</b>Potència i energia</a><a href="#a2-ex"><b>✏️</b>Exercicis (I)</a></div>
-  <p class="txt">Una <b>magnitud</b> és una propietat que es pot <b>mesurar</b> i que s'expressa amb un número i una unitat. Per saber què passa dins un circuit se'n necessiten cinc. La <b>tensió</b>, la <b>intensitat</b> i la <b>resistència</b> descriuen com circula el corrent. La <b>potència</b> i l'<b>energia</b> diuen què se'n treu: llum, calor, moviment...</p>
+  <p class="txt">Una <b>magnitud</b> és una propietat que es pot <b>mesurar</b> i que s'expressa amb un número i una unitat. Per saber què passa dins un circuit se'n necessiten cinc. La <b>tensió</b>, la <b>intensitat</b> i la <b>resistència</b> descriuen com circula el corrent. Les altres dues expliquen com els aparells aprofiten aquest corrent per fer llum, calor o moviment: la <b>potència</b> indica <b>amb quina rapidesa</b> transformen l'energia elèctrica, i l'<b>energia</b>, <b>quanta</b> n'han transformat en total.</p>
 
   <h3 class="sub" id="a2-v"><span class="rec" title="Recorda: ho vàreu veure a 3r d'ESO"><span class="r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3h11v18L12 16.500 6.500 21z"/></svg><b>Recordatori</b> 3r d'ESO</span></span> <span class="sn">2.1.</span> <span class="st">Tensió, voltatge o diferència de potencial.</span></h3>
-  <p class="def">La <b>tensió</b> (V), també anomenada <b>voltatge</b> o <b>diferència de potencial</b>, és la <b>diferència d'energia</b> que hi ha entre dos punts d'un circuit per a cada unitat de càrrega. És el que <b>fa moure els electrons</b>.</p>
-  <p class="txt">Es pot imaginar amb dos dipòsits d'aigua units per una canonada. Si un és més amunt que l'altre, l'aigua baixa. Si tots dos són a la mateixa altura, l'aigua no es mou. En un circuit passa igual: <b>sense tensió no hi ha corrent</b>. La pila fa la feina d'una bomba, perquè manté el <b>desnivell</b> entre els seus dos pols. Com més gran és, més s'empenyen els electrons. Una pila petita dona <b>1,5 V</b>; un port USB, <b>5 V</b>; la bateria d'un cotxe, <b>12 V</b>, i un endoll, <b>230 V</b>.</p>
+  <p class="def">La <b>tensió</b> (V) és la <b>diferència d'energia</b> que té cada unitat de càrrega entre dos punts d'un circuit. Aquesta diferència és la que <b>fa moure els electrons</b>. També s'anomena <b>voltatge</b> o <b>diferència de potencial</b>, i es mesura en <b>volts (V)</b>.</p>
+  <p class="txt">Per entendre-ho, podem imaginar dos dipòsits d'aigua units per una canonada. L'aigua només circula si un dipòsit és més amunt que l'altre i, com més gran és el <b>desnivell</b>, amb més força baixa. En un circuit, la tensió fa el paper d'aquest desnivell: si n'hi ha més, els electrons reben una empenta més forta, i <b>sense tensió no hi ha corrent</b>. La <b>pila</b> actua com una bomba que torna a pujar l'aigua, perquè manté la diferència entre els seus dos pols i el corrent no s'atura. No totes les fonts donen la mateixa tensió: una pila petita en dona <b>1,5 V</b>, un port USB <b>5 V</b>, la bateria d'un cotxe <b>12 V</b> i un endoll <b>230 V</b>, més de 150 vegades la tensió de la pila.</p>
   <div class="full1 comp" id="labAV">
     <p class="tsim">Simulador - La tensió és com un desnivell d'aigua</p>
     <div class="grid2">
@@ -952,16 +952,6 @@ const SV = {
   $$('#labQ .seg button').forEach(b => b.addEventListener('click', () => { $$('#labQ .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); dib(b.dataset.q); }));
   dib('be');
 })();
-/* ---------- Calculadora de potència i consum ---------- */
-(function () {
-  function f() {
-    const V = +$('#cpV').value, I = +$('#cpI').value, t = +$('#cpT').value, c = +$('#cpC').value;
-    const P = V * I, E = P / 1000 * t;
-    $('#cpOut').innerHTML = K(`P=V\\cdot I=${nT(V)}\\ ${tx('V')}\\cdot ${nT(I)}\\ ${tx('A')}=\\mathbf{${nT(P, 1)}\\ W}=${nT(P / 1000, 3)}\\ ${tx('kW')}`, `E=P\\cdot t=${nT(P / 1000, 3)}\\ ${tx('kW')}\\cdot ${nT(t)}\\ ${tx('h')}=\\mathbf{${nT(E, 3)}\\ kWh}\\ (${sT(E * 3.6e6)}\\ ${tx('J')})`, `${tx('Cost')}=${nT(E, 3)}\\ ${tx('kWh')}\\cdot ${nT(c)}\\ ${tx('€/kWh')}=\\mathbf{${nT(E * c, 2)}\\ €}`);
-  }
-  ['#cpV', '#cpI', '#cpT', '#cpC'].forEach(i => $(i).addEventListener('input', f)); f();
-})();
-
 /* ---------- Exemple guiat (Exercicis II, 2 d) ---------- */
 (function () {
   /* Esquemes de cada fase de la reducció */
